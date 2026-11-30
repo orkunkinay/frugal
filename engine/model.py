@@ -103,7 +103,7 @@ def _simulate(document, profiles, as_of, sensitivity):
         coverage = document.get("coverage", "partial")
         if coverage not in {"complete", "partial"}:
             raise ValueError("coverage must be complete or partial")
-        return dict(kind="projected", scope=document["scope"], coverage=coverage, usage=usage,
+        return dict(kind="projected", scope=document["scope"], coverage=coverage, workload=document.get("workload"), usage=usage,
                     pricing=bill, attribution=attribution)
 
     scenarios = document.get("scenarios", {})
