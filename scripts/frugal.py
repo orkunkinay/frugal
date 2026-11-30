@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Local Frugal commands. See --help for automation entry points."""
+
+import argparse
+from collections import Counter
+from decimal import DecimalException
+from pathlib import Path
+import sqlite3
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from engine.cost import prices
+from engine.data import as_json, load
+from engine.discovery import scan
+from engine.generate import generate
+from engine.measurement import forecast, measurement
+from engine.model import simulate
+from engine.policy import check, frontier
+
+
+def cli():
+    parser = argparse.ArgumentParser(description="Discover, model, and test infrastructure budgets.")
+    commands = parser.add_subparsers(dest="command", required=True)
+
+    inventory = commands.add_parser("scan", help="inspect a repository without running it")
+    inventory.add_argument("repo", type=Path, nargs="?", default=Path("."))
+    inventory.add_argument("--base", help="compare working tree with this Git commit")
+    inventory.add_argument("--json", action="store_true", help="emit full graph and findings")
+
+    estimates = commands.add_parser("estimate", help="price a workload and its scenarios")
+    estimates.add_argument("workload")
+    estimates.add_argument("--no-sensitivity", action="store_true")
+
+    projection = commands.add_parser("forecast", help="project cumulative measurements")
+    projection.add_argument("series")
+
+    gate = commands.add_parser("check", help="evaluate a versioned financial policy")
+    gate.add_argument("policy")
+    gate.add_argument("candidate")
+    gate.add_argument("--baseline")
+    gate.add_argument("--kind", choices=["measured", "projected"], required=True)
+    gate.add_argument("--scenario", default="expected")
+
+    for command in (estimates, projection, gate):
+        command.add_argument("--pricing", help="JSON price profile overrides")
+        command.add_argument("--as-of", help="evaluate pricing and exception age on YYYY-MM-DD")
+
+    compare = commands.add_parser("frontier", help="compare feasible architecture alternatives")
+    compare.add_argument("alternatives")
+
+    guard = commands.add_parser("generate-guard", help="generate a standalone Python governor")
+    guard.add_argument("config")
+    guard.add_argument("output", help="path to a new Python file")
+    return parser
+
+
+def run(args):
+    if args.command == "scan":
+        result = scan(args.repo, args.base)
+        if args.json:
+            return result, 0
+        print(f"Scanned {result['files']} candidate files; {result['skipped']} skipped or unparsed.")
+        if result["truncated"]:
+            print("Scan hit a traversal or file limit. Scan relevant subdirectories separately.")
+        print("Services with static evidence:", ", ".join(result["providers"]) or "none")
+        if result["changed_paths"] is not None:
+            print(f"Changed paths: {len(result['changed_paths'])}")
+        counts = Counter(item["rule"] for item in result["findings"])
+        print("Findings:", ", ".join(f"{key} ({n})" for key, n in counts.items()) or "none")
+        for item in result["findings"][:20]:
+            location = f"{item['path']}:{item['line']}"
+            print(f"  {ascii(location)} [{item['confidence']}] {item['evidence']}")
+        print("Use --json for the dependency graph, evidence, and validation steps.")
+        return None, 0
+
+    if args.command == "frontier":
+        return frontier(load(args.alternatives)), 0
+    if args.command == "generate-guard":
+        generate(load(args.config), args.output)
+        return dict(version=1, generated=True), 0
+
+    profiles = prices(load(ROOT / "pricing" / "catalog.json"), load(args.pricing) if args.pricing else None)
+    if args.command == "estimate":
+        return simulate(load(args.workload), profiles, args.as_of, sensitivity=not args.no_sensitivity), 0
+    if args.command == "forecast":
+        return forecast(load(args.series), profiles, args.as_of), 0
+
+    def sample(path):
+        document = load(path)
+        if args.kind == "measured":
+            return measurement(document)
+        return simulate(document, profiles, args.as_of, sensitivity=False)["scenarios"][args.scenario]
+
+    result = check(load(args.policy), sample(args.candidate),
+                   sample(args.baseline) if args.baseline else None, args.as_of)
+    result["pass"] = result.pop("pass_")
+    return result, 0 if result["pass"] else 1
+
+
+def main():
+    args = cli().parse_args()
+    try:
+        result, status = run(args)
+    except (ValueError, KeyError, AttributeError, TypeError, OSError, UnicodeError, SyntaxError,
+            DecimalException, OverflowError, RecursionError, sqlite3.Error) as error:
+        # User inputs can contain secrets or control sequences. Avoid echoing raw keys, source, or args.
+        safe = str(error) if type(error) is ValueError and type(error).__module__ == "builtins" else ""
+        # Only emit validation strings raised by the engine itself.
+        module = ""
+        traceback = error.__traceback__
+        while traceback is not None:
+            module = traceback.tb_frame.f_globals.get("__name__", "")
+            traceback = traceback.tb_next
+        detail = safe if module.startswith(("engine.", "runtime.")) else ""
+        print("frugal: invalid input or unavailable resource" + (f" ({detail})" if detail else ""), file=sys.stderr)
+        return 2
+    if result is not None:
+        print(as_json(result))
+    return status
+
+
+if __name__ == "__main__":
+    sys.exit(main())
