@@ -2,6 +2,8 @@
 
 **Make coding agents financially aware.**
 
+[Project website](https://orkunkinay.github.io/frugal/) · [Website preview and publishing guide](docs/website.md)
+
 Frugal is an open-source Agent Skill for financially aware software engineering. It helps an agent map code to billable resources, estimate what changes as traffic grows, test explicit financial limits, and reserve budget before expensive work runs. The analysis runs with Python's standard library and works offline.
 
 | | What you get |
