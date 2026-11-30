@@ -70,6 +70,11 @@ def _simulate(document, profiles, as_of, sensitivity):
         if item["evidence"] not in EVIDENCE or not item["source"]:
             raise ValueError("each variable requires evidence and a source")
         values[key] = None if item["value"] is None else number(item["value"])
+    if not document["scope"] or not document["accounts"]:
+        raise ValueError("a workload requires a scope and at least one billing account")
+    required = document.get("required_meters", {})
+    if not isinstance(required, dict) or any(not isinstance(unit, str) or not unit for unit in required.values()):
+        raise ValueError("required meters must map meter IDs to units")
     terms = []
     for term in document["terms"]:
         if not isinstance(term["unit"], str) or not term["unit"] or not term["source"]:
@@ -94,11 +99,16 @@ def _simulate(document, profiles, as_of, sensitivity):
                 raise ValueError("model terms for the same meter must use the same unit")
             value = None if any(item is None for _, item in parts) else sum((item for _, item in parts), ZERO)
             usage[key] = dict(unit=units.pop(), value=value)
+        for key, unit in required.items():
+            if key not in usage:
+                usage[key] = dict(unit=unit, value=None)
+            elif usage[key]["unit"] != unit:
+                raise ValueError("required meter unit differs from modeled unit")
         for key, calculate in metrics.items():
             if key in usage or key == "cost" or not extra[key]["unit"]:
                 raise ValueError("invalid or duplicate derived metric")
             usage[key] = dict(unit=extra[key]["unit"], value=calculate(environment))
-        bill = quote(profiles, document["accounts"], {key: usage[key] for key in collected},
+        bill = quote(profiles, document["accounts"], {key: usage[key] for key in collected.keys() | required.keys()},
                      document["currency"], as_of)
         coverage = document.get("coverage", "partial")
         if coverage not in {"complete", "partial"}:
@@ -136,4 +146,6 @@ def _simulate(document, profiles, as_of, sensitivity):
                                 cost_delta=None if a is None or b is None else b - a))
         effects.sort(key=lambda item: (item["cost_delta"] is None,
                                        -abs(item["cost_delta"] or ZERO), item["variable"]))
-    return dict(version=1, scenarios=output, variables=variables, sensitivity=effects)
+    reported_variables = {name: {key: item[key] for key in ("value", "evidence", "source", "sensitivity")
+                                 if key in item} for name, item in variables.items()}
+    return dict(version=1, scenarios=output, variables=reported_variables, sensitivity=effects)

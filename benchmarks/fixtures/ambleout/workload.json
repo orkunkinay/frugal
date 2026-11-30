@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "scope": "ambleout-listing-subset",
+  "workload": "illustrative-monthly-listings",
+  "currency": "USD",
+  "coverage": "partial",
+  "accounts": {"web": "vercel-hobby", "db": "supabase-pro"},
+  "required_meters": {"web/origin_gb": "GB", "web/invocations": "count", "db/egress_gb": "GB"},
+  "variables": {
+    "listing_requests": {"value": 600000, "evidence": "assumed", "source": "Illustrative monthly envelope; distinct from Vercel observation window", "sensitivity": [300000, 6000000]},
+    "render_fraction": {"value": 1, "evidence": "inferred", "source": "Historical listing source and cache behavior", "sensitivity": ["0.05", 1]},
+    "origin_per_render": {"value": 32500, "evidence": "measured", "source": "Rounded live Vercel listing outbound bytes divided by function invocations"},
+    "origin_per_regen": {"value": 32500, "evidence": "assumed", "source": "Illustrative upper proxy for regeneration; verify metered path"},
+    "db_per_render": {"value": 25000, "evidence": "assumed", "source": "Illustrative row size from the prior Ambleout model; verify against Supabase"},
+    "regenerations": {"value": 0, "evidence": "assumed", "source": "Scenario-specific regeneration count"}
+  },
+  "terms": [
+    {"meter": "web/origin_gb", "unit": "GB", "expression": "(listing_requests * render_fraction * origin_per_render + regenerations * origin_per_regen) / 1000000000", "source": "Canonical listing and dynamic filter paths"},
+    {"meter": "web/invocations", "unit": "count", "expression": "listing_requests * render_fraction + regenerations", "source": "Listing renders and refresh"},
+    {"meter": "db/egress_gb", "unit": "GB", "expression": "(listing_requests * render_fraction + regenerations) * db_per_render / 1000000000", "source": "Uncached listing query responses"}
+  ],
+  "scenarios": {
+    "static_first": {"render_fraction": "0.10", "regenerations": 3000},
+    "static_first_10x": {"listing_requests": 6000000, "render_fraction": "0.10", "regenerations": 3000}
+  }
+}

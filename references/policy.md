@@ -1,0 +1,20 @@
+# Financial regression policy
+
+Frugal uses versioned JSON (`frugal.json`) to avoid an additional parser. See the [example policy](../examples/frugal.json). A policy contains `version: 1`, `scope`, optional `workload`, and `constraints`. Each rule contains `id`, `metric`, `unit`, `op`, and `limit`. Use monetary code `USD`, `GBP`, etc. as the unit for the special metric `cost`.
+
+- `max` and `min` enforce absolute bounds. `reserve` on a maximum reduces its available headroom.
+- `max_growth_percent` and `max_increase` require a comparable baseline and workload ID. Use absolute growth for a meaningful increase from zero.
+- `per` with {metric, unit} defines a per-session, per-operation or per-byte threshold. A missing or zero denominator fails the check.
+- `exceptions` keyed by rule ID can allow a bounded violation with `bound`, `reason`, `approval` (a review-record reference), and inclusive `expires` date. Exceptions cannot replace missing evidence. Configure your repository to require a human reviewer for exceptions.
+
+A version 1 measured snapshot has `scope`, `workload`, `source`, `usage` (keys map to {unit, value}), and optional `coverage` and `cost` ({currency, value}). Use `coverage: "complete"` for an invoice covering the entire declared scope. Generated Vercel Observability snapshots use partial coverage. A projected check takes a workload file and uses the named scenario. Both candidate and baseline must use the same evidence kind, scope and workload. Keep test seeds, traffic mix, geography, cache warm state, window length and allowed implementation changes comparable. A shared workload identifier is a caller assertion.
+
+```sh
+python3 scripts/frugal.py scan . --base origin/main
+python3 scripts/frugal.py check frugal.json candidate.json --kind measured --baseline baseline.json
+python3 scripts/frugal.py check frugal.json model.json --kind projected --scenario worst
+```
+
+Exit codes are 0 for pass, 1 for policy failure or required unknown data, and 2 for invalid input. Scan findings do not fail builds. Use static diff analysis to focus measurements and inspect changes excluded by scope. Increase coverage with a k6, Playwright or application integration replay that emits bounded counters to a snapshot. Keep policy results in CI logs or a restricted artifact. Reconcile observed charges with provider billing separately. [k6 thresholds](https://grafana.com/docs/k6/latest/using-k6/thresholds/)
+
+For an optional deployment gate, add the measured and projected commands in a job before the deploy job. Make deployment depend on that job or require its status check. Pin the trusted Frugal version, protect the runner, baseline and policy with review, and keep production credentials away from untrusted pull requests. [Frugal CI example](../.github/workflows/test.yml)

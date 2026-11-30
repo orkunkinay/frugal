@@ -3,7 +3,6 @@ from decimal import Decimal
 from pathlib import Path
 import subprocess
 import sys
-from tempfile import TemporaryDirectory
 import unittest
 
 from engine.cost import meter_charge, prices, quote
@@ -55,6 +54,13 @@ class CostTests(unittest.TestCase):
         self.assertEqual(result["scenarios"]["best"]["pricing"]["modeled_total"], 5)
         self.assertEqual(result["scenarios"]["tenfold"]["usage"]["edge/requests"]["value"], 150_000_000)
         self.assertGreater(result["sensitivity"][0]["cost_delta"], 0)
+
+    def test_missing_required_meter_blocks_total(self):
+        model = load(EXAMPLES / "workload.json")
+        model["terms"].pop()
+        result = simulate(model, PROFILES, AS_OF)["scenarios"]["expected"]
+        self.assertEqual(result["pricing"]["unknown"], ["edge/cpu_ms"])
+        self.assertIsNone(result["pricing"]["modeled_total"])
 
     def test_disallows_non_arithmetic_and_retains_missing_assumptions(self):
         model = load(EXAMPLES / "workload.json")
@@ -119,10 +125,12 @@ class MeasurementsAndPolicy(unittest.TestCase):
         self.assertTrue(result["meters"]["edge/requests"]["upward_anomaly"])
         self.assertEqual(result["meters"]["edge/requests"]["remaining"], 7_000_000)
         self.assertIsNone(result["budget"]["days_to_limit"]["expected"])
+        self.assertEqual(result["budget"]["status"]["expected"], "beyond_cycle")
         self.assertGreater(result["budget"]["days_to_limit"]["high"], 0)
         data["points"][-1]["usage"]["edge/cpu_ms"]["value"] = None
         result = forecast(data, PROFILES, AS_OF)
         self.assertIsNone(result["pricing"]["high"]["modeled_total"])
+        self.assertEqual(result["budget"]["status"]["high"], "unknown")
 
     def test_frontier(self):
         result = frontier(load(EXAMPLES / "frontier.json"))

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "scope": "local-serving-replay",
+  "constraints": [
+    {"id": "transfer-per-request", "metric": "origin", "unit": "bytes", "per": {"metric": "requests", "unit": "count"}, "op": "max", "limit": 1500},
+    {"id": "origin-invocations", "metric": "invocations", "unit": "count", "op": "max", "limit": 70},
+    {"id": "cache-effectiveness", "metric": "cache", "unit": "ratio", "op": "min", "limit": "0.8"}
+  ]
+}

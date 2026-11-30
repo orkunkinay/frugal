@@ -36,7 +36,7 @@ def measurement(value):
 
 def forecast(series, profiles=None, as_of=None):
     with localcontext() as context:
-        context.prec = 36
+        context.prec = 64
         return _forecast(versioned(series), profiles, as_of)
 
 
@@ -105,8 +105,8 @@ def _forecast(series, profiles, as_of):
     budget = None
     if profiles is not None and "accounts" in series:
         keys = series["billable_meters"]
-        if not keys or len(keys) != len(set(keys)):
-            raise ValueError("expected unique billable meters")
+        if not isinstance(keys, dict) or not keys:
+            raise ValueError("expected billable meters mapped to units")
         for label, usage in projected.items():
             meters = {key: usage.get(key, {"value": None, "unit": unit}) for key, unit in keys.items()}
             if any(meters[key]["unit"] != unit for key, unit in keys.items()):
@@ -114,11 +114,14 @@ def _forecast(series, profiles, as_of):
             bills[label] = quote(profiles, series["accounts"], meters, series["currency"], as_of)
         if "budget" in series:
             cap = number(series["budget"])
-            budget = {"limit": cap, "days_to_limit": {}}
+            budget = {"limit": cap, "days_to_limit": {}, "status": {}}
             for label, bill in bills.items():
                 result = None
+                status = "unknown"
                 if bill["modeled_total"] is not None and not bill["stale"] and series.get("coverage") == "complete":
+                    status = "beyond_cycle"
                     if bill["modeled_total"] >= cap:
+                        status = "reaches_limit"
                         lo, hi = 0, (end - cutoff).days
                         while lo < hi:
                             middle = (lo + hi) // 2
@@ -134,6 +137,7 @@ def _forecast(series, profiles, as_of):
                                 lo = middle + 1
                         result = lo
                 budget["days_to_limit"][label] = result
+                budget["status"][label] = status
     return dict(version=1, kind="projected", scope=series["scope"], source=series["source"],
                 cycle=dict(start=start, end=end, complete_through=cutoff,
                            unreported_days=max(0, (calendar_date(as_of) - cutoff).days) if as_of else None),

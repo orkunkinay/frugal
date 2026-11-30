@@ -13,6 +13,8 @@ Reviewed 2026-11-30. The first release tests whether explicit resource models pl
 | Feedback control can become unstable with delayed measurements and saturation. Multiobjective optimization exposes nondominated designs. [Åström and Murray](https://fbsbook.org/) · [Boyd and Vandenberghe](https://web.stanford.edu/~boyd/cvxbook/) | Use simple cycle pacing and a conservative usage forecast. Compute a Pareto frontier from explicitly chosen metrics and constraints. Avoid provider-lag-driven feedback loops and optimization over invented utility scores. |
 | k6 evaluates numeric thresholds and can exit nonzero in CI. [k6 thresholds](https://grafana.com/docs/k6/latest/using-k6/thresholds/) | Normalize load-test counters into Frugal snapshots. Reuse application-specific load generation and functional assertions. Gate on resource and cost limits separately. |
 
+Agent development and deployed application usage can draw from the same provider credits. Replit documents this explicitly for AI work, published apps, databases and storage. Record development spend separately from ongoing serving demand in architecture comparisons, and reconcile shared credits once. [Replit billing](https://docs.replit.com/billing/ai-billing)
+
 ## Existing skills and distribution
 
 [Agent Skills](https://agentskills.io/specification) supports loading metadata, instructions, and resources progressively. [Codex](https://developers.openai.com/codex/skills/), [Claude Code](https://code.claude.com/docs/en/skills), and the [Skills CLI](https://github.com/vercel-labs/skills) document interoperable installation. Activation is best effort. Gates run independently.
@@ -22,3 +24,5 @@ There is already a similarly scoped [yuanboP/frugal](https://github.com/yuanboP/
 ## Acceptance criteria
 
 An unconfigured scan should identify credible infrastructure signals without credentials. The same model and date must produce the same invoice math. A budget gate must fail closed when required evidence is missing. Concurrent reservations must not overshoot their configured envelope when all admitted work stays within its estimates and uses the same store. Benchmarks must separate synthetic workloads, replayed measurements, and production observations.
+
+Repository description for release: **An open-source agent skill for building financially efficient software. Predict costs, prevent financial regressions and enforce infrastructure budgets.**

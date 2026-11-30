@@ -1,0 +1,43 @@
+# Workloads, pricing, and forecasts
+
+## Model a path
+
+Express billable resource demand as a product of activity, multiplicity, and unit consumption. An input might be a local measured average, a source-derived relationship, or an explicit scenario assumption. Examples:
+
+- Polling origin requests = sessions × active seconds per session ÷ polling interval × cache miss fraction.
+- DB egress = endpoint requests × queries per request × rows per query × bytes per row ÷ 1,000,000,000.
+- AI usage = attempts × input or output tokens per attempt. Track model, tool calls, caching and cancellation separately.
+- Scheduled job usage = firing count × expected attempts × measured units per attempt. Check overlap, batch sizes and queues.
+
+Use [the workload example](../examples/workload.json) as a template. Version 1 fields:
+
+| Field | Meaning |
+| --- | --- |
+| `scope`, `workload` | Billing or analysis boundary and stable comparable workload ID. |
+| `currency`, `accounts` | One uppercase currency and map of account alias to pricing profile. Aggregate all workloads that share allowances into the same alias. Repeated profiles are legitimate for independently billed accounts. |
+| `coverage` | Defaults to `partial`. Use `complete` only after enumerating every charge in the declared boundary, including fixed fees, shared usage, and required meters. |
+| `variables` | Map of variable name to `value`, `evidence` (`measured`, `inferred`, `assumed`), and `source`. Optional `sensitivity` contains two endpoints. A required unavailable input is `null`. |
+| `required_meters` | Optional map of expected billable meters to units. An omitted model term for one of these meters produces unknown usage and cost. |
+| `terms` | Entries with `meter` (`account/meter`), `unit`, `expression`, and `source` (use a path and line or a measurement reference). Terms with the same meter add before pricing. |
+| `metrics` | Optional unpriced policy metrics, each with an expression and unit. Useful for sessions, hit fraction, and end-to-end counters. |
+| `scenarios` | Map of scenario name to replacements for variable values. The original input is `expected`. Values can jointly change with growth and burst scenarios. |
+
+Expressions support declared variables, decimal constants, parentheses, and `+ - * /`. Use fractions from 0 to 1 and nonnegative usage. Missing operands propagate to the output. Negative counts, division by zero, and unit conflicts are errors. The expressions are arithmetic only. Author-provided units and workload equations need validation against measurements. A sensitivity sweep varies one input at a time and shows endpoint deltas. Pair correlated changes in labeled scenarios and publish the assumptions.
+
+## Price the usage
+
+Each version 1 price book maps `profiles` to complete definitions. A rate declares `unit`, optional `included`, and marginal `tiers`. Each tier has a cumulative excess-unit boundary `up_to` (`null` for unlimited), a `price`, and an optional unit denominator `per`. With an allowance and no tiers, beyond-allowance pricing is unknown. A free rate uses an explicit zero-priced unlimited tier. An omitted meter or charge is unknown when requested. An omitted fixed fee is unknown, while an explicit 0 is allowed.
+
+Each profile records `currency`, `fixed`, `retrieved`, `sources`, and optional `valid_days`. `credit` offsets only charges on meters flagged `credit_eligible`. Supabase compute credit and Vercel multi-seat or flat-rate agreements may need custom profiles. Regional variants must reflect where each meter is billed. For mixed-region shared credits, define distinct regional meter names in one profile instead of cloning the account. Where usage or pricing is absent, Frugal emits the priced subtotal and unknown charge names. A modeled total covers the declared meters and is still partial if the declared inventory is partial. It can differ from invoice totals due to tax, rounding, discounts, region, billing boundaries, and omitted products.
+
+## Billing-cycle forecast
+
+Use [the series example](../examples/series.json). Version 1 has `scope`, reviewed `source`, start and exclusive end dates, and increasing `points` with exclusive `through` dates and cumulative `usage` maps. Include only fully reported counters. Isolate one billing cycle and one consistent scope. The cut-off is the latest complete snapshot. A meter absent at that point remains unknown.
+
+Expected usage uses the median of up to seven recent interval rates. The low and high envelope includes the observed rates and cycle-to-date average. These are scenarios, with no statistical coverage guarantee. The upward anomaly checks the latest rate against recent comparable intervals using a median absolute deviation threshold. With fewer than four matching historical intervals the anomaly is unknown. A rate jump identifies a window for investigation. Use route, cache, caller, release, and environment dimensions to attribute it.
+
+Supply `limits` by metric for days to exhaustion and remaining usage. For a modeled budget, supply `accounts`, `billable_meters` (meter to unit), `currency`, `coverage`, and `budget`. A complete, priced, current catalog allows an integer-day search for the first projected crossing. The budget status distinguishes a threshold beyond the cycle from an unknown estimate.
+
+## Compare architectures
+
+Measure total system effects at constant workload and product requirements. Use `frontier` with [an alternatives file](../examples/frontier.json) to apply hard constraints first and list all nondominated remaining choices. Include migration cost, ongoing ops and freshness alongside spend and latency. Evaluate static serving, client filtering, precomputed publication, bounded cache, event-driven refresh, and rate-aware background scheduling when applicable. Check correctness, access control, accessibility, SEO, cold cache behavior and outage recovery before adopting a design.

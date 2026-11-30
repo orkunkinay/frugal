@@ -120,14 +120,9 @@ def replay_snapshot(workload, row):
     })
 
 
-def ambleout():
+def ambleout(profiles):
     artifact = load(FIXTURES / "ambleout" / "replay.json")
-    policy = dict(version=1, scope="local-serving-replay", constraints=[
-        dict(id="transfer-per-request", metric="origin", unit="bytes",
-             per={"metric": "requests", "unit": "count"}, op="max", limit=1500),
-        dict(id="origin-invocations", metric="invocations", unit="count", op="max", limit=70),
-        dict(id="cache-effectiveness", metric="cache", unit="ratio", op="min", limit="0.8"),
-    ])
+    policy = load(FIXTURES / "ambleout" / "frugal.json")
     results = {}
     for workload, row in artifact["variants"]["baseline"].items():
         before = replay_snapshot(workload, row)
@@ -142,13 +137,16 @@ def ambleout():
             "after_policy": pass_result["pass_"],
             "equal_request_count": before["usage"]["requests"] == after["usage"]["requests"],
         }
-    return dict(replay=results, live_baseline=vercel_snapshot(load(FIXTURES / "ambleout" / "vercel.json")))
+    model = simulate(load(FIXTURES / "ambleout" / "workload.json"), profiles, AS_OF)
+    forecasts = {name: scenario["usage"] for name, scenario in model["scenarios"].items()}
+    return dict(replay=results, modeled_listing_usage=forecasts,
+                live_baseline=vercel_snapshot(load(FIXTURES / "ambleout" / "vercel.json")))
 
 
 def main():
     profiles = prices(load(ROOT / "pricing" / "catalog.json"))
     output = dict(detection=detector(), simulation=simulation(profiles), runtime=guard_bench(),
-                  ambleout=ambleout(), agent_trials=dict(A="unrun", B="unrun", C="unrun"))
+                  ambleout=ambleout(profiles), agent_trials=dict(A="unrun", B="unrun", C="unrun"))
     print(as_json(output))
 
 

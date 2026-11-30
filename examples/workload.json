@@ -5,6 +5,7 @@
   "coverage": "complete",
   "currency": "USD",
   "accounts": {"edge": "cloudflare-workers-paid"},
+  "required_meters": {"edge/requests": "count", "edge/cpu_ms": "ms"},
   "variables": {
     "sessions": {"value": 1000000, "evidence": "assumed", "source": "Example traffic envelope", "sensitivity": [500000, 2000000]},
     "requests_per_session": {"value": 15, "evidence": "assumed", "source": "Example route mix", "sensitivity": [10, 20]},

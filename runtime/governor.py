@@ -41,6 +41,9 @@ def names(mapping):
 
 
 def validate(config):
+    keys = {"version", "start", "end", "budget", "reserve", "burst", "external", "operations"}
+    if not isinstance(config, dict) or set(config) - keys:
+        raise ValueError("unexpected governor configuration keys")
     if type(config.get("version")) is not int or config["version"] != 1:
         raise ValueError("expected governor config version 1")
     start, end = unsigned_int(config["start"]), unsigned_int(config["end"])
@@ -64,6 +67,8 @@ def validate(config):
         if not 1 <= len(choices) <= 8:
             raise ValueError("expected 1–8 ordered alternatives")
         for rule in choices.values():
+            if not isinstance(rule, dict) or set(rule) - {"cost", "priority", "max_in_flight"}:
+                raise ValueError("unexpected operation configuration keys")
             vector(rule["cost"], budget)
             if rule["priority"] not in {"optional", "essential"}:
                 raise ValueError("invalid operation priority")
@@ -82,7 +87,7 @@ def compact(value):
 
 
 class Governor:
-    def __init__(self, db=None, config=None, *, connect=None, clock=None, timeout=2.0):
+    def __init__(self, db=None, config=None, *, connect=None, clock=None, timeout=2.0, initialize=True):
         if (db is None) == (connect is None) or str(db) == ":memory:":
             raise ValueError("choose a persistent SQLite path or a PostgreSQL connection factory")
         config = CONFIG if config is None else config
@@ -100,14 +105,15 @@ class Governor:
         self.dims = self.config["budget"]
         zeros = dict.fromkeys(self.dims, 0)
         with self.transaction() as execute:
-            execute("""CREATE TABLE IF NOT EXISTS frugal_cycles (
-                start BIGINT PRIMARY KEY, cycle_end BIGINT NOT NULL, policy TEXT NOT NULL,
-                total TEXT NOT NULL, external TEXT NOT NULL, frozen INTEGER NOT NULL)""")
-            execute("""CREATE TABLE IF NOT EXISTS frugal_admissions (
-                key TEXT PRIMARY KEY, cycle BIGINT NOT NULL, operation TEXT NOT NULL,
-                action TEXT NOT NULL, token TEXT NOT NULL UNIQUE, reserved TEXT NOT NULL, actual TEXT)""")
-            execute("""CREATE INDEX IF NOT EXISTS frugal_in_flight
-                ON frugal_admissions(cycle, operation, action) WHERE actual IS NULL""")
+            if initialize:
+                execute("""CREATE TABLE IF NOT EXISTS frugal_cycles (
+                    start BIGINT PRIMARY KEY, cycle_end BIGINT NOT NULL, policy TEXT NOT NULL,
+                    total TEXT NOT NULL, external TEXT NOT NULL, frozen INTEGER NOT NULL)""")
+                execute("""CREATE TABLE IF NOT EXISTS frugal_admissions (
+                    key TEXT PRIMARY KEY, cycle BIGINT NOT NULL, operation TEXT NOT NULL,
+                    action TEXT NOT NULL, token TEXT NOT NULL UNIQUE, reserved TEXT NOT NULL, actual TEXT)""")
+                execute("""CREATE INDEX IF NOT EXISTS frugal_in_flight
+                    ON frugal_admissions(cycle, operation, action) WHERE actual IS NULL""")
             policy = digest(compact(self.config))
             row = execute("SELECT policy FROM frugal_cycles WHERE start = ?", (self.start,)).fetchone()
             if row and row[0] != policy:
@@ -209,6 +215,8 @@ class Governor:
 
     def settle(self, receipt, actual):
         """Settle once. Overshooting any reservation freezes further admissions."""
+        if not isinstance(receipt, str) or not re.fullmatch(r"[0-9a-f]{64}", receipt):
+            raise ValueError("invalid reservation receipt")
         usage = vector(actual, self.dims)
         with self.transaction() as execute:
             row = execute("SELECT reserved, actual FROM frugal_admissions WHERE cycle = ? AND token = ?",

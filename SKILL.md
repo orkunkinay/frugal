@@ -2,14 +2,13 @@
 name: frugal
 description: Audit and forecast software infrastructure costs, compare architectures, prevent financial regressions, and add application budget guardrails. Use for unexpected cloud bills or changes that materially affect billable requests, database or network transfer, caching, rendering, background work, AI calls, or deployment.
 license: MIT
-compatibility: Runs locally with Python 3.11 or newer. Git is optional and required for diff analysis.
 metadata:
   version: "0.1.0"
 ---
 
 # Frugal
 
-Make coding agents financially aware. Treat infrastructure budgets as engineering constraints.
+Make coding agents financially aware. Treat infrastructure budgets as engineering constraints. The local scripts need Python 3.11+ and Git for diff analysis.
 
 For a small change, identify any meter affected and whether volume, fan-out, payload size, or execution duration changes. Reuse existing measurements and stop when there is no material cost change. For an audit or a material change, use the following workflow.
 

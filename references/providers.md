@@ -1,0 +1,32 @@
+# Providers and evidence collection
+
+Repository discovery reports configurations, SDK dependencies and imports, and selected environment variable references. A Vercel link is detected by file presence without reading metadata. A generic Postgres driver cannot identify its host. A configured service might be development-only. Confirm deployment, plan, account, regional scope, billing cycle, and meter definitions separately.
+
+| Provider | Catalog coverage | Read-only evidence |
+| --- | --- | --- |
+| Vercel | Hobby allowances for origin, CDN, function invocations, CPU, and memory. Pro single-seat example for selected `iad1` meters and usage credit. | Billing Usage for plan totals and allowances. CLI `usage --json` or newer `billing usage --json`. Use `metrics` and project/production filters for attribution. [Usage](https://vercel.com/docs/cli/usage) · [Observability](https://vercel.com/docs/observability) |
+| Supabase | Free and Pro cached/uncached egress; Pro subscription fee. Compute, compute credits and add-ons need overrides. | Settings → Usage for org totals and project breakdowns. Use official read-only metrics available to your role. Treat computed SQL row sizes as local proxies. Separate PostgREST, pooler, and storage counters from invoiced buckets. [Egress](https://supabase.com/docs/guides/platform/manage-your-usage/egress) · [API](https://supabase.com/docs/reference/api/introduction) |
+| Cloudflare | Workers Paid Standard requests, CPU, and D1 read/write rows. Storage, logs, queues and R2 require overrides. Free Workers daily limits are outside the monthly catalog. | Dashboard billing for invoiced usage. Use scoped API tokens for GraphQL analytics and confirm whether counters are sampled or estimated. CPU percentiles cannot be summed into total CPU. [Analytics API](https://developers.cloudflare.com/analytics/graphql-api/) |
+| Other integrations | Discovery signals for selected AI APIs, external auth, storage, jobs, caches and Postgres. | Import a normalized measurement or model with a custom profile. |
+
+## Vercel collection
+
+Use an existing authenticated CLI with read permission. Verify the linked project and use explicit timestamps for incident comparisons. Use `vercel metrics schema <metric>` to check required aggregation and dimensions. Example of an ungrouped export:
+
+```sh
+vercel metrics vercel.function_invocation.fot_out_bytes -a sum \
+  --prod --since 7d --json --non-interactive > origin.json
+```
+
+Use grouped queries separately to identify attributed routes and cache classes. Top-N groups do not replace ungrouped totals. Outbound function transfer excludes other products, and may differ from billed Fast Origin Transfer. Edge requests from Observability can differ from invoiced edge requests. Avoid mixing cycle totals with partial windows.
+
+Prepare a version 1 envelope with `scope`, a reviewed `source`, `account`, optional `workload`, and `exports`. Put each ungrouped CLI JSON object under its matching key `origin_gb`, `invocations`, `cpu_h`, or `edge_requests`. Retain only the numeric `summary` field from each export before committing or sharing. Empty summaries yield unknown. Run `python3 scripts/frugal.py import-vercel envelope.json`. See the [sanitized Ambleout input](../benchmarks/fixtures/ambleout/vercel.json). An explicitly scoped read-only dashboard may be used to capture the same counters if a CLI is unavailable.
+
+For other exports, normalize one `usage` map as documented in [policy](policy.md). Write separate cumulative snapshots in [forecast format](model.md#billing-cycle-forecast) for complete-day projections. No provider authentication is needed for diagnosis from static code, model scenarios, tests, or offline exports.
+
+## Add or update a provider
+
+1. Add config or SDK signals in `engine/providers.py` and a positive and negative fixture. Keep the detector evidentiary.
+2. Add a sourced profile in `pricing/catalog.json` with explicit units, rate denominators, eligibility, retrieval date and freshness. Use a separate profile for a materially different plan or region. Verify caps, marginal tier boundaries, and the accounting level before naming meters. Increment the catalog revision and test known official examples.
+3. Normalize supported numeric counters from an export. Reject ambiguous groupings, unknown unit conversions, and missing values. Include a fixture that exercises the real response schema without identifiers, request URLs, headers or secrets.
+4. Document known gaps. For custom or negotiated prices, use `--pricing` with the complete profile under its key. Check rates against your contract. Quote values in one declared currency with any FX conversion performed and dated outside Frugal.

@@ -31,6 +31,50 @@
       "version": 1,
       "workload": null
     },
+    "modeled_listing_usage": {
+      "expected": {
+        "db/egress_gb": {
+          "unit": "GB",
+          "value": "15"
+        },
+        "web/invocations": {
+          "unit": "count",
+          "value": "600000"
+        },
+        "web/origin_gb": {
+          "unit": "GB",
+          "value": "19.5"
+        }
+      },
+      "static_first": {
+        "db/egress_gb": {
+          "unit": "GB",
+          "value": "1.575"
+        },
+        "web/invocations": {
+          "unit": "count",
+          "value": "63000.00"
+        },
+        "web/origin_gb": {
+          "unit": "GB",
+          "value": "2.0475"
+        }
+      },
+      "static_first_10x": {
+        "db/egress_gb": {
+          "unit": "GB",
+          "value": "15.075"
+        },
+        "web/invocations": {
+          "unit": "count",
+          "value": "603000.00"
+        },
+        "web/origin_gb": {
+          "unit": "GB",
+          "value": "19.5975"
+        }
+      }
+    },
     "replay": {
       "crawler that ignores robots.txt": {
         "after": {
@@ -121,14 +165,14 @@
         "tp": 3
       }
     },
-    "median_scan_us": 559.0
+    "median_scan_us": 456.0
   },
   "runtime": {
     "admitted": 100,
     "attempt_count": 250,
     "configured_units": 1000,
     "deferred": 150,
-    "median_batch_us": 184768,
+    "median_batch_us": 438203,
     "overshoot_units": 0,
     "repetitions": 3,
     "workers": 12
