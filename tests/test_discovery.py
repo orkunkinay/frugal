@@ -1,0 +1,64 @@
+import json
+from pathlib import Path
+import subprocess
+from tempfile import TemporaryDirectory
+import unittest
+
+from engine.discovery import scan
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class DiscoveryTests(unittest.TestCase):
+    def test_graph_and_fixture_catalogue(self):
+        data = scan(ROOT / "benchmarks/fixtures/node")
+        self.assertEqual(set(data["providers"]), {"vercel", "supabase", "ai-api"})
+        self.assertEqual({item["rule"] for item in data["findings"]},
+                         {"dynamic-page", "wildcard-select", "network-timer", "unbounded-loop",
+                          "provider-call", "image-transform"})
+        self.assertIn({"source": "file:app/catalog/page.tsx", "target": "file:queries.ts",
+                       "relationship": "imports"}, data["graph"]["edges"])
+        self.assertIn({"source": "service:vercel", "target": "meter:vercel/origin_gb",
+                       "relationship": "possible-meter"}, data["graph"]["edges"])
+
+    def test_scan_does_not_follow_symlinks_or_emit_literals(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            other = root / ".hidden"
+            other.mkdir()
+            (other / "external.js").write_text("setInterval(() => fetch('x'),1)")
+            (root / "outside.js").symlink_to(other / "external.js")
+            (root / ".env").write_text("DIFFERENT_SECRET")
+            (root / "read.ts").write_text("setInterval(() => fetch('KNOWN_SECRET'),1000)")
+            (root / ".vercel").mkdir()
+            (root / ".vercel/project.json").write_text('{"token":"LINK_SECRET"}')
+            data = scan(root)
+        self.assertEqual(len(data["findings"]), 1)
+        self.assertEqual(set(data["providers"]), {"vercel"})
+        self.assertNotIn("SECRET", json.dumps(data))
+
+    def test_diff_includes_worktree_and_untracked_and_scopes_subdirectory(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+
+            def git(*args):
+                subprocess.run(["git", *args], cwd=temp, check=True,
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+            git("init")
+            sub = root / "package"
+            sub.mkdir()
+            (sub / "keep.js").write_text("setInterval(() => fetch('x'),1)")
+            (sub / "update.js").write_text("returnValue()")
+            git("add", ".")
+            git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid", "commit", "-m", "init")
+            (sub / "update.js").write_text("setInterval(() => fetch('x'),1)")
+            (sub / "new.js").write_text("setInterval(() => fetch('x'),1)")
+            (root / "outside.js").write_text("setInterval(() => fetch('x'),1)")
+            data = scan(sub, "HEAD")
+            self.assertEqual(data["changed_paths"], ["new.js", "update.js"])
+            self.assertEqual({row["path"] for row in data["findings"]}, {"new.js", "update.js"})
+
+
+if __name__ == "__main__":
+    unittest.main()

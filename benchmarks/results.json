@@ -1,0 +1,158 @@
+{
+  "agent_trials": {
+    "A": "unrun",
+    "B": "unrun",
+    "C": "unrun"
+  },
+  "ambleout": {
+    "live_baseline": {
+      "coverage": "partial",
+      "kind": "measured",
+      "scope": "ambleout-production-observability-window",
+      "source": "Vercel production Observability, 2026-11-24T00:00:00Z to 2026-11-30T14:00:00Z",
+      "usage": {
+        "web/cpu_h": {
+          "unit": "h",
+          "value": "3.572007144651541667"
+        },
+        "web/edge_requests": {
+          "unit": "count",
+          "value": "611997.000000000000000000"
+        },
+        "web/invocations": {
+          "unit": "count",
+          "value": "586959.000000000000000000"
+        },
+        "web/origin_gb": {
+          "unit": "GB",
+          "value": "19.558086731000000000"
+        }
+      },
+      "version": 1,
+      "workload": null
+    },
+    "replay": {
+      "crawler that ignores robots.txt": {
+        "after": {
+          "cdnHits": 1498,
+          "fotBytes": 16504,
+          "invocations": 2,
+          "requests": 1500
+        },
+        "after_policy": true,
+        "before": {
+          "cdnHits": 339,
+          "fotBytes": 23998050,
+          "invocations": 1161,
+          "requests": 1500
+        },
+        "before_policy": false,
+        "equal_request_count": true
+      },
+      "crawler that ignores robots.txt, repeat visit": {
+        "after": {
+          "cdnHits": 1498,
+          "fotBytes": 16504,
+          "invocations": 2,
+          "requests": 1500
+        },
+        "after_policy": true,
+        "before": {
+          "cdnHits": 339,
+          "fotBytes": 23995692,
+          "invocations": 1161,
+          "requests": 1500
+        },
+        "before_policy": false,
+        "equal_request_count": true
+      },
+      "crawler that obeys robots.txt": {
+        "after": {
+          "cdnHits": 1174,
+          "fotBytes": 521586,
+          "invocations": 35,
+          "requests": 1209
+        },
+        "after_policy": true,
+        "before": {
+          "cdnHits": 364,
+          "fotBytes": 22769600,
+          "invocations": 1136,
+          "requests": 1500
+        },
+        "before_policy": false,
+        "equal_request_count": false
+      },
+      "human visitors (40 sessions)": {
+        "after": {
+          "cdnHits": 552,
+          "fotBytes": 631950,
+          "invocations": 9,
+          "requests": 561
+        },
+        "after_policy": true,
+        "before": {
+          "cdnHits": 81,
+          "fotBytes": 28699841,
+          "invocations": 480,
+          "requests": 561
+        },
+        "before_policy": false,
+        "equal_request_count": true
+      }
+    }
+  },
+  "detection": {
+    "by_fixture": {
+      "node": {
+        "false_negatives": [],
+        "false_positives": [],
+        "files": 7,
+        "fn": 0,
+        "fp": 0,
+        "tp": 6
+      },
+      "unfamiliar": {
+        "false_negatives": [],
+        "false_positives": [],
+        "files": 5,
+        "fn": 0,
+        "fp": 0,
+        "tp": 3
+      }
+    },
+    "median_scan_us": 559.0
+  },
+  "runtime": {
+    "admitted": 100,
+    "attempt_count": 250,
+    "configured_units": 1000,
+    "deferred": 150,
+    "median_batch_us": 184768,
+    "overshoot_units": 0,
+    "repetitions": 3,
+    "workers": 12
+  },
+  "simulation": {
+    "before": {
+      "bytes_out": 1056750,
+      "checksum": "18d607c22f755a73e9e5b890e5586b0d92a413ca125eda5216f407a8e9803976",
+      "invocations": 1000
+    },
+    "cached": {
+      "bytes_out": 42270,
+      "checksum": "18d607c22f755a73e9e5b890e5586b0d92a413ca125eda5216f407a8e9803976",
+      "invocations": 40
+    },
+    "cold": {
+      "bytes_out": 1057890,
+      "checksum": "8bea6f6fb3cd988df12b5a4dee87029262e006611ba2311b2b78911aae860c46",
+      "invocations": 1000
+    },
+    "expected_bytes": "42270.00000000",
+    "expression": "requests * (1 - hit_fraction) * bytes_per_response / 1000000000",
+    "in_sample_absolute_percent_error": "0.00000000",
+    "reused_estimate_cold_percent_error": "96.00431046706179281399767462",
+    "stress_bytes": "1056750.00000000"
+  }
+}

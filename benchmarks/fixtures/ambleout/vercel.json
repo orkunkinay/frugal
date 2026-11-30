@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "source": "Vercel production Observability, 2026-11-24T00:00:00Z to 2026-11-30T14:00:00Z",
+  "scope": "ambleout-production-observability-window",
+  "account": "web",
+  "exports": {
+    "origin_gb": {"summary": [{"vercel_function_invocation_fot_out_bytes_sum": 19558086731}]},
+    "invocations": {"summary": [{"vercel_function_invocation_count_count": 586959}]},
+    "edge_requests": {"summary": [{"vercel_request_count_count": 611997}]},
+    "cpu_h": {"summary": [{"vercel_function_invocation_function_cpu_time_ms_sum": "12859225.72074555"}]}
+  }
+}

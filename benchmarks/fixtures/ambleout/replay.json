@@ -1,0 +1,59 @@
+{
+  "baseline_ref": "54e70795",
+  "artifact_commit": "b98c34b7",
+  "source": "Ambleout docs/cost/benchmarks/latest.json; local Next.js builds with simulated CDN",
+  "variants": {
+    "baseline": {
+      "crawler that obeys robots.txt": {
+        "requests": 1500,
+        "invocations": 1136,
+        "cdnHits": 364,
+        "fotBytes": 22769600
+      },
+      "crawler that ignores robots.txt": {
+        "requests": 1500,
+        "invocations": 1161,
+        "cdnHits": 339,
+        "fotBytes": 23998050
+      },
+      "crawler that ignores robots.txt, repeat visit": {
+        "requests": 1500,
+        "invocations": 1161,
+        "cdnHits": 339,
+        "fotBytes": 23995692
+      },
+      "human visitors (40 sessions)": {
+        "requests": 561,
+        "invocations": 480,
+        "cdnHits": 81,
+        "fotBytes": 28699841
+      }
+    },
+    "current": {
+      "crawler that obeys robots.txt": {
+        "requests": 1209,
+        "invocations": 35,
+        "cdnHits": 1174,
+        "fotBytes": 521586
+      },
+      "crawler that ignores robots.txt": {
+        "requests": 1500,
+        "invocations": 2,
+        "cdnHits": 1498,
+        "fotBytes": 16504
+      },
+      "crawler that ignores robots.txt, repeat visit": {
+        "requests": 1500,
+        "invocations": 2,
+        "cdnHits": 1498,
+        "fotBytes": 16504
+      },
+      "human visitors (40 sessions)": {
+        "requests": 561,
+        "invocations": 9,
+        "cdnHits": 552,
+        "fotBytes": 631950
+      }
+    }
+  }
+}
