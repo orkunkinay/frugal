@@ -1,0 +1,79 @@
+"""Strict structured inputs and exact decimal serialization."""
+
+from datetime import date
+from decimal import Decimal, InvalidOperation
+import json
+from pathlib import Path
+import re
+
+ZERO = Decimal(0)
+ONE = Decimal(1)
+MAX_INPUT = 2 * 1024 * 1024
+
+
+def load(path):
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("duplicate JSON key")
+            result[key] = value
+        return result
+
+    def reject_constant(_):
+        raise ValueError("non-finite JSON number")
+
+    with Path(path).open("rb") as stream:
+        content = stream.read(MAX_INPUT + 1)
+    if len(content) > MAX_INPUT:
+        raise ValueError("input exceeds 2 MiB")
+    return json.loads(content, parse_float=Decimal, parse_constant=reject_constant,
+                      object_pairs_hook=unique)
+
+
+def versioned(value):
+    if not isinstance(value, dict) or type(value.get("version")) is not int or value["version"] != 1:
+        raise ValueError("expected a JSON object with version 1")
+    return value
+
+
+def number(value, *, signed=False):
+    if isinstance(value, bool) or not isinstance(value, (int, str, Decimal)):
+        raise ValueError("expected a decimal number")
+    try:
+        amount = Decimal(value)
+    except InvalidOperation:
+        raise ValueError("invalid decimal number") from None
+    if (not amount.is_finite() or abs(amount) > Decimal("1e30") or
+            amount.as_tuple().exponent < -30 or (amount < 0 and not signed)):
+        raise ValueError("decimal must be finite and within the supported range and precision")
+    return amount
+
+
+def identifier(value):
+    if not isinstance(value, str) or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_.-]{0,63}", value):
+        raise ValueError("invalid identifier")
+    return value
+
+
+def calendar_date(value):
+    if not isinstance(value, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+        raise ValueError("expected date in YYYY-MM-DD format")
+    return date.fromisoformat(value)
+
+
+def as_json(value):
+    def encode(item):
+        if isinstance(item, Decimal):
+            return format(item, "f")
+        if isinstance(item, date):
+            return item.isoformat()
+        raise TypeError("unexpected output type")
+
+    return json.dumps(value, default=encode, indent=2, sort_keys=True, ensure_ascii=True)
+
+
+def currency_code(value):
+    if not isinstance(value, str) or not re.fullmatch(r"[A-Z]{3}", value):
+        raise ValueError("expected an uppercase three-letter currency")
+    return value

@@ -1,0 +1,139 @@
+"""Safe application-level equations, scenario simulation and sensitivity."""
+
+import ast
+from collections import defaultdict
+from decimal import DivisionByZero, InvalidOperation, localcontext
+import operator
+
+from .cost import quote
+from .data import ZERO, identifier, number, versioned
+
+OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv}
+EVIDENCE = {"measured", "inferred", "assumed"}
+
+
+def expression(text, allowed, *, signed=False):
+    if not isinstance(text, str) or not 0 < len(text) <= 320:
+        raise ValueError("invalid expression length")
+    tree = ast.parse(text, mode="eval")
+    if sum(1 for _ in ast.walk(tree)) > 75:
+        raise ValueError("expression exceeds complexity limit")
+
+    def compile_node(node):
+        if isinstance(node, ast.Name) and node.id in allowed:
+            return lambda env: env[node.id]
+        if isinstance(node, ast.Constant) and type(node.value) in (int, float):
+            literal = number(ast.get_source_segment(text, node))
+            return lambda env: literal
+        if isinstance(node, ast.BinOp) and type(node.op) in OPS:
+            left = compile_node(node.left)
+            right = compile_node(node.right)
+            operation = OPS[type(node.op)]
+
+            def evaluate(env):
+                a, b = left(env), right(env)
+                return None if a is None or b is None else operation(a, b)
+
+            return evaluate
+        raise ValueError("expressions accept declared variables and decimal arithmetic only")
+
+    compiled = compile_node(tree.body)
+
+    def evaluate(env):
+        try:
+            result = compiled(env)
+        except (DivisionByZero, InvalidOperation):
+            raise ValueError("invalid arithmetic in expression") from None
+        if result is not None and (abs(result) > number("1e30") or (result < 0 and not signed)):
+            raise ValueError("expression result is outside the supported range")
+        # Match the portable JSON input precision after evaluating the entire expression.
+        if result is not None and result.as_tuple().exponent < -30:
+            return result.quantize(number("1e-30"))
+        return result
+
+    return evaluate
+
+
+def simulate(document, profiles, as_of=None, *, sensitivity=True):
+    with localcontext() as context:
+        context.prec = 64
+        return _simulate(versioned(document), profiles, as_of, sensitivity)
+
+
+def _simulate(document, profiles, as_of, sensitivity):
+    variables = document.get("variables", {})
+    if len(variables) > 100 or len(document["terms"]) > 200 or len(document.get("scenarios", {})) > 20:
+        raise ValueError("workload exceeds model limits")
+    values = {}
+    for key, item in variables.items():
+        identifier(key)
+        if item["evidence"] not in EVIDENCE or not item["source"]:
+            raise ValueError("each variable requires evidence and a source")
+        values[key] = None if item["value"] is None else number(item["value"])
+    terms = []
+    for term in document["terms"]:
+        if not isinstance(term["unit"], str) or not term["unit"] or not term["source"]:
+            raise ValueError("each model term requires a unit and a source")
+        terms.append((term, expression(term["expression"], values)))
+    extra = document.get("metrics", {})
+    metrics = {key: expression(item["expression"], values) for key, item in extra.items()}
+
+    def evaluate(environment):
+        collected = defaultdict(list)
+        attribution = []
+        for term, calculate in terms:
+            result = calculate(environment)
+            meter = term["meter"]
+            attribution.append(dict(meter=meter, unit=term["unit"], value=result,
+                                    expression=term["expression"], source=term["source"]))
+            collected[meter].append((term["unit"], result))
+        usage = {}
+        for key, parts in collected.items():
+            units = {unit for unit, _ in parts}
+            if len(units) != 1:
+                raise ValueError("model terms for the same meter must use the same unit")
+            value = None if any(item is None for _, item in parts) else sum((item for _, item in parts), ZERO)
+            usage[key] = dict(unit=units.pop(), value=value)
+        for key, calculate in metrics.items():
+            if key in usage or key == "cost" or not extra[key]["unit"]:
+                raise ValueError("invalid or duplicate derived metric")
+            usage[key] = dict(unit=extra[key]["unit"], value=calculate(environment))
+        bill = quote(profiles, document["accounts"], {key: usage[key] for key in collected},
+                     document["currency"], as_of)
+        coverage = document.get("coverage", "partial")
+        if coverage not in {"complete", "partial"}:
+            raise ValueError("coverage must be complete or partial")
+        return dict(kind="projected", scope=document["scope"], coverage=coverage, usage=usage,
+                    pricing=bill, attribution=attribution)
+
+    scenarios = document.get("scenarios", {})
+    if "expected" in scenarios or any(set(changes) - values.keys() for changes in scenarios.values()):
+        raise ValueError("scenario references an unknown variable or replaces expected case")
+    output = {"expected": evaluate(values)}
+    for name, changes in scenarios.items():
+        identifier(name)
+        output[name] = evaluate(values | {key: None if value is None else number(value)
+                                          for key, value in changes.items()})
+    effects = []
+    if sensitivity:
+        reference = output["expected"]
+        for name, value in values.items():
+            interval = variables[name].get("sensitivity")
+            if interval is None:
+                continue
+            low, high = map(number, interval)
+            if high < low or (value is not None and not low <= value <= high):
+                raise ValueError("sensitivity endpoints must bracket the central value")
+            cheaper, dearer = evaluate(values | {name: low}), evaluate(values | {name: high})
+            a, b = (item["pricing"]["modeled_total"] for item in (cheaper, dearer))
+            usage_deltas = {}
+            for key in reference["usage"]:
+                lower = cheaper["usage"][key]["value"]
+                upper = dearer["usage"][key]["value"]
+                if lower is not None and upper is not None and lower != upper:
+                    usage_deltas[key] = upper - lower
+            effects.append(dict(variable=name, low=low, high=high, usage_deltas=usage_deltas,
+                                cost_delta=None if a is None or b is None else b - a))
+        effects.sort(key=lambda item: (item["cost_delta"] is None,
+                                       -abs(item["cost_delta"] or ZERO), item["variable"]))
+    return dict(version=1, scenarios=output, variables=variables, sensitivity=effects)
