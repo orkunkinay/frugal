@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "start": "2026-11-01",
+  "end": "2026-12-01",
+  "scope": "example-edge",
+  "source": "Synthetic complete-day cumulative counters",
+  "limits": {"edge/requests": {"unit": "count", "value": 10000000}},
+  "currency": "USD",
+  "accounts": {"edge": "cloudflare-workers-paid"},
+  "billable_meters": {"edge/requests": "count", "edge/cpu_ms": "ms"},
+  "coverage": "complete",
+  "budget": 8,
+  "points": [
+    {"through": "2026-11-02", "usage": {"edge/requests": {"unit": "count", "value": 420000}, "edge/cpu_ms": {"unit": "ms", "value": 1800000}}},
+    {"through": "2026-11-03", "usage": {"edge/requests": {"unit": "count", "value": 840000}, "edge/cpu_ms": {"unit": "ms", "value": 3600000}}},
+    {"through": "2026-11-04", "usage": {"edge/requests": {"unit": "count", "value": 1260000}, "edge/cpu_ms": {"unit": "ms", "value": 5400000}}},
+    {"through": "2026-11-05", "usage": {"edge/requests": {"unit": "count", "value": 1680000}, "edge/cpu_ms": {"unit": "ms", "value": 7200000}}},
+    {"through": "2026-11-06", "usage": {"edge/requests": {"unit": "count", "value": 3000000}, "edge/cpu_ms": {"unit": "ms", "value": 11000000}}}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "node": [
+    ["app/api/image/route.ts", "image-transform"],
+    ["app/catalog/page.tsx", "dynamic-page"],
+    ["client.ts", "network-timer"],
+    ["queries.ts", "wildcard-select"],
+    ["worker.ts", "provider-call"],
+    ["worker.ts", "unbounded-loop"]
+  ],
+  "unfamiliar": [
+    ["index.ts", "cache-bypass"],
+    ["worker.py", "loop-query"],
+    ["worker.py", "provider-call"]
+  ]
+}

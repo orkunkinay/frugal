@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "objectives": {"modeled_usd": "min", "p95_ms": "min", "engineering_days": "min"},
+  "limits": {"max_staleness_min": {"max": 60}, "modeled_usd": {"max": 25}},
+  "alternatives": {
+    "dynamic": {"modeled_usd": 21, "p95_ms": 200, "engineering_days": 0, "max_staleness_min": 0},
+    "cache": {"modeled_usd": 12, "p95_ms": 65, "engineering_days": 1, "max_staleness_min": 15},
+    "publish-on-change": {"modeled_usd": 9, "p95_ms": 45, "engineering_days": 3, "max_staleness_min": 30},
+    "nightly-snapshot": {"modeled_usd": 6, "p95_ms": 40, "engineering_days": 2, "max_staleness_min": 1440},
+    "alternative-cache": {"modeled_usd": 15, "p95_ms": 120, "engineering_days": 2, "max_staleness_min": 15}
+  }
+}

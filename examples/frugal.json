@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "scope": "catalog-serving-per-cycle",
+  "workload": "catalog-v1",
+  "constraints": [
+    {"id": "budget", "metric": "cost", "unit": "USD", "op": "max", "limit": 12, "reserve": 2},
+    {"id": "cost-per-session", "metric": "cost", "unit": "USD", "per": {"metric": "sessions", "unit": "count"}, "op": "max", "limit": "0.00002"},
+    {"id": "cache", "metric": "cache_effectiveness", "unit": "ratio", "op": "min", "limit": "0.75"}
+  ]
+}

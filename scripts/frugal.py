@@ -15,6 +15,7 @@ from engine.cost import prices
 from engine.data import as_json, load
 from engine.discovery import scan
 from engine.generate import generate
+from engine.imports import vercel_snapshot
 from engine.measurement import forecast, measurement
 from engine.model import simulate
 from engine.policy import check, frontier
@@ -47,6 +48,9 @@ def cli():
         command.add_argument("--pricing", help="JSON price profile overrides")
         command.add_argument("--as-of", help="evaluate pricing and exception age on YYYY-MM-DD")
 
+    import_vercel = commands.add_parser("import-vercel", help="normalize offline Vercel Metrics exports")
+    import_vercel.add_argument("exports")
+
     compare = commands.add_parser("frontier", help="compare feasible architecture alternatives")
     compare.add_argument("alternatives")
 
@@ -75,6 +79,8 @@ def run(args):
         print("Use --json for the dependency graph, evidence, and validation steps.")
         return None, 0
 
+    if args.command == "import-vercel":
+        return vercel_snapshot(load(args.exports)), 0
     if args.command == "frontier":
         return frontier(load(args.alternatives)), 0
     if args.command == "generate-guard":

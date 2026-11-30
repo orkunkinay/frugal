@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "scope": "catalog-serving-per-cycle",
+  "workload": "catalog-v1",
+  "coverage": "complete",
+  "currency": "USD",
+  "accounts": {"edge": "cloudflare-workers-paid"},
+  "variables": {
+    "sessions": {"value": 1000000, "evidence": "assumed", "source": "Example traffic envelope", "sensitivity": [500000, 2000000]},
+    "requests_per_session": {"value": 15, "evidence": "assumed", "source": "Example route mix", "sensitivity": [10, 20]},
+    "hit_fraction": {"value": "0.8", "evidence": "assumed", "source": "Example worker cache share", "sensitivity": ["0.4", "0.95"]},
+    "cpu_per_miss": {"value": 10, "evidence": "assumed", "source": "Example CPU per execution", "sensitivity": [5, 15]}
+  },
+  "terms": [
+    {"meter": "edge/requests", "unit": "count", "expression": "sessions * requests_per_session", "source": "Worker entrypoint; hits count as requests"},
+    {"meter": "edge/cpu_ms", "unit": "ms", "expression": "sessions * requests_per_session * (1 - hit_fraction) * cpu_per_miss", "source": "Worker entrypoint; misses execute handler"}
+  ],
+  "metrics": {
+    "sessions": {"expression": "sessions", "unit": "count"},
+    "cache_effectiveness": {"expression": "hit_fraction", "unit": "ratio"}
+  },
+  "scenarios": {
+    "best": {"sessions": 500000, "hit_fraction": "0.95"},
+    "worst": {"sessions": 2000000, "hit_fraction": "0.4"},
+    "tenfold": {"sessions": 10000000}
+  }
+}

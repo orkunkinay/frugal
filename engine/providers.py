@@ -9,18 +9,21 @@ class Provider:
     configs: tuple[str, ...]
     packages: tuple[str, ...]
     meters: tuple[str, ...]
+    env_prefix: str | None = None
 
 
 PROVIDERS = (
     Provider("vercel", ("vercel.json",), ("@vercel/",), (
         "origin_gb", "invocations", "cpu_h", "memory_gb_h", "edge_requests", "cdn_gb",
-    )),
+    ), "VERCEL"),
     Provider("supabase", ("supabase/config.toml",), ("@supabase/", "supabase"), (
         "egress_gb", "cached_egress_gb", "compute_h",
-    )),
+    ), "SUPABASE"),
     Provider("cloudflare", ("wrangler.toml", "wrangler.json", "wrangler.jsonc"),
              ("@cloudflare/", "wrangler", "@opennextjs/cloudflare"),
              ("requests", "cpu_ms", "d1_rows_read", "d1_rows_written")),
+    Provider("postgres", (), ("postgres", "pg", "psycopg", "psycopg2", "asyncpg"),
+             ("db_queries", "db_rows", "db_egress")),
     Provider("ai-api", (), ("openai", "@ai-sdk/", "@anthropic-ai/", "anthropic"),
              ("input_tokens", "output_tokens")),
     Provider("hosted-cache", (), ("@upstash/",), ("cache_commands",)),

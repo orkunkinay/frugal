@@ -1,13 +1,16 @@
 """Bounded, static, evidence-only repository inventory and lint."""
 
 import ast
+from bisect import bisect_right
 from collections import defaultdict
+from itertools import islice
 import json
 import os
 from pathlib import Path
 import re
 import stat
 import subprocess
+import tempfile
 
 from .providers import PROVIDERS, provider_for
 
@@ -18,6 +21,8 @@ MAX_BYTES = 256 * 1024
 MAX_FILES = 4000
 MAX_ENTRIES = 40_000
 MAX_DIRECTORIES = 2000
+MAX_SCAN_BYTES = 64 * 1024 * 1024
+MAX_SIGNALS_PER_FILE = 256
 
 # Rule text is fixed. Reports never contain snippets or literal values from source.
 RULES = {
@@ -62,7 +67,7 @@ RULES = {
                          "Narrowing scope can bypass required authentication or routing.",
                          "Compare middleware matches, CPU, and authorization for representative route classes."),
     "image-transform": ("medium", "medium", "medium", "A route calls an image transformation or image proxy helper.",
-                        "requests × distinct transform keys × miss rate (under a fixed request mix)",
+                        "transform requests × miss fraction; key cardinality drives reuse",
                         "Normalize transform variants, precompute stable assets, or cache responses safely.",
                         "Precomputation adds build and storage costs. Restrict variants within quality requirements.",
                         "Count distinct output variants, cache misses, and transformed bytes."),
@@ -147,9 +152,15 @@ def candidates(root):
 
 def changed_paths(root, base):
     def git(*args):
-        result = subprocess.run(["git", "-C", str(root), *args], check=True, timeout=15,
-                                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
-        return result.stdout
+        # Keep large Git inventories out of memory and never surface Git's diagnostics.
+        with tempfile.TemporaryFile() as output:
+            subprocess.run(["git", "-C", str(root), *args], check=True, timeout=15,
+                           stdout=output, stderr=subprocess.DEVNULL)
+            output.seek(0)
+            data = output.read(2 * 1024 * 1024 + 1)
+            if len(data) > 2 * 1024 * 1024:
+                raise ValueError("Git inventory too large")
+            return data
 
     try:
         commit = git("rev-parse", "--verify", "--end-of-options", base + "^{commit}").strip().decode("ascii")
@@ -241,7 +252,16 @@ def scan(root, base=None):
             nodes[meter_id] = "meter"
             edge(node_id, meter_id, "possible-meter")
 
+    link = root / ".vercel"
+    if link.is_dir() and not link.is_symlink():
+        for filename in ("project.json", "repo.json"):
+            candidate = link / filename
+            if candidate.is_file() and not candidate.is_symlink():
+                signal(".vercel/" + filename, 1, PROVIDERS[0], "local-link")
+    scanned = 0
+    total_bytes = 0
     for path in paths:
+        scanned += 1
         name = path.relative_to(root).as_posix()
         file_id = "file:" + name
         observations = []
@@ -250,6 +270,10 @@ def scan(root, base=None):
         if source is None:
             skipped += 1
             continue
+        total_bytes += len(source.encode("utf-8"))
+        if total_bytes > MAX_SCAN_BYTES:
+            truncated = True
+            break
         for provider in PROVIDERS:
             for config in provider.configs:
                 if name == config or name.endswith("/" + config):
@@ -280,21 +304,33 @@ def scan(root, base=None):
                 skipped += 1
         elif path.suffix in CODE:
             code = masked_js(source)
-            imports = [(m[1], source.count("\n", 0, m.start()) + 1) for m in IMPORT.finditer(source)
-                       if not code[m.start()].isspace()]
+            starts = [0] + [match.end() for match in re.finditer("\n", code)]
+            imports = [(match[1], bisect_right(starts, match.start())) for match in islice(
+                (match for match in IMPORT.finditer(source) if not code[match.start()].isspace()),
+                MAX_SIGNALS_PER_FILE + 1
+            )]
+            for provider in PROVIDERS:
+                if provider.env_prefix:
+                    env_ref = re.search(r"\bprocess\.env\.(?:NEXT_PUBLIC_)?" + provider.env_prefix +
+                                        r"(?:_[A-Z0-9_]+)?\b", code)
+                    if env_ref:
+                        signal(name, bisect_right(starts, env_ref.start()), provider, "environment-reference")
             for rule, pattern in JS_PATTERNS.items():
                 if rule == "dynamic-page" and not PAGE.search(name):
                     continue
                 if rule == "image-transform" and not ROUTE.search(name):
                     continue
-                observations.extend((rule, code.count("\n", 0, m.start()) + 1) for m in pattern.finditer(code))
+                observations.extend((rule, bisect_right(starts, match.start())) for match in
+                                    islice(pattern.finditer(code), MAX_SIGNALS_PER_FILE + 1))
             if path.stem in {"middleware", "proxy"} and name.count("/") <= 1:
                 observations.append(("broad-middleware", 1))
         if ROUTE.search(name) or PAGE.search(name):
             nodes[file_id] = "file"
             nodes["entry:" + name] = "entrypoint"
             edge("entry:" + name, file_id, "implemented-in")
-        for package, line in imports:
+        if len(imports) > MAX_SIGNALS_PER_FILE or len(observations) > MAX_SIGNALS_PER_FILE:
+            truncated = True
+        for package, line in imports[:MAX_SIGNALS_PER_FILE]:
             for provider in provider_for(package):
                 signal(name, line, provider, "import")
             if package.startswith(("./", "../")):
@@ -312,7 +348,14 @@ def scan(root, base=None):
                             break
         if changes is not None and name not in changes:
             continue
-        for rule, line in sorted(set(observations)):
+        for rule, line in sorted(set(observations[:MAX_SIGNALS_PER_FILE])):
+            if len(findings) >= 20_000:
+                truncated = True
+                break
+            nodes[file_id] = "file"
+            operation_id = f"operation:{name}:{line}:{rule}"
+            nodes[operation_id] = "operation"
+            edge(file_id, operation_id, "contains-signal")
             confidence, impact, effort, evidence, scaling, alternative, tradeoff, validation = RULES[rule]
             findings.append(dict(rule=rule, path=name, line=line, confidence=confidence, impact=impact,
                                  effort=effort, evidence=evidence, scaling=scaling, alternative=alternative,
@@ -321,7 +364,7 @@ def scan(root, base=None):
     findings.sort(key=lambda item: (-rank[item["impact"]] - rank[item["confidence"]],
                                     rank[item["effort"]], item["path"], item["line"], item["rule"]))
     return {
-        "version": 1, "files": len(paths), "skipped": skipped, "truncated": truncated,
+        "version": 1, "files": scanned, "skipped": skipped, "truncated": truncated,
         "changed_paths": sorted(changes) if changes is not None else None,
         "providers": {name: [dict(path=path, line=line, kind=kind) for path, line, kind in sorted(signals)]
                       for name, signals in sorted(providers.items())},
