@@ -1,0 +1,8 @@
+{
+  "admitted_before_settlement": 10,
+  "attempts": 50,
+  "backend": "postgresql",
+  "max_configured_units": 100,
+  "overshoot_units": 0,
+  "service_instances": 3
+}

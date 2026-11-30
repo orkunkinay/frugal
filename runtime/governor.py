@@ -1,4 +1,4 @@
-"""Standalone SQLite reference governor. Requires a reliable local disk."""
+"""Standalone budget governor with SQLite or an existing PostgreSQL store."""
 
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -82,49 +82,63 @@ def compact(value):
 
 
 class Governor:
-    def __init__(self, db, config=None, *, clock=time.time, timeout=2.0):
-        if str(db) == ":memory:":
-            raise ValueError("governor requires a persistent SQLite path")
+    def __init__(self, db=None, config=None, *, connect=None, clock=None, timeout=2.0):
+        if (db is None) == (connect is None) or str(db) == ":memory:":
+            raise ValueError("choose a persistent SQLite path or a PostgreSQL connection factory")
         config = CONFIG if config is None else config
         if config is None:
             raise ValueError("governor configuration is required")
         self.config = validate(json.loads(compact(config)))
         self.db = str(db)
+        self.connect = connect
         self.clock = clock
+        if isinstance(timeout, bool) or not 0 < timeout <= 30:
+            raise ValueError("database timeout must be between zero and 30 seconds")
         self.timeout = timeout
         self.start = self.config["start"]
         self.end = self.config["end"]
         self.dims = self.config["budget"]
         zeros = dict.fromkeys(self.dims, 0)
-        with self.transaction() as sql:
-            sql.execute("""CREATE TABLE IF NOT EXISTS cycles (
-                start INTEGER PRIMARY KEY, end INTEGER NOT NULL, policy TEXT NOT NULL,
+        with self.transaction() as execute:
+            execute("""CREATE TABLE IF NOT EXISTS frugal_cycles (
+                start BIGINT PRIMARY KEY, cycle_end BIGINT NOT NULL, policy TEXT NOT NULL,
                 total TEXT NOT NULL, external TEXT NOT NULL, frozen INTEGER NOT NULL)""")
-            sql.execute("""CREATE TABLE IF NOT EXISTS admissions (
-                key TEXT PRIMARY KEY, cycle INTEGER NOT NULL, operation TEXT NOT NULL,
+            execute("""CREATE TABLE IF NOT EXISTS frugal_admissions (
+                key TEXT PRIMARY KEY, cycle BIGINT NOT NULL, operation TEXT NOT NULL,
                 action TEXT NOT NULL, token TEXT NOT NULL UNIQUE, reserved TEXT NOT NULL, actual TEXT)""")
-            sql.execute("""CREATE INDEX IF NOT EXISTS in_flight
-                ON admissions(cycle, operation, action) WHERE actual IS NULL""")
+            execute("""CREATE INDEX IF NOT EXISTS frugal_in_flight
+                ON frugal_admissions(cycle, operation, action) WHERE actual IS NULL""")
             policy = digest(compact(self.config))
-            row = sql.execute("SELECT policy FROM cycles WHERE start = ?", (self.start,)).fetchone()
+            row = execute("SELECT policy FROM frugal_cycles WHERE start = ?", (self.start,)).fetchone()
             if row and row[0] != policy:
                 raise ValueError("cycle configuration differs from the stored policy")
             if not row:
-                if sql.execute("SELECT 1 FROM cycles WHERE start < ? AND end > ?",
+                if execute("SELECT 1 FROM frugal_cycles WHERE start < ? AND cycle_end > ?",
                                (self.end, self.start)).fetchone():
                     raise ValueError("billing cycles may not overlap")
-                sql.execute("INSERT INTO cycles VALUES (?, ?, ?, ?, ?, 0)",
+                execute("INSERT INTO frugal_cycles VALUES (?, ?, ?, ?, ?, 0)",
                             (self.start, self.end, policy, compact(zeros),
                              compact(self.config.get("external", zeros))))
 
     @contextmanager
     def transaction(self):
+        if self.connect is not None:
+            # psycopg-style connection factory with autocommit off and tuple rows.
+            with self.connect() as sql:
+                sql.execute("SET TRANSACTION ISOLATION LEVEL READ COMMITTED")
+                sql.execute("SELECT set_config('lock_timeout', %s, true)", (str(max(1, int(self.timeout * 1000))),))
+                sql.execute("SELECT set_config('statement_timeout', %s, true)", (str(max(1, int(self.timeout * 1000))),))
+                sql.execute("SET LOCAL synchronous_commit = on")
+                # One lock for the ledger, covering cycle initialization and cross-cycle replay.
+                sql.execute("SELECT pg_advisory_xact_lock(704189603207944011)")
+                yield lambda statement, params=(): sql.execute(statement.replace("?", "%s"), params)
+            return
         sql = sqlite3.connect(self.db, timeout=self.timeout, isolation_level=None)
         try:
             sql.execute("PRAGMA synchronous = FULL")
             sql.execute("BEGIN IMMEDIATE")
             try:
-                yield sql
+                yield sql.execute
             except BaseException:
                 sql.rollback()
                 raise
@@ -133,10 +147,17 @@ class Governor:
         finally:
             sql.close()
 
-    def state(self, sql):
-        total, external, frozen = sql.execute(
-            "SELECT total, external, frozen FROM cycles WHERE start = ?", (self.start,)).fetchone()
+    def state(self, execute):
+        total, external, frozen = execute(
+            "SELECT total, external, frozen FROM frugal_cycles WHERE start = ?", (self.start,)).fetchone()
         return json.loads(total), json.loads(external), bool(frozen)
+
+    def now(self, execute):
+        if self.clock is not None:
+            return int(self.clock())
+        if self.connect is not None:
+            return execute("SELECT floor(extract(epoch FROM clock_timestamp()))::bigint").fetchone()[0]
+        return int(time.time())
 
     def admit(self, operation, key):
         """Only status 'admitted' permits execution. The caller owns idempotent effects."""
@@ -144,16 +165,16 @@ class Governor:
         if not isinstance(key, str) or not 1 <= len(key) <= 256:
             raise ValueError("expected a bounded, opaque idempotency key")
         key_hash = digest(key)
-        with self.transaction() as sql:
-            previous = sql.execute("SELECT operation, action FROM admissions WHERE key = ?", (key_hash,)).fetchone()
+        with self.transaction() as execute:
+            previous = execute("SELECT operation, action FROM frugal_admissions WHERE key = ?", (key_hash,)).fetchone()
             if previous:
                 if previous[0] != operation:
                     raise ValueError("idempotency key belongs to a different operation")
                 return Decision("duplicate", previous[1])
-            now = int(self.clock())
+            now = self.now(execute)
             if not self.start <= now < self.end:
                 return Decision("outside-cycle")
-            total, external, frozen = self.state(sql)
+            total, external, frozen = self.state(execute)
             if frozen:
                 return Decision("frozen")
             for action, rule in choices.items():
@@ -165,16 +186,16 @@ class Governor:
                        for key in self.dims):
                     continue
                 if "max_in_flight" in rule:
-                    in_flight = sql.execute("""SELECT COUNT(*) FROM admissions
+                    in_flight = execute("""SELECT COUNT(*) FROM frugal_admissions
                         WHERE cycle = ? AND operation = ? AND action = ? AND actual IS NULL""",
                         (self.start, operation, action)).fetchone()[0]
                     if in_flight >= rule["max_in_flight"]:
                         continue
                 receipt = secrets.token_hex(32)
-                sql.execute("INSERT INTO admissions VALUES (?, ?, ?, ?, ?, ?, NULL)",
+                execute("INSERT INTO frugal_admissions VALUES (?, ?, ?, ?, ?, ?, NULL)",
                             (key_hash, self.start, operation, action, digest(receipt), compact(cost)))
                 committed = {key: total[key] + cost[key] for key in self.dims}
-                sql.execute("UPDATE cycles SET total = ? WHERE start = ?", (compact(committed), self.start))
+                execute("UPDATE frugal_cycles SET total = ? WHERE start = ?", (compact(committed), self.start))
                 return Decision("admitted", action, receipt)
         return Decision("deferred")
 
@@ -189,8 +210,8 @@ class Governor:
     def settle(self, receipt, actual):
         """Settle once. Overshooting any reservation freezes further admissions."""
         usage = vector(actual, self.dims)
-        with self.transaction() as sql:
-            row = sql.execute("SELECT reserved, actual FROM admissions WHERE cycle = ? AND token = ?",
+        with self.transaction() as execute:
+            row = execute("SELECT reserved, actual FROM frugal_admissions WHERE cycle = ? AND token = ?",
                               (self.start, digest(receipt))).fetchone()
             if row is None:
                 raise ValueError("unknown receipt for this cycle")
@@ -199,20 +220,20 @@ class Governor:
                     raise ValueError("receipt already settled with different actual usage")
                 return
             reserved = json.loads(row[0])
-            total, _, frozen = self.state(sql)
+            total, _, frozen = self.state(execute)
             consumed = {key: total[key] - reserved[key] + usage[key] for key in self.dims}
             frozen = frozen or any(usage[key] > reserved[key] for key in self.dims)
-            sql.execute("UPDATE admissions SET actual = ? WHERE token = ?", (compact(usage), digest(receipt)))
-            sql.execute("UPDATE cycles SET total = ?, frozen = ? WHERE start = ?",
-                        (compact(consumed), frozen, self.start))
+            execute("UPDATE frugal_admissions SET actual = ? WHERE token = ?", (compact(usage), digest(receipt)))
+            execute("UPDATE frugal_cycles SET total = ?, frozen = ? WHERE start = ?",
+                        (compact(consumed), int(frozen), self.start))
 
     def update_external(self, actual):
         """Ingest monotone absolute usage from demonstrably disjoint operations."""
         usage = vector(actual, self.dims)
-        with self.transaction() as sql:
-            total, previous, frozen = self.state(sql)
+        with self.transaction() as execute:
+            total, previous, frozen = self.state(execute)
             if any(usage[key] < previous[key] for key in self.dims):
                 raise ValueError("external usage cannot decrease during a cycle")
             frozen = frozen or any(total[key] + usage[key] > self.dims[key] for key in self.dims)
-            sql.execute("UPDATE cycles SET external = ?, frozen = ? WHERE start = ?",
-                        (compact(usage), frozen, self.start))
+            execute("UPDATE frugal_cycles SET external = ?, frozen = ? WHERE start = ?",
+                        (compact(usage), int(frozen), self.start))
