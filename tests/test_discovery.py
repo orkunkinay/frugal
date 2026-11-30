@@ -18,6 +18,8 @@ class DiscoveryTests(unittest.TestCase):
                           "provider-call", "image-transform"})
         self.assertIn({"source": "file:app/catalog/page.tsx", "target": "file:queries.ts",
                        "relationship": "imports"}, data["graph"]["edges"])
+        self.assertIn({"source": "entry:app/catalog/page.tsx", "target": "service:vercel",
+                       "relationship": "possible-host"}, data["graph"]["edges"])
         self.assertIn({"source": "service:vercel", "target": "meter:vercel/origin_gb",
                        "relationship": "possible-meter"}, data["graph"]["edges"])
 

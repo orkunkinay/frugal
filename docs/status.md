@@ -3,7 +3,7 @@
 | Capability | Status |
 | --- | --- |
 | Skill package | Agent Skills frontmatter and progressive references, local link installer for Codex and Claude Code. Runtime activation across clients remains unmeasured. |
-| Discovery | Bounded JavaScript/TypeScript signals and Python AST, relative imports and a provider registry. Entry points and operation signals are heuristic. Dynamic imports, aliases, custom wrappers, cross-process tracing and generalized taint or cost proofs are outside coverage. |
+| Discovery | Bounded JavaScript/TypeScript signals and Python AST, relative imports, basic TypeScript aliases, and a provider registry. Entry points and operation signals are heuristic. Computed imports, inherited alias configs, custom wrappers, cross-process tracing and generalized taint or cost proofs are outside coverage. |
 | Pricing | Deterministic monthly marginal tiers, fixed fees, scoped credits, allowances, freshness and overrides. Limited dated Vercel, Supabase and Cloudflare catalog. Full price book sync, tax, FX, per-day provider allowances, replica computation and plan-change proration are outside coverage. |
 | Forecasting | Cumulative meter projections, scenario range, threshold and simple anomaly flags. Root-cause attribution needs actual route and client dimensions. Sparse projections and cache regime changes can have large errors. |
 | Usage integration | Verified ungrouped offline Vercel import and generic normalized samples. Supabase and Cloudflare use documented manual export and normalization. No authenticated background polling. |

@@ -1,0 +1,4 @@
+{
+  // Alias used by the route.
+  "compilerOptions": {"paths": {"@/*": ["./*"]}},
+}

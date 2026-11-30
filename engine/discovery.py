@@ -139,7 +139,7 @@ def candidates(root):
                     path = Path(entry.path)
                     config = any(path.name == Path(name).name
                                  for provider in PROVIDERS for name in provider.configs)
-                    if path.suffix in CODE or path.name == "package.json" or config:
+                    if path.suffix in CODE or path.name in {"package.json", "tsconfig.json"} or config:
                         if len(paths) >= MAX_FILES:
                             return sorted(paths), True
                         paths.append(path)
@@ -224,6 +224,52 @@ def python_signals(source):
     return imports, observations
 
 
+def local_aliases(source):
+    # Accept JSONC comments and trailing commas while preserving string literals.
+    stripped = LEX.sub(lambda match: "" if match.group().startswith(("//", "/*")) else match.group(), source)
+    stripped = re.sub(r",(?=\s*[}\]])", "", stripped)
+    options = json.loads(stripped).get("compilerOptions", {})
+    aliases = options.get("paths", {})
+    prefix = options.get("baseUrl", ".")
+    if not isinstance(aliases, dict) or not isinstance(prefix, str) or Path(prefix).is_absolute():
+        return []
+    return [(alias, prefix, targets) for alias, targets in list(aliases.items())[:100]
+            if alias.count("*") <= 1 and isinstance(targets, list) and
+            all(isinstance(item, str) and not Path(item).is_absolute() for item in targets)]
+
+
+def resolve_import(path, module, aliases, root, names):
+    targets = [(path.parent, module)] if module.startswith(("./", "../")) else []
+    if not targets:
+        for parent in path.parents:
+            if parent in aliases:
+                for alias, prefix, destinations in aliases[parent]:
+                    left, star, right = alias.partition("*")
+                    if star:
+                        if not module.startswith(left) or not module.endswith(right) or len(module) < len(left) + len(right):
+                            continue
+                        inner = module[len(left):len(module) - len(right)]
+                    elif module == left:
+                        inner = ""
+                    else:
+                        continue
+                    targets.extend((parent / prefix, dest.replace("*", inner)) for dest in destinations[:8])
+                break
+            if parent == root:
+                break
+    for directory, relative in targets:
+        candidate = Path(os.path.normpath(directory / relative))
+        if not candidate.is_relative_to(root):
+            continue
+        location = candidate.relative_to(root).as_posix()
+        candidates = [location] + [location + extension for extension in sorted(CODE)]
+        candidates += [location + "/index" + extension for extension in sorted(CODE)]
+        for name in candidates:
+            if name in names:
+                return name
+    return None
+
+
 def scan(root, base=None):
     root = Path(root).resolve()
     if not root.is_dir():
@@ -236,6 +282,16 @@ def scan(root, base=None):
     findings = []
     providers = defaultdict(set)
     skipped = 0
+    aliases = {}
+    for path in paths:
+        if path.name == "tsconfig.json":
+            try:
+                source = read_source(path)
+                if source is not None:
+                    aliases[path.parent] = local_aliases(source)
+            except (ValueError, AttributeError, RecursionError):
+                pass
+    hosting_roots = {}
 
     def edge(source, target, relationship):
         edges.add((source, target, relationship))
@@ -252,12 +308,14 @@ def scan(root, base=None):
             nodes[meter_id] = "meter"
             edge(node_id, meter_id, "possible-meter")
 
+    vercel = next(provider for provider in PROVIDERS if provider.name == "vercel")
     link = root / ".vercel"
     if link.is_dir() and not link.is_symlink():
         for filename in ("project.json", "repo.json"):
             candidate = link / filename
             if candidate.is_file() and not candidate.is_symlink():
-                signal(".vercel/" + filename, 1, PROVIDERS[0], "local-link")
+                signal(".vercel/" + filename, 1, vercel, "local-link")
+                hosting_roots[root] = vercel
     scanned = 0
     total_bytes = 0
     for path in paths:
@@ -279,6 +337,7 @@ def scan(root, base=None):
                 if name == config or name.endswith("/" + config):
                     signal(name, 1, provider, "configuration")
                     if provider.name == "vercel":
+                        hosting_roots[path.parent] = provider
                         try:
                             config_data = json.loads(source)
                             if isinstance(config_data, dict) and isinstance(config_data.get("crons"), list) and config_data["crons"]:
@@ -333,19 +392,11 @@ def scan(root, base=None):
         for package, line in imports[:MAX_SIGNALS_PER_FILE]:
             for provider in provider_for(package):
                 signal(name, line, provider, "import")
-            if package.startswith(("./", "../")):
-                # Resolve only observed literal relative imports and known extensions.
-                candidate = Path(os.path.normpath(path.parent / package))
-                if candidate.is_relative_to(root):
-                    relative = candidate.relative_to(root).as_posix()
-                    candidates_for_import = [relative] + [relative + extension for extension in sorted(CODE)]
-                    candidates_for_import += [relative + "/index" + extension for extension in sorted(CODE)]
-                    for imported in candidates_for_import:
-                        if imported in names:
-                            nodes[file_id] = "file"
-                            nodes["file:" + imported] = "file"
-                            edge(file_id, "file:" + imported, "imports")
-                            break
+            imported = resolve_import(path, package, aliases, root, names)
+            if imported:
+                nodes[file_id] = "file"
+                nodes["file:" + imported] = "file"
+                edge(file_id, "file:" + imported, "imports")
         if changes is not None and name not in changes:
             continue
         for rule, line in sorted(set(observations[:MAX_SIGNALS_PER_FILE])):
@@ -360,6 +411,16 @@ def scan(root, base=None):
             findings.append(dict(rule=rule, path=name, line=line, confidence=confidence, impact=impact,
                                  effort=effort, evidence=evidence, scaling=scaling, alternative=alternative,
                                  tradeoff=tradeoff, validation=validation))
+    for node in nodes:
+        if nodes[node] != "entrypoint":
+            continue
+        path = root / node.removeprefix("entry:")
+        for parent in path.parents:
+            if parent in hosting_roots:
+                edge(node, "service:" + hosting_roots[parent].name, "possible-host")
+                break
+            if parent == root:
+                break
     rank = {"high": 2, "medium": 1, "low": 0}
     findings.sort(key=lambda item: (-rank[item["impact"]] - rank[item["confidence"]],
                                     rank[item["effort"]], item["path"], item["line"], item["rule"]))
