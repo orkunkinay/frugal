@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 358" fill="none">
+  <defs>
+    <pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r="1" fill="#51634b" opacity=".20"/></pattern>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path d="M0 0v5" stroke="#6c3f30" stroke-opacity=".24"/></pattern>
+    <linearGradient id="sheet" x2="0" y2="1"><stop stop-color="#fffaf1"/><stop offset="1" stop-color="#f3e9d7"/></linearGradient>
+    <symbol id="document" viewBox="0 0 45 50">
+      <path d="M4 3h27l9 9v34H4z" fill="url(#sheet)" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M31 3v10h9M11 20h21M11 27h21M11 34h15" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="work" viewBox="0 0 44 44">
+      <circle cx="22" cy="22" r="19" fill="#fbece1" stroke="#ac634a" stroke-width="1.5"/>
+      <circle cx="22" cy="22" r="15" stroke="#a1523c" stroke-opacity=".48" stroke-dasharray="2 3"/>
+      <path d="m23 10-7 13h6l-1 11 8-15h-6z" fill="#ac634a"/>
+    </symbol>
+  </defs>
+  <rect x="0" y="0" width="570" height="358" fill="url(#dots)"/>
+  <path d="M0 170h570" stroke="#bdbbad" stroke-dasharray="2 5"/>
+  <path d="M37 7v15H22m511-15v15h15M37 348v-15H22m511 15v-15h15" stroke="#78816d" stroke-width="1"/>
+  <g color="#7d4d3d" stroke-linecap="round">
+    <path d="M112 90h58c25 0 31-38 56-38h40m-154 38h154m-154 0h58c25 0 31 38 56 38h40" stroke="#ab6a53" stroke-width="1.6" stroke-dasharray="4 5"/>
+    <path d="M305 52h65c24 0 31 38 57 38h17m-139 0h139m-139 38h65c24 0 31-38 57-38h17" stroke="#ab6a53" stroke-width="1.6"/>
+    <use href="#document" x="65" y="63" width="51" height="57"/>
+    <use href="#work" x="267" y="31" width="42" height="42"/>
+    <use href="#work" x="267" y="69" width="42" height="42"/>
+    <use href="#work" x="267" y="107" width="42" height="42"/>
+    <rect x="445" y="70" width="64" height="43" rx="8" fill="#f4dac8" stroke="#a65c46" stroke-width="1.5"/>
+    <rect x="445" y="70" width="64" height="43" rx="8" fill="url(#hatch)"/>
+    <path d="M457 100v-9m8 9V86m8 14V82m8 18v-9m8 9V83m8 17V88" stroke="#8f4c38" stroke-width="2"/>
+  </g>
+  <g color="#386345">
+    <path d="M114 254h110m112 0h37c32 0 39-40 71-40h21m-129 40h129m-129 0h37c32 0 39 40 71 40h21" stroke="#608553" stroke-width="1.7"/>
+    <path class="signal" d="M114 254h110m112 0h37c32 0 39-40 71-40h21m-129 40h129m-129 0h37c32 0 39 40 71 40h21" stroke="#86ab67" stroke-width="3" stroke-dasharray="3 120" stroke-linecap="round"/>
+    <use href="#document" x="65" y="228" width="51" height="57"/>
+    <path d="m228 246 49-27 59 23-50 30z" fill="#c4d49e" stroke="#365a43" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="m228 254 58 25 50-30m-108 13 58 25 50-30m-108 13 58 25 50-30" stroke="#365a43" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="m247 247 31-17 41 15-32 18z" fill="#dfebbb" stroke="#688458" stroke-width="1"/>
+    <path d="m269 246 9 4 17-9" stroke="#386345" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="#e5edca" stroke="#537b4d" stroke-width="1.4">
+      <circle cx="480" cy="214" r="13"/><circle cx="480" cy="254" r="13"/><circle cx="480" cy="294" r="13"/>
+    </g>
+    <path d="m475 214 3 3 6-6m-9 43 3 3 6-6m-9 43 3 3 6-6" stroke="#386345" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <style>@media(prefers-reduced-motion:no-preference){.signal{animation:travel 4s linear 1}@keyframes travel{to{stroke-dashoffset:-246}}}</style>
+</svg>

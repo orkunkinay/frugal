@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3ea">
+  <meta name="description" content="Frugal is a free, open-source skill that helps coding agents estimate what software will cost to run and test changes against a budget.">
+  <link rel="canonical" href="https://orkunkinay.github.io/frugal/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Frugal">
+  <meta property="og:title" content="Frugal · Make coding agents financially aware">
+  <meta property="og:description" content="AI can build your software. Frugal helps you afford to run it.">
+  <meta property="og:url" content="https://orkunkinay.github.io/frugal/">
+  <meta property="og:image" content="https://orkunkinay.github.io/frugal/assets/frugal/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Frugal. Make coding agents financially aware.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Frugal · Make coding agents financially aware">
+  <meta name="twitter:description" content="An open-source coding agent skill for software that works within a budget.">
+  <meta name="twitter:image" content="https://orkunkinay.github.io/frugal/assets/frugal/social.png">
+  <meta name="twitter:image:alt" content="Frugal. Make coding agents financially aware.">
+  <title>Frugal — Make coding agents financially aware</title>
+  <link rel="icon" href="./assets/frugal/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/frugal/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/frugal/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/frugal/site.css">
+  <script type="module" src="./assets/frugal/site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" translate="no"><img src="./assets/frugal/mark.svg" alt="" width="36" height="36">Frugal</a>
+      <button class="mobile-menu" type="button" aria-expanded="false" aria-controls="primary-nav" hidden><svg class="icon" aria-hidden="true"><use href="./assets/frugal/icons.svg#menu"/></svg>Menu</button>
+      <nav id="primary-nav" aria-label="Main navigation">
+        <a href="#how">How it works</a><a href="#simulator">Simulator</a><a href="#ambleout">Case study</a><a href="#evidence">Evidence</a><a class="nav-mobile-start" href="#install">Get started</a>
+      </nav>
+      <a class="button header-github" href="https://github.com/orkunkinay/frugal"><svg class="icon" aria-hidden="true"><use href="./assets/frugal/icons.svg#github"/></svg>GitHub</a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero shell" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><img src="./assets/frugal/mark.svg" alt="" width="16" height="16"> Open-source skill for coding agents</p>
+        <h1 id="hero-title">AI can build <span class="line-group">your software.</span><br> <em>Can you afford <span class="line-group">to run it?</span></em></h1>
+        <p class="lead">Frugal helps your AI coding assistant see what will cost money, catch waste before it ships, and build software that works within a budget.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#install">Get started</a>
+          <a class="button secondary" href="https://github.com/orkunkinay/frugal"><svg class="icon" aria-hidden="true"><use href="./assets/frugal/icons.svg#github"/></svg>View on GitHub</a>
+        </div>
+        <a class="text-link hero-case" href="#ambleout">Explore the Ambleout case study</a>
+      </div>
+      <figure class="hero-figure">
+        <div class="figure-top"><span class="mono"><span class="small-diamond"></span> The cost of one request</span><span class="mono figure-mode">Illustration</span></div>
+        <div class="figure-body">
+          <img src="./assets/frugal/reuse.svg" alt="" width="570" height="358" fetchpriority="high">
+          <div class="figure-label first"><strong>Start over every time</strong><span>Same answer, more work</span></div>
+          <div class="figure-label second"><strong>Reuse a saved answer</strong><span>Same answer, less work</span></div>
+        </div>
+        <figcaption>When the information stays the same, the work can happen once.</figcaption>
+      </figure>
+    </section>
+    <div class="hero-strip shell">
+      <p><strong>Make coding agents financially aware.</strong></p>
+      <ul aria-label="Project highlights"><li>Codex &amp; Claude Code</li><li>Runs locally</li><li>MIT licensed</li></ul>
+    </div>
+
+    <section class="problem shell section" aria-labelledby="problem-title">
+      <div class="problem-intro">
+        <p class="eyebrow">The hidden cost</p>
+        <h2 id="problem-title">Building it is one cost.<br><em>Running it is another.</em></h2>
+        <p class="lead">A coding assistant can build a working website in an afternoon. That site still needs computers to run it every day. Each time they fetch information, prepare a page, or move data, it can count towards a bill.</p>
+      </div>
+      <ul class="problem-list">
+        <li><svg class="icon" aria-hidden="true"><use href="./assets/frugal/icons.svg#repeat"/></svg><div><h3>Asking the same question again</h3><p>A page checks for updates every few seconds, even though the answer rarely changes.</p></div></li>
+        <li><svg class="icon" aria-hidden="true"><use href="./assets/frugal/icons.svg#clock"/></svg><div><h3>Working when nobody needs it</h3><p>A scheduled job keeps rebuilding a report that nobody has opened.</p></div></li>
+        <li><svg class="icon" aria-hidden="true"><use href="./assets/frugal/icons.svg#stack"/></svg><div><h3>Making the same page for every visitor</h3><p>People and automated crawlers ask for combinations of the same information. That work can consume a hosting allowance before you notice.</p></div></li>
+      </ul>
+    </section>
+
+    <section class="workflow section" id="how" aria-labelledby="how-title">
+      <div class="shell">
+        <div class="section-heading">
+          <p class="eyebrow">How it works</p>
+          <h2 id="how-title">Good software doesn’t just work.<br><em>It works within a budget.</em></h2>
+          <p class="lead">Frugal is an add-on for the coding assistant you already use. It gives your assistant instructions and local tools for checking the cost of a change as it writes and reviews code.</p>
+        </div>
+        <div class="workflow-grid">
+          <details>
+            <summary><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="./assets/frugal/icons.svg#search"/></svg></span><span class="step-title">Understand</span><span class="step-description">Find the parts of your app that use paid resources.</span><span class="step-more">Technical details</span></summary>
+            <p>Scan source files and connect likely services, routes, and billable operations. Confirm those leads with real usage where it is available.</p>
+          </details>
+          <details>
+            <summary><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="./assets/frugal/icons.svg#trend"/></svg></span><span class="step-title">Predict</span><span class="step-description">See what happens to the bill when more people use it.</span><span class="step-more">Technical details</span></summary>
+            <p>Combine workload equations with dated rate tables. Vary traffic, data size and reuse to compare plausible outcomes and expose missing inputs.</p>
+          </details>
+          <details>
+            <summary><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="./assets/frugal/icons.svg#check"/></svg></span><span class="step-title">Prevent</span><span class="step-description">Test whether an update pushes usage past your limits.</span><span class="step-more">Technical details</span></summary>
+            <p>Run measured or projected budget checks against a baseline and explicit limits. Your CI can require a passing check before release.</p>
+          </details>
+          <details>
+            <summary><span class="step-icon"><svg class="icon" aria-hidden="true"><use href="./assets/frugal/icons.svg#dial"/></svg></span><span class="step-title">Control</span><span class="step-description">Give your app cheaper ways to respond when funds run low.</span><span class="step-more">Technical details</span></summary>
+            <p>Generate a Python guard that reserves units before work begins and chooses from configured alternatives using a SQLite or PostgreSQL ledger.</p>
+          </details>
+        </div>
+        <p class="workflow-note">Install the skill, ask a question in your coding assistant, then review the evidence and trade-offs together. Analysis runs on your machine.</p>
+      </div>
+    </section>
+
+    <section class="section shell" id="simulator" aria-labelledby="sim-title">
+      <div class="section-heading spread">
+        <div><p class="eyebrow">Interactive cost lab</p><h2 id="sim-title">Small decisions.<br><em>Big monthly totals.</em></h2></div>
+        <p class="lead">Imagine a website that shows the same frequently requested information. Change the traffic or the amount of work it repeats and see how the two designs compare.</p>
+      </div>
+      <div class="simulator">
+        <form class="sim-controls" id="sim-inputs" autocomplete="off">
+          <h3>Set the workload</h3>
+          <div class="range"><label for="sim-users">Daily visitors</label><output for="sim-users" id="out-users">50,000</output><input type="range" id="sim-users" name="users" min="1000" max="150000" step="1000" value="50000"></div>
+          <div class="range"><label for="sim-frequency">Requests per visitor</label><output for="sim-frequency" id="out-frequency">10</output><input type="range" id="sim-frequency" name="frequency" min="1" max="30" value="10"></div>
+          <div class="range"><label for="sim-payload">Data per fresh answer</label><output for="sim-payload" id="out-payload">40 kB</output><input type="range" id="sim-payload" name="payload" min="5" max="200" step="5" value="40"></div>
+          <div class="range"><label for="sim-misses">Requests needing a fresh answer</label><output for="sim-misses" id="out-misses">20%</output><input type="range" id="sim-misses" name="misses" min="0" max="100" value="20"></div>
+          <div class="range"><label for="sim-budget">Monthly budget</label><output for="sim-budget" id="out-budget">$8</output><input type="range" id="sim-budget" name="budget" min="0" max="80" value="8"></div>
+          <button class="subtle-button" type="reset">Reset example</button>
+          <noscript><p>Enable JavaScript to adjust these settings. The chart shows the default example.</p></noscript>
+        </form>
+        <div class="sim-results">
+          <div class="sim-head"><h3>One month of traffic</h3><span class="tag">Illustrative</span></div>
+          <p class="sim-total"><strong data-sim="requests">15,000,000</strong><span>visitor requests in both designs</span></p>
+          <table class="compare-table">
+            <thead><tr><th scope="col">Monthly result</th><th scope="col"><span class="legend repeat"></span>Start over</th><th scope="col"><span class="legend reuse"></span>Reuse answers</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Fresh answers</th><td data-sim="freshRepeated">15,000,000</td><td data-sim="freshReused">3,000,000</td></tr>
+              <tr><th scope="row">Data from the main server</th><td data-sim="bytesRepeated">600 GB</td><td data-sim="bytesReused">120 GB</td></tr>
+              <tr><th scope="row">Processing time</th><td data-sim="cpuRepeated">41.7 h</td><td data-sim="cpuReused">8.3 h</td></tr>
+            </tbody>
+          </table>
+          <div class="cost-chart">
+            <h4>Estimated monthly bill</h4>
+            <div class="cost-line"><span>Start over</span><div class="bar-track" aria-hidden="true"><span class="bar repeat" id="cost-bar-repeat" style="--scale:1"></span></div><strong data-sim="costRepeated">$8.90</strong></div>
+            <div class="cost-line"><span>Reuse answers</span><div class="bar-track" aria-hidden="true"><span class="bar reuse" id="cost-bar-reuse" style="--scale:0.73"></span></div><strong data-sim="costReused">$6.50</strong></div>
+          </div>
+          <p id="sim-status" class="result-note" role="status">Starting over is $0.90 over your $8 budget. Reusing answers is $1.50 under it.</p>
+        </div>
+      </div>
+      <details class="disclosure">
+        <summary>See the assumptions and pricing</summary>
+        <p>We model 30 identical days and 10 milliseconds of processing per fresh answer. Both designs get the same visitor traffic. We count data from the main server only when it makes a fresh answer, using decimal kB and GB.</p>
+        <p>The pricing example uses the Cloudflare Workers Paid snapshot retrieved on 30 November 2026. It includes a $5 subscription, 10 million requests and 30 million CPU milliseconds. Extra usage costs $0.30 per million requests and $0.02 per million CPU milliseconds. All requests in this example count toward the request meter. Shown transfer is a usage metric and carries no separate charge in this example. Storage, databases, taxes and other services are outside the model.</p>
+        <p class="link-row"><a href="https://developers.cloudflare.com/workers/platform/pricing/">Cloudflare pricing</a><a href="https://github.com/orkunkinay/frugal/blob/main/pricing/catalog.json">Frugal’s price snapshot</a></p>
+      </details>
+    </section>
+
+    <section class="case section" id="ambleout" aria-labelledby="case-title">
+      <div class="shell">
+        <div class="section-heading spread">
+          <div><p class="eyebrow">Real-world case study</p><h2 id="case-title">The weekend<br><em>Ambleout hit its limit.</em></h2></div>
+          <p class="lead">Ambleout helps people find local events. Its pages kept working as automated visitors browsed combinations of dates, areas and categories. Behind the scenes, the site was rebuilding those pages over and over.</p>
+        </div>
+        <div class="incident">
+          <div class="incident-gauge">
+            <p class="eyebrow">Reported hosting incident</p>
+            <strong class="case-number">18.46 <span>GB</span></strong>
+            <p>against a <strong>10 GB allowance</strong></p>
+            <div class="incident-bar" aria-hidden="true"><span></span><i></i></div>
+            <div class="incident-scale" aria-hidden="true"><span>0 GB</span><span>10 GB limit</span><span>20 GB</span></div>
+          </div>
+          <div class="incident-explanation">
+            <h3>The hosting provider paused the live site.</h3>
+            <p>Vercel calls this meter <strong>Fast Origin Transfer</strong>. Think of the main server sending freshly assembled pages to a delivery network. Each trip counts toward the allowance.</p>
+            <dl class="incident-stats"><div><dt>Server runs</dt><dd>~550,000</dd></div><div><dt>Delivery requests</dt><dd>~592,000</dd></div><div><dt>Processing time</dt><dd>~3 h 27 m</dd></div></dl>
+          </div>
+        </div>
+        <div class="investigation">
+          <div class="attribution"><span class="eyebrow">Live traffic investigation</span><strong>93.6%</strong><p>of outbound data came from just three listing routes.</p></div>
+          <div><h3>Frugal helped trace the repeat work.</h3><p>Its code scan flagged the pages for dates, categories and areas. A separate Vercel query from 24–30 November 2026 confirmed those pages dominated data transfer. An earlier investigation found automated crawlers among the leading visitors. Database transfer was not measured.</p><a class="text-link" href="https://github.com/orkunkinay/frugal/blob/main/benchmarks/fixtures/ambleout/vercel.json">Inspect the live usage snapshot</a></div>
+        </div>
+        <div class="case-flow" aria-label="Ambleout serving designs">
+          <div class="flow-panel"><p class="mono">Before</p><h3>Build the page on every visit.</h3><ol><li>Visitor opens a listing</li><li>Main server reads and assembles it</li><li>Delivery network receives a fresh copy</li></ol></div>
+          <div class="flow-panel better"><p class="mono">After</p><h3>Prepare a page and share it.</h3><ol><li>Prepare common listings in advance</li><li>Many visitors get a saved copy</li><li>Refresh on a schedule and compute custom filters when needed</li></ol></div>
+        </div>
+        <div class="replay">
+          <div class="replay-header"><div><span class="tag">Local replay · simulated delivery</span><h3>Same visit. Less work.</h3></div>
+            <label class="case-picker" hidden>Replay scenario<select id="case-scenario"><option value="human visitors (40 sessions)">40 human sessions</option><option value="crawler that obeys robots.txt">Crawler following site rules</option><option value="crawler that ignores robots.txt">Crawler ignoring site rules</option><option value="crawler that ignores robots.txt, repeat visit">Returning crawler ignoring rules</option></select></label>
+          </div>
+          <p id="case-summary" role="status">The same 561 requests were replayed against each version.</p>
+          <div class="replay-grid">
+            <div class="replay-metric"><h4>Data from the main server</h4><div class="pair"><strong id="case-mb-before">28.70 MB</strong><span aria-label="to">→</span><strong id="case-mb-after">0.63 MB</strong></div><div class="bar-track" aria-hidden="true"><span class="bar repeat"></span></div><div class="bar-track" aria-hidden="true"><span class="bar reuse" id="case-mb-bar" style="--scale:0.022"></span></div></div>
+            <div class="replay-metric"><h4>Server runs</h4><div class="pair"><strong id="case-runs-before">480</strong><span aria-label="to">→</span><strong id="case-runs-after">9</strong></div><div class="bar-track" aria-hidden="true"><span class="bar repeat"></span></div><div class="bar-track" aria-hidden="true"><span class="bar reuse" id="case-runs-bar" style="--scale:0.0188"></span></div></div>
+            <div class="replay-metric"><h4>Requests served from a saved copy</h4><div class="pair"><strong id="case-hit-before">14.4%</strong><span aria-label="to">→</span><strong id="case-hit-after">98.4%</strong></div><div class="bar-track" aria-hidden="true"><span class="bar repeat" id="case-hit-before-bar" style="--scale:0.144"></span></div><div class="bar-track" aria-hidden="true"><span class="bar reuse" id="case-hit-after-bar" style="--scale:0.984"></span></div></div>
+          </div>
+          <p class="replay-foot">The replay used real local page responses and a simulated delivery network. Post-change production bills, performance and reliability were not measured here.</p>
+        </div>
+        <details class="disclosure case-disclosure"><summary>See the live totals and a monthly projection</summary>
+          <p>The separate 24–30 November query recorded 19.56 GB of outbound data, 586,959 server runs and 611,997 delivery requests. These figures describe the investigation window, which differs from the provider’s reported allowance incident.</p>
+          <p>In a separate model of 600,000 monthly listing requests, rebuilding every page would transfer 19.50 GB. Preparing common pages in advance would transfer about 2.05 GB if 10% of visits still required fresh work and there were 3,000 scheduled rebuilds. Those assumptions still need production verification. <a href="https://github.com/orkunkinay/frugal/blob/main/benchmarks/fixtures/ambleout/workload.json">Inspect the projection inputs</a>.</p>
+        </details>
+        <p class="link-row case-links"><a href="https://github.com/orkunkinay/frugal/blob/main/docs/ambleout.md">Full case study and assumptions</a><a href="https://github.com/orkunkinay/frugal/blob/main/benchmarks/fixtures/ambleout/replay.json">Replay data</a><a href="https://ambleout.com">Visit Ambleout</a></p>
+      </div>
+    </section>
+
+    <section class="section shell checks-section" id="checks" aria-labelledby="checks-title">
+      <div class="section-heading spread">
+        <div><p class="eyebrow">Before release</p><h2 id="checks-title">It passes the tests.<br><em>Can it pass the budget?</em></h2></div>
+        <p class="lead">A software update can show exactly the right information and still make the site more expensive to run. A financial test gives your team one more thing to check before the update goes live.</p>
+      </div>
+      <div class="checks-grid">
+        <div class="check-demo panel">
+          <div class="panel-head"><h3>Release check</h3><span class="tag">Illustrative</span></div>
+          <p>A change makes a page fetch its information three times. The monthly policy allows at most <strong>200,000 requests</strong>.</p>
+          <div class="check-row"><span>Shows the correct information</span><strong class="state good">Pass</strong></div>
+          <div class="check-row"><span id="check-count">300,000 requests / month</span><strong class="state warning" id="check-state">Over limit</strong></div>
+          <button class="button secondary" id="check-toggle" type="button" aria-controls="check-result" hidden>Reuse the answer and retest</button>
+          <p id="check-result" class="result-note" role="status">The page works. The usage check blocks the release.</p>
+        </div>
+        <div class="prose-aside"><h3>Choose what you want to protect.</h3><p>Put a limit on spending, data sent or work done. Frugal runs that check against a forecast or a measurement. You can also compare a change with a previous version.</p><p>Make the check a requirement in your release pipeline and it can stop a change that breaks the budget.</p><a class="text-link" href="https://github.com/orkunkinay/frugal/blob/main/references/policy.md">Read the financial policy guide</a></div>
+      </div>
+    </section>
+
+    <section class="guard section" id="protection" aria-labelledby="guard-title">
+      <div class="shell guard-grid">
+        <div class="section-heading">
+          <p class="eyebrow">While your app runs</p>
+          <h2 id="guard-title">Save room for<br><em>what matters.</em></h2>
+          <p class="lead">Think of an electricity budget. As you approach it, you might put off the laundry and keep the lights on. You can give your app similar choices.</p>
+          <p>Frugal can generate a guard that reserves room for each operation before it starts. Your app provides the alternatives. A cheaper saved answer can keep a page useful when optional work has to wait.</p>
+          <p class="guard-limit">Protection applies to the work you connect to the guard. Late bills and usage elsewhere can still lead to extra charges.</p>
+          <a class="text-link" href="https://github.com/orkunkinay/frugal/blob/main/references/runtime.md">Read the runtime integration guide</a>
+        </div>
+        <div class="guard-demo">
+          <div class="panel-head"><h3>Budget remaining</h3><span class="tag">Illustrative</span></div>
+          <div class="range guard-range"><label for="guard-budget">Available units</label><output for="guard-budget" id="guard-value">3 units</output><input type="range" id="guard-budget" name="guard-budget" min="0" max="12" value="3"></div>
+          <p class="guard-reserve">Two units are reserved for essential work.</p>
+          <div class="guard-row"><div><strong>Prepare a live result</strong><span>4 units · optional</span></div><span class="state mild" id="guard-live">Use saved answer</span></div>
+          <div class="guard-row"><div><strong>Refresh background report</strong><span>2 units · optional</span></div><span class="state warning" id="guard-report">Wait</span></div>
+          <div class="guard-row"><div><strong>Serve the essential page</strong><span>1 unit · essential</span></div><span class="state good" id="guard-essential">Continue</span></div>
+          <p class="guard-result" id="guard-result" role="status">Serve the saved result for one unit, keep the essential page available and defer the report.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell evidence-section" id="evidence" aria-labelledby="evidence-title">
+      <div class="section-heading spread">
+        <div><p class="eyebrow">Benchmarks &amp; evidence</p><h2 id="evidence-title">Results you<br><em>can reproduce.</em></h2></div>
+        <p class="lead">Frugal measures what it can and shows where an estimate breaks down. These tests ran locally with known inputs and no paid infrastructure.</p>
+      </div>
+      <div class="bench-grid">
+        <article class="bench-cell">
+          <p class="mono">Source scan</p><strong class="bench-number" data-bench="detector">9 / 9</strong>
+          <h3>Labeled findings detected</h3><p>Across two small test repositories. Zero false positives in that sample. Accuracy on unfamiliar projects is still an open question.</p>
+          <div class="bar-track" aria-hidden="true"><span class="bar reuse"></span></div>
+        </article>
+        <article class="bench-cell">
+          <p class="mono">Budget guard</p><strong class="bench-number" data-bench="overshoot">0 units</strong>
+          <h3>Reserved above the limit</h3><p>A local SQLite trial admitted <strong data-bench="admitted">100</strong> of <strong data-bench="attempts">250</strong> attempts with 12 concurrent workers. A separate PostgreSQL test also recorded zero reservation overshoot.</p>
+          <div class="bar-track segmented" aria-hidden="true"><span class="bar reuse" id="bench-admitted" style="--scale:0.4"></span></div>
+        </article>
+        <article class="bench-cell">
+          <p class="mono">Forecast stress test</p><strong class="bench-number" data-bench="forecast">~96%</strong>
+          <h3>Too low when requests changed</h3><p>The estimate matched the familiar traffic it was fitted to. It underestimated data badly when it assumed that brand-new requests could reuse saved answers.</p>
+          <div class="bar-track" aria-hidden="true"><span class="bar repeat" id="bench-error" style="--scale:0.96"></span></div>
+        </article>
+      </div>
+      <div class="evidence-note"><div><h3>The agent comparison is still open.</h3><p>Trials are prepared for three groups: a coding agent alone, with Frugal’s instructions, and with its local tools. The trials have yet to run, so there is no comparative result for agent speed, token use or code quality.</p></div><div class="inline-command"><code id="bench-command">python3 benchmarks/run.py</code><button class="copy-button" type="button" data-copy="bench-command" aria-label="Copy benchmark command" hidden><svg class="icon" aria-hidden="true"><use href="./assets/frugal/icons.svg#copy"/></svg><span>Copy</span></button></div></div>
+      <p class="link-row"><a href="https://github.com/orkunkinay/frugal/blob/main/benchmarks/README.md">Methodology</a><a href="https://github.com/orkunkinay/frugal/blob/main/benchmarks/results.json">Recorded results</a><a href="https://github.com/orkunkinay/frugal/blob/main/benchmarks/run.py">Benchmark code</a></p>
+    </section>
+
+    <section class="technology section" id="technical" aria-labelledby="technical-title">
+      <div class="shell">
+        <div class="section-heading spread">
+          <div><p class="eyebrow">For engineers</p><h2 id="technical-title">The skill and<br><em>the machinery.</em></h2></div>
+          <p class="lead">Your coding agent reads the skill when it needs guidance. Local Python tools handle the calculations. A generated guard can run inside your application after you wire it in.</p>
+        </div>
+        <figure class="technical-figure">
+          <div class="arch-row"><div><svg class="icon" aria-hidden="true"><use href="./assets/frugal/icons.svg#terminal"/></svg><strong>Coding agent</strong><span>Codex or Claude Code</span></div><span class="arch-connector" aria-hidden="true"></span><div><img src="./assets/frugal/mark.svg" alt="" width="28" height="28"><strong>Frugal skill</strong><span>Instructions and tools</span></div><span class="arch-connector" aria-hidden="true"></span><div><svg class="icon" aria-hidden="true"><use href="./assets/frugal/icons.svg#trend"/></svg><strong>Local analysis</strong><span>Scan, estimate, test</span></div></div>
+          <figcaption>Use source and usage snapshots to model a change and check it against your policy. Runtime enforcement is a separate integration inside your app.</figcaption>
+        </figure>
+        <div class="tech-details">
+          <details class="disclosure"><summary>Discovery, providers and cost equations</summary><p>Bounded Python and JavaScript/TypeScript analysis builds a graph of likely services and billable entry points. Workload formulas have explicit measured, inferred, or assumed inputs. The dated catalog covers selected Vercel, Supabase and Cloudflare rates; you can override rates and import Vercel exports. Supabase and Cloudflare usage needs manual normalization.</p><p class="link-row"><a href="https://github.com/orkunkinay/frugal/blob/main/references/providers.md">Provider coverage</a><a href="https://github.com/orkunkinay/frugal/blob/main/references/model.md">Model inputs</a></p></details>
+          <details class="disclosure"><summary>Financial policies and release gates</summary><p>The Python-standard-library engine handles allowances, fixed fees, marginal tiers and credits. Use a versioned JSON policy with measured or projected snapshots, a comparable baseline, and explicit limits. The command exits unsuccessfully when a required result is missing or outside the policy.</p><p class="link-row"><a href="https://github.com/orkunkinay/frugal/blob/main/examples/frugal.json">Example policy</a><a href="https://github.com/orkunkinay/frugal/blob/main/references/policy.md">CI and exit codes</a></p></details>
+          <details class="disclosure"><summary>Runtime guard and implementation limits</summary><p>The generated Python guard uses weighted, atomic reservations and caller-supplied fallback actions. SQLite works on a single host. The optional PostgreSQL ledger shares a budget across app instances. Your application still owns retries, fallback quality and its provider-level limits.</p><p class="link-row"><a href="https://github.com/orkunkinay/frugal/blob/main/references/runtime.md">Runtime integration</a><a href="https://github.com/orkunkinay/frugal/blob/main/docs/status.md">Capability status</a></p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="install section" id="install" aria-labelledby="install-title">
+      <div class="shell install-grid">
+        <div class="install-copy">
+          <p class="eyebrow">Get started</p>
+          <h2 id="install-title">Give your agent<br><em>a budget.</em></h2>
+          <p class="lead">Install Frugal, open a project in your coding assistant and start with a question. An initial source audit works without billing credentials.</p>
+          <h3>Ask your assistant</h3>
+          <ul class="prompts"><li>“Why is my website so expensive to run?”</li><li>“What happens to the budget if traffic grows tenfold?”</li><li>“Check whether this update makes the app more expensive.”</li></ul>
+          <a class="text-link" href="https://github.com/orkunkinay/frugal#install">Open the installation guide on GitHub</a>
+        </div>
+        <div class="install-panel">
+          <div class="panel-head"><h3>Install from a local checkout</h3><svg class="icon" aria-hidden="true"><use href="./assets/frugal/icons.svg#terminal"/></svg></div>
+          <p>You’ll need Python 3.11 or newer and a local copy of the Frugal repository. Git is used for cloning and comparing changes.</p>
+          <p class="install-label">From the Frugal directory, run the command for your assistant.</p>
+          <div class="command"><span>Codex</span><div class="inline-command"><code id="codex-command">python3 scripts/install.py --agent codex</code><button class="copy-button" type="button" data-copy="codex-command" aria-label="Copy Codex installation command" hidden><svg class="icon" aria-hidden="true"><use href="./assets/frugal/icons.svg#copy"/></svg><span>Copy</span></button></div></div>
+          <div class="command"><span>Claude Code</span><div class="inline-command"><code id="claude-command">python3 scripts/install.py --agent claude-code</code><button class="copy-button" type="button" data-copy="claude-command" aria-label="Copy Claude Code installation command" hidden><svg class="icon" aria-hidden="true"><use href="./assets/frugal/icons.svg#copy"/></svg><span>Copy</span></button></div></div>
+          <p>Start a new session. In Codex, ask it to use <code>$frugal</code>. In Claude Code, use <code>/frugal</code>.</p>
+          <details class="disclosure"><summary>Install in just one project</summary><p>Add <code>--project /path/to/project</code> to the command. The installer links the checkout and preserves an existing installation.</p></details>
+          <p class="visually-hidden" id="copy-feedback" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell faq" id="faq" aria-labelledby="faq-title">
+      <div class="section-heading"><p class="eyebrow">FAQ</p><h2 id="faq-title">Questions,<br><em>answered.</em></h2></div>
+      <div>
+        <details class="disclosure"><summary>What is Frugal? Do I need technical knowledge?</summary><p>It’s an add-on that helps a coding assistant look at the cost of running software. You can ask in everyday language. Your assistant can explain what it finds and help you choose what to change.</p></details>
+        <details class="disclosure"><summary>Is Frugal free? Does it need another AI subscription?</summary><p>Frugal is open-source under the MIT license. It uses the coding assistant you already have. Its scripts run locally and use no additional paid API, subscription or MCP server.</p></details>
+        <details class="disclosure"><summary>Does it work with my existing app or coding assistant?</summary><p>Yes. Codex and Claude Code have a verified install path. You can start with a source audit of an existing app. Frugal recognizes selected Vercel, Supabase and Cloudflare services and can accept your own usage and pricing inputs.</p></details>
+        <details class="disclosure"><summary>Does Frugal run continuously or need my credentials?</summary><p>The skill runs when your coding assistant uses it. A source audit needs no credentials. To investigate a real bill, you can supply usage exports from your provider. A generated runtime guard runs only where your app calls it.</p></details>
+        <details class="disclosure"><summary>Can it prevent unexpected cloud bills?</summary><p>It can block a release that exceeds a limit and help an app avoid work it has budgeted for. Traffic outside the guard and delayed billing can still create an unexpected bill.</p></details>
+        <details class="disclosure"><summary>How accurate are the estimates?</summary><p>The calculations follow the inputs and rate table. The inputs can be wrong when traffic, answer sizes or reuse change. Frugal identifies missing information, compares scenarios, and distinguishes estimates from measurements.</p></details>
+        <details class="disclosure"><summary>How is this different from a dashboard that tracks spending?</summary><p>A dashboard helps you understand the bill so far. Frugal gives your coding assistant a way to reason about the cost of a code change, check it before release and integrate budget-aware choices into the app.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div><a class="brand" href="#top" translate="no"><img src="./assets/frugal/mark.svg" alt="" width="36" height="36">Frugal</a><p>Make coding agents financially aware.</p></div>
+      <nav aria-label="Footer"><a href="#install">Get started</a><a href="#technical">Technical docs</a><a href="https://github.com/orkunkinay/frugal">GitHub</a><a href="https://github.com/orkunkinay/frugal/blob/main/LICENSE">MIT license</a></nav>
+    </div>
+  </footer>
+</body>
+</html>
