@@ -1,0 +1,38 @@
+"""Repository signals and normalized provider meter identifiers."""
+
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Provider:
+    name: str
+    configs: tuple[str, ...]
+    packages: tuple[str, ...]
+    meters: tuple[str, ...]
+
+
+PROVIDERS = (
+    Provider("vercel", ("vercel.json",), ("@vercel/",), (
+        "origin_gb", "invocations", "cpu_h", "memory_gb_h", "edge_requests", "cdn_gb",
+    )),
+    Provider("supabase", ("supabase/config.toml",), ("@supabase/", "supabase"), (
+        "egress_gb", "cached_egress_gb", "compute_h",
+    )),
+    Provider("cloudflare", ("wrangler.toml", "wrangler.json", "wrangler.jsonc"),
+             ("@cloudflare/", "wrangler", "@opennextjs/cloudflare"),
+             ("requests", "cpu_ms", "d1_rows_read", "d1_rows_written")),
+    Provider("ai-api", (), ("openai", "@ai-sdk/", "@anthropic-ai/", "anthropic"),
+             ("input_tokens", "output_tokens")),
+    Provider("hosted-cache", (), ("@upstash/",), ("cache_commands",)),
+    Provider("object-storage", (), ("@aws-sdk/client-s3",), ("storage_requests", "storage_egress")),
+    Provider("external-auth", (), ("@clerk/", "next-auth"), ("auth_active_users",)),
+    Provider("background-jobs", (), ("inngest", "@trigger.dev/"), ("job_runs",)),
+    Provider("external-api", (), ("stripe", "resend"), ("third_party_calls",)),
+)
+
+
+def provider_for(package):
+    return [provider for provider in PROVIDERS if any(
+        package.startswith(name) if name.endswith("/") else package == name or package.startswith(name + "/")
+        for name in provider.packages
+    )]

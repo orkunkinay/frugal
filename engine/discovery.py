@@ -1,0 +1,331 @@
+"""Bounded, static, evidence-only repository inventory and lint."""
+
+import ast
+from collections import defaultdict
+import json
+import os
+from pathlib import Path
+import re
+import stat
+import subprocess
+
+from .providers import PROVIDERS, provider_for
+
+CODE = {".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx", ".py"}
+# Omit hidden directories, generated content, and common dependency trees.
+SKIP = {"node_modules", "vendor", "dist", "build", "coverage", "venv", "var", "__pycache__"}
+MAX_BYTES = 256 * 1024
+MAX_FILES = 4000
+MAX_ENTRIES = 40_000
+MAX_DIRECTORIES = 2000
+
+# Rule text is fixed. Reports never contain snippets or literal values from source.
+RULES = {
+    "network-timer": ("high", "high", "low", "A recurring timer directly wraps a network request.",
+                      "active clients × active seconds / interval × requests",
+                      "Pause on hidden tabs, deduplicate, or use change events.",
+                      "Pausing increases staleness. Push adds connections and reconnect work.",
+                      "Record requests per visible and hidden session over a fixed duration."),
+    "loop-query": ("medium", "high", "medium", "A loop body contains a query or outbound request.",
+                   "requests × items × calls per item",
+                   "Batch lookups, bound per-item work, or use a joined query.",
+                   "Batching changes failure granularity. Joins can increase returned rows.",
+                   "Run the same request with 1, 10, and 100 items and count downstream calls."),
+    "wildcard-select": ("medium", "medium", "low", "A query projects every column.",
+                        "queries × rows × serialized bytes per row",
+                        "Select fields required by the consumer and paginate when needed.",
+                        "A narrower projection needs an explicit consumer contract.",
+                        "Compare serialized response size and output equivalence under the same dataset."),
+    "dynamic-page": ("medium", "high", "medium", "A page awaits searchParams or explicitly forces dynamic rendering.",
+                     "page requests × origin fraction × bytes and active CPU",
+                     "Separate public stable data from request-specific rendering and check cache eligibility.",
+                     "Static variants introduce regeneration and possible staleness. Preserve authentication and SEO.",
+                     "Compare cache status, pairwise output correctness, origin bytes, and function invocations."),
+    "cache-bypass": ("medium", "medium", "medium", "A fetch specifies no-store.",
+                     "fetches × uncached fraction × downstream bytes and execution",
+                     "Investigate a bounded cache only where keying and staleness are safe.",
+                     "Never share authenticated data across users. TTL changes freshness.",
+                     "Replay repeated equivalent requests and inspect downstream counters."),
+    "provider-call": ("medium", "high", "medium", "A metered model API method is called.",
+                      "calls × input and output tokens, plus tool and retry usage",
+                      "Set output and step budgets, deduplicate, and evaluate a smaller model.",
+                      "A smaller model can change completion quality and fallback rates.",
+                      "Record token counters and quality on a representative task set."),
+    "unbounded-loop": ("medium", "high", "medium", "A syntactically infinite loop contains an outbound call.",
+                       "attempts × per-attempt resource consumption",
+                       "Verify exits and cap attempts and elapsed time. Use bounded retries with jitter.",
+                       "A bounded retry can surface a transient failure. Preserve idempotency.",
+                       "Use a local stub that keeps failing and count attempts before termination."),
+    "broad-middleware": ("low", "medium", "low", "An application middleware or proxy file is present.",
+                         "matched requests × middleware work",
+                         "Check the matcher and skip static or irrelevant paths if safe.",
+                         "Narrowing scope can bypass required authentication or routing.",
+                         "Compare middleware matches, CPU, and authorization for representative route classes."),
+    "image-transform": ("medium", "medium", "medium", "A route calls an image transformation or image proxy helper.",
+                        "requests × distinct transform keys × miss rate (under a fixed request mix)",
+                        "Normalize transform variants, precompute stable assets, or cache responses safely.",
+                        "Precomputation adds build and storage costs. Restrict variants within quality requirements.",
+                        "Count distinct output variants, cache misses, and transformed bytes."),
+    "loop-logging": ("medium", "medium", "low", "A loop logs per item.",
+                     "executions × items × emitted bytes",
+                     "Aggregate routine logs and preserve security or diagnostic events.",
+                     "Sampling removes individual observations during incident analysis.",
+                     "Measure log bytes before and after a representative batch."),
+}
+
+# JavaScript signals use bounded lexical windows. Python uses AST below.
+LEX = re.compile(r"""//[^\n]*|/\*[\s\S]*?\*/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`""")
+NETWORK = r"\b(?:fetch|axios\.(?:get|post)|\w+\.query)\s*\("
+QUERY = r"\b\w+\.(?:query|findMany|findUnique|select|execute|rpc)\s*\("
+JS_PATTERNS = {
+    "network-timer": re.compile(r"\bsetInterval\s*\([^;]{0,340}?" + NETWORK),
+    "loop-query": re.compile(r"(?:\bfor\s*\([^\n]{1,200}\)\s*\{|\.(?:map|forEach)\s*\()[^}]{0,320}?(?:" + NETWORK + "|" + QUERY + ")"),
+    "wildcard-select": re.compile(r"\.select\s*\(\s*['\"]\*['\"]"),
+    "dynamic-page": re.compile(r"\bawait\s+(?:props\.)?searchParams\b|\bdynamic\s*=\s*['\"]force-dynamic['\"]"),
+    "cache-bypass": re.compile(r"\bfetch\s*\([^;]{0,260}?\bcache\s*:\s*['\"]no-store['\"]"),
+    "provider-call": re.compile(r"\.(?:chat\.completions|responses|messages)\.create\s*\("),
+    "unbounded-loop": re.compile(r"\bwhile\s*\(\s*true\s*\)\s*\{[^}]{0,340}?" + NETWORK),
+    "image-transform": re.compile(r"\b(?:sharp|transformImage|proxyImage)\s*\("),
+    "loop-logging": re.compile(r"\bfor\s*\([^\n]{1,200}\)\s*\{[^}]{0,320}?\bconsole\.(?:log|info|debug)\s*\("),
+}
+IMPORT = re.compile(r"""(?:\bfrom\s*|\bimport\s*\(?\s*|\brequire\(\s*)['"]([@A-Za-z0-9_./-]{1,160})['"]""")
+ROUTE = re.compile(r"(?:^|/)(?:app/(?:.*/)?route|pages/api/.+|workers/[^/]+|functions/.+)\.[^.]+$")
+PAGE = re.compile(r"(?:^|/)app/(?:.*/)?page\.[^.]+$")
+
+
+def read_source(path):
+    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
+    try:
+        if path.is_symlink() or not stat.S_ISREG(path.lstat().st_mode):
+            return None
+        with os.fdopen(os.open(path, flags), "rb") as source:
+            if not stat.S_ISREG(os.fstat(source.fileno()).st_mode):
+                return None
+            data = source.read(MAX_BYTES + 1)
+        if len(data) <= MAX_BYTES and b"\0" not in data:
+            return data.decode("utf-8")
+    except (OSError, UnicodeError):
+        return None
+    return None
+
+
+def candidates(root):
+    stack = [root]
+    paths = []
+    entries = 0
+    directories = 0
+    truncated = False
+    while stack:
+        directory = stack.pop()
+        directories += 1
+        try:
+            with os.scandir(directory) as contents:
+                batch = []
+                for entry in contents:
+                    entries += 1
+                    if entries > MAX_ENTRIES:
+                        return sorted(paths), True
+                    if not entry.name.startswith(".") and entry.name not in SKIP:
+                        batch.append(entry)
+            for entry in sorted(batch, key=lambda item: item.name):
+                if entry.is_dir(follow_symlinks=False):
+                    stack.append(Path(entry.path))
+                elif entry.is_file(follow_symlinks=False):
+                    path = Path(entry.path)
+                    config = any(path.name == Path(name).name
+                                 for provider in PROVIDERS for name in provider.configs)
+                    if path.suffix in CODE or path.name == "package.json" or config:
+                        if len(paths) >= MAX_FILES:
+                            return sorted(paths), True
+                        paths.append(path)
+        except OSError:
+            truncated = True
+        if directories >= MAX_DIRECTORIES and stack:
+            return sorted(paths), True
+    return sorted(paths), truncated
+
+
+def changed_paths(root, base):
+    def git(*args):
+        result = subprocess.run(["git", "-C", str(root), *args], check=True, timeout=15,
+                                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        return result.stdout
+
+    try:
+        commit = git("rev-parse", "--verify", "--end-of-options", base + "^{commit}").strip().decode("ascii")
+        git_root = Path(os.fsdecode(git("rev-parse", "--show-toplevel").rstrip(b"\n")))
+        prefix = root.relative_to(git_root).as_posix()
+        tracked = git("diff", "--no-ext-diff", "--no-textconv", "--name-only", "-z", "--no-renames", commit, "--", ".")
+        untracked = git("ls-files", "--others", "--exclude-standard", "-z", "--", ".")
+    except (OSError, ValueError, subprocess.SubprocessError):
+        raise ValueError("expected a Git repository and a valid base commit") from None
+    # git diff names are top-level relative, ls-files names are cwd relative.
+    paths = set()
+    for value in tracked.split(b"\0"):
+        if value and (prefix == "." or os.fsdecode(value).startswith(prefix + "/")):
+            paths.add(os.fsdecode(value) if prefix == "." else os.fsdecode(value)[len(prefix) + 1:])
+    paths.update(os.fsdecode(value) for value in untracked.split(b"\0") if value)
+    return paths
+
+
+def masked_js(source):
+    literals = {'"*"', "'*'", '"no-store"', "'no-store'", '"force-dynamic"', "'force-dynamic'"}
+
+    def mask(match):
+        value = match.group()
+        return value if value in literals else re.sub(r"[^\n]", " ", value)
+
+    return LEX.sub(mask, source)
+
+
+def python_signals(source):
+    tree = ast.parse(source)
+    imports = []
+    observations = []
+    loop_types = (ast.For, ast.AsyncFor, ast.While)
+    parents = {}
+    for parent in ast.walk(tree):
+        for child in ast.iter_child_nodes(parent):
+            parents[child] = parent
+        if isinstance(parent, ast.Import):
+            imports.extend((alias.name.split(".")[0], parent.lineno) for alias in parent.names)
+        if isinstance(parent, ast.ImportFrom) and not parent.level and parent.module:
+            imports.append((parent.module.split(".")[0], parent.lineno))
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call) or not isinstance(node.func, ast.Attribute):
+            continue
+        attr = node.func.attr
+        if attr == "select" and any(isinstance(arg, ast.Constant) and arg.value == "*" for arg in node.args):
+            observations.append(("wildcard-select", node.lineno))
+        if attr == "create" and isinstance(node.func.value, ast.Attribute):
+            if node.func.value.attr in {"completions", "responses", "messages"}:
+                observations.append(("provider-call", node.lineno))
+        ancestor = parents.get(node)
+        while ancestor and not isinstance(ancestor, (*loop_types, ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)):
+            ancestor = parents.get(ancestor)
+        if isinstance(ancestor, loop_types):
+            if attr in {"query", "execute", "select", "fetchall", "request", "rpc"}:
+                observations.append(("loop-query", node.lineno))
+                if isinstance(ancestor, ast.While) and isinstance(ancestor.test, ast.Constant) and ancestor.test.value is True:
+                    observations.append(("unbounded-loop", node.lineno))
+            if attr in {"info", "debug", "log"}:
+                observations.append(("loop-logging", node.lineno))
+    return imports, observations
+
+
+def scan(root, base=None):
+    root = Path(root).resolve()
+    if not root.is_dir():
+        raise ValueError("scan target must be a directory")
+    changes = changed_paths(root, base) if base is not None else None
+    paths, truncated = candidates(root)
+    names = {path.relative_to(root).as_posix() for path in paths}
+    nodes = {}
+    edges = set()
+    findings = []
+    providers = defaultdict(set)
+    skipped = 0
+
+    def edge(source, target, relationship):
+        edges.add((source, target, relationship))
+
+    def signal(name, line, provider, kind):
+        source_id = "file:" + name
+        node_id = "service:" + provider.name
+        nodes.setdefault(source_id, "file")
+        nodes[node_id] = "service"
+        providers[provider.name].add((name, line, kind))
+        edge(source_id, node_id, kind)
+        for meter in provider.meters:
+            meter_id = "meter:" + provider.name + "/" + meter
+            nodes[meter_id] = "meter"
+            edge(node_id, meter_id, "possible-meter")
+
+    for path in paths:
+        name = path.relative_to(root).as_posix()
+        file_id = "file:" + name
+        observations = []
+        imports = []
+        source = read_source(path)
+        if source is None:
+            skipped += 1
+            continue
+        for provider in PROVIDERS:
+            for config in provider.configs:
+                if name == config or name.endswith("/" + config):
+                    signal(name, 1, provider, "configuration")
+                    if provider.name == "vercel":
+                        try:
+                            config_data = json.loads(source)
+                            if isinstance(config_data, dict) and isinstance(config_data.get("crons"), list) and config_data["crons"]:
+                                nodes["schedule:" + name] = "schedule"
+                                edge("schedule:" + name, file_id, "configured-in")
+                        except (ValueError, RecursionError):
+                            pass
+        if path.name == "package.json":
+            try:
+                data = json.loads(source)
+                for group in ("dependencies", "optionalDependencies", "devDependencies"):
+                    deps = data.get(group, {})
+                    if isinstance(deps, dict):
+                        for package in deps:
+                            for provider in provider_for(package):
+                                signal(name, 1, provider, group)
+            except (ValueError, AttributeError, RecursionError):
+                skipped += 1
+        elif path.suffix == ".py":
+            try:
+                imports, observations = python_signals(source)
+            except (SyntaxError, ValueError, RecursionError):
+                skipped += 1
+        elif path.suffix in CODE:
+            code = masked_js(source)
+            imports = [(m[1], source.count("\n", 0, m.start()) + 1) for m in IMPORT.finditer(source)
+                       if not code[m.start()].isspace()]
+            for rule, pattern in JS_PATTERNS.items():
+                if rule == "dynamic-page" and not PAGE.search(name):
+                    continue
+                if rule == "image-transform" and not ROUTE.search(name):
+                    continue
+                observations.extend((rule, code.count("\n", 0, m.start()) + 1) for m in pattern.finditer(code))
+            if path.stem in {"middleware", "proxy"} and name.count("/") <= 1:
+                observations.append(("broad-middleware", 1))
+        if ROUTE.search(name) or PAGE.search(name):
+            nodes[file_id] = "file"
+            nodes["entry:" + name] = "entrypoint"
+            edge("entry:" + name, file_id, "implemented-in")
+        for package, line in imports:
+            for provider in provider_for(package):
+                signal(name, line, provider, "import")
+            if package.startswith(("./", "../")):
+                # Resolve only observed literal relative imports and known extensions.
+                candidate = Path(os.path.normpath(path.parent / package))
+                if candidate.is_relative_to(root):
+                    relative = candidate.relative_to(root).as_posix()
+                    candidates_for_import = [relative] + [relative + extension for extension in sorted(CODE)]
+                    candidates_for_import += [relative + "/index" + extension for extension in sorted(CODE)]
+                    for imported in candidates_for_import:
+                        if imported in names:
+                            nodes[file_id] = "file"
+                            nodes["file:" + imported] = "file"
+                            edge(file_id, "file:" + imported, "imports")
+                            break
+        if changes is not None and name not in changes:
+            continue
+        for rule, line in sorted(set(observations)):
+            confidence, impact, effort, evidence, scaling, alternative, tradeoff, validation = RULES[rule]
+            findings.append(dict(rule=rule, path=name, line=line, confidence=confidence, impact=impact,
+                                 effort=effort, evidence=evidence, scaling=scaling, alternative=alternative,
+                                 tradeoff=tradeoff, validation=validation))
+    rank = {"high": 2, "medium": 1, "low": 0}
+    findings.sort(key=lambda item: (-rank[item["impact"]] - rank[item["confidence"]],
+                                    rank[item["effort"]], item["path"], item["line"], item["rule"]))
+    return {
+        "version": 1, "files": len(paths), "skipped": skipped, "truncated": truncated,
+        "changed_paths": sorted(changes) if changes is not None else None,
+        "providers": {name: [dict(path=path, line=line, kind=kind) for path, line, kind in sorted(signals)]
+                      for name, signals in sorted(providers.items())},
+        "graph": {"nodes": [dict(id=key, kind=kind) for key, kind in sorted(nodes.items())],
+                  "edges": [dict(source=s, target=t, relationship=r) for s, t, r in sorted(edges)]},
+        "findings": findings,
+    }
