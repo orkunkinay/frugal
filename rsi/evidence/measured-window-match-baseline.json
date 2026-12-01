@@ -1,0 +1,146 @@
+{
+  "candidate_base": "beef2e334445fe75c914be1411f585f30e51c086",
+  "candidate_dirty": false,
+  "elapsed_ms": 23,
+  "passed": null,
+  "protocol_anchor": "beef2e334445fe75c914be1411f585f30e51c086",
+  "protocol_digest": "4de84b1d2433a5b2bbb7bd43bb877bdb36f2f0a5b7e12b458ebb09cebc41d477",
+  "rows": {
+    "demand-mismatch": {
+      "expected": {
+        "cap": "pass",
+        "growth": "unmatched-workload",
+        "passed": false,
+        "window": "matched"
+      },
+      "observed": {
+        "cap": "pass",
+        "growth": "unmatched-workload",
+        "passed": false,
+        "window": null
+      }
+    },
+    "equal-duration": {
+      "expected": {
+        "cap": "pass",
+        "growth": "pass",
+        "passed": true,
+        "window": "matched"
+      },
+      "observed": {
+        "cap": "pass",
+        "growth": "pass",
+        "passed": true,
+        "window": null
+      }
+    },
+    "equal-exact": {
+      "expected": {
+        "cap": "pass",
+        "growth": "pass",
+        "passed": true,
+        "window": "matched"
+      },
+      "observed": {
+        "cap": "pass",
+        "growth": "pass",
+        "passed": true,
+        "window": null
+      }
+    },
+    "invalid-window": {
+      "expected": {
+        "invalid": true
+      },
+      "observed": {
+        "cap": "pass",
+        "growth": "pass",
+        "passed": true,
+        "window": null
+      }
+    },
+    "legacy": {
+      "expected": {
+        "cap": "pass",
+        "growth": "pass",
+        "passed": true,
+        "window": null
+      },
+      "observed": {
+        "cap": "pass",
+        "growth": "pass",
+        "passed": true,
+        "window": null
+      }
+    },
+    "missing-baseline": {
+      "expected": {
+        "cap": "pass",
+        "growth": "unknown-window",
+        "passed": false,
+        "window": "unknown"
+      },
+      "observed": {
+        "cap": "pass",
+        "growth": "unknown",
+        "passed": false,
+        "window": null
+      }
+    },
+    "missing-window": {
+      "expected": {
+        "cap": "pass",
+        "growth": "unknown-window",
+        "passed": false,
+        "window": "unknown"
+      },
+      "observed": {
+        "cap": "pass",
+        "growth": "pass",
+        "passed": true,
+        "window": null
+      }
+    },
+    "projected": {
+      "expected": {
+        "invalid": true
+      },
+      "observed": {
+        "cap": "pass",
+        "growth": "pass",
+        "passed": true,
+        "window": null
+      }
+    },
+    "shifted-exact": {
+      "expected": {
+        "cap": "pass",
+        "growth": "window-mismatch",
+        "passed": false,
+        "window": "different"
+      },
+      "observed": {
+        "cap": "pass",
+        "growth": "pass",
+        "passed": true,
+        "window": null
+      }
+    },
+    "short-window": {
+      "expected": {
+        "cap": "pass",
+        "growth": "window-mismatch",
+        "passed": false,
+        "window": "different"
+      },
+      "observed": {
+        "cap": "pass",
+        "growth": "pass",
+        "passed": true,
+        "window": null
+      }
+    }
+  },
+  "suite": "measured-window-match",
+  "version": 1
+}
