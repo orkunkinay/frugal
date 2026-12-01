@@ -152,6 +152,10 @@ The opt-in retry hint reduced 51 byte-limited admission attempts and 41 spending
 
 The adapter imports a reviewed, ungrouped summary as diagnostic estimates. Nine local fixtures covered decimal counts, real zero, empty data, and GraphQL and scope errors. Billed counts and CPU stayed unknown, and the output excluded the raw provider metadata. No authenticated requests were made. [Evidence](../rsi/evidence/cloudflare-offline-import.json) · [Cloudflare Analytics sampling](https://developers.cloudflare.com/analytics/graphql-api/sampling/)
 
+## Supabase cached and uncached egress
+
+The offline adapter split a synthetic 1,100 GB inclusive total into 300 GB uncached and 800 GB cached. It withheld the result when dates or scopes differed, a needed value was missing, or cached traffic exceeded the reported total. Billing evidence remained unknown in the fixture. No Ambleout egress values were inferred from those controls. [Evidence](../rsi/evidence/supabase-egress-split.json) · [Supabase dashboard meter definitions](https://supabase.com/docs/guides/platform/manage-your-usage/egress)
+
 ## Resume
 
 ```sh
@@ -195,6 +199,7 @@ python3 benchmarks/rsi_route_trace.py --anchor 8854949
 python3 benchmarks/rsi_python_imports.py --anchor 3fbdd6f
 python3 benchmarks/rsi_paced_retry.py --anchor ef57fc3
 python3 benchmarks/rsi_cloudflare_import.py --anchor 8b3d923
+python3 benchmarks/rsi_supabase_egress.py --anchor ad7dfe1
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -207,6 +212,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Check whether reviewed Supabase dashboard counts can separate cached traffic from the combined egress total without double counting it.
+1. Verify whether saved decisions still hold when checked against frozen inputs, even when an edited report comes with a matching changed checksum.
 2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
 3. Revisit a persistent repository index only when measured repeated audits justify its cost.

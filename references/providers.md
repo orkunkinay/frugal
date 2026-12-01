@@ -28,6 +28,12 @@ Use a reviewed, single-account `workersInvocationsAdaptive` GraphQL summary that
 
 For other exports, normalize one `usage` map as documented in [policy](policy.md). Write separate cumulative snapshots in [forecast format](model.md#billing-cycle-forecast) for complete-day projections. Diagnose static code and offline exports with local tools.
 
+## Supabase dashboard egress
+
+The Usage dashboard's total egress includes cached traffic. Its separate cached value must be subtracted when estimating uncached usage. Use the same organization, project or branch and the same time range for both readings. Dashboard totals may lag, and invoice quantities should be checked separately. [Supabase usage definitions](https://supabase.com/docs/guides/platform/manage-your-usage/egress) · [Billing scope](https://supabase.com/kb/troubleshooting/understanding-the-usage-summary-on-the-dashboard-D7Gnle)
+
+Run `python3 scripts/frugal.py import-supabase envelope.json` on a reviewed transcription. Use the reconciliation format below with an extra `account` alias and no `required` field. Record `account/total_egress_gb` and `account/cached_egress_gb` in `GB` as `observability`. The command keeps the original readings under `reported` and puts the split under `estimates`. If the cached value is missing or incompatible, uncached usage stays unknown. Keep a separate billing source for gating actual cost.
+
 ## Add or update a provider
 
 1. Add config or SDK signals in `engine/providers.py` and a positive and negative fixture. Keep the detector evidentiary.
