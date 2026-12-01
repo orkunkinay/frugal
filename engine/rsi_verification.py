@@ -12,6 +12,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 SUITES = {
+    "batched-admissions": ("rsi/batch-admission-protocol-v1.json", "benchmarks/rsi_batch_admission.py"),
     "policy-clock": ("rsi/policy-clock-protocol-v1.json", "benchmarks/rsi_policy_clock.py"),
     "cache-invalidation": ("rsi/cache-invalidation-protocol-v1.json", "benchmarks/rsi_cache_invalidation.py"),
     "cache-capacity-replay": ("rsi/cache-replay-protocol-v1.json", "benchmarks/rsi_cache_replay.py"),
@@ -179,6 +180,12 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs):
                          and number(row["observed_invocations"]) == reference[key]["archive_invocations"]
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
+                         for key, row in rows.items())
+        elif suite == "batched-admissions":
+            passed = all(row["writes"] == contract["writes"][key]
+                         and row["ledger"] == contract["ledgers"].get(key, reference[key]["ledger"])
+                         and row["error"] is (reference[key]["error"] or key == "invalid-batches")
+                         and all(row[field] == reference[key][field] for field in ("outcomes", "counts"))
                          for key, row in rows.items())
         elif suite == "policy-clock":
             passed = all(row["digest"] == row["stable_digest"] == reference[key]["stable_digest"]

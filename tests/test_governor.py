@@ -96,6 +96,9 @@ class GovernorTests(unittest.TestCase):
         spec.loader.exec_module(module)
         guard = module.Governor(self.path / "compiled.db", clock=lambda: self.now)
         self.assertEqual(guard.admit("page", "one").action, "fresh")
+        batch = guard.admit_batch([("page", "one"), ("page", "two")])
+        self.assertEqual([(item.status, item.action) for item in batch],
+                         [("duplicate", "fresh"), ("admitted", "fresh")])
         with self.assertRaises(FileExistsError):
             generate(config(), file)
 

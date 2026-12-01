@@ -12,6 +12,7 @@ import time
 
 CONFIG = None  # Replaced by the generator in application-specific modules.
 MAX_UNITS = 10**15
+MAX_BATCH = 32
 
 
 @dataclass(frozen=True)
@@ -168,49 +169,67 @@ class Governor:
 
     def admit(self, operation, key, *, retry_hint=False):
         """Only status 'admitted' permits execution. The caller owns idempotent effects."""
+        request = self._admission_input(operation, key)
+        with self.transaction() as execute:
+            return self._admit_in_transaction(execute, *request, retry_hint=retry_hint)
+
+    def admit_batch(self, requests, *, retry_hint=False):
+        """Reserve an ordered group atomically and return decisions after commit."""
+        if not isinstance(requests, (list, tuple)) or not 1 <= len(requests) <= MAX_BATCH:
+            raise ValueError("admission batch must contain 1–32 requests")
+        prepared = []
+        for item in requests:
+            if not isinstance(item, (list, tuple)) or len(item) != 2:
+                raise ValueError("each admission request needs an operation and an idempotency key")
+            prepared.append(self._admission_input(*item))
+        with self.transaction() as execute:
+            return [self._admit_in_transaction(execute, *item, retry_hint=retry_hint) for item in prepared]
+
+    def _admission_input(self, operation, key):
         choices = self.config["operations"][operation]
         if not isinstance(key, str) or not 1 <= len(key) <= 256:
             raise ValueError("expected a bounded, opaque idempotency key")
-        key_hash = digest(key)
+        return operation, choices, digest(key)
+
+    def _admit_in_transaction(self, execute, operation, choices, key_hash, *, retry_hint):
         retry_at = None
-        with self.transaction() as execute:
-            previous = execute("SELECT operation, action FROM frugal_admissions WHERE key = ?", (key_hash,)).fetchone()
-            if previous:
-                if previous[0] != operation:
-                    raise ValueError("idempotency key belongs to a different operation")
-                return Decision("duplicate", previous[1])
-            now = self.now(execute)
-            if not self.start <= now < self.end:
-                return Decision("outside-cycle")
-            total, external, frozen = self.state(execute)
-            if frozen:
-                return Decision("frozen")
-            can_hint = retry_hint and all(rule["priority"] == "optional" and "max_in_flight" not in rule
-                                          for rule in choices.values())
-            for action, rule in choices.items():
-                cost = rule["cost"]
-                limit = self.dims
-                if rule["priority"] == "optional":
-                    limit = self.optional_limit(now)
-                if any(cost[key] > 0 and total[key] + external[key] + cost[key] > limit[key]
-                       for key in self.dims):
-                    if can_hint:
-                        earliest = self.paced_retry_at(cost, total, external)
-                        if earliest is not None and (retry_at is None or earliest < retry_at):
-                            retry_at = earliest
+        previous = execute("SELECT operation, action FROM frugal_admissions WHERE key = ?", (key_hash,)).fetchone()
+        if previous:
+            if previous[0] != operation:
+                raise ValueError("idempotency key belongs to a different operation")
+            return Decision("duplicate", previous[1])
+        now = self.now(execute)
+        if not self.start <= now < self.end:
+            return Decision("outside-cycle")
+        total, external, frozen = self.state(execute)
+        if frozen:
+            return Decision("frozen")
+        can_hint = retry_hint and all(rule["priority"] == "optional" and "max_in_flight" not in rule
+                                      for rule in choices.values())
+        for action, rule in choices.items():
+            cost = rule["cost"]
+            limit = self.dims
+            if rule["priority"] == "optional":
+                limit = self.optional_limit(now)
+            if any(cost[key] > 0 and total[key] + external[key] + cost[key] > limit[key]
+                   for key in self.dims):
+                if can_hint:
+                    earliest = self.paced_retry_at(cost, total, external)
+                    if earliest is not None and (retry_at is None or earliest < retry_at):
+                        retry_at = earliest
+                continue
+            if "max_in_flight" in rule:
+                in_flight = execute("""SELECT COUNT(*) FROM frugal_admissions
+                    WHERE cycle = ? AND operation = ? AND action = ? AND actual IS NULL""",
+                    (self.start, operation, action)).fetchone()[0]
+                if in_flight >= rule["max_in_flight"]:
                     continue
-                if "max_in_flight" in rule:
-                    in_flight = execute("""SELECT COUNT(*) FROM frugal_admissions
-                        WHERE cycle = ? AND operation = ? AND action = ? AND actual IS NULL""",
-                        (self.start, operation, action)).fetchone()[0]
-                    if in_flight >= rule["max_in_flight"]:
-                        continue
-                receipt = secrets.token_hex(32)
-                execute("INSERT INTO frugal_admissions VALUES (?, ?, ?, ?, ?, ?, NULL)",
-                            (key_hash, self.start, operation, action, digest(receipt), compact(cost)))
-                committed = {key: total[key] + cost[key] for key in self.dims}
-                execute("UPDATE frugal_cycles SET total = ? WHERE start = ?", (compact(committed), self.start))
-                return Decision("admitted", action, receipt)
+            receipt = secrets.token_hex(32)
+            execute("INSERT INTO frugal_admissions VALUES (?, ?, ?, ?, ?, ?, NULL)",
+                    (key_hash, self.start, operation, action, digest(receipt), compact(cost)))
+            committed = {key: total[key] + cost[key] for key in self.dims}
+            execute("UPDATE frugal_cycles SET total = ? WHERE start = ?", (compact(committed), self.start))
+            return Decision("admitted", action, receipt)
         return Decision("deferred", retry_at=retry_at)
 
     def optional_limit(self, now):
