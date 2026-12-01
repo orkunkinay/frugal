@@ -74,6 +74,8 @@ Focused scans now flag common dependency, routing, and deployment changes for a 
 
 An optional policy field now checks selected demand counters before applying regression thresholds. The old gate treated a run with half the requests as a resource improvement. The new gate marks it as an unmatched workload. It reports missing and wrong-unit counters as unknown. A real zero and an unavailable cost remain distinct, and absolute caps and policies without the option behave as before. [Evidence](../rsi/evidence/policy-demand-match.json)
 
+The archived Ambleout human replay and both replays that ignored `robots.txt` passed the matched-request origin gate. The crawler that followed `robots.txt` made 1,500 requests before and 1,209 after. Frugal still reports the raw counts and withholds the like-for-like verdict. [Replay evidence](../rsi/evidence/ambleout-demand.json)
+
 ## Resume
 
 ```sh
@@ -96,6 +98,7 @@ python3 benchmarks/rsi_sweep_effort.py --anchor 0eb5150
 python3 benchmarks/rsi_provenance.py --anchor 56127b2
 python3 benchmarks/rsi_focus_coverage.py --anchor 8528768
 python3 benchmarks/rsi_policy_demand.py --anchor ee85593
+python3 benchmarks/rsi_ambleout_demand.py --anchor 280862d
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -108,6 +111,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Apply matched demand to the archived Ambleout replays and check which claims the counters support.
+1. Check whether compact scans can avoid graph work while preserving complete brief reports.
 2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
 3. Revisit a persistent repository index only when measured repeated audits justify its cost.

@@ -194,7 +194,7 @@ function setupReplay(replay) {
     bar("case-runs-bar", 100 * after.invocations / before.invocations);
     byId("case-summary").textContent = equalRequests
       ? `The same ${integer.format(before.requests)} requests were replayed against each version.`
-      : `The crawler made ${integer.format(before.requests)} requests before and ${integer.format(after.requests)} after. The new version exposed fewer crawlable links.`;
+      : `The crawler made ${integer.format(before.requests)} requests before and ${integer.format(after.requests)} after. The new version exposed fewer crawlable links, so Frugal showed the counts without treating them as a like-for-like comparison.`;
   }
 
   select.addEventListener("change", update);
