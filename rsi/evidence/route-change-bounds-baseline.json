@@ -1,0 +1,192 @@
+{
+  "candidate_base": "d29f9aac82d627f141901a5f4d1a0bea09fcf3ef",
+  "candidate_dirty": false,
+  "elapsed_ms": 10,
+  "passed": null,
+  "protocol_anchor": "d29f9aac82d627f141901a5f4d1a0bea09fcf3ef",
+  "protocol_digest": "49684446f9865ae249c30ba1b3f3c1612a16ba192ec34a0920939685de14b6e9",
+  "rows": {
+    "different-meter": {
+      "zero_imputed": [
+        [
+          1,
+          -700
+        ],
+        [
+          2,
+          200
+        ],
+        [
+          3,
+          600
+        ]
+      ]
+    },
+    "different-project": {
+      "zero_imputed": [
+        [
+          1,
+          -700
+        ],
+        [
+          2,
+          200
+        ],
+        [
+          3,
+          600
+        ]
+      ]
+    },
+    "explicit-zero": {
+      "zero_imputed": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    "inconsistent": {
+      "zero_imputed": [
+        [
+          1,
+          -700
+        ],
+        [
+          2,
+          200
+        ],
+        [
+          3,
+          600
+        ]
+      ]
+    },
+    "internal-mismatch": {
+      "zero_imputed": [
+        [
+          1,
+          -700
+        ],
+        [
+          2,
+          200
+        ],
+        [
+          3,
+          600
+        ]
+      ]
+    },
+    "native-cpu": {
+      "zero_imputed": [
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "no-total": {
+      "zero_imputed": [
+        [
+          1,
+          -700
+        ],
+        [
+          2,
+          200
+        ],
+        [
+          3,
+          600
+        ]
+      ]
+    },
+    "null-group": {
+      "zero_imputed": [
+        [
+          1,
+          -700
+        ],
+        [
+          2,
+          200
+        ],
+        [
+          3,
+          600
+        ]
+      ]
+    },
+    "overlap": {
+      "zero_imputed": [
+        [
+          1,
+          -700
+        ],
+        [
+          2,
+          200
+        ],
+        [
+          3,
+          600
+        ]
+      ]
+    },
+    "shift": {
+      "zero_imputed": [
+        [
+          1,
+          -700
+        ],
+        [
+          2,
+          200
+        ],
+        [
+          3,
+          600
+        ]
+      ]
+    },
+    "straddles-zero": {
+      "zero_imputed": [
+        [
+          1,
+          -700
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          100
+        ]
+      ]
+    },
+    "unequal-duration": {
+      "zero_imputed": [
+        [
+          1,
+          -700
+        ],
+        [
+          2,
+          200
+        ],
+        [
+          3,
+          600
+        ]
+      ]
+    }
+  },
+  "suite": "route-change-bounds",
+  "version": 1
+}
