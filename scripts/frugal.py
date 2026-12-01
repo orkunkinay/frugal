@@ -47,6 +47,9 @@ def cli():
     cache = commands.add_parser("replay-cache", help="model origin work at different LRU cache sizes")
     cache.add_argument("trace")
 
+    coalescing = commands.add_parser("replay-coalescing", help="compare sharing overlapping origin work with standalone requests")
+    coalescing.add_argument("trace")
+
     gate = commands.add_parser("check", help="evaluate a versioned financial policy")
     gate.add_argument("policy")
     gate.add_argument("candidate")
@@ -207,6 +210,10 @@ def run(args):
         from engine.cache_replay import replay_cache
 
         return replay_cache(load(args.trace)), 0
+    if args.command == "replay-coalescing":
+        from engine.coalescing import replay_coalescing
+
+        return replay_coalescing(load(args.trace)), 0
 
     from engine.policy import check, uses_cost
 
