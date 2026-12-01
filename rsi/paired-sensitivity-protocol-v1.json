@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "suites": {
+    "paired-sensitivity-interactions": {
+      "scenarios": [
+        "ordinary", "product", "negative", "allowance", "tier", "unbilled", "unknown", "unpriced",
+        "stale", "partial", "flat-axis", "disabled", "duplicate", "undeclared", "self-pair", "bound"
+      ],
+      "expected": {
+        "ordinary": null,
+        "product": {"pairs": 1, "usage": {"app/reads": "4"}, "cost": "8"},
+        "negative": {"pairs": 1, "usage": {"app/reads": "-4"}, "cost": "-8"},
+        "allowance": {"pairs": 1, "usage": {"app/reads": "0"}, "cost": "4"},
+        "tier": {"pairs": 1, "usage": {"app/reads": "0"}, "cost": "4"},
+        "unbilled": {"pairs": 8, "usage": {"app/reads": "0", "latency": "4"}, "cost": "0"},
+        "unknown": {"pairs": 1, "usage": {"app/reads": null}, "cost": null},
+        "unpriced": {"pairs": 1, "usage": {"app/reads": "4"}, "cost": null},
+        "stale": {"pairs": 1, "usage": {"app/reads": "4"}, "cost": null},
+        "partial": {"pairs": 1, "usage": {"app/reads": "4"}, "cost": null},
+        "flat-axis": {"pairs": 1, "usage": {"app/reads": "0"}, "cost": "0"},
+        "disabled": null,
+        "duplicate": {"error": "duplicate sensitivity interaction pair"},
+        "undeclared": {"error": "each sensitivity interaction needs two distinct bracketed variables"},
+        "self-pair": {"error": "each sensitivity interaction needs two distinct bracketed variables"},
+        "bound": {"error": "choose at most eight sensitivity interaction pairs"}
+      },
+      "no_extra_quotes": ["ordinary", "unbilled", "unknown", "unpriced", "disabled", "duplicate", "undeclared", "self-pair", "bound"],
+      "quality": "Compute the mixed finite difference for explicit pairs of sensitivity endpoints. Cover price-only threshold interactions, sign changes, missing usage, stale and absent prices. Preserve ordinary reports and quote counts when disabled. Quote at most four extra times per pair and reuse the reference quote for unchanged billed inputs."
+    }
+  }
+}
