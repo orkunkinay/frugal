@@ -204,6 +204,7 @@
       "suite": "diff-scan"
     },
     "freeze-legacy-baselines": {
+      "baseline_commit": "e54f7c290ef23d382b031d4c51a562d65383e762",
       "estimate": {
         "confidence": ".9",
         "effort_usd": 1,
@@ -217,9 +218,13 @@
         "seconds": 10,
         "tokens": 1400
       },
+      "evidence": "rsi/evidence/legacy-baseline.json",
+      "evidence_sha256": "e591afb8bf4ba5eceacea6968acea41e9aa99a79f6aff60dedebf13e8cdcb926",
+      "experiment_elapsed_ms": "190",
       "hypothesis": "Anchor the historical focused and compact scan baselines to reviewed Git objects, so changing a checkout copy cannot alter verdicts.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "91f183f5393928829e7edc0891a578b1740c0fba",
+      "status": "accepted",
+      "suite": "legacy-baseline"
     },
     "freshness-vs-residency": {
       "baseline_commit": "81449011fe940ef77c5e3af22aa362966bd8a246",

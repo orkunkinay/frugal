@@ -188,6 +188,17 @@
         "architecture"
       ]
     },
+    "pin-early-baseline-objects": {
+      "conditions": "Keep full Git history for these immutable comparisons. An initial extra ancestry lookup removed performance gains for two suites, so the final check uses the Git-pinned baseline report to verify its original anchor.",
+      "evidence": "rsi/evidence/legacy-baseline.json",
+      "lesson": "Editing a checkout baseline could invalidate a legitimate historical decision or enable a mismatched report. Both cases are prevented for focused and compact scans. The historical forecast rejection remains intact.",
+      "status": "validated",
+      "tags": [
+        "benchmark",
+        "git",
+        "quality"
+      ]
+    },
     "provisional-measurement": {
       "conditions": "The producer must supply the completeness flag. Previously unflagged observations remain treated as complete.",
       "evidence": "rsi/evidence/measurement-latency.json",

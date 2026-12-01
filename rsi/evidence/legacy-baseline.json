@@ -1,0 +1,32 @@
+{
+  "candidate_base": "e47332b190db8cd1c865f99164bc678f7a972188",
+  "candidate_dirty": false,
+  "elapsed_ms": 190,
+  "passed": true,
+  "protocol_anchor": "91f183f5393928829e7edc0891a578b1740c0fba",
+  "protocol_digest": "f4fd23701f3e4b61acc2126c889cb74cec739f194ae9c8349f4f513ae6104277",
+  "rows": {
+    "compact-tampered": {
+      "expected": "invalid",
+      "observed": "invalid"
+    },
+    "compact-valid": {
+      "expected": "accepted",
+      "observed": "accepted"
+    },
+    "focused-tampered": {
+      "expected": "invalid",
+      "observed": "invalid"
+    },
+    "focused-valid": {
+      "expected": "accepted",
+      "observed": "accepted"
+    },
+    "forecast-rejected": {
+      "expected": "rejected",
+      "observed": "rejected"
+    }
+  },
+  "suite": "legacy-baseline",
+  "version": 1
+}
