@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT))
 from engine.comparison import compare_workloads, sweep_workloads
 from engine.cost import prices
 from engine.data import as_json, load, versioned
-from engine.discovery import brief_scan, scan
+from engine.discovery import scan
 from engine.generate import generate
 from engine.imports import vercel_snapshot
 from engine.measurement import forecast, measurement
@@ -76,11 +76,11 @@ def cli():
 
 def run(args):
     if args.command == "scan":
+        if args.brief is not None:
+            return scan(args.repo, args.base, focus=args.focus, brief=args.brief), 0
         result = scan(args.repo, args.base, focus=args.focus)
         if args.json:
             return result, 0
-        if args.brief is not None:
-            return brief_scan(result, args.brief), 0
         print(f"Scanned {result['files']} candidate files; {result['skipped']} skipped or unparsed.")
         if result["scope"] == "changed-files":
             print("Changed files only. Provider inventory and graph are partial.")

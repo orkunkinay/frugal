@@ -320,7 +320,7 @@ def resolve_import(path, module, aliases, root, names):
     return None
 
 
-def scan(root, base=None, *, focus=False):
+def scan(root, base=None, *, focus=False, brief=None):
     root = Path(root).resolve()
     if not root.is_dir():
         raise ValueError("scan target must be a directory")
@@ -328,32 +328,36 @@ def scan(root, base=None, *, focus=False):
         raise ValueError("focused scan requires a Git base")
     changes = changed_paths(root, base) if base is not None else None
     paths, truncated = focused_candidates(root, changes) if focus else candidates(root)
-    names = {path.relative_to(root).as_posix() for path in paths}
+    build_graph = brief is None
+    names = {path.relative_to(root).as_posix() for path in paths} if build_graph else set()
     nodes = {}
     edges = set()
     findings = []
     providers = defaultdict(set)
     skipped = 0
     aliases = {}
-    for path in paths:
-        if path.name == "tsconfig.json":
-            try:
-                source = read_source(path)
-                if source is not None:
-                    aliases[path.parent] = local_aliases(source)
-            except (ValueError, AttributeError, RecursionError):
-                pass
+    if build_graph:
+        for path in paths:
+            if path.name == "tsconfig.json":
+                try:
+                    source = read_source(path)
+                    if source is not None:
+                        aliases[path.parent] = local_aliases(source)
+                except (ValueError, AttributeError, RecursionError):
+                    pass
     hosting_roots = {}
 
     def edge(source, target, relationship):
         edges.add((source, target, relationship))
 
     def signal(name, line, provider, kind):
+        providers[provider.name].add((name, line, kind))
+        if not build_graph:
+            return
         source_id = "file:" + name
         node_id = "service:" + provider.name
         nodes.setdefault(source_id, "file")
         nodes[node_id] = "service"
-        providers[provider.name].add((name, line, kind))
         edge(source_id, node_id, kind)
         for meter in provider.meters:
             meter_id = "meter:" + provider.name + "/" + meter
@@ -388,7 +392,7 @@ def scan(root, base=None, *, focus=False):
             for config in provider.configs:
                 if name == config or name.endswith("/" + config):
                     signal(name, 1, provider, "configuration")
-                    if provider.name == "vercel":
+                    if build_graph and provider.name == "vercel":
                         hosting_roots[path.parent] = provider
                         try:
                             config_data = json.loads(source)
@@ -435,7 +439,7 @@ def scan(root, base=None, *, focus=False):
                                     islice(pattern.finditer(code), MAX_SIGNALS_PER_FILE + 1))
             if path.stem in {"middleware", "proxy"} and name.count("/") <= 1:
                 observations.append(("broad-middleware", 1))
-        if ROUTE.search(name) or PAGE.search(name):
+        if build_graph and (ROUTE.search(name) or PAGE.search(name)):
             nodes[file_id] = "file"
             nodes["entry:" + name] = "entrypoint"
             edge("entry:" + name, file_id, "implemented-in")
@@ -444,7 +448,7 @@ def scan(root, base=None, *, focus=False):
         for package, line in imports[:MAX_SIGNALS_PER_FILE]:
             for provider in provider_for(package):
                 signal(name, line, provider, "import")
-            imported = resolve_import(path, package, aliases, root, names)
+            imported = resolve_import(path, package, aliases, root, names) if build_graph else None
             if imported:
                 nodes[file_id] = "file"
                 nodes["file:" + imported] = "file"
@@ -455,10 +459,11 @@ def scan(root, base=None, *, focus=False):
             if len(findings) >= 20_000:
                 truncated = True
                 break
-            nodes[file_id] = "file"
-            operation_id = f"operation:{name}:{line}:{rule}"
-            nodes[operation_id] = "operation"
-            edge(file_id, operation_id, "contains-signal")
+            if build_graph:
+                nodes[file_id] = "file"
+                operation_id = f"operation:{name}:{line}:{rule}"
+                nodes[operation_id] = "operation"
+                edge(file_id, operation_id, "contains-signal")
             confidence, impact, effort, evidence, scaling, alternative, tradeoff, validation = RULES[rule]
             findings.append(dict(rule=rule, path=name, line=line, confidence=confidence, impact=impact,
                                  effort=effort, evidence=evidence, scaling=scaling, alternative=alternative,
@@ -489,7 +494,7 @@ def scan(root, base=None, *, focus=False):
         reasons = wider_review(changes)
         if reasons:
             report["review_reasons"] = reasons
-    return report
+    return report if build_graph else brief_scan(report, brief)
 
 
 def brief_scan(report, limit):

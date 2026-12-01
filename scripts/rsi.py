@@ -185,7 +185,9 @@ def verdict(state, evidence, entry=None):
         raise ValueError("report uses a different protocol anchor")
     verify_revision(anchor, entry.get("baseline_commit"), evidence.get("candidate_base"))
     suite = evidence["suite"]
-    if suite == "ambleout-demand":
+    if suite == "brief-graph-effort":
+        protocol_path, runner = "rsi/brief-graph-protocol-v1.json", "benchmarks/rsi_brief_graph.py"
+    elif suite == "ambleout-demand":
         protocol_path, runner = "rsi/ambleout-demand-protocol-v1.json", "benchmarks/rsi_ambleout_demand.py"
     elif suite == "policy-demand-match":
         protocol_path, runner = "rsi/policy-demand-protocol-v1.json", "benchmarks/rsi_policy_demand.py"
@@ -247,7 +249,7 @@ def verdict(state, evidence, entry=None):
         errors = [(number(row["baseline_error"]), number(row["candidate_error"])) for row in rows.values()]
         passed = all(after <= before for before, after in errors) and any(
             after < before for before, after in errors)
-    elif suite in {"meter-coupling", "event-forecast", "reuse-sweep", "revision-reuse", "measurement-latency", "usage-coverage", "bounded-authority", "bounded-planning", "concurrent-revision", "sweep-effort", "evidence-provenance", "focused-coverage", "policy-demand-match", "ambleout-demand"}:
+    elif suite in {"meter-coupling", "event-forecast", "reuse-sweep", "revision-reuse", "measurement-latency", "usage-coverage", "bounded-authority", "bounded-planning", "concurrent-revision", "sweep-effort", "evidence-provenance", "focused-coverage", "policy-demand-match", "ambleout-demand", "brief-graph-effort"}:
         baseline = commit_hash(entry["baseline_commit"])
         reference = json.loads(git("show", f"{baseline}:rsi/evidence/{suite}-baseline.json"))["rows"]
 
@@ -288,6 +290,15 @@ def verdict(state, evidence, entry=None):
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
                          for key, row in rows.items())
+        elif suite == "brief-graph-effort":
+            passed = any(item["brief"]["resolutions"] for item in reference.values())
+            for key, row in rows.items():
+                prior, brief = reference[key], row["brief"]
+                passed = bool(passed and number(brief["resolutions"]) == 0
+                              and number(brief["source_reads"]) <= number(prior["brief"]["source_reads"])
+                              and brief["digest"] == prior["brief"]["digest"]
+                              and all(row["full"][field] == prior["full"][field]
+                                      for field in ("digest", "source_reads", "resolutions")))
         elif suite == "ambleout-demand":
             passed = all(row["requests"] == reference[key]["requests"]
                          and row["absolute"] == reference[key]["absolute"] == [False, True]
