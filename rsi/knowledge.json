@@ -659,6 +659,18 @@
         "analysis"
       ]
     },
+    "vercel-reconcile-top-routes": {
+      "conditions": "Route and total queries need the same project, account, environment, window and filters. Replace raw paths with local integer aliases. These are Observability counters and can differ from actual invoices.",
+      "evidence": "rsi/evidence/vercel-group-attribution.json",
+      "lesson": "When ranked routes sum to 0.8 GB of an independent 1 GB reading, leave 0.2 GB unattributed. Compare native units before display rounding and withhold shares for scope mismatches or overlapping groups.",
+      "status": "validated",
+      "tags": [
+        "vercel",
+        "billing",
+        "measurement",
+        "bandwidth"
+      ]
+    },
     "vercel-schedule-types": {
       "conditions": "Provider Schedules beta and legacy Cron Jobs have different configuration. A private source link requires an unambiguous source convention and explicit sole trigger. Actual deployment output, queue consumers and runtime configuration remain unverified.",
       "evidence": "rsi/evidence/vercel-beta-schedules.json",

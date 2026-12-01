@@ -138,6 +138,24 @@
       "status": "accepted",
       "suite": "batched-admissions"
     },
+    "bound-partial-route-deltas": {
+      "estimate": {
+        "confidence": ".89",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".85",
+        "impact_usd": 42,
+        "implementation_usd": 9,
+        "information_usd": 11,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 32,
+        "tokens": 3600
+      },
+      "hypothesis": "Compare matched route observations over equal duration windows. Use independently observed remainders to bound changes for routes missing from a top-N group instead of assuming zero traffic.",
+      "status": "queued",
+      "suite": null
+    },
     "bounded-history-archival": {
       "baseline_commit": "7865adbc5283e96b5763f0a22e1541bbd34295a1",
       "estimate": {
@@ -1276,6 +1294,7 @@
       "suite": "vercel-beta-schedules"
     },
     "vercel-grouped-resource-attribution": {
+      "baseline_commit": "2b3ed36b0b781c818bf3863436db33ed7213d042",
       "estimate": {
         "confidence": ".9",
         "effort_usd": 1,
@@ -1289,9 +1308,13 @@
         "seconds": 30,
         "tokens": 3500
       },
+      "evidence": "rsi/evidence/vercel-group-attribution.json",
+      "evidence_sha256": "c91798f2dc25b7ba07e69d95efaf0efc4659755354a3f7e0f543276130007158",
+      "experiment_elapsed_ms": "15",
       "hypothesis": "Compare reviewed grouped Vercel resource rows with an independent ungrouped total in the same project and window. Retain unattributed work and refuse incomplete or conflicting groups as evidence of billing coverage.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "f92cb60daa86ca1338b4b0dac3f586a181bd6b4b",
+      "status": "accepted",
+      "suite": "vercel-group-attribution"
     },
     "weekday-aware-anomaly": {
       "baseline_commit": "0136b7bc5362b9368615ed5e0319ab46304f463b",
