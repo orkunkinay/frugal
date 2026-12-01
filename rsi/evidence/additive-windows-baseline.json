@@ -1,0 +1,204 @@
+{
+  "candidate_base": "322d5d4cd4b80ffd30b88c9cbc0597857d272535",
+  "candidate_dirty": false,
+  "elapsed_ms": 11,
+  "passed": null,
+  "protocol_anchor": "322d5d4cd4b80ffd30b88c9cbc0597857d272535",
+  "protocol_digest": "53de1fe30b1d57c42fe1f9f07f496cddf765bd6ae0b235d6d2f9f22a3a109819",
+  "rows": {
+    "duplicate": {
+      "expected": {
+        "coverage": "partial",
+        "excluded": {},
+        "status": "conflict",
+        "value": null
+      },
+      "observed": {
+        "coverage": "partial",
+        "excluded": {
+          "a": "window",
+          "b": "window",
+          "c": "window",
+          "d": "window"
+        },
+        "status": "unavailable",
+        "value": null
+      }
+    },
+    "exact-only": {
+      "expected": {
+        "coverage": "partial",
+        "excluded": {
+          "a": "window",
+          "b": "window",
+          "c": "window"
+        },
+        "status": "unavailable",
+        "value": null
+      },
+      "observed": {
+        "coverage": "partial",
+        "excluded": {
+          "a": "window",
+          "b": "window",
+          "c": "window"
+        },
+        "status": "unavailable",
+        "value": null
+      }
+    },
+    "gap": {
+      "expected": {
+        "coverage": "partial",
+        "excluded": {},
+        "status": "incomplete-window",
+        "value": null
+      },
+      "observed": {
+        "coverage": "partial",
+        "excluded": {
+          "a": "window",
+          "c": "window"
+        },
+        "status": "unavailable",
+        "value": null
+      }
+    },
+    "incompatible-unit": {
+      "expected": {
+        "coverage": "partial",
+        "excluded": {
+          "b": "unit"
+        },
+        "status": "incompatible-unit",
+        "value": null
+      },
+      "observed": {
+        "coverage": "partial",
+        "excluded": {
+          "b": "unit"
+        },
+        "status": "incompatible-unit",
+        "value": null
+      }
+    },
+    "other-scope": {
+      "expected": {
+        "coverage": "partial",
+        "excluded": {
+          "b": "scope"
+        },
+        "status": "incomplete-window",
+        "value": null
+      },
+      "observed": {
+        "coverage": "partial",
+        "excluded": {
+          "a": "window",
+          "b": "scope",
+          "c": "window"
+        },
+        "status": "unavailable",
+        "value": null
+      }
+    },
+    "outside-target": {
+      "expected": {
+        "coverage": "partial",
+        "excluded": {
+          "a": "window"
+        },
+        "status": "incomplete-window",
+        "value": null
+      },
+      "observed": {
+        "coverage": "partial",
+        "excluded": {
+          "a": "window",
+          "b": "window",
+          "c": "window"
+        },
+        "status": "unavailable",
+        "value": null
+      }
+    },
+    "overlap": {
+      "expected": {
+        "coverage": "partial",
+        "excluded": {},
+        "status": "conflict",
+        "value": null
+      },
+      "observed": {
+        "coverage": "partial",
+        "excluded": {
+          "a": "window",
+          "b": "window",
+          "c": "window"
+        },
+        "status": "unavailable",
+        "value": null
+      }
+    },
+    "provisional": {
+      "expected": {
+        "coverage": "partial",
+        "excluded": {
+          "b": "unfinalized"
+        },
+        "status": "incomplete-window",
+        "value": null
+      },
+      "observed": {
+        "coverage": "partial",
+        "excluded": {
+          "a": "window",
+          "b": "window",
+          "c": "window"
+        },
+        "status": "unavailable",
+        "value": null
+      }
+    },
+    "shuffled-complete": {
+      "expected": {
+        "coverage": "complete",
+        "excluded": {},
+        "status": "matched",
+        "value": "10.25"
+      },
+      "observed": {
+        "coverage": "partial",
+        "excluded": {
+          "a": "window",
+          "b": "window",
+          "c": "window"
+        },
+        "status": "unavailable",
+        "value": null
+      }
+    },
+    "unconfirmed": {
+      "expected": {
+        "coverage": "partial",
+        "excluded": {
+          "b": "unfinalized"
+        },
+        "status": "incomplete-window",
+        "value": null
+      },
+      "observed": {
+        "coverage": "partial",
+        "excluded": {
+          "a": "window",
+          "b": "window",
+          "c": "window"
+        },
+        "status": "unavailable",
+        "value": null
+      }
+    }
+  },
+  "suite": "additive-windows",
+  "version": 1
+}
