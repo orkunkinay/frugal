@@ -1183,6 +1183,24 @@
       "status": "accepted",
       "suite": "bounded-planning"
     },
+    "specific-schedule-memory-ranking": {
+      "estimate": {
+        "confidence": ".94",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".95",
+        "impact_usd": 31,
+        "implementation_usd": 4,
+        "information_usd": 9,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 23,
+        "tokens": 2600
+      },
+      "hypothesis": "A broad repository's unrelated signals can outrank schedule guidance. Give explicit topics and narrow scheduled route traces priority while preserving ordinary whole-repository rankings.",
+      "status": "queued",
+      "suite": null
+    },
     "sqlite-probe-wall-time": {
       "estimate": {
         "confidence": ".31",
