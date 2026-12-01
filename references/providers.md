@@ -53,3 +53,5 @@ For an additive counter, set `"aggregation": "sum"` on its required meter and `"
 ## Trace a particular route
 
 `python3 scripts/frugal.py trace <repo> <relative-route-file>` follows import paths known to the scanner and reports one evidence chain per possible service, plus ranked findings. Paths cover supported JavaScript imports and aliases and explicit Python relative imports. Use `--max-depth` and `--max-files` to bound the trace. Verify the actual request path, provider account, and metered usage before attributing spend.
+
+Use `python3 scripts/frugal.py impact <repo> --base <ref>` to find entrypoints that import changed files directly or indirectly. Use `via` to inspect a route-to-change chain. Check `unmapped_sources`, `review_reasons`, and omitted or truncated entries before narrowing the test scope. Deleted paths and unresolved imports can hide affected entrypoints.

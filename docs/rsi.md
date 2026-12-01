@@ -168,6 +168,10 @@ The offline adapter split a synthetic 1,100 GB inclusive total into 300 GB uncac
 
 In a controlled example the app used 80 GB before and 40 GB after, both within the account's 250 GB allowance on their own. Including 230 GB of other unchanged workloads moved both variants past the allowance and exposed a $3.60 projected reduction under the fixture tariff. The app demand stayed at 100 requests even when its account traffic was 300. Unknown contributions kept totals unknown. [Evidence](../rsi/evidence/shared-allowance.json)
 
+## Entry-point impact from a diff
+
+The reverse trace linked changed TypeScript helpers and Python modules to the relevant routes and workers. Its seven fixtures preserved the original source-read counts and surfaced a deleted helper as unmapped. The first fixture version put a Python library under `workers/`, where the existing heuristic treats it as an entrypoint. The revised fixture places it in `lib/` and was frozen before candidate implementation. [Evidence](../rsi/evidence/diff-entrypoint-impact.json)
+
 ## Resume
 
 ```sh
@@ -217,6 +221,7 @@ python3 benchmarks/rsi_supabase_egress.py --anchor ad7dfe1
 python3 benchmarks/rsi_deep_audit.py --anchor 6ac3fb0
 python3 benchmarks/rsi_progress_summary.py --anchor 55973fa
 python3 benchmarks/rsi_shared_allowance.py --anchor ac34783
+python3 benchmarks/rsi_diff_impact.py --anchor 2fe13d4
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -229,6 +234,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Check whether a Git diff can be mapped to affected entrypoints through static imports without claiming that the paths run in production.
+1. Test a reversible way to keep active state bounded while retaining committed evidence and lessons.
 2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
 3. Revisit a persistent repository index only when measured repeated audits justify its cost.
