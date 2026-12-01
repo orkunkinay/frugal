@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "suites": {
+    "bounded-archive": {
+      "scenarios": ["committed-decision", "committed-lesson", "queued-decision", "edited-decision", "uncommitted-evidence", "wrong-committed-checksum", "mixed-selection"],
+      "quality": "Remove only explicitly selected, unchanged, committed records. Require the bytes behind a recorded decision to exist at the Git revision and match its checksum. Preserve all active records when any selection is unsafe. A successful archive must be recoverable from the returned commit."
+    }
+  }
+}
