@@ -6,6 +6,7 @@ import unittest
 from unittest.mock import patch
 
 from engine.discovery import brief_scan, scan
+from engine.trace import trace
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -123,6 +124,21 @@ class DiscoveryTests(unittest.TestCase):
             full = scan(root)
         self.assertEqual(focused["cron_jobs"][0]["unresolved"], 1)
         self.assertEqual(full["cron_jobs"][0]["linked"], 1)
+
+    def test_private_schedule_adds_a_separate_entrypoint_trace(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            function = root / "api/work.ts"
+            function.parent.mkdir()
+            function.write_text("import postgres from 'postgres';")
+            (root / "vercel.json").write_text(json.dumps({
+                "schedules": {"nightly": {"schedule": "0 0 * * *", "function": "api/work"}},
+                "functions": {"api/work.ts": {"experimentalTriggers": [{"type": "schedule/v1beta"}]}},
+            }))
+            report = trace(scan(root), "api/work.ts")
+        self.assertEqual(report["vercel_scheduled_by"], ["vercel.json"])
+        self.assertNotIn("scheduled_by", report)
+        self.assertEqual(set(report["services"]), {"postgres", "vercel"})
 
 if __name__ == "__main__":
     unittest.main()

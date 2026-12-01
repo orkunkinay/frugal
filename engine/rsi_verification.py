@@ -12,6 +12,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 SUITES = {
+    "vercel-beta-schedules": ("rsi/vercel-schedules-protocol-v1.json", "benchmarks/rsi_vercel_schedules.py"),
     "static-cron-attribution": ("rsi/cron-attribution-protocol-v1.json", "benchmarks/rsi_cron_attribution.py"),
     "measured-output-match": ("rsi/measured-outputs-protocol-v1.json", "benchmarks/rsi_measured_outputs.py"),
     "batch-budget-state": ("rsi/batch-budget-state-protocol-v1.json", "benchmarks/rsi_batch_budget_state.py"),
@@ -183,6 +184,15 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs):
                          and number(row["observed_invocations"]) == reference[key]["archive_invocations"]
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
+                         for key, row in rows.items())
+        elif suite == "vercel-beta-schedules":
+            passed = all(row["beta"] == contract["links"].get(key, [])
+                         and row["schedules"] == contract["schedules"].get(key)
+                         and row["sdk"] == (["scheduler.ts"] if key == "sdk" else [])
+                         and row["private_services"] == ({"api/jobs/work.ts": ["postgres", "vercel"]}
+                                                        if key == "private-ready" else {})
+                         and row["leaked"] is False
+                         and all(row[field] == reference[key][field] for field in ("legacy", "reads"))
                          for key, row in rows.items())
         elif suite == "static-cron-attribution":
             passed = all(row["linked"] == contract["links"].get(key, [])

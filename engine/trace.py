@@ -38,6 +38,7 @@ def trace(report, entrypoint, *, max_depth=8, max_files=80):
     meters = defaultdict(set)
     hosts = set()
     schedules = []
+    beta_schedules = []
     for edge in graph["edges"]:
         source, target, relation = edge["source"], edge["target"], edge["relationship"]
         if relation == "imports":
@@ -48,6 +49,8 @@ def trace(report, entrypoint, *, max_depth=8, max_files=80):
             hosts.add(target.removeprefix("service:"))
         elif relation == "possible-target" and target == start and source.startswith("schedule:"):
             schedules.append(source.removeprefix("schedule:"))
+        elif relation == "possible-target" and target == start and source.startswith("schedule-beta:"):
+            beta_schedules.append(source.removeprefix("schedule-beta:"))
 
     paths, limited = bounded_paths(imports, (entrypoint,), max_depth, max_files)
     limited = limited or report["truncated"] or report["scope"] != "repository"
@@ -78,6 +81,8 @@ def trace(report, entrypoint, *, max_depth=8, max_files=80):
                   findings=findings, omitted_findings=omitted_findings)
     if schedules:
         result["scheduled_by"] = sorted(schedules)
+    if beta_schedules:
+        result["vercel_scheduled_by"] = sorted(beta_schedules)
     return result
 
 

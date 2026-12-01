@@ -436,6 +436,7 @@ def scan(root, base=None, *, focus=False, brief=None):
                     pass
     hosting_roots = {}
     cron_configs = {}
+    schedule_configs = {}
     custom_routing = set()
 
     def edge(source, target, relationship):
@@ -499,6 +500,15 @@ def scan(root, base=None, *, focus=False, brief=None):
                                 cron_configs[path.parent] = (name, len(crons), crons[:MAX_SIGNALS_PER_FILE])
                                 if len(crons) > MAX_SIGNALS_PER_FILE:
                                     truncated = True
+                            schedules = config_data.get("schedules")
+                            if isinstance(schedules, dict) and schedules:
+                                nodes["schedule-beta:" + name] = "schedule"
+                                edge("schedule-beta:" + name, file_id, "configured-in")
+                                entries = list(islice(schedules.items(), MAX_SIGNALS_PER_FILE))
+                                schedule_configs[path.parent] = (name, len(schedules), entries,
+                                                                 config_data.get("functions"))
+                                if len(schedules) > MAX_SIGNALS_PER_FILE:
+                                    truncated = True
                             if any(config_data.get(key) for key in ("rewrites", "redirects", "routes")):
                                 custom_routing.add(path.parent)
                         except (ValueError, RecursionError):
@@ -555,6 +565,8 @@ def scan(root, base=None, *, focus=False, brief=None):
         for package, line in imports[:MAX_SIGNALS_PER_FILE]:
             for provider in provider_for(package):
                 signal(name, line, provider, "import")
+            if package == "@vercel/schedules":
+                signal(name, line, vercel, "schedule-sdk")
             if not build_graph:
                 continue
             imported = (resolve_python_import(path, package, root, names)
@@ -589,15 +601,24 @@ def scan(root, base=None, *, focus=False, brief=None):
                 break
             if parent == root:
                 break
-    cron_jobs = None
-    if cron_configs:
-        from .schedules import attribute
+    cron_jobs, beta_jobs = [], []
+    if cron_configs or schedule_configs:
+        from .schedules import attribute_beta, attribute_legacy, routes_by_project
 
+        complete = not (focus or truncated)
         project_roots = {path.parent for path in paths if path.name == "vercel.json"}
-        cron_jobs, targets = attribute(root, cron_configs, project_roots, custom_routing,
-                                       (node for node in nodes if nodes[node] == "entrypoint"),
-                                       complete=not (focus or truncated))
-        edges.update(targets)
+        routes = routes_by_project(
+            root, cron_configs.keys() | schedule_configs.keys(), project_roots, custom_routing,
+            (node for node in nodes if nodes[node] == "entrypoint")) if complete else {}
+        cron_jobs, legacy_targets = attribute_legacy(cron_configs, routes)
+        beta_jobs, beta_targets, private = attribute_beta(root, schedule_configs, routes, project_roots, names,
+                                                          complete=complete)
+        edges.update(legacy_targets | beta_targets)
+        for path in private:
+            nodes["file:" + path] = "file"
+            nodes["entry:" + path] = "entrypoint"
+            edge("entry:" + path, "file:" + path, "implemented-in")
+            edge("entry:" + path, "service:vercel", "possible-host")
     rank = {"high": 2, "medium": 1, "low": 0}
     findings.sort(key=lambda item: (-rank[item["impact"]] - rank[item["confidence"]],
                                     rank[item["effort"]], item["path"], item["line"], item["rule"]))
@@ -614,8 +635,10 @@ def scan(root, base=None, *, focus=False, brief=None):
         reasons = wider_review(changes)
         if reasons:
             report["review_reasons"] = reasons
-    if cron_jobs is not None:
+    if cron_jobs:
         report["cron_jobs"] = cron_jobs
+    if beta_jobs:
+        report["vercel_schedules"] = beta_jobs
     return report if build_graph else brief_scan(report, brief)
 
 
