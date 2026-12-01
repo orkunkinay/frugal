@@ -2,7 +2,7 @@
 
 from decimal import localcontext
 
-from .data import identifier, number, utc_window, versioned
+from .data import ZERO, identifier, number, utc_window, versioned
 
 VERCEL_METRICS = {
     "invocations": ("vercel_function_invocation_count_count", "count", 1),
@@ -10,6 +10,7 @@ VERCEL_METRICS = {
     "cpu_h": ("vercel_function_invocation_function_cpu_time_ms_sum", "h", 3_600_000),
     "edge_requests": ("vercel_request_count_count", "count", 1),
 }
+MAX_ROUTE_GROUPS = 256
 
 
 def vercel_snapshot(document):
@@ -39,6 +40,86 @@ def vercel_snapshot(document):
     if "window" in document:
         result["window"] = utc_window(document["window"])
     return result
+
+
+def vercel_attribution_scope(export):
+    fields = ("account", "project", "environment", "filter", "window")
+    if not isinstance(export, dict) or set(export) != {*fields, "summary"}:
+        raise ValueError("Vercel attribution requires explicit scope and summary for both exports")
+    scope = {key: identifier(export[key]) for key in fields if key != "window"}
+    if scope["environment"] not in {"production", "preview", "development"}:
+        raise ValueError("Vercel attribution requires a recognized environment")
+    window = export["window"]
+    if not isinstance(window, dict) or set(window) != {"start", "end"}:
+        raise ValueError("Vercel attribution requires an exact observation window")
+    scope["window"] = utc_window(window)
+    return scope
+
+
+def vercel_attribution(document):
+    """Attribute reviewed Observability totals to opaque, single-dimension route groups."""
+    versioned(document)
+    meter = document.get("meter")
+    if (set(document) != {"version", "meter", "ungrouped", "grouped"}
+            or not isinstance(meter, str) or meter not in VERCEL_METRICS):
+        raise ValueError("Vercel attribution requires one supported metric and two exports")
+    field, unit, divisor = VERCEL_METRICS[meter]
+    total_export, route_export = document["ungrouped"], document["grouped"]
+    scope = vercel_attribution_scope(total_export)
+    grouped_scope = vercel_attribution_scope(route_export)
+    report = dict(version=1, kind="observability", coverage="partial", meter=meter, unit=unit, **scope)
+    mismatches = [key for key in scope if scope[key] != grouped_scope[key]]
+    if mismatches:
+        return dict(report, status="scope-mismatch", mismatches=mismatches, observed_total=None,
+                    attributed=None, unattributed=None, groups=[])
+
+    totals = total_export["summary"]
+    if (not isinstance(totals, list) or len(totals) > 1
+            or (totals and (not isinstance(totals[0], dict) or set(totals[0]) != {field}))):
+        raise ValueError("expected at most one ungrouped total")
+    raw_total = totals[0][field] if totals else None
+    total = None if raw_total is None else number(raw_total)
+    groups = route_export["summary"]
+    if not isinstance(groups, list) or len(groups) > MAX_ROUTE_GROUPS:
+        raise ValueError("expected at most 256 route groups")
+    values = {}
+    for row in groups:
+        if not isinstance(row, dict) or set(row) != {field, "route"}:
+            raise ValueError("route attribution requires single-dimension summary rows")
+        route = row["route"]
+        if type(route) is not int or not 0 <= route <= 2**31 - 1 or route in values:
+            raise ValueError("route groups need distinct opaque nonnegative 32-bit integers")
+        values[route] = None if row[field] is None else number(row[field])
+
+    # Compare in native units before rounding individual values for display.
+    with localcontext() as context:
+        context.prec = 64
+        attributed = sum((value for value in values.values() if value is not None), ZERO)
+        remainder = None
+        if total is None:
+            status = "unknown-total"
+        elif attributed > total:
+            status = "inconsistent"
+        else:
+            remainder = total - attributed
+            if not values:
+                status = "no-groups"
+            elif remainder or None in values.values():
+                status = "partial-attribution"
+            else:
+                status = "reconciled"
+        precision = number("1e-18")
+
+        def displayed(value):
+            return None if value is None else (value / divisor).quantize(precision)
+
+        rankings = sorted(values.items(), key=lambda item: (item[1] is None, -(item[1] or ZERO), item[0]))
+        rows = [dict(id=route, value=displayed(value),
+                     share_of_total=(value / total).quantize(number("1e-6"))
+                     if total and remainder is not None and value is not None else None)
+                for route, value in rankings]
+        return dict(report, status=status, observed_total=displayed(total), attributed=displayed(attributed),
+                    unattributed=displayed(remainder), groups=rows)
 
 
 def cloudflare_snapshot(document):

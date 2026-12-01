@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "meter": "origin_gb",
+  "ungrouped": {
+    "account": "web",
+    "project": "catalog",
+    "environment": "production",
+    "filter": "all-traffic",
+    "window": {"start": "2026-11-25T00:00:00Z", "end": "2026-11-26T00:00:00Z"},
+    "summary": [{"vercel_function_invocation_fot_out_bytes_sum": 1000000000}]
+  },
+  "grouped": {
+    "account": "web",
+    "project": "catalog",
+    "environment": "production",
+    "filter": "all-traffic",
+    "window": {"start": "2026-11-25T00:00:00Z", "end": "2026-11-26T00:00:00Z"},
+    "summary": [
+      {"route": 1, "vercel_function_invocation_fot_out_bytes_sum": 600000000},
+      {"route": 2, "vercel_function_invocation_fot_out_bytes_sum": 200000000}
+    ]
+  }
+}
