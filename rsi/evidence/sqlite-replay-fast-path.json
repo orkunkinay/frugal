@@ -1,0 +1,117 @@
+{
+  "candidate_base": "795a01b6096b39ea24c289137bfd3018a668ad43",
+  "candidate_dirty": false,
+  "elapsed_ms": 353,
+  "passed": false,
+  "protocol_anchor": "7037d616319a90094ae1900e0d20644af2490ccf",
+  "protocol_digest": "503b4245b5553f83ee410fab2e9b71cc714f3988d39f2f1e2185b0f6bbe86857",
+  "rows": {
+    "all-fresh": {
+      "baseline": {
+        "elapsed_ms": 41.4,
+        "probes": 0,
+        "quality": {
+          "counts": {
+            "admitted": 100
+          },
+          "ledger_rows": 100,
+          "ledger_total": "{\"units\":100}",
+          "no_receipt_on_non_admission": true,
+          "unique_live_receipts": true,
+          "within_ceiling": true
+        },
+        "writes": 100
+      },
+      "candidate": {
+        "elapsed_ms": 55.9,
+        "probes": 100,
+        "quality": {
+          "counts": {
+            "admitted": 100
+          },
+          "ledger_rows": 100,
+          "ledger_total": "{\"units\":100}",
+          "no_receipt_on_non_admission": true,
+          "unique_live_receipts": true,
+          "within_ceiling": true
+        },
+        "writes": 100
+      },
+      "passed": false
+    },
+    "contended-cap": {
+      "baseline": {
+        "elapsed_ms": 56.1,
+        "probes": 0,
+        "quality": {
+          "counts": {
+            "admitted": 8,
+            "deferred": 96,
+            "duplicate": 40
+          },
+          "ledger_rows": 8,
+          "ledger_total": "{\"units\":8}",
+          "no_receipt_on_non_admission": true,
+          "unique_live_receipts": true,
+          "within_ceiling": true
+        },
+        "writes": 144
+      },
+      "candidate": {
+        "elapsed_ms": 130.0,
+        "probes": 144,
+        "quality": {
+          "counts": {
+            "admitted": 8,
+            "deferred": 96,
+            "duplicate": 40
+          },
+          "ledger_rows": 8,
+          "ledger_total": "{\"units\":8}",
+          "no_receipt_on_non_admission": true,
+          "unique_live_receipts": true,
+          "within_ceiling": true
+        },
+        "writes": 104
+      },
+      "passed": true
+    },
+    "replay-heavy": {
+      "baseline": {
+        "elapsed_ms": 10.4,
+        "probes": 0,
+        "quality": {
+          "counts": {
+            "admitted": 10,
+            "duplicate": 90
+          },
+          "ledger_rows": 19,
+          "ledger_total": "{\"units\":19}",
+          "no_receipt_on_non_admission": true,
+          "unique_live_receipts": true,
+          "within_ceiling": true
+        },
+        "writes": 100
+      },
+      "candidate": {
+        "elapsed_ms": 17.3,
+        "probes": 100,
+        "quality": {
+          "counts": {
+            "admitted": 10,
+            "duplicate": 90
+          },
+          "ledger_rows": 19,
+          "ledger_total": "{\"units\":19}",
+          "no_receipt_on_non_admission": true,
+          "unique_live_receipts": true,
+          "within_ceiling": true
+        },
+        "writes": 10
+      },
+      "passed": true
+    }
+  },
+  "suite": "sqlite-replay-fast-path",
+  "version": 1
+}

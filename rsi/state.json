@@ -46,6 +46,24 @@
       "status": "accepted",
       "suite": "batch-evidence-inputs"
     },
+    "bounded-sqlite-replay-hints": {
+      "estimate": {
+        "confidence": ".58",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".66",
+        "impact_usd": 29,
+        "implementation_usd": 6,
+        "information_usd": 11,
+        "risk": "medium",
+        "risk_usd": 2,
+        "seconds": 19,
+        "tokens": 1900
+      },
+      "hypothesis": "Use a bounded local hint to probe only known replays, then confirm decisions against the ledger and retain the regular write path on cache misses or stale hints.",
+      "status": "queued",
+      "suite": null
+    },
     "brief-scan-avoids-graph": {
       "baseline_commit": "597484e502e9d742d4f9780c3640b762fe6f5a3b",
       "estimate": {
@@ -519,6 +537,7 @@
       "suite": "bounded-planning"
     },
     "sqlite-replay-fast-path": {
+      "baseline_commit": "1bfd33f1523ac28077839b5b80d3218888242b73",
       "estimate": {
         "confidence": ".51",
         "effort_usd": 1,
@@ -532,9 +551,13 @@
         "seconds": 20,
         "tokens": 2000
       },
+      "evidence": "rsi/evidence/sqlite-replay-fast-path.json",
+      "evidence_sha256": "ac58cdf0019103db540eace3446495cb51a1563e77f9aabcdf2325f51c2caffd",
+      "experiment_elapsed_ms": "353",
       "hypothesis": "Check whether a read-first SQLite admission path saves ledger work in retry-heavy traffic without imposing appreciable overhead on fresh requests or changing reservation decisions.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "7037d616319a90094ae1900e0d20644af2490ccf",
+      "status": "rejected",
+      "suite": "sqlite-replay-fast-path"
     },
     "version-check-budget": {
       "baseline_commit": "42d6abf8e7445dcf769c4f98049fa79c959f39ed",

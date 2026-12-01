@@ -210,6 +210,18 @@
         "quality"
       ]
     },
+    "probe-before-every-admission": {
+      "conditions": "Do not apply this read-first mechanism globally. An experiment must include fresh and contended traffic alongside retries and must use the persistent ledger as authority.",
+      "evidence": "rsi/evidence/sqlite-replay-fast-path.json",
+      "lesson": "A read probe dropped write transactions from 100 to 10 in a retry-heavy trace, but the fresh workload still needed 100 writes plus 100 extra reads. The frozen gate rejected doubling fresh ledger work.",
+      "status": "rejected",
+      "tags": [
+        "concurrency",
+        "governor",
+        "reliability",
+        "overhead"
+      ]
+    },
     "provisional-measurement": {
       "conditions": "The producer must supply the completeness flag. Previously unflagged observations remain treated as complete.",
       "evidence": "rsi/evidence/measurement-latency.json",
