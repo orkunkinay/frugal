@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "suites": {
+    "exact-planning-order": {
+      "scenarios": ["ordinary", "tiny-savings", "three-factors", "fractional-seconds", "fractional-tokens", "close-density", "exact-density-tie", "paid-and-high-risk"],
+      "unchanged": ["ordinary", "exact-density-tie", "paid-and-high-risk"],
+      "expected": {
+        "ordinary": [[["b", "8"], ["c", "8"]], ["0", "8"], "bounded-exact", false],
+        "tiny-savings": [[["a", "0.000000000000000000000000000001"]], ["9", "9"], "bounded-exact", false],
+        "three-factors": [[["a", "0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001"]], ["9", "9"], "bounded-exact", false],
+        "fractional-seconds": [[["a", "2"]], ["0.0101", "9"], "bounded-exact", false],
+        "fractional-tokens": [[["a", "2"]], ["9", "0.0101"], "bounded-exact", false],
+        "close-density": [[["z", "32"]], ["0.000000000000000000000000000001", "9"], "greedy", false],
+        "exact-density-tie": [[["a", "10"]], ["5", "9"], "greedy", false],
+        "paid-and-high-risk": [[], ["10", "10"], "bounded-exact", true]
+      },
+      "quality": "Use exact value and remaining-balance arithmetic and compare densities without rounding. Preserve the ordinary bounded search, greedy tie breaking, budget constraints, and paid or high-risk deferral in every caller context."
+    }
+  }
+}
