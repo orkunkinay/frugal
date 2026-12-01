@@ -185,6 +185,7 @@
       "suite": "brief-graph-effort"
     },
     "cache-capacity-replay": {
+      "baseline_commit": "72e15c3579dfb17a0ef6c5b0208d04fa8c157e9d",
       "estimate": {
         "confidence": ".92",
         "effort_usd": 1,
@@ -198,7 +199,29 @@
         "seconds": 28,
         "tokens": 3000
       },
+      "evidence": "rsi/evidence/cache-capacity-replay.json",
+      "evidence_sha256": "393784b9280dc2a020194e053b17c6d097f71b754eebc6c5e3e82be7e7acc7fd",
+      "experiment_elapsed_ms": "49",
       "hypothesis": "Predict origin reads and bytes from ordered opaque-key traces at a few bounded LRU capacities. Compare with the existing warm hit-rate formula and count exact outcomes under cold and reordered traffic.",
+      "protocol_anchor": "5b83740d7b3f9d9ec220a0391cd176c8e1488bd0",
+      "status": "accepted",
+      "suite": "cache-capacity-replay"
+    },
+    "cache-invalidation-replay": {
+      "estimate": {
+        "confidence": ".91",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".84",
+        "impact_usd": 42,
+        "implementation_usd": 8,
+        "information_usd": 10,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 27,
+        "tokens": 3000
+      },
+      "hypothesis": "Replay explicit cache invalidations to quantify whole-cache refresh pressure against targeted expiry. Independently verify content correctness and record when targeted refresh offers no advantage.",
       "status": "queued",
       "suite": null
     },

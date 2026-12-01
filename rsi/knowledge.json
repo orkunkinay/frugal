@@ -71,6 +71,18 @@
         "context"
       ]
     },
+    "cache-capacity-trace-order": {
+      "conditions": "Bounded cold-start LRU replay assumes caller-reviewed cache eligibility and ordered requests. No TTL, invalidations, cache sharing or provider-specific accounting was tested. Privacy requires mapping actual keys to opaque IDs locally.",
+      "evidence": "rsi/evidence/cache-capacity-replay.json",
+      "lesson": "Cold traffic required 1,000 origin reads at every tested size versus 40 under the recycled warm estimate. Two traces with the same key frequencies and capacities differed from 40 to 1,000 origin reads just because request order changed.",
+      "status": "validated",
+      "tags": [
+        "caching",
+        "bandwidth",
+        "forecasts",
+        "traffic"
+      ]
+    },
     "changed-file-scan": {
       "conditions": "Use a repository scan for inventory, dependency changes, deployment configuration, or uncertainty about wider effects.",
       "evidence": "rsi/evidence/diff-scan-focused.json",
