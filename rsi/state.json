@@ -23,6 +23,24 @@
       "status": "accepted",
       "suite": "ambleout-demand"
     },
+    "batch-evidence-inputs": {
+      "estimate": {
+        "confidence": ".78",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".87",
+        "impact_usd": 17,
+        "implementation_usd": 5,
+        "information_usd": 7,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 14,
+        "tokens": 1650
+      },
+      "hypothesis": "Batch immutable Git input reads during evidence validation and check if this reduces cost while preserving every historical verdict and rejection control.",
+      "status": "queued",
+      "suite": null
+    },
     "brief-scan-avoids-graph": {
       "baseline_commit": "597484e502e9d742d4f9780c3640b762fe6f5a3b",
       "estimate": {
@@ -314,6 +332,7 @@
       "suite": "usage-coverage"
     },
     "relative-git-change-inventory": {
+      "baseline_commit": "9a07f0c19886528e388ec35810ea68553d0cfef2",
       "estimate": {
         "confidence": ".8",
         "effort_usd": 1,
@@ -327,9 +346,13 @@
         "seconds": 14,
         "tokens": 1550
       },
+      "evidence": "rsi/evidence/relative-git-inventory.json",
+      "evidence_sha256": "f13ca39d94df5394c56f3aa8a5a540a8a7712d5b5ad82c35d0be55e70690a4f4",
+      "experiment_elapsed_ms": "908",
       "hypothesis": "Use Git-relative changed paths directly to remove a subprocess from each focused review while preserving subtree scope and NUL-delimited path handling.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "10748ea4844626214693e9ddefc839777ada1884",
+      "status": "accepted",
+      "suite": "relative-git-inventory"
     },
     "repeated-price-evaluation": {
       "baseline_commit": "3b3e851c9bc29a881f295693350e34b09dad2b29",
