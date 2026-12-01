@@ -4,3 +4,4 @@ __pycache__/
 .frugal/
 .DS_Store
 /rsi/.state.json.lock*
+/rsi/.knowledge.json.lock*

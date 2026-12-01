@@ -2,7 +2,7 @@
 """Plan and record bounded Frugal experiments, retrieve lessons, and calculate net value."""
 
 import argparse
-from contextlib import closing
+from contextlib import closing, contextmanager
 from decimal import Decimal, localcontext
 import hashlib
 from io import BytesIO
@@ -188,6 +188,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 SUITES = {
+    "bounded-archive": ("rsi/archive-protocol-v1.json", "benchmarks/rsi_archive.py"),
     "diff-entrypoint-impact": ("rsi/diff-impact-protocol-v2.json", "benchmarks/rsi_diff_impact.py"),
     "shared-allowance": ("rsi/shared-allowance-protocol-v1.json", "benchmarks/rsi_shared_allowance.py"),
     "progress-summary": ("rsi/progress-summary-protocol-v1.json", "benchmarks/rsi_progress_summary.py"),
@@ -240,6 +241,8 @@ def git(*args, input=None):
 
 
 def frozen_blobs(revisions):
+    if any(not revision or any(char in revision for char in "\n\r\0") for revision in revisions):
+        raise ValueError("invalid frozen evidence path")
     batch = ("\n".join(revisions) + "\n").encode("ascii")
     output = BytesIO(git("cat-file", "--batch", input=batch))
     blobs = []
@@ -429,7 +432,7 @@ def verdict(state, evidence, entry=None):
                          and all(row[field] == reference[key][field]
                                  for field in ("code", "artifact_sha256", "output_sha256"))
                          for key, row in rows.items())
-        elif suite in {"supabase-egress-split", "cloudflare-offline-import", "route-meter-trace", "additive-windows",
+        elif suite in {"bounded-archive", "supabase-egress-split", "cloudflare-offline-import", "route-meter-trace", "additive-windows",
                        "concurrent-recording", "evidence-log-audit"}:
             passed = all(row["observed"] == reference[key]["expected"] for key, row in rows.items())
         elif suite == "stale-meter-observation":
@@ -643,13 +646,30 @@ def audit_decision(entry, verification_state):
     return None
 
 
-def record(path, key, artifact):
+@contextmanager
+def writable_state(path):
     path = path.resolve()
     lock_path = path.with_name(f".{path.name}.lock")
     # Hold a local SQLite write reservation without storing any experiment data in the lock file.
     with closing(sqlite3.connect(lock_path, timeout=4, isolation_level=None)) as lock:
         lock.execute("BEGIN IMMEDIATE")
-        return record_locked(path, key, artifact)
+        yield path
+
+
+def replace_document(path, document):
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as stream:
+        temporary = Path(stream.name)
+        try:
+            stream.write(as_json(document) + "\n")
+            stream.flush()
+            temporary.replace(path)
+        finally:
+            temporary.unlink(missing_ok=True)
+
+
+def record(path, key, artifact):
+    with writable_state(path) as target:
+        return record_locked(target, key, artifact)
 
 
 def record_locked(path, key, artifact):
@@ -666,16 +686,49 @@ def record_locked(path, key, artifact):
     entry["evidence"] = artifact.relative_to(ROOT).as_posix()
     entry["evidence_sha256"] = hashlib.sha256(content).hexdigest()
     entry["experiment_elapsed_ms"] = number(evidence["elapsed_ms"])
-    # Write a complete local state file or leave the previous state intact.
-    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as stream:
-        temporary = Path(stream.name)
-        try:
-            stream.write(as_json(state) + "\n")
-            stream.flush()
-            temporary.replace(path)
-        finally:
-            temporary.unlink(missing_ok=True)
+    replace_document(path, state)
     return dict(id=key, status=entry["status"], evidence=entry["evidence"])
+
+
+def archive(path, kind, keys):
+    keys = [identifier(key) for key in keys]
+    if not 1 <= len(keys) <= 10 or len(set(keys)) != len(keys):
+        raise ValueError("select 1–10 distinct archive entries")
+    if kind not in {"decision", "lesson"}:
+        raise ValueError("unknown archive collection")
+    collection = "hypotheses" if kind == "decision" else "entries"
+    with writable_state(path) as target:
+        relative = target.relative_to(ROOT.resolve()).as_posix()
+        commit = commit_hash(git("rev-parse", "--verify", "HEAD^{commit}").decode().strip())
+        base, = frozen_blobs([f"{commit}:{relative}"])
+        committed = versioned(decode_json(base))[collection]
+        document = versioned(load(target))
+        current = document[collection]
+        selected = [current[key] for key in keys]
+        if any(item != committed.get(key) for key, item in zip(keys, selected)):
+            raise ValueError("archive entries must be committed and unchanged")
+        if kind == "decision":
+            verify_archive_artifacts(commit, selected)
+        elif any(item["status"] not in LESSON_STATUSES for item in selected):
+            raise ValueError("invalid lesson status")
+        for key in keys:
+            del current[key]
+        replace_document(target, document)
+    return dict(version=1, kind=kind, archived=keys, commit=commit, path=relative)
+
+
+def verify_archive_artifacts(commit, entries):
+    revisions = []
+    for entry in entries:
+        if entry["status"] not in {"accepted", "rejected"}:
+            raise ValueError("archive only completed decisions")
+        artifact = Path(entry["evidence"])
+        if artifact.parent != Path("rsi/evidence") or artifact.suffix != ".json":
+            raise ValueError("archive requires a committed evidence artifact")
+        revisions.append(f"{commit}:{artifact.as_posix()}")
+    for entry, content in zip(entries, frozen_blobs(revisions)):
+        if hashlib.sha256(content).hexdigest() != entry["evidence_sha256"]:
+            raise ValueError("archive evidence checksum differs from the committed artifact")
 
 
 def main():
@@ -697,6 +750,9 @@ def main():
     evaluation.add_argument("report", type=Path)
     review = commands.add_parser("audit", help="check the saved decision log and artifact checksums")
     review.add_argument("--verify", action="store_true", help="also reapply the frozen acceptance checks")
+    retention = commands.add_parser("archive", help="archive selected entries already preserved in Git")
+    retention.add_argument("kind", choices=("decision", "lesson"))
+    retention.add_argument("keys", nargs="+")
     value = commands.add_parser("value")
     value.add_argument("document", type=Path)
     args = parser.parse_args()
@@ -711,6 +767,9 @@ def main():
             result = record(args.state, args.id, args.report)
         elif args.command == "audit":
             result = audit(load_state(args.state), verify=args.verify)
+        elif args.command == "archive":
+            path = args.state if args.kind == "decision" else ROOT / "rsi/knowledge.json"
+            result = archive(path, args.kind, args.keys)
         else:
             result = net_value(load(args.document))
     except (OSError, KeyError, TypeError, ValueError, AttributeError, sqlite3.Error, subprocess.SubprocessError) as error:
