@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "suites": {
+    "focused-coverage": {
+      "scenarios": ["docs-only", "isolated-source", "dependency-change", "deleted-host-config", "routing-change", "deployment-change", "mixed-change"],
+      "quality": "Surface the expected classes of changes that warrant a wider review. Preserve ranked findings and source-read counts, including unread deleted or hidden configuration. Leave repository scans and unrelated focused reports unchanged."
+    }
+  }
+}
