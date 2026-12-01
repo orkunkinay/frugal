@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "history": "bdd5c69fdd4e74c6a75ef6d27625610eb6234b95",
+  "suites": {
+    "evidence-provenance": {
+      "scenarios": ["recorded-decisions", "missing-revision", "abbreviated-revision", "absent-object", "noncommit-object", "pre-protocol", "pre-baseline"],
+      "quality": "Preserve every historical decision, including negative ones. Reject candidate revisions that are missing, abbreviated, absent, non-commit objects, or precede the protocol or frozen baseline."
+    }
+  }
+}
