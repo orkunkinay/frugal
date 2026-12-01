@@ -1,0 +1,69 @@
+{
+  "candidate_base": "bfa144f9381da58fd3df241d47b15d14e7f36901",
+  "candidate_dirty": false,
+  "elapsed_ms": 9,
+  "passed": null,
+  "protocol_anchor": "bfa144f9381da58fd3df241d47b15d14e7f36901",
+  "protocol_digest": "1b876eab670eeae39284b41c7ce11374768bd06efe719cd2af79b16f03a938a5",
+  "rows": {
+    "authority-failures": {
+      "direct": {
+        "authority": 0,
+        "direct_fallback": 0,
+        "origin": 240,
+        "peak": 0,
+        "wrong": 0
+      },
+      "expected_authority": 30,
+      "expected_fallback": 160,
+      "expected_origin": 200,
+      "individual": {
+        "authority": 240,
+        "direct_fallback": 0,
+        "origin": 200,
+        "peak": 8,
+        "wrong": 0
+      }
+    },
+    "cold": {
+      "direct": {
+        "authority": 0,
+        "direct_fallback": 0,
+        "origin": 240,
+        "peak": 0,
+        "wrong": 0
+      },
+      "expected_authority": 30,
+      "expected_fallback": 0,
+      "expected_origin": 240,
+      "individual": {
+        "authority": 240,
+        "direct_fallback": 0,
+        "origin": 240,
+        "peak": 32,
+        "wrong": 0
+      }
+    },
+    "warm": {
+      "direct": {
+        "authority": 0,
+        "direct_fallback": 0,
+        "origin": 240,
+        "peak": 0,
+        "wrong": 0
+      },
+      "expected_authority": 30,
+      "expected_fallback": 0,
+      "expected_origin": 8,
+      "individual": {
+        "authority": 240,
+        "direct_fallback": 0,
+        "origin": 8,
+        "peak": 8,
+        "wrong": 0
+      }
+    }
+  },
+  "suite": "bounded-authority",
+  "version": 1
+}
