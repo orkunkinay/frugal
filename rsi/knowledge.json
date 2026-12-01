@@ -243,6 +243,18 @@
         "regression"
       ]
     },
+    "exact-policy-boundaries": {
+      "conditions": "Use exact comparisons on the recorded quantities, with a fixed rounded representation for report values. Source measurement and pricing uncertainty remain separate.",
+      "evidence": "rsi/evidence/exact-policy-boundary.json",
+      "lesson": "Six ratios, growth figures or reserves rounded onto a limit or exception in the old gate. Exact comparisons rejected all six and preserved the printed values.",
+      "status": "validated",
+      "tags": [
+        "policy",
+        "regression",
+        "pricing",
+        "measurement"
+      ]
+    },
     "explicit-recoverable-archival": {
       "conditions": "Archive only reviewed selections already held in Git history. The receipt identifies where to recover an entry. Summaries describe active state.",
       "evidence": "rsi/evidence/bounded-archive.json",

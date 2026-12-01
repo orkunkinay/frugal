@@ -552,6 +552,7 @@
       "suite": "evidence-provenance"
     },
     "exact-policy-ratio-boundaries": {
+      "baseline_commit": "fad8185e2a6d3b1acfbb31b2561cf9f56e0aea45",
       "estimate": {
         "confidence": ".92",
         "effort_usd": 1,
@@ -565,9 +566,13 @@
         "seconds": 29,
         "tokens": 3300
       },
+      "evidence": "rsi/evidence/exact-policy-boundary.json",
+      "evidence_sha256": "67eaefd78a3839b9eebec22fb220b74faa40bd788ab0a9c426e3ff9be0e7f9de",
+      "experiment_elapsed_ms": "14",
       "hypothesis": "Check exact financial policy decisions where divided per-operation use or growth rounds onto a limit. Preserve ordinary report formatting, missing evidence, and the bounds of approved exceptions.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "687ad968f5700a0ae5cb45ed01e17e226ebf372d",
+      "status": "accepted",
+      "suite": "exact-policy-boundary"
     },
     "exact-rank-tail-bound": {
       "baseline_commit": "dd05133d7584d0e7fd8399046ff904de5e0965bd",
