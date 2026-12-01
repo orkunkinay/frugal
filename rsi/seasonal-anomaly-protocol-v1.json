@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "suites": {
+    "weekday-anomaly": {
+      "scenarios": ["routine-weekend", "weekend-spike", "weekday-spike", "provisional", "recent-gap", "irregular"],
+      "quality": "Explain routine weekly peaks using comparable predecessor days only when the weekday model qualifies. Preserve the ordinary anomaly flag and keep real spikes visible. Exclude incomplete and sparse evidence."
+    }
+  }
+}
