@@ -1,0 +1,153 @@
+{
+  "candidate_base": "95a97a4705d19daf039561393d3086c3d2b7a2ff",
+  "candidate_dirty": false,
+  "elapsed_ms": 653,
+  "passed": true,
+  "protocol_anchor": "85287683f9648df60009ed0f3c69d5891458fcec",
+  "protocol_digest": "1615b25c0569ccec7b7c0d18c6c5c3d60f68b18072041a1422de52903f95eecb",
+  "rows": {
+    "deleted-host-config": {
+      "expected": {
+        "deployment": 1
+      },
+      "focused": {
+        "brief_reasons": {
+          "deployment": 1
+        },
+        "digest": "76f08d16f5ee384a3c759a36fedf62124c66f50fc2b89b0ed65749aafe44f1a0",
+        "reads": 0,
+        "reasons": {
+          "deployment": 1
+        }
+      },
+      "full": {
+        "brief_reasons": {},
+        "digest": "b33b92fc3e73062aa34de598c2ab187cd15917b5f6612126abd03a9efd0904e8",
+        "reads": 3,
+        "reasons": {}
+      }
+    },
+    "dependency-change": {
+      "expected": {
+        "dependencies": 2
+      },
+      "focused": {
+        "brief_reasons": {
+          "dependencies": 2
+        },
+        "digest": "a3c9b225cff5677cc24d3b2ff2004bff737da831551c08c603f9b64acf1f1f22",
+        "reads": 0,
+        "reasons": {
+          "dependencies": 2
+        }
+      },
+      "full": {
+        "brief_reasons": {},
+        "digest": "870367454d9ce4d9d6ac62a41ec24dbbed405556e451c9fef9dc3aee0f0a8520",
+        "reads": 4,
+        "reasons": {}
+      }
+    },
+    "deployment-change": {
+      "expected": {
+        "deployment": 3
+      },
+      "focused": {
+        "brief_reasons": {
+          "deployment": 3
+        },
+        "digest": "841fdcf84103dd58e3584c1262a8cc7183588e9c18efcae94ba2dc0511e35dc8",
+        "reads": 0,
+        "reasons": {
+          "deployment": 3
+        }
+      },
+      "full": {
+        "brief_reasons": {},
+        "digest": "d8129d8a92068dde6db23cda2707bcf77559c06d9bbde2a5840c1898bced273f",
+        "reads": 4,
+        "reasons": {}
+      }
+    },
+    "docs-only": {
+      "expected": {},
+      "focused": {
+        "brief_reasons": {},
+        "digest": "781d6a6cf3e3d094621b134ce08ea2cd2deb5f5836e2f0652dd61f8d39d3fce8",
+        "reads": 0,
+        "reasons": {}
+      },
+      "full": {
+        "brief_reasons": {},
+        "digest": "27ffafaa1ba7c309b91db850c191525cc2b2b9363091c1157ddc22012a33016b",
+        "reads": 4,
+        "reasons": {}
+      }
+    },
+    "isolated-source": {
+      "expected": {},
+      "focused": {
+        "brief_reasons": {},
+        "digest": "f341cc33bd25deec16eaa909f639c5324574a8f7a890a14699f9547c68f725e2",
+        "reads": 1,
+        "reasons": {}
+      },
+      "full": {
+        "brief_reasons": {},
+        "digest": "da353b5336bcd04badb9b224c74b5ce36412f9119934c06b32fc208dd9030a5b",
+        "reads": 4,
+        "reasons": {}
+      }
+    },
+    "mixed-change": {
+      "expected": {
+        "dependencies": 2,
+        "deployment": 3,
+        "routing": 2
+      },
+      "focused": {
+        "brief_reasons": {
+          "dependencies": 2,
+          "deployment": 3,
+          "routing": 2
+        },
+        "digest": "5fc6ebd266b1e40cbd1198f7fa71e08080d7af3f70c548ab64b3c62e9d753dbb",
+        "reads": 4,
+        "reasons": {
+          "dependencies": 2,
+          "deployment": 3,
+          "routing": 2
+        }
+      },
+      "full": {
+        "brief_reasons": {},
+        "digest": "f9046501cca7ddcbe14db08ae683e6a22d04e6c87558a14279585d3d6e4d4e48",
+        "reads": 7,
+        "reasons": {}
+      }
+    },
+    "routing-change": {
+      "expected": {
+        "routing": 2
+      },
+      "focused": {
+        "brief_reasons": {
+          "routing": 2
+        },
+        "digest": "2aae72bb4aeef30d8d09fc42f003f39f0423d3bd475adc00314798df67cbff1a",
+        "reads": 3,
+        "reasons": {
+          "routing": 2
+        }
+      },
+      "full": {
+        "brief_reasons": {},
+        "digest": "a95f81335617f972eece761d6f4a06821c8884db10e217484be2b3499fa3f426",
+        "reads": 7,
+        "reasons": {}
+      }
+    }
+  },
+  "suite": "focused-coverage",
+  "version": 1
+}

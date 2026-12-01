@@ -45,6 +45,7 @@
       "suite": "context"
     },
     "directional-coverage-scan": {
+      "baseline_commit": "e5f3a37bc51803ddea0ceca8a6f5c4e2db34a750",
       "estimate": {
         "confidence": ".67",
         "effort_usd": 1,
@@ -58,9 +59,13 @@
         "seconds": 15,
         "tokens": 1700
       },
+      "evidence": "rsi/evidence/focused-coverage.json",
+      "evidence_sha256": "b9a4d21ea2c6bca4475d7bca56fd22130696ef92b6e5d19a7907c638d2ed6a96",
+      "experiment_elapsed_ms": "653",
       "hypothesis": "Test whether the focused scanner can keep coverage explicit when dependency files or process configuration change, without raising the cost of unrelated reviews.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "85287683f9648df60009ed0f3c69d5891458fcec",
+      "status": "accepted",
+      "suite": "focused-coverage"
     },
     "evidence-revision-provenance": {
       "baseline_commit": "801ca847eca9a645b6e4cb70f8b5fcc6135e391f",

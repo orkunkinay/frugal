@@ -92,6 +92,18 @@
         "quality"
       ]
     },
+    "focused-coverage-signals": {
+      "conditions": "Filename signals are hints for widening scope. Full scans are also bounded. This finds a subset of dependency, routing and deployment changes and does not parse configuration values.",
+      "evidence": "rsi/evidence/focused-coverage.json",
+      "lesson": "Focused scans flagged five kinds of representative config changes, including a deleted provider config and a hidden workflow, with unchanged reads and findings on all seven fixtures.",
+      "status": "validated",
+      "tags": [
+        "analysis",
+        "git",
+        "deployment",
+        "context"
+      ]
+    },
     "matched-meter-cost": {
       "conditions": "Match demand and product quality, include all changed meters and fees, and sweep several reuse levels. The synthetic dollars are illustrative.",
       "evidence": "rsi/evidence/meter-coupling.json",
