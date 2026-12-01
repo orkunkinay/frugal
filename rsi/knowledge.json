@@ -172,6 +172,17 @@
         "context"
       ]
     },
+    "compare-measured-windows": {
+      "conditions": "Use exact windows for paired measurements and equal duration for sequential replays. Demand, workload mix and coverage still need comparable evidence.",
+      "evidence": "rsi/evidence/measured-window-match.json",
+      "lesson": "A 12-hour result had previously passed against 24 hours. The opt-in window gate rejected it while retaining absolute caps and runtime workload checks.",
+      "status": "validated",
+      "tags": [
+        "regression",
+        "policy",
+        "measurement"
+      ]
+    },
     "compose-finalized-additive-counters": {
       "conditions": "Use aggregation sum only for additive counters whose fragments are explicitly complete. Keep exact mode for cumulative snapshots, peaks and unique counts.",
       "evidence": "rsi/evidence/additive-windows.json",

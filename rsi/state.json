@@ -254,6 +254,7 @@
       "suite": "progress-summary"
     },
     "comparable-measurement-window": {
+      "baseline_commit": "da71fc2d0624f8e91aaddf3a7075268e52e2a984",
       "estimate": {
         "confidence": ".9",
         "effort_usd": 1,
@@ -267,9 +268,13 @@
         "seconds": 25,
         "tokens": 2450
       },
+      "evidence": "rsi/evidence/measured-window-match.json",
+      "evidence_sha256": "ac932da3235e1a37fc242505711c78cad0d7ad1fcd8dedc43000a2245c33efd5",
+      "experiment_elapsed_ms": "12",
       "hypothesis": "Gate measured regression comparisons on an explicit duration or exact time window so partial sampling periods cannot look like cheaper code.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "beef2e334445fe75c914be1411f585f30e51c086",
+      "status": "accepted",
+      "suite": "measured-window-match"
     },
     "confirmed-regime-switch": {
       "estimate": {
@@ -314,6 +319,24 @@
       "protocol_anchor": "1f6631daaef1c2a56b4c7edd3c726d34caf44d51",
       "status": "accepted",
       "suite": "context"
+    },
+    "deduplicate-reused-evidence-time": {
+      "estimate": {
+        "confidence": ".88",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".89",
+        "impact_usd": 18,
+        "implementation_usd": 4,
+        "information_usd": 8,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 15,
+        "tokens": 1750
+      },
+      "hypothesis": "Count reused experiment artifacts once in progress timing and surface conflicting durations without preventing useful evidence reuse.",
+      "status": "queued",
+      "suite": null
     },
     "deep-evidence-log-audit": {
       "baseline_commit": "7ee9672a8a536e02a89c8789582befb71e473b8d",
