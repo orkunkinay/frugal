@@ -391,6 +391,24 @@
       "status": "accepted",
       "suite": "cloudflare-offline-import"
     },
+    "coalescing-overlap-replay": {
+      "estimate": {
+        "confidence": ".79",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".9",
+        "impact_usd": 61,
+        "implementation_usd": 11,
+        "information_usd": 15,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 29,
+        "tokens": 3650
+      },
+      "hypothesis": "Compare standalone and coalesced work for a bounded timed trace of equivalent origin operations. Distinguish work avoided from response delays and include zero-overlap controls that yield no savings.",
+      "status": "queued",
+      "suite": null
+    },
     "confirmed-regime-switch": {
       "estimate": {
         "confidence": ".55",
@@ -1207,6 +1225,7 @@
       "suite": "supabase-egress-split"
     },
     "timed-cache-replay": {
+      "baseline_commit": "cc4f1313e565ea0eb1e03bd839dae2a2a25d044a",
       "estimate": {
         "confidence": ".88",
         "effort_usd": 1,
@@ -1220,9 +1239,13 @@
         "seconds": 26,
         "tokens": 3300
       },
+      "evidence": "rsi/evidence/timed-cache-replay.json",
+      "evidence_sha256": "6c30bdea50a5dea5559793fee7f7605857bc761bf8baab692138cadd016a3b8b",
+      "experiment_elapsed_ms": "98",
       "hypothesis": "Replay object-count cache capacity with a non-sliding expiry on timestamped requests. Quantify extra origin work during gaps and distinguish expiry from explicit invalidations without changing existing ordered reports.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "2dcb8a8f64ac4a83e3ff636479969ebc50de3613",
+      "status": "accepted",
+      "suite": "timed-cache-replay"
     },
     "trace-batch-evidence-index": {
       "baseline_commit": "cd14f24e476d1e4d86dc5fc9f122f2ef3e05ec77",

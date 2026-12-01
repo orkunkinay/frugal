@@ -1,0 +1,307 @@
+{
+  "candidate_base": "43e1833d7a294c390a0dcab311518dd1e41692dc",
+  "candidate_dirty": false,
+  "elapsed_ms": 98,
+  "passed": true,
+  "protocol_anchor": "2dcb8a8f64ac4a83e3ff636479969ebc50de3613",
+  "protocol_digest": "f5af4c94a357ffbd2b134b7bf53c06845601cc65f2e572180bed6adef6afd0e1",
+  "rows": {
+    "bad-order": {
+      "capacities": null,
+      "digest": null,
+      "error": "cache request times must be nondecreasing whole seconds within range",
+      "oracle": null
+    },
+    "boolean-time": {
+      "capacities": null,
+      "digest": null,
+      "error": "cache request times must be nondecreasing whole seconds within range",
+      "oracle": null
+    },
+    "expire-before-invalidation": {
+      "capacities": [
+        {
+          "capacity": 0,
+          "discarded_cached_entries": 0,
+          "expired_cached_entries": 0,
+          "known_origin_bytes": 210,
+          "origin_bytes": 210,
+          "origin_requests": 6,
+          "unknown_origin_responses": 0
+        },
+        {
+          "capacity": 1,
+          "discarded_cached_entries": 1,
+          "expired_cached_entries": 0,
+          "known_origin_bytes": 210,
+          "origin_bytes": 210,
+          "origin_requests": 6,
+          "unknown_origin_responses": 0
+        },
+        {
+          "capacity": 2,
+          "discarded_cached_entries": 3,
+          "expired_cached_entries": 1,
+          "known_origin_bytes": 160,
+          "origin_bytes": 160,
+          "origin_requests": 5,
+          "unknown_origin_responses": 0
+        }
+      ],
+      "digest": "112397d00f949c23a7cfca327a0ad9fcdd709258bd426400751f84c5af8bbbf7",
+      "elapsed_us": 14,
+      "error": null,
+      "oracle": true
+    },
+    "expiry-before-eviction": {
+      "capacities": [
+        {
+          "capacity": 0,
+          "expired_cached_entries": 0,
+          "known_origin_bytes": 50,
+          "origin_bytes": 50,
+          "origin_requests": 5,
+          "unknown_origin_responses": 0
+        },
+        {
+          "capacity": 1,
+          "expired_cached_entries": 0,
+          "known_origin_bytes": 50,
+          "origin_bytes": 50,
+          "origin_requests": 5,
+          "unknown_origin_responses": 0
+        },
+        {
+          "capacity": 2,
+          "expired_cached_entries": 1,
+          "known_origin_bytes": 30,
+          "origin_bytes": 30,
+          "origin_requests": 3,
+          "unknown_origin_responses": 0
+        }
+      ],
+      "digest": "80eb1d5fcb68558dcf43415767322a167ab1d90cf3809801e8a33210d2aaa7c2",
+      "elapsed_us": 8,
+      "error": null,
+      "oracle": true
+    },
+    "gaps": {
+      "capacities": [
+        {
+          "capacity": 0,
+          "expired_cached_entries": 0,
+          "known_origin_bytes": 72,
+          "origin_bytes": 72,
+          "origin_requests": 6,
+          "unknown_origin_responses": 0
+        },
+        {
+          "capacity": 1,
+          "expired_cached_entries": 2,
+          "known_origin_bytes": 72,
+          "origin_bytes": 72,
+          "origin_requests": 6,
+          "unknown_origin_responses": 0
+        },
+        {
+          "capacity": 2,
+          "expired_cached_entries": 4,
+          "known_origin_bytes": 72,
+          "origin_bytes": 72,
+          "origin_requests": 6,
+          "unknown_origin_responses": 0
+        }
+      ],
+      "digest": "d801a949d1549a9542a1885725fad61df359981fbd664995b35f5cdd570c3413",
+      "elapsed_us": 22,
+      "error": null,
+      "oracle": true
+    },
+    "large-time": {
+      "capacities": null,
+      "digest": null,
+      "error": "cache request times must be nondecreasing whole seconds within range",
+      "oracle": null
+    },
+    "legacy": {
+      "capacities": [
+        {
+          "capacity": 0,
+          "known_origin_bytes": 72,
+          "origin_bytes": 72,
+          "origin_requests": 6,
+          "unknown_origin_responses": 0
+        },
+        {
+          "capacity": 1,
+          "known_origin_bytes": 72,
+          "origin_bytes": 72,
+          "origin_requests": 6,
+          "unknown_origin_responses": 0
+        },
+        {
+          "capacity": 2,
+          "known_origin_bytes": 24,
+          "origin_bytes": 24,
+          "origin_requests": 2,
+          "unknown_origin_responses": 0
+        }
+      ],
+      "digest": "7e95863a41f28b1e5f3013edeaa24360e84fb75aad9653836dc6ffb9955821db",
+      "elapsed_us": 34,
+      "error": null,
+      "oracle": null
+    },
+    "missing-time": {
+      "capacities": null,
+      "digest": null,
+      "error": "timed cache requests require an opaque integer ID, origin bytes or null, and elapsed seconds",
+      "oracle": null
+    },
+    "non-sliding": {
+      "capacities": [
+        {
+          "capacity": 0,
+          "expired_cached_entries": 0,
+          "known_origin_bytes": 28,
+          "origin_bytes": 28,
+          "origin_requests": 5,
+          "unknown_origin_responses": 0
+        },
+        {
+          "capacity": 1,
+          "expired_cached_entries": 2,
+          "known_origin_bytes": 15,
+          "origin_bytes": 15,
+          "origin_requests": 3,
+          "unknown_origin_responses": 0
+        },
+        {
+          "capacity": 2,
+          "expired_cached_entries": 2,
+          "known_origin_bytes": 15,
+          "origin_bytes": 15,
+          "origin_requests": 3,
+          "unknown_origin_responses": 0
+        }
+      ],
+      "digest": "60a0a7afeb8fdadb72d95733bff0cee676c42a364f75fd1a4f592e27efce85d9",
+      "elapsed_us": 9,
+      "error": null,
+      "oracle": true
+    },
+    "null-ttl": {
+      "capacities": null,
+      "digest": null,
+      "error": "cache TTL must be a positive whole number of seconds within range",
+      "oracle": null
+    },
+    "ordered-load": {
+      "capacities": [
+        {
+          "capacity": 0,
+          "discarded_cached_entries": 0,
+          "expired_cached_entries": 0,
+          "known_origin_bytes": 299935,
+          "origin_bytes": 299935,
+          "origin_requests": 20000,
+          "unknown_origin_responses": 0
+        },
+        {
+          "capacity": 4,
+          "discarded_cached_entries": 6,
+          "expired_cached_entries": 0,
+          "known_origin_bytes": 299935,
+          "origin_bytes": 299935,
+          "origin_requests": 20000,
+          "unknown_origin_responses": 0
+        },
+        {
+          "capacity": 64,
+          "discarded_cached_entries": 90,
+          "expired_cached_entries": 3,
+          "known_origin_bytes": 299935,
+          "origin_bytes": 299935,
+          "origin_requests": 20000,
+          "unknown_origin_responses": 0
+        }
+      ],
+      "digest": "862b3db8872855604c3bd6f67dad617c147eda847d893b80d4862d236c7d048b",
+      "elapsed_us": 13844,
+      "error": null,
+      "oracle": true
+    },
+    "same-second": {
+      "capacities": [
+        {
+          "capacity": 0,
+          "expired_cached_entries": 0,
+          "known_origin_bytes": 72,
+          "origin_bytes": 72,
+          "origin_requests": 6,
+          "unknown_origin_responses": 0
+        },
+        {
+          "capacity": 1,
+          "expired_cached_entries": 2,
+          "known_origin_bytes": 36,
+          "origin_bytes": 36,
+          "origin_requests": 3,
+          "unknown_origin_responses": 0
+        },
+        {
+          "capacity": 2,
+          "expired_cached_entries": 2,
+          "known_origin_bytes": 36,
+          "origin_bytes": 36,
+          "origin_requests": 3,
+          "unknown_origin_responses": 0
+        }
+      ],
+      "digest": "1145685a019e1b3d0a17c090b2d73b7ff87982d0294ce572dcc355a86388106c",
+      "elapsed_us": 10,
+      "error": null,
+      "oracle": true
+    },
+    "unknown-size": {
+      "capacities": [
+        {
+          "capacity": 0,
+          "expired_cached_entries": 0,
+          "known_origin_bytes": 22,
+          "origin_bytes": null,
+          "origin_requests": 5,
+          "unknown_origin_responses": 2
+        },
+        {
+          "capacity": 1,
+          "expired_cached_entries": 1,
+          "known_origin_bytes": 22,
+          "origin_bytes": null,
+          "origin_requests": 4,
+          "unknown_origin_responses": 1
+        },
+        {
+          "capacity": 2,
+          "expired_cached_entries": 1,
+          "known_origin_bytes": 12,
+          "origin_bytes": null,
+          "origin_requests": 3,
+          "unknown_origin_responses": 1
+        }
+      ],
+      "digest": "4b5b140d7ce872516f2755bca2b65204507e44b77e8f457158c8960477ef41d6",
+      "elapsed_us": 7,
+      "error": null,
+      "oracle": true
+    },
+    "zero-ttl": {
+      "capacities": null,
+      "digest": null,
+      "error": "cache TTL must be a positive whole number of seconds within range",
+      "oracle": null
+    }
+  },
+  "suite": "timed-cache-replay",
+  "version": 1
+}
