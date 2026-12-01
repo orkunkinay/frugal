@@ -190,6 +190,10 @@ Pairing the same scenarios resolved one deliberate overlap. Option A used less m
 
 The opt-in estimate reduced ordinary error from 180 MB to zero on the stable weekly and partial-week controls. Flat data, a single spike, a recent gap, and a pattern that had already disappeared produced no extra projection. When the weekly pattern ended only after the cutoff, the estimate added 180 MB of error. All eight ordinary outputs stayed byte-for-byte unchanged. [Evidence](../rsi/evidence/weekday-validation.json)
 
+## Rejected duration weighting for uneven reports
+
+Giving longer reporting intervals more weight removed 600 MB of five-day error after an oversampled burst and 250 MB after an undersampled rise. It increased errors in four other workloads. One old 15-day burst added 600 MB of error after six days of ordinary demand. The recent rise and fall each gained 375 MB of error. The forecast keeps the existing interval median. A cumulative reading after a gap gives the average over the gap and leaves the timing of any change unknown. [Synthetic holdout evidence](../rsi/evidence/irregular-forecast-duration.json)
+
 ## Scan-guided lesson selection
 
 `retrieve --from-scan` uses saved provider and rule codes to select bounded lessons. Seven cases surfaced provider-specific findings or past failures without reopening source files. Unknown signals produced no suggestions. Manual tags and outcome filters still apply. [Evidence](../rsi/evidence/guided-memory.json)
@@ -401,6 +405,7 @@ python3 benchmarks/rsi_ambleout_attribution.py --anchor ff03f69
 python3 benchmarks/rsi_policy_precision.py --anchor 687ad96
 python3 benchmarks/rsi_batch_trace.py --anchor 5792b94
 python3 benchmarks/rsi_batch_guidance.py --anchor d8925d5
+python3 benchmarks/rsi_irregular_forecast.py --anchor f836cbb
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
