@@ -64,6 +64,12 @@ def cli():
     return parser
 
 
+def pricing_profiles(override):
+    from engine.cost import prices
+
+    return prices(load(ROOT / "pricing" / "catalog.json"), load(override) if override else None)
+
+
 def run(args):
     if args.command == "scan":
         from engine.discovery import scan
@@ -109,16 +115,15 @@ def run(args):
         generate(load(args.config), args.output)
         return dict(version=1, generated=True), 0
 
-    from engine.cost import prices
-
-    profiles = prices(load(ROOT / "pricing" / "catalog.json"), load(args.pricing) if args.pricing else None)
     if args.command == "estimate":
         from engine.model import simulate
 
+        profiles = pricing_profiles(args.pricing)
         return simulate(load(args.workload), profiles, args.as_of, sensitivity=not args.no_sensitivity), 0
     if args.command == "compare-workloads":
         from engine.comparison import compare_workloads, sweep_workloads
 
+        profiles = pricing_profiles(args.pricing)
         baseline, candidate = load(args.baseline), load(args.candidate)
         if args.sweep:
             axis = versioned(load(args.sweep))
@@ -128,9 +133,13 @@ def run(args):
     if args.command == "forecast":
         from engine.measurement import forecast
 
-        return forecast(load(args.series), profiles, args.as_of), 0
+        series = versioned(load(args.series))
+        profiles = pricing_profiles(args.pricing) if "accounts" in series or args.pricing else None
+        return forecast(series, profiles, args.as_of), 0
 
     from engine.policy import check
+
+    profiles = pricing_profiles(args.pricing) if args.kind == "projected" or args.pricing else None
 
     def sample(path):
         document = load(path)

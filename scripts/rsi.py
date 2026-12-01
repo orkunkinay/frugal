@@ -172,6 +172,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 SUITES = {
+    "unpriced-paths": ("rsi/optional-pricebook-protocol-v1.json", "benchmarks/rsi_optional_pricebook.py"),
     "lean-cli-startup": ("rsi/cli-cold-start-protocol-v1.json", "benchmarks/rsi_cli_startup.py"),
     "additive-windows": ("rsi/additive-windows-protocol-v1.json", "benchmarks/rsi_additive_windows.py"),
     "concurrent-recording": ("rsi/recording-concurrency-protocol-v1.json", "benchmarks/rsi_concurrent_recording.py"),
@@ -340,6 +341,12 @@ def verdict(state, evidence, entry=None):
                          and number(row["observed_invocations"]) == reference[key]["archive_invocations"]
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
+                         for key, row in rows.items())
+        elif suite == "unpriced-paths":
+            no_catalog = {"measured-pass", "measured-failure", "measured-cost", "meter-only-forecast", "unavailable-catalog"}
+            passed = all(row["reads"] == (0 if key in no_catalog else reference[key]["reads"])
+                         and all(row[field] == reference["measured-pass" if key == "unavailable-catalog" else key][field]
+                                 for field in ("code", "digest"))
                          for key, row in rows.items())
         elif suite == "lean-cli-startup":
             passed = all(set(row["modules"]) < set(reference[key]["modules"])
