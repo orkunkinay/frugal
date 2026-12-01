@@ -136,6 +136,10 @@ Eight isolated CLI commands now load one to four project modules each instead of
 
 Measured policies and meter-only forecasts now use their supplied counters without loading the catalog unless an override is requested. A measured gate ran successfully with the catalog unavailable. Healthy outputs and exit codes matched, including the measured cost, projected policy, and explicit override controls. [Evidence](../rsi/evidence/unpriced-paths.json)
 
+## Tracing a route to possible meters
+
+`trace` follows statically resolved imports from a route and reports one evidence chain per possible service plus reachable findings. In the mixed fixture it linked a catalog route to Postgres and Supabase while excluding the upload route's object storage. Depth and file limits worked in a cyclic graph. Runtime execution and bill attribution require separate evidence. [Evidence](../rsi/evidence/route-meter-trace.json)
+
 ## Resume
 
 ```sh
@@ -175,18 +179,19 @@ python3 benchmarks/rsi_concurrent_recording.py --anchor a5fe776
 python3 benchmarks/rsi_additive_windows.py --anchor 322d5d4
 python3 benchmarks/rsi_cli_startup.py --anchor 700f083
 python3 benchmarks/rsi_optional_pricebook.py --anchor 4d0ef8a
+python3 benchmarks/rsi_route_trace.py --anchor 8854949
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
 2. Retrieve a few [lessons](../rsi/knowledge.json) by matching tags and read the attached evidence if it affects the decision. The shared state and memory each cap active entries at 64. Review stale lessons, consolidate overlap and move old detail into Git history. Keep confidential raw data outside the repository. Public evidence here contains local fixture summaries or previously sanitised counters.
 3. Freeze the protocol version, workload, quality controls and runner in Git before candidate changes. Keep a pre-change baseline and use an isolated candidate commit or worktree. Include failures, bursts, cold demand and comparable control cases when relevant. For wider comparison use [the paired trial harness](../benchmarks/README.md#matched-coding-agent-trials). The prepared agent arms have yet to be run.
-4. Run the pinned harness from a clean checkout with its Git history. Save its reviewed, sanitised JSON under `rsi/evidence/`, then explicitly run `python3 scripts/rsi.py record <id> rsi/evidence/<report>.json` for a registered suite. Recorder invocations use a per-file lock. Coordinate manual state edits separately. The validator checks candidate ancestry, the pinned protocol and runner, all expected workloads, the result and tracked-state cleanliness. Review artifacts and replay before accepting, and preserve failures or inconclusive evidence. Revert a failed candidate if it was committed.
+4. Run the pinned harness from a clean checkout with its Git history. For exact historical reproduction, check out the report's `candidate_base` in a temporary worktree. For example, the CLI startup comparison predates the new `trace` help entry. Save reviewed, sanitised JSON under `rsi/evidence/`, then run `python3 scripts/rsi.py record <id> rsi/evidence/<report>.json` for a registered suite. Recorder invocations use a per-file lock. Coordinate manual state edits separately. The validator checks ancestry, pinned files, expected workloads, the result and tracked-state cleanliness. Preserve failures or inconclusive evidence and revert failed candidate changes.
 5. Re-run the normal test suite and preserve execution semantics. Use [the net-value check](../references/rsi.md) when measurements or credible prices are available. It accounts for operating, experiment, implementation and maintenance costs over the same scope and period. Stop when the upper net estimate is non-positive. When bounds straddle zero, collect only evidence valuable enough to justify its cost.
 
 The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](../rsi/context-protocol-v1.json) are reviewed contracts. Candidate changes should never edit their acceptance criteria, fixtures, or benchmark runner to pass. Compare to their pinned Git revisions. New acceptance rules belong in a separately reviewed protocol version with a separate baseline. Broader product requirements, privacy, access, and human approval still require review beyond the suite.
 
 ## Next investigations
 
-1. Test whether a targeted entrypoint trace can show the path to potentially billable services.
+1. Check whether explicit Python relative imports can extend static route traces without reading additional source files.
 2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
 3. Revisit a persistent repository index only when measured repeated audits justify its cost.

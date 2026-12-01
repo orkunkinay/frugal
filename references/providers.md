@@ -39,3 +39,7 @@ Run `python3 scripts/frugal.py reconcile-usage manifest.json` for a version 1 ev
 An exact, uniquely usable source resolves each required meter. Multiple usable sources cause a conflict, even when their values agree. Missing or incompatible evidence stays unknown with reasons where available. Complete coverage applies only to the requested inventory. Check provenance and tariff applicability separately.
 
 For an additive counter, set `"aggregation": "sum"` on its required meter and `"complete": true` on each finalized fragment. The fragments must have the same scope, evidence kind, and unit, and cover the entire requested interval without gaps or overlaps. Keep the default `exact` mode for cumulative snapshots, peaks, and unique counts.
+
+## Trace a particular route
+
+`python3 scripts/frugal.py trace <repo> <relative-route-file>` follows import paths known to the scanner and reports one evidence chain per possible service, plus ranked findings. Use `--max-depth` and `--max-files` to bound the trace. The inventory scan remains bounded and static. Verify the actual request path, provider account, and metered usage before attributing spend.
