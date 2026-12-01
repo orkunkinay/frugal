@@ -232,7 +232,7 @@
       ]
     },
     "exact-local-net-value": {
-      "conditions": "This guarantees arithmetic for supported decimal inputs in the tested contexts. Input uncertainty and missing overhead still govern whether a real intervention can be attributed.",
+      "conditions": "This guarantees arithmetic for supported decimal inputs in the tested contexts. Input uncertainty and missing overhead still govern whether a real intervention can be attributed. Shared input validation also checks signed magnitude without rounding the value.",
       "evidence": "rsi/evidence/net-value-precision.json",
       "lesson": "The net-value fixture lost one cent under tight precision and a 30-decimal margin under standard precision. A fixed context preserved both signs, uncertainty and valid bounds.",
       "status": "validated",

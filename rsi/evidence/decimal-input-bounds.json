@@ -1,0 +1,222 @@
+{
+  "candidate_base": "85a3d9d122b1b86399b84f46b908ccbb062b025e",
+  "candidate_dirty": false,
+  "elapsed_ms": 11,
+  "passed": true,
+  "protocol_anchor": "933835a88c9611446e22479dc654b785bc6bcc7d",
+  "protocol_digest": "40c8ad13f0ba8e468d0c5db30868bd902c87ae26c180facad81c59413fc1c5bd",
+  "rows": {
+    "above-limit": {
+      "default": [
+        "ValueError",
+        null
+      ],
+      "restricted": [
+        "ValueError",
+        null
+      ],
+      "tight": [
+        "ValueError",
+        null
+      ]
+    },
+    "below-limit": {
+      "default": [
+        "accepted",
+        "999999999999999999999999999999.99"
+      ],
+      "restricted": [
+        "accepted",
+        "999999999999999999999999999999.99"
+      ],
+      "tight": [
+        "accepted",
+        "999999999999999999999999999999.99"
+      ]
+    },
+    "boolean": {
+      "default": [
+        "ValueError",
+        null
+      ],
+      "restricted": [
+        "ValueError",
+        null
+      ],
+      "tight": [
+        "ValueError",
+        null
+      ]
+    },
+    "float": {
+      "default": [
+        "ValueError",
+        null
+      ],
+      "restricted": [
+        "ValueError",
+        null
+      ],
+      "tight": [
+        "ValueError",
+        null
+      ]
+    },
+    "nan": {
+      "default": [
+        "ValueError",
+        null
+      ],
+      "restricted": [
+        "ValueError",
+        null
+      ],
+      "tight": [
+        "ValueError",
+        null
+      ]
+    },
+    "negative-zero": {
+      "default": [
+        "accepted",
+        "-0.00"
+      ],
+      "restricted": [
+        "accepted",
+        "-0.00"
+      ],
+      "tight": [
+        "accepted",
+        "-0.00"
+      ]
+    },
+    "normal-signed": {
+      "default": [
+        "accepted",
+        "-42.5"
+      ],
+      "restricted": [
+        "accepted",
+        "-42.5"
+      ],
+      "tight": [
+        "accepted",
+        "-42.5"
+      ]
+    },
+    "ordinary": {
+      "default": [
+        "accepted",
+        "12.3400"
+      ],
+      "restricted": [
+        "accepted",
+        "12.3400"
+      ],
+      "tight": [
+        "accepted",
+        "12.3400"
+      ]
+    },
+    "positive-limit": {
+      "default": [
+        "accepted",
+        "1E+30"
+      ],
+      "restricted": [
+        "accepted",
+        "1E+30"
+      ],
+      "tight": [
+        "accepted",
+        "1E+30"
+      ]
+    },
+    "signed-limit": {
+      "default": [
+        "accepted",
+        "-1E+30"
+      ],
+      "restricted": [
+        "accepted",
+        "-1E+30"
+      ],
+      "tight": [
+        "accepted",
+        "-1E+30"
+      ]
+    },
+    "signed-outside-limit": {
+      "default": [
+        "ValueError",
+        null
+      ],
+      "restricted": [
+        "ValueError",
+        null
+      ],
+      "tight": [
+        "ValueError",
+        null
+      ]
+    },
+    "too-fine": {
+      "default": [
+        "ValueError",
+        null
+      ],
+      "restricted": [
+        "ValueError",
+        null
+      ],
+      "tight": [
+        "ValueError",
+        null
+      ]
+    },
+    "too-large-exponent": {
+      "default": [
+        "ValueError",
+        null
+      ],
+      "restricted": [
+        "ValueError",
+        null
+      ],
+      "tight": [
+        "ValueError",
+        null
+      ]
+    },
+    "unsigned-negative": {
+      "default": [
+        "ValueError",
+        null
+      ],
+      "restricted": [
+        "ValueError",
+        null
+      ],
+      "tight": [
+        "ValueError",
+        null
+      ]
+    },
+    "zero-too-fine": {
+      "default": [
+        "ValueError",
+        null
+      ],
+      "restricted": [
+        "ValueError",
+        null
+      ],
+      "tight": [
+        "ValueError",
+        null
+      ]
+    }
+  },
+  "suite": "decimal-input-bounds",
+  "version": 1
+}
