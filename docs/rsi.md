@@ -284,6 +284,12 @@ The follow-up kept the broad repository result and prioritized the scheduler les
 
 Help, planning, summaries and both audits ran without loading SQLite or temporary-file replacement code. Planning and summaries also passed with SQLite deliberately unavailable. A blocked write returned an error and left the checkpoint unchanged. The median of five isolated summary runs went from 45.1 to 39.2 ms on this machine. Historical recorder benchmarks still use their pinned fixtures and module layout. [Evidence](../rsi/evidence/lazy-rsi-write-backends.json)
 
+## Reuse positive Git ancestry across an audit
+
+The 61-decision audit cut Git subprocesses from 242 to 62. Shallow, malformed and unavailable history retained native checks. Rehashed tree, reversed and missing candidates still failed. One standalone candidate run was slower. Five subsequent alternating runs per version with the same pinned checkpoint returned medians of 1,131 ms and 367 ms. [Evidence](../rsi/evidence/bounded-audit-ancestry.json)
+
+Five older decisions and five overlapping notes moved out of the active checkpoint after 62 records passed deep verification. All 57 retained records passed afterward. Recover the older entries with `git show 983365f:rsi/state.json` or `git show 983365f:rsi/knowledge.json`.
+
 ## Resume
 
 ```sh
@@ -363,6 +369,7 @@ python3 benchmarks/rsi_route_rank_bound.py --anchor 627a0dc
 python3 benchmarks/rsi_schedule_memory.py --anchor 5f3f587
 python3 benchmarks/rsi_topic_priority.py --anchor 0937266
 python3 benchmarks/rsi_write_imports.py --anchor 02c4419
+python3 benchmarks/rsi_ancestry_audit.py --anchor 8be70c9
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -375,6 +382,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Test a bounded Git history scan to reduce repeated ancestry checks during a deep audit.
+1. Check whether a caller's decimal context can change a net-value decision near break-even.
 2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
 3. Revisit a persistent repository index only when measured repeated audits justify its cost.
