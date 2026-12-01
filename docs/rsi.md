@@ -88,6 +88,10 @@ Focused scans now ask Git for paths relative to the scan directory. Successful i
 
 The recorder reads its pinned protocol, runner, and available frozen baseline in one Git call. Rechecking 20 historical decisions used 76 Git calls instead of 112. Outcomes stayed the same, and all four invalid controls were still rejected. Summed local validation time fell from 519 to 388 ms. [Evidence](../rsi/evidence/batch-evidence-inputs.json)
 
+## Immutable historical baselines
+
+The two earliest scan baselines previously came from the checkout. An edited copy could invalidate a genuine report or admit a report with matching false counts. The verifier now uses the original committed baselines and retains the prior forecast rejection. An initial fix added a Git invocation for both reports and lost part of the batch savings. The final check reads the original protocol anchor from each pinned baseline report and preserves the 76-call result. [Evidence](../rsi/evidence/legacy-baseline.json)
+
 ## Resume
 
 ```sh
@@ -114,6 +118,7 @@ python3 benchmarks/rsi_ambleout_demand.py --anchor 280862d
 python3 benchmarks/rsi_brief_graph.py --anchor a96b5be
 python3 benchmarks/rsi_relative_git.py --anchor 10748ea
 python3 benchmarks/rsi_batch_inputs.py --anchor 2342509
+python3 benchmarks/rsi_legacy_baseline.py --anchor 91f183f
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -126,6 +131,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Test whether editing a checkout copy of an older scan baseline can change that experiment's verdict.
+1. Check whether identical billable forecasts can share budget exhaustion calculations while preserving their reported cost and uncertainty.
 2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
 3. Revisit a persistent repository index only when measured repeated audits justify its cost.
