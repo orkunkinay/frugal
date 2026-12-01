@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "suites": {
+    "usage-coverage": {
+      "scenarios": ["archived-observability", "matched-bill", "wrong-window", "duplicate", "wrong-unit"],
+      "quality": "Archived counters stay visible, absent bills and database usage stay unknown, and only exact compatible evidence can resolve a required meter."
+    }
+  }
+}
