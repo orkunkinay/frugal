@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "suites": {
+    "bounded-sqlite-hints": {
+      "scenarios": ["replay-heavy", "all-fresh", "contended-cap", "restart", "stale-hint", "wrong-operation"],
+      "quality": "Keep decisions, receipts and ledger bounds identical. Cut write transactions in retry-heavy traffic by at least half. Fresh traffic must have no extra database operations. Hold at most 32 hints and confirm every hinted outcome against the live ledger, including restart, stale hint and different-operation cases."
+    }
+  }
+}
