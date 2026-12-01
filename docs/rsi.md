@@ -308,6 +308,10 @@ Six synthetic per-operation, growth, reserve or exception decisions previously r
 
 Five earlier decisions moved out of active state after all 62 records passed. The retained 57 passed after archival. Recover the earlier entries with `git show 7acfd83:rsi/state.json`.
 
+## Share a static scan across several routes
+
+The 16-route fixture went from 304 source-read calls to 19 and from 16 edge walks to one. All successful per-route reports matched the separate commands, including schedule details and traversal limits. For the nine reviewed Ambleout routes across two local archives, separate scans made 4,917 read calls. One scan per revision made 1,087 and returned the same traces. These are local source analysis counts. [Frozen trace evidence](../rsi/evidence/shared-static-route-traces.json) · [Ambleout source replay](ambleout.md#local-replay)
+
 ## Resume
 
 ```sh
@@ -393,6 +397,7 @@ python3 benchmarks/rsi_decimal_bounds.py --anchor 933835a
 python3 benchmarks/rsi_plan_precision.py --anchor 7cb13e4
 python3 benchmarks/rsi_ambleout_attribution.py --anchor ff03f69
 python3 benchmarks/rsi_policy_precision.py --anchor 687ad96
+python3 benchmarks/rsi_batch_trace.py --anchor 5792b94
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -405,6 +410,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Check whether several route traces can reuse a single repository scan and graph index.
+1. Use grouped route reports to avoid repetitive lesson retrieval when routes share costs.
 2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
 3. Revisit a persistent repository index only when measured repeated audits justify its cost.
