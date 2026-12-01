@@ -58,6 +58,9 @@ def cli():
     import_vercel = commands.add_parser("import-vercel", help="normalize offline Vercel Metrics exports")
     import_vercel.add_argument("exports")
 
+    import_cloudflare = commands.add_parser("import-cloudflare", help="normalize offline Workers Analytics estimates")
+    import_cloudflare.add_argument("export")
+
     coverage = commands.add_parser("reconcile-usage", help="audit usage by exact billing or observability scope")
     coverage.add_argument("manifest")
 
@@ -112,6 +115,10 @@ def run(args):
         from engine.imports import vercel_snapshot
 
         return vercel_snapshot(load(args.exports)), 0
+    if args.command == "import-cloudflare":
+        from engine.imports import cloudflare_snapshot
+
+        return cloudflare_snapshot(load(args.export)), 0
     if args.command == "reconcile-usage":
         from engine.reconciliation import reconcile
 

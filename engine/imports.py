@@ -36,3 +36,29 @@ def vercel_snapshot(document):
         raise ValueError("import needs a reviewed source description and scope")
     return dict(version=1, kind="measured", source=document["source"], scope=document["scope"],
                 workload=document.get("workload"), coverage="partial", usage=usage)
+
+
+def cloudflare_snapshot(document):
+    """Normalize a reviewed single-account, ungrouped Workers Analytics export."""
+    from .reconciliation import window
+
+    versioned(document)
+    account = identifier(document["account"])
+    scope = identifier(document["scope"])
+    period = window(document["window"])
+    response = document["response"]
+    if response.get("errors") not in (None, []):
+        raise ValueError("Cloudflare Analytics response contains errors")
+    accounts = response["data"]["viewer"]["accounts"]
+    if not isinstance(accounts, list) or len(accounts) != 1:
+        raise ValueError("expected an export scoped to one Cloudflare account")
+    rows = accounts[0]["workersInvocationsAdaptive"]
+    if not isinstance(rows, list) or len(rows) > 1 or (rows and rows[0].get("dimensions") not in (None, {})):
+        raise ValueError("expected one ungrouped Cloudflare Workers summary")
+    amounts = rows[0]["sum"] if rows else {}
+    estimates = {name: dict(unit="count", value=None if amounts.get(name) is None else number(amounts[name]))
+                 for name in ("requests", "errors", "subrequests")}
+    usage = {f"{account}/requests": dict(unit="count", value=None),
+             f"{account}/cpu_ms": dict(unit="ms", value=None)}
+    return dict(version=1, kind="observability", evidence="inferred", source="Cloudflare Workers GraphQL Analytics",
+                scope=scope, window=period, sampling="adaptive", coverage="partial", usage=usage, estimates=estimates)
