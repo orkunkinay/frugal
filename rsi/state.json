@@ -475,6 +475,7 @@
       "suite": "meter-coupling"
     },
     "paced-workload-retry-hint": {
+      "baseline_commit": "5ff41fbbcf0eaf2b4efddb2fda3d2910614e46bd",
       "estimate": {
         "confidence": ".72",
         "effort_usd": 1,
@@ -488,9 +489,13 @@
         "seconds": 23,
         "tokens": 2400
       },
+      "evidence": "rsi/evidence/paced-retry.json",
+      "evidence_sha256": "c80f81630d911c45c218a457411be00fed5517224bd5df0732e41c20fd96d16e",
+      "experiment_elapsed_ms": "79",
       "hypothesis": "Use a bounded conditional hint to delay retry of optional work until pacing can admit it, without changing admission decisions or promising a refund or retry time for essential work.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "ef57fc335aa34f4b10f6355ad7dae1b00d4252df",
+      "status": "accepted",
+      "suite": "paced-retry"
     },
     "python-comprehension-fanout": {
       "baseline_commit": "a2039de2034f5488cdd0d436e8f2ab0d150267aa",

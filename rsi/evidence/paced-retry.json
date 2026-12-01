@@ -1,0 +1,228 @@
+{
+  "candidate_base": "b329e3a4b64b0610d1bdd9bc617f596cf959b722",
+  "candidate_dirty": false,
+  "elapsed_ms": 79,
+  "passed": true,
+  "protocol_anchor": "ef57fc335aa34f4b10f6355ad7dae1b00d4252df",
+  "protocol_digest": "ef180d3b42906e301b42df988aa6659a9e6269585a7036bee8aa93048eb8202f",
+  "rows": {
+    "bytes-limited": {
+      "baseline": {
+        "action": "refresh",
+        "attempts": 51,
+        "first_time": 150,
+        "hint": null,
+        "reservations": 1,
+        "status": "admitted",
+        "total": "{\"bytes\":50,\"money\":6}"
+      },
+      "candidate": {
+        "action": "refresh",
+        "attempts": 2,
+        "first_time": 150,
+        "hint": 150,
+        "reservations": 1,
+        "status": "admitted",
+        "total": "{\"bytes\":50,\"money\":6}"
+      },
+      "expected": {
+        "attempts": 2,
+        "first_time": 150,
+        "hint": 150,
+        "status": "admitted"
+      },
+      "passed": true
+    },
+    "competing-work": {
+      "baseline": {
+        "action": null,
+        "attempts": 51,
+        "first_time": 150,
+        "hint": null,
+        "reservations": 1,
+        "status": "deferred",
+        "total": "{\"bytes\":10,\"money\":1}"
+      },
+      "candidate": {
+        "action": null,
+        "attempts": 2,
+        "first_time": 150,
+        "hint": 150,
+        "reservations": 1,
+        "status": "deferred",
+        "total": "{\"bytes\":10,\"money\":1}"
+      },
+      "expected": {
+        "attempts": 2,
+        "first_time": 150,
+        "hint": 150,
+        "status": "deferred"
+      },
+      "passed": true
+    },
+    "cycle-end": {
+      "baseline": {
+        "action": null,
+        "attempts": 1,
+        "first_time": 100,
+        "hint": null,
+        "reservations": 0,
+        "status": "deferred",
+        "total": "{\"bytes\":0,\"money\":0}"
+      },
+      "candidate": {
+        "action": null,
+        "attempts": 1,
+        "first_time": 100,
+        "hint": null,
+        "reservations": 0,
+        "status": "deferred",
+        "total": "{\"bytes\":0,\"money\":0}"
+      },
+      "expected": {
+        "attempts": 1,
+        "first_time": 100,
+        "hint": null,
+        "status": "deferred"
+      },
+      "passed": true
+    },
+    "essential-blocked": {
+      "baseline": {
+        "action": null,
+        "attempts": 1,
+        "first_time": 100,
+        "hint": null,
+        "reservations": 0,
+        "status": "deferred",
+        "total": "{\"bytes\":0,\"money\":0}"
+      },
+      "candidate": {
+        "action": null,
+        "attempts": 1,
+        "first_time": 100,
+        "hint": null,
+        "reservations": 0,
+        "status": "deferred",
+        "total": "{\"bytes\":0,\"money\":0}"
+      },
+      "expected": {
+        "attempts": 1,
+        "first_time": 100,
+        "hint": null,
+        "status": "deferred"
+      },
+      "passed": true
+    },
+    "essential-fallback": {
+      "baseline": {
+        "action": "fallback",
+        "attempts": 1,
+        "first_time": 100,
+        "hint": null,
+        "reservations": 1,
+        "status": "admitted",
+        "total": "{\"bytes\":2,\"money\":1}"
+      },
+      "candidate": {
+        "action": "fallback",
+        "attempts": 1,
+        "first_time": 100,
+        "hint": null,
+        "reservations": 1,
+        "status": "admitted",
+        "total": "{\"bytes\":2,\"money\":1}"
+      },
+      "expected": {
+        "attempts": 1,
+        "first_time": 100,
+        "hint": null,
+        "status": "admitted"
+      },
+      "passed": true
+    },
+    "frozen-ledger": {
+      "baseline": {
+        "action": null,
+        "attempts": 1,
+        "first_time": 100,
+        "hint": null,
+        "reservations": 1,
+        "status": "frozen",
+        "total": "{\"bytes\":6,\"money\":1}"
+      },
+      "candidate": {
+        "action": null,
+        "attempts": 1,
+        "first_time": 100,
+        "hint": null,
+        "reservations": 1,
+        "status": "frozen",
+        "total": "{\"bytes\":6,\"money\":1}"
+      },
+      "expected": {
+        "attempts": 1,
+        "first_time": 100,
+        "hint": null,
+        "status": "frozen"
+      },
+      "passed": true
+    },
+    "in-flight-limit": {
+      "baseline": {
+        "action": null,
+        "attempts": 1,
+        "first_time": 100,
+        "hint": null,
+        "reservations": 1,
+        "status": "deferred",
+        "total": "{\"bytes\":5,\"money\":1}"
+      },
+      "candidate": {
+        "action": null,
+        "attempts": 1,
+        "first_time": 100,
+        "hint": null,
+        "reservations": 1,
+        "status": "deferred",
+        "total": "{\"bytes\":5,\"money\":1}"
+      },
+      "expected": {
+        "attempts": 1,
+        "first_time": 100,
+        "hint": null,
+        "status": "deferred"
+      },
+      "passed": true
+    },
+    "money-limited": {
+      "baseline": {
+        "action": "refresh",
+        "attempts": 41,
+        "first_time": 140,
+        "hint": null,
+        "reservations": 1,
+        "status": "admitted",
+        "total": "{\"bytes\":5,\"money\":9}"
+      },
+      "candidate": {
+        "action": "refresh",
+        "attempts": 2,
+        "first_time": 140,
+        "hint": 140,
+        "reservations": 1,
+        "status": "admitted",
+        "total": "{\"bytes\":5,\"money\":9}"
+      },
+      "expected": {
+        "attempts": 2,
+        "first_time": 140,
+        "hint": 140,
+        "status": "admitted"
+      },
+      "passed": true
+    }
+  },
+  "suite": "paced-retry",
+  "version": 1
+}

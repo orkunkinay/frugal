@@ -268,6 +268,17 @@
         "architecture"
       ]
     },
+    "pacing-aware-optional-retry": {
+      "conditions": "Opt in only for optional jobs whose deadline and freshness permit delay. The hint uses fixed local ledger totals, and every retry must call admit again.",
+      "evidence": "rsi/evidence/paced-retry.json",
+      "lesson": "Paced retry hints reduced a 51-attempt byte-limited workload and a 41-attempt spending-limited workload to two attempts each. Eligibility times and ledger results matched. Competing work can still delay a job.",
+      "status": "validated",
+      "tags": [
+        "governor",
+        "reliability",
+        "overhead"
+      ]
+    },
     "pin-early-baseline-objects": {
       "conditions": "Keep full Git history for these immutable comparisons. An initial extra ancestry lookup removed performance gains for two suites, so the final check uses the Git-pinned baseline report to verify its original anchor.",
       "evidence": "rsi/evidence/legacy-baseline.json",
