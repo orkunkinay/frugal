@@ -1,0 +1,87 @@
+{
+  "candidate_base": "55973fa91f0428f5a10871fb1ebb70c64690c1ed",
+  "candidate_dirty": false,
+  "elapsed_ms": 17,
+  "passed": null,
+  "protocol_anchor": "55973fa91f0428f5a10871fb1ebb70c64690c1ed",
+  "protocol_digest": "e184dc58f04c352d0f5611902e5acd7ebc7eba4a7d884c8635db9f5cd9d94e91",
+  "rows": {
+    "empty": {
+      "expected": {
+        "counts": {
+          "accepted": 0,
+          "inconclusive": 0,
+          "queued": 0,
+          "rejected": 0
+        },
+        "missing_elapsed": 0,
+        "recorded_elapsed_ms": null,
+        "recorded_runs": 0,
+        "version": 1
+      },
+      "state_bytes": 38
+    },
+    "historical": {
+      "expected": {
+        "counts": {
+          "accepted": 37,
+          "inconclusive": 0,
+          "queued": 3,
+          "rejected": 3
+        },
+        "missing_elapsed": 0,
+        "recorded_elapsed_ms": "14159",
+        "recorded_runs": 40,
+        "version": 1
+      },
+      "state_bytes": 38475
+    },
+    "measured-zero": {
+      "expected": {
+        "counts": {
+          "accepted": 1,
+          "inconclusive": 0,
+          "queued": 0,
+          "rejected": 0
+        },
+        "missing_elapsed": 0,
+        "recorded_elapsed_ms": "0",
+        "recorded_runs": 1,
+        "version": 1
+      },
+      "state_bytes": 125
+    },
+    "partial-time": {
+      "expected": {
+        "counts": {
+          "accepted": 1,
+          "inconclusive": 1,
+          "queued": 0,
+          "rejected": 1
+        },
+        "missing_elapsed": 1,
+        "recorded_elapsed_ms": "13.00",
+        "recorded_runs": 2,
+        "version": 1
+      },
+      "state_bytes": 271
+    },
+    "queued-only": {
+      "expected": {
+        "counts": {
+          "accepted": 0,
+          "inconclusive": 0,
+          "queued": 1,
+          "rejected": 0
+        },
+        "missing_elapsed": 0,
+        "recorded_elapsed_ms": null,
+        "recorded_runs": 0,
+        "version": 1
+      },
+      "state_bytes": 124
+    }
+  },
+  "suite": "progress-summary",
+  "version": 1
+}
