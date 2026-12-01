@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "history": "cd8e4eea13721e9fa023f12257e21705d2b314ad",
+  "suites": {
+    "lazy-rsi-verification": {
+      "scenarios": ["help", "summary", "plan", "quick-audit", "deep-audit"],
+      "quality": "Keep routine and deep command outputs identical. Reduce the main script source by at least half and load the new evidence verifier only when applying historical checks."
+    }
+  }
+}
