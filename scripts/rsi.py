@@ -15,7 +15,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from engine.data import MAX_INPUT, ONE, ZERO, as_json, currency_code, identifier, load, number, versioned
+from engine.data import MAX_INPUT, ONE, ZERO, as_json, currency_code, decode_json, identifier, load, number, versioned
 
 LESSON_STATUSES = ("conditional", "hypothesis", "rejected", "validated")
 
@@ -168,6 +168,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 SUITES = {
+    "evidence-log-audit": ("rsi/evidence-audit-protocol-v1.json", "benchmarks/rsi_evidence_audit.py"),
     "stale-meter-observation": ("rsi/stale-meter-protocol-v1.json", "benchmarks/rsi_stale_meter.py"),
     "memory-outcomes": ("rsi/memory-outcome-protocol-v1.json", "benchmarks/rsi_memory_outcomes.py"),
     "python-iteration-fanout": ("rsi/python-iteration-protocol-v1.json", "benchmarks/rsi_python_iteration.py"),
@@ -333,6 +334,8 @@ def verdict(state, evidence, entry=None):
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
                          for key, row in rows.items())
+        elif suite == "evidence-log-audit":
+            passed = all(row["observed"] == reference[key]["expected"] for key, row in rows.items())
         elif suite == "stale-meter-observation":
             passed = all(row["observed"] == reference[key]["expected"]
                          and row["warning"] == reference[key]["expected_warning"]
@@ -480,21 +483,71 @@ def verdict(state, evidence, entry=None):
     return passed
 
 
+def report_path(path):
+    try:
+        artifact = path.resolve()
+    except RuntimeError as error:
+        raise ValueError("invalid evidence path") from error
+    if artifact.parent != ROOT.resolve() / "rsi/evidence" or artifact.suffix != ".json":
+        raise ValueError("put a reviewed, sanitized report under rsi/evidence")
+    return artifact
+
+
+def report_bytes(path):
+    with path.open("rb") as stream:
+        return stream.read(MAX_INPUT + 1)
+
+
+def audit(state):
+    issues = {}
+    checked = 0
+    for key, entry in state["hypotheses"].items():
+        if entry["status"] not in {"accepted", "rejected"}:
+            continue
+        checked += 1
+        problem = audit_decision(entry)
+        if problem is not None:
+            issues[key] = problem
+    return dict(version=1, checked=checked, issues=issues, pass_=not issues)
+
+
+def audit_decision(entry):
+    expected = entry.get("evidence_sha256")
+    if not isinstance(expected, str) or len(expected) != 64 or any(char not in "0123456789abcdef" for char in expected):
+        return "invalid-checksum"
+    try:
+        artifact = report_path(ROOT / entry["evidence"])
+    except (KeyError, OSError, TypeError, ValueError):
+        return "invalid-artifact-path"
+    try:
+        content = report_bytes(artifact)
+    except OSError:
+        return "unavailable-artifact"
+    if hashlib.sha256(content).hexdigest() != expected:
+        return "checksum-mismatch"
+    try:
+        evidence = versioned(decode_json(content))
+    except (TypeError, ValueError, UnicodeError, RecursionError):
+        return "invalid-artifact"
+    if (evidence.get("passed") is not (entry["status"] == "accepted") or evidence.get("candidate_dirty") is not False
+            or evidence.get("suite") != entry.get("suite")):
+        return "decision-mismatch"
+    return None
+
+
 def record(path, key, artifact):
     state = load_state(path)
     entry = state["hypotheses"][identifier(key)]
     if entry["status"] != "queued":
         raise ValueError("this experiment already has a decision")
-    artifact = artifact.resolve(strict=True)
-    directory = ROOT / "rsi/evidence"
-    if artifact.parent != directory or artifact.suffix != ".json":
-        raise ValueError("put a reviewed, sanitized report under rsi/evidence")
-    evidence = load(artifact)
+    artifact = report_path(artifact)
+    content = report_bytes(artifact)
+    evidence = decode_json(content)
     if entry["suite"] != evidence["suite"]:
         raise ValueError("report does not match the hypothesis suite")
     entry["status"] = "accepted" if verdict(state, evidence, entry) else "rejected"
     entry["evidence"] = artifact.relative_to(ROOT).as_posix()
-    entry["evidence_sha256"] = hashlib.sha256(artifact.read_bytes()).hexdigest()
+    entry["evidence_sha256"] = hashlib.sha256(content).hexdigest()
     entry["experiment_elapsed_ms"] = number(evidence["elapsed_ms"])
     # Write a complete local state file or leave the previous state intact.
     with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as stream:
@@ -524,6 +577,7 @@ def main():
     evaluation = commands.add_parser("record")
     evaluation.add_argument("id")
     evaluation.add_argument("report", type=Path)
+    commands.add_parser("audit", help="check the saved decision log and artifact checksums")
     value = commands.add_parser("value")
     value.add_argument("document", type=Path)
     args = parser.parse_args()
@@ -534,13 +588,15 @@ def main():
             result = retrieve(load(ROOT / "rsi/knowledge.json"), args.tags, args.limit, statuses=args.status)
         elif args.command == "record":
             result = record(args.state, args.id, args.report)
+        elif args.command == "audit":
+            result = audit(load_state(args.state))
         else:
             result = net_value(load(args.document))
     except (OSError, KeyError, TypeError, ValueError, AttributeError, subprocess.SubprocessError) as error:
         print(f"frugal-rsi: invalid or unavailable input ({type(error).__name__})", file=sys.stderr)
         return 2
     print(as_json(result))
-    return 0
+    return 1 if args.command == "audit" and not result["pass_"] else 0
 
 
 if __name__ == "__main__":

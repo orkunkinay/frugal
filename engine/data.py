@@ -12,6 +12,11 @@ MAX_INPUT = 2 * 1024 * 1024
 
 
 def load(path):
+    with Path(path).open("rb") as stream:
+        return decode_json(stream.read(MAX_INPUT + 1))
+
+
+def decode_json(content):
     def unique(pairs):
         result = {}
         for key, value in pairs:
@@ -23,8 +28,6 @@ def load(path):
     def reject_constant(_):
         raise ValueError("non-finite JSON number")
 
-    with Path(path).open("rb") as stream:
-        content = stream.read(MAX_INPUT + 1)
     if len(content) > MAX_INPUT:
         raise ValueError("input exceeds 2 MiB")
     return json.loads(content, parse_float=Decimal, parse_constant=reject_constant,
