@@ -289,10 +289,10 @@ def frozen_blobs(revisions):
     return blobs
 
 
-def verdict(state, evidence, entry=None):
+def verdict(state, evidence, entry=None, *, history=None):
     from engine.rsi_verification import verdict as verify
 
-    return verify(state, evidence, entry, root=ROOT, git=git, frozen_blobs=frozen_blobs)
+    return verify(state, evidence, entry, root=ROOT, git=git, frozen_blobs=frozen_blobs, history=history)
 
 
 def report_path(path):
@@ -317,18 +317,21 @@ def report_bytes(path):
 
 def audit(state, *, verify=False):
     issues = {}
-    checked = 0
-    for key, entry in state["hypotheses"].items():
-        if entry["status"] not in {"accepted", "rejected"}:
-            continue
-        checked += 1
-        problem = audit_decision(entry, state if verify else None)
+    decisions = {key: entry for key, entry in state["hypotheses"].items()
+                 if entry["status"] in {"accepted", "rejected"}}
+    history = None
+    if verify and len(decisions) >= 8:
+        from engine.rsi_verification import commit_history
+
+        history = commit_history(git)
+    for key, entry in decisions.items():
+        problem = audit_decision(entry, state if verify else None, history)
         if problem is not None:
             issues[key] = problem
-    return dict(version=1, checked=checked, issues=issues, pass_=not issues)
+    return dict(version=1, checked=len(decisions), issues=issues, pass_=not issues)
 
 
-def audit_decision(entry, verification_state):
+def audit_decision(entry, verification_state, history=None):
     expected = entry.get("evidence_sha256")
     if not is_hex_digest(expected, 64):
         return "invalid-checksum"
@@ -351,7 +354,7 @@ def audit_decision(entry, verification_state):
         return "decision-mismatch"
     if verification_state is not None:
         try:
-            if verdict(verification_state, evidence, entry) is not expected_pass:
+            if verdict(verification_state, evidence, entry, history=history) is not expected_pass:
                 return "frozen-check-failed"
         except (OSError, KeyError, TypeError, ValueError, AttributeError, subprocess.SubprocessError):
             return "frozen-check-failed"

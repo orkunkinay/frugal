@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+from subprocess import SubprocessError
 
 from .data import commit_hash, load, number, versioned
 
@@ -12,6 +13,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 SUITES = {
+    "bounded-audit-ancestry": ("rsi/ancestry-audit-protocol-v1.json", "benchmarks/rsi_ancestry_audit.py"),
     "lazy-rsi-write-backends": ("rsi/write-imports-protocol-v1.json", "benchmarks/rsi_write_imports.py"),
     "specific-memory-priority": ("rsi/memory-priority-protocol-v1.json", "benchmarks/rsi_topic_priority.py"),
     "schedule-memory": ("rsi/schedule-memory-protocol-v1.json", "benchmarks/rsi_schedule_memory.py"),
@@ -87,19 +89,50 @@ SUITES = {
 }
 
 
-def verify_revision(anchor, baseline, candidate, git):
+def commit_history(git):
+    """Keep a bounded positive ancestry proof from the local Git revision walk."""
+    try:
+        raw = git("rev-list", "--parents", "--max-count=512", "HEAD")
+        if len(raw) > 2 * 1024 * 1024:
+            return {}
+        graph = {}
+        for line in raw.decode("ascii").splitlines():
+            commit, *parents = map(commit_hash, line.split())
+            graph[commit] = parents
+        return graph if len(graph) <= 512 else {}
+    except (OSError, ValueError, SubprocessError):
+        return {}
+
+
+def has_ancestor(history, ancestor, tip):
+    if not history or ancestor not in history or tip not in history:
+        return False
+    pending = [tip]
+    checked = set()
+    while pending:
+        commit = pending.pop()
+        if commit == ancestor:
+            return True
+        if commit in history and commit not in checked:
+            checked.add(commit)
+            pending.extend(history[commit])
+    return False
+
+
+def verify_revision(anchor, baseline, candidate, git, history=None):
     candidate = commit_hash(candidate)
-    if git("cat-file", "-t", candidate).strip() != b"commit":
+    if (not history or candidate not in history) and git("cat-file", "-t", candidate).strip() != b"commit":
         raise ValueError("candidate must name a commit")
     parent = anchor
     if baseline is not None:
         parent = commit_hash(baseline)
-        if anchor != parent:
+        if anchor != parent and not has_ancestor(history, anchor, parent):
             git("merge-base", "--is-ancestor", anchor, parent)
-    git("merge-base", "--is-ancestor", parent, candidate)
+    if not has_ancestor(history, parent, candidate):
+        git("merge-base", "--is-ancestor", parent, candidate)
 
 
-def verdict(state, evidence, entry, *, root, git, frozen_blobs):
+def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
     versioned(evidence)
     entry = entry or {}
     anchor = commit_hash(entry.get("protocol_anchor", state["protocol_anchor"]))
@@ -110,7 +143,7 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs):
     historical_baseline = HISTORICAL_BASELINES.get(suite)
     baseline = historical_baseline or entry.get("baseline_commit")
     verify_revision(historical_baseline or anchor, None if historical_baseline else baseline,
-                    evidence.get("candidate_base"), git)
+                    evidence.get("candidate_base"), git, history)
     pinned_paths = (protocol_path, runner)
     revisions = [f"{anchor}:{path}" for path in pinned_paths]
     if suite not in BASELINE_FREE_SUITES:
@@ -190,6 +223,13 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs):
                          and number(row["observed_invocations"]) == reference[key]["archive_invocations"]
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
+                         for key, row in rows.items())
+        elif suite == "bounded-audit-ancestry":
+            passed = all(row["report"] == reference[key]["report"]
+                         and row["history_calls"] == (0 if key in contract["simple"] else 1)
+                         and (row["git_calls"] == reference[key]["git_calls"] if key in contract["simple"]
+                              else row["git_calls"] == reference[key]["git_calls"] + 1
+                              if key in contract["fallback"] else 2 * row["git_calls"] <= reference[key]["git_calls"])
                          for key, row in rows.items())
         elif suite == "lazy-rsi-write-backends":
             expected = contract["reference"]
