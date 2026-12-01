@@ -1,0 +1,43 @@
+# Frugal’s improvement loop
+
+Frugal remembers which changes worked, when they worked, and which experiments failed. The loop is **observe → diagnose → hypothesise → experiment → evaluate → learn → improve → repeat**. It runs on demand from a local checkout. Use the saved state when you start another session.
+
+## Baseline and design choices
+
+At `c1081cb`, all 28 repository tests passed. The offline benchmark took 0.62 s wall time on the development Mac in one run, including 0.22 s of combined user and system CPU time. That suite covers labelled static findings, cold versus repeat demand, concurrent reservations, and the archived Ambleout replay. The detector's nine labelled findings say little about accuracy outside its small fixture set. The replay measures local HTTP outcomes with a simulated delivery network. Cloud invoices, distributed latency and agent token use remain open.
+
+The key gaps were evidence about the cost of analysis itself, comparisons across traffic regimes, and a repeatable way to preserve failed trials. Scheduled investigations should keep database transfers, connection residency, cache operations, regeneration jobs, storage retention, logging, AI request and token charges, and plan floors in the same economic scope. A faster endpoint or a lower origin counter can still increase the total bill. For product growth, compare useful outcomes per unit of spend at the same quality and access. This complements existing infrastructure price and cost-allocation tooling. [FinOps unit economics](https://www.finops.org/framework/capabilities/unit-economics/) · [Representative, attributable experiments](https://sre.google/workbook/canarying-releases/)
+
+## Results from the first three iterations
+
+| Hypothesis | Controlled comparison | Decision |
+| --- | --- | --- |
+| A narrow review can avoid reading untouched files. | The three fixtures had identical ranked findings. Focus mode read 0–1 source files per workload versus 181. Local median scan times for JavaScript, mixed docs-only, and Python were 90.54 → 58.41 ms, 123.89 → 43.84 ms, and 179.01 → 36.54 ms. The first focused JavaScript samples were slower than the baseline. | Accepted as opt-in. The graph and provider inventory are partial. [Evidence](../rsi/evidence/diff-scan-focused.json) |
+| A short forecast window can react to shifts without hurting other workloads. | A three-day mean eliminated a 600 MB error in each sustained shift. In a reverting surge it added 800 MB of error. It added 240 MB of error on the weekly fixture. | Rejected. Keep the existing default and test confirmed shifts separately. [Evidence](../rsi/evidence/forecast-short-window.json) |
+| A short report preserves evidence needed for a first-pass review. | The top-three report kept the frozen finding order, identifying evidence and coverage fields. JSON sizes fell from 10,829 to 914 bytes, 6,651 to 848 bytes, and 113,442 to 818 bytes. | Accepted as opt-in. The output identifies omitted findings. It still uses the normal scanner; combine it with focus mode to reduce source reads. [Evidence](../rsi/evidence/context-brief.json) |
+
+The frozen trials took approximately 3.09 s, 0.01 s, and 0.11 s respectively, including their workload evaluation. Timing samples are local and noisy. Reads and serialized bytes are resource or context proxies. The default skill went from 2,528 to 2,086 bytes. We did not measure assistant tokens, labour, overall development time, or monetary savings. The experiments used local tools, with no paid calls or infrastructure changes.
+
+## Resume
+
+```sh
+python3 scripts/rsi.py plan --seconds 30 --tokens 4000
+python3 scripts/rsi.py retrieve caching bandwidth --limit 3
+python3 benchmarks/rsi.py diff-scan --anchor 6f9b9a5
+python3 benchmarks/rsi.py forecast --anchor 6f9b9a5
+python3 benchmarks/rsi_context.py --anchor 1f6631d
+```
+
+1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Scores rank expected benefit plus information value, less implementation effort and risk, per estimated experiment second. Treat those inputs as guesses. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
+2. Retrieve a few [lessons](../rsi/knowledge.json) by matching tags and read the attached evidence if it affects the decision. The shared state and memory each cap active entries at 64. Review stale lessons, consolidate overlap and move old detail into Git history. Keep confidential raw data outside the repository. Public evidence here contains local fixture summaries or previously sanitised counters.
+3. Freeze the protocol version, workload, quality controls and runner in Git before candidate changes. Keep a pre-change baseline and use an isolated candidate commit or worktree. Include failures, bursts, cold demand and comparable control cases when relevant. For wider comparison use [the paired trial harness](../benchmarks/README.md#matched-coding-agent-trials). The prepared agent arms have yet to be run.
+4. Run the pinned harness from a clean checkout with its Git history. Save its reviewed, sanitised JSON under `rsi/evidence/`, then explicitly run `python3 scripts/rsi.py record <id> rsi/evidence/<report>.json` for a registered suite. Record one experiment at a time. The validator checks the pinned protocol and runner, all expected workloads, the result and tracked-state cleanliness. It cannot authenticate manually altered results. Review artifacts and replay before accepting, and preserve failures or inconclusive evidence. Revert a failed candidate if it was committed; no change to the default forecast was needed for this round.
+5. Re-run the normal test suite and preserve execution semantics. Use [the net-value check](../references/rsi.md) when measurements or credible prices are available. It accounts for operating, experiment, implementation and maintenance costs over the same scope and period. Stop when the upper net estimate is non-positive. When bounds straddle zero, collect only evidence valuable enough to justify its cost.
+
+The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](../rsi/context-protocol-v1.json) are reviewed contracts. Candidate changes should never edit their acceptance criteria, fixtures, or benchmark runner to pass. Compare to their pinned Git revisions. New acceptance rules belong in a separately reviewed protocol version with a separate baseline. Broader product requirements, privacy, access, and human approval still require review beyond the suite.
+
+## Next investigations
+
+1. Test a confirmed change-point forecast against sustained shifts, temporary surges and recurring patterns. Calibrate with separate data and hold out previously unseen schedules.
+2. Replay one public catalogue and a different workload with origin, database, cache and regeneration counters. Derive a break-even range and identify where a cache shifts cost, reduces freshness, or costs more than direct reads.
+3. Test version-aware reuse under high churn, authorisation boundaries, restart and retention. Revisit a persistent full-repository index only if repeated auditing demand justifies its maintenance and validation overhead.

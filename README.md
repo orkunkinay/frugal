@@ -82,6 +82,10 @@ Run `python3 -m unittest discover -s tests -v` and `python3 benchmarks/run.py`. 
 
 See [benchmark methods and results](benchmarks/README.md) and the [Ambleout case study](docs/ambleout.md). The comparative Codex and Claude Code trials are prepared and unrun.
 
+## How Frugal improves
+
+The local improvement loop stores conditional lessons, rejected hypotheses, pinned benchmarks and a prioritised queue. Start with `python3 scripts/rsi.py plan`. For a narrow change you can use `scan <repo> --base <ref> --focus --brief 3` to read changed files and emit a compact report. [Improvement history and resumption](docs/rsi.md)
+
 ## Documentation
 
 | Topic | Guide |

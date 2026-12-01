@@ -46,3 +46,8 @@ The original application benchmark built both variants and ran the traffic local
 The robots-respecting flow made 1,500 requests on baseline and 1,209 on the current implementation. Fewer reachable links are part of that result. The other three flows used equal counts. The replay estimates Vercel origin behavior and excludes the full CDN, database, regeneration and billing overheads. It is not a live before/after measurement.
 
 Reproduce the gate with `python3 benchmarks/run.py`. With the Ambleout checkout and its local database available, the original application benchmark can produce a fresh replay via `npm run cost:bench`, as described in its `docs/cost/BENCHMARKS.md`. For a rollout, compare the same routes and equivalent observation windows, confirm crawler and human responses, and track errors, freshness, regeneration, database egress and full invoice totals. Consider a bounded worker-side refresh reservation only after measuring refresh work. Place cache and authorized edge controls before metered origin when possible. No guard, billing change, or deployment was applied to Ambleout.
+
+
+## What the improvement loop carries forward
+
+The same 561-request human replay is an appropriate first comparison for this serving change. The crawler flow that respected site rules followed fewer links after the change. Keep that effect separate from the reduction in bytes and work for a matched request stream. The improvement queue calls for a matched replay that records origin, database, cache and regeneration costs together. That experiment has yet to run. [Frugal’s improvement history](rsi.md)

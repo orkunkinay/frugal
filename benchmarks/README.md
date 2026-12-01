@@ -29,6 +29,13 @@ Run the same `TASK.md` in each generated workspace, in the randomized order in `
 - **B** also has the skill instructions and references, with executable tools and price book withheld.
 - **C** includes the complete skill and local tools.
 
+Add `--prior <local-git-ref>` to include **D** with a conventional static checklist and **E** with a pinned previous version of Frugal. The prepared order records the commit for E. Align the runtime and model across arms. The harness measures code execution and output, and it does not estimate token use from bytes.
+
 Use `python3 benchmarks/trials.py measure /path/to/a/workspace` in the chosen clean execution environment. It compares functional output and data mutations to the reference, counts origin bytes and calls on warm, high-cardinality, and mutation-heavy traces, and records median local latency across three repetitions. Keep treatment hidden from reviewers when scoring. Record model, tool and skill activation, tokens, time, exit status, output diffs and errors before inspecting outcomes. Capture token counts from the client and retain failures and missing measurements. Report distributions and paired differences by repetition. The measure command executes the candidate's Python, so run it under your ordinary untrusted-code controls.
 
-A/B/C outcomes, skill activation rates, invoice accuracy, hosted load-test results and client token overhead remain unmeasured. No paid trials were run. A comparison against Infracost is only meaningful on common IaC inputs with explicit usage assumptions. The current fixtures isolate application-level resources that can change while Terraform plans stay identical.
+Comparative agent outcomes, skill activation rates, invoice accuracy, hosted load-test results and client token overhead remain unmeasured. No paid trials were run. A comparison against Infracost is only meaningful on common IaC inputs with explicit usage assumptions. The current fixtures isolate application-level resources that can change while Terraform plans stay identical.
+
+
+## Improvement experiments
+
+The independent [scan and forecast runner](rsi.py) and [compact-report runner](rsi_context.py) compare a named candidate against a frozen evaluation. [The history](../docs/rsi.md) lists runnable commands, local overhead and rejected work.
