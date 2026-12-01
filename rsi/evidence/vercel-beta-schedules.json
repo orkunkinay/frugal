@@ -1,0 +1,235 @@
+{
+  "candidate_base": "21361e97d0ff9a9c4042821d1a3e3fe3b6433b5c",
+  "candidate_dirty": false,
+  "elapsed_ms": 24,
+  "passed": true,
+  "protocol_anchor": "e727ed5e9a06513037d45ee70c55edd009cde7a2",
+  "protocol_digest": "20afc27adfe03fe81883dbfb8f4fecc52d865e500bbc053f9a376adefd07b70c",
+  "rows": {
+    "http": {
+      "beta": [
+        [
+          "vercel.json",
+          "app/api/work/route.ts"
+        ]
+      ],
+      "leaked": false,
+      "legacy": [],
+      "private_services": {},
+      "reads": 2,
+      "schedules": [
+        {
+          "config": "vercel.json",
+          "declared": 1,
+          "linked": 1,
+          "queues": 0,
+          "unresolved": 0
+        }
+      ],
+      "sdk": []
+    },
+    "invalid-targets": {
+      "beta": [],
+      "leaked": false,
+      "legacy": [],
+      "private_services": {},
+      "reads": 2,
+      "schedules": [
+        {
+          "config": "vercel.json",
+          "declared": 2,
+          "linked": 0,
+          "queues": 0,
+          "unresolved": 2
+        }
+      ],
+      "sdk": []
+    },
+    "mixed": {
+      "beta": [
+        [
+          "vercel.json",
+          "app/api/work/route.ts"
+        ]
+      ],
+      "leaked": false,
+      "legacy": [
+        [
+          "vercel.json",
+          "app/api/work/route.ts"
+        ]
+      ],
+      "private_services": {},
+      "reads": 2,
+      "schedules": [
+        {
+          "config": "vercel.json",
+          "declared": 2,
+          "linked": 1,
+          "queues": 1,
+          "unresolved": 0
+        }
+      ],
+      "sdk": []
+    },
+    "private-ambiguous": {
+      "beta": [],
+      "leaked": false,
+      "legacy": [],
+      "private_services": {},
+      "reads": 3,
+      "schedules": [
+        {
+          "config": "vercel.json",
+          "declared": 1,
+          "linked": 0,
+          "queues": 0,
+          "unresolved": 1
+        }
+      ],
+      "sdk": []
+    },
+    "private-missing-trigger": {
+      "beta": [],
+      "leaked": false,
+      "legacy": [],
+      "private_services": {},
+      "reads": 2,
+      "schedules": [
+        {
+          "config": "vercel.json",
+          "declared": 1,
+          "linked": 0,
+          "queues": 0,
+          "unresolved": 1
+        }
+      ],
+      "sdk": []
+    },
+    "private-multiple-triggers": {
+      "beta": [],
+      "leaked": false,
+      "legacy": [],
+      "private_services": {},
+      "reads": 2,
+      "schedules": [
+        {
+          "config": "vercel.json",
+          "declared": 1,
+          "linked": 0,
+          "queues": 0,
+          "unresolved": 1
+        }
+      ],
+      "sdk": []
+    },
+    "private-ready": {
+      "beta": [
+        [
+          "vercel.json",
+          "api/jobs/work.ts"
+        ]
+      ],
+      "leaked": false,
+      "legacy": [],
+      "private_services": {
+        "api/jobs/work.ts": [
+          "postgres",
+          "vercel"
+        ]
+      },
+      "reads": 2,
+      "schedules": [
+        {
+          "config": "vercel.json",
+          "declared": 1,
+          "linked": 1,
+          "queues": 0,
+          "unresolved": 0
+        }
+      ],
+      "sdk": []
+    },
+    "private-source-filename": {
+      "beta": [],
+      "leaked": false,
+      "legacy": [],
+      "private_services": {},
+      "reads": 2,
+      "schedules": [
+        {
+          "config": "vercel.json",
+          "declared": 1,
+          "linked": 0,
+          "queues": 0,
+          "unresolved": 1
+        }
+      ],
+      "sdk": []
+    },
+    "queue-only": {
+      "beta": [],
+      "leaked": false,
+      "legacy": [],
+      "private_services": {},
+      "reads": 2,
+      "schedules": [
+        {
+          "config": "vercel.json",
+          "declared": 1,
+          "linked": 0,
+          "queues": 1,
+          "unresolved": 0
+        }
+      ],
+      "sdk": []
+    },
+    "rewrite": {
+      "beta": [],
+      "leaked": false,
+      "legacy": [],
+      "private_services": {},
+      "reads": 2,
+      "schedules": [
+        {
+          "config": "vercel.json",
+          "declared": 1,
+          "linked": 0,
+          "queues": 0,
+          "unresolved": 1
+        }
+      ],
+      "sdk": []
+    },
+    "sdk": {
+      "beta": [],
+      "leaked": false,
+      "legacy": [],
+      "private_services": {},
+      "reads": 1,
+      "schedules": null,
+      "sdk": [
+        "scheduler.ts"
+      ]
+    },
+    "service-boundary": {
+      "beta": [],
+      "leaked": false,
+      "legacy": [],
+      "private_services": {},
+      "reads": 2,
+      "schedules": [
+        {
+          "config": "vercel.json",
+          "declared": 1,
+          "linked": 0,
+          "queues": 0,
+          "unresolved": 1
+        }
+      ],
+      "sdk": []
+    }
+  },
+  "suite": "vercel-beta-schedules",
+  "version": 1
+}

@@ -659,6 +659,18 @@
         "analysis"
       ]
     },
+    "vercel-schedule-types": {
+      "conditions": "Provider Schedules beta and legacy Cron Jobs have different configuration. A private source link requires an unambiguous source convention and explicit sole trigger. Actual deployment output, queue consumers and runtime configuration remain unverified.",
+      "evidence": "rsi/evidence/vercel-beta-schedules.json",
+      "lesson": "Three linked beta fixtures isolated two direct HTTP targets and one private source that can reach Postgres. Queue declarations and SDK use stayed separate, and project scans needed no additional source reads.",
+      "status": "validated",
+      "tags": [
+        "vercel",
+        "scheduling",
+        "analysis",
+        "runtime"
+      ]
+    },
     "weekday-forecast-after-holdout": {
       "conditions": "Opt in only when weekly usage is plausible. A held-out week qualifies the method for a separate scenario, and a future schedule change can reverse the benefit.",
       "evidence": "rsi/evidence/weekday-validation.json",

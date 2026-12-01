@@ -1253,6 +1253,7 @@
       "suite": "weekday-validation"
     },
     "vercel-beta-schedule-attribution": {
+      "baseline_commit": "16065e8941c57d473c795e8b5252f9842cc5374f",
       "estimate": {
         "confidence": ".88",
         "effort_usd": 1,
@@ -1266,7 +1267,29 @@
         "seconds": 30,
         "tokens": 3600
       },
+      "evidence": "rsi/evidence/vercel-beta-schedules.json",
+      "evidence_sha256": "6357178c18fb851f10cb11c413883f703d964c1d019e4566e45f166866bc4e03",
+      "experiment_elapsed_ms": "24",
       "hypothesis": "Distinguish Vercel's static Schedules beta declarations from legacy cron jobs. Connect verified HTTP and private-function targets in a project, and report queue and dynamic declarations only to the extent source evidence permits.",
+      "protocol_anchor": "e727ed5e9a06513037d45ee70c55edd009cde7a2",
+      "status": "accepted",
+      "suite": "vercel-beta-schedules"
+    },
+    "vercel-grouped-resource-attribution": {
+      "estimate": {
+        "confidence": ".9",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".8",
+        "impact_usd": 40,
+        "implementation_usd": 8,
+        "information_usd": 10,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 30,
+        "tokens": 3500
+      },
+      "hypothesis": "Compare reviewed grouped Vercel resource rows with an independent ungrouped total in the same project and window. Retain unattributed work and refuse incomplete or conflicting groups as evidence of billing coverage.",
       "status": "queued",
       "suite": null
     },
