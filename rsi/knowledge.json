@@ -1,5 +1,17 @@
 {
   "entries": {
+    "ambleout-matched-serving-replay": {
+      "conditions": "The same request count is necessary for this gate. The replay uses archived local requests and a simulated CDN. It does not capture all costs or establish realized production savings.",
+      "evidence": "rsi/evidence/ambleout-demand.json",
+      "lesson": "The human replay and both crawls that ignored robots.txt passed the matched-demand origin gate. The robots-respecting replay made 1,500 versus 1,209 requests, so the policy withheld its regression result.",
+      "status": "validated",
+      "tags": [
+        "caching",
+        "policy",
+        "regression",
+        "vercel"
+      ]
+    },
     "archive-meter-scope": {
       "conditions": "Require an exact window, scope, meter unit and evidence kind. Reconciliation does not authenticate a source or establish full invoice coverage.",
       "evidence": "rsi/evidence/usage-coverage.json",

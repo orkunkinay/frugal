@@ -1,6 +1,7 @@
 {
   "hypotheses": {
     "ambleout-matched-replays": {
+      "baseline_commit": "75ee0cb122dbd860794ed0d3a41994d2a42f162e",
       "estimate": {
         "confidence": ".9",
         "effort_usd": 1,
@@ -14,9 +15,13 @@
         "seconds": 10,
         "tokens": 1200
       },
+      "evidence": "rsi/evidence/ambleout-demand.json",
+      "evidence_sha256": "90bffaa0fd922ca2e3febd243d6493b4ce988933ffc38c90c7d3d500d45bf180",
+      "experiment_elapsed_ms": "15",
       "hypothesis": "Use a matched-request policy on the archived Ambleout replays to separate supported serving reductions from the crawler flow with a changed request count.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "280862d61b7e83777cea3867b1f42de71441e93a",
+      "status": "accepted",
+      "suite": "ambleout-demand"
     },
     "brief-scan-avoids-graph": {
       "estimate": {

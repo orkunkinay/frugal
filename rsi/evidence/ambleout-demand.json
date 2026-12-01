@@ -1,0 +1,60 @@
+{
+  "candidate_base": "210ec6fde467ddd3afe5f91b72e123923f835ca8",
+  "candidate_dirty": false,
+  "elapsed_ms": 15,
+  "passed": true,
+  "protocol_anchor": "280862d61b7e83777cea3867b1f42de71441e93a",
+  "protocol_digest": "5c9d6ed451b672b601af0d2c25af4ffd3e6e68ba5c66be69c428cffc621b2353",
+  "rows": {
+    "crawler that ignores robots.txt": {
+      "absolute": [
+        false,
+        true
+      ],
+      "expected_status": "pass",
+      "observed_status": "pass",
+      "requests": [
+        1500,
+        1500
+      ]
+    },
+    "crawler that ignores robots.txt, repeat visit": {
+      "absolute": [
+        false,
+        true
+      ],
+      "expected_status": "pass",
+      "observed_status": "pass",
+      "requests": [
+        1500,
+        1500
+      ]
+    },
+    "crawler that obeys robots.txt": {
+      "absolute": [
+        false,
+        true
+      ],
+      "expected_status": "unmatched-workload",
+      "observed_status": "unmatched-workload",
+      "requests": [
+        1500,
+        1209
+      ]
+    },
+    "human visitors (40 sessions)": {
+      "absolute": [
+        false,
+        true
+      ],
+      "expected_status": "pass",
+      "observed_status": "pass",
+      "requests": [
+        561,
+        561
+      ]
+    }
+  },
+  "suite": "ambleout-demand",
+  "version": 1
+}
