@@ -1,0 +1,92 @@
+{
+  "candidate_base": "433c5dedf009f2416c31f7e325c00a8f199924ff",
+  "candidate_dirty": false,
+  "elapsed_ms": 24,
+  "passed": null,
+  "protocol_anchor": "433c5dedf009f2416c31f7e325c00a8f199924ff",
+  "protocol_digest": "5403f78a696990916ef7e094ac8c4d94fd4ff09ae77bb6624f970bb14d6d4ccd",
+  "rows": {
+    "allowance": {
+      "digest": "859d358c5fc5c4977af86040a01c3cc00133c42f7efd664661653aaecda1dfdc",
+      "interaction": null,
+      "quotes": 5
+    },
+    "bound": {
+      "digest": "2c759f04d2dd9b371e25acbe38de4ce8968e6e14ad04e07cda8bc61eb32d818a",
+      "interaction": null,
+      "quotes": 5
+    },
+    "disabled": {
+      "digest": "526f6fc7da541a8a704704464851b1e75a65203599053f154f3d935ee6f940cd",
+      "interaction": null,
+      "quotes": 1
+    },
+    "duplicate": {
+      "digest": "2c759f04d2dd9b371e25acbe38de4ce8968e6e14ad04e07cda8bc61eb32d818a",
+      "interaction": null,
+      "quotes": 5
+    },
+    "flat-axis": {
+      "digest": "068a061f4552a978d010b77f7ff655f19c9cebb98de2f3f116ed8039fc89fe46",
+      "interaction": null,
+      "quotes": 3
+    },
+    "negative": {
+      "digest": "459b6281e7882b3eedac70ed9e7cea3fd21d0e9ee5a0f5c1b5981c78905fed4a",
+      "interaction": null,
+      "quotes": 5
+    },
+    "ordinary": {
+      "digest": "2c759f04d2dd9b371e25acbe38de4ce8968e6e14ad04e07cda8bc61eb32d818a",
+      "interaction": null,
+      "quotes": 5
+    },
+    "partial": {
+      "digest": "823d8b8b0dff0bdc698d18404c6a871db7fc9f5914b9b3909b90abf110ecbfcd",
+      "interaction": null,
+      "quotes": 5
+    },
+    "product": {
+      "digest": "2c759f04d2dd9b371e25acbe38de4ce8968e6e14ad04e07cda8bc61eb32d818a",
+      "interaction": null,
+      "quotes": 5
+    },
+    "self-pair": {
+      "digest": "2c759f04d2dd9b371e25acbe38de4ce8968e6e14ad04e07cda8bc61eb32d818a",
+      "interaction": null,
+      "quotes": 5
+    },
+    "stale": {
+      "digest": "4814616ac93daa0d4b89e65cd927aa06a53efbf54adf89e6e504d6ed1d25df0f",
+      "interaction": null,
+      "quotes": 5
+    },
+    "tier": {
+      "digest": "796f44b8e16fc0999c13333d157c53db290c98ac42980587933e37c8f1979cb9",
+      "interaction": null,
+      "quotes": 5
+    },
+    "unbilled": {
+      "digest": "70610bc65e651a391456042c297b9c204ffe8199cc16fc2ce1a5c768290e630d",
+      "interaction": null,
+      "quotes": 1
+    },
+    "undeclared": {
+      "digest": "2c759f04d2dd9b371e25acbe38de4ce8968e6e14ad04e07cda8bc61eb32d818a",
+      "interaction": null,
+      "quotes": 5
+    },
+    "unknown": {
+      "digest": "f96722f44d663f14f0d74ccddb105f60736975bd3c344799170fe56f3b7c8169",
+      "interaction": null,
+      "quotes": 1
+    },
+    "unpriced": {
+      "digest": "58a3f1858473112acdb93b8f596fda0dcba636e418440283cec023a2a83a4927",
+      "interaction": null,
+      "quotes": 0
+    }
+  },
+  "suite": "paired-sensitivity-interactions",
+  "version": 1
+}
