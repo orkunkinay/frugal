@@ -198,14 +198,15 @@ class Governor:
             def budget_state():
                 return self.state(execute)
 
-            decisions = [self._admit_in_transaction(execute, budget_state, *item, retry_hint=retry_hint)
+            active = {}
+            decisions = [self._admit_in_transaction(execute, budget_state, active, *item, retry_hint=retry_hint)
                          for item in requests]
             if any(decision.status == "admitted" for decision in decisions):
                 total, _, _ = budget_state()
                 execute("UPDATE frugal_cycles SET total = ? WHERE start = ?", (compact(total), self.start))
             return decisions
 
-    def _admit_in_transaction(self, execute, budget_state, operation, choices, key_hash, *, retry_hint):
+    def _admit_in_transaction(self, execute, budget_state, active, operation, choices, key_hash, *, retry_hint):
         retry_at = None
         previous = execute("SELECT operation, action FROM frugal_admissions WHERE key = ?", (key_hash,)).fetchone()
         if previous:
@@ -232,15 +233,21 @@ class Governor:
                     if earliest is not None and (retry_at is None or earliest < retry_at):
                         retry_at = earliest
                 continue
-            if "max_in_flight" in rule:
-                in_flight = execute("""SELECT COUNT(*) FROM frugal_admissions
-                    WHERE cycle = ? AND operation = ? AND action = ? AND actual IS NULL""",
-                    (self.start, operation, action)).fetchone()[0]
-                if in_flight >= rule["max_in_flight"]:
+            max_in_flight = rule.get("max_in_flight")
+            if max_in_flight is not None:
+                slot = (operation, action)
+                # Settlement and admission share the transaction lock.
+                if slot not in active:
+                    active[slot] = execute("""SELECT COUNT(*) FROM frugal_admissions
+                        WHERE cycle = ? AND operation = ? AND action = ? AND actual IS NULL""",
+                        (self.start, operation, action)).fetchone()[0]
+                if active[slot] >= max_in_flight:
                     continue
             receipt = secrets.token_hex(32)
             execute("INSERT INTO frugal_admissions VALUES (?, ?, ?, ?, ?, ?, NULL)",
                     (key_hash, self.start, operation, action, digest(receipt), compact(cost)))
+            if max_in_flight is not None:
+                active[slot] += 1
             for key, units in cost.items():
                 total[key] += units
             return Decision("admitted", action, receipt)

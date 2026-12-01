@@ -17,6 +17,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "batch-in-flight-counts": ("rsi/batch-in-flight-protocol-v1.json", "benchmarks/rsi_in_flight_counts.py"),
     "batch-budget-settlement": ("rsi/batch-settlement-protocol-v1.json", "benchmarks/rsi_batch_settlement.py"),
     "traffic-mix-decomposition": ("rsi/traffic-mix-protocol-v1.json", "benchmarks/rsi_traffic_mix.py"),
     "traffic-adjusted-attribution": ("rsi/traffic-adjusted-attribution-protocol-v1.json",
@@ -286,6 +287,11 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                          and row["after"] == (reference[key]["before"] if key in contract["atomic"] else
                                               reference[key]["after"])
                          and all(row[field] == reference[key][field] for field in ("before", "extra", "error"))
+                         for key, row in rows.items())
+        elif suite == "batch-in-flight-counts":
+            passed = all(row["queries"] == contract["queries"][key]
+                         and {field: value for field, value in row.items() if field != "queries"}
+                         == {field: value for field, value in reference[key].items() if field != "queries"}
                          for key, row in rows.items())
         elif suite == "shared-static-route-traces":
             passed = all([row["source_reads"], row["edge_walks"]] == contract["effort"][key]
