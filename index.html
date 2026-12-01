@@ -9,7 +9,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Frugal">
   <meta property="og:title" content="Frugal · Make coding agents financially aware">
-  <meta property="og:description" content="AI can build your software. Frugal helps you afford to run it.">
+  <meta property="og:description" content="A free, open-source skill that helps coding agents spot waste before it ships and build software you can afford to run.">
   <meta property="og:url" content="https://orkunkinay.github.io/frugal/">
   <meta property="og:image" content="https://orkunkinay.github.io/frugal/assets/frugal/social.png">
   <meta property="og:image:width" content="1200">
@@ -42,9 +42,8 @@
   <main id="main">
     <section class="hero shell" id="top" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><img src="./assets/frugal/mark.svg" alt="" width="16" height="16"> Open-source skill for coding agents</p>
-        <h1 id="hero-title">AI can build <span class="line-group">your software.</span><br> <em>Can you afford <span class="line-group">to run it?</span></em></h1>
-        <p class="lead">Frugal helps your AI coding assistant see what will cost money, catch waste before it ships, and build software that works within a budget.</p>
+        <h1 id="hero-title">Make coding agents <em>financially aware.</em></h1>
+        <p class="lead">Frugal is a free, open-source skill that helps your AI coding assistant spot waste before it ships and build software you can afford to run.</p>
         <div class="hero-actions">
           <a class="button primary" href="#install">Get started</a>
           <a class="button secondary" href="https://github.com/orkunkinay/frugal"><svg class="icon" aria-hidden="true"><use href="./assets/frugal/icons.svg#github"/></svg>View on GitHub</a>
@@ -52,7 +51,6 @@
         <a class="text-link hero-case" href="#ambleout">Explore the Ambleout case study</a>
       </div>
       <figure class="hero-figure">
-        <div class="figure-top"><span class="mono"><span class="small-diamond"></span> The cost of one request</span><span class="mono figure-mode">Illustration</span></div>
         <div class="figure-body">
           <img src="./assets/frugal/reuse.svg" alt="" width="570" height="358" fetchpriority="high">
           <div class="figure-label first"><strong>Start over every time</strong><span>Same answer, more work</span></div>
@@ -61,14 +59,9 @@
         <figcaption>When the information stays the same, the work can happen once.</figcaption>
       </figure>
     </section>
-    <div class="hero-strip shell">
-      <p><strong>Make coding agents financially aware.</strong></p>
-      <ul aria-label="Project highlights"><li>Codex &amp; Claude Code</li><li>Runs locally</li><li>MIT licensed</li></ul>
-    </div>
 
     <section class="problem shell section" aria-labelledby="problem-title">
       <div class="problem-intro">
-        <p class="eyebrow">The hidden cost</p>
         <h2 id="problem-title">Building it is one cost.<br><em>Running it is another.</em></h2>
         <p class="lead">A coding assistant can build a working website in an afternoon. That site still needs computers to run it every day. Each time they fetch information, prepare a page, or move data, it can count towards a bill.</p>
       </div>
@@ -82,7 +75,6 @@
     <section class="workflow section" id="how" aria-labelledby="how-title">
       <div class="shell">
         <div class="section-heading">
-          <p class="eyebrow">How it works</p>
           <h2 id="how-title">Good software doesn’t just work.<br><em>It works within a budget.</em></h2>
           <p class="lead">Frugal is an add-on for the coding assistant you already use. It gives your assistant instructions and local tools for checking the cost of a change as it writes and reviews code.</p>
         </div>
@@ -110,7 +102,7 @@
 
     <section class="section shell" id="simulator" aria-labelledby="sim-title">
       <div class="section-heading spread">
-        <div><p class="eyebrow">Interactive cost lab</p><h2 id="sim-title">Small decisions.<br><em>Big monthly totals.</em></h2></div>
+        <div><h2 id="sim-title">Small decisions.<br><em>Big monthly totals.</em></h2></div>
         <p class="lead">Imagine a website that shows the same frequently requested information. Change the traffic or the amount of work it repeats and see how the two designs compare.</p>
       </div>
       <div class="simulator">
@@ -154,14 +146,13 @@
     <section class="case section" id="ambleout" aria-labelledby="case-title">
       <div class="shell">
         <div class="section-heading spread">
-          <div><p class="eyebrow">Real-world case study</p><h2 id="case-title">The weekend<br><em>Ambleout hit its limit.</em></h2></div>
+          <div><h2 id="case-title">The weekend<br><em>Ambleout hit its limit.</em></h2></div>
           <p class="lead">Ambleout helps people find local events. Its pages kept working as automated visitors browsed combinations of dates, areas and categories. Behind the scenes, the site was rebuilding those pages over and over.</p>
         </div>
         <div class="incident">
           <div class="incident-gauge">
-            <p class="eyebrow">Reported hosting incident</p>
             <strong class="case-number">18.46 <span>GB</span></strong>
-            <p>against a <strong>10 GB allowance</strong></p>
+            <p>Reported usage against a <strong>10 GB allowance</strong></p>
             <div class="incident-bar" aria-hidden="true"><span></span><i></i></div>
             <div class="incident-scale" aria-hidden="true"><span>0 GB</span><span>10 GB limit</span><span>20 GB</span></div>
           </div>
@@ -172,15 +163,15 @@
           </div>
         </div>
         <div class="investigation">
-          <div class="attribution"><span class="eyebrow">Live traffic investigation</span><strong>93.6%</strong><p>of outbound data came from just three listing routes.</p></div>
+          <div class="attribution"><strong>93.6%</strong><p>of outbound data in the live investigation came from just three listing routes.</p></div>
           <div><h3>Frugal helped trace the repeat work.</h3><p>Its code scan flagged the pages for dates, categories and areas. A separate Vercel query from 24–30 November 2026 confirmed those pages dominated data transfer. An earlier investigation found automated crawlers among the leading visitors. Database transfer was not measured.</p><a class="text-link" href="https://github.com/orkunkinay/frugal/blob/main/benchmarks/fixtures/ambleout/vercel.json">Inspect the live usage snapshot</a></div>
         </div>
         <div class="case-flow" aria-label="Ambleout serving designs">
-          <div class="flow-panel"><p class="mono">Before</p><h3>Build the page on every visit.</h3><ol><li>Visitor opens a listing</li><li>Main server reads and assembles it</li><li>Delivery network receives a fresh copy</li></ol></div>
-          <div class="flow-panel better"><p class="mono">After</p><h3>Prepare a page and share it.</h3><ol><li>Prepare common listings in advance</li><li>Many visitors get a saved copy</li><li>Refresh on a schedule and compute custom filters when needed</li></ol></div>
+          <div class="flow-panel"><h3>Before · Build on every visit</h3><ol><li>Visitor opens a listing</li><li>Main server reads and assembles it</li><li>Delivery network receives a fresh copy</li></ol></div>
+          <div class="flow-panel better"><h3>After · Prepare and share</h3><ol><li>Prepare common listings in advance</li><li>Many visitors get a saved copy</li><li>Refresh on a schedule and compute custom filters when needed</li></ol></div>
         </div>
         <div class="replay">
-          <div class="replay-header"><div><span class="tag">Local replay · simulated delivery</span><h3>Same visit. Less work.</h3></div>
+          <div class="replay-header"><div><h3>Same visit. Less work.</h3></div>
             <label class="case-picker" hidden>Replay scenario<select id="case-scenario"><option value="human visitors (40 sessions)">40 human sessions</option><option value="crawler that obeys robots.txt">Crawler following site rules</option><option value="crawler that ignores robots.txt">Crawler ignoring site rules</option><option value="crawler that ignores robots.txt, repeat visit">Returning crawler ignoring rules</option></select></label>
           </div>
           <p id="case-summary" role="status">The same 561 requests were replayed against each version.</p>
@@ -201,7 +192,7 @@
 
     <section class="section shell checks-section" id="checks" aria-labelledby="checks-title">
       <div class="section-heading spread">
-        <div><p class="eyebrow">Before release</p><h2 id="checks-title">It passes the tests.<br><em>Can it pass the budget?</em></h2></div>
+        <div><h2 id="checks-title">It passes the tests.<br><em>Can it pass the budget?</em></h2></div>
         <p class="lead">A software update can show exactly the right information and still make the site more expensive to run. A financial test gives your team one more thing to check before the update goes live.</p>
       </div>
       <div class="checks-grid">
@@ -220,7 +211,6 @@
     <section class="guard section" id="protection" aria-labelledby="guard-title">
       <div class="shell guard-grid">
         <div class="section-heading">
-          <p class="eyebrow">While your app runs</p>
           <h2 id="guard-title">Save room for<br><em>what matters.</em></h2>
           <p class="lead">Think of an electricity budget. As you approach it, you might put off the laundry and keep the lights on. You can give your app similar choices.</p>
           <p>Frugal can generate a guard that reserves room for each operation before it starts. Your app provides the alternatives. A cheaper saved answer can keep a page useful when optional work has to wait.</p>
@@ -241,22 +231,22 @@
 
     <section class="section shell evidence-section" id="evidence" aria-labelledby="evidence-title">
       <div class="section-heading spread">
-        <div><p class="eyebrow">Benchmarks &amp; evidence</p><h2 id="evidence-title">Results you<br><em>can reproduce.</em></h2></div>
+        <div><h2 id="evidence-title">Results you<br><em>can reproduce.</em></h2></div>
         <p class="lead">Frugal measures what it can and shows where an estimate breaks down. These tests ran locally with known inputs and no paid infrastructure.</p>
       </div>
       <div class="bench-grid">
         <article class="bench-cell">
-          <p class="mono">Source scan</p><strong class="bench-number" data-bench="detector">9 / 9</strong>
+          <strong class="bench-number" data-bench="detector">9 / 9</strong>
           <h3>Labeled findings detected</h3><p>Across two small test repositories. Zero false positives in that sample. Accuracy on unfamiliar projects is still an open question.</p>
           <div class="bar-track" aria-hidden="true"><span class="bar reuse"></span></div>
         </article>
         <article class="bench-cell">
-          <p class="mono">Budget guard</p><strong class="bench-number" data-bench="overshoot">0 units</strong>
+          <strong class="bench-number" data-bench="overshoot">0 units</strong>
           <h3>Reserved above the limit</h3><p>A local SQLite trial admitted <strong data-bench="admitted">100</strong> of <strong data-bench="attempts">250</strong> attempts with 12 concurrent workers. A separate PostgreSQL test also recorded zero reservation overshoot.</p>
           <div class="bar-track segmented" aria-hidden="true"><span class="bar reuse" id="bench-admitted" style="--scale:0.4"></span></div>
         </article>
         <article class="bench-cell">
-          <p class="mono">Forecast stress test</p><strong class="bench-number" data-bench="forecast">~96%</strong>
+          <strong class="bench-number" data-bench="forecast">~96%</strong>
           <h3>Too low when requests changed</h3><p>The estimate matched the familiar traffic it was fitted to. It underestimated data badly when it assumed that brand-new requests could reuse saved answers.</p>
           <div class="bar-track" aria-hidden="true"><span class="bar repeat" id="bench-error" style="--scale:0.96"></span></div>
         </article>
@@ -268,7 +258,7 @@
     <section class="technology section" id="technical" aria-labelledby="technical-title">
       <div class="shell">
         <div class="section-heading spread">
-          <div><p class="eyebrow">For engineers</p><h2 id="technical-title">The skill and<br><em>the machinery.</em></h2></div>
+          <div><h2 id="technical-title">The skill and<br><em>the machinery.</em></h2></div>
           <p class="lead">Your coding agent reads the skill when it needs guidance. Local Python tools handle the calculations. A generated guard can run inside your application after you wire it in.</p>
         </div>
         <figure class="technical-figure">
@@ -286,7 +276,6 @@
     <section class="install section" id="install" aria-labelledby="install-title">
       <div class="shell install-grid">
         <div class="install-copy">
-          <p class="eyebrow">Get started</p>
           <h2 id="install-title">Give your agent<br><em>a budget.</em></h2>
           <p class="lead">Install Frugal, open a project in your coding assistant and start with a question. An initial source audit works without billing credentials.</p>
           <h3>Ask your assistant</h3>
@@ -307,7 +296,7 @@
     </section>
 
     <section class="section shell faq" id="faq" aria-labelledby="faq-title">
-      <div class="section-heading"><p class="eyebrow">FAQ</p><h2 id="faq-title">Questions,<br><em>answered.</em></h2></div>
+      <div class="section-heading"><h2 id="faq-title">Questions,<br><em>answered.</em></h2></div>
       <div>
         <details class="disclosure"><summary>What is Frugal? Do I need technical knowledge?</summary><p>It’s an add-on that helps a coding assistant look at the cost of running software. You can ask in everyday language. Your assistant can explain what it finds and help you choose what to change.</p></details>
         <details class="disclosure"><summary>Is Frugal free? Does it need another AI subscription?</summary><p>Frugal is open-source under the MIT license. It uses the coding assistant you already have. Its scripts run locally and use no additional paid API, subscription or MCP server.</p></details>
