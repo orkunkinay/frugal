@@ -334,6 +334,12 @@ One route's observed transfer rose from 400 to 700 bytes as project traffic doub
 
 In a local fixture, simple and filtered requests each saved one byte, while average usage rose by 3,800 bytes per 1,000 requests. A larger share of expensive filtered requests added 4,800 bytes, and the improvements within each class removed 1,000. Fifteen frozen controls covered pure shifts, interacting shifts, fractional rates, new traffic and incomplete evidence. In a second local check, 120 seeded cases matched an independent calculation using before and after weights. The archive has no complete paired production breakdown for Ambleout. [Evidence](../rsi/evidence/traffic-mix-decomposition.json) · [Workflow](../references/model.md#explain-a-measured-change-in-resource-use-per-request) · [Original decomposition](https://doi.org/10.1080/01621459.1955.10501299)
 
+## Test joint usage assumptions and price thresholds
+
+Two simultaneous increases added four dollars beyond their separate effects in both the synthetic allowance and tier cases. Their resource effects were additive. The product and negative controls changed resource use and price in opposite directions. Across sixteen cases, ordinary reports stayed the same, and the eight unbilled pairs still used one price calculation. Missing, partial and stale evidence stayed unknown where required. [Evidence](../rsi/evidence/paired-sensitivity-interactions.json) · [Input format](../references/model.md#test-two-assumptions-together)
+
+Four older decisions and four lessons moved out of active memory. Both saved files remain recoverable at `15a9402`. All 60 active decisions passed before archival and the retained 56 passed after it.
+
 ## Resume
 
 ```sh
@@ -427,6 +433,7 @@ python3 benchmarks/rsi_traffic_attribution.py --anchor 6ada59d
 python3 benchmarks/rsi_traffic_mix.py --anchor b63c597
 python3 benchmarks/rsi_batch_settlement.py --anchor 13cc4bb
 python3 benchmarks/rsi_in_flight_counts.py --anchor 3b1742e
+python3 benchmarks/rsi_paired_sensitivity.py --anchor 433c5de
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.

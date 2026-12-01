@@ -82,6 +82,12 @@ For each period, supply an independent request count and total for one additive 
 
 Results are per 1,000 requests. The mix component holds each class's rate at the average of the two observations. The within-class component holds the mix at the average of the two observations. The exact fractions add to the total change even when the displayed decimals round. Classify what arrives, such as request shape. Cache hits, latency and other outcomes can change because of the implementation. Hidden differences within a class and changes in the measurement process can still affect the split. [Example input](../examples/traffic-mix.json) · [U.S. Census Bureau method](https://www.census.gov/library/publications/1993/demo/p23-186.html)
 
+## Test two assumptions together
+
+In an estimate workload, add `"interaction_pairs": [["sessions", "hit_fraction"]]` at the top level. Both variables need ordinary sensitivity ranges. Frugal holds other assumptions fixed and evaluates the four combinations of the two ranges. The `usage_interaction` and `cost_interaction` fields report how much the combined move from both lower endpoints to both upper endpoints differs from adding the two individual moves from the lower endpoints.
+
+For example, two separate increases may each fit an allowance, while their combination incurs an overage. A positive interaction means the same-direction changes raise the result by more than their separate effects. A negative value means the combined result is lower than the sum would predict. A zero applies to these four points. This test uses modeled scenarios and covers at most eight explicit pairs. Choose ranges that can plausibly occur together. Omit the field or use `--no-sensitivity` to skip the extra work. Missing usage stays unknown, and unavailable, stale or incomplete pricing yields an unknown cost interaction. [Frozen examples](../benchmarks/rsi_paired_sensitivity.py)
+
 ## Sweep a candidate assumption
 
 Pass `--sweep axis.json` to `compare-workloads` with default-only models. To vary the candidate's `reuse` variable, use:
