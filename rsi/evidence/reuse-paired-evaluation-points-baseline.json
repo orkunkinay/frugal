@@ -1,0 +1,82 @@
+{
+  "candidate_base": "8342c7f9546efc81b52e0d9f561ee5d40414b0fa",
+  "candidate_dirty": false,
+  "elapsed_ms": 32,
+  "passed": null,
+  "protocol_anchor": "8342c7f9546efc81b52e0d9f561ee5d40414b0fa",
+  "protocol_digest": "b55f7ea0ecae1cdc705aa5fd43ecfc552b44f9b3a41aa941fc324748b0b0e39b",
+  "rows": {
+    "disabled": {
+      "digest": "4335c52f6f4d0d422599a890b7b4d57273055cc254b96171a483a6839f48c298",
+      "evaluations": 1,
+      "independent": true,
+      "median_us": 21.5,
+      "quotes": 1
+    },
+    "flat": {
+      "digest": "d8f4bfed7fa8d7c7469e9e629c84e493fc60ad62070f4f504bb4282809e79bc8",
+      "evaluations": 9,
+      "independent": true,
+      "median_us": 110.5,
+      "quotes": 7
+    },
+    "interior": {
+      "digest": "fb3cc987cfe7cde5ec4eeb098ff5d40f6f564ec068266bcb75caeadc6e74e75c",
+      "evaluations": 9,
+      "independent": true,
+      "median_us": 119.5,
+      "quotes": 9
+    },
+    "named": {
+      "digest": "0aaeae3f4f2c6cf2724041d73b01c0a8d8e05da455178e3330945c8707bf2596",
+      "evaluations": 12,
+      "independent": true,
+      "median_us": 139.5,
+      "quotes": 9
+    },
+    "ordinary": {
+      "digest": "34ba8d918ce6aa4574657268ae90409823785f660eda3dec958c83deb585bd13",
+      "evaluations": 5,
+      "independent": true,
+      "median_us": 70.0,
+      "quotes": 5
+    },
+    "scaled-decimal": {
+      "digest": "07fa7c65abf19a8cf7b25a9b0b12dff3b7348c304535483f835bd1640595b0d0",
+      "evaluations": 9,
+      "independent": true,
+      "median_us": 115.3,
+      "quotes": 8
+    },
+    "shared": {
+      "digest": "ebcecef17917f69830bc5fc54ca44f34df33a84dc1f0e756830080253981e624",
+      "evaluations": 51,
+      "independent": true,
+      "median_us": 561.5,
+      "quotes": 34
+    },
+    "stale": {
+      "digest": "d8ac6436d57176a8cc979881f23129ef05ac4b31a33f34e9573579190fb4d67f",
+      "evaluations": 9,
+      "independent": true,
+      "median_us": 75.1,
+      "quotes": 3
+    },
+    "touching": {
+      "digest": "4c158905027a0617837d40708ca60308e30debc4ad6b9abb7ab5df49fe77912b",
+      "evaluations": 9,
+      "independent": true,
+      "median_us": 95.5,
+      "quotes": 6
+    },
+    "unknown": {
+      "digest": "66392a1f3760892dcbd81d62881af10d010f43539adc7b3ef2eeb8688ec8541b",
+      "evaluations": 9,
+      "independent": true,
+      "median_us": 45.1,
+      "quotes": 1
+    }
+  },
+  "suite": "reuse-paired-evaluation-points",
+  "version": 1
+}
