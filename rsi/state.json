@@ -115,29 +115,6 @@
       "status": "accepted",
       "suite": "traffic-adjusted-attribution"
     },
-    "audit-persisted-evidence": {
-      "baseline_commit": "557069c2514c69446a67d43385e6b9521217f86e",
-      "estimate": {
-        "confidence": ".86",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".9",
-        "impact_usd": 22,
-        "implementation_usd": 5,
-        "information_usd": 8,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 14,
-        "tokens": 1550
-      },
-      "evidence": "rsi/evidence/evidence-log-audit.json",
-      "evidence_sha256": "23e992e652ba42b9fee98db2c6dd85b399677cca0c8d14148f1cecda41664e06",
-      "experiment_elapsed_ms": "22",
-      "hypothesis": "Audit the recorded evidence hashes and decisions before trusting long-running memory, without replaying every benchmark when the artifacts are unchanged.",
-      "protocol_anchor": "9c75e1e5c81497c6d307dc30c0a2e22fe6c4fe6b",
-      "status": "accepted",
-      "suite": "evidence-log-audit"
-    },
     "batch-budget-settlement": {
       "baseline_commit": "64417c03b2f4fa89e03101de352c305d02c4d497",
       "estimate": {
@@ -620,29 +597,6 @@
       "status": "accepted",
       "suite": "exact-planning-order"
     },
-    "freeze-legacy-baselines": {
-      "baseline_commit": "e54f7c290ef23d382b031d4c51a562d65383e762",
-      "estimate": {
-        "confidence": ".9",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".8",
-        "impact_usd": 18,
-        "implementation_usd": 4,
-        "information_usd": 8,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 10,
-        "tokens": 1400
-      },
-      "evidence": "rsi/evidence/legacy-baseline.json",
-      "evidence_sha256": "e591afb8bf4ba5eceacea6968acea41e9aa99a79f6aff60dedebf13e8cdcb926",
-      "experiment_elapsed_ms": "190",
-      "hypothesis": "Anchor the historical focused and compact scan baselines to reviewed Git objects, so changing a checkout copy cannot alter verdicts.",
-      "protocol_anchor": "91f183f5393928829e7edc0891a578b1740c0fba",
-      "status": "accepted",
-      "suite": "legacy-baseline"
-    },
     "frontier-with-uncertainty": {
       "baseline_commit": "3c1ecc32cce313635ec66d98ba3ebbb8e88b1d58",
       "estimate": {
@@ -1045,29 +999,6 @@
       "status": "accepted",
       "suite": "shared-static-route-traces"
     },
-    "revision-aware-reuse": {
-      "baseline_commit": "3fdb7f63b384d27a30e8e949be5e5e6ded93b076",
-      "estimate": {
-        "confidence": ".45",
-        "effort_usd": 4,
-        "experiment_usd": 0,
-        "generalisability": ".67",
-        "impact_usd": 48,
-        "implementation_usd": 10,
-        "information_usd": 12,
-        "risk": "medium",
-        "risk_usd": 3,
-        "seconds": 15,
-        "tokens": 1600
-      },
-      "evidence": "rsi/evidence/concurrent-revision.json",
-      "evidence_sha256": "cc67de01399d2be4be62ce849e5abdea84b53f679f1f8c6c8aab350fd3eef9e0",
-      "experiment_elapsed_ms": "92",
-      "hypothesis": "Test a real serving boundary with immutable versions and compare access and freshness under concurrent updates; reuse the existing cache and authority replay results.",
-      "protocol_anchor": "8db52ad67d062ec9a516d3714c03388145c2119e",
-      "status": "accepted",
-      "suite": "concurrent-revision"
-    },
     "route-schedule-memory": {
       "baseline_commit": "ca1e15be4d60009cf183a53a4fef9f9a87f8ca8f",
       "estimate": {
@@ -1113,29 +1044,6 @@
       "protocol_anchor": "42d613589e7b56a6c95cc5a376ca56aa735808cf",
       "status": "accepted",
       "suite": "guided-memory"
-    },
-    "serialize-local-decisions": {
-      "baseline_commit": "f6435ab5bafa5145ae14a207a377fcc601d0de88",
-      "estimate": {
-        "confidence": ".92",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".9",
-        "impact_usd": 21,
-        "implementation_usd": 4,
-        "information_usd": 8,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 17,
-        "tokens": 1650
-      },
-      "evidence": "rsi/evidence/concurrent-recording.json",
-      "evidence_sha256": "7d12f07da5e8aea2401d42d3f3e32192af144ddb3ac5467718f89acd9d90f4c3",
-      "experiment_elapsed_ms": "1501",
-      "hypothesis": "Serialize simultaneous local experiment decisions so a clean atomic file write cannot erase another recorded decision or accept the same hypothesis twice.",
-      "protocol_anchor": "a5fe77627a45443d6b65919ed32f87457dcaee73",
-      "status": "accepted",
-      "suite": "concurrent-recording"
     },
     "single-date-projected-gate": {
       "baseline_commit": "a0cf7fd4d14b6cf19f26d65cac93795319432c42",

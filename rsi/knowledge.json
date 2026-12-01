@@ -199,17 +199,6 @@
         "concurrency"
       ]
     },
-    "count-unique-evidence-duration": {
-      "conditions": "An identical SHA-256 identifies reused artifact bytes. Summary keeps the decision counts, reports one known duration per artifact and withholds conflicting durations.",
-      "evidence": "rsi/evidence/reused-evidence-time.json",
-      "lesson": "Reusing one 10 ms report used to report 20 ms. The updated summary reports 10 ms, and checksum audit catches edited recorded duration.",
-      "status": "validated",
-      "tags": [
-        "overhead",
-        "benchmark",
-        "quality"
-      ]
-    },
     "deep-review-rechecks-frozen-criteria": {
       "conditions": "Use the quick audit for ordinary recovery and deep verification when changing or reviewing evidence rules. Verification reapplies the frozen criteria but does not rerun workloads.",
       "evidence": "rsi/evidence/deep-log-audit.json",
@@ -290,17 +279,6 @@
         "context"
       ]
     },
-    "git-relative-change-paths": {
-      "conditions": "Both output streams must remain NUL-delimited and relative to the requested subtree. This removes one Git call on normal inventory paths.",
-      "evidence": "rsi/evidence/relative-git-inventory.json",
-      "lesson": "Relative diff output reduced successful inventories from four Git invocations to three and fixed a checkout path ending in a newline. Nested scope, staged changes, deletion, unusual names, and invalid refs behaved as expected.",
-      "status": "validated",
-      "tags": [
-        "analysis",
-        "git",
-        "overhead"
-      ]
-    },
     "irregular-duration-weighting": {
       "conditions": "Report uncertainty for uneven cumulative readings. A gap averages over unobserved demand, and neither weighting scheme can locate a change inside it.",
       "evidence": "rsi/evidence/irregular-forecast-duration.json",
@@ -335,17 +313,6 @@
         "forecast",
         "measurement",
         "delay"
-      ]
-    },
-    "lazy-rsi-verification": {
-      "conditions": "Routine planning, summary and quick audit avoid the verifier. Deep review and recording still load their pinned criteria. Source bytes and local timings are resource proxies.",
-      "evidence": "rsi/evidence/lazy-rsi-verification.json",
-      "lesson": "The routine entry point fell from 49,347 to 21,591 bytes. Five command results matched and verification loaded only for a deep audit. Moving SQLite and temporary replacement imports to writes also let plan and summary run without SQLite.",
-      "status": "validated",
-      "tags": [
-        "overhead",
-        "benchmark",
-        "context"
       ]
     },
     "matched-meter-cost": {
@@ -442,17 +409,6 @@
         "forecast",
         "traffic",
         "measurement"
-      ]
-    },
-    "pin-early-baseline-objects": {
-      "conditions": "Keep full Git history for these immutable comparisons. An initial extra ancestry lookup removed performance gains for two suites, so the final check uses the Git-pinned baseline report to verify its original anchor.",
-      "evidence": "rsi/evidence/legacy-baseline.json",
-      "lesson": "Editing a checkout baseline could invalidate a legitimate historical decision or enable a mismatched report. Both cases are prevented for focused and compact scans. The historical forecast rejection remains intact.",
-      "status": "validated",
-      "tags": [
-        "benchmark",
-        "git",
-        "quality"
       ]
     },
     "price-policy-selected-scenario": {
