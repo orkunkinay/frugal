@@ -61,7 +61,7 @@
       ]
     },
     "bounded-experiment-selection": {
-      "conditions": "The scores are planning estimates. Search at most 12 eligible experiments and preserve greedy ordering for longer queues and exact ties.",
+      "conditions": "The scores are planning estimates. Search at most 12 eligible experiments and preserve greedy ordering for longer queues and exact ties. Exact value and rational density keep near-tied ordering and decimal resource budgets independent of caller rounding.",
       "evidence": "rsi/evidence/bounded-planning.json",
       "lesson": "Exact planning improved the combined score in three synthetic constrained queues and retained the prior result in two controls. Local per-plan median overhead was 3.6\u20138.3 microseconds.",
       "status": "validated",
