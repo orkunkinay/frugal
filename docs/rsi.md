@@ -294,6 +294,8 @@ Five older decisions and five overlapping notes moved out of the active checkpoi
 
 A restricted decimal context could round away a one-cent gain. Even the default context rounded a 30-decimal margin to zero. A fixed local context kept net intervals and the stop decision consistent in all nine fixtures. Missing overhead still produced a request for more evidence. The deliberately extreme values test numerical boundaries. [Evidence](../rsi/evidence/net-value-precision.json)
 
+The shared input validator also used to round during its range check. It now preserves inputs at the signed limits and rejects values just outside them, including inputs with excessive exponents. All 15 controls agreed across three Decimal contexts. [Decimal input evidence](../rsi/evidence/decimal-input-bounds.json)
+
 ## Resume
 
 ```sh
@@ -375,6 +377,7 @@ python3 benchmarks/rsi_topic_priority.py --anchor 0937266
 python3 benchmarks/rsi_write_imports.py --anchor 02c4419
 python3 benchmarks/rsi_ancestry_audit.py --anchor 8be70c9
 python3 benchmarks/rsi_net_precision.py --anchor 9a254ec
+python3 benchmarks/rsi_decimal_bounds.py --anchor 933835a
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -387,6 +390,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Test range validation at the shared decimal input boundary under restricted caller contexts.
+1. Check whether small planning margins, tied priorities and fractional budgets survive Decimal rounding.
 2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
 3. Revisit a persistent repository index only when measured repeated audits justify its cost.
