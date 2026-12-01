@@ -1,5 +1,17 @@
 {
   "entries": {
+    "archive-meter-scope": {
+      "conditions": "Require an exact window, scope, meter unit and evidence kind. Reconciliation does not authenticate a source or establish full invoice coverage.",
+      "evidence": "rsi/evidence/usage-coverage.json",
+      "lesson": "The Ambleout archive resolves 586,959 observed invocations but cannot resolve billed origin transfer or database egress for that window.",
+      "status": "validated",
+      "tags": [
+        "billing",
+        "measurement",
+        "vercel",
+        "database"
+      ]
+    },
     "changed-file-scan": {
       "conditions": "Use a repository scan for inventory, dependency changes, deployment configuration, or uncertainty about wider effects.",
       "evidence": "rsi/evidence/diff-scan-focused.json",

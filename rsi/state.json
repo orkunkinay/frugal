@@ -176,6 +176,7 @@
       "suite": "meter-coupling"
     },
     "real-meter-coverage": {
+      "baseline_commit": "66b7775a814af31d6e50dcabedcf4fd551c3e10e",
       "estimate": {
         "confidence": ".45",
         "effort_usd": 1,
@@ -189,9 +190,13 @@
         "seconds": 18,
         "tokens": 1700
       },
+      "evidence": "rsi/evidence/usage-coverage.json",
+      "evidence_sha256": "b99182a426209b449ea93173b9b4a96188872225aedc1116673c55a47ab58a70",
+      "experiment_elapsed_ms": "18",
       "hypothesis": "Reconcile independent usage and tariff scopes for a real service when approved inputs are available; report missing cache and storage residency explicitly.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "decad8755ab4035aab36dac86119009d737f4f94",
+      "status": "accepted",
+      "suite": "usage-coverage"
     },
     "responsive-forecast": {
       "estimate": {

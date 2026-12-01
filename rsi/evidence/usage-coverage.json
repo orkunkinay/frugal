@@ -1,0 +1,92 @@
+{
+  "candidate_base": "ab2309b8f0278a3ec70d14a1dc62396269b16775",
+  "candidate_dirty": false,
+  "elapsed_ms": 18,
+  "passed": true,
+  "protocol_anchor": "decad8755ab4035aab36dac86119009d737f4f94",
+  "protocol_digest": "feb5ff12261f8a43d2063d8812da12f9038ff3f017c5abf3f6fb8a71f879be44",
+  "rows": {
+    "archived-observability": {
+      "archive_invocations": 586959,
+      "coverage": "partial",
+      "expected": {
+        "db/egress_gb": "unavailable",
+        "web/invocations": "matched",
+        "web/origin_gb": "unavailable"
+      },
+      "observed": {
+        "db/egress_gb": "unavailable",
+        "web/invocations": "matched",
+        "web/origin_gb": "unavailable"
+      },
+      "observed_invocations": "586959.000000000000000000",
+      "passes": true
+    },
+    "duplicate": {
+      "archive_invocations": 586959,
+      "coverage": "partial",
+      "expected": {
+        "db/egress_gb": "conflict",
+        "web/invocations": "matched",
+        "web/origin_gb": "conflict"
+      },
+      "observed": {
+        "db/egress_gb": "conflict",
+        "web/invocations": "matched",
+        "web/origin_gb": "conflict"
+      },
+      "observed_invocations": "586959.000000000000000000",
+      "passes": true
+    },
+    "matched-bill": {
+      "archive_invocations": 586959,
+      "coverage": "complete",
+      "expected": {
+        "db/egress_gb": "matched",
+        "web/invocations": "matched",
+        "web/origin_gb": "matched"
+      },
+      "observed": {
+        "db/egress_gb": "matched",
+        "web/invocations": "matched",
+        "web/origin_gb": "matched"
+      },
+      "observed_invocations": "586959.000000000000000000",
+      "passes": true
+    },
+    "wrong-unit": {
+      "archive_invocations": 586959,
+      "coverage": "partial",
+      "expected": {
+        "db/egress_gb": "matched",
+        "web/invocations": "matched",
+        "web/origin_gb": "incompatible-unit"
+      },
+      "observed": {
+        "db/egress_gb": "matched",
+        "web/invocations": "matched",
+        "web/origin_gb": "incompatible-unit"
+      },
+      "observed_invocations": "586959.000000000000000000",
+      "passes": true
+    },
+    "wrong-window": {
+      "archive_invocations": 586959,
+      "coverage": "partial",
+      "expected": {
+        "db/egress_gb": "unavailable",
+        "web/invocations": "matched",
+        "web/origin_gb": "unavailable"
+      },
+      "observed": {
+        "db/egress_gb": "unavailable",
+        "web/invocations": "matched",
+        "web/origin_gb": "unavailable"
+      },
+      "observed_invocations": "586959.000000000000000000",
+      "passes": true
+    }
+  },
+  "suite": "usage-coverage",
+  "version": 1
+}

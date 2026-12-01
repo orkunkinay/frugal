@@ -140,7 +140,9 @@ def verdict(state, evidence, entry=None):
     if len(anchor) != 40 or any(letter not in "0123456789abcdef" for letter in anchor):
         raise ValueError("protocol anchor must be a full commit hash")
     suite = evidence["suite"]
-    if suite in {"revision-reuse", "measurement-latency"}:
+    if suite == "usage-coverage":
+        protocol_path, runner = "rsi/coverage-protocol-v1.json", "benchmarks/rsi_coverage.py"
+    elif suite in {"revision-reuse", "measurement-latency"}:
         protocol_path, runner = "rsi/round4-protocol-v1.json", "benchmarks/rsi_round4.py"
     elif suite in {"reuse-sweep", "event-forecast"}:
         protocol_path, runner = "rsi/round3-protocol-v1.json", "benchmarks/rsi_round3.py"
@@ -184,7 +186,7 @@ def verdict(state, evidence, entry=None):
         errors = [(number(row["baseline_error"]), number(row["candidate_error"])) for row in rows.values()]
         passed = all(after <= before for before, after in errors) and any(
             after < before for before, after in errors)
-    elif suite in {"meter-coupling", "event-forecast", "reuse-sweep", "revision-reuse", "measurement-latency"}:
+    elif suite in {"meter-coupling", "event-forecast", "reuse-sweep", "revision-reuse", "measurement-latency", "usage-coverage"}:
         baseline = entry["baseline_commit"]
         if len(baseline) != 40 or any(letter not in "0123456789abcdef" for letter in baseline):
             raise ValueError("baseline must be a full commit hash")
@@ -221,6 +223,12 @@ def verdict(state, evidence, entry=None):
                 if "rate" in observed:
                     observed["rate"] = number(observed["rate"])
                 passed &= observed == expected and number(row["baseline_rate"]) == number(reference[key]["baseline_rate"])
+        elif suite == "usage-coverage":
+            passed = all(row["observed"] == reference[key]["expected"]
+                         and number(row["observed_invocations"]) == reference[key]["archive_invocations"]
+                         and row["coverage"] == ("complete" if all(value == "matched" for value in
+                                                                 reference[key]["expected"].values()) else "partial")
+                         for key, row in rows.items())
         else:
             passed = True
             for key, row in rows.items():
