@@ -44,7 +44,26 @@
       "status": "accepted",
       "suite": "context"
     },
+    "directional-coverage-scan": {
+      "estimate": {
+        "confidence": ".67",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".9",
+        "impact_usd": 18,
+        "implementation_usd": 5,
+        "information_usd": 8,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 15,
+        "tokens": 1700
+      },
+      "hypothesis": "Test whether the focused scanner can keep coverage explicit when dependency files or process configuration change, without raising the cost of unrelated reviews.",
+      "status": "queued",
+      "suite": null
+    },
     "evidence-revision-provenance": {
+      "baseline_commit": "801ca847eca9a645b6e4cb70f8b5fcc6135e391f",
       "estimate": {
         "confidence": ".9",
         "effort_usd": 1,
@@ -58,9 +77,13 @@
         "seconds": 12,
         "tokens": 1500
       },
+      "evidence": "rsi/evidence/evidence-provenance.json",
+      "evidence_sha256": "c54a75e204dcf635724f779a90dfc6e5d4fc07596affa8087e030d97708cad6f",
+      "experiment_elapsed_ms": "454",
       "hypothesis": "Verify that an evidence report names an existing candidate commit descended from both its frozen protocol and baseline, while preserving valid and negative historical evidence.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "56127b29c5fda883bc2c5cb83d72f83c803cc3df",
+      "status": "accepted",
+      "suite": "evidence-provenance"
     },
     "external-event-scenarios": {
       "baseline_commit": "8d9a3cf21afc40562a4336fe77ed1f7297438fdc",

@@ -81,6 +81,17 @@
         "traffic"
       ]
     },
+    "evidence-revision-lineage": {
+      "conditions": "Use a full Git history and pinned protocol inputs. Ancestry checks establish which commits can be referenced; they do not authenticate a report or replay the candidate.",
+      "evidence": "rsi/evidence/evidence-provenance.json",
+      "lesson": "The previous recorder accepted six report variants with invalid commit provenance. Revision validation rejected all six and retained all fourteen historical decisions, including two rejections.",
+      "status": "validated",
+      "tags": [
+        "git",
+        "benchmark",
+        "quality"
+      ]
+    },
     "matched-meter-cost": {
       "conditions": "Match demand and product quality, include all changed meters and fees, and sweep several reuse levels. The synthetic dollars are illustrative.",
       "evidence": "rsi/evidence/meter-coupling.json",

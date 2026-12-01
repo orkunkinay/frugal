@@ -1,0 +1,48 @@
+{
+  "candidate_base": "8d1b4a607b3af3be85c1b9ebcbec5c37bf33eddd",
+  "candidate_dirty": false,
+  "elapsed_ms": 454,
+  "passed": true,
+  "protocol_anchor": "56127b29c5fda883bc2c5cb83d72f83c803cc3df",
+  "protocol_digest": "d20747a8f2810af61d24c5beb5cd05b239566f4fb5c6f2ddb020812f53748cc9",
+  "rows": {
+    "abbreviated-revision": {
+      "observed": "invalid"
+    },
+    "absent-object": {
+      "observed": "invalid"
+    },
+    "missing-revision": {
+      "observed": "invalid"
+    },
+    "noncommit-object": {
+      "observed": "invalid"
+    },
+    "pre-baseline": {
+      "observed": "invalid"
+    },
+    "pre-protocol": {
+      "observed": "invalid"
+    },
+    "recorded-decisions": {
+      "observed": {
+        "confirmed-regime-switch": "rejected",
+        "context-handoff": "accepted",
+        "external-event-scenarios": "accepted",
+        "focus-scan": "accepted",
+        "freshness-vs-residency": "accepted",
+        "measurement-latency": "accepted",
+        "meter-coupling": "accepted",
+        "real-meter-coverage": "accepted",
+        "repeated-price-evaluation": "accepted",
+        "responsive-forecast": "rejected",
+        "reuse-break-even-coverage": "accepted",
+        "revision-aware-reuse": "accepted",
+        "small-batch-scheduler": "accepted",
+        "version-check-budget": "accepted"
+      }
+    }
+  },
+  "suite": "evidence-provenance",
+  "version": 1
+}
