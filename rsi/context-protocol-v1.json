@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "suites": {
+    "context": {
+      "scenarios": ["node", "unfamiliar", "generated-layers"],
+      "max_ratio": "0.4",
+      "limit": 3,
+      "metric": "serialized JSON bytes",
+      "quality": "Retain the first three ranked finding identities and provenance, scan scope, truncation, skip and omission counts, and service names on every workload."
+    }
+  }
+}
