@@ -83,6 +83,18 @@
         "traffic"
       ]
     },
+    "cache-invalidation-scope": {
+      "conditions": "Modeled origin counters are conditional on the supplied events. Compare fresh and served content separately. Distributed invalidation, delivery, security, TTL and provider purge costs remain application concerns.",
+      "evidence": "rsi/evidence/cache-invalidation.json",
+      "lesson": "Selective refresh needed 32 reads instead of 90 with identical fresh responses in one replay. Full-catalogue and all-cold controls saved zero. Wrong targets also used 32 reads but served three stale responses.",
+      "status": "validated",
+      "tags": [
+        "caching",
+        "architecture",
+        "data-freshness",
+        "bandwidth"
+      ]
+    },
     "changed-file-scan": {
       "conditions": "Use a repository scan for inventory, dependency changes, deployment configuration, or uncertainty about wider effects.",
       "evidence": "rsi/evidence/diff-scan-focused.json",

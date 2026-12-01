@@ -208,6 +208,7 @@
       "suite": "cache-capacity-replay"
     },
     "cache-invalidation-replay": {
+      "baseline_commit": "4e542c99845e27f49de9f07fdb4d7f4a68defac5",
       "estimate": {
         "confidence": ".91",
         "effort_usd": 1,
@@ -221,9 +222,13 @@
         "seconds": 27,
         "tokens": 3000
       },
+      "evidence": "rsi/evidence/cache-invalidation.json",
+      "evidence_sha256": "bfc1b7df2c03e1569c821c99793d04631a6cac7e0214caf7288453089c339d9a",
+      "experiment_elapsed_ms": "16",
       "hypothesis": "Replay explicit cache invalidations to quantify whole-cache refresh pressure against targeted expiry. Independently verify content correctness and record when targeted refresh offers no advantage.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "0469abc1e7c53c35e2374fa5f245698be7e7800a",
+      "status": "accepted",
+      "suite": "cache-invalidation"
     },
     "checkpoint-lifecycle-controls": {
       "baseline_commit": "63d6a0a4b563a037d26121498bb74cb58a5d2229",
@@ -1087,6 +1092,24 @@
       "protocol_anchor": "894df2a08e2e932a450bc34b074dca0e921bf239",
       "status": "accepted",
       "suite": "shared-budget-crossing"
+    },
+    "single-date-projected-gate": {
+      "estimate": {
+        "confidence": ".94",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".89",
+        "impact_usd": 25,
+        "implementation_usd": 4,
+        "information_usd": 8,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 18,
+        "tokens": 1800
+      },
+      "hypothesis": "Test whether a priced policy can label matched candidate and baseline inputs differently at midnight. If reproduced, use the same date for both prices and the rule exception deadline.",
+      "status": "queued",
+      "suite": null
     },
     "small-batch-scheduler": {
       "baseline_commit": "99568a95326bc12f4a3c50f0e5cdffac618dc11e",

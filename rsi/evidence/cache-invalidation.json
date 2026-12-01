@@ -1,0 +1,687 @@
+{
+  "candidate_base": "5498d18bccca9b560455f3d00f6ddd062a7cc182",
+  "candidate_dirty": false,
+  "elapsed_ms": 16,
+  "passed": true,
+  "protocol_anchor": "0469abc1e7c53c35e2374fa5f245698be7e7800a",
+  "protocol_digest": "cd77022b74f34af098c582effd39879281bd811c13f7dcdce8e5bc620f8b0f98",
+  "rows": {
+    "absent-entry": {
+      "observed": {
+        "capacities": [
+          {
+            "capacity": 0,
+            "discarded_cached_entries": 0,
+            "known_origin_bytes": 3480,
+            "origin_bytes": 3480,
+            "origin_requests": 90,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 16,
+            "discarded_cached_entries": 0,
+            "known_origin_bytes": 3480,
+            "origin_bytes": 3480,
+            "origin_requests": 90,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 30,
+            "discarded_cached_entries": 0,
+            "known_origin_bytes": 1160,
+            "origin_bytes": 1160,
+            "origin_requests": 30,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 40,
+            "discarded_cached_entries": 0,
+            "known_origin_bytes": 1160,
+            "origin_bytes": 1160,
+            "origin_requests": 30,
+            "unknown_origin_responses": 0
+          }
+        ],
+        "distinct_keys": 30,
+        "invalidations": 2,
+        "kind": "projected",
+        "requests": 90,
+        "strategy": "lru",
+        "version": 1
+      },
+      "quality": [
+        {
+          "expected": "1ed6cefe20f6413fd0852ed69771d2d2240b1c06049ed4f24b73dbd4a51627cf",
+          "output": "1ed6cefe20f6413fd0852ed69771d2d2240b1c06049ed4f24b73dbd4a51627cf",
+          "stale": 0
+        },
+        {
+          "expected": "1ed6cefe20f6413fd0852ed69771d2d2240b1c06049ed4f24b73dbd4a51627cf",
+          "output": "1ed6cefe20f6413fd0852ed69771d2d2240b1c06049ed4f24b73dbd4a51627cf",
+          "stale": 0
+        },
+        {
+          "expected": "1ed6cefe20f6413fd0852ed69771d2d2240b1c06049ed4f24b73dbd4a51627cf",
+          "output": "1ed6cefe20f6413fd0852ed69771d2d2240b1c06049ed4f24b73dbd4a51627cf",
+          "stale": 0
+        },
+        {
+          "expected": "1ed6cefe20f6413fd0852ed69771d2d2240b1c06049ed4f24b73dbd4a51627cf",
+          "output": "1ed6cefe20f6413fd0852ed69771d2d2240b1c06049ed4f24b73dbd4a51627cf",
+          "stale": 0
+        }
+      ]
+    },
+    "catalogue-full": {
+      "observed": {
+        "capacities": [
+          {
+            "capacity": 0,
+            "discarded_cached_entries": 0,
+            "known_origin_bytes": 3570,
+            "origin_bytes": 3570,
+            "origin_requests": 90,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 16,
+            "discarded_cached_entries": 32,
+            "known_origin_bytes": 3570,
+            "origin_bytes": 3570,
+            "origin_requests": 90,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 30,
+            "discarded_cached_entries": 60,
+            "known_origin_bytes": 3570,
+            "origin_bytes": 3570,
+            "origin_requests": 90,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 40,
+            "discarded_cached_entries": 60,
+            "known_origin_bytes": 3570,
+            "origin_bytes": 3570,
+            "origin_requests": 90,
+            "unknown_origin_responses": 0
+          }
+        ],
+        "distinct_keys": 30,
+        "invalidations": 2,
+        "kind": "projected",
+        "requests": 90,
+        "strategy": "lru",
+        "version": 1
+      },
+      "quality": [
+        {
+          "expected": "e0c900486caa7e368676af86ba4166f6b09c1d58e24e8b67d304166ad0409f77",
+          "output": "e0c900486caa7e368676af86ba4166f6b09c1d58e24e8b67d304166ad0409f77",
+          "stale": 0
+        },
+        {
+          "expected": "e0c900486caa7e368676af86ba4166f6b09c1d58e24e8b67d304166ad0409f77",
+          "output": "e0c900486caa7e368676af86ba4166f6b09c1d58e24e8b67d304166ad0409f77",
+          "stale": 0
+        },
+        {
+          "expected": "e0c900486caa7e368676af86ba4166f6b09c1d58e24e8b67d304166ad0409f77",
+          "output": "e0c900486caa7e368676af86ba4166f6b09c1d58e24e8b67d304166ad0409f77",
+          "stale": 0
+        },
+        {
+          "expected": "e0c900486caa7e368676af86ba4166f6b09c1d58e24e8b67d304166ad0409f77",
+          "output": "e0c900486caa7e368676af86ba4166f6b09c1d58e24e8b67d304166ad0409f77",
+          "stale": 0
+        }
+      ]
+    },
+    "catalogue-target": {
+      "observed": {
+        "capacities": [
+          {
+            "capacity": 0,
+            "discarded_cached_entries": 0,
+            "known_origin_bytes": 3570,
+            "origin_bytes": 3570,
+            "origin_requests": 90,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 16,
+            "discarded_cached_entries": 32,
+            "known_origin_bytes": 3570,
+            "origin_bytes": 3570,
+            "origin_requests": 90,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 30,
+            "discarded_cached_entries": 60,
+            "known_origin_bytes": 3570,
+            "origin_bytes": 3570,
+            "origin_requests": 90,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 40,
+            "discarded_cached_entries": 60,
+            "known_origin_bytes": 3570,
+            "origin_bytes": 3570,
+            "origin_requests": 90,
+            "unknown_origin_responses": 0
+          }
+        ],
+        "distinct_keys": 30,
+        "invalidations": 60,
+        "kind": "projected",
+        "requests": 90,
+        "strategy": "lru",
+        "version": 1
+      },
+      "quality": [
+        {
+          "expected": "e0c900486caa7e368676af86ba4166f6b09c1d58e24e8b67d304166ad0409f77",
+          "output": "e0c900486caa7e368676af86ba4166f6b09c1d58e24e8b67d304166ad0409f77",
+          "stale": 0
+        },
+        {
+          "expected": "e0c900486caa7e368676af86ba4166f6b09c1d58e24e8b67d304166ad0409f77",
+          "output": "e0c900486caa7e368676af86ba4166f6b09c1d58e24e8b67d304166ad0409f77",
+          "stale": 0
+        },
+        {
+          "expected": "e0c900486caa7e368676af86ba4166f6b09c1d58e24e8b67d304166ad0409f77",
+          "output": "e0c900486caa7e368676af86ba4166f6b09c1d58e24e8b67d304166ad0409f77",
+          "stale": 0
+        },
+        {
+          "expected": "e0c900486caa7e368676af86ba4166f6b09c1d58e24e8b67d304166ad0409f77",
+          "output": "e0c900486caa7e368676af86ba4166f6b09c1d58e24e8b67d304166ad0409f77",
+          "stale": 0
+        }
+      ]
+    },
+    "cold-full": {
+      "observed": {
+        "capacities": [
+          {
+            "capacity": 0,
+            "discarded_cached_entries": 0,
+            "known_origin_bytes": 3500,
+            "origin_bytes": 3500,
+            "origin_requests": 90,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 16,
+            "discarded_cached_entries": 32,
+            "known_origin_bytes": 3500,
+            "origin_bytes": 3500,
+            "origin_requests": 90,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 30,
+            "discarded_cached_entries": 60,
+            "known_origin_bytes": 3500,
+            "origin_bytes": 3500,
+            "origin_requests": 90,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 40,
+            "discarded_cached_entries": 60,
+            "known_origin_bytes": 3500,
+            "origin_bytes": 3500,
+            "origin_requests": 90,
+            "unknown_origin_responses": 0
+          }
+        ],
+        "distinct_keys": 90,
+        "invalidations": 2,
+        "kind": "projected",
+        "requests": 90,
+        "strategy": "lru",
+        "version": 1
+      },
+      "quality": [
+        {
+          "expected": "72d33bc04aaf241e92ca8afb84687d2d98987dd3af67253353c4b4d982341234",
+          "output": "72d33bc04aaf241e92ca8afb84687d2d98987dd3af67253353c4b4d982341234",
+          "stale": 0
+        },
+        {
+          "expected": "72d33bc04aaf241e92ca8afb84687d2d98987dd3af67253353c4b4d982341234",
+          "output": "72d33bc04aaf241e92ca8afb84687d2d98987dd3af67253353c4b4d982341234",
+          "stale": 0
+        },
+        {
+          "expected": "72d33bc04aaf241e92ca8afb84687d2d98987dd3af67253353c4b4d982341234",
+          "output": "72d33bc04aaf241e92ca8afb84687d2d98987dd3af67253353c4b4d982341234",
+          "stale": 0
+        },
+        {
+          "expected": "72d33bc04aaf241e92ca8afb84687d2d98987dd3af67253353c4b4d982341234",
+          "output": "72d33bc04aaf241e92ca8afb84687d2d98987dd3af67253353c4b4d982341234",
+          "stale": 0
+        }
+      ]
+    },
+    "cold-target": {
+      "observed": {
+        "capacities": [
+          {
+            "capacity": 0,
+            "discarded_cached_entries": 0,
+            "known_origin_bytes": 3500,
+            "origin_bytes": 3500,
+            "origin_requests": 90,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 16,
+            "discarded_cached_entries": 0,
+            "known_origin_bytes": 3500,
+            "origin_bytes": 3500,
+            "origin_requests": 90,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 30,
+            "discarded_cached_entries": 1,
+            "known_origin_bytes": 3500,
+            "origin_bytes": 3500,
+            "origin_requests": 90,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 40,
+            "discarded_cached_entries": 1,
+            "known_origin_bytes": 3500,
+            "origin_bytes": 3500,
+            "origin_requests": 90,
+            "unknown_origin_responses": 0
+          }
+        ],
+        "distinct_keys": 90,
+        "invalidations": 2,
+        "kind": "projected",
+        "requests": 90,
+        "strategy": "lru",
+        "version": 1
+      },
+      "quality": [
+        {
+          "expected": "72d33bc04aaf241e92ca8afb84687d2d98987dd3af67253353c4b4d982341234",
+          "output": "72d33bc04aaf241e92ca8afb84687d2d98987dd3af67253353c4b4d982341234",
+          "stale": 0
+        },
+        {
+          "expected": "72d33bc04aaf241e92ca8afb84687d2d98987dd3af67253353c4b4d982341234",
+          "output": "72d33bc04aaf241e92ca8afb84687d2d98987dd3af67253353c4b4d982341234",
+          "stale": 0
+        },
+        {
+          "expected": "72d33bc04aaf241e92ca8afb84687d2d98987dd3af67253353c4b4d982341234",
+          "output": "72d33bc04aaf241e92ca8afb84687d2d98987dd3af67253353c4b4d982341234",
+          "stale": 0
+        },
+        {
+          "expected": "72d33bc04aaf241e92ca8afb84687d2d98987dd3af67253353c4b4d982341234",
+          "output": "72d33bc04aaf241e92ca8afb84687d2d98987dd3af67253353c4b4d982341234",
+          "stale": 0
+        }
+      ]
+    },
+    "conflicting-event": {
+      "observed": null,
+      "quality": null
+    },
+    "duplicate-event": {
+      "observed": null,
+      "quality": null
+    },
+    "first-request": {
+      "observed": {
+        "capacities": [
+          {
+            "capacity": 0,
+            "discarded_cached_entries": 0,
+            "known_origin_bytes": 3487,
+            "origin_bytes": 3487,
+            "origin_requests": 90,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 16,
+            "discarded_cached_entries": 0,
+            "known_origin_bytes": 3487,
+            "origin_bytes": 3487,
+            "origin_requests": 90,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 30,
+            "discarded_cached_entries": 2,
+            "known_origin_bytes": 1237,
+            "origin_bytes": 1237,
+            "origin_requests": 32,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 40,
+            "discarded_cached_entries": 2,
+            "known_origin_bytes": 1237,
+            "origin_bytes": 1237,
+            "origin_requests": 32,
+            "unknown_origin_responses": 0
+          }
+        ],
+        "distinct_keys": 30,
+        "invalidations": 3,
+        "kind": "projected",
+        "requests": 90,
+        "strategy": "lru",
+        "version": 1
+      },
+      "quality": [
+        {
+          "expected": "6193943c92d16e9c2952bb8e120f4526b8a8c8a504b9e601a95982d703c85b79",
+          "output": "6193943c92d16e9c2952bb8e120f4526b8a8c8a504b9e601a95982d703c85b79",
+          "stale": 0
+        },
+        {
+          "expected": "6193943c92d16e9c2952bb8e120f4526b8a8c8a504b9e601a95982d703c85b79",
+          "output": "6193943c92d16e9c2952bb8e120f4526b8a8c8a504b9e601a95982d703c85b79",
+          "stale": 0
+        },
+        {
+          "expected": "6193943c92d16e9c2952bb8e120f4526b8a8c8a504b9e601a95982d703c85b79",
+          "output": "6193943c92d16e9c2952bb8e120f4526b8a8c8a504b9e601a95982d703c85b79",
+          "stale": 0
+        },
+        {
+          "expected": "6193943c92d16e9c2952bb8e120f4526b8a8c8a504b9e601a95982d703c85b79",
+          "output": "6193943c92d16e9c2952bb8e120f4526b8a8c8a504b9e601a95982d703c85b79",
+          "stale": 0
+        }
+      ]
+    },
+    "no-events": {
+      "observed": {
+        "capacities": [
+          {
+            "capacity": 0,
+            "known_origin_bytes": 3480,
+            "origin_bytes": 3480,
+            "origin_requests": 90,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 16,
+            "known_origin_bytes": 3480,
+            "origin_bytes": 3480,
+            "origin_requests": 90,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 30,
+            "known_origin_bytes": 1160,
+            "origin_bytes": 1160,
+            "origin_requests": 30,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 40,
+            "known_origin_bytes": 1160,
+            "origin_bytes": 1160,
+            "origin_requests": 30,
+            "unknown_origin_responses": 0
+          }
+        ],
+        "distinct_keys": 30,
+        "kind": "projected",
+        "requests": 90,
+        "strategy": "lru",
+        "version": 1
+      },
+      "quality": [
+        {
+          "expected": "1ed6cefe20f6413fd0852ed69771d2d2240b1c06049ed4f24b73dbd4a51627cf",
+          "output": "1ed6cefe20f6413fd0852ed69771d2d2240b1c06049ed4f24b73dbd4a51627cf",
+          "stale": 0
+        },
+        {
+          "expected": "1ed6cefe20f6413fd0852ed69771d2d2240b1c06049ed4f24b73dbd4a51627cf",
+          "output": "1ed6cefe20f6413fd0852ed69771d2d2240b1c06049ed4f24b73dbd4a51627cf",
+          "stale": 0
+        },
+        {
+          "expected": "1ed6cefe20f6413fd0852ed69771d2d2240b1c06049ed4f24b73dbd4a51627cf",
+          "output": "1ed6cefe20f6413fd0852ed69771d2d2240b1c06049ed4f24b73dbd4a51627cf",
+          "stale": 0
+        },
+        {
+          "expected": "1ed6cefe20f6413fd0852ed69771d2d2240b1c06049ed4f24b73dbd4a51627cf",
+          "output": "1ed6cefe20f6413fd0852ed69771d2d2240b1c06049ed4f24b73dbd4a51627cf",
+          "stale": 0
+        }
+      ]
+    },
+    "one-target": {
+      "observed": {
+        "capacities": [
+          {
+            "capacity": 0,
+            "discarded_cached_entries": 0,
+            "known_origin_bytes": 3483,
+            "origin_bytes": 3483,
+            "origin_requests": 90,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 16,
+            "discarded_cached_entries": 0,
+            "known_origin_bytes": 3483,
+            "origin_bytes": 3483,
+            "origin_requests": 90,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 30,
+            "discarded_cached_entries": 2,
+            "known_origin_bytes": 1235,
+            "origin_bytes": 1235,
+            "origin_requests": 32,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 40,
+            "discarded_cached_entries": 2,
+            "known_origin_bytes": 1235,
+            "origin_bytes": 1235,
+            "origin_requests": 32,
+            "unknown_origin_responses": 0
+          }
+        ],
+        "distinct_keys": 30,
+        "invalidations": 2,
+        "kind": "projected",
+        "requests": 90,
+        "strategy": "lru",
+        "version": 1
+      },
+      "quality": [
+        {
+          "expected": "76de0541549982be80add6403361d03e2f4dec0af2f478de67c1b38d95494fba",
+          "output": "76de0541549982be80add6403361d03e2f4dec0af2f478de67c1b38d95494fba",
+          "stale": 0
+        },
+        {
+          "expected": "76de0541549982be80add6403361d03e2f4dec0af2f478de67c1b38d95494fba",
+          "output": "76de0541549982be80add6403361d03e2f4dec0af2f478de67c1b38d95494fba",
+          "stale": 0
+        },
+        {
+          "expected": "76de0541549982be80add6403361d03e2f4dec0af2f478de67c1b38d95494fba",
+          "output": "76de0541549982be80add6403361d03e2f4dec0af2f478de67c1b38d95494fba",
+          "stale": 0
+        },
+        {
+          "expected": "76de0541549982be80add6403361d03e2f4dec0af2f478de67c1b38d95494fba",
+          "output": "76de0541549982be80add6403361d03e2f4dec0af2f478de67c1b38d95494fba",
+          "stale": 0
+        }
+      ]
+    },
+    "one-target-full": {
+      "observed": {
+        "capacities": [
+          {
+            "capacity": 0,
+            "discarded_cached_entries": 0,
+            "known_origin_bytes": 3483,
+            "origin_bytes": 3483,
+            "origin_requests": 90,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 16,
+            "discarded_cached_entries": 32,
+            "known_origin_bytes": 3483,
+            "origin_bytes": 3483,
+            "origin_requests": 90,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 30,
+            "discarded_cached_entries": 60,
+            "known_origin_bytes": 3483,
+            "origin_bytes": 3483,
+            "origin_requests": 90,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 40,
+            "discarded_cached_entries": 60,
+            "known_origin_bytes": 3483,
+            "origin_bytes": 3483,
+            "origin_requests": 90,
+            "unknown_origin_responses": 0
+          }
+        ],
+        "distinct_keys": 30,
+        "invalidations": 2,
+        "kind": "projected",
+        "requests": 90,
+        "strategy": "lru",
+        "version": 1
+      },
+      "quality": [
+        {
+          "expected": "76de0541549982be80add6403361d03e2f4dec0af2f478de67c1b38d95494fba",
+          "output": "76de0541549982be80add6403361d03e2f4dec0af2f478de67c1b38d95494fba",
+          "stale": 0
+        },
+        {
+          "expected": "76de0541549982be80add6403361d03e2f4dec0af2f478de67c1b38d95494fba",
+          "output": "76de0541549982be80add6403361d03e2f4dec0af2f478de67c1b38d95494fba",
+          "stale": 0
+        },
+        {
+          "expected": "76de0541549982be80add6403361d03e2f4dec0af2f478de67c1b38d95494fba",
+          "output": "76de0541549982be80add6403361d03e2f4dec0af2f478de67c1b38d95494fba",
+          "stale": 0
+        },
+        {
+          "expected": "76de0541549982be80add6403361d03e2f4dec0af2f478de67c1b38d95494fba",
+          "output": "76de0541549982be80add6403361d03e2f4dec0af2f478de67c1b38d95494fba",
+          "stale": 0
+        }
+      ]
+    },
+    "past-trace": {
+      "observed": null,
+      "quality": null
+    },
+    "raw-target": {
+      "observed": null,
+      "quality": null
+    },
+    "unsorted": {
+      "observed": null,
+      "quality": null
+    },
+    "wrong-target": {
+      "observed": {
+        "capacities": [
+          {
+            "capacity": 0,
+            "discarded_cached_entries": 0,
+            "known_origin_bytes": 3483,
+            "origin_bytes": 3483,
+            "origin_requests": 90,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 16,
+            "discarded_cached_entries": 0,
+            "known_origin_bytes": 3483,
+            "origin_bytes": 3483,
+            "origin_requests": 90,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 30,
+            "discarded_cached_entries": 2,
+            "known_origin_bytes": 1235,
+            "origin_bytes": 1235,
+            "origin_requests": 32,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 40,
+            "discarded_cached_entries": 2,
+            "known_origin_bytes": 1235,
+            "origin_bytes": 1235,
+            "origin_requests": 32,
+            "unknown_origin_responses": 0
+          }
+        ],
+        "distinct_keys": 30,
+        "invalidations": 2,
+        "kind": "projected",
+        "requests": 90,
+        "strategy": "lru",
+        "version": 1
+      },
+      "quality": [
+        {
+          "expected": "76de0541549982be80add6403361d03e2f4dec0af2f478de67c1b38d95494fba",
+          "output": "76de0541549982be80add6403361d03e2f4dec0af2f478de67c1b38d95494fba",
+          "stale": 0
+        },
+        {
+          "expected": "76de0541549982be80add6403361d03e2f4dec0af2f478de67c1b38d95494fba",
+          "output": "76de0541549982be80add6403361d03e2f4dec0af2f478de67c1b38d95494fba",
+          "stale": 0
+        },
+        {
+          "expected": "76de0541549982be80add6403361d03e2f4dec0af2f478de67c1b38d95494fba",
+          "output": "1ed6cefe20f6413fd0852ed69771d2d2240b1c06049ed4f24b73dbd4a51627cf",
+          "stale": 3
+        },
+        {
+          "expected": "76de0541549982be80add6403361d03e2f4dec0af2f478de67c1b38d95494fba",
+          "output": "1ed6cefe20f6413fd0852ed69771d2d2240b1c06049ed4f24b73dbd4a51627cf",
+          "stale": 3
+        }
+      ]
+    }
+  },
+  "suite": "cache-invalidation",
+  "version": 1
+}
