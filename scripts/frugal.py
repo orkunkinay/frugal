@@ -25,6 +25,12 @@ def cli():
     output.add_argument("--json", action="store_true", help="emit full graph and findings")
     output.add_argument("--brief", type=int, metavar="N", help="emit compact JSON with up to N findings (1–20)")
 
+    dependencies = commands.add_parser("trace", help="trace a static entrypoint to possible billable services")
+    dependencies.add_argument("repo", type=Path)
+    dependencies.add_argument("entrypoint", help="route file relative to the scanned directory")
+    dependencies.add_argument("--max-depth", type=int, default=8)
+    dependencies.add_argument("--max-files", type=int, default=80)
+
     estimates = commands.add_parser("estimate", help="price a workload and its scenarios")
     estimates.add_argument("workload")
     estimates.add_argument("--no-sensitivity", action="store_true")
@@ -97,6 +103,11 @@ def run(args):
         print("Use --json for the dependency graph, evidence, and validation steps.")
         return None, 0
 
+    if args.command == "trace":
+        from engine.discovery import scan
+        from engine.trace import trace
+
+        return trace(scan(args.repo), args.entrypoint, max_depth=args.max_depth, max_files=args.max_files), 0
     if args.command == "import-vercel":
         from engine.imports import vercel_snapshot
 

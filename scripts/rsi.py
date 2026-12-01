@@ -172,6 +172,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 SUITES = {
+    "route-meter-trace": ("rsi/route-trace-protocol-v1.json", "benchmarks/rsi_route_trace.py"),
     "unpriced-paths": ("rsi/optional-pricebook-protocol-v1.json", "benchmarks/rsi_optional_pricebook.py"),
     "lean-cli-startup": ("rsi/cli-cold-start-protocol-v1.json", "benchmarks/rsi_cli_startup.py"),
     "additive-windows": ("rsi/additive-windows-protocol-v1.json", "benchmarks/rsi_additive_windows.py"),
@@ -353,7 +354,7 @@ def verdict(state, evidence, entry=None):
                          and all(row[field] == reference[key][field]
                                  for field in ("code", "artifact_sha256", "output_sha256"))
                          for key, row in rows.items())
-        elif suite in {"additive-windows", "concurrent-recording", "evidence-log-audit"}:
+        elif suite in {"route-meter-trace", "additive-windows", "concurrent-recording", "evidence-log-audit"}:
             passed = all(row["observed"] == reference[key]["expected"] for key, row in rows.items())
         elif suite == "stale-meter-observation":
             passed = all(row["observed"] == reference[key]["expected"]
