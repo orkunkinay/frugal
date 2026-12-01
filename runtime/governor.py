@@ -273,25 +273,47 @@ class Governor:
 
     def settle(self, receipt, actual):
         """Settle once. Overshooting any reservation freezes further admissions."""
+        self._settle_prepared((self._settlement_input(receipt, actual),))
+
+    def settle_batch(self, settlements):
+        """Settle 1–32 completed operations together, or leave the ledger unchanged."""
+        if not isinstance(settlements, (list, tuple)) or not 1 <= len(settlements) <= MAX_BATCH:
+            raise ValueError("settlement batch must contain 1–32 receipts")
+        prepared = []
+        for item in settlements:
+            if not isinstance(item, (list, tuple)) or len(item) != 2:
+                raise ValueError("each settlement needs a receipt and actual usage")
+            prepared.append(self._settlement_input(*item))
+        self._settle_prepared(prepared)
+
+    def _settlement_input(self, receipt, actual):
         if not isinstance(receipt, str) or not re.fullmatch(r"[0-9a-f]{64}", receipt):
             raise ValueError("invalid reservation receipt")
-        usage = vector(actual, self.dims)
+        return digest(receipt), vector(actual, self.dims)
+
+    def _settle_prepared(self, settlements):
         with self.transaction() as execute:
-            row = execute("SELECT reserved, actual FROM frugal_admissions WHERE cycle = ? AND token = ?",
-                              (self.start, digest(receipt))).fetchone()
-            if row is None:
-                raise ValueError("unknown receipt for this cycle")
-            if row[1] is not None:
-                if json.loads(row[1]) != usage:
-                    raise ValueError("receipt already settled with different actual usage")
-                return
-            reserved = json.loads(row[0])
-            total, _, frozen = self.state(execute)
-            consumed = {key: total[key] - reserved[key] + usage[key] for key in self.dims}
-            frozen = frozen or any(usage[key] > reserved[key] for key in self.dims)
-            execute("UPDATE frugal_admissions SET actual = ? WHERE token = ?", (compact(usage), digest(receipt)))
-            execute("UPDATE frugal_cycles SET total = ?, frozen = ? WHERE start = ?",
-                        (compact(consumed), int(frozen), self.start))
+            total = None
+            frozen = False
+            for token, usage in settlements:
+                row = execute("SELECT reserved, actual FROM frugal_admissions WHERE cycle = ? AND token = ?",
+                              (self.start, token)).fetchone()
+                if row is None:
+                    raise ValueError("unknown receipt for this cycle")
+                if row[1] is not None:
+                    if json.loads(row[1]) != usage:
+                        raise ValueError("receipt already settled with different actual usage")
+                    continue
+                if total is None:
+                    total, _, frozen = self.state(execute)
+                reserved = json.loads(row[0])
+                for key, used in usage.items():
+                    total[key] += used - reserved[key]
+                    frozen = frozen or used > reserved[key]
+                execute("UPDATE frugal_admissions SET actual = ? WHERE token = ?", (compact(usage), token))
+            if total is not None:
+                execute("UPDATE frugal_cycles SET total = ?, frozen = ? WHERE start = ?",
+                        (compact(total), int(frozen), self.start))
 
     def update_external(self, actual):
         """Ingest monotone absolute usage from demonstrably disjoint operations."""
