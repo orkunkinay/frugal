@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "suites": {
+    "paced-retry": {
+      "scenarios": ["bytes-limited", "money-limited", "cycle-end", "essential-fallback", "essential-blocked", "in-flight-limit", "frozen-ledger", "competing-work"],
+      "quality": "A conditional paced retry hint may change when optional jobs check again, never the ledger admission rules. It must lower the attempt count while preserving first eligible time under fixed inputs and provide no hint for essential alternatives, current concurrency caps, frozen cycles, or availability at or after rollover. Recheck after competing work."
+    }
+  }
+}
