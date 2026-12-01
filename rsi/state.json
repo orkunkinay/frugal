@@ -458,29 +458,6 @@
       "status": "accepted",
       "suite": "evidence-provenance"
     },
-    "external-event-scenarios": {
-      "baseline_commit": "8d9a3cf21afc40562a4336fe77ed1f7297438fdc",
-      "estimate": {
-        "confidence": ".5",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".8",
-        "impact_usd": 25,
-        "implementation_usd": 3,
-        "information_usd": 10,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 10,
-        "tokens": 1000
-      },
-      "evidence": "rsi/evidence/event-forecast.json",
-      "evidence_sha256": "07401e58b3be20d3f7c3e851d2e012d6ca0d5b2a322bb0d6d650f25e3a072775",
-      "experiment_elapsed_ms": "9",
-      "hypothesis": "Compare a scheduled or independently confirmed demand change as an explicitly conditioned forecast scenario while preserving the default.",
-      "protocol_anchor": "4d7a61b7d59384afcb354f7a031c81d00d43d3f6",
-      "status": "accepted",
-      "suite": "event-forecast"
-    },
     "filter-rsi-lessons-by-outcome": {
       "baseline_commit": "10733264757a6fdf5435ac7b52810968783e76c5",
       "estimate": {
@@ -547,29 +524,6 @@
       "protocol_anchor": "91f183f5393928829e7edc0891a578b1740c0fba",
       "status": "accepted",
       "suite": "legacy-baseline"
-    },
-    "freshness-vs-residency": {
-      "baseline_commit": "81449011fe940ef77c5e3af22aa362966bd8a246",
-      "estimate": {
-        "confidence": ".6",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".8",
-        "impact_usd": 50,
-        "implementation_usd": 7,
-        "information_usd": 11,
-        "risk": "medium",
-        "risk_usd": 0,
-        "seconds": 14,
-        "tokens": 1600
-      },
-      "evidence": "rsi/evidence/revision-reuse.json",
-      "evidence_sha256": "0c5648e607758114c758a31bf12a59ffe31d385c3696251e209bd5c70fdf2eeb",
-      "experiment_elapsed_ms": "14",
-      "hypothesis": "Compare revision-aware invalidation against direct reads and a bounded TTL across sparse, warm and high-churn traffic while preserving freshness and tenant isolation.",
-      "protocol_anchor": "dbf469867c0f489286896c75e09ab842f08bc750",
-      "status": "accepted",
-      "suite": "revision-reuse"
     },
     "frontier-with-uncertainty": {
       "baseline_commit": "3c1ecc32cce313635ec66d98ba3ebbb8e88b1d58",
@@ -657,29 +611,6 @@
       "protocol_anchor": "ee855939d6f160850be89e9e7dc13f9aff9246ca",
       "status": "accepted",
       "suite": "policy-demand-match"
-    },
-    "measurement-latency": {
-      "baseline_commit": "81449011fe940ef77c5e3af22aa362966bd8a246",
-      "estimate": {
-        "confidence": ".5",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".8",
-        "impact_usd": 21,
-        "implementation_usd": 3,
-        "information_usd": 8,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 9,
-        "tokens": 900
-      },
-      "evidence": "rsi/evidence/measurement-latency.json",
-      "evidence_sha256": "fa60a2e70a77ae54e02c10559c11e72cebbe3608a252fe360556f99be06510ff",
-      "experiment_elapsed_ms": "13",
-      "hypothesis": "Distinguish stale or suppressed billing feeds from true zero demand before forecasting a decline.",
-      "protocol_anchor": "dbf469867c0f489286896c75e09ab842f08bc750",
-      "status": "accepted",
-      "suite": "measurement-latency"
     },
     "meter-coupling": {
       "baseline_commit": "4a87e94976874de54f4fbfaa398b90815e884bae",
@@ -773,29 +704,6 @@
       "status": "accepted",
       "suite": "python-iteration-fanout"
     },
-    "real-meter-coverage": {
-      "baseline_commit": "66b7775a814af31d6e50dcabedcf4fd551c3e10e",
-      "estimate": {
-        "confidence": ".45",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".8",
-        "impact_usd": 42,
-        "implementation_usd": 3,
-        "information_usd": 8,
-        "risk": "medium",
-        "risk_usd": 0,
-        "seconds": 18,
-        "tokens": 1700
-      },
-      "evidence": "rsi/evidence/usage-coverage.json",
-      "evidence_sha256": "b99182a426209b449ea93173b9b4a96188872225aedc1116673c55a47ab58a70",
-      "experiment_elapsed_ms": "18",
-      "hypothesis": "Reconcile independent usage and tariff scopes for a real service when approved inputs are available; report missing cache and storage residency explicitly.",
-      "protocol_anchor": "decad8755ab4035aab36dac86119009d737f4f94",
-      "status": "accepted",
-      "suite": "usage-coverage"
-    },
     "relative-git-change-inventory": {
       "baseline_commit": "9a07f0c19886528e388ec35810ea68553d0cfef2",
       "estimate": {
@@ -885,29 +793,6 @@
       "hypothesis": "A three-day mean reacts to demand shifts with no worse error on transient and weekly workloads.",
       "status": "rejected",
       "suite": "forecast"
-    },
-    "reuse-break-even-coverage": {
-      "baseline_commit": "8d9a3cf21afc40562a4336fe77ed1f7297438fdc",
-      "estimate": {
-        "confidence": ".65",
-        "effort_usd": 4,
-        "experiment_usd": 0,
-        "generalisability": ".8",
-        "impact_usd": 46,
-        "implementation_usd": 8,
-        "information_usd": 11,
-        "risk": "medium",
-        "risk_usd": 2,
-        "seconds": 12,
-        "tokens": 1200
-      },
-      "evidence": "rsi/evidence/reuse-sweep.json",
-      "evidence_sha256": "206e9e073eb987a538495ce3bb226ab0788fd8af7cb82b9248f8d490de89b696",
-      "experiment_elapsed_ms": "14",
-      "hypothesis": "Compare a profiled reuse sweep spanning billing tier boundaries, storage residency and multiple providers, then replay a matched real workload if inputs are available.",
-      "protocol_anchor": "4d7a61b7d59384afcb354f7a031c81d00d43d3f6",
-      "status": "accepted",
-      "suite": "reuse-sweep"
     },
     "revision-aware-reuse": {
       "baseline_commit": "3fdb7f63b384d27a30e8e949be5e5e6ded93b076",
@@ -1202,29 +1087,6 @@
       "protocol_anchor": "df288e1c5295bb4bc8afcc6b87c9aa5b1e4f3dca",
       "status": "accepted",
       "suite": "weekday-validation"
-    },
-    "version-check-budget": {
-      "baseline_commit": "42d6abf8e7445dcf769c4f98049fa79c959f39ed",
-      "estimate": {
-        "confidence": ".4",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".8",
-        "impact_usd": 38,
-        "implementation_usd": 7,
-        "information_usd": 8,
-        "risk": "medium",
-        "risk_usd": 0,
-        "seconds": 14,
-        "tokens": 1600
-      },
-      "evidence": "rsi/evidence/bounded-authority.json",
-      "evidence_sha256": "054bbac205dd3d85d3e59d03916e693fc59c6d2f000e57f88fcfcc3b9e24c12a",
-      "experiment_elapsed_ms": "22",
-      "hypothesis": "Evaluate a bounded, coalesced authoritative revision lookup as a separate cost line; fail closed on stale manifests and quantify lookup break-even.",
-      "protocol_anchor": "bfa144f9381da58fd3df241d47b15d14e7f36901",
-      "status": "accepted",
-      "suite": "bounded-authority"
     },
     "weekday-aware-anomaly": {
       "estimate": {
