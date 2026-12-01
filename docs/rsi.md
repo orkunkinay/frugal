@@ -140,6 +140,8 @@ Measured policies and meter-only forecasts now use their supplied counters witho
 
 `trace` follows statically resolved imports from a route and reports one evidence chain per possible service plus reachable findings. In the mixed fixture it linked a catalog route to Postgres and Supabase while excluding the upload route's object storage. Depth and file limits worked in a cyclic graph. Runtime execution and bill attribution require separate evidence. [Evidence](../rsi/evidence/route-meter-trace.json)
 
+Four Python fixtures extended the trace to explicit relative imports. The worker reached Postgres and Supabase, while a package import reached an AI SDK. A local module sharing a provider name and an import outside the scan root produced no provider links. The scan read the same files as before. [Evidence](../rsi/evidence/python-relative-imports.json)
+
 ## Resume
 
 ```sh
@@ -180,6 +182,7 @@ python3 benchmarks/rsi_additive_windows.py --anchor 322d5d4
 python3 benchmarks/rsi_cli_startup.py --anchor 700f083
 python3 benchmarks/rsi_optional_pricebook.py --anchor 4d0ef8a
 python3 benchmarks/rsi_route_trace.py --anchor 8854949
+python3 benchmarks/rsi_python_imports.py --anchor 3fbdd6f
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -192,6 +195,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Check whether explicit Python relative imports can extend static route traces without reading additional source files.
+1. Check route traces against the two archived Ambleout revisions and see whether static signals distinguish the serving changes.
 2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
 3. Revisit a persistent repository index only when measured repeated audits justify its cost.

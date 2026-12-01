@@ -42,4 +42,4 @@ For an additive counter, set `"aggregation": "sum"` on its required meter and `"
 
 ## Trace a particular route
 
-`python3 scripts/frugal.py trace <repo> <relative-route-file>` follows import paths known to the scanner and reports one evidence chain per possible service, plus ranked findings. Use `--max-depth` and `--max-files` to bound the trace. The inventory scan remains bounded and static. Verify the actual request path, provider account, and metered usage before attributing spend.
+`python3 scripts/frugal.py trace <repo> <relative-route-file>` follows import paths known to the scanner and reports one evidence chain per possible service, plus ranked findings. Paths cover supported JavaScript imports and aliases and explicit Python relative imports. Use `--max-depth` and `--max-files` to bound the trace. Verify the actual request path, provider account, and metered usage before attributing spend.
