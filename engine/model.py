@@ -113,15 +113,38 @@ def mixed_difference(corners):
     return None if None in corners else high_high - high_low - low_high + low_low
 
 
-def paired_effects(pairs, values, evaluate, reference_quote, *, price):
+def repeated_sensitivity_points(pairs, values):
+    # Distinct changed-variable sets uniquely identify corners unless a
+    # bracket touches the baseline or repeats its two endpoints.
+    for names, spans in pairs.items():
+        for name, (low, high) in zip(names, spans):
+            baseline = values[name]
+            endpoints = (low.as_tuple(), high.as_tuple())
+            if endpoints[0] == endpoints[1] or (baseline is not None and baseline.as_tuple() in endpoints):
+                return True
+    return False
+
+
+def evaluate_point(changes, values, evaluate, reference_quote, points, *, price=True):
+    if points is None:
+        return evaluate(values | changes, reference_quote, price=price)[0]
+    key = tuple((name, change.as_tuple()) for name, change in sorted(changes.items())
+                if values[name] is None or values[name].as_tuple() != change.as_tuple())
+    if key not in points:
+        report, _ = evaluate(values | changes, reference_quote, price=price)
+        points[key] = dict(usage=report["usage"], pricing=report["pricing"])
+    return points[key]
+
+
+def paired_effects(pairs, values, evaluate, reference_quote, points, *, price):
     effects = []
     for (left, right), (span_left, span_right) in pairs.items():
-        corners = [evaluate(values | {left: a, right: b}, reference_quote, price=price)[0]
+        corners = [evaluate_point({left: a, right: b}, values, evaluate, reference_quote, points, price=price)
                    for a in span_left for b in span_right]
         usage = {key: mixed_difference([corner["usage"][key]["value"] for corner in corners])
                  for key in corners[0]["usage"]}
-        costs = [corner["pricing"].get("modeled_total") for corner in corners]
-        effects.append(dict(variables=[left, right], usage_interaction=usage, cost_interaction=mixed_difference(costs)))
+        cost = mixed_difference([corner["pricing"].get("modeled_total") for corner in corners]) if price else None
+        effects.append(dict(variables=[left, right], usage_interaction=usage, cost_interaction=cost))
     return effects
 
 
@@ -211,8 +234,13 @@ def _simulate(document, profiles, as_of, sensitivity, billing_background, *, sel
         output[name], _ = evaluate(values | {key: None if value is None else number(value)
                                              for key, value in changes.items()}, price=selected in (None, name))
     effects = []
+    pairs = None
     if sensitivity:
         shared_quote = None
+        if "interaction_pairs" in document:
+            pairs = sensitivity_pairs(document["interaction_pairs"], variables)
+        points = {(): expected} if pairs and repeated_sensitivity_points(pairs, values) else None
+        pair_variables = {name for pair in pairs for name in pair} if points is not None else ()
         for name, value in values.items():
             interval = variables[name].get("sensitivity")
             if interval is None:
@@ -223,8 +251,12 @@ def _simulate(document, profiles, as_of, sensitivity, billing_background, *, sel
             if profiles is not None and shared_quote is None:
                 # Sensitivity uses only the total. Named scenario reports retain independent quotes.
                 shared_quote = (billing_signature(reference_billable), expected["pricing"])
-            cheaper, _ = evaluate(values | {name: low}, shared_quote)
-            dearer, _ = evaluate(values | {name: high}, shared_quote)
+            if name in pair_variables:
+                cheaper = evaluate_point({name: low}, values, evaluate, shared_quote, points)
+                dearer = evaluate_point({name: high}, values, evaluate, shared_quote, points)
+            else:
+                cheaper, _ = evaluate(values | {name: low}, shared_quote)
+                dearer, _ = evaluate(values | {name: high}, shared_quote)
             a, b = (item["pricing"].get("modeled_total") for item in (cheaper, dearer))
             usage_deltas = {}
             for key in expected["usage"]:
@@ -239,8 +271,7 @@ def _simulate(document, profiles, as_of, sensitivity, billing_background, *, sel
     reported_variables = {name: {key: item[key] for key in ("value", "evidence", "source", "sensitivity")
                                  if key in item} for name, item in variables.items()}
     result = dict(version=1, scenarios=output, variables=reported_variables, sensitivity=effects)
-    if sensitivity and "interaction_pairs" in document:
-        pairs = sensitivity_pairs(document["interaction_pairs"], variables)
+    if pairs is not None:
         price = profiles is not None and expected["coverage"] == "complete" and not expected["pricing"].get("stale")
-        result["interactions"] = paired_effects(pairs, values, evaluate, shared_quote, price=price)
+        result["interactions"] = paired_effects(pairs, values, evaluate, shared_quote, points, price=price)
     return result

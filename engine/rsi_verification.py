@@ -17,6 +17,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "reuse-paired-evaluation-points": ("rsi/reused-paired-points-protocol-v1.json",
+                                       "benchmarks/rsi_reused_pair_points.py"),
     "paired-sensitivity-interactions": ("rsi/paired-sensitivity-protocol-v1.json",
                                         "benchmarks/rsi_paired_sensitivity.py"),
     "batch-in-flight-counts": ("rsi/batch-in-flight-protocol-v1.json", "benchmarks/rsi_in_flight_counts.py"),
@@ -302,6 +304,11 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                          and number(row["quotes"]) <= number(reference[key]["quotes"]) + (
                              0 if key in contract["no_extra_quotes"] else
                              4 * (row["interaction"] or {}).get("pairs", 0))
+                         for key, row in rows.items())
+        elif suite == "reuse-paired-evaluation-points":
+            passed = all(row["digest"] == reference[key]["digest"] and row["independent"] is True
+                         and number(row["evaluations"]) <= number(contract["evaluation_limits"][key])
+                         and number(row["quotes"]) <= number(reference[key]["quotes"])
                          for key, row in rows.items())
         elif suite == "shared-static-route-traces":
             passed = all([row["source_reads"], row["edge_walks"]] == contract["effort"][key]
