@@ -958,6 +958,24 @@
       "status": "accepted",
       "suite": "sensitivity-quote-effort"
     },
+    "reuse-static-scan-for-route-batch": {
+      "estimate": {
+        "confidence": ".94",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".95",
+        "impact_usd": 39,
+        "implementation_usd": 7,
+        "information_usd": 10,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 30,
+        "tokens": 3400
+      },
+      "hypothesis": "Trace several selected routes from one bounded repository scan and one graph index. Compare with single-route reports and measure repeated file reads and edge walks on representative fixtures.",
+      "status": "queued",
+      "suite": null
+    },
     "revision-aware-reuse": {
       "baseline_commit": "3fdb7f63b384d27a30e8e949be5e5e6ded93b076",
       "estimate": {
