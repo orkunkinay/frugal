@@ -643,7 +643,7 @@
     "vercel-reconcile-top-routes": {
       "conditions": "Route and total queries need the same project, account, environment, window and filters. Replace raw paths with local integer aliases. These are Observability counters and can differ from actual invoices.",
       "evidence": "rsi/evidence/vercel-group-attribution.json",
-      "lesson": "When ranked routes sum to 0.8 GB of an independent 1 GB reading, leave 0.2 GB unattributed. Compare native units before display rounding and withhold shares for scope mismatches or overlapping groups.",
+      "lesson": "When ranked routes sum to 0.8 GB of an independent 1 GB reading, leave 0.2 GB unattributed. Compare native units before display rounding and withhold shares for scope mismatches or overlapping groups. Replaying Ambleout's documented route observations left 23,077 invocations and 1.251 GB outside the three listed routes.",
       "status": "validated",
       "tags": [
         "vercel",

@@ -47,6 +47,7 @@
       "suite": "ambleout-demand"
     },
     "ambleout-reconcile-documented-routes": {
+      "baseline_commit": "c86e3535cdeb013f80eccdf8cd1044d1d9ef76dc",
       "estimate": {
         "confidence": ".94",
         "effort_usd": 1,
@@ -60,9 +61,13 @@
         "seconds": 28,
         "tokens": 3300
       },
+      "evidence": "rsi/evidence/ambleout-archived-routes.json",
+      "evidence_sha256": "5e2eb80abb3ae23c2059a8b207da984748167cb89737b0181950fb65c4c99270",
+      "experiment_elapsed_ms": "14",
       "hypothesis": "Apply the grouped attribution engine to Ambleout's documented route counts and archived independent totals. Quantify the observed remainder and verify that a different allowance window cannot be presented as a complete bill.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "ff03f69ff91241660bebb63354760e4331071b81",
+      "status": "accepted",
+      "suite": "ambleout-archived-routes"
     },
     "ambleout-route-graph-validation": {
       "baseline_commit": "69e6637caa1379d22bb7334b59af5110f34f08c1",
@@ -545,6 +550,24 @@
       "protocol_anchor": "56127b29c5fda883bc2c5cb83d72f83c803cc3df",
       "status": "accepted",
       "suite": "evidence-provenance"
+    },
+    "exact-policy-ratio-boundaries": {
+      "estimate": {
+        "confidence": ".92",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".91",
+        "impact_usd": 35,
+        "implementation_usd": 8,
+        "information_usd": 10,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 29,
+        "tokens": 3300
+      },
+      "hypothesis": "Check exact financial policy decisions where divided per-operation use or growth rounds onto a limit. Preserve ordinary report formatting, missing evidence, and the bounds of approved exceptions.",
+      "status": "queued",
+      "suite": null
     },
     "exact-rank-tail-bound": {
       "baseline_commit": "dd05133d7584d0e7fd8399046ff904de5e0965bd",

@@ -1,0 +1,104 @@
+{
+  "candidate_base": "34e5840e18e3df97027d375c797ba4435c3782a2",
+  "candidate_dirty": false,
+  "elapsed_ms": 14,
+  "passed": true,
+  "protocol_anchor": "ff03f69ff91241660bebb63354760e4331071b81",
+  "protocol_digest": "6043a9b10f9ac9ab40d3a74365f9dde2b64b955b9dae80479bc4f064205fe7ff",
+  "rows": {
+    "invocations": {
+      "admits_billing": false,
+      "coverage": "partial",
+      "kind": "observability",
+      "quantities": [
+        586959,
+        563882,
+        23077
+      ],
+      "shares": [
+        "0.406683",
+        "0.337972",
+        "0.216029"
+      ],
+      "status": "partial-attribution"
+    },
+    "one-route-omitted": {
+      "admits_billing": false,
+      "coverage": "partial",
+      "kind": "observability",
+      "quantities": [
+        19558086731,
+        13524290960,
+        6033795771
+      ],
+      "shares": [
+        "0.456776",
+        "0.234717"
+      ],
+      "status": "partial-attribution"
+    },
+    "outbound-transfer": {
+      "admits_billing": false,
+      "coverage": "partial",
+      "kind": "observability",
+      "quantities": [
+        19558086731,
+        18307315571,
+        1250771160
+      ],
+      "shares": [
+        "0.456776",
+        "0.244555",
+        "0.234717"
+      ],
+      "status": "partial-attribution"
+    },
+    "overlap": {
+      "admits_billing": false,
+      "coverage": "partial",
+      "kind": "observability",
+      "quantities": [
+        586959,
+        1150841,
+        null
+      ],
+      "shares": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "status": "inconsistent"
+    },
+    "without-independent-total": {
+      "admits_billing": false,
+      "coverage": "partial",
+      "kind": "observability",
+      "quantities": [
+        null,
+        18307315571,
+        null
+      ],
+      "shares": [
+        null,
+        null,
+        null
+      ],
+      "status": "unknown-total"
+    },
+    "wrong-window": {
+      "admits_billing": false,
+      "coverage": "partial",
+      "kind": "observability",
+      "quantities": [
+        null,
+        null,
+        null
+      ],
+      "shares": [],
+      "status": "scope-mismatch"
+    }
+  },
+  "suite": "ambleout-archived-routes",
+  "version": 1
+}
