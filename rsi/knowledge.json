@@ -565,6 +565,17 @@
         "quality"
       ]
     },
+    "weekday-forecast-after-holdout": {
+      "conditions": "Opt in only when weekly usage is plausible. A held-out week qualifies the method for a separate scenario, and a future schedule change can reverse the benefit.",
+      "evidence": "rsi/evidence/weekday-validation.json",
+      "lesson": "Weekly fixtures improved from 180 MB error to zero. When the pattern disappeared after cutoff, forecast error rose from zero to 180 MB. The ordinary forecast stayed identical.",
+      "status": "validated",
+      "tags": [
+        "forecast",
+        "traffic",
+        "measurement"
+      ]
+    },
     "workload-counter-matching": {
       "conditions": "Pick counters that represent the same demand, such as sessions or successful operations. Match is exact and checks only declared counters, so use matched test seeds, traffic mix, window, and cache state too.",
       "evidence": "rsi/evidence/policy-demand-match.json",

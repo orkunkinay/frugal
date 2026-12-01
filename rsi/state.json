@@ -886,6 +886,24 @@
       "status": "accepted",
       "suite": "route-meter-trace"
     },
+    "scan-driven-lesson-selection": {
+      "estimate": {
+        "confidence": ".76",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".86",
+        "impact_usd": 23,
+        "implementation_usd": 5,
+        "information_usd": 8,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 16,
+        "tokens": 1650
+      },
+      "hypothesis": "Use known provider and problem signals from an existing scan or trace to select a small, relevant memory handoff without rereading project source.",
+      "status": "queued",
+      "suite": null
+    },
     "serialize-local-decisions": {
       "baseline_commit": "f6435ab5bafa5145ae14a207a377fcc601d0de88",
       "estimate": {
@@ -1089,6 +1107,7 @@
       "suite": "unpriced-paths"
     },
     "validated-weekday-forecast": {
+      "baseline_commit": "1f03baacb6b8f06cc61b4cb2e307cfb7f42d6797",
       "estimate": {
         "confidence": ".58",
         "effort_usd": 1,
@@ -1102,9 +1121,13 @@
         "seconds": 26,
         "tokens": 2800
       },
+      "evidence": "rsi/evidence/weekday-validation.json",
+      "evidence_sha256": "816519c19aeeb62cc218c97778d35a44c61ab801ce2990728aa8696929538625",
+      "experiment_elapsed_ms": "14",
       "hypothesis": "Use an optional weekday projection only when a held-out week improves recent resource predictions, leaving the ordinary forecast alone and withholding the option for sparse or reverting traffic.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "df288e1c5295bb4bc8afcc6b87c9aa5b1e4f3dca",
+      "status": "accepted",
+      "suite": "weekday-validation"
     },
     "version-check-budget": {
       "baseline_commit": "42d6abf8e7445dcf769c4f98049fa79c959f39ed",

@@ -1,0 +1,128 @@
+{
+  "candidate_base": "90e7474b76ad111a284d3cee3dae09505ee7812f",
+  "candidate_dirty": false,
+  "elapsed_ms": 14,
+  "passed": true,
+  "protocol_anchor": "df288e1c5295bb4bc8afcc6b87c9aa5b1e4f3dca",
+  "protocol_digest": "1a72aa136d0edd56ad854126005693729cd2e7055f815c7197efe6b8b6227014",
+  "rows": {
+    "flat": {
+      "actual": 70,
+      "default_error": "0.000000000000000000",
+      "expected_error": null,
+      "expected_status": "not-improved",
+      "holdout": {
+        "days": 7,
+        "ordinary_error": "0",
+        "weekday_error": "0"
+      },
+      "observed_error": null,
+      "passes": true,
+      "same_default": true,
+      "status": "not-improved"
+    },
+    "future-change": {
+      "actual": 70,
+      "default_error": "0.000000000000000000",
+      "expected_error": 180,
+      "expected_status": "qualified",
+      "holdout": {
+        "days": 7,
+        "ordinary_error": "180",
+        "weekday_error": "0"
+      },
+      "observed_error": "180",
+      "passes": true,
+      "same_default": true,
+      "status": "qualified"
+    },
+    "partial-week": {
+      "actual": 220,
+      "default_error": "180.000000000000000000",
+      "expected_error": 0,
+      "expected_status": "qualified",
+      "holdout": {
+        "days": 7,
+        "ordinary_error": "180",
+        "weekday_error": "0"
+      },
+      "observed_error": "0",
+      "passes": true,
+      "same_default": true,
+      "status": "qualified"
+    },
+    "provisional-day": {
+      "actual": 250,
+      "default_error": "180.000000000000000000",
+      "expected_error": 0,
+      "expected_status": "qualified",
+      "holdout": {
+        "days": 7,
+        "ordinary_error": "180",
+        "weekday_error": "0"
+      },
+      "observed_error": "0",
+      "passes": true,
+      "same_default": true,
+      "status": "qualified"
+    },
+    "recent-gap": {
+      "actual": 250,
+      "default_error": "180.000000000000000000",
+      "expected_error": null,
+      "expected_status": "insufficient-history",
+      "holdout": null,
+      "observed_error": null,
+      "passes": true,
+      "same_default": true,
+      "status": "insufficient-history"
+    },
+    "reverted-pattern": {
+      "actual": 70,
+      "default_error": "0.000000000000000000",
+      "expected_error": null,
+      "expected_status": "not-improved",
+      "holdout": {
+        "days": 7,
+        "ordinary_error": "0",
+        "weekday_error": "180"
+      },
+      "observed_error": null,
+      "passes": true,
+      "same_default": true,
+      "status": "not-improved"
+    },
+    "single-spike": {
+      "actual": 70,
+      "default_error": "0.000000000000000000",
+      "expected_error": null,
+      "expected_status": "not-improved",
+      "holdout": {
+        "days": 7,
+        "ordinary_error": "200",
+        "weekday_error": "200"
+      },
+      "observed_error": null,
+      "passes": true,
+      "same_default": true,
+      "status": "not-improved"
+    },
+    "weekly-stable": {
+      "actual": 250,
+      "default_error": "180.000000000000000000",
+      "expected_error": 0,
+      "expected_status": "qualified",
+      "holdout": {
+        "days": 7,
+        "ordinary_error": "180",
+        "weekday_error": "0"
+      },
+      "observed_error": "0",
+      "passes": true,
+      "same_default": true,
+      "status": "qualified"
+    }
+  },
+  "suite": "weekday-validation",
+  "version": 1
+}
