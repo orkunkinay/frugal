@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "knowledge": "cda17069e627893b0115914e71a5a519582b0430",
+  "suites": {
+    "memory-outcomes": {
+      "scenarios": ["failed-retries", "failed-forecasts", "conditional-crawlers", "no-matching-failure", "default-selection"],
+      "quality": "Return only requested outcomes, prioritise relevant historical failures in bounded results, and keep the default selection byte-for-byte unchanged."
+    }
+  }
+}
