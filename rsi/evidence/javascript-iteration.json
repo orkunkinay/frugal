@@ -1,0 +1,150 @@
+{
+  "candidate_base": "9e9d5f3ee04cd40fa5b05d2e5ddb58c495048f53",
+  "candidate_dirty": false,
+  "elapsed_ms": 41,
+  "passed": true,
+  "protocol_anchor": "c36574d10f8054fedcc97e62bc3e2954342b2715",
+  "protocol_digest": "af7fa20848be32e03ad06db14eea4dc4d1290b11e194bae657e15f6821d9c890",
+  "rows": {
+    "arrow-expression": {
+      "calls": [
+        2,
+        5
+      ],
+      "lines": [
+        1
+      ],
+      "repeated": true
+    },
+    "async-block": {
+      "calls": [
+        2,
+        5
+      ],
+      "lines": [
+        1
+      ],
+      "repeated": true
+    },
+    "callback-construction": {
+      "calls": [
+        1,
+        1
+      ],
+      "lines": [],
+      "repeated": false
+    },
+    "destructured-arrow": {
+      "calls": [
+        2,
+        5
+      ],
+      "lines": [
+        1
+      ],
+      "repeated": true
+    },
+    "follow-up-once": {
+      "calls": [
+        1,
+        1
+      ],
+      "lines": [],
+      "repeated": false
+    },
+    "for-await": {
+      "calls": [
+        2,
+        5
+      ],
+      "lines": [
+        1
+      ],
+      "repeated": true
+    },
+    "function-expression": {
+      "calls": [
+        2,
+        5
+      ],
+      "lines": [
+        1
+      ],
+      "repeated": true
+    },
+    "input-once": {
+      "calls": [
+        1,
+        1
+      ],
+      "lines": [],
+      "repeated": false
+    },
+    "map-context-once": {
+      "calls": [
+        1,
+        1
+      ],
+      "lines": [],
+      "repeated": false
+    },
+    "multiline-for": {
+      "calls": [
+        2,
+        5
+      ],
+      "lines": [
+        1
+      ],
+      "repeated": true
+    },
+    "named-callback-once": {
+      "calls": [
+        1,
+        1
+      ],
+      "lines": [],
+      "repeated": false
+    },
+    "nested-deferred": {
+      "calls": [
+        0,
+        0
+      ],
+      "lines": [
+        1
+      ],
+      "repeated": false
+    },
+    "nested-guard": {
+      "calls": [
+        2,
+        5
+      ],
+      "lines": [
+        1
+      ],
+      "repeated": true
+    },
+    "ordinary-for": {
+      "calls": [
+        2,
+        5
+      ],
+      "lines": [
+        1
+      ],
+      "repeated": true
+    },
+    "source-text": {
+      "calls": [
+        0,
+        0
+      ],
+      "lines": [],
+      "repeated": false
+    }
+  },
+  "suite": "javascript-iteration",
+  "version": 1
+}

@@ -273,6 +273,18 @@
         "overhead"
       ]
     },
+    "javascript-repeated-query-scope": {
+      "conditions": "A bounded lexical scan recognizes braced for loops and inline map or forEach callbacks. It cannot determine whether a nested deferred closure executes.",
+      "evidence": "rsi/evidence/javascript-iteration.json",
+      "lesson": "Counted JavaScript replays found all eight repeated-query cases instead of three. False positives fell from five to one. A query in an uncalled closure is still flagged.",
+      "status": "validated",
+      "tags": [
+        "analysis",
+        "database",
+        "request-amplification",
+        "javascript"
+      ]
+    },
     "last-known-meter-reading": {
       "conditions": "When a meter is missing at the complete cutoff, use its historical reading to investigate reporting delays. Do not carry it into billing calculations.",
       "evidence": "rsi/evidence/stale-meter-observation.json",

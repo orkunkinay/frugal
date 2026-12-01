@@ -184,6 +184,24 @@
       "status": "accepted",
       "suite": "brief-graph-effort"
     },
+    "cache-capacity-replay": {
+      "estimate": {
+        "confidence": ".92",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".83",
+        "impact_usd": 38,
+        "implementation_usd": 8,
+        "information_usd": 10,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 28,
+        "tokens": 3000
+      },
+      "hypothesis": "Predict origin reads and bytes from ordered opaque-key traces at a few bounded LRU capacities. Compare with the existing warm hit-rate formula and count exact outcomes under cold and reordered traffic.",
+      "status": "queued",
+      "suite": null
+    },
     "checkpoint-lifecycle-controls": {
       "baseline_commit": "63d6a0a4b563a037d26121498bb74cb58a5d2229",
       "estimate": {
@@ -572,6 +590,7 @@
       "suite": "interval-frontier"
     },
     "javascript-iteration-scope": {
+      "baseline_commit": "2be6dfbe0c5e4a451793d5d74ee2c95a961a41ac",
       "estimate": {
         "confidence": ".86",
         "effort_usd": 1,
@@ -585,9 +604,13 @@
         "seconds": 25,
         "tokens": 2900
       },
+      "evidence": "rsi/evidence/javascript-iteration.json",
+      "evidence_sha256": "94bbfa497a8e622b90dd28503c9d9996c809129781e9fbe8ee88f843335519bf",
+      "experiment_elapsed_ms": "41",
       "hypothesis": "Bound JavaScript query findings to the repeated body and test nested guards, one-time setup, and callback boundaries against actual local call counts.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "c36574d10f8054fedcc97e62bc3e2954342b2715",
+      "status": "accepted",
+      "suite": "javascript-iteration"
     },
     "lean-cli-cold-start": {
       "baseline_commit": "9cfbbcb4a3305b695232c3ba4427c60e89e00921",
