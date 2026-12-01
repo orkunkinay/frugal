@@ -1,0 +1,82 @@
+{
+  "candidate_base": "ffdfdf736861040501b6530ab265d2ff2479f1b9",
+  "candidate_dirty": false,
+  "elapsed_ms": 1534,
+  "passed": null,
+  "protocol_anchor": "ffdfdf736861040501b6530ab265d2ff2479f1b9",
+  "protocol_digest": "e07d4b45a8fa80312c468304f6fc4b08291dd0ccff3db457a4371717a7f0ecf6",
+  "rows": {
+    "deep-audit": {
+      "code": 0,
+      "main_bytes": 49347,
+      "median_us": 77022.0,
+      "output_sha256": "9f9a3819eb8a8f3cd7cdae9cf0d65390d63db8b85c2f8da6c7e0ee26051414b4",
+      "samples_us": [
+        159006.4,
+        77022.0,
+        80196.7,
+        76193.4,
+        73725.3
+      ],
+      "verifier_loaded": false
+    },
+    "help": {
+      "code": 0,
+      "main_bytes": 49347,
+      "median_us": 44721.2,
+      "output_sha256": "72bae4d0c42be54745a76b426dc93924994f1a7975cc8f228b97ae2c79ebe01a",
+      "samples_us": [
+        92933.4,
+        44721.2,
+        44251.2,
+        43818.2,
+        47974.7
+      ],
+      "verifier_loaded": false
+    },
+    "plan": {
+      "code": 0,
+      "main_bytes": 49347,
+      "median_us": 46821.5,
+      "output_sha256": "91cab5cdd17e8ca2d071a6db8814a340009486b978f64df4b7d1f5f75ae03c33",
+      "samples_us": [
+        46821.5,
+        45036.6,
+        44786.2,
+        53643.3,
+        96636.8
+      ],
+      "verifier_loaded": false
+    },
+    "quick-audit": {
+      "code": 0,
+      "main_bytes": 49347,
+      "median_us": 44573.5,
+      "output_sha256": "9f9a3819eb8a8f3cd7cdae9cf0d65390d63db8b85c2f8da6c7e0ee26051414b4",
+      "samples_us": [
+        85112.5,
+        44573.5,
+        44245.2,
+        44404.1,
+        46183.5
+      ],
+      "verifier_loaded": false
+    },
+    "summary": {
+      "code": 0,
+      "main_bytes": 49347,
+      "median_us": 45975.9,
+      "output_sha256": "137150c34d2ef102df7c13f9a05599d19141460f7ce40b3e5dbaf9ef48784747",
+      "samples_us": [
+        48535.8,
+        45975.9,
+        46257.5,
+        44322.4,
+        43812.6
+      ],
+      "verifier_loaded": false
+    }
+  },
+  "suite": "lazy-rsi-verification",
+  "version": 1
+}
