@@ -115,6 +115,24 @@
       "status": "accepted",
       "suite": "batch-evidence-inputs"
     },
+    "bounded-history-archival": {
+      "estimate": {
+        "confidence": ".86",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".84",
+        "impact_usd": 24,
+        "implementation_usd": 5,
+        "information_usd": 8,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 24,
+        "tokens": 2450
+      },
+      "hypothesis": "Archive selected committed decisions or lessons into reachable Git history using reversible, verified local operations before the active state exceeds its bounds.",
+      "status": "queued",
+      "suite": null
+    },
     "bounded-sqlite-replay-hints": {
       "baseline_commit": "a900d3ab4d32d98db5645c756cb637c3fabf722f",
       "estimate": {
@@ -275,6 +293,7 @@
       "suite": "deep-log-audit"
     },
     "diff-entrypoint-impact": {
+      "baseline_commit": "1d0458498b5f4971e5613afc231d637ebada7c2d",
       "estimate": {
         "confidence": ".74",
         "effort_usd": 1,
@@ -288,9 +307,13 @@
         "seconds": 23,
         "tokens": 2400
       },
+      "evidence": "rsi/evidence/diff-entrypoint-impact.json",
+      "evidence_sha256": "3f899403d236a769c86d5f0e41fd6c770e634f835de79cb3ff8281a5e23574f5",
+      "experiment_elapsed_ms": "416",
       "hypothesis": "Map changed helpers to known entrypoints with a bounded reverse import traversal, surfacing direct changes, indirect evidence, and missing graph coverage.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "2fe13d401e8e7218e633394865ebb44d3137711e",
+      "status": "accepted",
+      "suite": "diff-entrypoint-impact"
     },
     "directional-coverage-scan": {
       "baseline_commit": "e5f3a37bc51803ddea0ceca8a6f5c4e2db34a750",

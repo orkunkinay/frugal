@@ -402,6 +402,18 @@
         "simulation"
       ]
     },
+    "reverse-diff-entrypoint-trace": {
+      "conditions": "Use the graph to prioritize which entrypoints to test. Changing or deleting files can leave unmapped source, and import links do not prove invocation paths.",
+      "evidence": "rsi/evidence/diff-entrypoint-impact.json",
+      "lesson": "Seven fixtures linked direct changes, a shared cyclic TypeScript helper and a Python library to their expected entrypoints without extra source reads. Deleted source was surfaced as unmapped.",
+      "status": "validated",
+      "tags": [
+        "analysis",
+        "git",
+        "architecture",
+        "regression"
+      ]
+    },
     "revision-lookup-penalty": {
       "conditions": "Include lookup cost and authority freshness. Direct reads remain a strong baseline for cold or high-churn demand. This prototype is not production cache infrastructure.",
       "evidence": "rsi/evidence/revision-reuse.json",
