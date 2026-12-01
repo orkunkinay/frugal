@@ -178,6 +178,10 @@ The reverse trace linked changed TypeScript helpers and Python modules to the re
 
 The checkpoint follow-up closed temporary handles before replacement, preserved the old file when replacement failed, and rejected archives outside the checkout before creating a lock. It also rejected a committed malformed report even when its bytes matched the stored checksum. File-sharing failure was simulated locally. [Evidence](../rsi/evidence/checkpoint-lifecycle.json) · [Python temporary file behavior](https://docs.python.org/3.11/library/tempfile.html)
 
+## Comparing architecture ranges
+
+The interval frontier retained overlapping and touching options and ranked an option only when its supplied bounds demonstrated dominance. A budget range crossing the limit remained uncertain. Numeric examples kept their original results. The method compares worst and best bounds directly and assumes no probability distribution. [Evidence](../rsi/evidence/interval-frontier.json) · [Robust multiobjective approaches](https://arxiv.org/abs/1308.4616)
+
 ## Resume
 
 ```sh
@@ -230,6 +234,7 @@ python3 benchmarks/rsi_shared_allowance.py --anchor ac34783
 python3 benchmarks/rsi_diff_impact.py --anchor 2fe13d4
 python3 benchmarks/rsi_archive.py --anchor eba1f3e
 python3 benchmarks/rsi_checkpoint.py --anchor 76063fe
+python3 benchmarks/rsi_interval_frontier.py --anchor a87e795
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -242,6 +247,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Check whether interval-valued comparisons preserve valid trade-offs when budgets, latency, or reliability overlap.
+1. Test whether pairing the same demand scenarios can resolve overlaps without hiding stressed constraints.
 2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
 3. Revisit a persistent repository index only when measured repeated audits justify its cost.

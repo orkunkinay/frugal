@@ -43,6 +43,8 @@ Supply `limits` by metric for days to exhaustion and remaining usage. For a mode
 Measure total system effects at constant workload and product requirements. Use `frontier` with [an alternatives file](../examples/frontier.json) to apply hard constraints first and list all nondominated remaining choices. Include migration cost, ongoing ops and freshness alongside spend and latency. Evaluate static serving, client filtering, precomputed publication, bounded cache, event-driven refresh, and rate-aware background scheduling when applicable. Check correctness, access control, accessibility, SEO, cold cache behavior and outage recovery before adopting a design.
 
 
+Use `"mode": "intervals"` with `frontier` when values are uncertain. Each metric accepts a number or `{ "low": x, "high": y }`. An alternative enters `feasible` only if the full range meets each constraint. `uncertain` identifies missing or straddled limits that need more evidence. One option dominates another only if its worst bound is no worse than the other's best bound on every objective, with a strict improvement on at least one. Ranges alone cannot show how alternatives respond to the same change in demand.
+
 ## Compare projected workloads at matched demand
 
 ```sh
