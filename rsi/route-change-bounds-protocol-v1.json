@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "suites": {
+    "route-change-bounds": {
+      "scenarios": ["shift", "null-group", "no-total", "straddles-zero", "explicit-zero", "native-cpu", "overlap", "unequal-duration", "inconsistent", "internal-mismatch", "different-project", "different-meter"],
+      "expected": {
+        "shift": ["comparable", ["bytes", 50], [[1, -700, -650, "decreased"], [2, 200, 200, "increased"], [3, 500, 600, "increased"]], []],
+        "null-group": ["comparable", ["bytes", 50], [[1, -700, -650, "decreased"], [2, 200, 200, "increased"], [3, 500, 600, "increased"]], []],
+        "no-total": ["comparable", ["bytes", null], [[1, -700, null, "unknown"], [2, 200, 200, "increased"], [3, 500, 600, "increased"]], []],
+        "straddles-zero": ["comparable", ["bytes", -750], [[1, -700, -450, "decreased"], [2, 0, 0, "unchanged"], [3, -300, 100, "unknown"]], []],
+        "explicit-zero": ["comparable", ["bytes", 0], [[1, 0, 0, "unchanged"], [2, 0, 0, "unchanged"]], []],
+        "native-cpu": ["comparable", ["ms", 1], [[1, 1, 1, "increased"]], []],
+        "overlap": ["incomparable", ["bytes", null], [], ["overlapping-or-reversed-windows"]],
+        "unequal-duration": ["incomparable", ["bytes", null], [], ["different-duration"]],
+        "inconsistent": ["incomparable", ["bytes", null], [], ["candidate-inconsistent"]],
+        "internal-mismatch": ["incomparable", ["bytes", null], [], ["candidate-scope-mismatch"]],
+        "different-project": ["incomparable", ["bytes", null], [], ["different-project"]],
+        "different-meter": ["incomparable", [null, null], [], ["different-meter"]]
+      },
+      "quality": "Compute independent per-route bounds from unmatched observed remainder, retain genuinely unknown upper endpoints, and claim direction only when bounds establish it. Preserve exact arithmetic in native units, compare only matching nonoverlapping equal-duration observations, and never promote to invoice evidence."
+    }
+  }
+}
