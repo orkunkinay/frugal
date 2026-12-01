@@ -1,0 +1,189 @@
+{
+  "candidate_base": "6c6cb4e99154921f03bf8b03d22e30e5b2552f19",
+  "candidate_dirty": false,
+  "elapsed_ms": 19,
+  "passed": null,
+  "protocol_anchor": "6c6cb4e99154921f03bf8b03d22e30e5b2552f19",
+  "protocol_digest": "7f8ae210ac6053427e94c8398d96d0bf2fe749de798448a57b8361e1897266be",
+  "rows": {
+    "conflicting-durations": {
+      "expected": {
+        "conflicting_durations": 1,
+        "counts": {
+          "accepted": 1,
+          "inconclusive": 0,
+          "queued": 0,
+          "rejected": 1
+        },
+        "missing_elapsed": 1,
+        "recorded_elapsed_ms": null,
+        "recorded_runs": 0,
+        "reused_decisions": 1,
+        "version": 1
+      },
+      "observed": {
+        "counts": {
+          "accepted": 1,
+          "inconclusive": 0,
+          "queued": 0,
+          "rejected": 1
+        },
+        "missing_elapsed": 0,
+        "recorded_elapsed_ms": "21",
+        "recorded_runs": 2,
+        "version": 1
+      }
+    },
+    "distinct-artifacts": {
+      "expected": {
+        "counts": {
+          "accepted": 1,
+          "inconclusive": 0,
+          "queued": 0,
+          "rejected": 1
+        },
+        "missing_elapsed": 0,
+        "recorded_elapsed_ms": "20",
+        "recorded_runs": 2,
+        "version": 1
+      },
+      "observed": {
+        "counts": {
+          "accepted": 1,
+          "inconclusive": 0,
+          "queued": 0,
+          "rejected": 1
+        },
+        "missing_elapsed": 0,
+        "recorded_elapsed_ms": "20",
+        "recorded_runs": 2,
+        "version": 1
+      }
+    },
+    "edited-duration": {
+      "expected": {
+        "checked": 1,
+        "issues": {
+          "saved": "decision-mismatch"
+        },
+        "pass_": false,
+        "version": 1
+      },
+      "observed": {
+        "checked": 1,
+        "issues": {},
+        "pass_": true,
+        "version": 1
+      }
+    },
+    "legacy-no-hash": {
+      "expected": {
+        "counts": {
+          "accepted": 1,
+          "inconclusive": 0,
+          "queued": 0,
+          "rejected": 1
+        },
+        "missing_elapsed": 0,
+        "recorded_elapsed_ms": "20",
+        "recorded_runs": 2,
+        "version": 1
+      },
+      "observed": {
+        "counts": {
+          "accepted": 1,
+          "inconclusive": 0,
+          "queued": 0,
+          "rejected": 1
+        },
+        "missing_elapsed": 0,
+        "recorded_elapsed_ms": "20",
+        "recorded_runs": 2,
+        "version": 1
+      }
+    },
+    "missing-duplicate-time": {
+      "expected": {
+        "counts": {
+          "accepted": 1,
+          "inconclusive": 0,
+          "queued": 0,
+          "rejected": 1
+        },
+        "missing_elapsed": 0,
+        "recorded_elapsed_ms": "10",
+        "recorded_runs": 1,
+        "reused_decisions": 1,
+        "version": 1
+      },
+      "observed": {
+        "counts": {
+          "accepted": 1,
+          "inconclusive": 0,
+          "queued": 0,
+          "rejected": 1
+        },
+        "missing_elapsed": 1,
+        "recorded_elapsed_ms": "10",
+        "recorded_runs": 1,
+        "version": 1
+      }
+    },
+    "same-artifact": {
+      "expected": {
+        "counts": {
+          "accepted": 1,
+          "inconclusive": 0,
+          "queued": 0,
+          "rejected": 1
+        },
+        "missing_elapsed": 0,
+        "recorded_elapsed_ms": "10",
+        "recorded_runs": 1,
+        "reused_decisions": 1,
+        "version": 1
+      },
+      "observed": {
+        "counts": {
+          "accepted": 1,
+          "inconclusive": 0,
+          "queued": 0,
+          "rejected": 1
+        },
+        "missing_elapsed": 0,
+        "recorded_elapsed_ms": "20",
+        "recorded_runs": 2,
+        "version": 1
+      }
+    },
+    "zero-duration": {
+      "expected": {
+        "counts": {
+          "accepted": 1,
+          "inconclusive": 0,
+          "queued": 0,
+          "rejected": 1
+        },
+        "missing_elapsed": 0,
+        "recorded_elapsed_ms": "0",
+        "recorded_runs": 1,
+        "reused_decisions": 1,
+        "version": 1
+      },
+      "observed": {
+        "counts": {
+          "accepted": 1,
+          "inconclusive": 0,
+          "queued": 0,
+          "rejected": 1
+        },
+        "missing_elapsed": 0,
+        "recorded_elapsed_ms": "0",
+        "recorded_runs": 2,
+        "version": 1
+      }
+    }
+  },
+  "suite": "reused-evidence-time",
+  "version": 1
+}
