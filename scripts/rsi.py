@@ -185,7 +185,9 @@ def verdict(state, evidence, entry=None):
         raise ValueError("report uses a different protocol anchor")
     verify_revision(anchor, entry.get("baseline_commit"), evidence.get("candidate_base"))
     suite = evidence["suite"]
-    if suite == "focused-coverage":
+    if suite == "policy-demand-match":
+        protocol_path, runner = "rsi/policy-demand-protocol-v1.json", "benchmarks/rsi_policy_demand.py"
+    elif suite == "focused-coverage":
         protocol_path, runner = "rsi/focused-coverage-protocol-v1.json", "benchmarks/rsi_focus_coverage.py"
     elif suite == "evidence-provenance":
         protocol_path, runner = "rsi/provenance-protocol-v1.json", "benchmarks/rsi_provenance.py"
@@ -243,7 +245,7 @@ def verdict(state, evidence, entry=None):
         errors = [(number(row["baseline_error"]), number(row["candidate_error"])) for row in rows.values()]
         passed = all(after <= before for before, after in errors) and any(
             after < before for before, after in errors)
-    elif suite in {"meter-coupling", "event-forecast", "reuse-sweep", "revision-reuse", "measurement-latency", "usage-coverage", "bounded-authority", "bounded-planning", "concurrent-revision", "sweep-effort", "evidence-provenance", "focused-coverage"}:
+    elif suite in {"meter-coupling", "event-forecast", "reuse-sweep", "revision-reuse", "measurement-latency", "usage-coverage", "bounded-authority", "bounded-planning", "concurrent-revision", "sweep-effort", "evidence-provenance", "focused-coverage", "policy-demand-match"}:
         baseline = commit_hash(entry["baseline_commit"])
         reference = json.loads(git("show", f"{baseline}:rsi/evidence/{suite}-baseline.json"))["rows"]
 
@@ -284,6 +286,12 @@ def verdict(state, evidence, entry=None):
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
                          for key, row in rows.items())
+        elif suite == "policy-demand-match":
+            passed = True
+            for key, row in rows.items():
+                observed, expected = dict(row["observed"]), reference[key]["expected"]
+                observed["result"] = decimal_or_none(observed["result"])
+                passed &= observed == expected
         elif suite == "focused-coverage":
             passed = True
             for key, row in rows.items():

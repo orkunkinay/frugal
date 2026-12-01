@@ -5,6 +5,8 @@ from decimal import localcontext
 
 from .data import ZERO, calendar_date, identifier, number, versioned
 
+REGRESSION_OPERATORS = {"max_growth_percent", "max_increase"}
+
 
 def value_of(sample, key, unit):
     if key == "cost":
@@ -27,6 +29,20 @@ def read_metric(sample, rule):
     per = rule["per"]
     count = value_of(sample, per["metric"], per["unit"])
     return value / count if count else None
+
+
+def match_workload(metrics, candidate, baseline):
+    if not isinstance(metrics, dict) or not 1 <= len(metrics) <= 16:
+        raise ValueError("match requires 1–16 workload metrics mapped to their units")
+    matches = {}
+    for key, unit in metrics.items():
+        if not isinstance(key, str) or not key or key == "cost" or not isinstance(unit, str) or not unit:
+            raise ValueError("match requires workload counters with units")
+        observed = value_of(candidate, key, unit)
+        before = value_of(baseline, key, unit) if baseline is not None else None
+        status = "unknown" if None in (before, observed) else "matched" if before == observed else "different"
+        matches[key] = dict(unit=unit, baseline=before, observed=observed, status=status)
+    return matches
 
 
 def check(policy, candidate, baseline=None, as_of=None):
@@ -59,10 +75,22 @@ def _check(policy, candidate, baseline, as_of):
         calendar_date(exception["expires"])
         number(exception["bound"], signed=True)
 
+    matches = None
+    match_failure = None
+    if "match" in policy:
+        if not any(rule["op"] in REGRESSION_OPERATORS for rule in constraints):
+            raise ValueError("workload match requires a regression constraint")
+        matches = match_workload(policy["match"], candidate, baseline)
+        statuses = {item["status"] for item in matches.values()}
+        if "different" in statuses:
+            match_failure = "unmatched-workload"
+        elif "unknown" in statuses:
+            match_failure = "unknown-workload"
+
     checks = []
     for rule, rule_id in zip(constraints, ids):
         op = rule["op"]
-        if op not in {"max", "min", "max_growth_percent", "max_increase"}:
+        if op not in {"max", "min"} | REGRESSION_OPERATORS:
             raise ValueError("unknown policy operator")
         threshold = number(rule["limit"])
         if "reserve" in rule:
@@ -72,11 +100,11 @@ def _check(policy, candidate, baseline, as_of):
             threshold -= reserve
         value = read_metric(candidate, rule)
         before = None
-        if op in {"max_growth_percent", "max_increase"}:
+        if op in REGRESSION_OPERATORS:
             if not candidate.get("workload"):
                 raise ValueError("regression checks require a comparable workload id")
             before = read_metric(baseline, rule) if baseline is not None else None
-            if before is None or value is None:
+            if match_failure or before is None or value is None:
                 result = None
             elif op == "max_increase":
                 result = value - before
@@ -87,7 +115,9 @@ def _check(policy, candidate, baseline, as_of):
                 result = ZERO if value == ZERO else None
         else:
             result = value
-        if result is None:
+        if op in REGRESSION_OPERATORS and match_failure:
+            status = match_failure
+        elif result is None:
             status = "unknown"
             if op == "max_growth_percent" and before == ZERO and value is not None:
                 status = "growth-from-zero"
@@ -102,8 +132,11 @@ def _check(policy, candidate, baseline, as_of):
                 approval = exception["approval"]
         checks.append(dict(id=rule_id, metric=rule["metric"], observed=value, baseline=before,
                            result=result, limit=threshold, status=status, approval=approval))
-    return dict(version=1, kind=candidate["kind"], scope=candidate["scope"], checks=checks,
-                pass_=all(item["status"] in {"pass", "exception"} for item in checks))
+    outcome = dict(version=1, kind=candidate["kind"], scope=candidate["scope"], checks=checks,
+                   pass_=all(item["status"] in {"pass", "exception"} for item in checks))
+    if matches is not None:
+        outcome["match"] = matches
+    return outcome
 
 
 def frontier(document):
