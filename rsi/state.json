@@ -459,6 +459,24 @@
       "status": "accepted",
       "suite": "diff-entrypoint-impact"
     },
+    "duration-weighted-irregular-forecast": {
+      "estimate": {
+        "confidence": ".55",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".82",
+        "impact_usd": 36,
+        "implementation_usd": 5,
+        "information_usd": 12,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 22,
+        "tokens": 2400
+      },
+      "hypothesis": "Weight the recent interval median by reporting duration to reduce forecast error for irregular cumulative meter snapshots without losing sensitivity to sustained recent demand changes.",
+      "status": "queued",
+      "suite": null
+    },
     "evidence-revision-provenance": {
       "baseline_commit": "801ca847eca9a645b6e4cb70f8b5fcc6135e391f",
       "estimate": {
@@ -1276,6 +1294,7 @@
       "suite": "supabase-egress-split"
     },
     "trace-batch-guidance": {
+      "baseline_commit": "b78ecc2d033f3530ebcf5fb1d4e0f67f0d12740b",
       "estimate": {
         "confidence": ".89",
         "effort_usd": 1,
@@ -1289,9 +1308,13 @@
         "seconds": 25,
         "tokens": 2800
       },
+      "evidence": "rsi/evidence/batch-trace-guidance.json",
+      "evidence_sha256": "c1014e4db70be38b19ed28ec9bdfa37cebcd120f412c75061b0d3adda561a240",
+      "experiment_elapsed_ms": "14",
       "hypothesis": "Use a saved multi-route trace to retrieve one bounded lesson set. Preserve direct, provider-specific guidance and quantify duplicate context avoided when routes share infrastructure.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "d8925d5223a6d6820046afc1ee421009c9c7e16a",
+      "status": "accepted",
+      "suite": "batch-trace-guidance"
     },
     "validated-weekday-forecast": {
       "baseline_commit": "1f03baacb6b8f06cc61b4cb2e307cfb7f42d6797",

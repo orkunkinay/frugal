@@ -478,9 +478,9 @@
       ]
     },
     "retrieve-from-scan-context": {
-      "conditions": "Use a saved scan or trace first. Topic mapping uses known provider and rule codes and returns bounded lessons with their evidence conditions. Explicit topics and narrow scheduled traces receive priority. Broad unprompted repository scans keep their ranking.",
-      "evidence": "rsi/evidence/guided-memory.json",
-      "lesson": "Seven controls surfaced relevant provider or failure lessons, left unknown inputs empty and preserved explicit manual tags without reopening source. Typed schedule summaries and trace links now select legacy or beta scheduling lessons without reopening source.",
+      "conditions": "Use a saved scan or trace first. Topic mapping uses known provider and rule codes and returns bounded lessons with their evidence conditions. Explicit topics and narrow scheduled traces receive priority. Broad unprompted repository scans keep their ranking. For a batch trace, retrieve a single lesson set with the combined route topics and the common limit.",
+      "evidence": "rsi/evidence/batch-trace-guidance.json",
+      "lesson": "Seven controls surfaced relevant provider or failure lessons, left unknown inputs empty and preserved explicit manual tags without reopening source. Typed schedule summaries and trace links now select legacy or beta scheduling lessons without reopening source. Grouped lookups kept provider and schedule coverage and reduced a four-route fixture from 1,506 to 378 serialized bytes.",
       "status": "validated",
       "tags": [
         "context",

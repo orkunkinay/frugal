@@ -1,0 +1,119 @@
+{
+  "candidate_base": "28c26f7829219aa18e460b6dee6237745b686be9",
+  "candidate_dirty": false,
+  "elapsed_ms": 14,
+  "passed": true,
+  "protocol_anchor": "d8925d5223a6d6820046afc1ee421009c9c7e16a",
+  "protocol_digest": "166a70635b5d1e90884a355837718ee5464546189116a921b019ed2a2bb5046e",
+  "rows": {
+    "empty": {
+      "bytes": 0,
+      "calls": 0,
+      "digest": null,
+      "ids": null,
+      "safe": true,
+      "tags": null
+    },
+    "mixed": {
+      "bytes": 689,
+      "calls": 1,
+      "digest": "e716d829fcc030f1d8f9bd29a11bffc3c2c1967d7afddc7a49b6d9a837f40f53",
+      "ids": [
+        "supabase-egress",
+        "ai-consumption",
+        "worker-analytics"
+      ],
+      "safe": true,
+      "tags": [
+        "ai",
+        "cloudflare",
+        "database",
+        "supabase"
+      ]
+    },
+    "rejected": {
+      "bytes": 363,
+      "calls": 1,
+      "digest": "653ac526ba6160d8aedf333653e2067e2681468cdfce5af1d07b5ce2ada6b213",
+      "ids": [
+        "unverified-runtime"
+      ],
+      "safe": true,
+      "tags": [
+        "legacy-cron",
+        "scheduling",
+        "vercel"
+      ]
+    },
+    "schedules": {
+      "bytes": 665,
+      "calls": 1,
+      "digest": "03c53c86190503705e96b6ba22d919264d036b36492205fa2a675542d32da5f8",
+      "ids": [
+        "legacy-cron",
+        "private-schedule"
+      ],
+      "safe": true,
+      "tags": [
+        "legacy-cron",
+        "scheduling",
+        "vercel",
+        "vercel-schedules"
+      ]
+    },
+    "shared": {
+      "bytes": 378,
+      "calls": 1,
+      "digest": "1b725e896d9885433be8bf0fb3c8b36a7655a1227b56290d2901ab612b35999a",
+      "ids": [
+        "legacy-cron"
+      ],
+      "safe": true,
+      "tags": [
+        "legacy-cron",
+        "scheduling",
+        "vercel"
+      ]
+    },
+    "single": {
+      "bytes": 378,
+      "calls": 1,
+      "digest": "1b725e896d9885433be8bf0fb3c8b36a7655a1227b56290d2901ab612b35999a",
+      "ids": [
+        "legacy-cron"
+      ],
+      "safe": true,
+      "tags": [
+        "legacy-cron",
+        "scheduling",
+        "vercel"
+      ]
+    },
+    "too-many": {
+      "bytes": 0,
+      "calls": 0,
+      "digest": null,
+      "ids": null,
+      "safe": true,
+      "tags": null
+    },
+    "wrong-route": {
+      "bytes": 0,
+      "calls": 0,
+      "digest": null,
+      "ids": null,
+      "safe": true,
+      "tags": null
+    },
+    "wrong-scope": {
+      "bytes": 0,
+      "calls": 0,
+      "digest": null,
+      "ids": null,
+      "safe": true,
+      "tags": null
+    }
+  },
+  "suite": "batch-trace-guidance",
+  "version": 1
+}
