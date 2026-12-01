@@ -184,6 +184,24 @@
       "status": "accepted",
       "suite": "cloudflare-offline-import"
     },
+    "compact-progress-evidence": {
+      "estimate": {
+        "confidence": ".87",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".88",
+        "impact_usd": 22,
+        "implementation_usd": 4,
+        "information_usd": 7,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 14,
+        "tokens": 1500
+      },
+      "hypothesis": "Summarize status counts and actually recorded experiment time in a bounded local report so resuming sessions do not load the full ledger to assess progress.",
+      "status": "queued",
+      "suite": null
+    },
     "confirmed-regime-switch": {
       "estimate": {
         "confidence": ".55",
@@ -229,6 +247,7 @@
       "suite": "context"
     },
     "deep-evidence-log-audit": {
+      "baseline_commit": "7ee9672a8a536e02a89c8789582befb71e473b8d",
       "estimate": {
         "confidence": ".92",
         "effort_usd": 1,
@@ -242,9 +261,13 @@
         "seconds": 13,
         "tokens": 1650
       },
+      "evidence": "rsi/evidence/deep-log-audit.json",
+      "evidence_sha256": "dab717575d671b1d71032eeac64a922720790e3d40f24de524493af0e526f858",
+      "experiment_elapsed_ms": "905",
       "hypothesis": "Optionally re-apply frozen acceptance checks to every recorded decision, catching changes to an artifact and its recorded checksum while retaining the cheap default recovery check.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "6ac3fb0d42f0f0607c52ab07a672abab811b08db",
+      "status": "accepted",
+      "suite": "deep-log-audit"
     },
     "directional-coverage-scan": {
       "baseline_commit": "e5f3a37bc51803ddea0ceca8a6f5c4e2db34a750",

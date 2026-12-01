@@ -1,0 +1,154 @@
+{
+  "candidate_base": "77f11a0980561a0dbad0526c80dfa1fe4611b8d6",
+  "candidate_dirty": false,
+  "elapsed_ms": 905,
+  "passed": true,
+  "protocol_anchor": "6ac3fb0d42f0f0607c52ab07a672abab811b08db",
+  "protocol_digest": "aa05476de20c8e8691ff1311e450d946c1f8db80798a16e42cce37fe62f0114d",
+  "rows": {
+    "changed-digest": {
+      "quick": {
+        "elapsed_ms": 0.1,
+        "git_calls": 0,
+        "result": {
+          "checked": 1,
+          "issues": {},
+          "pass_": true,
+          "version": 1
+        }
+      },
+      "verification": {
+        "elapsed_ms": 11.9,
+        "git_calls": 3,
+        "result": {
+          "checked": 1,
+          "issues": {
+            "focus-scan": "frozen-check-failed"
+          },
+          "pass_": false,
+          "version": 1
+        }
+      }
+    },
+    "changed-metric": {
+      "quick": {
+        "elapsed_ms": 0.1,
+        "git_calls": 0,
+        "result": {
+          "checked": 1,
+          "issues": {},
+          "pass_": true,
+          "version": 1
+        }
+      },
+      "verification": {
+        "elapsed_ms": 11.9,
+        "git_calls": 3,
+        "result": {
+          "checked": 1,
+          "issues": {
+            "focus-scan": "frozen-check-failed"
+          },
+          "pass_": false,
+          "version": 1
+        }
+      }
+    },
+    "full-log": {
+      "quick": {
+        "elapsed_ms": 7.8,
+        "git_calls": 0,
+        "result": {
+          "checked": 39,
+          "issues": {},
+          "pass_": true,
+          "version": 1
+        }
+      },
+      "verification": {
+        "elapsed_ms": 848.0,
+        "git_calls": 152,
+        "result": {
+          "checked": 39,
+          "issues": {},
+          "pass_": true,
+          "version": 1
+        }
+      }
+    },
+    "historical-rejection": {
+      "quick": {
+        "elapsed_ms": 0.3,
+        "git_calls": 0,
+        "result": {
+          "checked": 1,
+          "issues": {},
+          "pass_": true,
+          "version": 1
+        }
+      },
+      "verification": {
+        "elapsed_ms": 11.4,
+        "git_calls": 3,
+        "result": {
+          "checked": 1,
+          "issues": {},
+          "pass_": true,
+          "version": 1
+        }
+      }
+    },
+    "missing-artifact": {
+      "quick": {
+        "elapsed_ms": 0.1,
+        "git_calls": 0,
+        "result": {
+          "checked": 1,
+          "issues": {
+            "focus-scan": "unavailable-artifact"
+          },
+          "pass_": false,
+          "version": 1
+        }
+      },
+      "verification": {
+        "elapsed_ms": 0.1,
+        "git_calls": 0,
+        "result": {
+          "checked": 1,
+          "issues": {
+            "focus-scan": "unavailable-artifact"
+          },
+          "pass_": false,
+          "version": 1
+        }
+      }
+    },
+    "unknown-suite": {
+      "quick": {
+        "elapsed_ms": 0.1,
+        "git_calls": 0,
+        "result": {
+          "checked": 1,
+          "issues": {},
+          "pass_": true,
+          "version": 1
+        }
+      },
+      "verification": {
+        "elapsed_ms": 0.1,
+        "git_calls": 0,
+        "result": {
+          "checked": 1,
+          "issues": {
+            "focus-scan": "frozen-check-failed"
+          },
+          "pass_": false,
+          "version": 1
+        }
+      }
+    }
+  },
+  "suite": "deep-log-audit",
+  "version": 1
+}

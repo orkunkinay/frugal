@@ -173,6 +173,17 @@
         "concurrency"
       ]
     },
+    "deep-review-rechecks-frozen-criteria": {
+      "conditions": "Use the quick audit for ordinary recovery and deep verification when changing or reviewing evidence rules. Verification reapplies the frozen criteria but does not rerun workloads.",
+      "evidence": "rsi/evidence/deep-log-audit.json",
+      "lesson": "Deep review validated all 39 historical verdicts and caught three edited reports that recomputed their checksums. The quick check still used zero Git calls.",
+      "status": "validated",
+      "tags": [
+        "benchmark",
+        "git",
+        "quality"
+      ]
+    },
     "event-conditioned-forecast": {
       "conditions": "Use only as an explicit scenario and retain the default. Independently check whether and when the change occurred.",
       "evidence": "rsi/evidence/event-forecast.json",
