@@ -116,6 +116,7 @@
       "suite": "batch-evidence-inputs"
     },
     "bounded-history-archival": {
+      "baseline_commit": "7865adbc5283e96b5763f0a22e1541bbd34295a1",
       "estimate": {
         "confidence": ".86",
         "effort_usd": 1,
@@ -129,9 +130,13 @@
         "seconds": 24,
         "tokens": 2450
       },
+      "evidence": "rsi/evidence/bounded-archive.json",
+      "evidence_sha256": "5c94f2e6a4ffa829c5e6a8ecbddf60a8f433d7728be7b206d686b61c9b60b5de",
+      "experiment_elapsed_ms": "347",
       "hypothesis": "Archive selected committed decisions or lessons into reachable Git history using reversible, verified local operations before the active state exceeds its bounds.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "eba1f3eddd71af27af27470665bad8a8d41437fb",
+      "status": "accepted",
+      "suite": "bounded-archive"
     },
     "bounded-sqlite-replay-hints": {
       "baseline_commit": "a900d3ab4d32d98db5645c756cb637c3fabf722f",
@@ -178,6 +183,24 @@
       "protocol_anchor": "a96b5be8c946768b00633b18d898eb1248c83a55",
       "status": "accepted",
       "suite": "brief-graph-effort"
+    },
+    "checkpoint-lifecycle-controls": {
+      "estimate": {
+        "confidence": ".9",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".87",
+        "impact_usd": 21,
+        "implementation_usd": 4,
+        "information_usd": 7,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 16,
+        "tokens": 1800
+      },
+      "hypothesis": "Close temporary checkpoints before replacement, prevent rejected archives from touching paths outside the checkout, and require committed archives to contain valid decision metadata.",
+      "status": "queued",
+      "suite": null
     },
     "cloudflare-offline-analytics-evidence": {
       "baseline_commit": "96a37d7e53bab22ef8365b2575f7b9299e21d242",

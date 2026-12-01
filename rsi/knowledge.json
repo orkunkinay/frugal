@@ -217,6 +217,17 @@
         "quality"
       ]
     },
+    "explicit-recoverable-archival": {
+      "conditions": "Archive only reviewed selections already held in Git history. The receipt identifies where to recover an entry. Summaries describe active state.",
+      "evidence": "rsi/evidence/bounded-archive.json",
+      "lesson": "The reversible archive kept unrelated edits and rejected queued records, uncommitted or altered records, and a batch containing any unsafe selection.",
+      "status": "validated",
+      "tags": [
+        "git",
+        "planning",
+        "quality"
+      ]
+    },
     "focused-coverage-signals": {
       "conditions": "Filename signals are hints for widening scope. Full scans are also bounded. This finds a subset of dependency, routing and deployment changes and does not parse configuration values.",
       "evidence": "rsi/evidence/focused-coverage.json",
