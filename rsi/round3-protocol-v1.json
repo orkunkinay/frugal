@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "suites": {
+    "reuse-sweep": {
+      "scenarios": ["tier-crossings", "stale-prices"],
+      "quality": "Match independent tariff arithmetic at six reuse levels, bracket only adjacent changes, retain the exact tie, and withhold rankings on stale prices."
+    },
+    "event-forecast": {
+      "scenarios": ["scheduled-burst", "staged-recovery", "cancelled-event"],
+      "quality": "Preserve the original forecast byte-for-byte, improve both realised schedule cases and disclose the cancelled schedule's error."
+    }
+  }
+}
