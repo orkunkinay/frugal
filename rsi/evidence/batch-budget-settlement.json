@@ -1,0 +1,425 @@
+{
+  "candidate_base": "9159c64029c52fbc5aa40b0c8150fdbbea94f591",
+  "candidate_dirty": false,
+  "elapsed_ms": 263,
+  "passed": true,
+  "protocol_anchor": "13cc4bbe98e51de3199c547ba62d9762758ba132",
+  "protocol_digest": "0d8ef609ecd875a031bc5e95b92599017b2bcf679a196c7150d9be1f52dac0d7",
+  "rows": {
+    "conflict": {
+      "after": {
+        "actuals_sha256": "694dc5a07c90617d4009e34b682c846cefb8cfc16d4967331ef3423310394d3f",
+        "cycles": [
+          {
+            "frozen": false,
+            "start": 100,
+            "total": {
+              "bytes": 29,
+              "calls": 13
+            }
+          }
+        ],
+        "receipts": 4,
+        "settled": 1
+      },
+      "before": {
+        "actuals_sha256": "694dc5a07c90617d4009e34b682c846cefb8cfc16d4967331ef3423310394d3f",
+        "cycles": [
+          {
+            "frozen": false,
+            "start": 100,
+            "total": {
+              "bytes": 29,
+              "calls": 13
+            }
+          }
+        ],
+        "receipts": 4,
+        "settled": 1
+      },
+      "effort": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "elapsed_us": 240,
+      "error": "conflict",
+      "extra": {
+        "before": null
+      }
+    },
+    "cross-cycle": {
+      "after": {
+        "actuals_sha256": "858a66b41f51f89db3df3bddf1eb53ceea0432182b34e79c372c416638f5eafa",
+        "cycles": [
+          {
+            "frozen": false,
+            "start": 100,
+            "total": {
+              "bytes": 36,
+              "calls": 16
+            }
+          },
+          {
+            "frozen": false,
+            "start": 200,
+            "total": {
+              "bytes": 9,
+              "calls": 4
+            }
+          }
+        ],
+        "receipts": 5,
+        "settled": 0
+      },
+      "before": {
+        "actuals_sha256": "858a66b41f51f89db3df3bddf1eb53ceea0432182b34e79c372c416638f5eafa",
+        "cycles": [
+          {
+            "frozen": false,
+            "start": 100,
+            "total": {
+              "bytes": 36,
+              "calls": 16
+            }
+          },
+          {
+            "frozen": false,
+            "start": 200,
+            "total": {
+              "bytes": 9,
+              "calls": 4
+            }
+          }
+        ],
+        "receipts": 5,
+        "settled": 0
+      },
+      "effort": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "elapsed_us": 236,
+      "error": "cross-cycle",
+      "extra": {
+        "before": null
+      }
+    },
+    "duplicate": {
+      "after": {
+        "actuals_sha256": "6cada49babf3ecf692b45087efa82178fe887a93ddad66f0dec8c5c59d1a61a8",
+        "cycles": [
+          {
+            "frozen": false,
+            "start": 100,
+            "total": {
+              "bytes": 8,
+              "calls": 4
+            }
+          }
+        ],
+        "receipts": 4,
+        "settled": 4
+      },
+      "before": {
+        "actuals_sha256": "621002d6de0bd22b0ab9b735980c6f9c753e8b9ed20187d197a743b07604957c",
+        "cycles": [
+          {
+            "frozen": false,
+            "start": 100,
+            "total": {
+              "bytes": 36,
+              "calls": 16
+            }
+          }
+        ],
+        "receipts": 4,
+        "settled": 0
+      },
+      "effort": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "elapsed_us": 343,
+      "error": null,
+      "extra": {
+        "before": null
+      }
+    },
+    "invalid": {
+      "after": {
+        "actuals_sha256": "621002d6de0bd22b0ab9b735980c6f9c753e8b9ed20187d197a743b07604957c",
+        "cycles": [
+          {
+            "frozen": false,
+            "start": 100,
+            "total": {
+              "bytes": 36,
+              "calls": 16
+            }
+          }
+        ],
+        "receipts": 4,
+        "settled": 0
+      },
+      "before": {
+        "actuals_sha256": "621002d6de0bd22b0ab9b735980c6f9c753e8b9ed20187d197a743b07604957c",
+        "cycles": [
+          {
+            "frozen": false,
+            "start": 100,
+            "total": {
+              "bytes": 36,
+              "calls": 16
+            }
+          }
+        ],
+        "receipts": 4,
+        "settled": 0
+      },
+      "effort": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "elapsed_us": 14,
+      "error": "invalid",
+      "extra": {
+        "before": null
+      }
+    },
+    "overshoot": {
+      "after": {
+        "actuals_sha256": "dabe259864379cc8814c42de3799eda4edfd8190abb1ce28d0243cbf1bbba7fb",
+        "cycles": [
+          {
+            "frozen": true,
+            "start": 100,
+            "total": {
+              "bytes": 5,
+              "calls": 7
+            }
+          }
+        ],
+        "receipts": 4,
+        "settled": 4
+      },
+      "before": {
+        "actuals_sha256": "621002d6de0bd22b0ab9b735980c6f9c753e8b9ed20187d197a743b07604957c",
+        "cycles": [
+          {
+            "frozen": false,
+            "start": 100,
+            "total": {
+              "bytes": 36,
+              "calls": 16
+            }
+          }
+        ],
+        "receipts": 4,
+        "settled": 0
+      },
+      "effort": [
+        1,
+        1,
+        1,
+        4
+      ],
+      "elapsed_us": 405,
+      "error": null,
+      "extra": {
+        "after": "frozen",
+        "before": null
+      }
+    },
+    "parallel": {
+      "after": {
+        "actuals_sha256": "797eac7893e516f37c1bc0fb24312f542768eba4a6829a38ee8b435d47fe5bd3",
+        "cycles": [
+          {
+            "frozen": false,
+            "start": 100,
+            "total": {
+              "bytes": 64,
+              "calls": 32
+            }
+          }
+        ],
+        "receipts": 32,
+        "settled": 32
+      },
+      "before": {
+        "actuals_sha256": "aafcddf5612dcff17fe5e3bcabe211a8cf2206a0af7ce462a1a4bb40ec39dcaa",
+        "cycles": [
+          {
+            "frozen": false,
+            "start": 100,
+            "total": {
+              "bytes": 288,
+              "calls": 128
+            }
+          }
+        ],
+        "receipts": 32,
+        "settled": 0
+      },
+      "effort": [
+        8,
+        8,
+        8,
+        32
+      ],
+      "elapsed_us": 8849,
+      "error": null,
+      "extra": {
+        "after": "admitted",
+        "before": null
+      }
+    },
+    "release-in-flight": {
+      "after": {
+        "actuals_sha256": "df1ec02ed21e430fbe5fe55bb7a73d511ad1dab748b0fd6996e6f4d871203c9a",
+        "cycles": [
+          {
+            "frozen": false,
+            "start": 100,
+            "total": {
+              "bytes": 4,
+              "calls": 2
+            }
+          }
+        ],
+        "receipts": 2,
+        "settled": 2
+      },
+      "before": {
+        "actuals_sha256": "25ccf1150ea560d42d30002774eae40126eaf1f3492a7dabcd28fab4caaa2f32",
+        "cycles": [
+          {
+            "frozen": false,
+            "start": 100,
+            "total": {
+              "bytes": 18,
+              "calls": 8
+            }
+          }
+        ],
+        "receipts": 2,
+        "settled": 0
+      },
+      "effort": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "elapsed_us": 315,
+      "error": null,
+      "extra": {
+        "after": "admitted",
+        "before": "deferred"
+      }
+    },
+    "steady": {
+      "after": {
+        "actuals_sha256": "5db7cfa74068702c61e897e173a6f96f0d3eefe4164242e4bb4faddc6637b09c",
+        "cycles": [
+          {
+            "frozen": false,
+            "start": 100,
+            "total": {
+              "bytes": 192,
+              "calls": 96
+            }
+          }
+        ],
+        "receipts": 96,
+        "settled": 96
+      },
+      "before": {
+        "actuals_sha256": "3e59ec344ffce030a6d127494bdae9b5a44c38282cee73a193527b21d5357d29",
+        "cycles": [
+          {
+            "frozen": false,
+            "start": 100,
+            "total": {
+              "bytes": 864,
+              "calls": 384
+            }
+          }
+        ],
+        "receipts": 96,
+        "settled": 0
+      },
+      "effort": [
+        6,
+        6,
+        6,
+        96
+      ],
+      "elapsed_us": 2701,
+      "error": null,
+      "extra": {
+        "before": null
+      },
+      "samples_us": [
+        2493,
+        2436,
+        2861,
+        2701,
+        3053
+      ]
+    },
+    "unknown": {
+      "after": {
+        "actuals_sha256": "621002d6de0bd22b0ab9b735980c6f9c753e8b9ed20187d197a743b07604957c",
+        "cycles": [
+          {
+            "frozen": false,
+            "start": 100,
+            "total": {
+              "bytes": 36,
+              "calls": 16
+            }
+          }
+        ],
+        "receipts": 4,
+        "settled": 0
+      },
+      "before": {
+        "actuals_sha256": "621002d6de0bd22b0ab9b735980c6f9c753e8b9ed20187d197a743b07604957c",
+        "cycles": [
+          {
+            "frozen": false,
+            "start": 100,
+            "total": {
+              "bytes": 36,
+              "calls": 16
+            }
+          }
+        ],
+        "receipts": 4,
+        "settled": 0
+      },
+      "effort": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "elapsed_us": 236,
+      "error": "unknown",
+      "extra": {
+        "before": null
+      }
+    }
+  },
+  "suite": "batch-budget-settlement",
+  "version": 1
+}

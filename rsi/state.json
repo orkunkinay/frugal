@@ -139,6 +139,7 @@
       "suite": "evidence-log-audit"
     },
     "batch-budget-settlement": {
+      "baseline_commit": "64417c03b2f4fa89e03101de352c305d02c4d497",
       "estimate": {
         "confidence": ".87",
         "effort_usd": 1,
@@ -152,7 +153,29 @@
         "seconds": 28,
         "tokens": 3500
       },
+      "evidence": "rsi/evidence/batch-budget-settlement.json",
+      "evidence_sha256": "42d97e787003ca1a84e0d8d73d96cb82497c94cd64c35520a7457396899dac1a",
+      "experiment_elapsed_ms": "263",
       "hypothesis": "Let workers settle a bounded group of completed reservations in one transaction. Preserve idempotent settlement, refund arithmetic, overshoot freezes, cross-cycle isolation and concurrent ledger safety.",
+      "protocol_anchor": "13cc4bbe98e51de3199c547ba62d9762758ba132",
+      "status": "accepted",
+      "suite": "batch-budget-settlement"
+    },
+    "batch-in-flight-counts": {
+      "estimate": {
+        "confidence": ".9",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".81",
+        "impact_usd": 36,
+        "implementation_usd": 8,
+        "information_usd": 11,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 20,
+        "tokens": 2500
+      },
+      "hypothesis": "Share in-flight counts for the same capped operation and fallback during a locked admission batch. Verify queue limits during mixed routing, replays, concurrent settlement and after process restart.",
       "status": "queued",
       "suite": null
     },

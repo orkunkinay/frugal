@@ -36,6 +36,18 @@
         "database"
       ]
     },
+    "batch-completed-reservation-settlements": {
+      "conditions": "Use small groups of already-completed work with known actual usage. Keep receipts private and bound delay before recording an overrun. After an uncertain commit, retry with the same receipts and actual values.",
+      "evidence": "rsi/evidence/batch-budget-settlement.json",
+      "lesson": "Settling 96 receipts in groups of 16 cut SQLite transactions and budget-row reads and writes from 96 to six. Concurrent and atomic rollback controls passed on SQLite and PostgreSQL.",
+      "status": "validated",
+      "tags": [
+        "runtime",
+        "ledger",
+        "database",
+        "overhead"
+      ]
+    },
     "bounded-admission-groups": {
       "conditions": "Submit ordered groups of at most 32 already-ready background jobs. Larger transactions can hold the ledger lock longer. Within the transaction the single locked budget snapshot can be reused. Jobs and effects need durable state and idempotency.",
       "evidence": "rsi/evidence/batched-admissions.json",
