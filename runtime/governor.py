@@ -19,6 +19,7 @@ class Decision:
     status: str
     action: str | None = None
     receipt: str | None = None
+    retry_at: int | None = None
 
 
 def unsigned_int(value):
@@ -165,12 +166,13 @@ class Governor:
             return execute("SELECT floor(extract(epoch FROM clock_timestamp()))::bigint").fetchone()[0]
         return int(time.time())
 
-    def admit(self, operation, key):
+    def admit(self, operation, key, *, retry_hint=False):
         """Only status 'admitted' permits execution. The caller owns idempotent effects."""
         choices = self.config["operations"][operation]
         if not isinstance(key, str) or not 1 <= len(key) <= 256:
             raise ValueError("expected a bounded, opaque idempotency key")
         key_hash = digest(key)
+        retry_at = None
         with self.transaction() as execute:
             previous = execute("SELECT operation, action FROM frugal_admissions WHERE key = ?", (key_hash,)).fetchone()
             if previous:
@@ -183,6 +185,8 @@ class Governor:
             total, external, frozen = self.state(execute)
             if frozen:
                 return Decision("frozen")
+            can_hint = retry_hint and all(rule["priority"] == "optional" and "max_in_flight" not in rule
+                                          for rule in choices.values())
             for action, rule in choices.items():
                 cost = rule["cost"]
                 limit = self.dims
@@ -190,6 +194,10 @@ class Governor:
                     limit = self.optional_limit(now)
                 if any(cost[key] > 0 and total[key] + external[key] + cost[key] > limit[key]
                        for key in self.dims):
+                    if can_hint:
+                        earliest = self.paced_retry_at(cost, total, external)
+                        if earliest is not None and (retry_at is None or earliest < retry_at):
+                            retry_at = earliest
                     continue
                 if "max_in_flight" in rule:
                     in_flight = execute("""SELECT COUNT(*) FROM frugal_admissions
@@ -203,7 +211,7 @@ class Governor:
                 committed = {key: total[key] + cost[key] for key in self.dims}
                 execute("UPDATE frugal_cycles SET total = ? WHERE start = ?", (compact(committed), self.start))
                 return Decision("admitted", action, receipt)
-        return Decision("deferred")
+        return Decision("deferred", retry_at=retry_at)
 
     def optional_limit(self, now):
         limits = {}
@@ -212,6 +220,23 @@ class Governor:
             burst = self.config["burst"][key]
             limits[key] = burst + (optional - burst) * (now - self.start) // (self.end - self.start)
         return limits
+
+    def paced_retry_at(self, cost, total, external):
+        """Return the earliest in-cycle pacing threshold with unchanged ledger totals."""
+        time = self.start
+        for key, units in cost.items():
+            if not units:
+                continue
+            burst = self.config["burst"][key]
+            ceiling = self.dims[key] - self.config["reserve"][key]
+            required = total[key] + external[key] + units
+            if required > ceiling:
+                return None
+            if required > burst:
+                ramp = ceiling - burst
+                needed = (required - burst) * (self.end - self.start)
+                time = max(time, self.start + (needed + ramp - 1) // ramp)
+        return time if time < self.end else None
 
     def settle(self, receipt, actual):
         """Settle once. Overshooting any reservation freezes further admissions."""

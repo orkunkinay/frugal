@@ -172,6 +172,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 SUITES = {
+    "paced-retry": ("rsi/paced-retry-protocol-v1.json", "benchmarks/rsi_paced_retry.py"),
     "ambleout-route-graph": ("rsi/ambleout-source-protocol-v1.json", "benchmarks/rsi_ambleout_source.py"),
     "python-relative-imports": ("rsi/python-import-protocol-v1.json", "benchmarks/rsi_python_imports.py"),
     "route-meter-trace": ("rsi/route-trace-protocol-v1.json", "benchmarks/rsi_route_trace.py"),
@@ -346,6 +347,15 @@ def verdict(state, evidence, entry=None):
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
                          for key, row in rows.items())
+        elif suite == "paced-retry":
+            passed = True
+            for key, row in rows.items():
+                prior = reference[key]["baseline"]
+                before, after = row["baseline"], row["candidate"]
+                passed &= (all(before[field] == prior[field] for field in prior)
+                           and all(after[field] == value for field, value in reference[key]["expected"].items())
+                           and all(after[field] == prior[field]
+                                   for field in ("first_time", "status", "total", "reservations", "action")))
         elif suite == "ambleout-route-graph":
             prior = reference["old-canonical"]
             passed = all(rows["old-canonical"][field] == prior[field]
