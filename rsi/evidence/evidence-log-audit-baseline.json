@@ -1,0 +1,113 @@
+{
+  "candidate_base": "9c75e1e5c81497c6d307dc30c0a2e22fe6c4fe6b",
+  "candidate_dirty": false,
+  "elapsed_ms": 19,
+  "passed": null,
+  "protocol_anchor": "9c75e1e5c81497c6d307dc30c0a2e22fe6c4fe6b",
+  "protocol_digest": "63e6d22855780812d8bac8e7826f0490e17fd539b7d94395f14fbfe1b64624d7",
+  "rows": {
+    "changed-bytes": {
+      "expected": {
+        "checked": 2,
+        "issues": {
+          "focus-scan": "checksum-mismatch"
+        },
+        "pass_": false,
+        "version": 1
+      },
+      "observed": {
+        "checked": 0,
+        "issues": {},
+        "pass_": null
+      }
+    },
+    "changed-decision": {
+      "expected": {
+        "checked": 2,
+        "issues": {
+          "focus-scan": "decision-mismatch"
+        },
+        "pass_": false,
+        "version": 1
+      },
+      "observed": {
+        "checked": 0,
+        "issues": {},
+        "pass_": null
+      }
+    },
+    "invalid-hash": {
+      "expected": {
+        "checked": 2,
+        "issues": {
+          "focus-scan": "invalid-checksum"
+        },
+        "pass_": false,
+        "version": 1
+      },
+      "observed": {
+        "checked": 0,
+        "issues": {},
+        "pass_": null
+      }
+    },
+    "missing-artifact": {
+      "expected": {
+        "checked": 2,
+        "issues": {
+          "focus-scan": "unavailable-artifact"
+        },
+        "pass_": false,
+        "version": 1
+      },
+      "observed": {
+        "checked": 0,
+        "issues": {},
+        "pass_": null
+      }
+    },
+    "path-escape": {
+      "expected": {
+        "checked": 2,
+        "issues": {
+          "focus-scan": "invalid-artifact-path"
+        },
+        "pass_": false,
+        "version": 1
+      },
+      "observed": {
+        "checked": 0,
+        "issues": {},
+        "pass_": null
+      }
+    },
+    "unqueued-evidence": {
+      "expected": {
+        "checked": 0,
+        "issues": {},
+        "pass_": true,
+        "version": 1
+      },
+      "observed": {
+        "checked": 0,
+        "issues": {},
+        "pass_": null
+      }
+    },
+    "valid-decisions": {
+      "expected": {
+        "checked": 2,
+        "issues": {},
+        "pass_": true,
+        "version": 1
+      },
+      "observed": {
+        "checked": 0,
+        "issues": {},
+        "pass_": null
+      }
+    }
+  },
+  "suite": "evidence-log-audit",
+  "version": 1
+}
