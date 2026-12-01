@@ -621,6 +621,18 @@
         "quality"
       ]
     },
+    "unpriced-projected-usage-gates": {
+      "conditions": "All rules must use usage counters or derived quantities on both sides of any ratio. Monetary rules and explicit price overrides still require tariff data. Reported quantities retain model assumptions.",
+      "evidence": "rsi/evidence/meter-only-policy.json",
+      "lesson": "Request-only projected gates kept exact results with zero catalogue reads and zero quotes. An unsupported plan or missing catalogue no longer blocked them.",
+      "status": "validated",
+      "tags": [
+        "policy",
+        "regression",
+        "pricing",
+        "analysis"
+      ]
+    },
     "weekday-forecast-after-holdout": {
       "conditions": "Opt in only when weekly usage is plausible. A held-out week qualifies the method for a separate scenario, and a future schedule change can reverse the benefit.",
       "evidence": "rsi/evidence/weekday-validation.json",

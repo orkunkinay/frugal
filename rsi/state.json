@@ -659,6 +659,7 @@
       "suite": "meter-coupling"
     },
     "meter-only-projected-policy": {
+      "baseline_commit": "6f991a29898c731e69eb31650fa2b9391b1e3eb2",
       "estimate": {
         "confidence": ".9",
         "effort_usd": 1,
@@ -672,9 +673,13 @@
         "seconds": 25,
         "tokens": 3000
       },
+      "evidence": "rsi/evidence/meter-only-policy.json",
+      "evidence_sha256": "6da93514dbadf62af115b0081e3804a723561a226699a377d4fc1e6333530c2a",
+      "experiment_elapsed_ms": "238",
       "hypothesis": "Evaluate projected usage-only policies without loading or applying tariffs. Check that cost-dependent policies still price every applicable sample and that malformed meter references still fail.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "514477b3bb08d79c36da47c5770a6314bbbd8bd8",
+      "status": "accepted",
+      "suite": "meter-only-policy"
     },
     "paced-workload-retry-hint": {
       "baseline_commit": "5ff41fbbcf0eaf2b4efddb2fda3d2910614e46bd",
@@ -721,6 +726,24 @@
       "protocol_anchor": "0a77bac290cab8318bc13e905a5ddc5ec3296f07",
       "status": "accepted",
       "suite": "paired-scenario-frontier"
+    },
+    "price-selected-policy-scenario": {
+      "estimate": {
+        "confidence": ".87",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".9",
+        "impact_usd": 24,
+        "implementation_usd": 4,
+        "information_usd": 8,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 25,
+        "tokens": 2600
+      },
+      "hypothesis": "Give projected policy checks pricing work proportional to the analyses they report. Preserve existing workload validation and returned results while pricing only the selected scenario.",
+      "status": "queued",
+      "suite": null
     },
     "python-comprehension-fanout": {
       "baseline_commit": "a2039de2034f5488cdd0d436e8f2ab0d150267aa",
