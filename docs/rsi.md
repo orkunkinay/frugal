@@ -338,6 +338,8 @@ In a local fixture, simple and filtered requests each saved one byte, while aver
 
 Two simultaneous increases added four dollars beyond their separate effects in both the synthetic allowance and tier cases. Their resource effects were additive. The product and negative controls changed resource use and price in opposite directions. Across sixteen cases, ordinary reports stayed the same, and the eight unbilled pairs still used one price calculation. Missing, partial and stale evidence stayed unknown where required. [Evidence](../rsi/evidence/paired-sensitivity-interactions.json) · [Input format](../references/model.md#test-two-assumptions-together)
 
+When several pairs touch the expected workload, Frugal reuses evaluations of the exact same assumption point. The eight-pair fixture used 18 equation evaluations instead of 51 and 18 quotes instead of 34. All ten reports matched byte for byte. An alternating 21-run comparison took 397 versus 585 microseconds for that fixture. The unknown-meter workload was slightly slower despite requiring fewer equations, and workloads without pairs did the same amount of work. [Evidence](../rsi/evidence/reuse-paired-evaluation-points.json)
+
 Four older decisions and four lessons moved out of active memory. Both saved files remain recoverable at `15a9402`. All 60 active decisions passed before archival and the retained 56 passed after it.
 
 ## Resume
@@ -434,6 +436,7 @@ python3 benchmarks/rsi_traffic_mix.py --anchor b63c597
 python3 benchmarks/rsi_batch_settlement.py --anchor 13cc4bb
 python3 benchmarks/rsi_in_flight_counts.py --anchor 3b1742e
 python3 benchmarks/rsi_paired_sensitivity.py --anchor 433c5de
+python3 benchmarks/rsi_reused_pair_points.py --anchor 8342c7f
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
