@@ -24,6 +24,7 @@
       "suite": "ambleout-demand"
     },
     "brief-scan-avoids-graph": {
+      "baseline_commit": "597484e502e9d742d4f9780c3640b762fe6f5a3b",
       "estimate": {
         "confidence": ".75",
         "effort_usd": 2,
@@ -37,9 +38,13 @@
         "seconds": 16,
         "tokens": 1650
       },
+      "evidence": "rsi/evidence/brief-graph-effort.json",
+      "evidence_sha256": "71afb919211dbdd62cd730bce8b1a06cd84a3cfc6210613f0c48903c396496d3",
+      "experiment_elapsed_ms": "944",
       "hypothesis": "Skip unused dependency-graph work in brief scans without changing any report fields or findings.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "a96b5be8c946768b00633b18d898eb1248c83a55",
+      "status": "accepted",
+      "suite": "brief-graph-effort"
     },
     "confirmed-regime-switch": {
       "estimate": {
@@ -307,6 +312,24 @@
       "protocol_anchor": "decad8755ab4035aab36dac86119009d737f4f94",
       "status": "accepted",
       "suite": "usage-coverage"
+    },
+    "relative-git-change-inventory": {
+      "estimate": {
+        "confidence": ".8",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".92",
+        "impact_usd": 22,
+        "implementation_usd": 4,
+        "information_usd": 6,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 14,
+        "tokens": 1550
+      },
+      "hypothesis": "Use Git-relative changed paths directly to remove a subprocess from each focused review while preserving subtree scope and NUL-delimited path handling.",
+      "status": "queued",
+      "suite": null
     },
     "repeated-price-evaluation": {
       "baseline_commit": "3b3e851c9bc29a881f295693350e34b09dad2b29",

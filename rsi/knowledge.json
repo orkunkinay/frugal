@@ -70,6 +70,17 @@
         "analysis"
       ]
     },
+    "compact-scan-skips-graph": {
+      "conditions": "This applies to the brief CLI and retains the normal static analysis and finding coverage. Focused scans can still be dominated by Git discovery.",
+      "evidence": "rsi/evidence/brief-graph-effort.json",
+      "lesson": "All five compact results matched exactly. On the TypeScript fixture resolver calls fell from 70 to zero and median local scan time from 4.33 to 2.64 ms. The docs-only timing was slightly slower.",
+      "status": "validated",
+      "tags": [
+        "analysis",
+        "overhead",
+        "context"
+      ]
+    },
     "concurrent-immutable-reuse": {
       "conditions": "Here each authorization and latest-version lookup still runs before reuse. The prototype assumes authorization at request entry, immutable reads and a process-local cache. Treat it as unverified for production costs, durable revocation guarantees and multiple workers.",
       "evidence": "rsi/evidence/concurrent-revision.json",
