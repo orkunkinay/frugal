@@ -1,0 +1,61 @@
+{
+  "candidate_base": "093726619ea1d7a1f924204b9499f3f4c03380a6",
+  "candidate_dirty": false,
+  "elapsed_ms": 15,
+  "passed": null,
+  "protocol_anchor": "093726619ea1d7a1f924204b9499f3f4c03380a6",
+  "protocol_digest": "207d59ea86d4bbf8f11935e17a3d39aba1b6fe97c84d376ed7b74b4e91a9bef9",
+  "rows": {
+    "beta-trace": {
+      "bytes": 795,
+      "contains_manual": true,
+      "digest": "a8f8a0c25e9853435127efe7011bf8c7e68efef0961fe62e9ea63b7c51acf56b",
+      "id": "origin-reuse",
+      "status": "conditional"
+    },
+    "broad-focused": {
+      "bytes": 790,
+      "contains_manual": true,
+      "digest": "e94b75220e8e3bfdcd9206c8dee16fe00cc4c6145c87d0f453fe036e1057e15e",
+      "id": "origin-reuse",
+      "status": "conditional"
+    },
+    "broad-unfocused": {
+      "bytes": 790,
+      "contains_manual": true,
+      "digest": "e94b75220e8e3bfdcd9206c8dee16fe00cc4c6145c87d0f453fe036e1057e15e",
+      "id": "origin-reuse",
+      "status": "conditional"
+    },
+    "legacy-trace": {
+      "bytes": 790,
+      "contains_manual": true,
+      "digest": "e94b75220e8e3bfdcd9206c8dee16fe00cc4c6145c87d0f453fe036e1057e15e",
+      "id": "origin-reuse",
+      "status": "conditional"
+    },
+    "manual-trace": {
+      "bytes": 790,
+      "contains_manual": true,
+      "digest": "e94b75220e8e3bfdcd9206c8dee16fe00cc4c6145c87d0f453fe036e1057e15e",
+      "id": "origin-reuse",
+      "status": "conditional"
+    },
+    "ordinary-diff": {
+      "bytes": 723,
+      "contains_manual": false,
+      "digest": "075070d5df00e4543d67e04ddd01922bb7697f3e8baa9957125ec21ca7b07948",
+      "id": "ambleout-source-rendering-evidence",
+      "status": "validated"
+    },
+    "rejected-trace": {
+      "bytes": 903,
+      "contains_manual": false,
+      "digest": "a7506992680cc4288b08be47573c814d2364bf78ef11a14f41f025b08e62bd90",
+      "id": "probe-before-every-admission",
+      "status": "rejected"
+    }
+  },
+  "suite": "specific-memory-priority",
+  "version": 1
+}
