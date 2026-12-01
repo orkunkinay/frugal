@@ -3,6 +3,7 @@
 from datetime import date
 from decimal import localcontext
 
+from .data import number
 from .model import simulate
 
 
@@ -69,3 +70,32 @@ def compare_workloads(baseline, candidate, profiles, demand, as_of=None):
                                      baseline=baseline_bill, candidate=candidate_bill, meters=meters)
     return dict(version=1, kind="projected", scope=baseline["scope"], workload=baseline["workload"],
                 currency=baseline["currency"], as_of=as_of, scenarios=comparisons)
+
+
+def sweep_workloads(baseline, candidate, profiles, demand, variable, values, as_of=None):
+    """Locate sampled crossings and ties without assuming monotonic bills."""
+    if baseline.get("scenarios") or candidate.get("scenarios"):
+        raise ValueError("use models with default assumptions only for a sweep")
+    if variable not in candidate.get("variables", {}):
+        raise ValueError("sweep variable is not declared by the candidate")
+    if not isinstance(values, (list, tuple)) or not 2 <= len(values) <= 20:
+        raise ValueError("sweep requires 2–20 points")
+    values = list(map(number, values))
+    if any(left >= right for left, right in zip(values, values[1:])):
+        raise ValueError("sweep points must increase strictly")
+    labels = {f"sweep-{index}": value for index, value in enumerate(values)}
+    comparison = compare_workloads(dict(baseline, scenarios={name: {} for name in labels}),
+                                   dict(candidate, scenarios={name: {variable: value}
+                                                              for name, value in labels.items()}),
+                                   profiles, demand, as_of)
+    scenarios = comparison.pop("scenarios")
+    points = [dict(value=value, delta=row["delta"], direction=row["direction"],
+                   baseline=row["baseline"]["total"], candidate=row["candidate"]["total"],
+                   blockers=sorted(set(row["baseline"]["blockers"]) | set(row["candidate"]["blockers"])))
+              for name, value in labels.items() for row in (scenarios[name],)]
+    ties = [point["value"] for point in points if point["delta"] == 0]
+    brackets = [[left["value"], right["value"]]
+                for left, right in zip(points, points[1:])
+                if None not in (left["delta"], right["delta"]) and
+                ((left["delta"] < 0 < right["delta"]) or (right["delta"] < 0 < left["delta"]))]
+    return dict(comparison, variable=variable, points=points, brackets=brackets, ties=ties)

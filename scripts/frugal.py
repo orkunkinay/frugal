@@ -11,9 +11,9 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from engine.comparison import compare_workloads
+from engine.comparison import compare_workloads, sweep_workloads
 from engine.cost import prices
-from engine.data import as_json, load
+from engine.data import as_json, load, versioned
 from engine.discovery import brief_scan, scan
 from engine.generate import generate
 from engine.imports import vercel_snapshot
@@ -51,6 +51,7 @@ def cli():
     paired = commands.add_parser("compare-workloads", help="compare complete projected bills at matched demand")
     paired.add_argument("baseline")
     paired.add_argument("candidate")
+    paired.add_argument("--sweep", help="versioned axis and sample values for a break-even sweep")
     paired.add_argument("--demand", action="append", required=True, help="matching usage metric; repeat as needed")
 
     for command in (estimates, projection, gate, paired):
@@ -104,7 +105,12 @@ def run(args):
     if args.command == "estimate":
         return simulate(load(args.workload), profiles, args.as_of, sensitivity=not args.no_sensitivity), 0
     if args.command == "compare-workloads":
-        return compare_workloads(load(args.baseline), load(args.candidate), profiles, args.demand, args.as_of), 0
+        baseline, candidate = load(args.baseline), load(args.candidate)
+        if args.sweep:
+            axis = versioned(load(args.sweep))
+            return sweep_workloads(baseline, candidate, profiles, args.demand,
+                                   axis["variable"], axis["values"], args.as_of), 0
+        return compare_workloads(baseline, candidate, profiles, args.demand, args.as_of), 0
     if args.command == "forecast":
         return forecast(load(args.series), profiles, args.as_of), 0
 
