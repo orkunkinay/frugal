@@ -210,6 +210,10 @@ The routine RSI entry script fell from 49,347 to 21,591 bytes after the pinned v
 
 For qualified weekly patterns, the forecast now compares the latest complete day with earlier occurrences of the same weekday. The routine weekend peak no longer looked unusual in that extra comparison. Both real spikes were still flagged, and all six ordinary reports were unchanged. [Evidence](../rsi/evidence/weekday-anomaly.json)
 
+## Pricing effort in sensitivity tests
+
+The unbilled-metrics fixture needed one quote instead of 19. Frugal reuses the baseline only when all billed inputs agree, including their decimal representation. The eight frozen reports were identical. Named scenarios retained independently mutable price reports. [Evidence](../rsi/evidence/sensitivity-quote-effort.json)
+
 ## Resume
 
 ```sh
@@ -270,6 +274,7 @@ python3 benchmarks/rsi_policy_window.py --anchor beef2e3
 python3 benchmarks/rsi_reused_evidence.py --anchor 6c6cb4e
 python3 benchmarks/rsi_lazy_verifier.py --anchor ffdfdf7
 python3 benchmarks/rsi_weekday_anomaly.py --anchor ec5c4b9
+python3 benchmarks/rsi_sensitivity_effort.py --anchor 1b998fc
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -282,6 +287,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Check whether sensitivity scenarios can reuse a baseline quote when billable usage is identical.
+1. Check whether a multi-quote run uses a consistent pricing date when the system clock crosses midnight.
 2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
 3. Revisit a persistent repository index only when measured repeated audits justify its cost.
