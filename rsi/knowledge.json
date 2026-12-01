@@ -94,6 +94,17 @@
         "overhead"
       ]
     },
+    "cloudflare-analytics-estimates": {
+      "conditions": "Use a reviewed single-account ungrouped GraphQL summary. Adaptive sampling can change counts, and CPU quantiles cannot establish total billable CPU.",
+      "evidence": "rsi/evidence/cloudflare-offline-import.json",
+      "lesson": "Nine offline controls preserved estimate values and actual zero while withholding billed quantities and rejecting grouped, partial-error and wrong-scope inputs.",
+      "status": "validated",
+      "tags": [
+        "billing",
+        "measurement",
+        "cloudflare"
+      ]
+    },
     "coalesced-version-authority": {
       "conditions": "Keep explicit batch scope and immutable snapshot semantics. Any remote implementation needs measured latency, a trusted authority and safe freshness policy.",
       "evidence": "rsi/evidence/bounded-authority.json",

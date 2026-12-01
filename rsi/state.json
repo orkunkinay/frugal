@@ -162,6 +162,7 @@
       "suite": "brief-graph-effort"
     },
     "cloudflare-offline-analytics-evidence": {
+      "baseline_commit": "96a37d7e53bab22ef8365b2575f7b9299e21d242",
       "estimate": {
         "confidence": ".84",
         "effort_usd": 1,
@@ -175,9 +176,13 @@
         "seconds": 20,
         "tokens": 2100
       },
+      "evidence": "rsi/evidence/cloudflare-offline-import.json",
+      "evidence_sha256": "7d4adecc9850ac594f97909a8776c964ff7933459e4b44a1aef4dd9380269d57",
+      "experiment_elapsed_ms": "111",
       "hypothesis": "Import ungrouped Cloudflare Workers analytics offline as sampled estimates while keeping invoice totals and billed request/CPU counts unverified.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "8b3d923707a8d190146f41f40c1227e2a5e212c8",
+      "status": "accepted",
+      "suite": "cloudflare-offline-import"
     },
     "confirmed-regime-switch": {
       "estimate": {
@@ -852,6 +857,24 @@
       "protocol_anchor": "34313e0e9e79f7309a4b760d4c47244ebf2b35b9",
       "status": "accepted",
       "suite": "stale-meter-observation"
+    },
+    "supabase-egress-scope-derivation": {
+      "estimate": {
+        "confidence": ".8",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".85",
+        "impact_usd": 36,
+        "implementation_usd": 6,
+        "information_usd": 8,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 22,
+        "tokens": 2350
+      },
+      "hypothesis": "Derive uncached Supabase usage from same-scope reviewed dashboard totals and isolate billing evidence to prevent double counting cached traffic.",
+      "status": "queued",
+      "suite": null
     },
     "unpriced-paths-skip-catalog": {
       "baseline_commit": "ca89e1fadea4bb0a595a8a14bcc3d15e75a68b88",

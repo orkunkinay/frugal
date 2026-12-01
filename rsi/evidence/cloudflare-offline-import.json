@@ -1,0 +1,158 @@
+{
+  "candidate_base": "0c04ab29e7e99c5a7ec1cc638aa5e12e9a8ae9dc",
+  "candidate_dirty": false,
+  "elapsed_ms": 111,
+  "passed": true,
+  "protocol_anchor": "8b3d923707a8d190146f41f40c1227e2a5e212c8",
+  "protocol_digest": "1781bd33cc8d5a94fccc08cdd4d031f062d50bf74c00dc92be7e976f967d223d",
+  "rows": {
+    "billing-unknown": {
+      "expected": {
+        "coverage": "partial",
+        "result": "unavailable"
+      },
+      "observed": {
+        "coverage": "partial",
+        "result": "unavailable"
+      }
+    },
+    "empty": {
+      "expected": {
+        "adaptive": true,
+        "counts": {
+          "errors": null,
+          "requests": null,
+          "subrequests": null
+        },
+        "coverage": "partial",
+        "cpu_billed": null,
+        "requests_billed": null,
+        "result": "inferred"
+      },
+      "observed": {
+        "adaptive": true,
+        "counts": {
+          "errors": null,
+          "requests": null,
+          "subrequests": null
+        },
+        "coverage": "partial",
+        "cpu_billed": null,
+        "requests_billed": null,
+        "result": "inferred"
+      }
+    },
+    "explicit-zero": {
+      "expected": {
+        "adaptive": true,
+        "counts": {
+          "errors": "0",
+          "requests": "0",
+          "subrequests": "0"
+        },
+        "coverage": "partial",
+        "cpu_billed": null,
+        "requests_billed": null,
+        "result": "inferred"
+      },
+      "observed": {
+        "adaptive": true,
+        "counts": {
+          "errors": "0",
+          "requests": "0",
+          "subrequests": "0"
+        },
+        "coverage": "partial",
+        "cpu_billed": null,
+        "requests_billed": null,
+        "result": "inferred"
+      }
+    },
+    "grouped": {
+      "expected": {
+        "result": "invalid"
+      },
+      "observed": {
+        "result": "invalid"
+      }
+    },
+    "multiple-accounts": {
+      "expected": {
+        "result": "invalid"
+      },
+      "observed": {
+        "result": "invalid"
+      }
+    },
+    "partial-errors": {
+      "expected": {
+        "result": "invalid"
+      },
+      "observed": {
+        "result": "invalid"
+      }
+    },
+    "sampled-decimal": {
+      "expected": {
+        "adaptive": true,
+        "counts": {
+          "errors": "3",
+          "requests": "130.25",
+          "subrequests": "500"
+        },
+        "coverage": "partial",
+        "cpu_billed": null,
+        "requests_billed": null,
+        "result": "inferred"
+      },
+      "observed": {
+        "adaptive": true,
+        "counts": {
+          "errors": "3",
+          "requests": "130.25",
+          "subrequests": "500"
+        },
+        "coverage": "partial",
+        "cpu_billed": null,
+        "requests_billed": null,
+        "result": "inferred"
+      }
+    },
+    "summary": {
+      "expected": {
+        "adaptive": true,
+        "counts": {
+          "errors": "3",
+          "requests": "130",
+          "subrequests": "500"
+        },
+        "coverage": "partial",
+        "cpu_billed": null,
+        "requests_billed": null,
+        "result": "inferred"
+      },
+      "observed": {
+        "adaptive": true,
+        "counts": {
+          "errors": "3",
+          "requests": "130",
+          "subrequests": "500"
+        },
+        "coverage": "partial",
+        "cpu_billed": null,
+        "requests_billed": null,
+        "result": "inferred"
+      }
+    },
+    "wrong-window": {
+      "expected": {
+        "result": "invalid"
+      },
+      "observed": {
+        "result": "invalid"
+      }
+    }
+  },
+  "suite": "cloudflare-offline-import",
+  "version": 1
+}
