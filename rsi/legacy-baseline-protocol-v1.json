@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "suites": {
+    "legacy-baseline": {
+      "scenarios": ["focused-valid", "focused-tampered", "compact-valid", "compact-tampered", "forecast-rejected"],
+      "quality": "Keep the valid focused and compact reports accepted despite local baseline edits. Reject versions that only match edited baselines. Preserve the rejected forecast decision."
+    }
+  }
+}
