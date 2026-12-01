@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "suites": {
+    "vercel-beta-schedules": {
+      "scenarios": ["http", "mixed", "private-ready", "private-missing-trigger", "private-multiple-triggers", "private-ambiguous", "private-source-filename", "service-boundary", "queue-only", "invalid-targets", "rewrite", "sdk"],
+      "links": {
+        "http": [["vercel.json", "app/api/work/route.ts"]],
+        "mixed": [["vercel.json", "app/api/work/route.ts"]],
+        "private-ready": [["vercel.json", "api/jobs/work.ts"]]
+      },
+      "schedules": {
+        "http": [{"config": "vercel.json", "declared": 1, "linked": 1, "queues": 0, "unresolved": 0}],
+        "mixed": [{"config": "vercel.json", "declared": 2, "linked": 1, "queues": 1, "unresolved": 0}],
+        "private-ready": [{"config": "vercel.json", "declared": 1, "linked": 1, "queues": 0, "unresolved": 0}],
+        "private-missing-trigger": [{"config": "vercel.json", "declared": 1, "linked": 0, "queues": 0, "unresolved": 1}],
+        "private-multiple-triggers": [{"config": "vercel.json", "declared": 1, "linked": 0, "queues": 0, "unresolved": 1}],
+        "private-ambiguous": [{"config": "vercel.json", "declared": 1, "linked": 0, "queues": 0, "unresolved": 1}],
+        "private-source-filename": [{"config": "vercel.json", "declared": 1, "linked": 0, "queues": 0, "unresolved": 1}],
+        "service-boundary": [{"config": "vercel.json", "declared": 1, "linked": 0, "queues": 0, "unresolved": 1}],
+        "queue-only": [{"config": "vercel.json", "declared": 1, "linked": 0, "queues": 1, "unresolved": 0}],
+        "invalid-targets": [{"config": "vercel.json", "declared": 2, "linked": 0, "queues": 0, "unresolved": 2}],
+        "rewrite": [{"config": "vercel.json", "declared": 1, "linked": 0, "queues": 0, "unresolved": 1}]
+      },
+      "quality": "Use distinct static beta, legacy cron, and runtime SDK signals. Link only documented paths and private sources with an unambiguous configured trigger. Preserve legacy links and source reads. Queue consumers, cross-service builds, and actual schedules stay unverified. No schedule name, topic, or service literal is copied."
+    }
+  }
+}
