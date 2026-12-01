@@ -155,20 +155,39 @@ def net_value(document):
 
 
 def git(*args):
-    return subprocess.check_output(["git", "-C", str(ROOT), *args],
+    return subprocess.check_output(["git", "--no-replace-objects", "-C", str(ROOT), *args],
                                    stderr=subprocess.DEVNULL, timeout=15)
+
+
+def commit_hash(value):
+    if not isinstance(value, str) or len(value) != 40 or any(char not in "0123456789abcdef" for char in value):
+        raise ValueError("experiment revisions require full commit hashes")
+    return value
+
+
+def verify_revision(anchor, baseline, candidate):
+    candidate = commit_hash(candidate)
+    if git("cat-file", "-t", candidate).strip() != b"commit":
+        raise ValueError("candidate must name a commit")
+    parent = anchor
+    if baseline is not None:
+        parent = commit_hash(baseline)
+        if anchor != parent:
+            git("merge-base", "--is-ancestor", anchor, parent)
+    git("merge-base", "--is-ancestor", parent, candidate)
 
 
 def verdict(state, evidence, entry=None):
     versioned(evidence)
     entry = entry or {}
-    anchor = entry.get("protocol_anchor", state["protocol_anchor"])
+    anchor = commit_hash(entry.get("protocol_anchor", state["protocol_anchor"]))
     if evidence["protocol_anchor"] != anchor:
         raise ValueError("report uses a different protocol anchor")
-    if len(anchor) != 40 or any(letter not in "0123456789abcdef" for letter in anchor):
-        raise ValueError("protocol anchor must be a full commit hash")
+    verify_revision(anchor, entry.get("baseline_commit"), evidence.get("candidate_base"))
     suite = evidence["suite"]
-    if suite == "sweep-effort":
+    if suite == "evidence-provenance":
+        protocol_path, runner = "rsi/provenance-protocol-v1.json", "benchmarks/rsi_provenance.py"
+    elif suite == "sweep-effort":
         protocol_path, runner = "rsi/sweep-effort-protocol-v1.json", "benchmarks/rsi_sweep_effort.py"
     elif suite == "concurrent-revision":
         protocol_path, runner = "rsi/concurrent-cache-protocol-v1.json", "benchmarks/rsi_concurrent.py"
@@ -222,10 +241,8 @@ def verdict(state, evidence, entry=None):
         errors = [(number(row["baseline_error"]), number(row["candidate_error"])) for row in rows.values()]
         passed = all(after <= before for before, after in errors) and any(
             after < before for before, after in errors)
-    elif suite in {"meter-coupling", "event-forecast", "reuse-sweep", "revision-reuse", "measurement-latency", "usage-coverage", "bounded-authority", "bounded-planning", "concurrent-revision", "sweep-effort"}:
-        baseline = entry["baseline_commit"]
-        if len(baseline) != 40 or any(letter not in "0123456789abcdef" for letter in baseline):
-            raise ValueError("baseline must be a full commit hash")
+    elif suite in {"meter-coupling", "event-forecast", "reuse-sweep", "revision-reuse", "measurement-latency", "usage-coverage", "bounded-authority", "bounded-planning", "concurrent-revision", "sweep-effort", "evidence-provenance"}:
+        baseline = commit_hash(entry["baseline_commit"])
         reference = json.loads(git("show", f"{baseline}:rsi/evidence/{suite}-baseline.json"))["rows"]
 
         def decimal_or_none(value):
@@ -265,6 +282,8 @@ def verdict(state, evidence, entry=None):
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
                          for key, row in rows.items())
+        elif suite == "evidence-provenance":
+            passed = all(row["observed"] == reference[key]["expected"] for key, row in rows.items())
         elif suite == "sweep-effort":
             passed = True
             for key, row in rows.items():
