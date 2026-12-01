@@ -41,3 +41,14 @@ Supply `limits` by metric for days to exhaustion and remaining usage. For a mode
 ## Compare architectures
 
 Measure total system effects at constant workload and product requirements. Use `frontier` with [an alternatives file](../examples/frontier.json) to apply hard constraints first and list all nondominated remaining choices. Include migration cost, ongoing ops and freshness alongside spend and latency. Evaluate static serving, client filtering, precomputed publication, bounded cache, event-driven refresh, and rate-aware background scheduling when applicable. Check correctness, access control, accessibility, SEO, cold cache behavior and outage recovery before adopting a design.
+
+
+## Compare projected workloads at matched demand
+
+```sh
+python3 scripts/frugal.py compare-workloads direct.json cached.json --demand requests --as-of 2026-11-30
+```
+
+Supply two workload models with the same scope, workload ID, currency and scenario names. Repeat `--demand` for every metric that needs to match, such as requests and payload bytes. Each specified metric must have the same unit and value on both sides in every scenario. Model complete affected billing scopes and include changed fees, credits and services. Pair matching scenarios only when latency, freshness, access and other product requirements also match. The tool checks modelled demand. It cannot verify product equivalence or an inventory declared complete.
+
+Each delta is candidate minus baseline. A total stays unknown when coverage is partial, a charge is unavailable or pricing is stale. Meter lines show both sides and distinguish a missing entry from an explicit zero. Vary reuse and demand across representative scenarios before drawing a break-even conclusion. Use the [net-value calculation](rsi.md) to account for migration and operating effort.

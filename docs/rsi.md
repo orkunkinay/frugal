@@ -18,6 +18,15 @@ The key gaps were evidence about the cost of analysis itself, comparisons across
 
 The frozen trials took approximately 3.09 s, 0.01 s, and 0.11 s respectively, including their workload evaluation. Timing samples are local and noisy. Reads and serialized bytes are resource or context proxies. The default skill went from 2,528 to 2,086 bytes. We did not measure assistant tokens, labour, overall development time, or monetary savings. The experiments used local tools, with no paid calls or infrastructure changes.
 
+## Second round
+
+| Hypothesis | Controlled comparison | Decision |
+| --- | --- | --- |
+| Three consistent outliers identify a lasting demand shift. | At 16 rolling forecast origins per workload, the rule cut cumulative three-day absolute error from 3,000 to 2,400 MB for both sustained increases and decreases. It raised error from 7,200 to 9,600 MB for a three-day spike. Stable, weekly, and single-spike errors were unchanged. | Rejected. The default stays in place. The same initial observations can precede a burst or a lasting change. [Rolling-origin method](https://otexts.com/fpp3/tscv.html) · [Evidence](../rsi/evidence/regime-confirmation.json) |
+| Compare all projected meters under matched demand. | At 1,000 requests, the candidate made 350 fewer origin calls yet cost $1.20 more in the expected synthetic scenario. It cost $4.20 less when warm, $5.40 more when cold, and returned an unknown total delta when cache-write consumption was missing. | Accepted. Use `compare-workloads` to see the fixed fees, credits and metered lines alongside each scenario's total. [Evidence](../rsi/evidence/meter-coupling.json) |
+
+The combined evaluation portions took about 25 ms on the development machine. The tariffs and counters were synthetic. The comparison says nothing about actual Ambleout costs or savings. In the fixture, the direct path costs $15 and the cached path costs $8.40 plus $0.012 per miss. They tie at 550 misses out of 1,000 requests, or 45% reuse. Actual break-even moves with tiers, credits, storage and other costs.
+
 ## Resume
 
 ```sh
@@ -26,6 +35,8 @@ python3 scripts/rsi.py retrieve caching bandwidth --limit 3
 python3 benchmarks/rsi.py diff-scan --anchor 6f9b9a5
 python3 benchmarks/rsi.py forecast --anchor 6f9b9a5
 python3 benchmarks/rsi_context.py --anchor 1f6631d
+python3 benchmarks/rsi_round2.py regime-confirmation --anchor c8951ef
+python3 benchmarks/rsi_round2.py meter-coupling --anchor c8951ef
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Scores rank expected benefit plus information value, less implementation effort and risk, per estimated experiment second. Treat those inputs as guesses. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -38,6 +49,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Test a confirmed change-point forecast against sustained shifts, temporary surges and recurring patterns. Calibrate with separate data and hold out previously unseen schedules.
-2. Replay one public catalogue and a different workload with origin, database, cache and regeneration counters. Derive a break-even range and identify where a cache shifts cost, reduces freshness, or costs more than direct reads.
+1. Sweep reuse across billing tiers, storage residency and multiple providers. Replay a matched catalogue and a different workload if origin, database, cache and regeneration inputs are available.
+2. Test an explicit forecast scenario conditioned on a scheduled or independently verified event. Keep the default estimate visible and evaluate against separately held-out schedules.
 3. Test version-aware reuse under high churn, authorisation boundaries, restart and retention. Revisit a persistent full-repository index only if repeated auditing demand justifies its maintenance and validation overhead.
