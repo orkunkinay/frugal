@@ -1,0 +1,183 @@
+{
+  "candidate_base": "ac34783a0d0262a81f2e255246c433f3514215d6",
+  "candidate_dirty": false,
+  "elapsed_ms": 12,
+  "passed": null,
+  "protocol_anchor": "ac34783a0d0262a81f2e255246c433f3514215d6",
+  "protocol_digest": "ce963fe6e879d4c3a4ca97ea088f54ec4fb9f0f1fafba75e79292886e9653494",
+  "rows": {
+    "account-mismatch": {
+      "expected": {
+        "error": true
+      },
+      "observed": {
+        "account_requests": "100",
+        "app_demand": "100",
+        "baseline": "25.00",
+        "candidate": "25.00",
+        "delta": "0.00",
+        "digest": "28dbc6b3320a1536e79ee4aa90e61260062723e5e2cb8a8e43576634202b74b5",
+        "records_background": false
+      }
+    },
+    "demand-mismatch": {
+      "expected": {
+        "error": true
+      },
+      "observed": {
+        "error": true
+      }
+    },
+    "missing-app-meter": {
+      "expected": {
+        "account_requests": "100",
+        "app_demand": "100",
+        "baseline": "30.40",
+        "candidate": null,
+        "delta": null,
+        "records_background": true
+      },
+      "observed": {
+        "account_requests": "100",
+        "app_demand": "100",
+        "baseline": "25.00",
+        "candidate": null,
+        "delta": null,
+        "digest": "77c7cd6050186ed09190e7a2a730ffcfc63a86fbaf5858b349a7468df51b634e",
+        "records_background": false
+      }
+    },
+    "scope-mismatch": {
+      "expected": {
+        "error": true
+      },
+      "observed": {
+        "account_requests": "100",
+        "app_demand": "100",
+        "baseline": "25.00",
+        "candidate": "25.00",
+        "delta": "0.00",
+        "digest": "f1830558d0a4d4d59d64c25312e5bf471344803ed11ab95807ddd927eeec8e0b",
+        "records_background": false
+      }
+    },
+    "shared-demand-meter": {
+      "expected": {
+        "account_requests": "300",
+        "app_demand": "100",
+        "baseline": "30.40",
+        "candidate": "26.80",
+        "delta": "-3.60",
+        "records_background": true
+      },
+      "observed": {
+        "account_requests": "100",
+        "app_demand": "100",
+        "baseline": "25.00",
+        "candidate": "25.00",
+        "delta": "0.00",
+        "digest": "f1830558d0a4d4d59d64c25312e5bf471344803ed11ab95807ddd927eeec8e0b",
+        "records_background": false
+      }
+    },
+    "standalone": {
+      "expected": {
+        "account_requests": "100",
+        "app_demand": "100",
+        "baseline": "25.00",
+        "candidate": "25.00",
+        "delta": "0.00",
+        "records_background": false
+      },
+      "observed": {
+        "account_requests": "100",
+        "app_demand": "100",
+        "baseline": "25.00",
+        "candidate": "25.00",
+        "delta": "0.00",
+        "digest": "f1830558d0a4d4d59d64c25312e5bf471344803ed11ab95807ddd927eeec8e0b",
+        "records_background": false
+      }
+    },
+    "sweep": {
+      "expected": {
+        "deltas": [
+          "-5.40",
+          "-3.60",
+          "0.00"
+        ],
+        "records_background": true,
+        "ties": [
+          "80"
+        ]
+      },
+      "observed": {
+        "deltas": [
+          "0.00",
+          "0.00",
+          "0.00"
+        ],
+        "records_background": false,
+        "ties": [
+          "20",
+          "40",
+          "80"
+        ]
+      }
+    },
+    "unit-mismatch": {
+      "expected": {
+        "error": true
+      },
+      "observed": {
+        "account_requests": "100",
+        "app_demand": "100",
+        "baseline": "25.00",
+        "candidate": "25.00",
+        "delta": "0.00",
+        "digest": "f1830558d0a4d4d59d64c25312e5bf471344803ed11ab95807ddd927eeec8e0b",
+        "records_background": false
+      }
+    },
+    "unknown-background": {
+      "expected": {
+        "account_requests": "100",
+        "app_demand": "100",
+        "baseline": null,
+        "candidate": null,
+        "delta": null,
+        "records_background": true
+      },
+      "observed": {
+        "account_requests": "100",
+        "app_demand": "100",
+        "baseline": "25.00",
+        "candidate": "25.00",
+        "delta": "0.00",
+        "digest": "f1830558d0a4d4d59d64c25312e5bf471344803ed11ab95807ddd927eeec8e0b",
+        "records_background": false
+      }
+    },
+    "used-allowance": {
+      "expected": {
+        "account_requests": "100",
+        "app_demand": "100",
+        "baseline": "30.40",
+        "candidate": "26.80",
+        "delta": "-3.60",
+        "records_background": true
+      },
+      "observed": {
+        "account_requests": "100",
+        "app_demand": "100",
+        "baseline": "25.00",
+        "candidate": "25.00",
+        "delta": "0.00",
+        "digest": "f1830558d0a4d4d59d64c25312e5bf471344803ed11ab95807ddd927eeec8e0b",
+        "records_background": false
+      }
+    }
+  },
+  "suite": "shared-allowance",
+  "version": 1
+}
