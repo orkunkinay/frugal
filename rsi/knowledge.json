@@ -478,7 +478,7 @@
     "retrieve-from-scan-context": {
       "conditions": "Use a saved scan or trace first. Topic mapping uses known provider and rule codes and returns bounded lessons with their evidence conditions.",
       "evidence": "rsi/evidence/guided-memory.json",
-      "lesson": "Seven controls surfaced relevant provider or failure lessons, left unknown inputs empty and preserved explicit manual tags without reopening source.",
+      "lesson": "Seven controls surfaced relevant provider or failure lessons, left unknown inputs empty and preserved explicit manual tags without reopening source. Typed schedule summaries and trace links now select legacy or beta scheduling lessons without reopening source.",
       "status": "validated",
       "tags": [
         "context",
@@ -645,7 +645,8 @@
         "vercel",
         "scheduling",
         "analysis",
-        "runtime"
+        "runtime",
+        "legacy-cron"
       ]
     },
     "uncertainty-aware-architecture-frontier": {
@@ -692,7 +693,8 @@
         "vercel",
         "scheduling",
         "analysis",
-        "runtime"
+        "runtime",
+        "vercel-schedules"
       ]
     },
     "weekday-forecast-after-holdout": {

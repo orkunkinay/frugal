@@ -1,0 +1,136 @@
+{
+  "candidate_base": "cefd0b6fa9aaab68d63ae7f27feb8f0a971741a8",
+  "candidate_dirty": false,
+  "elapsed_ms": 13,
+  "passed": true,
+  "protocol_anchor": "5f3f5879d174b980d5af9434138d42f78ec965a8",
+  "protocol_digest": "4fe246e3a4653dead0f748435523811c78be6b9df213fd0b318c3236aebe6502",
+  "rows": {
+    "arbitrary-text": {
+      "bytes": 222,
+      "digest": "2f1f50c2d32ddc3cc48d8da0cf3740438d5a9a6d8e67a9adacf5e76674d37adc",
+      "disclosed": false,
+      "ids": [
+        "a-general-vercel"
+      ],
+      "tags": [
+        "vercel"
+      ]
+    },
+    "bad-repository-count": {
+      "bytes": 222,
+      "digest": "2f1f50c2d32ddc3cc48d8da0cf3740438d5a9a6d8e67a9adacf5e76674d37adc",
+      "disclosed": false,
+      "ids": [
+        "a-general-vercel"
+      ],
+      "tags": [
+        "vercel"
+      ]
+    },
+    "beta-trace": {
+      "bytes": 339,
+      "digest": "84ac237a0ad75f0f680edf608480e958d7cb12db73fa1686b37b853f19e8a290",
+      "disclosed": false,
+      "ids": [
+        "beta-schedules"
+      ],
+      "tags": [
+        "scheduling",
+        "vercel",
+        "vercel-schedules"
+      ]
+    },
+    "generic": {
+      "bytes": 222,
+      "digest": "2f1f50c2d32ddc3cc48d8da0cf3740438d5a9a6d8e67a9adacf5e76674d37adc",
+      "disclosed": false,
+      "ids": [
+        "a-general-vercel"
+      ],
+      "tags": [
+        "vercel"
+      ]
+    },
+    "legacy-trace": {
+      "bytes": 330,
+      "digest": "858c7f7ed94688bffaafe031535bb5eb760cdd51d959ef2fc02f628c210f69fb",
+      "disclosed": false,
+      "ids": [
+        "legacy-cron"
+      ],
+      "tags": [
+        "legacy-cron",
+        "scheduling",
+        "vercel"
+      ]
+    },
+    "malformed": {
+      "bytes": 222,
+      "digest": "2f1f50c2d32ddc3cc48d8da0cf3740438d5a9a6d8e67a9adacf5e76674d37adc",
+      "disclosed": false,
+      "ids": [
+        "a-general-vercel"
+      ],
+      "tags": [
+        "vercel"
+      ]
+    },
+    "mixed": {
+      "bytes": 600,
+      "digest": "7514e6022bb7d711c99238de3ab7684dbbbccb6aa71d11a606a4a538eaed30fb",
+      "disclosed": false,
+      "ids": [
+        "beta-schedules",
+        "legacy-cron"
+      ],
+      "tags": [
+        "legacy-cron",
+        "scheduling",
+        "vercel",
+        "vercel-schedules"
+      ]
+    },
+    "rejected": {
+      "bytes": 327,
+      "digest": "1dfc3c468cf1691a3b448dd2f6331d448b451fd83e698da2806379fd56f5ee83",
+      "disclosed": false,
+      "ids": [
+        "rejected-schedule-observation"
+      ],
+      "tags": [
+        "legacy-cron",
+        "scheduling",
+        "vercel"
+      ]
+    },
+    "sdk": {
+      "bytes": 339,
+      "digest": "84ac237a0ad75f0f680edf608480e958d7cb12db73fa1686b37b853f19e8a290",
+      "disclosed": false,
+      "ids": [
+        "beta-schedules"
+      ],
+      "tags": [
+        "scheduling",
+        "vercel",
+        "vercel-schedules"
+      ]
+    },
+    "unresolved": {
+      "bytes": 330,
+      "digest": "858c7f7ed94688bffaafe031535bb5eb760cdd51d959ef2fc02f628c210f69fb",
+      "disclosed": false,
+      "ids": [
+        "legacy-cron"
+      ],
+      "tags": [
+        "legacy-cron",
+        "scheduling",
+        "vercel"
+      ]
+    }
+  },
+  "suite": "schedule-memory",
+  "version": 1
+}

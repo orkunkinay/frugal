@@ -620,6 +620,24 @@
       "status": "accepted",
       "suite": "javascript-iteration"
     },
+    "lazy-rsi-write-backends": {
+      "estimate": {
+        "confidence": ".91",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".9",
+        "impact_usd": 23,
+        "implementation_usd": 4,
+        "information_usd": 9,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 24,
+        "tokens": 2400
+      },
+      "hypothesis": "Keep SQLite and checkpoint-replacement libraries out of read-only RSI commands. Validate exact output and error handling, and test whether read-only commands can run without SQLite.",
+      "status": "queued",
+      "suite": null
+    },
     "long-lived-index": {
       "estimate": {
         "confidence": ".2",
@@ -1005,6 +1023,7 @@
       "suite": "route-meter-trace"
     },
     "route-schedule-memory": {
+      "baseline_commit": "ca1e15be4d60009cf183a53a4fef9f9a87f8ca8f",
       "estimate": {
         "confidence": ".88",
         "effort_usd": 1,
@@ -1018,9 +1037,13 @@
         "seconds": 23,
         "tokens": 2400
       },
+      "evidence": "rsi/evidence/schedule-memory.json",
+      "evidence_sha256": "8dddb503489f672aee0b39ff32259440d506eaffc6cfcc70fd6e9ff4f182fba4",
+      "experiment_elapsed_ms": "13",
       "hypothesis": "Use structured schedule evidence to retrieve the relevant validated scheduler lessons directly. Keep ordinary scans and malformed signals unchanged and measure the context delivered to the agent.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "5f3f5879d174b980d5af9434138d42f78ec965a8",
+      "status": "accepted",
+      "suite": "schedule-memory"
     },
     "scan-driven-lesson-selection": {
       "baseline_commit": "e46946eb945c779df2851a67e11f89eb22ab0ffc",
