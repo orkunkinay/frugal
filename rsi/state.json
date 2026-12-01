@@ -776,6 +776,24 @@
       "status": "accepted",
       "suite": "paired-scenario-frontier"
     },
+    "precision-independent-net-value": {
+      "estimate": {
+        "confidence": ".95",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".9",
+        "impact_usd": 27,
+        "implementation_usd": 4,
+        "information_usd": 9,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 20,
+        "tokens": 2200
+      },
+      "hypothesis": "Keep net-value decisions invariant to the caller's decimal context, including small savings near break-even and large valid inputs. Check the exact sign before accepting or stopping an experiment.",
+      "status": "queued",
+      "suite": null
+    },
     "price-selected-policy-scenario": {
       "baseline_commit": "086fbbe5807427c065e90cf39edf827029640714",
       "estimate": {
