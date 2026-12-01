@@ -139,6 +139,17 @@
         "analysis"
       ]
     },
+    "compact-rsi-progress-summary": {
+      "conditions": "Recorded elapsed time covers the stored benchmark runs. It does not include session time, engineering work, tokens, or billed expenses.",
+      "evidence": "rsi/evidence/progress-summary.json",
+      "lesson": "A 196-byte report preserved decision counts and durations from a 38,475-byte state, including the difference between unknown and measured zero time.",
+      "status": "validated",
+      "tags": [
+        "context",
+        "overhead",
+        "planning"
+      ]
+    },
     "compact-scan-skips-graph": {
       "conditions": "This applies to the brief CLI and retains the normal static analysis and finding coverage. Focused scans can still be dominated by Git discovery.",
       "evidence": "rsi/evidence/brief-graph-effort.json",

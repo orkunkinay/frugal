@@ -185,6 +185,7 @@
       "suite": "cloudflare-offline-import"
     },
     "compact-progress-evidence": {
+      "baseline_commit": "909abeebb535302dc58e7c1a74a85413bdb61005",
       "estimate": {
         "confidence": ".87",
         "effort_usd": 1,
@@ -198,9 +199,13 @@
         "seconds": 14,
         "tokens": 1500
       },
+      "evidence": "rsi/evidence/progress-summary.json",
+      "evidence_sha256": "39047faf06b17b8ba1db27a85949816d83dc1e0568d4728fbd89dfdeabac3455",
+      "experiment_elapsed_ms": "20",
       "hypothesis": "Summarize status counts and actually recorded experiment time in a bounded local report so resuming sessions do not load the full ledger to assess progress.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "55973fa91f0428f5a10871fb1ebb70c64690c1ed",
+      "status": "accepted",
+      "suite": "progress-summary"
     },
     "confirmed-regime-switch": {
       "estimate": {
@@ -788,6 +793,24 @@
       "protocol_anchor": "a5fe77627a45443d6b65919ed32f87457dcaee73",
       "status": "accepted",
       "suite": "concurrent-recording"
+    },
+    "shared-allowance-comparisons": {
+      "estimate": {
+        "confidence": ".82",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".9",
+        "impact_usd": 44,
+        "implementation_usd": 7,
+        "information_usd": 9,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 25,
+        "tokens": 2550
+      },
+      "hypothesis": "Compare application variants in the same billing account context, with explicit unchanged background usage consuming shared allowances and separate workload demand checks.",
+      "status": "queued",
+      "suite": null
     },
     "shared-budget-crossing": {
       "baseline_commit": "fddf37ccaee85faf3ed47e47fd9dbc08c7af45f7",
