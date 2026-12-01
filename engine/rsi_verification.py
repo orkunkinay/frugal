@@ -12,7 +12,12 @@ HISTORICAL_BASELINES = {
     "diff-scan": "6f7ee518db26e7d51bf33f53daed9ff3a56082e7",
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
+FROZEN_INPUTS = {
+    "ambleout-archived-routes": ("benchmarks/fixtures/ambleout/vercel.json",
+                                 "benchmarks/fixtures/ambleout/vercel-routes.json"),
+}
 SUITES = {
+    "ambleout-archived-routes": ("rsi/ambleout-attribution-protocol-v1.json", "benchmarks/rsi_ambleout_attribution.py"),
     "exact-planning-order": ("rsi/plan-precision-protocol-v1.json", "benchmarks/rsi_plan_precision.py"),
     "decimal-input-bounds": ("rsi/decimal-bounds-protocol-v1.json", "benchmarks/rsi_decimal_bounds.py"),
     "net-value-precision": ("rsi/net-precision-protocol-v1.json", "benchmarks/rsi_net_precision.py"),
@@ -148,11 +153,15 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
     verify_revision(historical_baseline or anchor, None if historical_baseline else baseline,
                     evidence.get("candidate_base"), git, history)
     pinned_paths = (protocol_path, runner)
-    revisions = [f"{anchor}:{path}" for path in pinned_paths]
+    inputs = FROZEN_INPUTS.get(suite, ())
+    revisions = [f"{anchor}:{path}" for path in (*pinned_paths, *inputs)]
     if suite not in BASELINE_FREE_SUITES:
         baseline = commit_hash(baseline)
         revisions.append(f"{baseline}:rsi/evidence/{suite}-baseline.json")
-    protocol_bytes, runner_bytes, *baseline_blobs = frozen_blobs(revisions)
+    protocol_bytes, runner_bytes, *remaining = frozen_blobs(revisions)
+    input_blobs, baseline_blobs = remaining[:len(inputs)], remaining[len(inputs):]
+    if any(pinned != (root / path).read_bytes() for path, pinned in zip(inputs, input_blobs)):
+        raise ValueError("archived fixture differs from its anchor")
     digest = hashlib.sha256()
     for path, pinned in zip(pinned_paths, (protocol_bytes, runner_bytes)):
         if pinned != (root / path).read_bytes():
@@ -226,6 +235,13 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                          and number(row["observed_invocations"]) == reference[key]["archive_invocations"]
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
+                         for key, row in rows.items())
+        elif suite == "ambleout-archived-routes":
+            passed = all(row["kind"] == "observability" and row["coverage"] == "partial"
+                         and row["admits_billing"] is False
+                         and [row[field] for field in ("status", "quantities")] == contract["expected"][key]
+                         and (key == "wrong-window" or row["quantities"][:2] ==
+                              [reference[key]["total"], reference[key]["grouped"]])
                          for key, row in rows.items())
         elif suite == "exact-planning-order":
             passed = all(set(row) == {"ordinary", "tight", "restricted"}
