@@ -120,6 +120,10 @@ When a meter went missing at the latest complete snapshot, Frugal retained its l
 
 `python3 scripts/rsi.py audit` checks decision metadata and artifact checksums without running Git or benchmarks. It passed 29 saved decisions and identified five kinds of invalid records in the controlled test. Reads reject named pipes, which previously could block the process. Checksums detect changes against the saved log. The pinned harness remains the independent reproduction step. [Evidence](../rsi/evidence/evidence-log-audit.json)
 
+## Concurrent recording
+
+Two simultaneous record commands could both report success while one decision went missing. The recorder now holds a local lock across validation and replacement. Trials preserved distinct decisions, allowed one success for duplicate submissions, and allowed the second writer to finish when the first failed. [Evidence](../rsi/evidence/concurrent-recording.json)
+
 ## Resume
 
 ```sh
@@ -155,18 +159,19 @@ python3 benchmarks/rsi_python_iteration.py --anchor 38212e1
 python3 benchmarks/rsi_memory_outcomes.py --anchor c754630
 python3 benchmarks/rsi_stale_meter.py --anchor 34313e0
 python3 benchmarks/rsi_evidence_audit.py --anchor 9c75e1e
+python3 benchmarks/rsi_concurrent_recording.py --anchor a5fe776
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
 2. Retrieve a few [lessons](../rsi/knowledge.json) by matching tags and read the attached evidence if it affects the decision. The shared state and memory each cap active entries at 64. Review stale lessons, consolidate overlap and move old detail into Git history. Keep confidential raw data outside the repository. Public evidence here contains local fixture summaries or previously sanitised counters.
 3. Freeze the protocol version, workload, quality controls and runner in Git before candidate changes. Keep a pre-change baseline and use an isolated candidate commit or worktree. Include failures, bursts, cold demand and comparable control cases when relevant. For wider comparison use [the paired trial harness](../benchmarks/README.md#matched-coding-agent-trials). The prepared agent arms have yet to be run.
-4. Run the pinned harness from a clean checkout with its Git history. Save its reviewed, sanitised JSON under `rsi/evidence/`, then explicitly run `python3 scripts/rsi.py record <id> rsi/evidence/<report>.json` for a registered suite. Record one experiment at a time. The validator checks candidate ancestry, the pinned protocol and runner, all expected workloads, the result and tracked-state cleanliness. Review artifacts and replay before accepting, and preserve failures or inconclusive evidence. Revert a failed candidate if it was committed.
+4. Run the pinned harness from a clean checkout with its Git history. Save its reviewed, sanitised JSON under `rsi/evidence/`, then explicitly run `python3 scripts/rsi.py record <id> rsi/evidence/<report>.json` for a registered suite. Recorder invocations use a per-file lock. Coordinate manual state edits separately. The validator checks candidate ancestry, the pinned protocol and runner, all expected workloads, the result and tracked-state cleanliness. Review artifacts and replay before accepting, and preserve failures or inconclusive evidence. Revert a failed candidate if it was committed.
 5. Re-run the normal test suite and preserve execution semantics. Use [the net-value check](../references/rsi.md) when measurements or credible prices are available. It accounts for operating, experiment, implementation and maintenance costs over the same scope and period. Stop when the upper net estimate is non-positive. When bounds straddle zero, collect only evidence valuable enough to justify its cost.
 
 The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](../rsi/context-protocol-v1.json) are reviewed contracts. Candidate changes should never edit their acceptance criteria, fixtures, or benchmark runner to pass. Compare to their pinned Git revisions. New acceptance rules belong in a separately reviewed protocol version with a separate baseline. Broader product requirements, privacy, access, and human approval still require review beyond the suite.
 
 ## Next investigations
 
-1. Test whether two local writers can record decisions without overwriting one another.
+1. Test whether finalized additive meter records can safely cover a billing window when split across reports.
 2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
 3. Revisit a persistent repository index only when measured repeated audits justify its cost.
