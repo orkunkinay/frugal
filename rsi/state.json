@@ -175,6 +175,24 @@
       "status": "queued",
       "suite": null
     },
+    "measurable-workload-match": {
+      "estimate": {
+        "confidence": ".82",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".92",
+        "impact_usd": 28,
+        "implementation_usd": 5,
+        "information_usd": 8,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 12,
+        "tokens": 1450
+      },
+      "hypothesis": "Require selected workload counters to match before judging cost regressions, to catch misleading comparisons that currently share only an ID.",
+      "status": "queued",
+      "suite": null
+    },
     "measurement-latency": {
       "baseline_commit": "81449011fe940ef77c5e3af22aa362966bd8a246",
       "estimate": {
