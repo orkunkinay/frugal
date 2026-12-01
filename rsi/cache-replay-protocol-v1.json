@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "suites": {
+    "cache-capacity-replay": {
+      "scenarios": ["cyclic", "cold", "grouped", "bursts", "unknown-bytes", "unknown-hit", "single-entry", "bounded-work", "raw-key", "unsupported-expiry", "repeated-capacity", "oversize", "negative-bytes"],
+      "invalid": ["raw-key", "unsupported-expiry", "repeated-capacity", "oversize", "negative-bytes"],
+      "quality": "Match the independently replayed ordered LRU results exactly under cold start, shifts, distinct capacities, and byte uncertainty. Preserve unknown misses, never echo raw keys, reject unsupported cache models and inputs beyond the bounded workload. Record measured local effort without a wall-time acceptance threshold."
+    }
+  }
+}
