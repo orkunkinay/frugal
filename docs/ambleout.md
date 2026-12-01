@@ -51,3 +51,6 @@ Reproduce the gate with `python3 benchmarks/run.py`. With the Ambleout checkout 
 ## What the improvement loop carries forward
 
 The same 561-request human replay is an appropriate first comparison for this serving change. The crawler flow that respected site rules followed fewer links after the change. Keep that effect separate from the reduction in bytes and work for a matched request stream. The improvement queue calls for a matched replay that records origin, database, cache and regeneration costs together. That experiment has yet to run. [Frugal’s improvement history](rsi.md)
+
+
+Frugal replayed the archived counters through the coverage check. It matched 586,959 observed invocations but could not establish billed origin transfer or database egress for that exact window. The replay did not query production or establish a complete bill. [Coverage evidence](../rsi/evidence/usage-coverage.json)

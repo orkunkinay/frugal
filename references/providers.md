@@ -30,3 +30,10 @@ For other exports, normalize one `usage` map as documented in [policy](policy.md
 2. Add a sourced profile in `pricing/catalog.json` with explicit units, rate denominators, eligibility, retrieval date and freshness. Use a separate profile for a materially different plan or region. Verify caps, marginal tier boundaries, and the accounting level before naming meters. Increment the catalog revision and test known official examples.
 3. Normalize supported numeric counters from an export. Reject ambiguous groupings, unknown unit conversions, and missing values. Include a fixture that exercises the real response schema without identifiers, request URLs, headers or secrets.
 4. Document known gaps. For custom or negotiated prices, use `--pricing` with the complete profile under its key. Check rates against your contract. Quote values in one declared currency with any FX conversion performed and dated outside Frugal.
+
+
+## Reconcile measurements before pricing
+
+Run `python3 scripts/frugal.py reconcile-usage manifest.json` for a version 1 evidence manifest. Set `scope`, a `window` with UTC `start` and `end` timestamps including seconds and a final `Z`, and a `required` mapping from meter to `unit` and `kind` (`billing` or `observability`). In `snapshots`, list each source's unique `id`, `scope`, `window`, `kind`, and `usage` mapping of meter to `unit` and `value`. Use null for missing values.
+
+An exact, uniquely usable source resolves each required meter. Multiple usable sources cause a conflict, even when their values agree. Missing or incompatible evidence stays unknown with reasons where available. Complete coverage applies only to the requested inventory. Check provenance and tariff applicability separately.
