@@ -142,22 +142,26 @@ def _check(policy, candidate, baseline, as_of):
 def frontier(document):
     versioned(document)
     mode = document.get("mode", "points")
-    if mode not in {"points", "intervals"}:
-        raise ValueError("frontier mode must be points or intervals")
+    if mode not in {"points", "intervals", "paired-scenarios"}:
+        raise ValueError("unknown frontier mode")
     objectives = document["objectives"]
     if not objectives or any(direction not in {"min", "max"} for direction in objectives.values()):
         raise ValueError("objectives require min/max directions")
     alternatives = document["alternatives"]
     use_intervals = mode == "intervals"
-    if use_intervals and (len(alternatives) > 200 or len(objectives) > 16):
-        raise ValueError("interval frontier supports up to 200 alternatives and 16 objectives")
+    report_uncertainty = mode != "points"
+    if report_uncertainty and (len(alternatives) > 200 or len(objectives) > 16):
+        raise ValueError("bounded frontiers support up to 200 alternatives and 16 objectives")
+    rules = document.get("limits", {})
+    if mode == "paired-scenarios":
+        objectives, rules, alternatives = pair_scenarios(document, objectives, rules, alternatives)
     limits = {}
-    for metric, rule in document.get("limits", {}).items():
+    for metric, rule in rules.items():
         if not rule or set(rule) - {"min", "max"}:
             raise ValueError("frontier limits require min or max")
         minimum, maximum = (number(rule[key]) if key in rule else None for key in ("min", "max"))
-        if use_intervals and minimum is not None and maximum is not None and minimum > maximum:
-            raise ValueError("interval frontier limits are contradictory")
+        if report_uncertainty and minimum is not None and maximum is not None and minimum > maximum:
+            raise ValueError("frontier limits are contradictory")
         limits[metric] = (minimum, maximum)
 
     eligible, excluded, uncertain = {}, {}, {}
@@ -168,7 +172,7 @@ def frontier(document):
         unresolved = set()
         for metric, (minimum, maximum) in limits.items():
             if metric not in bounds:
-                (unresolved if use_intervals else violated).add(metric)
+                (unresolved if report_uncertainty else violated).add(metric)
                 continue
             low, high = bounds[metric]
             if (minimum is not None and high < minimum) or (maximum is not None and low > maximum):
@@ -185,9 +189,39 @@ def frontier(document):
     efficient = sorted(name for name, vector in eligible.items()
                        if not any(dominates(other, vector) for other in eligible.values()))
     result = dict(version=1, efficient=efficient, excluded=excluded, feasible=sorted(eligible))
-    if use_intervals:
+    if report_uncertainty:
         result["uncertain"] = uncertain
     return result
+
+
+def pair_scenarios(document, objectives, limits, alternatives):
+    scenarios = document["scenarios"]
+    if not isinstance(scenarios, list) or not 2 <= len(scenarios) <= 12:
+        raise ValueError("paired frontiers require 2–12 scenarios")
+    scenarios = [identifier(name) for name in scenarios]
+    if len(set(scenarios)) != len(scenarios):
+        raise ValueError("paired scenario names must be unique")
+    metrics = objectives.keys() | limits.keys()
+    if len(metrics) * len(scenarios) > 128:
+        raise ValueError("paired frontier supports at most 128 scenario metrics")
+    match = document.get("match", [])
+    if not isinstance(match, list) or len(match) > 16 or any(not isinstance(key, str) or not key for key in match):
+        raise ValueError("paired match requires up to 16 demand metrics")
+    expected_cases = set(scenarios)
+    common_demand = {}
+    expanded = {}
+    for name, cases in alternatives.items():
+        if set(cases) != expected_cases:
+            raise ValueError("each alternative requires the same named scenarios")
+        for scenario in scenarios:
+            values = cases[scenario]
+            demand = tuple(number(values[key]) if values.get(key) is not None else None for key in match)
+            if None in demand or common_demand.setdefault(scenario, demand) != demand:
+                raise ValueError("paired demand differs or is unavailable")
+        expanded[name] = {f"{scenario}/{metric}": cases[scenario].get(metric)
+                          for scenario in scenarios for metric in metrics}
+    return ({f"{scenario}/{metric}": direction for scenario in scenarios for metric, direction in objectives.items()},
+            {f"{scenario}/{metric}": rule for scenario in scenarios for metric, rule in limits.items()}, expanded)
 
 
 def interval_value(value, use_intervals):
