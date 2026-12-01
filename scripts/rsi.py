@@ -4,6 +4,7 @@
 import argparse
 from decimal import Decimal
 import hashlib
+from itertools import combinations
 import json
 from pathlib import Path
 import subprocess
@@ -60,17 +61,44 @@ def plan(state, seconds, tokens, limit):
             raise ValueError("experiments require a positive time budget")
         else:
             ranked.append((score / experiment_seconds, key, score, experiment_seconds, experiment_tokens))
-    choices = []
-    for _, key, score, duration, context in sorted(ranked, key=lambda item: (-item[0], item[1])):
-        if len(choices) == limit or duration > seconds or context > tokens:
-            deferred[key] = "session-cap"
-            continue
-        choices.append(dict(id=key, hypothesis=state["hypotheses"][key]["hypothesis"],
-                            estimated_value_usd=score, seconds=duration, tokens=context))
-        seconds -= duration
-        tokens -= context
-    return dict(choices=choices, deferred=deferred, remaining_seconds=seconds,
-                remaining_tokens=tokens, basis="planning estimates", stop=not choices)
+    ranked.sort(key=lambda item: (-item[0], item[1]))
+    short_queue = len(ranked) <= 12
+    selected = select_experiments(ranked, seconds, tokens, limit, short_queue)
+    selected_ids = {item[1] for item in selected}
+    deferred.update({item[1]: "session-cap" for item in ranked if item[1] not in selected_ids})
+    choices = [dict(id=key, hypothesis=state["hypotheses"][key]["hypothesis"],
+                    estimated_value_usd=score, seconds=duration, tokens=context)
+               for _, key, score, duration, context in selected]
+    return dict(choices=choices, deferred=deferred,
+                remaining_seconds=seconds - sum(item[3] for item in selected),
+                remaining_tokens=tokens - sum(item[4] for item in selected),
+                selection="bounded-exact" if short_queue else "greedy",
+                basis="planning estimates", stop=not choices)
+
+
+def select_experiments(ranked, seconds, tokens, limit, short_queue):
+    selected = []
+    time_left, context_left = seconds, tokens
+    for item in ranked:
+        _, _, _, duration, context = item
+        if len(selected) == limit:
+            break
+        if duration <= time_left and context <= context_left:
+            selected.append(item)
+            time_left -= duration
+            context_left -= context
+    if not short_queue or len(selected) == len(ranked):
+        return selected
+
+    best = sum(item[2] for item in selected)
+    feasible_items = [item for item in ranked if item[3] <= seconds and item[4] <= tokens]
+    for size in range(1, min(limit, len(feasible_items)) + 1):
+        for group in combinations(feasible_items, size):
+            value = sum(item[2] for item in group)
+            if (value > best and sum(item[3] for item in group) <= seconds
+                    and sum(item[4] for item in group) <= tokens):
+                best, selected = value, group
+    return selected
 
 
 def retrieve(knowledge, tags, limit):
@@ -140,7 +168,9 @@ def verdict(state, evidence, entry=None):
     if len(anchor) != 40 or any(letter not in "0123456789abcdef" for letter in anchor):
         raise ValueError("protocol anchor must be a full commit hash")
     suite = evidence["suite"]
-    if suite == "bounded-authority":
+    if suite == "bounded-planning":
+        protocol_path, runner = "rsi/scheduler-protocol-v1.json", "benchmarks/rsi_scheduler.py"
+    elif suite == "bounded-authority":
         protocol_path, runner = "rsi/authority-protocol-v1.json", "benchmarks/rsi_authority.py"
     elif suite == "usage-coverage":
         protocol_path, runner = "rsi/coverage-protocol-v1.json", "benchmarks/rsi_coverage.py"
@@ -188,7 +218,7 @@ def verdict(state, evidence, entry=None):
         errors = [(number(row["baseline_error"]), number(row["candidate_error"])) for row in rows.values()]
         passed = all(after <= before for before, after in errors) and any(
             after < before for before, after in errors)
-    elif suite in {"meter-coupling", "event-forecast", "reuse-sweep", "revision-reuse", "measurement-latency", "usage-coverage", "bounded-authority"}:
+    elif suite in {"meter-coupling", "event-forecast", "reuse-sweep", "revision-reuse", "measurement-latency", "usage-coverage", "bounded-authority", "bounded-planning"}:
         baseline = entry["baseline_commit"]
         if len(baseline) != 40 or any(letter not in "0123456789abcdef" for letter in baseline):
             raise ValueError("baseline must be a full commit hash")
@@ -231,6 +261,16 @@ def verdict(state, evidence, entry=None):
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
                          for key, row in rows.items())
+        elif suite == "bounded-planning":
+            passed = (all(number(row["candidate"]) == number(reference[key]["oracle"])
+                          and number(row["seconds_used"]) <= number(reference[key]["seconds"])
+                          and number(row["tokens_used"]) <= number(reference[key]["tokens"])
+                          and len(row["choice_ids"]) == len(set(row["choice_ids"])) <= reference[key]["limit"]
+                          and row["selection"] == ("greedy" if key == "large-queue" else "bounded-exact")
+                          for key, row in rows.items())
+                      and any(number(row["candidate"]) > number(reference[key]["baseline"])
+                              for key, row in rows.items() if key != "large-queue")
+                      and rows["large-queue"]["choice_ids"] == reference["large-queue"]["baseline_choices"])
         elif suite == "bounded-authority":
             passed = True
             for key, row in rows.items():
