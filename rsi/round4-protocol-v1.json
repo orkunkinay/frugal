@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "suites": {
+    "revision-reuse": {
+      "scenarios": ["warm", "cold", "churn"],
+      "quality": "Responses match the current, access-controlled direct path. Cache capacity stays bounded. Report origin and revision reads for direct, TTL and revision reuse, including cold and churn losses."
+    },
+    "measurement-latency": {
+      "scenarios": ["provisional-zero", "verified-zero", "no-complete-points"],
+      "quality": "A provisional placeholder cannot advance the complete cutoff, a finalized zero remains usable, and a provisional-only series fails clearly."
+    }
+  }
+}
