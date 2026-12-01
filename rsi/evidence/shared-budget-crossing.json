@@ -1,0 +1,268 @@
+{
+  "candidate_base": "2e53a1609703da0a5905a83121f46d7b0c5fd90f",
+  "candidate_dirty": false,
+  "elapsed_ms": 27,
+  "passed": true,
+  "protocol_anchor": "894df2a08e2e932a450bc34b074dca0e921bf239",
+  "protocol_digest": "4bdc8ab74d0e8e2b90762a2b26cf79dc039cdb561da3ef1b6f315d423bda5b51",
+  "rows": {
+    "already-reached": {
+      "budget": {
+        "days_to_limit": {
+          "expected": 0,
+          "high": 0,
+          "low": 0
+        },
+        "limit": "30",
+        "status": {
+          "expected": "reaches_limit",
+          "high": "reaches_limit",
+          "low": "reaches_limit"
+        }
+      },
+      "distinct_unbilled": 1,
+      "median_us": 121.0,
+      "output_sha256": "103a1b106eb30aa2a5a95436fddcc31d40a8fdd6ce46a5841edcac3717de8708",
+      "quotes": 8,
+      "samples_us": [
+        128.9,
+        121.0,
+        118.3,
+        119.5,
+        118.3,
+        118.0,
+        123.6,
+        121.0,
+        120.7,
+        125.8,
+        126.5
+      ]
+    },
+    "beyond-cycle": {
+      "budget": {
+        "days_to_limit": {
+          "expected": null,
+          "high": null,
+          "low": null
+        },
+        "limit": "500",
+        "status": {
+          "expected": "beyond_cycle",
+          "high": "beyond_cycle",
+          "low": "beyond_cycle"
+        }
+      },
+      "distinct_unbilled": 1,
+      "median_us": 71.7,
+      "output_sha256": "65a92f21519381a012e06a5c8442ca5a44e4f86bab29c8c3ba2b5833daf62a98",
+      "quotes": 3,
+      "samples_us": [
+        78.8,
+        71.8,
+        140.7,
+        81.4,
+        64.4,
+        60.9,
+        65.6,
+        66.2,
+        66.1,
+        97.5,
+        71.7
+      ]
+    },
+    "distinct-rates": {
+      "budget": {
+        "days_to_limit": {
+          "expected": 9,
+          "high": 2,
+          "low": 19
+        },
+        "limit": "150",
+        "status": {
+          "expected": "reaches_limit",
+          "high": "reaches_limit",
+          "low": "reaches_limit"
+        }
+      },
+      "distinct_unbilled": 1,
+      "median_us": 225.8,
+      "output_sha256": "d88a2239078f3fe2a73e03ebcd5f710329f0168b7f487caa2f77b2846e2e7db1",
+      "quotes": 17,
+      "samples_us": [
+        244.0,
+        222.9,
+        218.2,
+        218.0,
+        218.8,
+        223.5,
+        226.0,
+        226.0,
+        225.8,
+        251.4,
+        247.7
+      ]
+    },
+    "missing-meter": {
+      "budget": {
+        "days_to_limit": {
+          "expected": null,
+          "high": null,
+          "low": null
+        },
+        "limit": "150",
+        "status": {
+          "expected": "unknown",
+          "high": "unknown",
+          "low": "unknown"
+        }
+      },
+      "distinct_unbilled": 1,
+      "median_us": 65.8,
+      "output_sha256": "cf0aa090e7e2e812c70b051b61fd1411207ba1d466addef03a590a12e6a02e4d",
+      "quotes": 3,
+      "samples_us": [
+        73.0,
+        69.0,
+        67.8,
+        67.0,
+        66.0,
+        65.7,
+        65.8,
+        64.8,
+        64.0,
+        64.2,
+        65.0
+      ]
+    },
+    "partial-coverage": {
+      "budget": {
+        "days_to_limit": {
+          "expected": null,
+          "high": null,
+          "low": null
+        },
+        "limit": "150",
+        "status": {
+          "expected": "unknown",
+          "high": "unknown",
+          "low": "unknown"
+        }
+      },
+      "distinct_unbilled": 1,
+      "median_us": 63.9,
+      "output_sha256": "d2089fef01fa964c72f6fd95f02d79ca2b384d505ff598682064e01cea95587a",
+      "quotes": 3,
+      "samples_us": [
+        134.8,
+        82.3,
+        71.5,
+        65.1,
+        64.3,
+        63.9,
+        63.2,
+        62.7,
+        62.5,
+        62.1,
+        61.2
+      ]
+    },
+    "stale-pricing": {
+      "budget": {
+        "days_to_limit": {
+          "expected": null,
+          "high": null,
+          "low": null
+        },
+        "limit": "150",
+        "status": {
+          "expected": "unknown",
+          "high": "unknown",
+          "low": "unknown"
+        }
+      },
+      "distinct_unbilled": 1,
+      "median_us": 66.0,
+      "output_sha256": "03ecb5790cd1a6661c7bf68d15e0f923edb2662b82b3485d05165b8ddf917ec1",
+      "quotes": 3,
+      "samples_us": [
+        73.5,
+        71.0,
+        68.3,
+        66.4,
+        67.5,
+        66.0,
+        62.9,
+        63.2,
+        62.6,
+        63.6,
+        63.1
+      ]
+    },
+    "steady": {
+      "budget": {
+        "days_to_limit": {
+          "expected": 6,
+          "high": 6,
+          "low": 6
+        },
+        "limit": "150",
+        "status": {
+          "expected": "reaches_limit",
+          "high": "reaches_limit",
+          "low": "reaches_limit"
+        }
+      },
+      "distinct_unbilled": 1,
+      "median_us": 120.2,
+      "output_sha256": "3d190ab58625e441a5c44b432e75336346ae99aed7a00306160acd79df380bd4",
+      "quotes": 8,
+      "samples_us": [
+        409.4,
+        137.6,
+        125.3,
+        123.1,
+        121.5,
+        118.6,
+        120.2,
+        120.1,
+        118.3,
+        119.2,
+        119.3
+      ]
+    },
+    "unbilled-variation": {
+      "budget": {
+        "days_to_limit": {
+          "expected": 6,
+          "high": 6,
+          "low": 6
+        },
+        "limit": "150",
+        "status": {
+          "expected": "reaches_limit",
+          "high": "reaches_limit",
+          "low": "reaches_limit"
+        }
+      },
+      "distinct_unbilled": 3,
+      "median_us": 120.8,
+      "output_sha256": "647bd10a9e485029dc5732c758b9e6589441edcead87fe5ad727ad840fec8648",
+      "quotes": 8,
+      "samples_us": [
+        129.2,
+        123.7,
+        121.0,
+        120.3,
+        119.6,
+        120.1,
+        123.4,
+        124.3,
+        120.8,
+        119.5,
+        118.5
+      ]
+    }
+  },
+  "suite": "shared-budget-crossing",
+  "version": 1
+}

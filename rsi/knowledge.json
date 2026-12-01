@@ -150,6 +150,17 @@
         "overhead"
       ]
     },
+    "identical-budget-trajectories": {
+      "conditions": "Share only within one forecast and only when every billable rate agrees. Preserve distinct projections and unknown inputs. The savings are local quote calls, not lower projected infrastructure bills.",
+      "evidence": "rsi/evidence/shared-budget-crossing.json",
+      "lesson": "The budget search reduced pricing calls from 18 to 8 in three same-rate controls. All eight complete reports were identical, including distinct-rate and unknown-budget cases.",
+      "status": "validated",
+      "tags": [
+        "forecast",
+        "pricing",
+        "overhead"
+      ]
+    },
     "matched-meter-cost": {
       "conditions": "Match demand and product quality, include all changed meters and fees, and sweep several reuse levels. The synthetic dollars are illustrative.",
       "evidence": "rsi/evidence/meter-coupling.json",
