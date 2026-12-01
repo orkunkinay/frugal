@@ -57,7 +57,7 @@ def number(value, *, signed=False):
         amount = Decimal(value)
     except InvalidOperation:
         raise ValueError("invalid decimal number") from None
-    if (not amount.is_finite() or abs(amount) > Decimal("1e30") or
+    if (not amount.is_finite() or amount.copy_abs() > Decimal("1e30") or
             amount.as_tuple().exponent < -30 or (amount < 0 and not signed)):
         raise ValueError("decimal must be finite and within the supported range and precision")
     return amount
