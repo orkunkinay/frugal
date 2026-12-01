@@ -1,0 +1,24 @@
+{
+  "candidate_base": "1f6631daaef1c2a56b4c7edd3c726d34caf44d51",
+  "candidate_dirty": false,
+  "elapsed_ms": 123,
+  "passed": null,
+  "protocol_anchor": "1f6631daaef1c2a56b4c7edd3c726d34caf44d51",
+  "protocol_digest": "14c44cc33b1d9c3be05071a69bdb97f295bfea3fa0874f337697891ca70a1b60",
+  "rows": {
+    "generated-layers": {
+      "full_findings": 100,
+      "full_json_bytes": 113442
+    },
+    "node": {
+      "full_findings": 6,
+      "full_json_bytes": 10829
+    },
+    "unfamiliar": {
+      "full_findings": 3,
+      "full_json_bytes": 6651
+    }
+  },
+  "suite": "context",
+  "version": 1
+}
