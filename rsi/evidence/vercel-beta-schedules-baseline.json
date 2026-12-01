@@ -1,0 +1,125 @@
+{
+  "candidate_base": "e727ed5e9a06513037d45ee70c55edd009cde7a2",
+  "candidate_dirty": false,
+  "elapsed_ms": 20,
+  "passed": null,
+  "protocol_anchor": "e727ed5e9a06513037d45ee70c55edd009cde7a2",
+  "protocol_digest": "20afc27adfe03fe81883dbfb8f4fecc52d865e500bbc053f9a376adefd07b70c",
+  "rows": {
+    "http": {
+      "beta": [],
+      "leaked": false,
+      "legacy": [],
+      "private_services": {},
+      "reads": 2,
+      "schedules": null,
+      "sdk": []
+    },
+    "invalid-targets": {
+      "beta": [],
+      "leaked": false,
+      "legacy": [],
+      "private_services": {},
+      "reads": 2,
+      "schedules": null,
+      "sdk": []
+    },
+    "mixed": {
+      "beta": [],
+      "leaked": false,
+      "legacy": [
+        [
+          "vercel.json",
+          "app/api/work/route.ts"
+        ]
+      ],
+      "private_services": {},
+      "reads": 2,
+      "schedules": null,
+      "sdk": []
+    },
+    "private-ambiguous": {
+      "beta": [],
+      "leaked": false,
+      "legacy": [],
+      "private_services": {},
+      "reads": 3,
+      "schedules": null,
+      "sdk": []
+    },
+    "private-missing-trigger": {
+      "beta": [],
+      "leaked": false,
+      "legacy": [],
+      "private_services": {},
+      "reads": 2,
+      "schedules": null,
+      "sdk": []
+    },
+    "private-multiple-triggers": {
+      "beta": [],
+      "leaked": false,
+      "legacy": [],
+      "private_services": {},
+      "reads": 2,
+      "schedules": null,
+      "sdk": []
+    },
+    "private-ready": {
+      "beta": [],
+      "leaked": false,
+      "legacy": [],
+      "private_services": {},
+      "reads": 2,
+      "schedules": null,
+      "sdk": []
+    },
+    "private-source-filename": {
+      "beta": [],
+      "leaked": false,
+      "legacy": [],
+      "private_services": {},
+      "reads": 2,
+      "schedules": null,
+      "sdk": []
+    },
+    "queue-only": {
+      "beta": [],
+      "leaked": false,
+      "legacy": [],
+      "private_services": {},
+      "reads": 2,
+      "schedules": null,
+      "sdk": []
+    },
+    "rewrite": {
+      "beta": [],
+      "leaked": false,
+      "legacy": [],
+      "private_services": {},
+      "reads": 2,
+      "schedules": null,
+      "sdk": []
+    },
+    "sdk": {
+      "beta": [],
+      "leaked": false,
+      "legacy": [],
+      "private_services": {},
+      "reads": 1,
+      "schedules": null,
+      "sdk": []
+    },
+    "service-boundary": {
+      "beta": [],
+      "leaked": false,
+      "legacy": [],
+      "private_services": {},
+      "reads": 2,
+      "schedules": null,
+      "sdk": []
+    }
+  },
+  "suite": "vercel-beta-schedules",
+  "version": 1
+}
