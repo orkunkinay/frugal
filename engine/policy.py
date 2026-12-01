@@ -3,7 +3,7 @@
 from datetime import date
 from decimal import localcontext
 
-from .data import ZERO, calendar_date, identifier, number, utc_window, versioned, window_seconds
+from .data import ZERO, calendar_date, identifier, number, output_hashes, utc_window, versioned, window_seconds
 
 REGRESSION_OPERATORS = {"max_growth_percent", "max_increase"}
 
@@ -65,6 +65,23 @@ def match_observation_windows(mode, candidate, baseline):
                 baseline_seconds=before_seconds, candidate_seconds=after_seconds)
 
 
+def match_outputs(names, candidate, baseline):
+    if candidate["kind"] != "measured" or not candidate.get("workload"):
+        raise ValueError("output matching requires measured samples and a comparable workload id")
+    if not isinstance(names, list) or not 1 <= len(names) <= 16:
+        raise ValueError("select 1–16 output fingerprints to match")
+    keys = [identifier(name) for name in names]
+    if len(set(keys)) != len(keys):
+        raise ValueError("output match names must be distinct")
+    before = output_hashes(baseline.get("output_sha256", {})) if baseline is not None else {}
+    after = output_hashes(candidate.get("output_sha256", {}))
+    matches = {}
+    for key in keys:
+        left, right = before.get(key), after.get(key)
+        matches[key] = "unknown" if None in (left, right) else "matched" if left == right else "different"
+    return matches
+
+
 def check(policy, candidate, baseline=None, as_of=None):
     with localcontext() as context:
         context.prec = 48
@@ -80,6 +97,7 @@ def _check(policy, candidate, baseline, as_of):
     if baseline and (baseline["kind"], baseline["scope"], baseline.get("workload")) != (
             candidate["kind"], candidate["scope"], candidate.get("workload")):
         raise ValueError("baseline and candidate must share evidence kind, scope, and workload")
+    outputs = match_outputs(policy["match_outputs"], candidate, baseline) if "match_outputs" in policy else None
     constraints = policy["constraints"]
     if not constraints:
         raise ValueError("policy requires at least one constraint")
@@ -162,6 +180,9 @@ def _check(policy, candidate, baseline, as_of):
         outcome["match"] = matches
     if window_match is not None:
         outcome["window_match"] = window_match
+    if outputs is not None:
+        outcome["output_match"] = outputs
+        outcome["pass_"] &= all(status == "matched" for status in outputs.values())
     return outcome
 
 

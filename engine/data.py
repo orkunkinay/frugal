@@ -69,6 +69,16 @@ def identifier(value):
     return value
 
 
+def output_hashes(value):
+    if not isinstance(value, dict) or len(value) > 16:
+        raise ValueError("output fingerprints must map up to 16 names to SHA-256 digests")
+    for key, digest in value.items():
+        identifier(key)
+        if digest is not None and not is_hex_digest(digest, 64):
+            raise ValueError("output fingerprints require lowercase SHA-256 digests or null")
+    return dict(value)
+
+
 def calendar_date(value):
     if not isinstance(value, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
         raise ValueError("expected date in YYYY-MM-DD format")

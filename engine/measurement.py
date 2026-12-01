@@ -5,7 +5,7 @@ from decimal import localcontext
 from statistics import median
 
 from .cost import pricing_date, quote
-from .data import ZERO, calendar_date, currency_code, number, utc_window, versioned
+from .data import ZERO, calendar_date, currency_code, number, output_hashes, utc_window, versioned
 
 
 def metrics(data):
@@ -33,6 +33,8 @@ def measurement(value):
     if "cost" in value:
         output["pricing"] = dict(currency=currency_code(value["cost"]["currency"]),
                                  modeled_total=number(value["cost"]["value"]), stale=[])
+    if "output_sha256" in value:
+        output["output_sha256"] = output_hashes(value["output_sha256"])
     return output
 
 

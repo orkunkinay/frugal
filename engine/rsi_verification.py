@@ -12,6 +12,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 SUITES = {
+    "measured-output-match": ("rsi/measured-outputs-protocol-v1.json", "benchmarks/rsi_measured_outputs.py"),
     "batch-budget-state": ("rsi/batch-budget-state-protocol-v1.json", "benchmarks/rsi_batch_budget_state.py"),
     "batched-admissions": ("rsi/batch-admission-protocol-v1.json", "benchmarks/rsi_batch_admission.py"),
     "policy-clock": ("rsi/policy-clock-protocol-v1.json", "benchmarks/rsi_policy_clock.py"),
@@ -181,6 +182,11 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs):
                          and number(row["observed_invocations"]) == reference[key]["archive_invocations"]
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
+                         for key, row in rows.items())
+        elif suite == "measured-output-match":
+            passed = all(row["code"] == contract["codes"][key] and row["leaked"] is False
+                         and row["signals"] == contract["matches"].get(key)
+                         and (row["code"] == 2 or row["unchanged_digest"] == reference[key]["unchanged_digest"])
                          for key, row in rows.items())
         elif suite == "batch-budget-state":
             passed = all([row["effort"]["reads"], row["effort"]["writes"]] == contract["effort"][key]
