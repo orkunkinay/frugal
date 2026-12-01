@@ -42,6 +42,18 @@ Supply `limits` by metric for days to exhaustion and remaining usage. For a mode
 
 Measure total system effects at constant workload and product requirements. Use `frontier` with [an alternatives file](../examples/frontier.json) to apply hard constraints first and list all nondominated remaining choices. Include migration cost, ongoing ops and freshness alongside spend and latency. Evaluate static serving, client filtering, precomputed publication, bounded cache, event-driven refresh, and rate-aware background scheduling when applicable. Check correctness, access control, accessibility, SEO, cold cache behavior and outage recovery before adopting a design.
 
+### Replay cache capacity against an ordered workload
+
+```sh
+python3 scripts/frugal.py replay-cache examples/cache-trace.json
+```
+
+Use a version 1 file with `strategy: "lru"`, 1–16 strictly increasing `capacities` in objects, and 1–20,000 ordered `requests`. Each request is an array of an opaque nonnegative integer ID and the number of bytes a fresh origin response would produce, or `null` if that size is unknown. Map real keys to integers locally. Keep URLs, cookies and personal data outside the trace.
+
+Each replay starts empty. At capacity zero every request goes to origin. At higher capacities the oldest entry by last use is evicted when the cache fills. The report gives origin requests, known bytes and the number of unknown-size misses. Total origin bytes stay unknown when any missed response has unknown size. The model covers one shared object-count cache with cache-eligible traffic. TTL, concurrent requests, freshness, authorization and provider billing require separate evidence.
+
+A larger least-recently-used cache can retain the recent requests retained by a smaller one. For this bounded command, replaying each size directly keeps the implementation small. Larger size sweeps can use reuse-distance algorithms if measured workload justifies the complexity. [Mattson et al., storage hierarchy evaluation](https://publications.gc.ca/collections/collection_2020/isde-ised/Co22/Co22-315-1972-2-eng.pdf#page=77) · [Bender et al., LRU hit-rate curves](https://doi.org/10.1145/3558481.3591085)
+
 
 Use `"mode": "intervals"` with `frontier` when values are uncertain. Each metric accepts a number or `{ "low": x, "high": y }`. An alternative enters `feasible` only if the full range meets each constraint. `uncertain` identifies missing or straddled limits that need more evidence. One option dominates another only if its worst bound is no worse than the other's best bound on every objective, with a strict improvement on at least one. Ranges alone cannot show how alternatives respond to the same change in demand.
 

@@ -48,6 +48,7 @@ python3 scripts/frugal.py impact /path/to/project --base main
 python3 scripts/frugal.py estimate examples/workload.json --as-of 2026-11-30
 python3 scripts/frugal.py check examples/frugal.json examples/workload.json --kind projected --as-of 2026-11-30
 python3 scripts/frugal.py forecast examples/series.json --as-of 2026-11-30
+python3 scripts/frugal.py replay-cache examples/cache-trace.json
 python3 scripts/frugal.py frontier examples/frontier.json
 ```
 
