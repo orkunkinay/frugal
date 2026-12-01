@@ -147,7 +147,10 @@
       <div class="shell">
         <div class="section-heading spread">
           <div><h2 id="case-title">The weekend<br><em>Ambleout hit its limit.</em></h2></div>
-          <p class="lead">Ambleout helps people find local events. Its pages kept working as automated visitors browsed combinations of dates, areas and categories. Behind the scenes, the site was rebuilding those pages over and over.</p>
+          <div class="case-intro">
+            <p class="lead">Ambleout helps people find local events in Edinburgh. Its pages kept working as automated visitors browsed combinations of dates, areas and categories. Behind the scenes, the site was rebuilding those pages over and over.</p>
+            <a class="case-brand" href="https://ambleout.com" aria-label="Visit Ambleout"><img src="./assets/frugal/ambleout-lockup-dark.svg" alt="Ambleout" width="544" height="134" loading="lazy"></a>
+          </div>
         </div>
         <div class="incident">
           <div class="incident-gauge">
@@ -166,10 +169,19 @@
           <div class="attribution"><strong>93.6%</strong><p>of outbound data in the live investigation came from just three listing routes.</p></div>
           <div><h3>Frugal helped trace the repeat work.</h3><p>Its code scan flagged the pages for dates, categories and areas. A separate Vercel query from 24–30 November 2026 confirmed those pages dominated data transfer. An earlier investigation found automated crawlers among the leading visitors. Database transfer was not measured.</p><a class="text-link" href="https://github.com/orkunkinay/frugal/blob/main/benchmarks/fixtures/ambleout/vercel.json">Inspect the live usage snapshot</a></div>
         </div>
-        <div class="case-flow" aria-label="Ambleout serving designs">
-          <div class="flow-panel"><h3>Before · Build on every visit</h3><ol><li>Visitor opens a listing</li><li>Main server reads and assembles it</li><li>Delivery network receives a fresh copy</li></ol></div>
-          <div class="flow-panel better"><h3>After · Prepare and share</h3><ol><li>Prepare common listings in advance</li><li>Many visitors get a saved copy</li><li>Refresh on a schedule and compute custom filters when needed</li></ol></div>
-        </div>
+        <section class="case-solution" aria-labelledby="case-solution-title">
+          <h3 id="case-solution-title">One listing can serve many visitors.</h3>
+          <div class="case-flow">
+            <figure class="flow-panel">
+              <img src="./assets/frugal/ambleout-rebuild.svg" alt="" width="480" height="205" loading="lazy">
+              <figcaption><h4>Before · Build on every visit</h4><p>Each visitor triggered a fresh build of the same listing.</p></figcaption>
+            </figure>
+            <figure class="flow-panel better">
+              <img src="./assets/frugal/ambleout-share.svg" alt="" width="480" height="205" loading="lazy">
+              <figcaption><h4>After · Prepare and share</h4><p>Visitors get a saved copy of common listings. Ambleout refreshes them on a schedule and builds custom filters when needed.</p></figcaption>
+            </figure>
+          </div>
+        </section>
         <div class="replay">
           <div class="replay-header"><div><h3>Same visit. Less work.</h3></div>
             <label class="case-picker" hidden>Replay scenario<select id="case-scenario"><option value="human visitors (40 sessions)">40 human sessions</option><option value="crawler that obeys robots.txt">Crawler following site rules</option><option value="crawler that ignores robots.txt">Crawler ignoring site rules</option><option value="crawler that ignores robots.txt, repeat visit">Returning crawler ignoring rules</option></select></label>
@@ -186,7 +198,7 @@
           <p>The separate 24–30 November query recorded 19.56 GB of outbound data, 586,959 server runs and 611,997 delivery requests. These figures describe the investigation window, which differs from the provider’s reported allowance incident.</p>
           <p>In a separate model of 600,000 monthly listing requests, rebuilding every page would transfer 19.50 GB. Preparing common pages in advance would transfer about 2.05 GB if 10% of visits still required fresh work and there were 3,000 scheduled rebuilds. Those assumptions still need production verification. <a href="https://github.com/orkunkinay/frugal/blob/main/benchmarks/fixtures/ambleout/workload.json">Inspect the projection inputs</a>.</p>
         </details>
-        <p class="link-row case-links"><a href="https://github.com/orkunkinay/frugal/blob/main/docs/ambleout.md">Full case study and assumptions</a><a href="https://github.com/orkunkinay/frugal/blob/main/benchmarks/fixtures/ambleout/replay.json">Replay data</a><a href="https://ambleout.com">Visit Ambleout</a></p>
+        <p class="link-row case-links"><a href="https://github.com/orkunkinay/frugal/blob/main/docs/ambleout.md">Full case study and assumptions</a><a href="https://github.com/orkunkinay/frugal/blob/main/benchmarks/fixtures/ambleout/replay.json">Replay data</a></p>
       </div>
     </section>
 

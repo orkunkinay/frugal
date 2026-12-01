@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 205" fill="none">
+  <defs>
+    <pattern id="paper" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#344C40" opacity=".17"/></pattern>
+    <g id="visitor" stroke="#344C40" stroke-width="1.6" stroke-linecap="round">
+      <circle r="20" fill="#FBF9F5" stroke="#829985"/><circle cy="-4" r="4" fill="#E1E8D5"/>
+      <path d="M-8 8C-7 0 7 0 8 8"/>
+    </g>
+    <marker id="arrow" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto"><path d="m1 1 4 2-4 2" fill="none" stroke="#344C40" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect width="480" height="205" fill="#F6F2EB"/><path d="M0 0h480v205H0z" fill="url(#paper)"/>
+  <path d="M22 37V23h14m422 14V23h-14M22 168v14h14m422-14v14h-14" stroke="#344C40" opacity=".54"/>
+  <g stroke="#344C40" stroke-width="1.6" stroke-linecap="round" marker-end="url(#arrow)">
+    <path d="M245 102c65 0 59-56 112-56h12"/><path d="M245 102h124"/><path d="M245 102c65 0 59 56 112 56h12"/>
+  </g>
+  <circle cx="280" cy="102" r="4" fill="#344C40"/>
+  <g stroke="#344C40" stroke-width="1.5">
+    <rect x="80" y="64" width="154" height="88" rx="8" fill="#CEDAC6"/>
+    <rect x="87" y="57" width="154" height="88" rx="8" fill="#E1E8D5"/>
+    <rect x="94" y="50" width="154" height="88" rx="8" fill="#FBF9F5"/>
+    <path d="M94 72h154"/>
+  </g>
+  <g fill="#BB4E20">
+    <circle cx="106" cy="61" r="2"/><circle cx="114" cy="61" r="2"/><circle cx="122" cy="61" r="2"/>
+  </g>
+  <rect x="106" y="83" width="38" height="39" rx="4" fill="#F2E3DA"/>
+  <path d="M114 95h22v19h-22zm0 5h22m-16-8v5m10-5v5" stroke="#A8431B" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M157 92h75m-75 10h61m-61 10h46" stroke="#344C40" stroke-width="1.7" stroke-linecap="round"/>
+  <use href="#visitor" x="397" y="46"/><use href="#visitor" x="397" y="102"/><use href="#visitor" x="397" y="158"/>
+</svg>

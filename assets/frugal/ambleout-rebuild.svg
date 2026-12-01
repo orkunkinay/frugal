@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 205" fill="none">
+  <defs>
+    <pattern id="paper" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#BB4E20" opacity=".17"/></pattern>
+    <g id="visitor" stroke="#4B4038" stroke-width="1.6" stroke-linecap="round">
+      <circle r="20" fill="#FBF9F5" stroke="#B8AA99"/><circle cy="-4" r="4" fill="#E5DCD0"/>
+      <path d="M-8 8C-7 0 7 0 8 8"/>
+    </g>
+    <g id="listing" stroke="#A8431B" stroke-width="1.5" stroke-linecap="round">
+      <rect width="91" height="39" rx="5" fill="#FBF9F5"/>
+      <rect x="7" y="8" width="21" height="23" rx="3" fill="#F2E3DA" stroke="none"/>
+      <path d="M12 16h11m-11 5h8m17-7h41m-41 6h33m-33 6h25"/>
+    </g>
+    <marker id="arrow" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto"><path d="m1 1 4 2-4 2" fill="none" stroke="#A8431B" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect width="480" height="205" fill="#F6F2EB"/><path d="M0 0h480v205H0z" fill="url(#paper)"/>
+  <path d="M22 37V23h14m422 14V23h-14M22 168v14h14m422-14v14h-14" stroke="#BB4E20" opacity=".54"/>
+  <g stroke="#A8431B" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="4 5" marker-end="url(#arrow)">
+    <path d="M110 46h183"/><path d="M110 102h183"/><path d="M110 158h183"/>
+  </g>
+  <g fill="#F2E3DA" stroke="#A8431B" stroke-width="1.4">
+    <circle cx="204" cy="46" r="13"/><circle cx="204" cy="102" r="13"/><circle cx="204" cy="158" r="13"/>
+  </g>
+  <path d="m205 38-5 8h4l-1 8 6-10h-4zm0 56-5 8h4l-1 8 6-10h-4zm0 56-5 8h4l-1 8 6-10h-4z" fill="#A8431B"/>
+  <use href="#visitor" x="83" y="46"/><use href="#visitor" x="83" y="102"/><use href="#visitor" x="83" y="158"/>
+  <use href="#listing" x="301" y="27"/><use href="#listing" x="301" y="83"/><use href="#listing" x="301" y="139"/>
+</svg>
