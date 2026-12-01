@@ -379,6 +379,18 @@
         "quality"
       ]
     },
+    "price-policy-selected-scenario": {
+      "conditions": "Only projected policy checks select one scenario. All scenario arithmetic is still validated, and full estimates still price every scenario. No actual hosted resource savings were measured.",
+      "evidence": "rsi/evidence/selected-policy-scenario.json",
+      "lesson": "A gate over two workloads with 20 named scenarios each needed two quotes instead of 42. All ten outputs matched, including aggregate overflow and unknown usage and invalid tariffs.",
+      "status": "validated",
+      "tags": [
+        "policy",
+        "regression",
+        "pricing",
+        "analysis"
+      ]
+    },
     "probe-before-every-admission": {
       "conditions": "Do not apply this read-first mechanism globally. An experiment must include fresh and contended traffic alongside retries and must use the persistent ledger as authority.",
       "evidence": "rsi/evidence/sqlite-replay-fast-path.json",

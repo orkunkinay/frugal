@@ -1,0 +1,62 @@
+{
+  "candidate_base": "38b88c85877e9501998341c8aa81810e545f5d11",
+  "candidate_dirty": false,
+  "elapsed_ms": 40,
+  "passed": true,
+  "protocol_anchor": "67c214b62074b0388c13c9091f4c3799528c9a33",
+  "protocol_digest": "be922fd7875a2003a7f37e58b46301611c87eb43354969a492256c36d817654d",
+  "rows": {
+    "aggregate-overflow": {
+      "code": 2,
+      "digest": "83025b6d2cf0ecccf8d952930783506566c51ef85b8394e06cd3f966cfc6fccd",
+      "quotes": 1
+    },
+    "full-estimate": {
+      "code": 0,
+      "digest": "fa659f9d0fbf00dc5e1a9dd1d671058fd71e7f4eee3a1430787fe8329194c86e",
+      "quotes": 21
+    },
+    "invalid-price": {
+      "code": 2,
+      "digest": "39153b7b5c43be77028c44b0c550e1c39cdfd933094a6685634db884c85fd5e3",
+      "quotes": 1
+    },
+    "invalid-unselected": {
+      "code": 2,
+      "digest": "491174cd5b2473643499932d861a9ffa9928226512c53edb07a9ed3776999c8d",
+      "quotes": 1
+    },
+    "named-policy": {
+      "code": 1,
+      "digest": "dbae32ebc804d3fea3373ed2bf191ba7da6d59421953d646eb1b12b606541797",
+      "quotes": 2
+    },
+    "single-policy": {
+      "code": 0,
+      "digest": "b080bc78d74eaf6949db0c1aaa9aaec101a03344e177d060b55a31a06e804a15",
+      "quotes": 2
+    },
+    "unknown-scenario": {
+      "code": 2,
+      "digest": "12b80316828b8e0f4bffcfc942c5a392afafe38fbe53acef7bc21ab4d849ce13",
+      "quotes": 0
+    },
+    "unknown-usage": {
+      "code": 1,
+      "digest": "c08c7003624c4b2aac87252902ec103726e3dbb2c38e316ae3687d89c5f5ddfd",
+      "quotes": 2
+    },
+    "unpriced-policy": {
+      "code": 0,
+      "digest": "8a1c681c050cc8c8fcb9600000f387918e7c005f73d61dfae549e6e9ee1f5dd1",
+      "quotes": 0
+    },
+    "wide-policy": {
+      "code": 0,
+      "digest": "26b49cb26961dee97df616bf67471e1842585d51b677728c447e39b1bba3c012",
+      "quotes": 2
+    }
+  },
+  "suite": "selected-policy-scenario",
+  "version": 1
+}
