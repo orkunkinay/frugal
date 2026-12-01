@@ -1,0 +1,17 @@
+{
+  "admitted_before_settlement": 10,
+  "attempts": 50,
+  "backend": "postgresql",
+  "batch_size": 5,
+  "max_configured_units": 100,
+  "overshoot_units": 0,
+  "service_instances": 3,
+  "settlement": {
+    "concurrent_receipts": 6,
+    "final_receipts": 8,
+    "final_units": 31,
+    "overrun_freeze": true,
+    "rollback_preserved": true,
+    "units_after_concurrent": 40
+  }
+}
