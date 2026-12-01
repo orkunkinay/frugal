@@ -10,10 +10,11 @@ from engine.data import as_json, load
 
 class RSITests(unittest.TestCase):
     def setUp(self):
-        self.state = load_state(ROOT / "rsi/state.json")
+        self.state = load_state(Path(__file__).with_name("fixtures") / "rsi-state.json")
 
     def test_scheduler_respects_budgets_and_skips_completed_work(self):
         result = plan(self.state, 12, 1200, 3)
+        self.assertEqual([choice["id"] for choice in result["choices"]], ["local-probe"])
         self.assertLessEqual(sum(choice["seconds"] for choice in result["choices"]), 12)
         self.assertLessEqual(sum(choice["tokens"] for choice in result["choices"]), 1200)
         self.assertTrue(all(self.state["hypotheses"][choice["id"]]["status"] == "queued"
@@ -30,8 +31,13 @@ class RSITests(unittest.TestCase):
         self.assertEqual(result["deferred"]["long-lived-index"], "estimated-value-does-not-cover-cost")
 
     def test_retrieval_ranks_overlap_and_is_bounded(self):
-        entries = retrieve(load(ROOT / "rsi/knowledge.json"), ["analysis", "git", "forecast"], 1)
-        self.assertEqual(entries[0]["id"], "changed-file-scan")
+        knowledge = dict(version=1, entries={
+            "a-forecast": dict(tags=["forecast"]),
+            "b-diff-scan": dict(tags=["analysis", "git"]),
+            "c-provider": dict(tags=["vercel"]),
+        })
+        entries = retrieve(knowledge, ["analysis", "git", "forecast"], 1)
+        self.assertEqual([entry["id"] for entry in entries], ["b-diff-scan"])
 
     def test_net_value_distinguishes_uncertainty_and_missing_cost(self):
         bounded = {"low": 1, "high": 3}

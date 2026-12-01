@@ -1,0 +1,76 @@
+{
+  "hypotheses": {
+    "confirmed-regime-switch": {
+      "protocol_anchor": "c8951ef558571f032dbf4a1fff53251c66f2488f",
+      "status": "rejected",
+      "suite": "regime-confirmation"
+    },
+    "context-handoff": {
+      "protocol_anchor": "1f6631daaef1c2a56b4c7edd3c726d34caf44d51",
+      "status": "accepted",
+      "suite": "context"
+    },
+    "focus-scan": {
+      "status": "accepted",
+      "suite": "diff-scan"
+    },
+    "local-probe": {
+      "estimate": {
+        "confidence": ".9",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".82",
+        "impact_usd": 36,
+        "implementation_usd": 8,
+        "information_usd": 10,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 10,
+        "tokens": 1000
+      },
+      "hypothesis": "Measure a bounded local improvement.",
+      "status": "queued",
+      "suite": null
+    },
+    "long-lived-index": {
+      "estimate": {
+        "confidence": ".2",
+        "effort_usd": 4,
+        "experiment_usd": 0,
+        "generalisability": ".3",
+        "impact_usd": 4,
+        "implementation_usd": 8,
+        "information_usd": 2,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 25,
+        "tokens": 2400
+      },
+      "hypothesis": "A persistent full-repository index is worth its invalidation and maintenance overhead for typical one-off audits.",
+      "status": "queued",
+      "suite": null
+    },
+    "meter-coupling": {
+      "baseline_commit": "4a87e94976874de54f4fbfaa398b90815e884bae",
+      "estimate": {
+        "confidence": ".55",
+        "effort_usd": 4,
+        "experiment_usd": 0,
+        "generalisability": ".8",
+        "impact_usd": 40,
+        "implementation_usd": 8,
+        "information_usd": 10,
+        "risk": "medium",
+        "risk_usd": 2,
+        "seconds": 12,
+        "tokens": 1200
+      },
+      "hypothesis": "Account for origin, database and cache work together before selecting a reuse strategy; separate cold and repeat demand.",
+      "protocol_anchor": "c8951ef558571f032dbf4a1fff53251c66f2488f",
+      "status": "accepted",
+      "suite": "meter-coupling"
+    }
+  },
+  "protocol_anchor": "6f9b9a5f0063cd519d3cbb89ae9b0370d0e06e36",
+  "version": 1
+}
