@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "suites": {
+    "trace-evidence-sharing": {
+      "scenarios": ["single", "sparse", "overlap", "dense", "traversal", "host-only", "unknown"],
+      "target_max_ratio": {"sparse": "0.15", "overlap": "0.6", "dense": "0.3"},
+      "quality": "Preserve complete route reports byte for byte, including input errors, provider tie resolution, finding ranks, omitted counts and traversal limits. Count evidence path retrievals independently of output serialization and require no extra evidence reads for any fixture. Collect elapsed time as diagnostic only."
+    }
+  }
+}
