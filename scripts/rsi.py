@@ -168,6 +168,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 SUITES = {
+    "stale-meter-observation": ("rsi/stale-meter-protocol-v1.json", "benchmarks/rsi_stale_meter.py"),
     "memory-outcomes": ("rsi/memory-outcome-protocol-v1.json", "benchmarks/rsi_memory_outcomes.py"),
     "python-iteration-fanout": ("rsi/python-iteration-protocol-v1.json", "benchmarks/rsi_python_iteration.py"),
     "bounded-sqlite-hints": ("rsi/sqlite-hints-protocol-v1.json", "benchmarks/rsi_sqlite_hints.py"),
@@ -331,6 +332,12 @@ def verdict(state, evidence, entry=None):
                          and number(row["observed_invocations"]) == reference[key]["archive_invocations"]
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
+                         for key, row in rows.items())
+        elif suite == "stale-meter-observation":
+            passed = all(row["observed"] == reference[key]["expected"]
+                         and row["warning"] == reference[key]["expected_warning"]
+                         and all(row[field] == reference[key][field] for field in (
+                                 "digest", "status", "has_current", "current_estimate", "budget"))
                          for key, row in rows.items())
         elif suite == "memory-outcomes":
             passed = (rows["default-selection"]["digest"] == reference["default-selection"]["digest"]

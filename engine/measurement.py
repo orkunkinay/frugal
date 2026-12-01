@@ -76,7 +76,7 @@ def _forecast(series, profiles, as_of):
         observations = history[key]
         limit = limits.get(key)
         if not observations or observations[-1][0] != cutoff:
-            meter_results[key] = dict(status="missing at latest complete snapshot")
+            meter_results[key] = missing_at_cutoff(observations, limit, cutoff)
             continue
         latest, unit, current = observations[-1]
         if any(item[1] != unit for item in observations) or (limit and limit["unit"] != unit):
@@ -155,6 +155,20 @@ def _forecast(series, profiles, as_of):
                                   for key, unit in series["billable_meters"].items()}
             price = quote(profiles, series["accounts"], conditional_meters, series["currency"], as_of)
         result["conditional"] = dict(kind="projected", events=windows, usage=usage, pricing=price)
+    return result
+
+
+def missing_at_cutoff(observations, limit, cutoff):
+    result = dict(status="missing at latest complete snapshot")
+    if not observations:
+        return result
+    day, unit, amount = observations[-1]
+    if any(item[1] != unit for item in observations) or (limit and limit["unit"] != unit):
+        result["history_warning"] = "unit-inconsistency"
+    elif any(before[2] > after[2] for before, after in zip(observations, observations[1:])):
+        result["history_warning"] = "decreasing-counter"
+    else:
+        result["last_observed"] = dict(through=day, unit=unit, value=amount, age_days=(cutoff - day).days)
     return result
 
 
