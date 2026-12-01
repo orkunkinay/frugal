@@ -160,10 +160,15 @@ The offline adapter split a synthetic 1,100 GB inclusive total into 300 GB uncac
 
 `audit --verify` rechecks saved outcomes against their Git-pinned criteria. It preserved all 39 historical decisions and caught edited evidence even when the saved checksum was updated. The quick checksum audit still ran with no Git calls. Deep verification ran 152 Git calls over that history and does not execute the original workloads. [Evidence](../rsi/evidence/deep-log-audit.json)
 
+## Compact progress reporting
+
+`summary` returned the same decision totals and recorded durations in 196 bytes instead of reading a 38,475-byte state file into context. It keeps unknown time separate from a recorded zero. The duration covers the stored benchmark runs and excludes broader engineering time, agent tokens, and any actual spend. [Evidence](../rsi/evidence/progress-summary.json)
+
 ## Resume
 
 ```sh
 python3 scripts/rsi.py plan --seconds 30 --tokens 4000
+python3 scripts/rsi.py summary
 python3 scripts/rsi.py audit
 python3 scripts/rsi.py audit --verify
 python3 scripts/rsi.py retrieve caching bandwidth --limit 3
@@ -206,6 +211,7 @@ python3 benchmarks/rsi_paced_retry.py --anchor ef57fc3
 python3 benchmarks/rsi_cloudflare_import.py --anchor 8b3d923
 python3 benchmarks/rsi_supabase_egress.py --anchor ad7dfe1
 python3 benchmarks/rsi_deep_audit.py --anchor 6ac3fb0
+python3 benchmarks/rsi_progress_summary.py --anchor 55973fa
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -218,6 +224,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Check whether a compact progress report preserves the state totals and recorded experiment time without loading the full log into an agent's context.
+1. Test whether shared account usage changes comparisons of app-level optimization under a common quota.
 2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
 3. Revisit a persistent repository index only when measured repeated audits justify its cost.
