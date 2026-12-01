@@ -185,7 +185,9 @@ def verdict(state, evidence, entry=None):
         raise ValueError("report uses a different protocol anchor")
     verify_revision(anchor, entry.get("baseline_commit"), evidence.get("candidate_base"))
     suite = evidence["suite"]
-    if suite == "brief-graph-effort":
+    if suite == "relative-git-inventory":
+        protocol_path, runner = "rsi/git-relative-protocol-v1.json", "benchmarks/rsi_relative_git.py"
+    elif suite == "brief-graph-effort":
         protocol_path, runner = "rsi/brief-graph-protocol-v1.json", "benchmarks/rsi_brief_graph.py"
     elif suite == "ambleout-demand":
         protocol_path, runner = "rsi/ambleout-demand-protocol-v1.json", "benchmarks/rsi_ambleout_demand.py"
@@ -249,7 +251,7 @@ def verdict(state, evidence, entry=None):
         errors = [(number(row["baseline_error"]), number(row["candidate_error"])) for row in rows.values()]
         passed = all(after <= before for before, after in errors) and any(
             after < before for before, after in errors)
-    elif suite in {"meter-coupling", "event-forecast", "reuse-sweep", "revision-reuse", "measurement-latency", "usage-coverage", "bounded-authority", "bounded-planning", "concurrent-revision", "sweep-effort", "evidence-provenance", "focused-coverage", "policy-demand-match", "ambleout-demand", "brief-graph-effort"}:
+    elif suite in {"meter-coupling", "event-forecast", "reuse-sweep", "revision-reuse", "measurement-latency", "usage-coverage", "bounded-authority", "bounded-planning", "concurrent-revision", "sweep-effort", "evidence-provenance", "focused-coverage", "policy-demand-match", "ambleout-demand", "brief-graph-effort", "relative-git-inventory"}:
         baseline = commit_hash(entry["baseline_commit"])
         reference = json.loads(git("show", f"{baseline}:rsi/evidence/{suite}-baseline.json"))["rows"]
 
@@ -289,6 +291,11 @@ def verdict(state, evidence, entry=None):
                          and number(row["observed_invocations"]) == reference[key]["archive_invocations"]
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
+                         for key, row in rows.items())
+        elif suite == "relative-git-inventory":
+            passed = all(row["paths"] == reference[key]["expected"]
+                         and number(row["processes"]) == (reference[key]["processes"]
+                                                          if reference[key]["expected"] is None else 3)
                          for key, row in rows.items())
         elif suite == "brief-graph-effort":
             passed = any(item["brief"]["resolutions"] for item in reference.values())

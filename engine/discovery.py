@@ -214,19 +214,12 @@ def changed_paths(root, base):
 
     try:
         commit = git("rev-parse", "--verify", "--end-of-options", base + "^{commit}").strip().decode("ascii")
-        git_root = Path(os.fsdecode(git("rev-parse", "--show-toplevel").rstrip(b"\n")))
-        prefix = root.relative_to(git_root).as_posix()
-        tracked = git("diff", "--no-ext-diff", "--no-textconv", "--name-only", "-z", "--no-renames", commit, "--", ".")
+        tracked = git("diff", "--relative", "--no-ext-diff", "--no-textconv", "--name-only", "-z",
+                      "--no-renames", commit, "--", ".")
         untracked = git("ls-files", "--others", "--exclude-standard", "-z", "--", ".")
     except (OSError, ValueError, subprocess.SubprocessError):
         raise ValueError("expected a Git repository and a valid base commit") from None
-    # git diff names are top-level relative, ls-files names are cwd relative.
-    paths = set()
-    for value in tracked.split(b"\0"):
-        if value and (prefix == "." or os.fsdecode(value).startswith(prefix + "/")):
-            paths.add(os.fsdecode(value) if prefix == "." else os.fsdecode(value)[len(prefix) + 1:])
-    paths.update(os.fsdecode(value) for value in untracked.split(b"\0") if value)
-    return paths
+    return {os.fsdecode(value) for listing in (tracked, untracked) for value in listing.split(b"\0") if value}
 
 
 def masked_js(source):
