@@ -1,6 +1,6 @@
 """Import selected meter totals from offline Cloud provider exports."""
 
-from decimal import localcontext
+from decimal import ROUND_CEILING, ROUND_FLOOR, localcontext
 
 from .data import ZERO, identifier, number, utc_window, versioned, window_seconds
 
@@ -73,6 +73,15 @@ def route_ranking(selection, values, *, consistent):
     return dict(status="compatible", omitted_max=ordered[-1])
 
 
+def ungrouped_total(export, field):
+    rows = export["summary"]
+    if (not isinstance(rows, list) or len(rows) > 1
+            or (rows and (not isinstance(rows[0], dict) or set(rows[0]) != {field}))):
+        raise ValueError("expected at most one ungrouped total")
+    value = rows[0][field] if rows else None
+    return None if value is None else number(value)
+
+
 def _vercel_attribution(document):
     versioned(document)
     meter = document.get("meter")
@@ -89,12 +98,7 @@ def _vercel_attribution(document):
         return dict(report, status="scope-mismatch", mismatches=mismatches, observed_total=None,
                     attributed=None, unattributed=None, groups={})
 
-    totals = total_export["summary"]
-    if (not isinstance(totals, list) or len(totals) > 1
-            or (totals and (not isinstance(totals[0], dict) or set(totals[0]) != {field}))):
-        raise ValueError("expected at most one ungrouped total")
-    raw_total = totals[0][field] if totals else None
-    total = None if raw_total is None else number(raw_total)
+    total = ungrouped_total(total_export, field)
     groups = route_export["summary"]
     if not isinstance(groups, list) or len(groups) > MAX_ROUTE_GROUPS:
         raise ValueError("expected at most 256 route groups")
@@ -169,25 +173,79 @@ def route_interval(report, route):
     return ZERO, maximum
 
 
+def delta_direction(low, high):
+    if low is not None and low > ZERO:
+        return "increased"
+    if high is not None and high < ZERO:
+        return "decreased"
+    return "unchanged" if low == high == ZERO else "unknown"
+
+
 def route_delta(baseline, candidate, route):
     before_low, before_high = route_interval(baseline, route)
     after_low, after_high = route_interval(candidate, route)
     low = None if before_high is None else after_low - before_high
     high = None if after_high is None else after_high - before_low
-    direction = "unknown"
-    if low is not None and low > ZERO:
-        direction = "increased"
-    elif high is not None and high < ZERO:
-        direction = "decreased"
-    elif low == high == ZERO:
-        direction = "unchanged"
-    return dict(id=route, delta=dict(low=low, high=high), direction=direction)
+    return dict(id=route, delta=dict(low=low, high=high), direction=delta_direction(low, high))
+
+
+def traffic_adjusted_attribution(exports, baseline, candidate, routes, unit):
+    if not isinstance(exports, dict) or set(exports) != {"baseline", "candidate"}:
+        raise ValueError("reference requests need baseline and candidate exports")
+    field, _, _ = VERCEL_METRICS["edge_requests"]
+    counts, blockers = {}, []
+    for side, report in (("baseline", baseline), ("candidate", candidate)):
+        export = exports[side]
+        scope = vercel_attribution_scope(export)
+        if any(report[key] != value for key, value in scope.items()):
+            blockers.append(side + "-request-scope-mismatch")
+            continue
+        count = ungrouped_total(export, field)
+        if count is None:
+            blockers.append(side + "-missing-requests")
+        elif count != count.to_integral_value():
+            raise ValueError("reference request counts must be whole numbers")
+        elif not count:
+            blockers.append(side + "-zero-requests")
+        else:
+            counts[side] = count
+    if blockers:
+        return dict(status="unknown", blockers=blockers)
+
+    per_requests = 1000
+    precision = number("1e-18")
+    with localcontext() as context:
+        # Compare cross products before division can erase a small change.
+        context.prec = 128
+        before, after = counts["baseline"], counts["candidate"]
+        denominator = before * after
+
+        def numerator(left, right):
+            return None if left is None or right is None else right * before - left * after
+
+        def display(value, rounding):
+            return None if value is None else (value * per_requests / denominator).quantize(precision,
+                                                                                            rounding=rounding)
+
+        def interval(low, high):
+            return dict(low=display(low, ROUND_FLOOR), high=display(high, ROUND_CEILING))
+
+        changes = []
+        for route in routes:
+            before_low, before_high = route_interval(baseline, route)
+            after_low, after_high = route_interval(candidate, route)
+            low, high = numerator(before_high, after_low), numerator(before_low, after_high)
+            changes.append(dict(id=route, delta=interval(low, high), direction=delta_direction(low, high)))
+        total = numerator(baseline["observed_total"], candidate["observed_total"])
+        return dict(status="comparable", unit=unit, per_requests=per_requests, reference_requests=counts,
+                    total_delta=None if total is None else interval(total, total), routes=changes)
 
 
 def compare_vercel_attribution(document):
     """Bound observed route changes without interpreting omitted groups as zero."""
     versioned(document)
-    if set(document) != {"version", "baseline", "candidate"}:
+    required = {"version", "baseline", "candidate"}
+    if not required <= document.keys() <= required | {"reference_requests"}:
         raise ValueError("provide baseline and candidate Vercel attribution exports")
     before, after = (_vercel_attribution(document[side]) for side in ("baseline", "candidate"))
     blockers = [f"{side}-{sample['status']}" for side, sample in (("baseline", before), ("candidate", after))
@@ -217,6 +275,9 @@ def compare_vercel_attribution(document):
                       routes=[route_delta(before, after, route) for route in routes])
         if "ranking" in before or "ranking" in after:
             result["ranking"] = dict(baseline=before.get("ranking"), candidate=after.get("ranking"))
+        if "reference_requests" in document:
+            result["traffic_adjusted"] = traffic_adjusted_attribution(
+                document["reference_requests"], before, after, routes, unit)
         return result
 
 
