@@ -252,6 +252,8 @@ A projected regression went unknown when identical tariffs were read on both sid
 
 For 96 ready jobs, groups of 16 reduced SQLite transactions from 96 to six. The median of five local runs was 3.6 ms versus 43.5 ms. The parallel fixture hit both configured ceilings with zero overshoot, and a conflicting group rolled back all new reservations. In a separate local PostgreSQL run, three instances admitted 10 of 50 attempts in groups of five, also with zero overshoot. Timing across real databases and contention from ordinary requests still require measurement. [SQLite evidence](../rsi/evidence/batched-admissions.json) · [Local PostgreSQL evidence](../benchmarks/postgres-batch-results.json)
 
+For 96 completed jobs, settling groups of 16 reduced transactions and budget reads and writes from 96 to six. The median of five serial runs was 2.7 ms versus 39.0 ms in the recorded SQLite comparison. All nine controls preserved receipt accounting, including duplicate replay and an overrun offset by another refund. Unknown or conflicting receipts rolled back the whole group. A generated module and a separate local PostgreSQL replay also passed. [SQLite settlement evidence](../rsi/evidence/batch-budget-settlement.json) · [PostgreSQL evidence](../benchmarks/postgres-settlement-results.json)
+
 A subsequent 32-item group used one budget-row read and one write, down from 32 of each. Nine controls preserved decisions, receipts, cycle boundaries, settlement and rollback. Duplicate-only and expired groups still make no budget-row query. [Budget query evidence](../rsi/evidence/batch-budget-state.json)
 
 ## Match observed output alongside resource use
@@ -421,6 +423,7 @@ python3 benchmarks/rsi_irregular_forecast.py --anchor f836cbb
 python3 benchmarks/rsi_trace_evidence.py --anchor 23cf357
 python3 benchmarks/rsi_traffic_attribution.py --anchor 6ada59d
 python3 benchmarks/rsi_traffic_mix.py --anchor b63c597
+python3 benchmarks/rsi_batch_settlement.py --anchor 13cc4bb
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.

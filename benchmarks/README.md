@@ -19,6 +19,8 @@ With local `initdb` and `pg_ctl` on PATH and Psycopg 3 installed in a test envir
 
 Add `--batch` to test groups of five on the same PostgreSQL scenario. The recorded run also admitted 10 of 50 before settlement and reserved zero units above the cap. [Grouped PostgreSQL result](postgres-batch-results.json)
 
+Add `--settle-batch` to check concurrent settlements, identical receipt retries, a conflicting group's rollback and freeze on a recorded overrun. This also runs entirely on the throwaway PostgreSQL cluster. [Settlement result](postgres-settlement-results.json)
+
 ## Matched coding-agent trials
 
 ```sh
