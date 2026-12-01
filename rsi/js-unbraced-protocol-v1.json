@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "suites": {
+    "javascript-unbraced-loop-work": {
+      "scenarios": [
+        "of", "await", "classic", "in", "async-iterator", "void", "body-next-line",
+        "braced", "iterator-setup", "next-statement", "automatic-semicolon", "empty-statement",
+        "deferred", "guarded"
+      ],
+      "unsupported": ["guarded"],
+      "minimum_new": 7,
+      "quality": "Count actual synthetic calls at two sizes. Catch supported unbraced direct expressions with a bounded start match. Every one-time, deferred or empty control must stay quiet. Retain the existing braced result. Document compound statements as unsupported in this experiment."
+    }
+  }
+}
