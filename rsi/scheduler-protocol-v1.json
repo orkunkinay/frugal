@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "suites": {
+    "bounded-planning": {
+      "scenarios": ["time-trap", "context-trap", "limit-one", "already-optimal", "large-queue"],
+      "quality": "Solve the exact oracle for short queues, preserve the frozen large-queue result, and satisfy time, token and count limits in each case."
+    }
+  }
+}
