@@ -12,6 +12,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 SUITES = {
+    "schedule-memory": ("rsi/schedule-memory-protocol-v1.json", "benchmarks/rsi_schedule_memory.py"),
     "route-rank-tail": ("rsi/route-rank-tail-protocol-v1.json", "benchmarks/rsi_route_rank_bound.py"),
     "route-change-bounds": ("rsi/route-change-bounds-protocol-v1.json", "benchmarks/rsi_route_change_bounds.py"),
     "vercel-group-attribution": ("rsi/vercel-attribution-protocol-v1.json", "benchmarks/rsi_vercel_attribution.py"),
@@ -187,6 +188,12 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs):
                          and number(row["observed_invocations"]) == reference[key]["archive_invocations"]
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
+                         for key, row in rows.items())
+        elif suite == "schedule-memory":
+            passed = all(row["ids"] == contract["ids"][key] and row["disclosed"] is False
+                         and number(row["bytes"]) <= number(contract["max_bytes"])
+                         and (row["digest"] == reference[key]["digest"] if key in contract["unchanged"]
+                              else row["tags"] == contract["tags"][key])
                          for key, row in rows.items())
         elif suite == "route-rank-tail":
             passed = all(row["ordinary"] == reference[key]["ordinary"]

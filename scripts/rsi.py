@@ -170,6 +170,36 @@ FINDING_TOPICS = {
 }
 
 
+def schedule_topics(report, scope, providers):
+    if "vercel" not in providers:
+        return ()
+
+    def config_trace(field):
+        values = report.get(field)
+        return isinstance(values, list) and any(
+            isinstance(path, str) and path.rsplit("/", 1)[-1] == "vercel.json" for path in values[:8])
+
+    def declarations(field):
+        rows = report.get(field)
+        return isinstance(rows, list) and any(
+            isinstance(row, dict) and type(row.get("declared")) is int and row["declared"] > 0
+            for row in rows[:8])
+
+    if scope == "static-imports":
+        legacy, beta = config_trace("scheduled_by"), config_trace("vercel_scheduled_by")
+    else:
+        legacy, beta = declarations("cron_jobs"), declarations("vercel_schedules")
+        signals = providers.get("vercel") if isinstance(providers, dict) else None
+        beta = beta or (isinstance(signals, list) and any(
+            isinstance(item, dict) and item.get("kind") == "schedule-sdk" for item in signals[:32]))
+    topics = set()
+    if legacy:
+        topics.update(("scheduling", "legacy-cron"))
+    if beta:
+        topics.update(("scheduling", "vercel-schedules"))
+    return topics
+
+
 def retrieve_from_scan(knowledge, report, tags, limit, *, statuses=()):
     versioned(report)
     scope = report.get("scope")
@@ -183,6 +213,7 @@ def retrieve_from_scan(knowledge, report, tags, limit, *, statuses=()):
     for provider in providers:
         if isinstance(provider, str):
             topics.update(PROVIDER_TOPICS.get(provider, ()))
+    topics.update(schedule_topics(report, scope, providers))
     for finding in findings[:8]:
         rule = finding.get("rule") if isinstance(finding, dict) else None
         if isinstance(rule, str):
