@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "suites": {
+    "sweep-effort": {
+      "scenarios": ["short-sweep", "maximum-sweep", "stale-prices", "unknown-meter", "allowance-and-credit", "changing-baseline", "mismatched-demand"],
+      "quality": "Preserve serialized reports and demand errors exactly. Reduce calls to the pricing engine in every sweep. Keep the quote count unchanged for ordinary comparisons with changing demand."
+    }
+  }
+}
