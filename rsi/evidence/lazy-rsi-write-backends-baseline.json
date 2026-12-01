@@ -1,0 +1,157 @@
+{
+  "candidate_base": "02c4419bcfda5ac9c066d6eb437d4eadce1f231d",
+  "candidate_dirty": false,
+  "elapsed_ms": 740,
+  "passed": null,
+  "protocol_anchor": "02c4419bcfda5ac9c066d6eb437d4eadce1f231d",
+  "protocol_digest": "f23286d0b45993db8c6424b0957ff957a261c13fe5ce3c7e92e6758186fa8c09",
+  "rows": {
+    "audit": {
+      "code": 0,
+      "digest": "72e4c55e96128c7382848f68c66248ffce66ac4b3fcf3860a2edc108d6f1b49f",
+      "escaped": false,
+      "median_us": 50797.7,
+      "missing_module_error": false,
+      "modules": [
+        "sqlite3",
+        "tempfile"
+      ],
+      "samples_us": [
+        50797.7
+      ],
+      "saved": false
+    },
+    "blocked-plan": {
+      "code": 2,
+      "digest": "35a29bd8b4ea53449a098e94c4f3f9f7b134f07ba0f3190bb81f9974d9487cb5",
+      "escaped": true,
+      "median_us": 32093.5,
+      "missing_module_error": false,
+      "modules": [],
+      "samples_us": [
+        32093.5
+      ],
+      "saved": false
+    },
+    "blocked-record": {
+      "code": 2,
+      "digest": "35a29bd8b4ea53449a098e94c4f3f9f7b134f07ba0f3190bb81f9974d9487cb5",
+      "escaped": true,
+      "median_us": 31089.7,
+      "missing_module_error": false,
+      "modules": [],
+      "samples_us": [
+        31089.7
+      ],
+      "saved": false
+    },
+    "blocked-summary": {
+      "code": 2,
+      "digest": "35a29bd8b4ea53449a098e94c4f3f9f7b134f07ba0f3190bb81f9974d9487cb5",
+      "escaped": true,
+      "median_us": 43655.5,
+      "missing_module_error": false,
+      "modules": [],
+      "samples_us": [
+        43655.5
+      ],
+      "saved": false
+    },
+    "deep-audit": {
+      "code": 0,
+      "digest": "72e4c55e96128c7382848f68c66248ffce66ac4b3fcf3860a2edc108d6f1b49f",
+      "escaped": false,
+      "median_us": 108197.5,
+      "missing_module_error": false,
+      "modules": [
+        "sqlite3",
+        "tempfile"
+      ],
+      "samples_us": [
+        108197.5
+      ],
+      "saved": false
+    },
+    "help": {
+      "code": 0,
+      "digest": "8cf9fbdedb9cc5dfb2f3933b7dd69e2ff04cc44eea61a760e9cd9960ba4883a9",
+      "escaped": false,
+      "median_us": 64982.4,
+      "missing_module_error": false,
+      "modules": [
+        "sqlite3",
+        "tempfile"
+      ],
+      "samples_us": [
+        64982.4
+      ],
+      "saved": false
+    },
+    "plan": {
+      "code": 0,
+      "digest": "c9790b922991682d014740b32d1389f09ea0f4a661977bddf825fc166767226f",
+      "escaped": false,
+      "median_us": 46697.1,
+      "missing_module_error": false,
+      "modules": [
+        "sqlite3",
+        "tempfile"
+      ],
+      "samples_us": [
+        46697.1
+      ],
+      "saved": false
+    },
+    "record": {
+      "code": 0,
+      "digest": "e2840e6e90f18b8c6aa61b52c742557bc5b971e3415301713a9053285ae7c11d",
+      "escaped": false,
+      "median_us": 70206.1,
+      "missing_module_error": false,
+      "modules": [
+        "sqlite3",
+        "tempfile"
+      ],
+      "samples_us": [
+        70206.1
+      ],
+      "saved": true
+    },
+    "summary": {
+      "code": 0,
+      "digest": "281d368acc61010d040f38897489acaa46efd8a091bc72be7277dbd3ca1a0437",
+      "escaped": false,
+      "median_us": 45125.0,
+      "missing_module_error": false,
+      "modules": [
+        "sqlite3",
+        "tempfile"
+      ],
+      "samples_us": [
+        38544.0,
+        44665.5,
+        50546.1,
+        45125.0,
+        45702.0
+      ],
+      "saved": false
+    },
+    "unavailable-lock": {
+      "code": 2,
+      "digest": "6b19207d458ac446a477ce9b7c3378ed20f1487b357045a666522ec0e93b2e2e",
+      "escaped": false,
+      "median_us": 41191.0,
+      "missing_module_error": false,
+      "modules": [
+        "sqlite3",
+        "tempfile"
+      ],
+      "samples_us": [
+        41191.0
+      ],
+      "saved": false
+    }
+  },
+  "suite": "lazy-rsi-write-backends",
+  "version": 1
+}
