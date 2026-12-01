@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "suites": {
+    "measured-window-match": {
+      "scenarios": ["equal-duration", "short-window", "equal-exact", "shifted-exact", "missing-window", "missing-baseline", "demand-mismatch", "legacy", "invalid-window", "projected"],
+      "quality": "Fail measured regressions closed for missing or unequal configured measurement windows. Permit shifted periods of equal duration when requested, preserve absolute checks and workload matching, keep legacy reports equivalent, and reject malformed windows."
+    }
+  }
+}
