@@ -24,6 +24,18 @@
         "overhead"
       ]
     },
+    "coalesced-version-authority": {
+      "conditions": "Keep explicit batch scope and immutable snapshot semantics. Any remote implementation needs measured latency, a trusted authority and safe freshness policy.",
+      "evidence": "rsi/evidence/bounded-authority.json",
+      "lesson": "Warm synthetic replay required eight origin reads plus 30 batch authority calls instead of 240 direct reads. On cold demand the authority calls were pure overhead.",
+      "status": "validated",
+      "tags": [
+        "caching",
+        "database",
+        "freshness",
+        "storage"
+      ]
+    },
     "compact-review-handoff": {
       "conditions": "Expand the full report when omitted findings or cross-service dependencies can change the decision. Serialized bytes are a context-size proxy.",
       "evidence": "rsi/evidence/context-brief.json",

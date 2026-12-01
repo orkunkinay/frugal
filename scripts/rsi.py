@@ -140,7 +140,9 @@ def verdict(state, evidence, entry=None):
     if len(anchor) != 40 or any(letter not in "0123456789abcdef" for letter in anchor):
         raise ValueError("protocol anchor must be a full commit hash")
     suite = evidence["suite"]
-    if suite == "usage-coverage":
+    if suite == "bounded-authority":
+        protocol_path, runner = "rsi/authority-protocol-v1.json", "benchmarks/rsi_authority.py"
+    elif suite == "usage-coverage":
         protocol_path, runner = "rsi/coverage-protocol-v1.json", "benchmarks/rsi_coverage.py"
     elif suite in {"revision-reuse", "measurement-latency"}:
         protocol_path, runner = "rsi/round4-protocol-v1.json", "benchmarks/rsi_round4.py"
@@ -186,7 +188,7 @@ def verdict(state, evidence, entry=None):
         errors = [(number(row["baseline_error"]), number(row["candidate_error"])) for row in rows.values()]
         passed = all(after <= before for before, after in errors) and any(
             after < before for before, after in errors)
-    elif suite in {"meter-coupling", "event-forecast", "reuse-sweep", "revision-reuse", "measurement-latency", "usage-coverage"}:
+    elif suite in {"meter-coupling", "event-forecast", "reuse-sweep", "revision-reuse", "measurement-latency", "usage-coverage", "bounded-authority"}:
         baseline = entry["baseline_commit"]
         if len(baseline) != 40 or any(letter not in "0123456789abcdef" for letter in baseline):
             raise ValueError("baseline must be a full commit hash")
@@ -229,6 +231,16 @@ def verdict(state, evidence, entry=None):
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
                          for key, row in rows.items())
+        elif suite == "bounded-authority":
+            passed = True
+            for key, row in rows.items():
+                frozen, candidate = reference[key], row["candidate"]
+                passed &= (row["direct"] == frozen["direct"] and row["individual"] == frozen["individual"]
+                           and candidate["wrong"] == 0 and number(candidate["peak"]) <= 32
+                           and candidate["origin"] == frozen["expected_origin"]
+                           and candidate["authority"] == frozen["expected_authority"]
+                           and candidate["direct_fallback"] == frozen["expected_fallback"]
+                           and row["reads_at_equal_unit_cost"] == candidate["origin"] + candidate["authority"])
         else:
             passed = True
             for key, row in rows.items():

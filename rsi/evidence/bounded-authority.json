@@ -1,0 +1,96 @@
+{
+  "candidate_base": "8e152c9dca93ad3230bf06a6c83163742af6cbf5",
+  "candidate_dirty": false,
+  "elapsed_ms": 22,
+  "passed": true,
+  "protocol_anchor": "bfa144f9381da58fd3df241d47b15d14e7f36901",
+  "protocol_digest": "1b876eab670eeae39284b41c7ce11374768bd06efe719cd2af79b16f03a938a5",
+  "rows": {
+    "authority-failures": {
+      "candidate": {
+        "authority": 30,
+        "direct_fallback": 160,
+        "origin": 200,
+        "peak": 8,
+        "wrong": 0
+      },
+      "direct": {
+        "authority": 0,
+        "direct_fallback": 0,
+        "origin": 240,
+        "peak": 0,
+        "wrong": 0
+      },
+      "expected_authority": 30,
+      "expected_fallback": 160,
+      "expected_origin": 200,
+      "individual": {
+        "authority": 240,
+        "direct_fallback": 0,
+        "origin": 200,
+        "peak": 8,
+        "wrong": 0
+      },
+      "passes": true,
+      "reads_at_equal_unit_cost": 230
+    },
+    "cold": {
+      "candidate": {
+        "authority": 30,
+        "direct_fallback": 0,
+        "origin": 240,
+        "peak": 32,
+        "wrong": 0
+      },
+      "direct": {
+        "authority": 0,
+        "direct_fallback": 0,
+        "origin": 240,
+        "peak": 0,
+        "wrong": 0
+      },
+      "expected_authority": 30,
+      "expected_fallback": 0,
+      "expected_origin": 240,
+      "individual": {
+        "authority": 240,
+        "direct_fallback": 0,
+        "origin": 240,
+        "peak": 32,
+        "wrong": 0
+      },
+      "passes": true,
+      "reads_at_equal_unit_cost": 270
+    },
+    "warm": {
+      "candidate": {
+        "authority": 30,
+        "direct_fallback": 0,
+        "origin": 8,
+        "peak": 8,
+        "wrong": 0
+      },
+      "direct": {
+        "authority": 0,
+        "direct_fallback": 0,
+        "origin": 240,
+        "peak": 0,
+        "wrong": 0
+      },
+      "expected_authority": 30,
+      "expected_fallback": 0,
+      "expected_origin": 8,
+      "individual": {
+        "authority": 240,
+        "direct_fallback": 0,
+        "origin": 8,
+        "peak": 8,
+        "wrong": 0
+      },
+      "passes": true,
+      "reads_at_equal_unit_cost": 38
+    }
+  },
+  "suite": "bounded-authority",
+  "version": 1
+}

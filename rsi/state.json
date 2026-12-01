@@ -256,11 +256,30 @@
         "seconds": 15,
         "tokens": 1600
       },
-      "hypothesis": "Use a stable data revision to invalidate grouped public reads; benchmark authorization, freshness, and low-reuse break-even.",
+      "hypothesis": "Test a real serving boundary with immutable versions and compare access and freshness under concurrent updates; reuse the existing cache and authority replay results.",
+      "status": "queued",
+      "suite": null
+    },
+    "small-batch-scheduler": {
+      "estimate": {
+        "confidence": ".85",
+        "effort_usd": 2,
+        "experiment_usd": 0,
+        "generalisability": ".9",
+        "impact_usd": 29,
+        "implementation_usd": 4,
+        "information_usd": 8,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 8,
+        "tokens": 900
+      },
+      "hypothesis": "Search feasible combinations for short queues to improve estimated total value under both time and context caps while keeping a bounded fallback.",
       "status": "queued",
       "suite": null
     },
     "version-check-budget": {
+      "baseline_commit": "42d6abf8e7445dcf769c4f98049fa79c959f39ed",
       "estimate": {
         "confidence": ".4",
         "effort_usd": 1,
@@ -274,9 +293,13 @@
         "seconds": 14,
         "tokens": 1600
       },
+      "evidence": "rsi/evidence/bounded-authority.json",
+      "evidence_sha256": "054bbac205dd3d85d3e59d03916e693fc59c6d2f000e57f88fcfcc3b9e24c12a",
+      "experiment_elapsed_ms": "22",
       "hypothesis": "Evaluate a bounded, coalesced authoritative revision lookup as a separate cost line; fail closed on stale manifests and quantify lookup break-even.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "bfa144f9381da58fd3df241d47b15d14e7f36901",
+      "status": "accepted",
+      "suite": "bounded-authority"
     }
   },
   "protocol_anchor": "6f9b9a5f0063cd519d3cbb89ae9b0370d0e06e36",
