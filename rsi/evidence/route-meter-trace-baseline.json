@@ -1,0 +1,108 @@
+{
+  "candidate_base": "8854949e02722a7f467a9a30d19a0bc47032e56d",
+  "candidate_dirty": false,
+  "elapsed_ms": 12,
+  "passed": null,
+  "protocol_anchor": "8854949e02722a7f467a9a30d19a0bc47032e56d",
+  "protocol_digest": "22f5d519cb3c162cafe60aa947bca5ae0ea473e49b42987e0f23ab51ce4f3957",
+  "rows": {
+    "bounded-depth": {
+      "expected": {
+        "files": 1,
+        "findings": [],
+        "services": {
+          "vercel": [
+            "web/app/catalog/route.ts"
+          ]
+        },
+        "truncated": true
+      },
+      "observed": null
+    },
+    "bounded-files": {
+      "expected": {
+        "files": 2,
+        "findings": [],
+        "services": {
+          "postgres": [
+            "web/app/catalog/route.ts",
+            "web/lib/shared.ts"
+          ],
+          "vercel": [
+            "web/app/catalog/route.ts"
+          ]
+        },
+        "truncated": true
+      },
+      "observed": null
+    },
+    "catalog": {
+      "expected": {
+        "files": 3,
+        "findings": [
+          [
+            "wildcard-select",
+            [
+              "web/app/catalog/route.ts",
+              "web/lib/shared.ts",
+              "web/lib/db.ts"
+            ]
+          ]
+        ],
+        "services": {
+          "postgres": [
+            "web/app/catalog/route.ts",
+            "web/lib/shared.ts"
+          ],
+          "supabase": [
+            "web/app/catalog/route.ts",
+            "web/lib/shared.ts",
+            "web/lib/db.ts"
+          ],
+          "vercel": [
+            "web/app/catalog/route.ts"
+          ]
+        },
+        "truncated": false
+      },
+      "observed": null
+    },
+    "unknown-entry": {
+      "expected": {
+        "error": "unknown entrypoint"
+      },
+      "observed": null
+    },
+    "upload": {
+      "expected": {
+        "files": 1,
+        "findings": [],
+        "services": {
+          "object-storage": [
+            "web/app/upload/route.ts"
+          ],
+          "vercel": [
+            "web/app/upload/route.ts"
+          ]
+        },
+        "truncated": false
+      },
+      "observed": null
+    },
+    "worker": {
+      "expected": {
+        "files": 1,
+        "findings": [],
+        "services": {
+          "hosted-cache": [
+            "worker/workers/feed.ts"
+          ]
+        },
+        "truncated": false
+      },
+      "observed": null
+    }
+  },
+  "suite": "route-meter-trace",
+  "version": 1
+}
