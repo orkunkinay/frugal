@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "suites": {
+    "lean-cli-startup": {
+      "scenarios": ["help", "brief-scan", "failed-scan", "estimate", "forecast", "check", "frontier", "guard"],
+      "quality": "Each isolated command must load fewer project modules and preserve its exact stdout, stderr, exit codes and generated artifact bytes."
+    }
+  }
+}
