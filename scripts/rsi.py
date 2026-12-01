@@ -25,6 +25,10 @@ LESSON_STATUSES = ("conditional", "hypothesis", "rejected", "validated")
 HYPOTHESIS_STATUSES = ("accepted", "rejected", "inconclusive", "queued")
 
 
+def is_hex_digest(value, length):
+    return isinstance(value, str) and len(value) == length and all(char in "0123456789abcdef" for char in value)
+
+
 def load_state(path):
     state = versioned(load(path))
     hypotheses = state["hypotheses"]
@@ -39,17 +43,30 @@ def load_state(path):
 
 def summary(state):
     counts = dict.fromkeys(HYPOTHESIS_STATUSES, 0)
-    duration = []
-    for entry in state["hypotheses"].values():
+    by_report = {}
+    for key, entry in state["hypotheses"].items():
         status = entry["status"]
         counts[status] += 1
-        if status != "queued" and entry.get("experiment_elapsed_ms") is not None:
-            duration.append(number(entry["experiment_elapsed_ms"]))
+        if status == "queued":
+            continue
+        checksum = entry.get("evidence_sha256")
+        report_id = ("artifact", checksum) if is_hex_digest(checksum, 64) else ("decision", key)
+        observed = by_report.setdefault(report_id, set())
+        if entry.get("experiment_elapsed_ms") is not None:
+            observed.add(number(entry["experiment_elapsed_ms"]))
+    duration = [next(iter(values)) for values in by_report.values() if len(values) == 1]
     with localcontext() as context:
         context.prec = 64
         known_elapsed = sum(duration, ZERO) if duration else None
-    return dict(version=1, counts=counts, recorded_elapsed_ms=known_elapsed, recorded_runs=len(duration),
-                missing_elapsed=sum(counts.values()) - counts["queued"] - len(duration))
+    result = dict(version=1, counts=counts, recorded_elapsed_ms=known_elapsed, recorded_runs=len(duration),
+                  missing_elapsed=len(by_report) - len(duration))
+    reused = sum(counts.values()) - counts["queued"] - len(by_report)
+    conflicts = sum(len(values) > 1 for values in by_report.values())
+    if reused:
+        result["reused_decisions"] = reused
+    if conflicts:
+        result["conflicting_durations"] = conflicts
+    return result
 
 
 def plan(state, seconds, tokens, limit):
@@ -221,6 +238,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 SUITES = {
+    "reused-evidence-time": ("rsi/reused-evidence-protocol-v1.json", "benchmarks/rsi_reused_evidence.py"),
     "measured-window-match": ("rsi/policy-window-protocol-v1.json", "benchmarks/rsi_policy_window.py"),
     "guided-memory": ("rsi/guided-memory-protocol-v1.json", "benchmarks/rsi_guided_memory.py"),
     "weekday-validation": ("rsi/weekday-forecast-protocol-v1.json", "benchmarks/rsi_weekday_forecast.py"),
@@ -302,7 +320,7 @@ def frozen_blobs(revisions):
 
 
 def commit_hash(value):
-    if not isinstance(value, str) or len(value) != 40 or any(char not in "0123456789abcdef" for char in value):
+    if not is_hex_digest(value, 40):
         raise ValueError("experiment revisions require full commit hashes")
     return value
 
@@ -486,7 +504,7 @@ def verdict(state, evidence, entry=None):
         elif suite == "paired-scenario-frontier":
             passed = all(row["observed"] == reference[key]["expected"]
                          and row["without_pairing"] == reference[key]["without_pairing"] for key, row in rows.items())
-        elif suite in {"measured-window-match", "guided-memory", "interval-frontier", "checkpoint-lifecycle", "bounded-archive",
+        elif suite in {"reused-evidence-time", "measured-window-match", "guided-memory", "interval-frontier", "checkpoint-lifecycle", "bounded-archive",
                        "supabase-egress-split", "cloudflare-offline-import",
                        "route-meter-trace", "additive-windows", "concurrent-recording", "evidence-log-audit"}:
             passed = all(row["observed"] == reference[key]["expected"] for key, row in rows.items())
@@ -672,7 +690,7 @@ def audit(state, *, verify=False):
 
 def audit_decision(entry, verification_state):
     expected = entry.get("evidence_sha256")
-    if not isinstance(expected, str) or len(expected) != 64 or any(char not in "0123456789abcdef" for char in expected):
+    if not is_hex_digest(expected, 64):
         return "invalid-checksum"
     try:
         artifact = report_path(ROOT / entry["evidence"])
@@ -701,8 +719,14 @@ def audit_decision(entry, verification_state):
 
 
 def matches_recorded_decision(entry, evidence):
-    return (evidence.get("passed") is (entry["status"] == "accepted")
-            and evidence.get("candidate_dirty") is False and evidence.get("suite") == entry.get("suite"))
+    if (evidence.get("passed") is not (entry["status"] == "accepted")
+            or evidence.get("candidate_dirty") is not False or evidence.get("suite") != entry.get("suite")):
+        return False
+    elapsed = entry.get("experiment_elapsed_ms")
+    try:
+        return elapsed is None or number(elapsed) == number(evidence.get("elapsed_ms"))
+    except ValueError:
+        return False
 
 
 @contextmanager
