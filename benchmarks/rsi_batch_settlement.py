@@ -62,10 +62,11 @@ def ledger_snapshot(path):
     with sqlite3.connect(path) as connection:
         cycles = list(connection.execute("SELECT start, total, frozen FROM frugal_cycles ORDER BY start"))
         receipts = list(connection.execute("SELECT cycle, actual FROM frugal_admissions ORDER BY cycle, key"))
+    actuals = [(start, None if actual is None else json.loads(actual)) for start, actual in receipts]
     return dict(cycles=[dict(start=start, total=json.loads(total), frozen=bool(frozen))
                         for start, total, frozen in cycles],
-                receipts=[dict(start=start, actual=None if actual is None else json.loads(actual))
-                          for start, actual in receipts])
+                receipts=len(actuals), settled=sum(actual is not None for _, actual in actuals),
+                actuals_sha256=hashlib.sha256(as_json(actuals).encode()).hexdigest())
 
 
 def replay(name, candidate):
