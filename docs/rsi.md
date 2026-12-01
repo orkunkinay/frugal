@@ -290,6 +290,10 @@ The 61-decision audit cut Git subprocesses from 242 to 62. Shallow, malformed an
 
 Five older decisions and five overlapping notes moved out of the active checkpoint after 62 records passed deep verification. All 57 retained records passed afterward. Recover the older entries with `git show 983365f:rsi/state.json` or `git show 983365f:rsi/knowledge.json`.
 
+## Preserve exact net value at break-even
+
+A restricted decimal context could round away a one-cent gain. Even the default context rounded a 30-decimal margin to zero. A fixed local context kept net intervals and the stop decision consistent in all nine fixtures. Missing overhead still produced a request for more evidence. The deliberately extreme values test numerical boundaries. [Evidence](../rsi/evidence/net-value-precision.json)
+
 ## Resume
 
 ```sh
@@ -370,6 +374,7 @@ python3 benchmarks/rsi_schedule_memory.py --anchor 5f3f587
 python3 benchmarks/rsi_topic_priority.py --anchor 0937266
 python3 benchmarks/rsi_write_imports.py --anchor 02c4419
 python3 benchmarks/rsi_ancestry_audit.py --anchor 8be70c9
+python3 benchmarks/rsi_net_precision.py --anchor 9a254ec
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -382,6 +387,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Check whether a caller's decimal context can change a net-value decision near break-even.
+1. Test range validation at the shared decimal input boundary under restricted caller contexts.
 2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
 3. Revisit a persistent repository index only when measured repeated audits justify its cost.
