@@ -260,6 +260,10 @@ The static scan linked six configured Vercel cron declarations in the unambiguou
 
 Five older decisions and five overlapping lessons moved out of the active files after all 59 evidence records passed a deep audit. The 54 retained records also passed after archival. Evidence and the full previous entries are still in Git. Use `git show 545268c:rsi/state.json` or `git show 545268c:rsi/knowledge.json` to recover the archived entries.
 
+## Distinguish static Vercel Schedules from cron
+
+The beta fixtures found two direct HTTP targets and one private function source that could reach Postgres. Ambiguous build identifiers, missing or multiple triggers and targets in another service stayed unresolved. Queue declarations and SDK use stayed separate from source-linked tasks. All 12 fixtures preserved source reads and legacy cron links. [Evidence](../rsi/evidence/vercel-beta-schedules.json) · [Vercel Schedules configuration](https://vercel.com/docs/schedules/configuration)
+
 ## Resume
 
 ```sh
@@ -332,6 +336,7 @@ python3 benchmarks/rsi_batch_admission.py --anchor d2fa053
 python3 benchmarks/rsi_batch_budget_state.py --anchor a2aec3e
 python3 benchmarks/rsi_measured_outputs.py --anchor 9ca84d3
 python3 benchmarks/rsi_cron_attribution.py --anchor e545499
+python3 benchmarks/rsi_vercel_schedules.py --anchor e727ed5
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -344,6 +349,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Test the separate Vercel Schedules beta declaration shapes and require evidence for private function targets.
+1. Reconcile grouped Vercel measurements with independent totals without treating top routes as the entire workload.
 2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
 3. Revisit a persistent repository index only when measured repeated audits justify its cost.
