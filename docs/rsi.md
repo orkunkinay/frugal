@@ -76,6 +76,10 @@ An optional policy field now checks selected demand counters before applying reg
 
 The archived Ambleout human replay and both replays that ignored `robots.txt` passed the matched-request origin gate. The crawler that followed `robots.txt` made 1,500 requests before and 1,209 after. Frugal still reports the raw counts and withholds the like-for-like verdict. [Replay evidence](../rsi/evidence/ambleout-demand.json)
 
+## Graph-free brief scans
+
+Brief scans retain their ranked findings and coverage fields while skipping local import resolution, TypeScript alias parsing, and graph construction. All five brief and full output pairs matched their previous reports exactly. On the TypeScript fixture the brief scan made zero local import resolutions instead of 70, read 72 files instead of 73, and took a local median of 2.64 ms instead of 4.33 ms. The docs-only control saved no work and ran slightly slower in the recorded timing. [Evidence](../rsi/evidence/brief-graph-effort.json)
+
 ## Resume
 
 ```sh
@@ -99,6 +103,7 @@ python3 benchmarks/rsi_provenance.py --anchor 56127b2
 python3 benchmarks/rsi_focus_coverage.py --anchor 8528768
 python3 benchmarks/rsi_policy_demand.py --anchor ee85593
 python3 benchmarks/rsi_ambleout_demand.py --anchor 280862d
+python3 benchmarks/rsi_brief_graph.py --anchor a96b5be
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -111,6 +116,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Check whether compact scans can avoid graph work while preserving complete brief reports.
+1. Measure whether focused scans can reduce Git process launches while preserving changed-path scope.
 2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
 3. Revisit a persistent repository index only when measured repeated audits justify its cost.
