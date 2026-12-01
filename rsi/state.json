@@ -176,6 +176,7 @@
       "suite": null
     },
     "measurable-workload-match": {
+      "baseline_commit": "b468613401c49e7a8a61b1a7e829a9cf0b16dd2b",
       "estimate": {
         "confidence": ".82",
         "effort_usd": 1,
@@ -189,9 +190,13 @@
         "seconds": 12,
         "tokens": 1450
       },
+      "evidence": "rsi/evidence/policy-demand-match.json",
+      "evidence_sha256": "d58f4c1603e89210dd10bf885466ea4896627f5aeab15c7a51abb9a8480bb139",
+      "experiment_elapsed_ms": "16",
       "hypothesis": "Require selected workload counters to match before judging cost regressions, to catch misleading comparisons that currently share only an ID.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "ee855939d6f160850be89e9e7dc13f9aff9246ca",
+      "status": "accepted",
+      "suite": "policy-demand-match"
     },
     "measurement-latency": {
       "baseline_commit": "81449011fe940ef77c5e3af22aa362966bd8a246",

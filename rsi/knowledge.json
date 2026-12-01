@@ -224,6 +224,18 @@
         "caching",
         "growth"
       ]
+    },
+    "workload-counter-matching": {
+      "conditions": "Pick counters that represent the same demand, such as sessions or successful operations. Match is exact and checks only declared counters, so use matched test seeds, traffic mix, window, and cache state too.",
+      "evidence": "rsi/evidence/policy-demand-match.json",
+      "lesson": "An optional workload match guard blocked a misleading pass under halved traffic and distinguished missing counters, incompatible units, actual zero, and unknown cost. Legacy and absolute checks remained intact.",
+      "status": "validated",
+      "tags": [
+        "policy",
+        "regression",
+        "measurement",
+        "traffic"
+      ]
     }
   },
   "version": 1
