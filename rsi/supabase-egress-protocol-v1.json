@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "suites": {
+    "supabase-egress-split": {
+      "scenarios": ["same-scope", "split-source", "real-zero", "missing-cache", "inconsistent-total", "mixed-projects", "mixed-windows", "duplicate-total", "billing-unknown"],
+      "quality": "Derive uncached egress only from compatible reported total and cached traffic for the same scope and window. Preserve explicit zero and unknown, reject contradictions, and do not promote dashboard observations into complete billing usage."
+    }
+  }
+}
