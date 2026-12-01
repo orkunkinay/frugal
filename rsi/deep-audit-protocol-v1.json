@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "history": "55421e968fea9dd971d3ee8c3cd9a16b468aee70",
+  "suites": {
+    "deep-log-audit": {
+      "scenarios": ["full-log", "historical-rejection", "changed-digest", "changed-metric", "unknown-suite", "missing-artifact"],
+      "quality": "Preserve the quick checksum audit without Git calls. Deep audit must reproduce every saved accepted or rejected verdict under current frozen checks and identify changes that still match an edited checksum."
+    }
+  }
+}
