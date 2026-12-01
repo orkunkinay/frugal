@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "suites": {
+    "policy-demand-match": {
+      "scenarios": ["matched", "lower-traffic", "unit-mismatch", "missing-counter", "absent-baseline", "from-zero", "unknown-cost", "legacy"],
+      "quality": "When enabled, relative policies fail closed for unmatched or missing comparison counters. Absolute checks still evaluate. Preserve workload-matched results, actual zero, unknown cost and legacy policy results."
+    }
+  }
+}
