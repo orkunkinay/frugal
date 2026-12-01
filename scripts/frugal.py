@@ -84,6 +84,8 @@ def run(args):
         print(f"Scanned {result['files']} candidate files; {result['skipped']} skipped or unparsed.")
         if result["scope"] == "changed-files":
             print("Changed files only. Provider inventory and graph are partial.")
+        if reasons := result.get("review_reasons"):
+            print("Review wider effects of changes to:", ", ".join(f"{area} ({count})" for area, count in reasons.items()))
         if result["truncated"]:
             print("Scan hit a traversal or file limit. Scan relevant subdirectories separately.")
         print("Services with static evidence:", ", ".join(result["providers"]) or "none")

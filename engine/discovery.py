@@ -96,6 +96,14 @@ JS_PATTERNS = {
 IMPORT = re.compile(r"""(?:\bfrom\s*|\bimport\s*\(?\s*|\brequire\(\s*)['"]([@A-Za-z0-9_./-]{1,160})['"]""")
 ROUTE = re.compile(r"(?:^|/)(?:app/(?:.*/)?route|pages/api/.+|workers/[^/]+|functions/.+)\.[^.]+$")
 PAGE = re.compile(r"(?:^|/)app/(?:.*/)?page\.[^.]+$")
+DEPENDENCY_FILES = {"package.json", "package-lock.json", "npm-shrinkwrap.json", "yarn.lock", "pnpm-lock.yaml",
+                    "bun.lock", "bun.lockb", "pyproject.toml", "Pipfile", "Pipfile.lock", "poetry.lock", "uv.lock",
+                    "go.mod", "go.sum", "Cargo.toml", "Cargo.lock", "Gemfile", "Gemfile.lock"}
+ROUTING_FILES = {"tsconfig.json", "jsconfig.json", "next.config.js", "next.config.cjs",
+                 "next.config.mjs", "next.config.ts", "_redirects", "_headers"}
+DEPLOYMENT_FILES = {"Dockerfile", "Containerfile", "Procfile", "compose.yaml", "compose.yml",
+                    "docker-compose.yaml", "docker-compose.yml", "fly.toml", "netlify.toml", "render.yaml"}
+PROVIDER_CONFIGS = tuple(config for provider in PROVIDERS for config in provider.configs)
 
 
 def read_source(path):
@@ -140,6 +148,22 @@ def focused_candidates(root, changes):
             if len(paths) >= MAX_FILES:
                 return paths, True
     return paths, len(changes) > MAX_ENTRIES
+
+
+def wider_review(changes):
+    reasons = defaultdict(int)
+    for changed in changes:
+        path = Path(changed)
+        name = path.name
+        if name in DEPENDENCY_FILES or (name.startswith("requirements") and path.suffix == ".txt"):
+            reasons["dependencies"] += 1
+        elif name in ROUTING_FILES or (path.suffix in CODE and path.stem in {"middleware", "proxy"}):
+            reasons["routing"] += 1
+        elif (name in DEPLOYMENT_FILES or path.suffix == ".tf"
+              or (changed.startswith(".github/workflows/") and path.suffix in {".yaml", ".yml"})
+              or any(changed == config or changed.endswith("/" + config) for config in PROVIDER_CONFIGS)):
+            reasons["deployment"] += 1
+    return dict(sorted(reasons.items()))
 
 
 def candidates(root):
@@ -452,7 +476,7 @@ def scan(root, base=None, *, focus=False):
     rank = {"high": 2, "medium": 1, "low": 0}
     findings.sort(key=lambda item: (-rank[item["impact"]] - rank[item["confidence"]],
                                     rank[item["effort"]], item["path"], item["line"], item["rule"]))
-    return {
+    report = {
         "version": 1, "scope": "changed-files" if focus else "repository", "files": scanned, "skipped": skipped, "truncated": truncated,
         "changed_paths": sorted(changes) if changes is not None else None,
         "providers": {name: [dict(path=path, line=line, kind=kind) for path, line, kind in sorted(signals)]
@@ -461,6 +485,11 @@ def scan(root, base=None, *, focus=False):
                   "edges": [dict(source=s, target=t, relationship=r) for s, t, r in sorted(edges)]},
         "findings": findings,
     }
+    if focus:
+        reasons = wider_review(changes)
+        if reasons:
+            report["review_reasons"] = reasons
+    return report
 
 
 def brief_scan(report, limit):
@@ -469,6 +498,8 @@ def brief_scan(report, limit):
     fields = ("path", "line", "rule", "confidence", "impact", "evidence")
     findings = report["findings"]
     brief = {key: report[key] for key in ("version", "scope", "files", "skipped", "truncated")}
+    if "review_reasons" in report:
+        brief["review_reasons"] = report["review_reasons"]
     return dict(brief, providers=sorted(report["providers"]), finding_count=len(findings),
                 omitted=max(0, len(findings) - limit),
                 changed_count=None if report["changed_paths"] is None else len(report["changed_paths"]),
