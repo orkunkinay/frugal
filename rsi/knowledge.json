@@ -116,6 +116,17 @@
         "context"
       ]
     },
+    "compose-finalized-additive-counters": {
+      "conditions": "Use aggregation sum only for additive counters whose fragments are explicitly complete. Keep exact mode for cumulative snapshots, peaks and unique counts.",
+      "evidence": "rsi/evidence/additive-windows.json",
+      "lesson": "Adjacent finalized counts resolved to 10.25 in the frozen case. Gapped, overlapping, duplicate, provisional, wrong-scope and incompatible fragments produced no resolved amount.",
+      "status": "validated",
+      "tags": [
+        "billing",
+        "measurement",
+        "aggregation"
+      ]
+    },
     "concurrent-immutable-reuse": {
       "conditions": "Here each authorization and latest-version lookup still runs before reuse. The prototype assumes authorization at request entry, immutable reads and a process-local cache. Treat it as unverified for production costs, durable revocation guarantees and multiple workers.",
       "evidence": "rsi/evidence/concurrent-revision.json",

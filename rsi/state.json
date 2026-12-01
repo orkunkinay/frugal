@@ -1,6 +1,7 @@
 {
   "hypotheses": {
     "additive-evidence-windows": {
+      "baseline_commit": "3ddd70b207245fc91d469d99abaaf5b905f77a71",
       "estimate": {
         "confidence": ".76",
         "effort_usd": 1,
@@ -14,9 +15,13 @@
         "seconds": 21,
         "tokens": 2050
       },
+      "evidence": "rsi/evidence/additive-windows.json",
+      "evidence_sha256": "3bff69a176ba08d1c75269a32acbf99d44cae086b56fbe053a5eba9ba83320f1",
+      "experiment_elapsed_ms": "16",
       "hypothesis": "Reconcile explicitly additive provider counter fragments across a fully covered window without combining incomplete, overlapping, provisional or non-additive evidence.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "322d5d4cd4b80ffd30b88c9cbc0597857d272535",
+      "status": "accepted",
+      "suite": "additive-windows"
     },
     "ambleout-matched-replays": {
       "baseline_commit": "75ee0cb122dbd860794ed0d3a41994d2a42f162e",
@@ -335,6 +340,24 @@
       "protocol_anchor": "dbf469867c0f489286896c75e09ab842f08bc750",
       "status": "accepted",
       "suite": "revision-reuse"
+    },
+    "lean-cli-cold-start": {
+      "estimate": {
+        "confidence": ".83",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".88",
+        "impact_usd": 21,
+        "implementation_usd": 4,
+        "information_usd": 7,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 16,
+        "tokens": 1600
+      },
+      "hypothesis": "Load only command-specific modules at startup while preserving every exercised CLI output, exit code and generated artifact.",
+      "status": "queued",
+      "suite": null
     },
     "long-lived-index": {
       "estimate": {
