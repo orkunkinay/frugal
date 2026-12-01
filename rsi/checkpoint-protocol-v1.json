@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "suites": {
+    "checkpoint-lifecycle": {
+      "scenarios": ["closed-replace", "replace-failure", "outside-checkout", "corrupt-evidence"],
+      "quality": "Close the temporary write handle before replacement, preserve the original on replacement failure, and leave no archive side effects outside the checkout. Matching hashes must not archive malformed decision data."
+    }
+  }
+}
