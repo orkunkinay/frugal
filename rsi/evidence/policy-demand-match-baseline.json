@@ -1,0 +1,140 @@
+{
+  "candidate_base": "ee855939d6f160850be89e9e7dc13f9aff9246ca",
+  "candidate_dirty": false,
+  "elapsed_ms": 9,
+  "passed": null,
+  "protocol_anchor": "ee855939d6f160850be89e9e7dc13f9aff9246ca",
+  "protocol_digest": "4926833368328f11941a2f3473c26df03b73a34c5daca3a7e4c9bb988ac73864",
+  "rows": {
+    "absent-baseline": {
+      "expected": {
+        "cap": "pass",
+        "demand": "unknown",
+        "growth": "unknown-workload",
+        "pass_": false,
+        "result": null
+      },
+      "observed": {
+        "cap": "pass",
+        "demand": null,
+        "growth": "unknown",
+        "pass_": false,
+        "result": null
+      }
+    },
+    "from-zero": {
+      "expected": {
+        "cap": "pass",
+        "demand": "matched",
+        "growth": "growth-from-zero",
+        "pass_": false,
+        "result": null
+      },
+      "observed": {
+        "cap": "pass",
+        "demand": null,
+        "growth": "growth-from-zero",
+        "pass_": false,
+        "result": null
+      }
+    },
+    "legacy": {
+      "expected": {
+        "cap": "pass",
+        "demand": null,
+        "growth": "pass",
+        "pass_": true,
+        "result": -20
+      },
+      "observed": {
+        "cap": "pass",
+        "demand": null,
+        "growth": "pass",
+        "pass_": true,
+        "result": "-20"
+      }
+    },
+    "lower-traffic": {
+      "expected": {
+        "cap": "pass",
+        "demand": "different",
+        "growth": "unmatched-workload",
+        "pass_": false,
+        "result": null
+      },
+      "observed": {
+        "cap": "pass",
+        "demand": null,
+        "growth": "pass",
+        "pass_": true,
+        "result": "-20"
+      }
+    },
+    "matched": {
+      "expected": {
+        "cap": "pass",
+        "demand": "matched",
+        "growth": "pass",
+        "pass_": true,
+        "result": -20
+      },
+      "observed": {
+        "cap": "pass",
+        "demand": null,
+        "growth": "pass",
+        "pass_": true,
+        "result": "-20"
+      }
+    },
+    "missing-counter": {
+      "expected": {
+        "cap": "pass",
+        "demand": "unknown",
+        "growth": "unknown-workload",
+        "pass_": false,
+        "result": null
+      },
+      "observed": {
+        "cap": "pass",
+        "demand": null,
+        "growth": "pass",
+        "pass_": true,
+        "result": "-20"
+      }
+    },
+    "unit-mismatch": {
+      "expected": {
+        "cap": "pass",
+        "demand": "unknown",
+        "growth": "unknown-workload",
+        "pass_": false,
+        "result": null
+      },
+      "observed": {
+        "cap": "pass",
+        "demand": null,
+        "growth": "pass",
+        "pass_": true,
+        "result": "-20"
+      }
+    },
+    "unknown-cost": {
+      "expected": {
+        "cap": "pass",
+        "demand": "matched",
+        "growth": "unknown",
+        "pass_": false,
+        "result": null
+      },
+      "observed": {
+        "cap": "pass",
+        "demand": null,
+        "growth": "unknown",
+        "pass_": false,
+        "result": null
+      }
+    }
+  },
+  "suite": "policy-demand-match",
+  "version": 1
+}
