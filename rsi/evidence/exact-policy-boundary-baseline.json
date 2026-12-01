@@ -1,0 +1,252 @@
+{
+  "candidate_base": "687ad968f5700a0ae5cb45ed01e17e226ebf372d",
+  "candidate_dirty": false,
+  "elapsed_ms": 17,
+  "passed": null,
+  "protocol_anchor": "687ad968f5700a0ae5cb45ed01e17e226ebf372d",
+  "protocol_digest": "5dcc31d43b835f268a95a0305da5b2c9b464b35cd13da6d7ddb76bffe163099c",
+  "rows": {
+    "equal-per": {
+      "ordinary": {
+        "digest": "b22f2130af1ffc58598e7dcb00a452a5516e03d3715eb63b5a64ebd52a1d61b3",
+        "displayed": "30ebdb9b5ee7f589ee045f54347f04a4ff7d677a19415580b7b1707b39e35065",
+        "state": [
+          "pass",
+          null,
+          true
+        ]
+      },
+      "restricted": {
+        "digest": "b22f2130af1ffc58598e7dcb00a452a5516e03d3715eb63b5a64ebd52a1d61b3",
+        "displayed": "30ebdb9b5ee7f589ee045f54347f04a4ff7d677a19415580b7b1707b39e35065",
+        "state": [
+          "pass",
+          null,
+          true
+        ]
+      }
+    },
+    "growth": {
+      "ordinary": {
+        "digest": "f56bc7af2bca70784da8be80b78de64ef34500f00bf7585e1a1f9fba4ab43a2f",
+        "displayed": "dc3eb6075f37ead96cf7cd22c27c0c0c487c4559bb88f9445fae6a89b101144d",
+        "state": [
+          "pass",
+          null,
+          true
+        ]
+      },
+      "restricted": {
+        "digest": null,
+        "displayed": null,
+        "state": [
+          "Overflow",
+          null,
+          null
+        ]
+      }
+    },
+    "growth-from-zero": {
+      "ordinary": {
+        "digest": "478d11ce7361490ca4780c022bf49e76b676942cb27f4337af38b97bf59eeab9",
+        "displayed": "dcce17bcd68f689320ea73ed11a9d5d516e8e82592946cbb147162f7fc686565",
+        "state": [
+          "growth-from-zero",
+          null,
+          false
+        ]
+      },
+      "restricted": {
+        "digest": "478d11ce7361490ca4780c022bf49e76b676942cb27f4337af38b97bf59eeab9",
+        "displayed": "dcce17bcd68f689320ea73ed11a9d5d516e8e82592946cbb147162f7fc686565",
+        "state": [
+          "growth-from-zero",
+          null,
+          false
+        ]
+      }
+    },
+    "ordinary": {
+      "ordinary": {
+        "digest": "7c7758ebe4ac24e1c90c2475f0a9c883258b845411b6fa4e8dc268689c80d954",
+        "displayed": "c133136f09d8dbf84102a4cbd26a09e1890a9643eed315a67c297398f7d6bf02",
+        "state": [
+          "pass",
+          null,
+          true
+        ]
+      },
+      "restricted": {
+        "digest": null,
+        "displayed": null,
+        "state": [
+          "Inexact",
+          null,
+          null
+        ]
+      }
+    },
+    "per-increase": {
+      "ordinary": {
+        "digest": "13d08f2d47b33493387bef615b08743012833afd7c209712b3764b9b189dc4aa",
+        "displayed": "da9dcb7f561e6cb5b5b966d6670942934792b42396982862b7b215edfa16fc5f",
+        "state": [
+          "pass",
+          null,
+          true
+        ]
+      },
+      "restricted": {
+        "digest": null,
+        "displayed": null,
+        "state": [
+          "Inexact",
+          null,
+          null
+        ]
+      }
+    },
+    "per-max": {
+      "ordinary": {
+        "digest": "3df2d92230bdc589b7a4484985c10f30215eb60f0d7bbebd05e890b471fbf16b",
+        "displayed": "3af7fe0cd35f14f39146beee1bef7866b9b13fcd1a5dbb3f05ce9076f394ea0e",
+        "state": [
+          "pass",
+          null,
+          true
+        ]
+      },
+      "restricted": {
+        "digest": null,
+        "displayed": null,
+        "state": [
+          "Inexact",
+          null,
+          null
+        ]
+      }
+    },
+    "per-min": {
+      "ordinary": {
+        "digest": "3df2d92230bdc589b7a4484985c10f30215eb60f0d7bbebd05e890b471fbf16b",
+        "displayed": "3af7fe0cd35f14f39146beee1bef7866b9b13fcd1a5dbb3f05ce9076f394ea0e",
+        "state": [
+          "pass",
+          null,
+          true
+        ]
+      },
+      "restricted": {
+        "digest": null,
+        "displayed": null,
+        "state": [
+          "Inexact",
+          null,
+          null
+        ]
+      }
+    },
+    "reserve": {
+      "ordinary": {
+        "digest": "79b4d062e9838b1a2cd34b3485ab19c53dec3ed1a4e822ceb1306d7a3dc474bf",
+        "displayed": "40766e39594143861b11ae78db3145fe1fa4807ad32fe77bd1061441887bae5c",
+        "state": [
+          "pass",
+          null,
+          true
+        ]
+      },
+      "restricted": {
+        "digest": null,
+        "displayed": null,
+        "state": [
+          "Overflow",
+          null,
+          null
+        ]
+      }
+    },
+    "stale-cost": {
+      "ordinary": {
+        "digest": "6e95a5151e514e4981c753e55d71fbad889cc8453faf107921c4ba05bc7602fb",
+        "displayed": "bf1c8db3163d007b4c87ca71bdd23a1fd12f7a62c67199a94434cac0497a773d",
+        "state": [
+          "unknown",
+          null,
+          false
+        ]
+      },
+      "restricted": {
+        "digest": "6e95a5151e514e4981c753e55d71fbad889cc8453faf107921c4ba05bc7602fb",
+        "displayed": "bf1c8db3163d007b4c87ca71bdd23a1fd12f7a62c67199a94434cac0497a773d",
+        "state": [
+          "unknown",
+          null,
+          false
+        ]
+      }
+    },
+    "strict-exception": {
+      "ordinary": {
+        "digest": "eb930b3efcba89d1201aa1a002e92a10a7a7e9f6eb7e39c3197735e30c54217a",
+        "displayed": "8c55b306029ed70428c2cda4c75e4f395b239f694dbec1f34fdd5eb5a21735a4",
+        "state": [
+          "exception",
+          "review-1",
+          true
+        ]
+      },
+      "restricted": {
+        "digest": null,
+        "displayed": null,
+        "state": [
+          "Inexact",
+          null,
+          null
+        ]
+      }
+    },
+    "unknown-denominator": {
+      "ordinary": {
+        "digest": "bce3b31709f890408595f14c327f91f2b780f7eb1176265279fb9a25a8e0331f",
+        "displayed": "cb6814dd043716edc56b6604285d38949957bcc83d3f03ee02a077c59d2b134b",
+        "state": [
+          "unknown",
+          null,
+          false
+        ]
+      },
+      "restricted": {
+        "digest": "bce3b31709f890408595f14c327f91f2b780f7eb1176265279fb9a25a8e0331f",
+        "displayed": "cb6814dd043716edc56b6604285d38949957bcc83d3f03ee02a077c59d2b134b",
+        "state": [
+          "unknown",
+          null,
+          false
+        ]
+      }
+    },
+    "within-exception": {
+      "ordinary": {
+        "digest": "a72011f15242dffd1261c6d320fd4199e3a26b904c5624518296a4b9d485e7e7",
+        "displayed": "ae16c033fd36917f8f7128a6ec408aa7a4b230e74a4dbb368943f5817d336185",
+        "state": [
+          "exception",
+          "review-1",
+          true
+        ]
+      },
+      "restricted": {
+        "digest": "a72011f15242dffd1261c6d320fd4199e3a26b904c5624518296a4b9d485e7e7",
+        "displayed": "ae16c033fd36917f8f7128a6ec408aa7a4b230e74a4dbb368943f5817d336185",
+        "state": [
+          "exception",
+          "review-1",
+          true
+        ]
+      }
+    }
+  },
+  "suite": "exact-policy-boundary",
+  "version": 1
+}
