@@ -1,0 +1,91 @@
+{
+  "candidate_base": "69a7055302c68245f4baeae644e60fc74baa3ea5",
+  "candidate_dirty": false,
+  "elapsed_ms": 18,
+  "passed": null,
+  "protocol_anchor": "69a7055302c68245f4baeae644e60fc74baa3ea5",
+  "protocol_digest": "801feb9d599771531e9a036dc2da67f7e5cb10b58f53effc80253d40a2c3e921",
+  "rows": {
+    "already-stale": {
+      "clock_reads": 4,
+      "crossing": {
+        "expected": null,
+        "high": null,
+        "low": null
+      },
+      "digest": "968354b4c0cf7d58146baa91168cd8f2ec1d6e7aeecd1f09d32e46a235bce20b",
+      "freshness": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "stable_digest": "968354b4c0cf7d58146baa91168cd8f2ec1d6e7aeecd1f09d32e46a235bce20b"
+    },
+    "comparison": {
+      "clock_reads": 1,
+      "crossing": null,
+      "digest": "f9758df927431631a418e0321115cdf9047225a2b6245b16f6baa15fcfe691a6",
+      "freshness": null,
+      "stable_digest": "f9758df927431631a418e0321115cdf9047225a2b6245b16f6baa15fcfe691a6"
+    },
+    "explicit-forecast": {
+      "clock_reads": 0,
+      "crossing": {
+        "expected": 12,
+        "high": 10,
+        "low": 15
+      },
+      "digest": "fc9dacfda25177946522397c27a87a060d270cada9f38c597ac9070376dcd80b",
+      "freshness": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "stable_digest": "fc9dacfda25177946522397c27a87a060d270cada9f38c597ac9070376dcd80b"
+    },
+    "forecast-rollover": {
+      "clock_reads": 9,
+      "crossing": {
+        "expected": null,
+        "high": null,
+        "low": 15
+      },
+      "digest": "869c570f1eebbe21d62a7bb976f0077dacba5df3ef22729ac28ae488e66a0f92",
+      "freshness": [
+        true,
+        false,
+        false,
+        false
+      ],
+      "stable_digest": "d2f2a832c3739a28f180580ebdcb1ddc567daa780e59fd4ee7cd8daffbdcf8fc"
+    },
+    "simulation-rollover": {
+      "clock_reads": 4,
+      "crossing": null,
+      "digest": "5b2ac0cf34b42a27dd56daa1e96f81591d4791365b42d0a4173bfa1e8917e458",
+      "freshness": [
+        true,
+        false
+      ],
+      "stable_digest": "ebcad1f2d9ded9e453f479be92d88130687a3536f7ea6fc3b1e022a8ae3fa1f1"
+    },
+    "single-quote": {
+      "clock_reads": 1,
+      "crossing": null,
+      "digest": "69323e948f4c2b8ec7ed58be69d6d35fb6d5b15c83e8464f3aea7ab23b46d934",
+      "freshness": null,
+      "stable_digest": "69323e948f4c2b8ec7ed58be69d6d35fb6d5b15c83e8464f3aea7ab23b46d934"
+    },
+    "unpriced-forecast": {
+      "clock_reads": 0,
+      "crossing": null,
+      "digest": "91dffeed743e152bbdcfefb1d47064d5e5bc923cdc1df16197e13fee7891cf8d",
+      "freshness": [],
+      "stable_digest": "91dffeed743e152bbdcfefb1d47064d5e5bc923cdc1df16197e13fee7891cf8d"
+    }
+  },
+  "suite": "consistent-pricing-clock",
+  "version": 1
+}
