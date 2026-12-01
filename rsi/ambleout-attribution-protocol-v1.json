@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "suites": {
+    "ambleout-archived-routes": {
+      "scenarios": ["invocations", "outbound-transfer", "one-route-omitted", "without-independent-total", "overlap", "wrong-window"],
+      "expected": {
+        "invocations": ["partial-attribution", [586959, 563882, 23077]],
+        "outbound-transfer": ["partial-attribution", [19558086731, 18307315571, 1250771160]],
+        "one-route-omitted": ["partial-attribution", [19558086731, 13524290960, 6033795771]],
+        "without-independent-total": ["unknown-total", [null, 18307315571, null]],
+        "overlap": ["inconsistent", [586959, 1150841, null]],
+        "wrong-window": ["scope-mismatch", [null, null, null]]
+      },
+      "quality": "Match the published Ambleout route counts to independently archived measurements for the same window. Expose the remainder. Withhold coverage for omitted totals, overlap and mismatched windows. Treat the result as partial Observability evidence."
+    }
+  }
+}

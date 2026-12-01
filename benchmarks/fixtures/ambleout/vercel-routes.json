@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "source": "Route figures from the archived Vercel production Observability table in docs/ambleout.md",
+  "window": {"start": "2026-11-24T00:00:00Z", "end": "2026-11-30T14:00:00Z"},
+  "routes": [
+    {"route": 1, "label": "/whats-on/[when]", "invocations": 238706, "origin_bytes": 8933666782},
+    {"route": 2, "label": "/category/[slug]", "invocations": 198376, "origin_bytes": 4590624178},
+    {"route": 3, "label": "/area/[slug]", "invocations": 126800, "origin_bytes": 4783024611}
+  ]
+}
