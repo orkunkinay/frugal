@@ -206,6 +206,17 @@
         "concurrency"
       ]
     },
+    "count-unique-evidence-duration": {
+      "conditions": "An identical SHA-256 identifies reused artifact bytes. Summary keeps the decision counts, reports one known duration per artifact and withholds conflicting durations.",
+      "evidence": "rsi/evidence/reused-evidence-time.json",
+      "lesson": "Reusing one 10 ms report used to report 20 ms. The updated summary reports 10 ms, and checksum audit catches edited recorded duration.",
+      "status": "validated",
+      "tags": [
+        "overhead",
+        "benchmark",
+        "quality"
+      ]
+    },
     "deep-review-rechecks-frozen-criteria": {
       "conditions": "Use the quick audit for ordinary recovery and deep verification when changing or reviewing evidence rules. Verification reapplies the frozen criteria but does not rerun workloads.",
       "evidence": "rsi/evidence/deep-log-audit.json",

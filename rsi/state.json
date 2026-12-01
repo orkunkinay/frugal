@@ -321,6 +321,7 @@
       "suite": "context"
     },
     "deduplicate-reused-evidence-time": {
+      "baseline_commit": "215763be2ed56a41c3ba882fbc13ddd152252821",
       "estimate": {
         "confidence": ".88",
         "effort_usd": 1,
@@ -334,9 +335,13 @@
         "seconds": 15,
         "tokens": 1750
       },
+      "evidence": "rsi/evidence/reused-evidence-time.json",
+      "evidence_sha256": "7e91aa48f8d0aa94020824938d746a7be7b6618f8aaa44a2d6fc5df2e1fdde51",
+      "experiment_elapsed_ms": "14",
       "hypothesis": "Count reused experiment artifacts once in progress timing and surface conflicting durations without preventing useful evidence reuse.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "6c6cb4e99154921f03bf8b03d22e30e5b2552f19",
+      "status": "accepted",
+      "suite": "reused-evidence-time"
     },
     "deep-evidence-log-audit": {
       "baseline_commit": "7ee9672a8a536e02a89c8789582befb71e473b8d",
@@ -360,6 +365,24 @@
       "protocol_anchor": "6ac3fb0d42f0f0607c52ab07a672abab811b08db",
       "status": "accepted",
       "suite": "deep-log-audit"
+    },
+    "defer-rsi-verifier-load": {
+      "estimate": {
+        "confidence": ".85",
+        "effort_usd": 2,
+        "experiment_usd": 0,
+        "generalisability": ".86",
+        "impact_usd": 25,
+        "implementation_usd": 7,
+        "information_usd": 8,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 27,
+        "tokens": 2900
+      },
+      "hypothesis": "Defer the growing acceptance verifier until record or deep audit so routine planning and reporting load less code without changing historical decisions.",
+      "status": "queued",
+      "suite": null
     },
     "diff-entrypoint-impact": {
       "baseline_commit": "1d0458498b5f4971e5613afc231d637ebada7c2d",
