@@ -267,8 +267,16 @@ def python_signals(source):
             parents[child] = parent
         if isinstance(parent, ast.Import):
             imports.extend((alias.name.split(".")[0], parent.lineno) for alias in parent.names)
-        if isinstance(parent, ast.ImportFrom) and not parent.level and parent.module:
-            imports.append((parent.module.split(".")[0], parent.lineno))
+        if isinstance(parent, ast.ImportFrom):
+            if parent.level:
+                prefix = "." * parent.level
+                if parent.module:
+                    prefix += parent.module
+                    imports.append((prefix, parent.lineno))
+                    prefix += "."
+                imports.extend((prefix + alias.name, parent.lineno) for alias in parent.names if alias.name != "*")
+            elif parent.module:
+                imports.append((parent.module.split(".")[0], parent.lineno))
     for node in ast.walk(tree):
         if not isinstance(node, ast.Call) or not isinstance(node.func, ast.Attribute):
             continue
@@ -332,6 +340,15 @@ def resolve_import(path, module, aliases, root, names):
             if name in names:
                 return name
     return None
+
+
+def resolve_python_import(path, module, root, names):
+    suffix = module.lstrip(".")
+    level = len(module) - len(suffix)
+    if not 0 < level <= len(path.relative_to(root).parts) or not suffix:
+        return None
+    location = path.parents[level - 1].joinpath(*suffix.split(".")).relative_to(root).as_posix()
+    return next((name for name in (location + "/__init__.py", location + ".py") if name in names), None)
 
 
 def scan(root, base=None, *, focus=False, brief=None):
@@ -462,7 +479,11 @@ def scan(root, base=None, *, focus=False, brief=None):
         for package, line in imports[:MAX_SIGNALS_PER_FILE]:
             for provider in provider_for(package):
                 signal(name, line, provider, "import")
-            imported = resolve_import(path, package, aliases, root, names) if build_graph else None
+            if not build_graph:
+                continue
+            imported = (resolve_python_import(path, package, root, names)
+                        if path.suffix == ".py" and package.startswith(".")
+                        else resolve_import(path, package, aliases, root, names))
             if imported:
                 nodes[file_id] = "file"
                 nodes["file:" + imported] = "file"

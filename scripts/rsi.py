@@ -172,6 +172,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 SUITES = {
+    "python-relative-imports": ("rsi/python-import-protocol-v1.json", "benchmarks/rsi_python_imports.py"),
     "route-meter-trace": ("rsi/route-trace-protocol-v1.json", "benchmarks/rsi_route_trace.py"),
     "unpriced-paths": ("rsi/optional-pricebook-protocol-v1.json", "benchmarks/rsi_optional_pricebook.py"),
     "lean-cli-startup": ("rsi/cli-cold-start-protocol-v1.json", "benchmarks/rsi_cli_startup.py"),
@@ -342,6 +343,11 @@ def verdict(state, evidence, entry=None):
                          and number(row["observed_invocations"]) == reference[key]["archive_invocations"]
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
+                         for key, row in rows.items())
+        elif suite == "python-relative-imports":
+            passed = all(row["observed"] == reference[key]["expected"]
+                         and all(row[field] == reference[key][field]
+                                 for field in ("reads", "findings", "providers", "truncated"))
                          for key, row in rows.items())
         elif suite == "unpriced-paths":
             no_catalog = {"measured-pass", "measured-failure", "measured-cost", "meter-only-forecast", "unavailable-catalog"}
