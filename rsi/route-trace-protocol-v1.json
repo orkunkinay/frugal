@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "suites": {
+    "route-meter-trace": {
+      "scenarios": ["catalog", "upload", "worker", "bounded-depth", "bounded-files", "unknown-entry"],
+      "quality": "Report exact shortest evidence chains for the selected entrypoint, exclude unrelated services, include reachable ranked findings, and bound traversal and cycles. Unknown paths fail without reading them as source."
+    }
+  }
+}
