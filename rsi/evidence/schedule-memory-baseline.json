@@ -1,0 +1,123 @@
+{
+  "candidate_base": "5f3f5879d174b980d5af9434138d42f78ec965a8",
+  "candidate_dirty": false,
+  "elapsed_ms": 13,
+  "passed": null,
+  "protocol_anchor": "5f3f5879d174b980d5af9434138d42f78ec965a8",
+  "protocol_digest": "4fe246e3a4653dead0f748435523811c78be6b9df213fd0b318c3236aebe6502",
+  "rows": {
+    "arbitrary-text": {
+      "bytes": 222,
+      "digest": "2f1f50c2d32ddc3cc48d8da0cf3740438d5a9a6d8e67a9adacf5e76674d37adc",
+      "disclosed": false,
+      "ids": [
+        "a-general-vercel"
+      ],
+      "tags": [
+        "vercel"
+      ]
+    },
+    "bad-repository-count": {
+      "bytes": 222,
+      "digest": "2f1f50c2d32ddc3cc48d8da0cf3740438d5a9a6d8e67a9adacf5e76674d37adc",
+      "disclosed": false,
+      "ids": [
+        "a-general-vercel"
+      ],
+      "tags": [
+        "vercel"
+      ]
+    },
+    "beta-trace": {
+      "bytes": 222,
+      "digest": "2f1f50c2d32ddc3cc48d8da0cf3740438d5a9a6d8e67a9adacf5e76674d37adc",
+      "disclosed": false,
+      "ids": [
+        "a-general-vercel"
+      ],
+      "tags": [
+        "vercel"
+      ]
+    },
+    "generic": {
+      "bytes": 222,
+      "digest": "2f1f50c2d32ddc3cc48d8da0cf3740438d5a9a6d8e67a9adacf5e76674d37adc",
+      "disclosed": false,
+      "ids": [
+        "a-general-vercel"
+      ],
+      "tags": [
+        "vercel"
+      ]
+    },
+    "legacy-trace": {
+      "bytes": 222,
+      "digest": "2f1f50c2d32ddc3cc48d8da0cf3740438d5a9a6d8e67a9adacf5e76674d37adc",
+      "disclosed": false,
+      "ids": [
+        "a-general-vercel"
+      ],
+      "tags": [
+        "vercel"
+      ]
+    },
+    "malformed": {
+      "bytes": 222,
+      "digest": "2f1f50c2d32ddc3cc48d8da0cf3740438d5a9a6d8e67a9adacf5e76674d37adc",
+      "disclosed": false,
+      "ids": [
+        "a-general-vercel"
+      ],
+      "tags": [
+        "vercel"
+      ]
+    },
+    "mixed": {
+      "bytes": 468,
+      "digest": "55748a6b082e272f7b862f7a81da1d60dd6e1fed9e438459953ece01e9fa4f9c",
+      "disclosed": false,
+      "ids": [
+        "a-general-vercel",
+        "beta-schedules"
+      ],
+      "tags": [
+        "vercel"
+      ]
+    },
+    "rejected": {
+      "bytes": 290,
+      "digest": "4036f9bd77d854a4b7e38a007aba01b224d0c48cdf36554ba3611a3c05757c13",
+      "disclosed": false,
+      "ids": [
+        "rejected-schedule-observation"
+      ],
+      "tags": [
+        "vercel"
+      ]
+    },
+    "sdk": {
+      "bytes": 222,
+      "digest": "2f1f50c2d32ddc3cc48d8da0cf3740438d5a9a6d8e67a9adacf5e76674d37adc",
+      "disclosed": false,
+      "ids": [
+        "a-general-vercel"
+      ],
+      "tags": [
+        "vercel"
+      ]
+    },
+    "unresolved": {
+      "bytes": 222,
+      "digest": "2f1f50c2d32ddc3cc48d8da0cf3740438d5a9a6d8e67a9adacf5e76674d37adc",
+      "disclosed": false,
+      "ids": [
+        "a-general-vercel"
+      ],
+      "tags": [
+        "vercel"
+      ]
+    }
+  },
+  "suite": "schedule-memory",
+  "version": 1
+}
