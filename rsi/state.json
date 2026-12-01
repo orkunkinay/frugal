@@ -161,6 +161,24 @@
       "status": "accepted",
       "suite": "brief-graph-effort"
     },
+    "cloudflare-offline-analytics-evidence": {
+      "estimate": {
+        "confidence": ".84",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".78",
+        "impact_usd": 32,
+        "implementation_usd": 6,
+        "information_usd": 8,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 20,
+        "tokens": 2100
+      },
+      "hypothesis": "Import ungrouped Cloudflare Workers analytics offline as sampled estimates while keeping invoice totals and billed request/CPU counts unverified.",
+      "status": "queued",
+      "suite": null
+    },
     "confirmed-regime-switch": {
       "estimate": {
         "confidence": ".55",
