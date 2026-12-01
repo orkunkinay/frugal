@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "suites": {
+    "concurrent-revision": {
+      "scenarios": ["warm", "cold", "update-during-read", "tenant-and-revoke", "failed-read"],
+      "quality": "Match the direct route's exact responses and errors after concurrent requests, explicit updates, access changes and retry. Keep authorization checks unchanged and cache entries and concurrent keys bounded at eight. Cold reads may not increase. Warm and overlapping update cases must reduce source reads."
+    }
+  }
+}
