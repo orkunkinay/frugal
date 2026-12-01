@@ -1,0 +1,57 @@
+{
+  "candidate_base": "b63c597afc8319d279cac2f8187e8c90eda06d43",
+  "candidate_dirty": false,
+  "elapsed_ms": 23,
+  "passed": null,
+  "protocol_anchor": "b63c597afc8319d279cac2f8187e8c90eda06d43",
+  "protocol_digest": "b03988a221dba5e096af79751e86b37e7591b57e526f8c88e29173f051af1529",
+  "rows": {
+    "different-classification": {
+      "crude": "4800"
+    },
+    "fractional": {
+      "crude": "4000/63"
+    },
+    "inactive": {
+      "crude": "4800"
+    },
+    "interaction": {
+      "crude": "3000"
+    },
+    "missing": {
+      "crude": "4800"
+    },
+    "new-class": {
+      "crude": "94400/11"
+    },
+    "overlap": {
+      "crude": "4800"
+    },
+    "partial": {
+      "crude": "4800"
+    },
+    "pure-intensity": {
+      "crude": "-1800"
+    },
+    "pure-mix": {
+      "crude": "4800"
+    },
+    "simpson": {
+      "crude": "3800"
+    },
+    "too-many": {
+      "crude": "-2600"
+    },
+    "unreconciled": {
+      "crude": "4810"
+    },
+    "zero-project": {
+      "crude": null
+    },
+    "zero-request-usage": {
+      "crude": "4750"
+    }
+  },
+  "suite": "traffic-mix-decomposition",
+  "version": 1
+}
