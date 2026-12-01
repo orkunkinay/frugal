@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "suites": {
+    "relative-git-inventory": {
+      "scenarios": ["root", "nested", "unusual-names", "newline-in-root", "invalid-ref", "non-git"],
+      "quality": "Preserve exact root and subtree change lists, including staged and deleted tracked files, untracked additions, and ignored paths. Support unusual names and a repository path ending in a newline. Remove one Git invocation from each successful inventory and retain rejection of invalid refs and non-repositories."
+    }
+  }
+}
