@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "suites": {
+    "weekday-validation": {
+      "scenarios": ["weekly-stable", "partial-week", "flat", "reverted-pattern", "recent-gap", "provisional-day", "future-change", "single-spike"],
+      "quality": "Keep the default forecast byte-for-byte unchanged. Qualify optional weekday estimates only after the held-out week clears a 20% error improvement and sufficient consecutive data. Show both useful and misleading out-of-sample outcomes under frozen scenarios."
+    }
+  }
+}
