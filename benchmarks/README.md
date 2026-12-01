@@ -17,6 +17,8 @@ Synthetic source fixtures cover polling, excessive selection, forced rendering, 
 
 With local `initdb` and `pg_ctl` on PATH and Psycopg 3 installed in a test environment, run `python3 benchmarks/check_postgres.py`. This starts a throwaway local cluster on a private Unix socket and closes it after the run. [Recorded PostgreSQL result](postgres-results.json) uses PostgreSQL 14.20 because it was available locally. Production deployments should use a supported version. Three independent governor instances sharing the cluster exercised concurrent reservation, replay rejection, and settlement releasing headroom. Regional network overhead and failover require separate tests.
 
+Add `--batch` to test groups of five on the same PostgreSQL scenario. The recorded run also admitted 10 of 50 before settlement and reserved zero units above the cap. [Grouped PostgreSQL result](postgres-batch-results.json)
+
 ## Matched coding-agent trials
 
 ```sh

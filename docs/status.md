@@ -11,7 +11,7 @@
 | Matched cost comparison | Compare paired projected scenarios at equal specified demand, with per-meter charges and incomplete-price flags. Quality equivalence and complete billing scope require caller evidence. |
 | Usage integration | Offline Vercel observations, Cloudflare Workers estimates, Supabase dashboard egress splits and scoped snapshot reconciliation. Authenticated background polling is outside coverage. |
 | Regression testing | Versioned policies, modeled and measured baselines, optional demand-counter matching, diff review and exit-code gates. CI requires integration with the app's replay and deployment controls. Traffic mix and product quality still require separate evidence. |
-| Runtime | Generated Python module with SQLite and an optional existing PostgreSQL ledger. Conditional retry hints apply to optional pacing. Distributed testing used one local primary and multiple application instances. Edge deployments, provider-native rules, multi-primary replication, external queue recovery and billing reconciliation need application integration. |
+| Runtime | Generated Python module with SQLite and an optional existing PostgreSQL ledger. Bounded grouped admissions and conditional retry hints support background workers. Distributed tests used one local primary and multiple application instances. Edge deployments, multi-primary replication, external queue recovery and billing reconciliation need application integration. |
 | Validation | Unit and integration tests, two small labeled repositories, synthetic replay, benchmark of concurrent reservations, and Ambleout case study. A/B/C agent trials and post-change production costs are unmeasured. |
 
 ## Troubleshooting

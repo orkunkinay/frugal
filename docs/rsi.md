@@ -242,6 +242,10 @@ A 90-request local replay at a 30-object cache size needed 32 origin reads and 1
 
 A projected regression went unknown when identical tariffs were read on both sides of midnight. A separate check also denied an exception that was valid when the check began. The same local date now applies to both quotes and the exception. All six controls matched their stable-clock reports, including an already-stale price. [Evidence](../rsi/evidence/policy-clock.json)
 
+## Group runtime reservations
+
+For 96 ready jobs, groups of 16 reduced SQLite transactions from 96 to six. The median of five local runs was 3.6 ms versus 43.5 ms. The parallel fixture hit both configured ceilings with zero overshoot, and a conflicting group rolled back all new reservations. In a separate local PostgreSQL run, three instances admitted 10 of 50 attempts in groups of five, also with zero overshoot. Timing across real databases and contention from ordinary requests still require measurement. [SQLite evidence](../rsi/evidence/batched-admissions.json) · [Local PostgreSQL evidence](../benchmarks/postgres-batch-results.json)
+
 ## Resume
 
 ```sh
@@ -310,6 +314,7 @@ python3 benchmarks/rsi_js_iteration.py --anchor c36574d
 python3 benchmarks/rsi_cache_replay.py --anchor 5b83740
 python3 benchmarks/rsi_cache_invalidation.py --anchor 0469abc
 python3 benchmarks/rsi_policy_clock.py --anchor 1a4a54a
+python3 benchmarks/rsi_batch_admission.py --anchor d2fa053
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -322,6 +327,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Test small batches of runtime reservations for lower transaction overhead and unchanged budget safety.
+1. Test whether reusing budget state inside one locked batch reduces ledger queries without changing admission decisions.
 2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
 3. Revisit a persistent repository index only when measured repeated audits justify its cost.

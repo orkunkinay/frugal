@@ -23,6 +23,8 @@ For SQLite, configure `Governor("/private/app-state/frugal.sqlite")` on a reliab
 
 For optional work whose deadline allows it, pass `retry_hint=True` to `admit`. A deferred decision may include `retry_at` as Unix seconds, calculated from current ledger totals and the pacing policy. Recheck admission when the job wakes. Charges, settlements, and competing work may move the actual time. Operations with an essential alternative or a concurrency cap receive no pacing hint.
 
+An already-ready background worker can call `admit_batch([(operation, key), ...], retry_hint=True)` for 1–32 jobs. The ledger evaluates each item in order, including duplicates, fallbacks and current cycle checks. All new reservations commit together, and a ledger error rolls them back together. Dispatch only after the call returns and only for admitted items. Keep groups small enough for your lock latency and job deadlines. After an uncertain commit, recheck the same keys and reconcile durable job state before retrying effects.
+
 Separate production and test ledgers. Use `update_external` only for monotone usage demonstrably outside the local ledger, and leave headroom for late reports and outstanding work. An admitted action always charges its start window in the local ledger. Budget for any actual provider charges landing in another cycle, or drain near rollover. Register a non-overlapping next cycle while retaining the prior configuration to settle its receipts. A cycle config is immutable once registered. Keep old idempotency records at least as long as retries or replays are possible, and plan retention. The ledger grows with admissions.
 
 ## Validate, operate, and roll back
