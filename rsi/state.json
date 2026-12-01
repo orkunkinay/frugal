@@ -659,6 +659,7 @@
       "suite": "paced-retry"
     },
     "paired-scenario-frontier": {
+      "baseline_commit": "5066051528cd09b13414b1002260c42d79767ffb",
       "estimate": {
         "confidence": ".77",
         "effort_usd": 1,
@@ -672,9 +673,13 @@
         "seconds": 25,
         "tokens": 2700
       },
+      "evidence": "rsi/evidence/paired-scenario-frontier.json",
+      "evidence_sha256": "d126579a582d9adbb33132abf8eebbc934472f25a8738dce7c6f0b239087c462",
+      "experiment_elapsed_ms": "18",
       "hypothesis": "Compare alternatives within labelled common scenarios so correlated load does not turn clear decisions into artificial overlap or let average savings hide stressed constraints.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "0a77bac290cab8318bc13e905a5ddc5ec3296f07",
+      "status": "accepted",
+      "suite": "paired-scenario-frontier"
     },
     "python-comprehension-fanout": {
       "baseline_commit": "a2039de2034f5488cdd0d436e8f2ab0d150267aa",
@@ -1082,6 +1087,24 @@
       "protocol_anchor": "4d0ef8a3efe264bd855be0b2020f7e5f46446358",
       "status": "accepted",
       "suite": "unpriced-paths"
+    },
+    "validated-weekday-forecast": {
+      "estimate": {
+        "confidence": ".58",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".8",
+        "impact_usd": 42,
+        "implementation_usd": 8,
+        "information_usd": 12,
+        "risk": "medium",
+        "risk_usd": 2,
+        "seconds": 26,
+        "tokens": 2800
+      },
+      "hypothesis": "Use an optional weekday projection only when a held-out week improves recent resource predictions, leaving the ordinary forecast alone and withholding the option for sparse or reverting traffic.",
+      "status": "queued",
+      "suite": null
     },
     "version-check-budget": {
       "baseline_commit": "42d6abf8e7445dcf769c4f98049fa79c959f39ed",

@@ -334,6 +334,18 @@
         "overhead"
       ]
     },
+    "pair-matched-architecture-scenarios": {
+      "conditions": "Pair scenarios with the same traffic, scope and quality metrics. Use a demand match where counters are available. Test stressful conditions alongside normal traffic.",
+      "evidence": "rsi/evidence/paired-scenario-frontier.json",
+      "lesson": "A common-growth fixture had overlapping independent ranges, but one alternative was better in each paired scenario. An option that broke peak latency was excluded and unmatched scenarios remained invalid.",
+      "status": "validated",
+      "tags": [
+        "architecture",
+        "forecast",
+        "quality",
+        "traffic"
+      ]
+    },
     "pin-early-baseline-objects": {
       "conditions": "Keep full Git history for these immutable comparisons. An initial extra ancestry lookup removed performance gains for two suites, so the final check uses the Git-pinned baseline report to verify its original anchor.",
       "evidence": "rsi/evidence/legacy-baseline.json",
