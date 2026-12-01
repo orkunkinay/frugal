@@ -1,5 +1,23 @@
 {
   "hypotheses": {
+    "confirmed-regime-switch": {
+      "estimate": {
+        "confidence": ".55",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".8",
+        "impact_usd": 23,
+        "implementation_usd": 3,
+        "information_usd": 8,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 10,
+        "tokens": 1000
+      },
+      "hypothesis": "Require independent signals or consecutive evidence before changing a default forecast; test weekly recovery and one-off bursts.",
+      "status": "queued",
+      "suite": null
+    },
     "context-handoff": {
       "estimate": {
         "confidence": ".75",
@@ -14,9 +32,13 @@
         "seconds": 6,
         "tokens": 800
       },
+      "evidence": "rsi/evidence/context-brief.json",
+      "evidence_sha256": "8847a61737dd65c69286cfed67370ae90d946d7bef0243ac3a9bb890560b2570",
+      "experiment_elapsed_ms": "113",
       "hypothesis": "Pass a small ranked finding set with coverage metadata instead of a full graph for single-feature reviews.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "1f6631daaef1c2a56b4c7edd3c726d34caf44d51",
+      "status": "accepted",
+      "suite": "context"
     },
     "focus-scan": {
       "estimate": {

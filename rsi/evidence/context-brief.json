@@ -1,0 +1,33 @@
+{
+  "candidate_base": "76ce1b27a2fb68fad9eaa5bcbf115a62ae00f68b",
+  "candidate_dirty": false,
+  "elapsed_ms": 113,
+  "passed": true,
+  "protocol_anchor": "1f6631daaef1c2a56b4c7edd3c726d34caf44d51",
+  "protocol_digest": "14c44cc33b1d9c3be05071a69bdb97f295bfea3fa0874f337697891ca70a1b60",
+  "rows": {
+    "generated-layers": {
+      "candidate_json_bytes": 818,
+      "full_findings": 100,
+      "full_json_bytes": 113442,
+      "passes": true,
+      "quality_passed": true
+    },
+    "node": {
+      "candidate_json_bytes": 914,
+      "full_findings": 6,
+      "full_json_bytes": 10829,
+      "passes": true,
+      "quality_passed": true
+    },
+    "unfamiliar": {
+      "candidate_json_bytes": 848,
+      "full_findings": 3,
+      "full_json_bytes": 6651,
+      "passes": true,
+      "quality_passed": true
+    }
+  },
+  "suite": "context",
+  "version": 1
+}

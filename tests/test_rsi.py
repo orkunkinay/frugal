@@ -54,6 +54,13 @@ class RSITests(unittest.TestCase):
         with self.assertRaises(ValueError):
             verdict(self.state, rejected)
 
+    def test_context_acceptance_is_anchored_separately(self):
+        entry = self.state["hypotheses"]["context-handoff"]
+        report = load(ROOT / "rsi/evidence/context-brief.json")
+        self.assertTrue(verdict(self.state, report, entry))
+        with self.assertRaises(ValueError):
+            verdict(self.state, report)
+
     def test_record_is_explicit_and_cannot_repeat_a_decision(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "state.json"

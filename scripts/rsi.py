@@ -130,31 +130,44 @@ def git(*args):
                                    stderr=subprocess.DEVNULL, timeout=15)
 
 
-def verdict(state, evidence):
+def verdict(state, evidence, entry=None):
     versioned(evidence)
-    if evidence["protocol_anchor"] != state["protocol_anchor"]:
+    entry = entry or {}
+    anchor = entry.get("protocol_anchor", state["protocol_anchor"])
+    if evidence["protocol_anchor"] != anchor:
         raise ValueError("report uses a different protocol anchor")
-    anchor = state["protocol_anchor"]
     if len(anchor) != 40 or any(letter not in "0123456789abcdef" for letter in anchor):
         raise ValueError("protocol anchor must be a full commit hash")
+    suite = evidence["suite"]
+    protocol_path, runner = (("rsi/context-protocol-v1.json", "benchmarks/rsi_context.py")
+                             if suite == "context" else ("rsi/protocol-v1.json", "benchmarks/rsi.py"))
     digest = hashlib.sha256()
-    for path in ("rsi/protocol-v1.json", "benchmarks/rsi.py"):
+    for path in (protocol_path, runner):
         pinned = git("show", f"{anchor}:{path}")
         if pinned != (ROOT / path).read_bytes():
             raise ValueError("protocol or runner changed; begin a reviewed protocol revision")
         digest.update(pinned)
     if digest.hexdigest() != evidence["protocol_digest"]:
         raise ValueError("report fingerprint does not match the pinned evaluation")
-    suite = evidence["suite"]
-    contract = load(ROOT / "rsi/protocol-v1.json")["suites"][suite]
+    contract = load(ROOT / protocol_path)["suites"][suite]
     rows = evidence["rows"]
     if set(rows) != set(contract["scenarios"]) or type(evidence["passed"]) is not bool:
         raise ValueError("report must contain a complete paired experiment")
     ratio = number(contract["max_ratio"])
     if suite == "diff-scan":
+        reference = load(ROOT / "rsi/evidence/diff-scan-baseline.json")["rows"]
         passed = all(row["quality_passed"] is True
+                     and row["baseline_findings"] == reference[key]["baseline_findings"]
+                     and row["baseline"]["reads"] == reference[key]["baseline"]["reads"]
                      and number(row["candidate"]["reads"]) <= ratio * number(row["baseline"]["reads"])
-                     for row in rows.values())
+                     for key, row in rows.items())
+    elif suite == "context":
+        reference = load(ROOT / "rsi/evidence/context-baseline.json")["rows"]
+        passed = all(row["quality_passed"] is True
+                     and row["full_json_bytes"] == reference[key]["full_json_bytes"]
+                     and row["full_findings"] == reference[key]["full_findings"]
+                     and number(row["candidate_json_bytes"]) <= ratio * number(row["full_json_bytes"])
+                     for key, row in rows.items())
     elif suite == "forecast":
         passed = all(number(row["candidate_error"]) <= ratio * number(row["baseline_error"])
                      for row in rows.values())
@@ -177,7 +190,7 @@ def record(path, key, artifact):
     evidence = load(artifact)
     if entry["suite"] != evidence["suite"]:
         raise ValueError("report does not match the hypothesis suite")
-    entry["status"] = "accepted" if verdict(state, evidence) else "rejected"
+    entry["status"] = "accepted" if verdict(state, evidence, entry) else "rejected"
     entry["evidence"] = artifact.relative_to(ROOT).as_posix()
     entry["evidence_sha256"] = hashlib.sha256(artifact.read_bytes()).hexdigest()
     entry["experiment_elapsed_ms"] = number(evidence["elapsed_ms"])
