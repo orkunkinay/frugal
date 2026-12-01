@@ -107,29 +107,6 @@
         "bandwidth"
       ]
     },
-    "changed-file-scan": {
-      "conditions": "Use a repository scan for inventory, dependency changes, deployment configuration, or uncertainty about wider effects.",
-      "evidence": "rsi/evidence/diff-scan-focused.json",
-      "lesson": "Use a changed-file scan for narrow reviews. On the frozen three-fixture suite it preserved findings while reducing source reads from 181 to 0\u20131.",
-      "status": "validated",
-      "tags": [
-        "analysis",
-        "git",
-        "context",
-        "overhead"
-      ]
-    },
-    "close-before-atomic-replace": {
-      "conditions": "Failure-injection tests exercise ordering and cleanup on this platform. Windows behavior still requires a native test run.",
-      "evidence": "rsi/evidence/checkpoint-lifecycle.json",
-      "lesson": "Temporary checkpoints now close before replacement. Failed replacements preserve state, archive rejects malformed evidence, and outside targets have no side effects.",
-      "status": "validated",
-      "tags": [
-        "git",
-        "reliability",
-        "quality"
-      ]
-    },
     "cloudflare-analytics-estimates": {
       "conditions": "Use a reviewed single-account ungrouped GraphQL summary. Adaptive sampling can change counts, and CPU quantiles cannot establish total billable CPU.",
       "evidence": "rsi/evidence/cloudflare-offline-import.json",
@@ -151,28 +128,6 @@
         "database",
         "freshness",
         "storage"
-      ]
-    },
-    "command-specific-cli-imports": {
-      "conditions": "Load project modules in the chosen command. Retain frozen stdout, stderr, exit codes, and generated script bytes. Measured wall time is local.",
-      "evidence": "rsi/evidence/lean-cli-startup.json",
-      "lesson": "Eight isolated CLI invocations loaded 1\u20134 project modules each instead of 12 and produced identical outputs.",
-      "status": "validated",
-      "tags": [
-        "overhead",
-        "analysis",
-        "runtime"
-      ]
-    },
-    "compact-rsi-progress-summary": {
-      "conditions": "Recorded elapsed time covers the stored benchmark runs. It does not include session time, engineering work, tokens, or billed expenses.",
-      "evidence": "rsi/evidence/progress-summary.json",
-      "lesson": "A 196-byte report preserved decision counts and durations from a 38,475-byte state, including the difference between unknown and measured zero time.",
-      "status": "validated",
-      "tags": [
-        "context",
-        "overhead",
-        "planning"
       ]
     },
     "compact-scan-skips-graph": {
@@ -587,19 +542,6 @@
         "vercel"
       ]
     },
-    "scope-and-cost-shifts": {
-      "conditions": "Use provider dated prices and a comparable workload. Include fixed and shared costs where the decision changes them.",
-      "evidence": "docs/research.md",
-      "lesson": "A cache can trade origin work for storage, invalidation, and extra lookups. Model all affected meters over a shared billing window.",
-      "status": "hypothesis",
-      "tags": [
-        "database",
-        "storage",
-        "caching",
-        "ai",
-        "billing"
-      ]
-    },
     "separate-workload-regimes": {
       "conditions": "Model repeat demand and newly seen keys separately. Replay both workloads and track freshness.",
       "evidence": "benchmarks/results.json",
@@ -613,7 +555,7 @@
       ]
     },
     "serialize-local-experiment-writes": {
-      "conditions": "Recorder invocations share a local per-file lock. Keep administrative edits serialized too. File replacement remains atomic inside the lock.",
+      "conditions": "Recorder invocations share a local per-file lock. Keep administrative edits serialized too. File replacement remains atomic inside the lock. Close the temporary checkpoint before atomic replacement. Failed replacements preserve the previous file.",
       "evidence": "rsi/evidence/concurrent-recording.json",
       "lesson": "Two different reports previously received successful returns while one stored decision disappeared. A repeated report could also be accepted twice. All three controls passed after locking, including a failing writer.",
       "status": "validated",

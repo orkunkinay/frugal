@@ -299,29 +299,6 @@
       "status": "accepted",
       "suite": "cloudflare-offline-import"
     },
-    "compact-progress-evidence": {
-      "baseline_commit": "909abeebb535302dc58e7c1a74a85413bdb61005",
-      "estimate": {
-        "confidence": ".87",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".88",
-        "impact_usd": 22,
-        "implementation_usd": 4,
-        "information_usd": 7,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 14,
-        "tokens": 1500
-      },
-      "evidence": "rsi/evidence/progress-summary.json",
-      "evidence_sha256": "39047faf06b17b8ba1db27a85949816d83dc1e0568d4728fbd89dfdeabac3455",
-      "experiment_elapsed_ms": "20",
-      "hypothesis": "Summarize status counts and actually recorded experiment time in a bounded local report so resuming sessions do not load the full ledger to assess progress.",
-      "protocol_anchor": "55973fa91f0428f5a10871fb1ebb70c64690c1ed",
-      "status": "accepted",
-      "suite": "progress-summary"
-    },
     "comparable-measurement-window": {
       "baseline_commit": "da71fc2d0624f8e91aaddf3a7075268e52e2a984",
       "estimate": {
@@ -389,28 +366,6 @@
       "protocol_anchor": "69a7055302c68245f4baeae644e60fc74baa3ea5",
       "status": "accepted",
       "suite": "consistent-pricing-clock"
-    },
-    "context-handoff": {
-      "estimate": {
-        "confidence": ".75",
-        "effort_usd": 2,
-        "experiment_usd": 0,
-        "generalisability": ".85",
-        "impact_usd": 12,
-        "implementation_usd": 4,
-        "information_usd": 5,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 6,
-        "tokens": 800
-      },
-      "evidence": "rsi/evidence/context-brief.json",
-      "evidence_sha256": "8847a61737dd65c69286cfed67370ae90d946d7bef0243ac3a9bb890560b2570",
-      "experiment_elapsed_ms": "113",
-      "hypothesis": "Pass a small ranked finding set with coverage metadata instead of a full graph for single-feature reviews.",
-      "protocol_anchor": "1f6631daaef1c2a56b4c7edd3c726d34caf44d51",
-      "status": "accepted",
-      "suite": "context"
     },
     "deduplicate-reused-evidence-time": {
       "baseline_commit": "215763be2ed56a41c3ba882fbc13ddd152252821",
@@ -504,29 +459,6 @@
       "status": "accepted",
       "suite": "diff-entrypoint-impact"
     },
-    "directional-coverage-scan": {
-      "baseline_commit": "e5f3a37bc51803ddea0ceca8a6f5c4e2db34a750",
-      "estimate": {
-        "confidence": ".67",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".9",
-        "impact_usd": 18,
-        "implementation_usd": 5,
-        "information_usd": 8,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 15,
-        "tokens": 1700
-      },
-      "evidence": "rsi/evidence/focused-coverage.json",
-      "evidence_sha256": "b9a4d21ea2c6bca4475d7bca56fd22130696ef92b6e5d19a7907c638d2ed6a96",
-      "experiment_elapsed_ms": "653",
-      "hypothesis": "Test whether the focused scanner can keep coverage explicit when dependency files or process configuration change, without raising the cost of unrelated reviews.",
-      "protocol_anchor": "85287683f9648df60009ed0f3c69d5891458fcec",
-      "status": "accepted",
-      "suite": "focused-coverage"
-    },
     "evidence-revision-provenance": {
       "baseline_commit": "801ca847eca9a645b6e4cb70f8b5fcc6135e391f",
       "estimate": {
@@ -572,27 +504,6 @@
       "protocol_anchor": "c754630751209ac8e658efcea0c77aefb11a092e",
       "status": "accepted",
       "suite": "memory-outcomes"
-    },
-    "focus-scan": {
-      "estimate": {
-        "confidence": ".9",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".8",
-        "impact_usd": 20,
-        "implementation_usd": 5,
-        "information_usd": 4,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 10,
-        "tokens": 800
-      },
-      "evidence": "rsi/evidence/diff-scan-focused.json",
-      "evidence_sha256": "303783684f28abcda74a0f237b210b6cc764aee8e66434d7138186177a5a1def",
-      "experiment_elapsed_ms": "3089",
-      "hypothesis": "Avoid parsing untouched files when reviewing a narrow diff.",
-      "status": "accepted",
-      "suite": "diff-scan"
     },
     "freeze-legacy-baselines": {
       "baseline_commit": "e54f7c290ef23d382b031d4c51a562d65383e762",
@@ -662,29 +573,6 @@
       "protocol_anchor": "c36574d10f8054fedcc97e62bc3e2954342b2715",
       "status": "accepted",
       "suite": "javascript-iteration"
-    },
-    "lean-cli-cold-start": {
-      "baseline_commit": "9cfbbcb4a3305b695232c3ba4427c60e89e00921",
-      "estimate": {
-        "confidence": ".83",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".88",
-        "impact_usd": 21,
-        "implementation_usd": 4,
-        "information_usd": 7,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 16,
-        "tokens": 1600
-      },
-      "evidence": "rsi/evidence/lean-cli-startup.json",
-      "evidence_sha256": "d8098a589b889c5b6496ee01c3af5a8eb23819f3d5ad70ced1c0111466f99130",
-      "experiment_elapsed_ms": "1999",
-      "hypothesis": "Load only command-specific modules at startup while preserving every exercised CLI output, exit code and generated artifact.",
-      "protocol_anchor": "700f0833e3c97c5e561ce395f5ba8b3bbc328906",
-      "status": "accepted",
-      "suite": "lean-cli-startup"
     },
     "long-lived-index": {
       "estimate": {
