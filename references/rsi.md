@@ -1,0 +1,11 @@
+# Evidence-backed improvement
+
+Read this for ongoing optimisation or repeated investigations. For an ordinary audit, use the relevant provider or model reference.
+
+1. Retrieve prior lessons with `python3 <skill-dir>/scripts/rsi.py retrieve caching bandwidth --limit 3`, substituting the relevant tags. Treat learned patterns as conditional and review their evidence.
+2. Establish the affected operation, scope, unit, baseline demand and bills or proxies. Include shifted costs, such as an origin read replaced by a cache lookup, in the same scope. When an important input is missing, measure it or bound it.
+3. State a testable hypothesis and freeze the inputs, workload distribution and quality requirements before editing. Compare unchanged demand and preserve correctness, freshness, accessibility, legitimate access, latency and security. Use comparable warm, cold and failure cases where relevant.
+4. Run the cheapest credible local comparison. Record effective work, output correctness, runtime and any paid units or tokens you actually measured. Apply the frozen gate, report failures and revert the isolated candidate if it fails.
+5. Keep useful findings with their conditions. Use reported overhead and the net-value check before repeating the experiment. Read the repository [improvement history](../docs/rsi.md) when maintaining Frugal itself.
+
+For a financial comparison, `python3 <skill-dir>/scripts/rsi.py value comparison.json` takes a version 1 document with `kind` (measured or projected), one `currency`, a common `scope` and `period`, and `baseline` and `candidate` intervals with `low` and `high`. In `overhead`, supply intervals or null for `operating`, `experiment`, `implementation`, and `maintenance`. Convert all four to the stated time horizon and avoid double counting. If you only measured resource units, keep the monetary inputs null until you can price them. Net value is indeterminate when required amounts are unknown.
