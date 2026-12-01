@@ -17,6 +17,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "traffic-mix-decomposition": ("rsi/traffic-mix-protocol-v1.json", "benchmarks/rsi_traffic_mix.py"),
     "traffic-adjusted-attribution": ("rsi/traffic-adjusted-attribution-protocol-v1.json",
                                      "benchmarks/rsi_traffic_attribution.py"),
     "trace-evidence-sharing": ("rsi/trace-evidence-protocol-v1.json", "benchmarks/rsi_trace_evidence.py"),
@@ -271,6 +272,13 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
         elif suite == "traffic-adjusted-attribution":
             passed = all(row["traffic"] == contract["expected"][key]
                          and row["raw"] == (None if key == "invalid-count" else reference[key]["raw"])
+                         for key, row in rows.items())
+        elif suite == "traffic-mix-decomposition":
+            passed = all(row["crude"] == reference[key]["crude"]
+                         and row.get("components") == contract["components"].get(key)
+                         and row.get("blockers") == contract["blocked"].get(key)
+                         and row.get("error") == contract["errors"].get(key)
+                         and ("components" not in row or row["components"][0] == row["crude"])
                          for key, row in rows.items())
         elif suite == "shared-static-route-traces":
             passed = all([row["source_reads"], row["edge_walks"]] == contract["effort"][key]

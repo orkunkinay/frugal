@@ -74,6 +74,9 @@ def cli():
     attribution_delta = commands.add_parser("compare-vercel-attribution", help="bound changes in grouped Vercel usage")
     attribution_delta.add_argument("comparison")
 
+    traffic_mix = commands.add_parser("compare-traffic-mix", help="separate workload mix from resource use per request")
+    traffic_mix.add_argument("comparison")
+
     import_cloudflare = commands.add_parser("import-cloudflare", help="normalize offline Workers Analytics estimates")
     import_cloudflare.add_argument("export")
 
@@ -152,6 +155,10 @@ def run(args):
         from engine.imports import compare_vercel_attribution
 
         return compare_vercel_attribution(load(args.comparison)), 0
+    if args.command == "compare-traffic-mix":
+        from engine.mix import decompose_traffic_mix
+
+        return decompose_traffic_mix(load(args.comparison)), 0
     if args.command == "import-cloudflare":
         from engine.imports import cloudflare_snapshot
 
