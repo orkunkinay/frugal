@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "suites": {
+    "javascript-iteration": {
+      "scenarios": ["ordinary-for", "nested-guard", "multiline-for", "for-await", "arrow-expression", "async-block", "function-expression", "destructured-arrow", "input-once", "follow-up-once", "callback-construction", "map-context-once", "named-callback-once", "source-text", "nested-deferred"],
+      "repeated": {
+        "ordinary-for": true,
+        "nested-guard": true,
+        "multiline-for": true,
+        "for-await": true,
+        "arrow-expression": true,
+        "async-block": true,
+        "function-expression": true,
+        "destructured-arrow": true,
+        "input-once": false,
+        "follow-up-once": false,
+        "callback-construction": false,
+        "map-context-once": false,
+        "named-callback-once": false,
+        "source-text": false,
+        "nested-deferred": false
+      },
+      "limitations": ["nested-deferred"],
+      "quality": "Match measured repeated calls for bounded explicit for blocks and inline callbacks. Preserve single-call and masked-text controls. Record indirect and deferred execution as a lexical limitation, and do not increase its false positives."
+    }
+  }
+}
