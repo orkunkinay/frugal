@@ -175,9 +175,11 @@ def run(args):
         profiles = pricing_profiles(args.pricing) if "accounts" in series or args.pricing else None
         return forecast(series, profiles, args.as_of), 0
 
-    from engine.policy import check
+    from engine.policy import check, uses_cost
 
-    profiles = pricing_profiles(args.pricing) if args.kind == "projected" or args.pricing else None
+    policy = load(args.policy)
+    needs_prices = args.pricing or (args.kind == "projected" and uses_cost(policy))
+    profiles = pricing_profiles(args.pricing) if needs_prices else None
 
     def sample(path):
         document = load(path)
@@ -189,7 +191,7 @@ def run(args):
 
         return simulate(document, profiles, args.as_of, sensitivity=False)["scenarios"][args.scenario]
 
-    result = check(load(args.policy), sample(args.candidate),
+    result = check(policy, sample(args.candidate),
                    sample(args.baseline) if args.baseline else None, args.as_of)
     result["pass"] = result.pop("pass_")
     return result, 0 if result["pass"] else 1

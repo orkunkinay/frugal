@@ -65,18 +65,23 @@ def quote(profiles, accounts, usage, currency, as_of=None):
         return _quote(profiles, accounts, usage, currency, pricing_date(as_of))
 
 
-def _quote(profiles, accounts, usage, currency, as_of):
-    currency_code(currency)
-    known = ZERO
-    unknown = []
-    stale = []
-    report = {}
+def usage_by_account(accounts, usage):
     by_account = defaultdict(dict)
     for key, item in usage.items():
         scope, sep, meter = key.partition("/")
         if not sep or scope not in accounts:
             raise ValueError("meter must reference a declared billing account")
         by_account[scope][identifier(meter)] = item
+    return by_account
+
+
+def _quote(profiles, accounts, usage, currency, as_of):
+    currency_code(currency)
+    known = ZERO
+    unknown = []
+    stale = []
+    report = {}
+    by_account = usage_by_account(accounts, usage)
     for scope, profile_name in sorted(accounts.items()):
         identifier(scope)
         profile = profiles[identifier(profile_name)]

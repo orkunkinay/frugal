@@ -8,6 +8,11 @@ from .data import ZERO, calendar_date, identifier, number, utc_window, versioned
 REGRESSION_OPERATORS = {"max_growth_percent", "max_increase"}
 
 
+def uses_cost(policy):
+    return any(rule["metric"] == "cost" or rule.get("per", {}).get("metric") == "cost"
+               for rule in policy["constraints"])
+
+
 def value_of(sample, key, unit):
     if key == "cost":
         price = sample.get("pricing", {})

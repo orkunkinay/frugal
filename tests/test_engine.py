@@ -55,6 +55,15 @@ class CostTests(unittest.TestCase):
         self.assertEqual(result["scenarios"]["tenfold"]["usage"]["edge/requests"]["value"], 150_000_000)
         self.assertGreater(result["sensitivity"][0]["cost_delta"], 0)
 
+    def test_unpriced_sensitivity_preserves_usage_deltas(self):
+        model = load(EXAMPLES / "workload.json")
+        priced = simulate(model, PROFILES, AS_OF)
+        unpriced = simulate(model, None)
+        for name, sample in unpriced["scenarios"].items():
+            self.assertEqual(sample, dict(priced["scenarios"][name], pricing={}))
+        expected = {row["variable"]: dict(row, cost_delta=None) for row in priced["sensitivity"]}
+        self.assertEqual({row["variable"]: row for row in unpriced["sensitivity"]}, expected)
+
     def test_missing_required_meter_blocks_total(self):
         model = load(EXAMPLES / "workload.json")
         model["terms"].pop()

@@ -12,6 +12,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 SUITES = {
+    "meter-only-policy": ("rsi/meter-only-policy-protocol-v1.json", "benchmarks/rsi_meter_only_policy.py"),
     "consistent-pricing-clock": ("rsi/pricing-clock-protocol-v1.json", "benchmarks/rsi_pricing_clock.py"),
     "sensitivity-quote-effort": ("rsi/sensitivity-effort-protocol-v1.json", "benchmarks/rsi_sensitivity_effort.py"),
     "weekday-anomaly": ("rsi/seasonal-anomaly-protocol-v1.json", "benchmarks/rsi_weekday_anomaly.py"),
@@ -173,6 +174,11 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs):
                          and number(row["observed_invocations"]) == reference[key]["archive_invocations"]
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
+                         for key, row in rows.items())
+        elif suite == "meter-only-policy":
+            passed = all([row["reads"], row["quotes"]] == contract["effort"][key]
+                         and all(row[field] == reference[contract["reference"].get(key, key)][field]
+                                 for field in ("code", "digest"))
                          for key, row in rows.items())
         elif suite == "consistent-pricing-clock":
             passed = all(row["clock_reads"] == contract["expected_reads"][key]
