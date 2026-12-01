@@ -1,0 +1,93 @@
+{
+  "candidate_base": "47d2b3ff691966b5d87cc73f8f0cd36d579b7b60",
+  "candidate_dirty": false,
+  "elapsed_ms": 149,
+  "passed": null,
+  "protocol_anchor": "47d2b3ff691966b5d87cc73f8f0cd36d579b7b60",
+  "protocol_digest": "822a155568aa40d6332c59bd05e5d6ff463a4b75ea0496a05f4770dd1f329e73",
+  "rows": {
+    "all-fresh": {
+      "baseline": {
+        "elapsed_ms": 51.5,
+        "peak_hints": 0,
+        "probes": 0,
+        "quality": {
+          "counts": {
+            "admitted": 100
+          },
+          "ledger_rows": 100,
+          "ledger_total": "{\"units\":100}",
+          "no_receipt_on_non_admission": true,
+          "unique_live_receipts": true,
+          "within_ceiling": true
+        },
+        "writes": 100
+      }
+    },
+    "contended-cap": {
+      "baseline": {
+        "elapsed_ms": 51.0,
+        "peak_hints": 0,
+        "probes": 0,
+        "quality": {
+          "counts": {
+            "admitted": 8,
+            "deferred": 96,
+            "duplicate": 40
+          },
+          "ledger_rows": 8,
+          "ledger_total": "{\"units\":8}",
+          "no_receipt_on_non_admission": true,
+          "unique_live_receipts": true,
+          "within_ceiling": true
+        },
+        "writes": 144
+      }
+    },
+    "replay-heavy": {
+      "baseline": {
+        "elapsed_ms": 13.8,
+        "peak_hints": 0,
+        "probes": 0,
+        "quality": {
+          "counts": {
+            "admitted": 10,
+            "duplicate": 90
+          },
+          "ledger_rows": 19,
+          "ledger_total": "{\"units\":19}",
+          "no_receipt_on_non_admission": true,
+          "unique_live_receipts": true,
+          "within_ceiling": true
+        },
+        "writes": 100
+      }
+    },
+    "restart": {
+      "baseline": {
+        "peak_hints": 0,
+        "probes": 0,
+        "status": "duplicate",
+        "writes": 1
+      }
+    },
+    "stale-hint": {
+      "baseline": {
+        "peak_hints": 0,
+        "probes": 0,
+        "status": "admitted",
+        "writes": 1
+      }
+    },
+    "wrong-operation": {
+      "baseline": {
+        "peak_hints": 0,
+        "probes": 0,
+        "status": "invalid",
+        "writes": 1
+      }
+    }
+  },
+  "suite": "bounded-sqlite-hints",
+  "version": 1
+}
