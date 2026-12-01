@@ -44,6 +44,9 @@ def cli():
     projection = commands.add_parser("forecast", help="project cumulative measurements")
     projection.add_argument("series")
 
+    cache = commands.add_parser("replay-cache", help="model origin work at different LRU cache sizes")
+    cache.add_argument("trace")
+
     gate = commands.add_parser("check", help="evaluate a versioned financial policy")
     gate.add_argument("policy")
     gate.add_argument("candidate")
@@ -174,6 +177,10 @@ def run(args):
         series = versioned(load(args.series))
         profiles = pricing_profiles(args.pricing) if "accounts" in series or args.pricing else None
         return forecast(series, profiles, args.as_of), 0
+    if args.command == "replay-cache":
+        from engine.cache_replay import replay_cache
+
+        return replay_cache(load(args.trace)), 0
 
     from engine.policy import check, uses_cost
 

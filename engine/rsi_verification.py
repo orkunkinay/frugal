@@ -12,6 +12,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 SUITES = {
+    "cache-capacity-replay": ("rsi/cache-replay-protocol-v1.json", "benchmarks/rsi_cache_replay.py"),
     "javascript-iteration": ("rsi/javascript-iteration-protocol-v1.json", "benchmarks/rsi_js_iteration.py"),
     "selected-policy-scenario": ("rsi/selected-scenario-protocol-v1.json", "benchmarks/rsi_selected_scenario.py"),
     "meter-only-policy": ("rsi/meter-only-policy-protocol-v1.json", "benchmarks/rsi_meter_only_policy.py"),
@@ -176,6 +177,9 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs):
                          and number(row["observed_invocations"]) == reference[key]["archive_invocations"]
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
+                         for key, row in rows.items())
+        elif suite == "cache-capacity-replay":
+            passed = all(row["observed"] == reference[key]["expected"] and row["echoed_key"] is False
                          for key, row in rows.items())
         elif suite == "javascript-iteration":
             passed = all(row["calls"] == reference[key]["calls"]

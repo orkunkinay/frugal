@@ -5,8 +5,9 @@ import subprocess
 import sys
 import unittest
 
+from engine.cache_replay import replay_cache
 from engine.cost import meter_charge, prices, quote
-from engine.data import load
+from engine.data import decode_json, load
 from engine.imports import vercel_snapshot
 from engine.measurement import forecast, measurement
 from engine.model import simulate
@@ -63,6 +64,14 @@ class CostTests(unittest.TestCase):
             self.assertEqual(sample, dict(priced["scenarios"][name], pricing={}))
         expected = {row["variable"]: dict(row, cost_delta=None) for row in priced["sensitivity"]}
         self.assertEqual({row["variable"]: row for row in unpriced["sensitivity"]}, expected)
+
+    def test_cache_replay_cli_preserves_unknown_missing_response_sizes(self):
+        output = subprocess.check_output(
+            [sys.executable, str(ROOT / "scripts/frugal.py"), "replay-cache", str(EXAMPLES / "cache-trace.json")])
+        report = decode_json(output)
+        self.assertEqual(report, replay_cache(load(EXAMPLES / "cache-trace.json")))
+        self.assertIsNone(report["capacities"][0]["origin_bytes"])
+        self.assertEqual(report["capacities"][-1]["origin_bytes"], 2250)
 
     def test_missing_required_meter_blocks_total(self):
         model = load(EXAMPLES / "workload.json")
