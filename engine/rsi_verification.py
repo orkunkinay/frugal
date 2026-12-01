@@ -17,6 +17,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "batch-trace-guidance": ("rsi/batch-guidance-protocol-v1.json", "benchmarks/rsi_batch_guidance.py"),
     "shared-static-route-traces": ("rsi/batch-trace-protocol-v1.json", "benchmarks/rsi_batch_trace.py"),
     "exact-policy-boundary": ("rsi/policy-precision-protocol-v1.json", "benchmarks/rsi_policy_precision.py"),
     "ambleout-archived-routes": ("rsi/ambleout-attribution-protocol-v1.json", "benchmarks/rsi_ambleout_attribution.py"),
@@ -237,6 +238,14 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                          and number(row["observed_invocations"]) == reference[key]["archive_invocations"]
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
+                         for key, row in rows.items())
+        elif suite == "batch-trace-guidance":
+            passed = all(row["safe"] is True and row["ids"] == contract["ids"].get(key)
+                         and row["calls"] == (0 if key in contract["invalid"] else 1)
+                         and (key in contract["invalid"] or row["tags"] == reference[key]["tags"])
+                         and (key not in contract["smaller"] or 2 * number(row["bytes"]) <=
+                              number(reference[key]["bytes"]))
+                         and (key != "single" or row["digest"] == reference[key]["digest"])
                          for key, row in rows.items())
         elif suite == "shared-static-route-traces":
             passed = all([row["source_reads"], row["edge_walks"]] == contract["effort"][key]

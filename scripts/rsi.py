@@ -208,7 +208,7 @@ def schedule_topics(report, scope, providers):
     return topics
 
 
-def retrieve_from_scan(knowledge, report, tags, limit, *, statuses=()):
+def scan_topics(report):
     versioned(report)
     scope = report.get("scope")
     if scope not in {"repository", "changed-files", "static-imports"}:
@@ -217,7 +217,7 @@ def retrieve_from_scan(knowledge, report, tags, limit, *, statuses=()):
     findings = report.get("findings")
     if not isinstance(providers, (dict, list)) or not isinstance(findings, list):
         raise ValueError("expected provider and finding evidence")
-    topics = set(tags)
+    topics = set()
     for provider in providers:
         if isinstance(provider, str):
             topics.update(PROVIDER_TOPICS.get(provider, ()))
@@ -227,6 +227,27 @@ def retrieve_from_scan(knowledge, report, tags, limit, *, statuses=()):
         rule = finding.get("rule") if isinstance(finding, dict) else None
         if isinstance(rule, str):
             topics.update(FINDING_TOPICS.get(rule, ()))
+    return topics, schedules
+
+
+def retrieve_from_scan(knowledge, report, tags, limit, *, statuses=()):
+    versioned(report)
+    scope = report.get("scope")
+    if scope == "static-imports-batch":
+        traces = report.get("traces")
+        if not isinstance(traces, dict) or not 1 <= len(traces) <= 16:
+            raise ValueError("guided retrieval requires 1–16 saved traces")
+        topics, schedules = set(), set()
+        for entrypoint, unit in traces.items():
+            if (not isinstance(entrypoint, str) or not isinstance(unit, dict)
+                    or unit.get("entrypoint") != entrypoint or unit.get("scope") != "static-imports"):
+                raise ValueError("expected an individual trace for each named entrypoint")
+            unit_topics, unit_schedules = scan_topics(unit)
+            topics.update(unit_topics)
+            schedules.update(unit_schedules)
+    else:
+        topics, schedules = scan_topics(report)
+    topics.update(tags)
     preferred = set(tags)
     if "scheduling" in preferred or (scope == "static-imports" and not preferred):
         preferred.update(schedules)
