@@ -1,0 +1,429 @@
+{
+  "candidate_base": "5b83740d7b3f9d9ec220a0391cd176c8e1488bd0",
+  "candidate_dirty": false,
+  "elapsed_ms": 116,
+  "passed": null,
+  "protocol_anchor": "5b83740d7b3f9d9ec220a0391cd176c8e1488bd0",
+  "protocol_digest": "b723c28c48557f651577b4c92ead0ee051ad86bfe3944828cd62982f8e45fdb1",
+  "rows": {
+    "bounded-work": {
+      "expected": {
+        "capacities": [
+          {
+            "capacity": 0,
+            "known_origin_bytes": 11207873,
+            "origin_bytes": 11207873,
+            "origin_requests": 20000,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 8,
+            "known_origin_bytes": 11207873,
+            "origin_bytes": 11207873,
+            "origin_requests": 20000,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 16,
+            "known_origin_bytes": 11207873,
+            "origin_bytes": 11207873,
+            "origin_requests": 20000,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 24,
+            "known_origin_bytes": 11207873,
+            "origin_bytes": 11207873,
+            "origin_requests": 20000,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 32,
+            "known_origin_bytes": 11207873,
+            "origin_bytes": 11207873,
+            "origin_requests": 20000,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 40,
+            "known_origin_bytes": 11207873,
+            "origin_bytes": 11207873,
+            "origin_requests": 20000,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 48,
+            "known_origin_bytes": 11207873,
+            "origin_bytes": 11207873,
+            "origin_requests": 20000,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 56,
+            "known_origin_bytes": 11207873,
+            "origin_bytes": 11207873,
+            "origin_requests": 20000,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 64,
+            "known_origin_bytes": 11207873,
+            "origin_bytes": 11207873,
+            "origin_requests": 20000,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 72,
+            "known_origin_bytes": 11207873,
+            "origin_bytes": 11207873,
+            "origin_requests": 20000,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 80,
+            "known_origin_bytes": 11207873,
+            "origin_bytes": 11207873,
+            "origin_requests": 20000,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 88,
+            "known_origin_bytes": 11207873,
+            "origin_bytes": 11207873,
+            "origin_requests": 20000,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 96,
+            "known_origin_bytes": 11207873,
+            "origin_bytes": 11207873,
+            "origin_requests": 20000,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 104,
+            "known_origin_bytes": 11207873,
+            "origin_bytes": 11207873,
+            "origin_requests": 20000,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 112,
+            "known_origin_bytes": 11207873,
+            "origin_bytes": 11207873,
+            "origin_requests": 20000,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 120,
+            "known_origin_bytes": 64467,
+            "origin_bytes": 64467,
+            "origin_requests": 115,
+            "unknown_origin_responses": 0
+          }
+        ],
+        "distinct_keys": 115,
+        "kind": "projected",
+        "requests": 20000,
+        "strategy": "lru",
+        "version": 1
+      },
+      "legacy_read_error": null
+    },
+    "bursts": {
+      "expected": {
+        "capacities": [
+          {
+            "capacity": 0,
+            "known_origin_bytes": 496500,
+            "origin_bytes": 496500,
+            "origin_requests": 1000,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 1,
+            "known_origin_bytes": 496500,
+            "origin_bytes": 496500,
+            "origin_requests": 1000,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 20,
+            "known_origin_bytes": 496500,
+            "origin_bytes": 496500,
+            "origin_requests": 1000,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 40,
+            "known_origin_bytes": 49650,
+            "origin_bytes": 49650,
+            "origin_requests": 100,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 80,
+            "known_origin_bytes": 24825,
+            "origin_bytes": 24825,
+            "origin_requests": 50,
+            "unknown_origin_responses": 0
+          }
+        ],
+        "distinct_keys": 50,
+        "kind": "projected",
+        "requests": 1000,
+        "strategy": "lru",
+        "version": 1
+      },
+      "legacy_read_error": 1990
+    },
+    "cold": {
+      "expected": {
+        "capacities": [
+          {
+            "capacity": 0,
+            "known_origin_bytes": 571572,
+            "origin_bytes": 571572,
+            "origin_requests": 1000,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 1,
+            "known_origin_bytes": 571572,
+            "origin_bytes": 571572,
+            "origin_requests": 1000,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 20,
+            "known_origin_bytes": 571572,
+            "origin_bytes": 571572,
+            "origin_requests": 1000,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 40,
+            "known_origin_bytes": 571572,
+            "origin_bytes": 571572,
+            "origin_requests": 1000,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 80,
+            "known_origin_bytes": 571572,
+            "origin_bytes": 571572,
+            "origin_requests": 1000,
+            "unknown_origin_responses": 0
+          }
+        ],
+        "distinct_keys": 1000,
+        "kind": "projected",
+        "requests": 1000,
+        "strategy": "lru",
+        "version": 1
+      },
+      "legacy_read_error": 3840
+    },
+    "cyclic": {
+      "expected": {
+        "capacities": [
+          {
+            "capacity": 0,
+            "known_origin_bytes": 1024000,
+            "origin_bytes": 1024000,
+            "origin_requests": 1000,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 1,
+            "known_origin_bytes": 1024000,
+            "origin_bytes": 1024000,
+            "origin_requests": 1000,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 20,
+            "known_origin_bytes": 1024000,
+            "origin_bytes": 1024000,
+            "origin_requests": 1000,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 40,
+            "known_origin_bytes": 40960,
+            "origin_bytes": 40960,
+            "origin_requests": 40,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 80,
+            "known_origin_bytes": 40960,
+            "origin_bytes": 40960,
+            "origin_requests": 40,
+            "unknown_origin_responses": 0
+          }
+        ],
+        "distinct_keys": 40,
+        "kind": "projected",
+        "requests": 1000,
+        "strategy": "lru",
+        "version": 1
+      },
+      "legacy_read_error": 1920
+    },
+    "grouped": {
+      "expected": {
+        "capacities": [
+          {
+            "capacity": 0,
+            "known_origin_bytes": 411500,
+            "origin_bytes": 411500,
+            "origin_requests": 1000,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 1,
+            "known_origin_bytes": 16460,
+            "origin_bytes": 16460,
+            "origin_requests": 40,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 20,
+            "known_origin_bytes": 16460,
+            "origin_bytes": 16460,
+            "origin_requests": 40,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 40,
+            "known_origin_bytes": 16460,
+            "origin_bytes": 16460,
+            "origin_requests": 40,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 80,
+            "known_origin_bytes": 16460,
+            "origin_bytes": 16460,
+            "origin_requests": 40,
+            "unknown_origin_responses": 0
+          }
+        ],
+        "distinct_keys": 40,
+        "kind": "projected",
+        "requests": 1000,
+        "strategy": "lru",
+        "version": 1
+      },
+      "legacy_read_error": 0
+    },
+    "negative-bytes": {
+      "expected": null,
+      "legacy_read_error": null
+    },
+    "oversize": {
+      "expected": null,
+      "legacy_read_error": null
+    },
+    "raw-key": {
+      "expected": null,
+      "legacy_read_error": null
+    },
+    "repeated-capacity": {
+      "expected": null,
+      "legacy_read_error": null
+    },
+    "single-entry": {
+      "expected": {
+        "capacities": [
+          {
+            "capacity": 0,
+            "known_origin_bytes": 0,
+            "origin_bytes": 0,
+            "origin_requests": 1,
+            "unknown_origin_responses": 0
+          },
+          {
+            "capacity": 1,
+            "known_origin_bytes": 0,
+            "origin_bytes": 0,
+            "origin_requests": 1,
+            "unknown_origin_responses": 0
+          }
+        ],
+        "distinct_keys": 1,
+        "kind": "projected",
+        "requests": 1,
+        "strategy": "lru",
+        "version": 1
+      },
+      "legacy_read_error": null
+    },
+    "unknown-bytes": {
+      "expected": {
+        "capacities": [
+          {
+            "capacity": 0,
+            "known_origin_bytes": 12,
+            "origin_bytes": null,
+            "origin_requests": 6,
+            "unknown_origin_responses": 2
+          },
+          {
+            "capacity": 1,
+            "known_origin_bytes": 12,
+            "origin_bytes": null,
+            "origin_requests": 4,
+            "unknown_origin_responses": 1
+          },
+          {
+            "capacity": 2,
+            "known_origin_bytes": 12,
+            "origin_bytes": null,
+            "origin_requests": 3,
+            "unknown_origin_responses": 1
+          }
+        ],
+        "distinct_keys": 3,
+        "kind": "projected",
+        "requests": 6,
+        "strategy": "lru",
+        "version": 1
+      },
+      "legacy_read_error": null
+    },
+    "unknown-hit": {
+      "expected": {
+        "capacities": [
+          {
+            "capacity": 0,
+            "known_origin_bytes": 12,
+            "origin_bytes": null,
+            "origin_requests": 3,
+            "unknown_origin_responses": 1
+          },
+          {
+            "capacity": 1,
+            "known_origin_bytes": 12,
+            "origin_bytes": 12,
+            "origin_requests": 2,
+            "unknown_origin_responses": 0
+          }
+        ],
+        "distinct_keys": 2,
+        "kind": "projected",
+        "requests": 3,
+        "strategy": "lru",
+        "version": 1
+      },
+      "legacy_read_error": null
+    },
+    "unsupported-expiry": {
+      "expected": null,
+      "legacy_read_error": null
+    }
+  },
+  "suite": "cache-capacity-replay",
+  "version": 1
+}
