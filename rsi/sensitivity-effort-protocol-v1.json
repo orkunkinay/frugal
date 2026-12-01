@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "suites": {
+    "sensitivity-quote-effort": {
+      "scenarios": ["unbilled-metrics", "mixed-meters", "decimal-scale", "identical-endpoint", "unknown-price", "stale-price", "named-scenarios", "sensitivity-off"],
+      "quality": "Avoid quoting sensitivity endpoints with identical billable inputs. Preserve all serialized results, decimal precision, stale or unknown costs, and independence of named scenario reports."
+    }
+  }
+}
