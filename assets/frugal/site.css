@@ -21,7 +21,6 @@ a,button,summary,select{touch-action:manipulation}
 :focus-visible{outline:3px solid #aa573b;outline-offset:4px}
 h1,h2,h3,h4,p,figure,ul,ol,dl{margin:0}
 h1,h2{font-weight:650;line-height:1.04;letter-spacing:-.052em;text-wrap:balance}
-h1 em,h2 em{color:#3e6449;font-style:normal}
 h2{font-size:clamp(2.25rem,4.3vw,3.85rem)}
 h3{font-size:1.26rem;line-height:1.23;letter-spacing:-.035em}
 h4{font-size:1rem;line-height:1.35;font-weight:700}
@@ -58,7 +57,6 @@ code{font-family:var(--mono);font-size:.875em;overflow-wrap:anywhere}
 
 .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(2rem,5.7vw,5.5rem);align-items:center;padding-block:clamp(4rem,6.8vw,6.4rem)}
 .hero h1{font-size:clamp(3rem,4.35vw,4.05rem);line-height:1.03}
-.hero h1 em{display:block}
 .hero .lead{max-width:29rem;margin-top:1.65rem}
 .hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.65rem}
 .hero-actions .button{padding-inline:1.23rem;min-height:49px}
@@ -143,7 +141,7 @@ details[open] .step-more::before,.disclosure[open]>summary::after{content:"−"}
 #simulator>.disclosure{margin-top:.5rem}
 
 .case{background:var(--dark);color:#f6f3e4}
-.case :is(h2 em,a){color:#daeaa1}
+.case a{color:#daeaa1}
 .case .lead{color:#e1e7d3}
 .case .section-heading{margin-bottom:2.25rem}
 .case-intro .lead{max-width:32rem}
