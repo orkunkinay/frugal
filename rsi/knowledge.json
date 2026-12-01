@@ -246,6 +246,17 @@
         "delay"
       ]
     },
+    "python-iteration-fanout": {
+      "conditions": "The scanner traces syntactic repetition and uses method-name signals. Verify billable SDK methods and iteration counts with a representative workload.",
+      "evidence": "rsi/evidence/python-iteration-fanout.json",
+      "lesson": "Python iteration analysis found all eight repeated query locations in ten controlled snippets. The previous scan found three and added two one-time false positives.",
+      "status": "validated",
+      "tags": [
+        "analysis",
+        "database",
+        "performance"
+      ]
+    },
     "regime-confirmation": {
       "conditions": "Use separately verified change evidence or report conditional scenarios. Treat recent rates alone as weak evidence for the cause or duration of a shift.",
       "evidence": "rsi/evidence/regime-confirmation.json",
