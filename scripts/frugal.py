@@ -49,6 +49,7 @@ def cli():
     paired.add_argument("baseline")
     paired.add_argument("candidate")
     paired.add_argument("--sweep", help="versioned axis and sample values for a break-even sweep")
+    paired.add_argument("--shared-usage", help="unchanged usage sharing billing allowances with both variants")
     paired.add_argument("--demand", action="append", required=True, help="matching usage metric; repeat as needed")
 
     for command in (estimates, projection, gate, paired):
@@ -150,11 +151,12 @@ def run(args):
 
         profiles = pricing_profiles(args.pricing)
         baseline, candidate = load(args.baseline), load(args.candidate)
+        shared = load(args.shared_usage) if args.shared_usage else None
         if args.sweep:
             axis = versioned(load(args.sweep))
             return sweep_workloads(baseline, candidate, profiles, args.demand,
-                                   axis["variable"], axis["values"], args.as_of), 0
-        return compare_workloads(baseline, candidate, profiles, args.demand, args.as_of), 0
+                                   axis["variable"], axis["values"], args.as_of, shared_usage=shared), 0
+        return compare_workloads(baseline, candidate, profiles, args.demand, args.as_of, shared_usage=shared), 0
     if args.command == "forecast":
         from engine.measurement import forecast
 

@@ -188,6 +188,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 SUITES = {
+    "shared-allowance": ("rsi/shared-allowance-protocol-v1.json", "benchmarks/rsi_shared_allowance.py"),
     "progress-summary": ("rsi/progress-summary-protocol-v1.json", "benchmarks/rsi_progress_summary.py"),
     "deep-log-audit": ("rsi/deep-audit-protocol-v1.json", "benchmarks/rsi_deep_audit.py"),
     "supabase-egress-split": ("rsi/supabase-egress-protocol-v1.json", "benchmarks/rsi_supabase_egress.py"),
@@ -367,6 +368,10 @@ def verdict(state, evidence, entry=None):
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
                          for key, row in rows.items())
+        elif suite == "shared-allowance":
+            passed = (all(all(row["observed"].get(field) == value
+                              for field, value in reference[key]["expected"].items()) for key, row in rows.items())
+                      and rows["standalone"]["observed"]["digest"] == reference["standalone"]["observed"]["digest"])
         elif suite == "progress-summary":
             passed = (all(row["observed"] == reference[key]["expected"]
                           and row["state_bytes"] == reference[key]["state_bytes"] for key, row in rows.items())

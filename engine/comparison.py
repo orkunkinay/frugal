@@ -3,8 +3,8 @@
 from datetime import date
 from decimal import localcontext
 
-from .data import number
-from .model import simulate
+from .data import number, versioned
+from .model import EVIDENCE, simulate
 
 
 def bill_summary(side):
@@ -30,7 +30,24 @@ def metered(side):
             for account, row in pricing["accounts"].items() for meter, item in row["meters"].items()}
 
 
-def compare_workloads(baseline, candidate, profiles, demand, as_of=None):
+def shared_context(baseline, candidate, document):
+    from .measurement import metrics
+
+    versioned(document)
+    if document["scope"] != baseline["scope"] or document["evidence"] not in EVIDENCE or not document["source"]:
+        raise ValueError("shared usage requires matching scope and an evidence source")
+    usage = metrics(document["usage"])
+    if not 1 <= len(usage) <= 100:
+        raise ValueError("shared usage requires 1–100 meters")
+    for key in usage:
+        account, sep, _ = key.partition("/")
+        profile = baseline["accounts"].get(account)
+        if not sep or profile is None or candidate["accounts"].get(account) != profile:
+            raise ValueError("shared usage must reference the same billing account and profile in both variants")
+    return dict(scope=document["scope"], evidence=document["evidence"], source=document["source"], usage=usage)
+
+
+def compare_workloads(baseline, candidate, profiles, demand, as_of=None, *, shared_usage=None):
     """A delta is candidate minus baseline. Inventory completeness is declared by the caller."""
     keys = (demand,) if isinstance(demand, str) else tuple(demand)
     if not keys or len(keys) != len(set(keys)) or any(not isinstance(key, str) or not key for key in keys):
@@ -40,13 +57,15 @@ def compare_workloads(baseline, candidate, profiles, demand, as_of=None):
             raise ValueError("comparison needs matching scope, workload and currency")
     if baseline.get("scenarios", {}).keys() != candidate.get("scenarios", {}).keys():
         raise ValueError("comparison needs the same named scenarios")
+    shared = shared_context(baseline, candidate, shared_usage) if shared_usage is not None else None
+    background = shared["usage"] if shared else None
     as_of = as_of if as_of is not None else date.today().isoformat()
     baseline_scenarios = baseline.get("scenarios", {})
     constant_baseline = bool(baseline_scenarios) and all(
         isinstance(changes, dict) and not changes for changes in baseline_scenarios.values())
     before = simulate(dict(baseline, scenarios={}) if constant_baseline else baseline,
-                      profiles, as_of, sensitivity=False)["scenarios"]
-    after = simulate(candidate, profiles, as_of, sensitivity=False)["scenarios"]
+                      profiles, as_of, sensitivity=False, billing_background=background)["scenarios"]
+    after = simulate(candidate, profiles, as_of, sensitivity=False, billing_background=background)["scenarios"]
     comparisons = {}
     with localcontext() as context:
         context.prec = 40
@@ -74,11 +93,14 @@ def compare_workloads(baseline, candidate, profiles, demand, as_of=None):
             comparisons[name] = dict(demand={key: dict(item) for key, item in matched.items()},
                                      delta=delta, direction=direction,
                                      baseline=baseline_bill, candidate=candidate_bill, meters=meters)
-    return dict(version=1, kind="projected", scope=baseline["scope"], workload=baseline["workload"],
-                currency=baseline["currency"], as_of=as_of, scenarios=comparisons)
+    result = dict(version=1, kind="projected", scope=baseline["scope"], workload=baseline["workload"],
+                  currency=baseline["currency"], as_of=as_of, scenarios=comparisons)
+    if shared is not None:
+        result["shared_usage"] = shared
+    return result
 
 
-def sweep_workloads(baseline, candidate, profiles, demand, variable, values, as_of=None):
+def sweep_workloads(baseline, candidate, profiles, demand, variable, values, as_of=None, *, shared_usage=None):
     """Locate sampled crossings and ties without assuming monotonic bills."""
     if baseline.get("scenarios") or candidate.get("scenarios"):
         raise ValueError("use models with default assumptions only for a sweep")
@@ -93,7 +115,7 @@ def sweep_workloads(baseline, candidate, profiles, demand, variable, values, as_
     comparison = compare_workloads(dict(baseline, scenarios={name: {} for name in labels}),
                                    dict(candidate, scenarios={name: {variable: value}
                                                               for name, value in labels.items()}),
-                                   profiles, demand, as_of)
+                                   profiles, demand, as_of, shared_usage=shared_usage)
     scenarios = comparison.pop("scenarios")
     points = [dict(value=value, delta=row["delta"], direction=row["direction"],
                    baseline=row["baseline"]["total"], candidate=row["candidate"]["total"],

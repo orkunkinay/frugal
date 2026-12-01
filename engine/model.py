@@ -54,13 +54,25 @@ def expression(text, allowed, *, signed=False):
     return evaluate
 
 
-def simulate(document, profiles, as_of=None, *, sensitivity=True):
+def simulate(document, profiles, as_of=None, *, sensitivity=True, billing_background=None):
     with localcontext() as context:
         context.prec = 64
-        return _simulate(versioned(document), profiles, as_of, sensitivity)
+        return _simulate(versioned(document), profiles, as_of, sensitivity, billing_background or {})
 
 
-def _simulate(document, profiles, as_of, sensitivity):
+def add_billing_background(billable, background):
+    for key, item in background.items():
+        existing = billable.get(key)
+        if existing is None:
+            billable[key] = item
+            continue
+        if existing["unit"] != item["unit"]:
+            raise ValueError("shared usage unit differs from the modeled meter")
+        left, right = existing["value"], item["value"]
+        billable[key] = dict(unit=item["unit"], value=None if left is None or right is None else left + right)
+
+
+def _simulate(document, profiles, as_of, sensitivity, billing_background):
     variables = document.get("variables", {})
     if len(variables) > 100 or len(document["terms"]) > 200 or len(document.get("scenarios", {})) > 20:
         raise ValueError("workload exceeds model limits")
@@ -108,8 +120,9 @@ def _simulate(document, profiles, as_of, sensitivity):
             if key in usage or key == "cost" or not extra[key]["unit"]:
                 raise ValueError("invalid or duplicate derived metric")
             usage[key] = dict(unit=extra[key]["unit"], value=calculate(environment))
-        bill = quote(profiles, document["accounts"], {key: usage[key] for key in collected.keys() | required.keys()},
-                     document["currency"], as_of)
+        billable = {key: usage[key] for key in collected.keys() | required.keys()}
+        add_billing_background(billable, billing_background)
+        bill = quote(profiles, document["accounts"], billable, document["currency"], as_of)
         coverage = document.get("coverage", "partial")
         if coverage not in {"complete", "partial"}:
             raise ValueError("coverage must be complete or partial")
