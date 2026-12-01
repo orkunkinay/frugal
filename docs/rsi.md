@@ -100,6 +100,10 @@ Forecast bands with identical usage rates for every priced meter now share their
 
 A SQLite prototype checked for a duplicate before opening the normal write transaction. In the retry-heavy case it cut write-lock acquisitions from 100 to 10. The fresh workload still needed 100 writes and added 100 probes, exceeding the frozen overhead limit. All decisions, receipt checks, and budget totals matched, including eight admissions under contention. The prototype remains in the benchmark, with no change to the runtime governor. [Evidence](../rsi/evidence/sqlite-replay-fast-path.json)
 
+## Bounded admission replay hints
+
+A 32-entry hint moved 81 of 100 retry-heavy admissions from write transactions to authoritative reads. Fresh requests still used exactly 100 write transactions and zero probes. Restart, stale hint, operation mismatch, and the contended budget cap all preserved their decisions. The pinned run's serial replay took 51.0 ms versus 15.1 ms despite fewer write locks. The hint remains a local prototype while its latency cost is unresolved. [Evidence](../rsi/evidence/bounded-sqlite-hints.json)
+
 ## Resume
 
 ```sh
@@ -129,6 +133,7 @@ python3 benchmarks/rsi_batch_inputs.py --anchor 2342509
 python3 benchmarks/rsi_legacy_baseline.py --anchor 91f183f
 python3 benchmarks/rsi_budget_crossing.py --anchor 894df2a
 python3 benchmarks/rsi_sqlite_replay.py --anchor 7037d61
+python3 benchmarks/rsi_sqlite_hints.py --anchor 47d2b3f
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -141,6 +146,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Check whether bounded replay hints avoid extra database operations for fresh requests while retaining durable ledger checks.
+1. Check Python comprehension and loop setup for overlooked or misleading per-item query findings.
 2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
 3. Revisit a persistent repository index only when measured repeated audits justify its cost.
