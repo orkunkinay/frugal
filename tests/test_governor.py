@@ -59,6 +59,20 @@ class GovernorTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.gov.update_external({"bytes": 79, "money": 0})
 
+    def test_retry_hint_uses_first_eligible_optional_alternative_with_rounding(self):
+        policy = config()
+        policy["operations"]["page"] = {
+            "fresh": {"priority": "optional", "cost": {"bytes": 70, "money": 6}},
+            "cached": {"priority": "optional", "cost": {"bytes": 63, "money": 6}},
+        }
+        governor = Governor(self.path / "paced.db", policy, clock=lambda: self.now)
+        self.assertEqual(governor.admit("page", "job").retry_at, None)
+        self.assertEqual(governor.admit("page", "job", retry_hint=True).retry_at, 158)
+        self.now = 157
+        self.assertEqual(governor.admit("page", "job").status, "deferred")
+        self.now = 158
+        self.assertEqual(governor.admit("page", "job").action, "cached")
+
     def test_cycles_do_not_overlap_or_replay_keys(self):
         self.gov.admit("page", "persisted")
         later = deepcopy(config())
