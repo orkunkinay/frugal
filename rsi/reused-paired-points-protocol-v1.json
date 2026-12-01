@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "suites": {
+    "reuse-paired-evaluation-points": {
+      "scenarios": ["ordinary", "touching", "interior", "shared", "flat", "scaled-decimal",
+                    "unknown", "stale", "named", "disabled"],
+      "evaluation_limits": {
+        "ordinary": 5, "touching": 4, "interior": 9, "shared": 18, "flat": 3,
+        "scaled-decimal": 6, "unknown": 4, "stale": 4, "named": 7, "disabled": 1
+      },
+      "quality": "Preserve every byte of paired and ordinary reports and each named scenario's independent mutable output. Reuse exact assumed environments within a single analysis, including representations of decimal endpoints and unknown values. Price lookups cannot increase, deterministic equation-call limits apply to every fixture, and a workload without pairs retains its original effort."
+    }
+  }
+}
