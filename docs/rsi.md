@@ -50,6 +50,10 @@ The reconciliation pass retained the archived **586,959 observed invocations** a
 
 Under the fixture's batch snapshot contract, 240 warm requests needed 8 origin reads and 30 batched authority calls. An authority call could cost up to about 7.73 origin reads at break-even for that trace. Cold traffic needed all 240 origin reads plus 30 authority calls. When the authority was stale or missing, 160 requests fell back to direct reads, bringing that trace to 200 origin reads and 30 authority calls. Responses matched the direct baseline in all three traces. These are operation counts from a prototype, with no production latency, billing, or concurrent serving guarantee. [Evidence](../rsi/evidence/bounded-authority.json)
 
+## Experiment selection under two budgets
+
+The planner now maximizes the sum of estimated values for queues of up to 12 eligible experiments. In frozen controls, selection improved from 12 to 18 when time dominated, 6 to 16 when context dominated, and 8 to 19 when only one experiment could run. An unconstrained short queue and the larger greedy fallback kept their previous selections. The added median work was 3.6–8.3 microseconds per call on the local fixture. The values are synthetic inputs to scheduling, with no measured monetary return. [Evidence](../rsi/evidence/bounded-planning.json)
+
 ## Resume
 
 ```sh
@@ -66,9 +70,10 @@ python3 benchmarks/rsi_round4.py revision-reuse --anchor dbf4698
 python3 benchmarks/rsi_round4.py measurement-latency --anchor dbf4698
 python3 benchmarks/rsi_coverage.py --anchor decad87
 python3 benchmarks/rsi_authority.py --anchor bfa144f
+python3 benchmarks/rsi_scheduler.py --anchor 9efc2c5
 ```
 
-1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Scores rank expected benefit plus information value, less implementation effort and risk, per estimated experiment second. Treat those inputs as guesses. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
+1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
 2. Retrieve a few [lessons](../rsi/knowledge.json) by matching tags and read the attached evidence if it affects the decision. The shared state and memory each cap active entries at 64. Review stale lessons, consolidate overlap and move old detail into Git history. Keep confidential raw data outside the repository. Public evidence here contains local fixture summaries or previously sanitised counters.
 3. Freeze the protocol version, workload, quality controls and runner in Git before candidate changes. Keep a pre-change baseline and use an isolated candidate commit or worktree. Include failures, bursts, cold demand and comparable control cases when relevant. For wider comparison use [the paired trial harness](../benchmarks/README.md#matched-coding-agent-trials). The prepared agent arms have yet to be run.
 4. Run the pinned harness from a clean checkout with its Git history. Save its reviewed, sanitised JSON under `rsi/evidence/`, then explicitly run `python3 scripts/rsi.py record <id> rsi/evidence/<report>.json` for a registered suite. Record one experiment at a time. The validator checks the pinned protocol and runner, all expected workloads, the result and tracked-state cleanliness. It cannot authenticate manually altered results. Review artifacts and replay before accepting, and preserve failures or inconclusive evidence. Revert a failed candidate if it was committed; no change to the default forecast was needed for this round.
@@ -78,6 +83,5 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Test whether bounded combination search improves the local planning queue under simultaneous time and context caps.
-2. Bring a real, approved trace if testing a production-style cache boundary. Check version availability and application semantics under concurrent changes.
-3. Revisit a persistent repository index only when measured repeated audits justify its cost.
+1. Check duplicate computation, authorization, freshness, and version availability at a local serving boundary under concurrent reads and writes. Bring an approved trace before drawing a production-specific conclusion.
+2. Revisit a persistent repository index only when measured repeated audits justify its cost.
