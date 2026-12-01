@@ -1,28 +1,5 @@
 {
   "hypotheses": {
-    "additive-evidence-windows": {
-      "baseline_commit": "3ddd70b207245fc91d469d99abaaf5b905f77a71",
-      "estimate": {
-        "confidence": ".76",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".84",
-        "impact_usd": 38,
-        "implementation_usd": 6,
-        "information_usd": 8,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 21,
-        "tokens": 2050
-      },
-      "evidence": "rsi/evidence/additive-windows.json",
-      "evidence_sha256": "3bff69a176ba08d1c75269a32acbf99d44cae086b56fbe053a5eba9ba83320f1",
-      "experiment_elapsed_ms": "16",
-      "hypothesis": "Reconcile explicitly additive provider counter fragments across a fully covered window without combining incomplete, overlapping, provisional or non-additive evidence.",
-      "protocol_anchor": "322d5d4cd4b80ffd30b88c9cbc0597857d272535",
-      "status": "accepted",
-      "suite": "additive-windows"
-    },
     "ambleout-matched-replays": {
       "baseline_commit": "75ee0cb122dbd860794ed0d3a41994d2a42f162e",
       "estimate": {
@@ -276,29 +253,6 @@
       "status": "accepted",
       "suite": "bounded-sqlite-hints"
     },
-    "brief-scan-avoids-graph": {
-      "baseline_commit": "597484e502e9d742d4f9780c3640b762fe6f5a3b",
-      "estimate": {
-        "confidence": ".75",
-        "effort_usd": 2,
-        "experiment_usd": 0,
-        "generalisability": ".85",
-        "impact_usd": 30,
-        "implementation_usd": 7,
-        "information_usd": 7,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 16,
-        "tokens": 1650
-      },
-      "evidence": "rsi/evidence/brief-graph-effort.json",
-      "evidence_sha256": "71afb919211dbdd62cd730bce8b1a06cd84a3cfc6210613f0c48903c396496d3",
-      "experiment_elapsed_ms": "944",
-      "hypothesis": "Skip unused dependency-graph work in brief scans without changing any report fields or findings.",
-      "protocol_anchor": "a96b5be8c946768b00633b18d898eb1248c83a55",
-      "status": "accepted",
-      "suite": "brief-graph-effort"
-    },
     "cache-capacity-replay": {
       "baseline_commit": "72e15c3579dfb17a0ef6c5b0208d04fa8c157e9d",
       "estimate": {
@@ -550,29 +504,6 @@
       "protocol_anchor": "f836cbb515bba8b5d57fd673ce4958cbfff69497",
       "status": "rejected",
       "suite": "irregular-forecast-duration"
-    },
-    "evidence-revision-provenance": {
-      "baseline_commit": "801ca847eca9a645b6e4cb70f8b5fcc6135e391f",
-      "estimate": {
-        "confidence": ".9",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".9",
-        "impact_usd": 20,
-        "implementation_usd": 5,
-        "information_usd": 7,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 12,
-        "tokens": 1500
-      },
-      "evidence": "rsi/evidence/evidence-provenance.json",
-      "evidence_sha256": "c54a75e204dcf635724f779a90dfc6e5d4fc07596affa8087e030d97708cad6f",
-      "experiment_elapsed_ms": "454",
-      "hypothesis": "Verify that an evidence report names an existing candidate commit descended from both its frozen protocol and baseline, while preserving valid and negative historical evidence.",
-      "protocol_anchor": "56127b29c5fda883bc2c5cb83d72f83c803cc3df",
-      "status": "accepted",
-      "suite": "evidence-provenance"
     },
     "exact-policy-ratio-boundaries": {
       "baseline_commit": "fad8185e2a6d3b1acfbb31b2561cf9f56e0aea45",
@@ -1096,29 +1027,6 @@
       "status": "accepted",
       "suite": "shared-static-route-traces"
     },
-    "route-schedule-memory": {
-      "baseline_commit": "ca1e15be4d60009cf183a53a4fef9f9a87f8ca8f",
-      "estimate": {
-        "confidence": ".88",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".9",
-        "impact_usd": 26,
-        "implementation_usd": 5,
-        "information_usd": 10,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 23,
-        "tokens": 2400
-      },
-      "evidence": "rsi/evidence/schedule-memory.json",
-      "evidence_sha256": "8dddb503489f672aee0b39ff32259440d506eaffc6cfcc70fd6e9ff4f182fba4",
-      "experiment_elapsed_ms": "13",
-      "hypothesis": "Use structured schedule evidence to retrieve the relevant validated scheduler lessons directly. Keep ordinary scans and malformed signals unchanged and measure the context delivered to the agent.",
-      "protocol_anchor": "5f3f5879d174b980d5af9434138d42f78ec965a8",
-      "status": "accepted",
-      "suite": "schedule-memory"
-    },
     "scan-driven-lesson-selection": {
       "baseline_commit": "e46946eb945c779df2851a67e11f89eb22ab0ffc",
       "estimate": {
@@ -1251,29 +1159,6 @@
       "protocol_anchor": "e54549968dc66cdaa051faf875626f597353c2af",
       "status": "accepted",
       "suite": "static-cron-attribution"
-    },
-    "supabase-egress-scope-derivation": {
-      "baseline_commit": "fe390749a062d079d8d3cad875e46b51e322dc68",
-      "estimate": {
-        "confidence": ".8",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".85",
-        "impact_usd": 36,
-        "implementation_usd": 6,
-        "information_usd": 8,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 22,
-        "tokens": 2350
-      },
-      "evidence": "rsi/evidence/supabase-egress-split.json",
-      "evidence_sha256": "c4b077ffb18223b1b1d0d09479b8686dc0be8d8ca8f01a9ab40bf8c983c0dbfb",
-      "experiment_elapsed_ms": "25",
-      "hypothesis": "Derive uncached Supabase usage from same-scope reviewed dashboard totals and isolate billing evidence to prevent double counting cached traffic.",
-      "protocol_anchor": "ad7dfe15e9dcae779a0e62fa85dfa57894a5e77e",
-      "status": "accepted",
-      "suite": "supabase-egress-split"
     },
     "timed-cache-replay": {
       "baseline_commit": "cc4f1313e565ea0eb1e03bd839dae2a2a25d044a",
