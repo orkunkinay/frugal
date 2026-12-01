@@ -11,6 +11,8 @@ Frugal uses versioned JSON (`frugal.json`) to avoid an additional parser. See th
 
 A version 1 measured snapshot has `scope`, `workload`, `source`, `usage` (keys map to {unit, value}), and optional `coverage` and `cost` ({currency, value}). Use `coverage: "complete"` for an invoice covering the entire declared scope. Generated Vercel Observability snapshots use partial coverage. A projected check takes a workload file and uses the named scenario. Both candidate and baseline must use the same evidence kind, scope and workload. Keep test seeds, traffic mix, geography, cache warm state, window length and allowed implementation changes comparable. A shared workload identifier is a caller assertion.
 
+A projected check on usage quantities can run without a price catalogue, including for a plan that Frugal cannot price. Rules that use `cost` as the metric or denominator still need pricing. Supply `--pricing` to apply and validate an explicit set of overrides.
+
 ```sh
 python3 scripts/frugal.py scan . --base origin/main
 python3 scripts/frugal.py check frugal.json candidate.json --kind measured --baseline baseline.json
