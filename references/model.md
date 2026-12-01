@@ -45,6 +45,8 @@ Measure total system effects at constant workload and product requirements. Use 
 
 Use `"mode": "intervals"` with `frontier` when values are uncertain. Each metric accepts a number or `{ "low": x, "high": y }`. An alternative enters `feasible` only if the full range meets each constraint. `uncertain` identifies missing or straddled limits that need more evidence. One option dominates another only if its worst bound is no worse than the other's best bound on every objective, with a strict improvement on at least one. Ranges alone cannot show how alternatives respond to the same change in demand.
 
+Use `"mode": "paired-scenarios"` when you have numbers for the same traffic or load cases. Declare the `scenarios` list and put each scenario's metrics under its name in every alternative. Optional `match: ["requests"]` checks that the listed demand counters agree for each case. Quality thresholds apply to every scenario, and the report names the scenario for any failed or unknown constraint.
+
 ## Compare projected workloads at matched demand
 
 ```sh
