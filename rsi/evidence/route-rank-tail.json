@@ -1,0 +1,135 @@
+{
+  "candidate_base": "f5d9984589a46142b20136f69f215ebdea9121f0",
+  "candidate_dirty": false,
+  "elapsed_ms": 12,
+  "passed": true,
+  "protocol_anchor": "627a0dc7bd5b679532708ab86e4e97760a1e233d",
+  "protocol_digest": "4836fb809f209329aa467922645dae4b934fef620f0da20010f1f95f203974f3",
+  "rows": {
+    "approximate": {
+      "bounds": [
+        -150,
+        400
+      ],
+      "direction": "unknown",
+      "ordinary": "e0f26cfa144ab2b1fa0d71abac96eb607beb3d508e1b8fd6339a8fac4f0edc62",
+      "ranking": [
+        "unverified",
+        null
+      ]
+    },
+    "default": {
+      "bounds": [
+        -150,
+        400
+      ],
+      "direction": "unknown",
+      "ordinary": "e0f26cfa144ab2b1fa0d71abac96eb607beb3d508e1b8fd6339a8fac4f0edc62",
+      "ranking": null
+    },
+    "exact": {
+      "bounds": [
+        350,
+        400
+      ],
+      "direction": "increased",
+      "ordinary": "e0f26cfa144ab2b1fa0d71abac96eb607beb3d508e1b8fd6339a8fac4f0edc62",
+      "ranking": [
+        "compatible",
+        50
+      ]
+    },
+    "malformed-limit": {
+      "bounds": null,
+      "direction": "invalid",
+      "ordinary": "e0f26cfa144ab2b1fa0d71abac96eb607beb3d508e1b8fd6339a8fac4f0edc62",
+      "ranking": null
+    },
+    "missing-total": {
+      "bounds": [
+        350,
+        400
+      ],
+      "direction": "increased",
+      "ordinary": "4886e0de328c45001eaa2947b03254d1347973e3fd040e10d9ecc152f226d3c8",
+      "ranking": [
+        "compatible",
+        50
+      ]
+    },
+    "null": {
+      "bounds": [
+        -200,
+        400
+      ],
+      "direction": "unknown",
+      "ordinary": "d00a53b024aed821556c67e457cef737b44cae2b43a913f3beac897fe59629b0",
+      "ranking": [
+        "unusable",
+        null
+      ]
+    },
+    "ranked-by-count": {
+      "bounds": [
+        -150,
+        400
+      ],
+      "direction": "unknown",
+      "ordinary": "e0f26cfa144ab2b1fa0d71abac96eb607beb3d508e1b8fd6339a8fac4f0edc62",
+      "ranking": [
+        "unverified",
+        null
+      ]
+    },
+    "remainder-tighter": {
+      "bounds": [
+        370,
+        400
+      ],
+      "direction": "increased",
+      "ordinary": "2935940e0f41244e1ac87a750bdd8e89d79345286732f1792e2197a06f4656b3",
+      "ranking": [
+        "compatible",
+        50
+      ]
+    },
+    "tied": {
+      "bounds": [
+        0,
+        50
+      ],
+      "direction": "unknown",
+      "ordinary": "cf7e3cf33c015a8c3f0cd974fa61ef5cd753950c9280f10a5bba1634240e9a72",
+      "ranking": [
+        "compatible",
+        50
+      ]
+    },
+    "unfilled-limit": {
+      "bounds": [
+        -150,
+        400
+      ],
+      "direction": "unknown",
+      "ordinary": "e0f26cfa144ab2b1fa0d71abac96eb607beb3d508e1b8fd6339a8fac4f0edc62",
+      "ranking": [
+        "unusable",
+        null
+      ]
+    },
+    "unordered": {
+      "bounds": [
+        -150,
+        400
+      ],
+      "direction": "unknown",
+      "ordinary": "e0f26cfa144ab2b1fa0d71abac96eb607beb3d508e1b8fd6339a8fac4f0edc62",
+      "ranking": [
+        "unusable",
+        null
+      ]
+    }
+  },
+  "suite": "route-rank-tail",
+  "version": 1
+}

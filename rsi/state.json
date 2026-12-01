@@ -506,6 +506,7 @@
       "suite": "evidence-provenance"
     },
     "exact-rank-tail-bound": {
+      "baseline_commit": "dd05133d7584d0e7fd8399046ff904de5e0965bd",
       "estimate": {
         "confidence": ".89",
         "effort_usd": 1,
@@ -519,9 +520,13 @@
         "seconds": 28,
         "tokens": 3300
       },
+      "evidence": "rsi/evidence/route-rank-tail.json",
+      "evidence_sha256": "d966ec73cbb36da9a88961c364478320fab8ecfbe221a2342b9991e3cf0db9ab",
+      "experiment_elapsed_ms": "12",
       "hypothesis": "Check whether the smallest value in an independently verified exact descending top-N export can safely tighten bounds on omitted routes. Compare against the default remainder-only method and reject any inference from null or misordered groups.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "627a0dc7bd5b679532708ab86e4e97760a1e233d",
+      "status": "accepted",
+      "suite": "route-rank-tail"
     },
     "filter-rsi-lessons-by-outcome": {
       "baseline_commit": "10733264757a6fdf5435ac7b52810968783e76c5",
@@ -998,6 +1003,24 @@
       "protocol_anchor": "8854949e02722a7f467a9a30d19a0bc47032e56d",
       "status": "accepted",
       "suite": "route-meter-trace"
+    },
+    "route-schedule-memory": {
+      "estimate": {
+        "confidence": ".88",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".9",
+        "impact_usd": 26,
+        "implementation_usd": 5,
+        "information_usd": 10,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 23,
+        "tokens": 2400
+      },
+      "hypothesis": "Use structured schedule evidence to retrieve the relevant validated scheduler lessons directly. Keep ordinary scans and malformed signals unchanged and measure the context delivered to the agent.",
+      "status": "queued",
+      "suite": null
     },
     "scan-driven-lesson-selection": {
       "baseline_commit": "e46946eb945c779df2851a67e11f89eb22ab0ffc",
