@@ -1,0 +1,119 @@
+{
+  "candidate_base": "c927874c511428fddc2dd28655bc606c01fd2792",
+  "candidate_dirty": false,
+  "elapsed_ms": 17,
+  "passed": true,
+  "protocol_anchor": "34313e0e9e79f7309a4b760d4c47244ebf2b35b9",
+  "protocol_digest": "78995ec6ae31ef70fad3d4ea526b2080ea578c028e0dc3c8b127634680d4a507",
+  "rows": {
+    "current-meter": {
+      "budget": "reaches_limit",
+      "current_estimate": true,
+      "digest": "0264bf5c5575fc03383f685cd88611408dfc95d3caa7d3dadf1010b45ef5c24a",
+      "expected": null,
+      "expected_warning": null,
+      "has_current": true,
+      "observed": null,
+      "status": "projected",
+      "warning": null
+    },
+    "falling-counter": {
+      "budget": "unknown",
+      "current_estimate": false,
+      "digest": "4d4ad244dc677df9cc47b5ce6f719c684716d09b5029f870df810932e44d0c6c",
+      "expected": null,
+      "expected_warning": "decreasing-counter",
+      "has_current": false,
+      "observed": null,
+      "status": "missing at latest complete snapshot",
+      "warning": "decreasing-counter"
+    },
+    "last-zero": {
+      "budget": "unknown",
+      "current_estimate": false,
+      "digest": "4d4ad244dc677df9cc47b5ce6f719c684716d09b5029f870df810932e44d0c6c",
+      "expected": {
+        "age_days": 3,
+        "through": "2026-11-03",
+        "unit": "MB",
+        "value": "0"
+      },
+      "expected_warning": null,
+      "has_current": false,
+      "observed": {
+        "age_days": 3,
+        "through": "2026-11-03",
+        "unit": "MB",
+        "value": "0"
+      },
+      "status": "missing at latest complete snapshot",
+      "warning": null
+    },
+    "never-observed": {
+      "budget": "unknown",
+      "current_estimate": false,
+      "digest": "4d4ad244dc677df9cc47b5ce6f719c684716d09b5029f870df810932e44d0c6c",
+      "expected": null,
+      "expected_warning": null,
+      "has_current": false,
+      "observed": null,
+      "status": "missing at latest complete snapshot",
+      "warning": null
+    },
+    "recent-provisional": {
+      "budget": "unknown",
+      "current_estimate": false,
+      "digest": "52e45835d41248a9f951608a8c4e5fa86f415295c4f3c5de7fd8286d5e58f275",
+      "expected": {
+        "age_days": 3,
+        "through": "2026-11-03",
+        "unit": "MB",
+        "value": "20"
+      },
+      "expected_warning": null,
+      "has_current": false,
+      "observed": {
+        "age_days": 3,
+        "through": "2026-11-03",
+        "unit": "MB",
+        "value": "20"
+      },
+      "status": "missing at latest complete snapshot",
+      "warning": null
+    },
+    "stale-meter": {
+      "budget": "unknown",
+      "current_estimate": false,
+      "digest": "4d4ad244dc677df9cc47b5ce6f719c684716d09b5029f870df810932e44d0c6c",
+      "expected": {
+        "age_days": 3,
+        "through": "2026-11-03",
+        "unit": "MB",
+        "value": "20"
+      },
+      "expected_warning": null,
+      "has_current": false,
+      "observed": {
+        "age_days": 3,
+        "through": "2026-11-03",
+        "unit": "MB",
+        "value": "20"
+      },
+      "status": "missing at latest complete snapshot",
+      "warning": null
+    },
+    "unit-conflict": {
+      "budget": "unknown",
+      "current_estimate": false,
+      "digest": "4d4ad244dc677df9cc47b5ce6f719c684716d09b5029f870df810932e44d0c6c",
+      "expected": null,
+      "expected_warning": "unit-inconsistency",
+      "has_current": false,
+      "observed": null,
+      "status": "missing at latest complete snapshot",
+      "warning": "unit-inconsistency"
+    }
+  },
+  "suite": "stale-meter-observation",
+  "version": 1
+}

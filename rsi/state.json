@@ -23,6 +23,24 @@
       "status": "accepted",
       "suite": "ambleout-demand"
     },
+    "audit-persisted-evidence": {
+      "estimate": {
+        "confidence": ".86",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".9",
+        "impact_usd": 22,
+        "implementation_usd": 5,
+        "information_usd": 8,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 14,
+        "tokens": 1550
+      },
+      "hypothesis": "Audit the recorded evidence hashes and decisions before trusting long-running memory, without replaying every benchmark when the artifacts are unchanged.",
+      "status": "queued",
+      "suite": null
+    },
     "batch-evidence-inputs": {
       "baseline_commit": "6081b71f5f074fd100fd934cc435f3c5cddf3a05",
       "estimate": {
@@ -629,6 +647,7 @@
       "suite": "sqlite-replay-fast-path"
     },
     "stale-meter-observation-context": {
+      "baseline_commit": "5fff7484dd157a2929f872e8e3dd85b009b65a35",
       "estimate": {
         "confidence": ".87",
         "effort_usd": 1,
@@ -642,9 +661,13 @@
         "seconds": 14,
         "tokens": 1400
       },
+      "evidence": "rsi/evidence/stale-meter-observation.json",
+      "evidence_sha256": "0b60460e05c225c35ef8a7f2cca3eb166fe2718c608938f54d997e6e0cf159e6",
+      "experiment_elapsed_ms": "17",
       "hypothesis": "Report a reliable last-known observation for a stale forecast meter without treating it as current usage, money, or available budget.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "34313e0e9e79f7309a4b760d4c47244ebf2b35b9",
+      "status": "accepted",
+      "suite": "stale-meter-observation"
     },
     "version-check-budget": {
       "baseline_commit": "42d6abf8e7445dcf769c4f98049fa79c959f39ed",
