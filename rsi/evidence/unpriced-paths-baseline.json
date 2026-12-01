@@ -1,0 +1,52 @@
+{
+  "candidate_base": "4d0ef8a3efe264bd855be0b2020f7e5f46446358",
+  "candidate_dirty": false,
+  "elapsed_ms": 44,
+  "passed": null,
+  "protocol_anchor": "4d0ef8a3efe264bd855be0b2020f7e5f46446358",
+  "protocol_digest": "b13f71dc3eeffc9cc0983c90f36fd78bd2e82547ba57d9109e74f5a14ad80200",
+  "rows": {
+    "explicit-override": {
+      "code": 0,
+      "digest": "180bbd345f723ec81e201c9f96c0e36ccc2eb3d6df5bc393e6c4f8e2ce6143b3",
+      "reads": 2
+    },
+    "measured-cost": {
+      "code": 0,
+      "digest": "9d0c4908bf07725199564bfbea77866231fb58c43e31901aeac980a286a4d0c6",
+      "reads": 1
+    },
+    "measured-failure": {
+      "code": 1,
+      "digest": "3b5f7cd29b931ec58c0ef63d9db4926fcd37539673218bc080e06d4441d50a4c",
+      "reads": 1
+    },
+    "measured-pass": {
+      "code": 0,
+      "digest": "180bbd345f723ec81e201c9f96c0e36ccc2eb3d6df5bc393e6c4f8e2ce6143b3",
+      "reads": 1
+    },
+    "meter-only-forecast": {
+      "code": 0,
+      "digest": "13bc326450c4d2aba50afe79c1b0e0cc86962ecc9164792987e523511946ec74",
+      "reads": 1
+    },
+    "priced-forecast": {
+      "code": 0,
+      "digest": "c06dcc133cef1bd7aea81b928a951012706f02c202f333472894f7d2ea553189",
+      "reads": 1
+    },
+    "projected-policy": {
+      "code": 0,
+      "digest": "fc924f273ec19f732c0e51d7c03413c3e19ec630258ed05debbf69ce56a2c592",
+      "reads": 1
+    },
+    "unavailable-catalog": {
+      "code": 2,
+      "digest": "fee3528ad0434a58d717fc1d56d610e550eaa48523bba5efd9266fbe3adabe59",
+      "reads": 1
+    }
+  },
+  "suite": "unpriced-paths",
+  "version": 1
+}
