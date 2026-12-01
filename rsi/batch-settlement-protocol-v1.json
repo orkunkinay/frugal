@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "suites": {
+    "batch-budget-settlement": {
+      "scenarios": [
+        "steady", "duplicate", "overshoot", "conflict", "unknown", "cross-cycle",
+        "invalid", "parallel", "release-in-flight"
+      ],
+      "targets": {
+        "steady": [6, 6, 6, 96],
+        "duplicate": [1, 1, 1, 4],
+        "overshoot": [1, 1, 1, 4],
+        "conflict": [1, 1, 0, 1],
+        "unknown": [1, 1, 0, 1],
+        "cross-cycle": [1, 1, 0, 1],
+        "invalid": [0, 0, 0, 0],
+        "parallel": [8, 8, 8, 32],
+        "release-in-flight": [1, 1, 1, 2]
+      },
+      "atomic": ["conflict", "unknown", "cross-cycle", "invalid"],
+      "quality": "Use one transaction, at most one budget read and at most one budget write per group of completed reservations. Replay the same actual usage idempotently, roll back a whole group with an invalid receipt or conflicting actual usage, preserve concurrent totals and prevent rollback of an overrun freeze by an offsetting refund. Reject invalid group shapes before touching the ledger. Preserve single settlement semantics."
+    }
+  }
+}
