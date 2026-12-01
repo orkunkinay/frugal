@@ -161,6 +161,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 SUITES = {
+    "sqlite-replay-fast-path": ("rsi/sqlite-replay-protocol-v1.json", "benchmarks/rsi_sqlite_replay.py"),
     "shared-budget-crossing": ("rsi/budget-crossing-protocol-v1.json", "benchmarks/rsi_budget_crossing.py"),
     "legacy-baseline": ("rsi/legacy-baseline-protocol-v1.json", "benchmarks/rsi_legacy_baseline.py"),
     "batch-evidence-inputs": ("rsi/batch-input-protocol-v1.json", "benchmarks/rsi_batch_inputs.py"),
@@ -321,6 +322,15 @@ def verdict(state, evidence, entry=None):
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
                          for key, row in rows.items())
+        elif suite == "sqlite-replay-fast-path":
+            passed = True
+            for key, row in rows.items():
+                prior, before, after = reference[key]["baseline"], row["baseline"], row["candidate"]
+                baseline_writes, writes, probes = map(number, (before["writes"], after["writes"], after["probes"]))
+                passed &= (before["quality"] == after["quality"] == prior["quality"]
+                           and baseline_writes == number(prior["writes"])
+                           and (2 * writes <= baseline_writes if key == "replay-heavy" else True)
+                           and (10 * (writes + probes) <= 11 * baseline_writes if key == "all-fresh" else True))
         elif suite == "shared-budget-crossing":
             passed = True
             for key, row in rows.items():
