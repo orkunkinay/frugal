@@ -43,9 +43,11 @@ def vercel_snapshot(document):
     return result
 
 
-def vercel_attribution_scope(export):
+def vercel_attribution_scope(export, *, grouped=False):
     fields = ("account", "project", "environment", "filter", "window")
-    if not isinstance(export, dict) or set(export) != {*fields, "summary"}:
+    required = {*fields, "summary"}
+    allowed = required | {"selection"} if grouped else required
+    if not isinstance(export, dict) or not required <= export.keys() <= allowed:
         raise ValueError("Vercel attribution requires explicit scope and summary for both exports")
     scope = {key: identifier(export[key]) for key in fields if key != "window"}
     if scope["environment"] not in {"production", "preview", "development"}:
@@ -57,6 +59,20 @@ def vercel_attribution_scope(export):
     return scope
 
 
+def route_ranking(selection, values, *, consistent):
+    if (not isinstance(selection, dict) or set(selection) != {"mode", "limit"}
+            or not isinstance(selection["mode"], str)
+            or type(selection["limit"]) is not int or not 1 <= selection["limit"] <= MAX_ROUTE_GROUPS):
+        raise ValueError("route selection needs a ranking mode and a limit from 1 to 256")
+    if selection["mode"] != "exact-value-descending":
+        return dict(status="unverified", omitted_max=None)
+    ordered = list(values.values())
+    if (not consistent or len(ordered) != selection["limit"] or None in ordered
+            or any(left < right for left, right in zip(ordered, ordered[1:]))):
+        return dict(status="unusable", omitted_max=None)
+    return dict(status="compatible", omitted_max=ordered[-1])
+
+
 def _vercel_attribution(document):
     versioned(document)
     meter = document.get("meter")
@@ -66,7 +82,7 @@ def _vercel_attribution(document):
     field, unit, _ = VERCEL_METRICS[meter]
     total_export, route_export = document["ungrouped"], document["grouped"]
     scope = vercel_attribution_scope(total_export)
-    grouped_scope = vercel_attribution_scope(route_export)
+    grouped_scope = vercel_attribution_scope(route_export, grouped=True)
     report = dict(version=1, kind="observability", coverage="partial", meter=meter, unit=unit, **scope)
     mismatches = [key for key in scope if scope[key] != grouped_scope[key]]
     if mismatches:
@@ -108,8 +124,11 @@ def _vercel_attribution(document):
                 status = "partial-attribution"
             else:
                 status = "reconciled"
-    return dict(report, status=status, observed_total=total, attributed=attributed,
-                unattributed=remainder, groups=values)
+    result = dict(report, status=status, observed_total=total, attributed=attributed,
+                  unattributed=remainder, groups=values)
+    if "selection" in route_export:
+        result["ranking"] = route_ranking(route_export["selection"], values, consistent=status != "inconsistent")
+    return result
 
 
 def vercel_attribution(document):
@@ -130,13 +149,24 @@ def vercel_attribution(document):
                      share_of_total=(value / total).quantize(share_precision)
                      if total and remainder is not None and value is not None else None)
                 for route, value in rankings]
-        return dict(report, observed_total=displayed(total), attributed=displayed(report["attributed"]),
-                    unattributed=displayed(remainder), groups=rows)
+        result = dict(report, observed_total=displayed(total), attributed=displayed(report["attributed"]),
+                      unattributed=displayed(remainder), groups=rows)
+        if "ranking" in result:
+            ranking = result["ranking"]
+            result["ranking"] = dict(ranking, omitted_max=displayed(ranking["omitted_max"]))
+        return result
 
 
 def route_interval(report, route):
     value = report["groups"].get(route)
-    return (ZERO, report["unattributed"]) if value is None else (value, value)
+    if value is not None:
+        return value, value
+    maximum = report["unattributed"]
+    if route not in report["groups"]:
+        ranked_max = report.get("ranking", {}).get("omitted_max")
+        if ranked_max is not None and (maximum is None or ranked_max < maximum):
+            maximum = ranked_max
+    return ZERO, maximum
 
 
 def route_delta(baseline, candidate, route):
@@ -181,10 +211,13 @@ def compare_vercel_attribution(document):
         context.prec = 64
         left, right = before["observed_total"], after["observed_total"]
         routes = sorted(before["groups"].keys() | after["groups"].keys())
-        return dict(report, status="comparable", project=before["project"], environment=before["environment"],
-                    total_delta=None if None in (left, right) else right - left,
-                    unattributed=dict(baseline=before["unattributed"], candidate=after["unattributed"]),
-                    routes=[route_delta(before, after, route) for route in routes])
+        result = dict(report, status="comparable", project=before["project"], environment=before["environment"],
+                      total_delta=None if None in (left, right) else right - left,
+                      unattributed=dict(baseline=before["unattributed"], candidate=after["unattributed"]),
+                      routes=[route_delta(before, after, route) for route in routes])
+        if "ranking" in before or "ranking" in after:
+            result["ranking"] = dict(baseline=before.get("ranking"), candidate=after.get("ranking"))
+        return result
 
 
 def cloudflare_snapshot(document):
