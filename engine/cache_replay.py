@@ -13,7 +13,8 @@ MAX_RESPONSE_BYTES = 10**12
 def replay_cache(document):
     """Return aggregate origin work for one ordered trace and several capacities."""
     versioned(document)
-    if set(document) != {"version", "strategy", "capacities", "requests"} or document["strategy"] != "lru":
+    required = {"version", "strategy", "capacities", "requests"}
+    if not required <= document.keys() <= required | {"invalidations"} or document["strategy"] != "lru":
         raise ValueError("cache replay requires a versioned LRU trace and capacities")
     capacities = document["capacities"]
     if (not isinstance(capacities, list) or not 1 <= len(capacities) <= MAX_CAPACITIES
@@ -33,25 +34,77 @@ def replay_cache(document):
         if size is not None and (type(size) is not int or not 0 <= size <= MAX_RESPONSE_BYTES):
             raise ValueError("origin bytes must be a nonnegative integer within range or null")
         keys.add(key)
-    return dict(version=1, kind="projected", strategy="lru", requests=len(trace), distinct_keys=len(keys),
-                capacities=[replay_capacity(trace, capacity) for capacity in capacities])
+    invalidations = document.get("invalidations", [])
+    events = invalidation_schedule(invalidations, len(trace))
+    batches = replay_batches(trace, events)
+    report = dict(version=1, kind="projected", strategy="lru", requests=len(trace), distinct_keys=len(keys),
+                  capacities=[replay_capacity(batches, capacity, bool(events)) for capacity in capacities])
+    if events:
+        report["invalidations"] = len(invalidations)
+    return report
 
 
-def replay_capacity(trace, capacity):
+def invalidation_schedule(invalidations, count):
+    if not isinstance(invalidations, list) or len(invalidations) > MAX_REQUESTS:
+        raise ValueError("cache replay accepts up to 20000 invalidation events")
+    schedule = {}
+    previous = 0
+    for event in invalidations:
+        if not isinstance(event, list) or len(event) != 2:
+            raise ValueError("each invalidation needs a request index and an opaque ID or null")
+        index, target = event
+        if type(index) is not int or not previous <= index < count:
+            raise ValueError("invalidation indices must be ordered and within the trace")
+        if target is not None and (type(target) is not int or not 0 <= target <= MAX_KEY):
+            raise ValueError("invalidation targets must be opaque integer IDs or null")
+        targets = schedule.setdefault(index, set())
+        if target in targets or None in targets or (target is None and targets):
+            raise ValueError("an invalidation index cannot repeat or combine full and selective events")
+        targets.add(target)
+        previous = index
+    return schedule
+
+
+def replay_batches(trace, events):
+    if not events:
+        return [((), trace)]
+    batches = []
+    start, invalidated = 0, ()
+    for end, targets in events.items():
+        if end > start:
+            batches.append((invalidated, trace[start:end]))
+        start, invalidated = end, targets
+    batches.append((invalidated, trace[start:]))
+    return batches
+
+
+def replay_capacity(batches, capacity, report_invalidations):
     recent = OrderedDict()
-    requests = known = unknown = 0
-    for key, size in trace:
-        if key in recent:
-            recent.move_to_end(key)
-            continue
-        requests += 1
-        if size is None:
-            unknown += 1
+    requests = known = unknown = discarded = 0
+    for invalidated, batch in batches:
+        if None in invalidated:
+            discarded += len(recent)
+            recent.clear()
         else:
-            known += size
-        if capacity:
-            if len(recent) == capacity:
-                recent.popitem(last=False)
-            recent[key] = None
-    return dict(capacity=capacity, origin_requests=requests, origin_bytes=None if unknown else known,
-                known_origin_bytes=known, unknown_origin_responses=unknown)
+            for target in invalidated:
+                if target in recent:
+                    discarded += 1
+                    del recent[target]
+        for key, size in batch:
+            if key in recent:
+                recent.move_to_end(key)
+                continue
+            requests += 1
+            if size is None:
+                unknown += 1
+            else:
+                known += size
+            if capacity:
+                if len(recent) == capacity:
+                    recent.popitem(last=False)
+                recent[key] = None
+    result = dict(capacity=capacity, origin_requests=requests, origin_bytes=None if unknown else known,
+                  known_origin_bytes=known, unknown_origin_responses=unknown)
+    if report_invalidations:
+        result["discarded_cached_entries"] = discarded
+    return result
