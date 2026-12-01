@@ -1,0 +1,424 @@
+{
+  "candidate_base": "2dcb8a8f64ac4a83e3ff636479969ebc50de3613",
+  "candidate_dirty": false,
+  "elapsed_ms": 23,
+  "passed": null,
+  "protocol_anchor": "2dcb8a8f64ac4a83e3ff636479969ebc50de3613",
+  "protocol_digest": "f5af4c94a357ffbd2b134b7bf53c06845601cc65f2e572180bed6adef6afd0e1",
+  "rows": {
+    "bad-order": {
+      "capacities": [
+        {
+          "capacity": 0,
+          "known_origin_bytes": 72,
+          "origin_bytes": 72,
+          "origin_requests": 6,
+          "unknown_origin_responses": 0
+        },
+        {
+          "capacity": 1,
+          "known_origin_bytes": 72,
+          "origin_bytes": 72,
+          "origin_requests": 6,
+          "unknown_origin_responses": 0
+        },
+        {
+          "capacity": 2,
+          "known_origin_bytes": 24,
+          "origin_bytes": 24,
+          "origin_requests": 2,
+          "unknown_origin_responses": 0
+        }
+      ],
+      "digest": "7e95863a41f28b1e5f3013edeaa24360e84fb75aad9653836dc6ffb9955821db",
+      "elapsed_us": 4,
+      "error": null,
+      "oracle": null
+    },
+    "boolean-time": {
+      "capacities": [
+        {
+          "capacity": 0,
+          "known_origin_bytes": 72,
+          "origin_bytes": 72,
+          "origin_requests": 6,
+          "unknown_origin_responses": 0
+        },
+        {
+          "capacity": 1,
+          "known_origin_bytes": 72,
+          "origin_bytes": 72,
+          "origin_requests": 6,
+          "unknown_origin_responses": 0
+        },
+        {
+          "capacity": 2,
+          "known_origin_bytes": 24,
+          "origin_bytes": 24,
+          "origin_requests": 2,
+          "unknown_origin_responses": 0
+        }
+      ],
+      "digest": "7e95863a41f28b1e5f3013edeaa24360e84fb75aad9653836dc6ffb9955821db",
+      "elapsed_us": 4,
+      "error": null,
+      "oracle": null
+    },
+    "expire-before-invalidation": {
+      "capacities": [
+        {
+          "capacity": 0,
+          "discarded_cached_entries": 0,
+          "known_origin_bytes": 210,
+          "origin_bytes": 210,
+          "origin_requests": 6,
+          "unknown_origin_responses": 0
+        },
+        {
+          "capacity": 1,
+          "discarded_cached_entries": 1,
+          "known_origin_bytes": 210,
+          "origin_bytes": 210,
+          "origin_requests": 6,
+          "unknown_origin_responses": 0
+        },
+        {
+          "capacity": 2,
+          "discarded_cached_entries": 4,
+          "known_origin_bytes": 160,
+          "origin_bytes": 160,
+          "origin_requests": 5,
+          "unknown_origin_responses": 0
+        }
+      ],
+      "digest": "e60b7bad52e53edadea8c96341406f1f2d52184e63c94f87ab47c315e9073302",
+      "elapsed_us": 13,
+      "error": null,
+      "oracle": null
+    },
+    "expiry-before-eviction": {
+      "capacities": [
+        {
+          "capacity": 0,
+          "known_origin_bytes": 50,
+          "origin_bytes": 50,
+          "origin_requests": 5,
+          "unknown_origin_responses": 0
+        },
+        {
+          "capacity": 1,
+          "known_origin_bytes": 50,
+          "origin_bytes": 50,
+          "origin_requests": 5,
+          "unknown_origin_responses": 0
+        },
+        {
+          "capacity": 2,
+          "known_origin_bytes": 40,
+          "origin_bytes": 40,
+          "origin_requests": 4,
+          "unknown_origin_responses": 0
+        }
+      ],
+      "digest": "8efc342bc8ad6851c75b67427f96fbf4d0a10dc05bd44fa03dc6d0988723c767",
+      "elapsed_us": 5,
+      "error": null,
+      "oracle": null
+    },
+    "gaps": {
+      "capacities": [
+        {
+          "capacity": 0,
+          "known_origin_bytes": 72,
+          "origin_bytes": 72,
+          "origin_requests": 6,
+          "unknown_origin_responses": 0
+        },
+        {
+          "capacity": 1,
+          "known_origin_bytes": 72,
+          "origin_bytes": 72,
+          "origin_requests": 6,
+          "unknown_origin_responses": 0
+        },
+        {
+          "capacity": 2,
+          "known_origin_bytes": 24,
+          "origin_bytes": 24,
+          "origin_requests": 2,
+          "unknown_origin_responses": 0
+        }
+      ],
+      "digest": "7e95863a41f28b1e5f3013edeaa24360e84fb75aad9653836dc6ffb9955821db",
+      "elapsed_us": 13,
+      "error": null,
+      "oracle": null
+    },
+    "large-time": {
+      "capacities": [
+        {
+          "capacity": 0,
+          "known_origin_bytes": 72,
+          "origin_bytes": 72,
+          "origin_requests": 6,
+          "unknown_origin_responses": 0
+        },
+        {
+          "capacity": 1,
+          "known_origin_bytes": 72,
+          "origin_bytes": 72,
+          "origin_requests": 6,
+          "unknown_origin_responses": 0
+        },
+        {
+          "capacity": 2,
+          "known_origin_bytes": 24,
+          "origin_bytes": 24,
+          "origin_requests": 2,
+          "unknown_origin_responses": 0
+        }
+      ],
+      "digest": "7e95863a41f28b1e5f3013edeaa24360e84fb75aad9653836dc6ffb9955821db",
+      "elapsed_us": 4,
+      "error": null,
+      "oracle": null
+    },
+    "legacy": {
+      "capacities": [
+        {
+          "capacity": 0,
+          "known_origin_bytes": 72,
+          "origin_bytes": 72,
+          "origin_requests": 6,
+          "unknown_origin_responses": 0
+        },
+        {
+          "capacity": 1,
+          "known_origin_bytes": 72,
+          "origin_bytes": 72,
+          "origin_requests": 6,
+          "unknown_origin_responses": 0
+        },
+        {
+          "capacity": 2,
+          "known_origin_bytes": 24,
+          "origin_bytes": 24,
+          "origin_requests": 2,
+          "unknown_origin_responses": 0
+        }
+      ],
+      "digest": "7e95863a41f28b1e5f3013edeaa24360e84fb75aad9653836dc6ffb9955821db",
+      "elapsed_us": 27,
+      "error": null,
+      "oracle": null
+    },
+    "missing-time": {
+      "capacities": [
+        {
+          "capacity": 0,
+          "known_origin_bytes": 72,
+          "origin_bytes": 72,
+          "origin_requests": 6,
+          "unknown_origin_responses": 0
+        },
+        {
+          "capacity": 1,
+          "known_origin_bytes": 72,
+          "origin_bytes": 72,
+          "origin_requests": 6,
+          "unknown_origin_responses": 0
+        },
+        {
+          "capacity": 2,
+          "known_origin_bytes": 24,
+          "origin_bytes": 24,
+          "origin_requests": 2,
+          "unknown_origin_responses": 0
+        }
+      ],
+      "digest": "7e95863a41f28b1e5f3013edeaa24360e84fb75aad9653836dc6ffb9955821db",
+      "elapsed_us": 4,
+      "error": null,
+      "oracle": null
+    },
+    "non-sliding": {
+      "capacities": [
+        {
+          "capacity": 0,
+          "known_origin_bytes": 28,
+          "origin_bytes": 28,
+          "origin_requests": 5,
+          "unknown_origin_responses": 0
+        },
+        {
+          "capacity": 1,
+          "known_origin_bytes": 0,
+          "origin_bytes": 0,
+          "origin_requests": 1,
+          "unknown_origin_responses": 0
+        },
+        {
+          "capacity": 2,
+          "known_origin_bytes": 0,
+          "origin_bytes": 0,
+          "origin_requests": 1,
+          "unknown_origin_responses": 0
+        }
+      ],
+      "digest": "72022667158cba055204730085f4ae48a811415cc17a020d5b97d346ec151d2e",
+      "elapsed_us": 4,
+      "error": null,
+      "oracle": null
+    },
+    "null-ttl": {
+      "capacities": [
+        {
+          "capacity": 0,
+          "known_origin_bytes": 72,
+          "origin_bytes": 72,
+          "origin_requests": 6,
+          "unknown_origin_responses": 0
+        },
+        {
+          "capacity": 1,
+          "known_origin_bytes": 72,
+          "origin_bytes": 72,
+          "origin_requests": 6,
+          "unknown_origin_responses": 0
+        },
+        {
+          "capacity": 2,
+          "known_origin_bytes": 24,
+          "origin_bytes": 24,
+          "origin_requests": 2,
+          "unknown_origin_responses": 0
+        }
+      ],
+      "digest": "7e95863a41f28b1e5f3013edeaa24360e84fb75aad9653836dc6ffb9955821db",
+      "elapsed_us": 4,
+      "error": null,
+      "oracle": null
+    },
+    "ordered-load": {
+      "capacities": [
+        {
+          "capacity": 0,
+          "discarded_cached_entries": 0,
+          "known_origin_bytes": 299935,
+          "origin_bytes": 299935,
+          "origin_requests": 20000,
+          "unknown_origin_responses": 0
+        },
+        {
+          "capacity": 4,
+          "discarded_cached_entries": 6,
+          "known_origin_bytes": 299935,
+          "origin_bytes": 299935,
+          "origin_requests": 20000,
+          "unknown_origin_responses": 0
+        },
+        {
+          "capacity": 64,
+          "discarded_cached_entries": 90,
+          "known_origin_bytes": 299935,
+          "origin_bytes": 299935,
+          "origin_requests": 20000,
+          "unknown_origin_responses": 0
+        }
+      ],
+      "digest": "9e033d6b15fd09b00dac4ef0fab6c06b24da7aa681e29d4156497c1790f604b3",
+      "elapsed_us": 6904,
+      "error": null,
+      "oracle": null
+    },
+    "same-second": {
+      "capacities": [
+        {
+          "capacity": 0,
+          "known_origin_bytes": 72,
+          "origin_bytes": 72,
+          "origin_requests": 6,
+          "unknown_origin_responses": 0
+        },
+        {
+          "capacity": 1,
+          "known_origin_bytes": 12,
+          "origin_bytes": 12,
+          "origin_requests": 1,
+          "unknown_origin_responses": 0
+        },
+        {
+          "capacity": 2,
+          "known_origin_bytes": 12,
+          "origin_bytes": 12,
+          "origin_requests": 1,
+          "unknown_origin_responses": 0
+        }
+      ],
+      "digest": "d304e05c8d6b5f3601181198bf97553305380e343d6d10fddff653826c520d8a",
+      "elapsed_us": 6,
+      "error": null,
+      "oracle": null
+    },
+    "unknown-size": {
+      "capacities": [
+        {
+          "capacity": 0,
+          "known_origin_bytes": 22,
+          "origin_bytes": null,
+          "origin_requests": 5,
+          "unknown_origin_responses": 2
+        },
+        {
+          "capacity": 1,
+          "known_origin_bytes": 22,
+          "origin_bytes": 22,
+          "origin_requests": 3,
+          "unknown_origin_responses": 0
+        },
+        {
+          "capacity": 2,
+          "known_origin_bytes": 12,
+          "origin_bytes": 12,
+          "origin_requests": 2,
+          "unknown_origin_responses": 0
+        }
+      ],
+      "digest": "a8b1d65ce9edc2d08c0d253ec071ddc0b8710b48788c1a73929a415ee8fa99ae",
+      "elapsed_us": 5,
+      "error": null,
+      "oracle": null
+    },
+    "zero-ttl": {
+      "capacities": [
+        {
+          "capacity": 0,
+          "known_origin_bytes": 72,
+          "origin_bytes": 72,
+          "origin_requests": 6,
+          "unknown_origin_responses": 0
+        },
+        {
+          "capacity": 1,
+          "known_origin_bytes": 72,
+          "origin_bytes": 72,
+          "origin_requests": 6,
+          "unknown_origin_responses": 0
+        },
+        {
+          "capacity": 2,
+          "known_origin_bytes": 24,
+          "origin_bytes": 24,
+          "origin_requests": 2,
+          "unknown_origin_responses": 0
+        }
+      ],
+      "digest": "7e95863a41f28b1e5f3013edeaa24360e84fb75aad9653836dc6ffb9955821db",
+      "elapsed_us": 7,
+      "error": null,
+      "oracle": null
+    }
+  },
+  "suite": "timed-cache-replay",
+  "version": 1
+}
