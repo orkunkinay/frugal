@@ -303,7 +303,7 @@
     "lazy-rsi-verification": {
       "conditions": "Routine planning, summary and quick audit avoid the verifier. Deep review and recording still load their pinned criteria. Source bytes and local timings are resource proxies.",
       "evidence": "rsi/evidence/lazy-rsi-verification.json",
-      "lesson": "The routine entry point fell from 49,347 to 21,591 bytes. Five command results matched and verification loaded only for a deep audit.",
+      "lesson": "The routine entry point fell from 49,347 to 21,591 bytes. Five command results matched and verification loaded only for a deep audit. Moving SQLite and temporary replacement imports to writes also let plan and summary run without SQLite.",
       "status": "validated",
       "tags": [
         "overhead",

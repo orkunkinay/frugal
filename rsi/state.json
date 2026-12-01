@@ -161,6 +161,24 @@
       "status": "accepted",
       "suite": "route-change-bounds"
     },
+    "bounded-audit-ancestry-reuse": {
+      "estimate": {
+        "confidence": ".87",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".86",
+        "impact_usd": 31,
+        "implementation_usd": 8,
+        "information_usd": 10,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 30,
+        "tokens": 3400
+      },
+      "hypothesis": "Reuse a small read-only Git parent graph across a deep audit. Prove only known positive ancestry and use native checks for absent, shallow or unrelated objects. Preserve all decision results and measure subprocess effort.",
+      "status": "queued",
+      "suite": null
+    },
     "bounded-history-archival": {
       "baseline_commit": "7865adbc5283e96b5763f0a22e1541bbd34295a1",
       "estimate": {
@@ -621,6 +639,7 @@
       "suite": "javascript-iteration"
     },
     "lazy-rsi-write-backends": {
+      "baseline_commit": "d46efade308f444bddb73d1248db3635907a2130",
       "estimate": {
         "confidence": ".91",
         "effort_usd": 1,
@@ -634,9 +653,13 @@
         "seconds": 24,
         "tokens": 2400
       },
+      "evidence": "rsi/evidence/lazy-rsi-write-backends.json",
+      "evidence_sha256": "8b9a544bdd3cdfdb9569e589b055b237f67f268d673bb3213301bbd5a97ed535",
+      "experiment_elapsed_ms": "769",
       "hypothesis": "Keep SQLite and checkpoint-replacement libraries out of read-only RSI commands. Validate exact output and error handling, and test whether read-only commands can run without SQLite.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "02c4419bcfda5ac9c066d6eb437d4eadce1f231d",
+      "status": "accepted",
+      "suite": "lazy-rsi-write-backends"
     },
     "long-lived-index": {
       "estimate": {
