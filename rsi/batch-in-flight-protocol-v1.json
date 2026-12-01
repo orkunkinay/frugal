@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "suites": {
+    "batch-in-flight-counts": {
+      "scenarios": ["single", "backlog", "mixed", "budget-skip", "expired", "restart", "refund", "parallel", "duplicate", "rollback"],
+      "queries": {"single": 1, "backlog": 1, "mixed": 3, "budget-skip": 0, "expired": 0,
+                  "restart": 1, "refund": 2, "parallel": 8, "duplicate": 1, "rollback": 1},
+      "quality": "Keep all existing batch decisions, persisted in-flight counts, resources and exceptions. Run at most one count per eligible operation and action in a batch, increment only for committed candidates within its transaction, and reread after settlement, across transactions and when opening a ledger. Never use a stale count to admit work."
+    }
+  }
+}
