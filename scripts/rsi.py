@@ -145,6 +145,39 @@ def retrieve(knowledge, tags, limit, *, statuses=()):
     return [dict(id=name, **item) for _, name, item in sorted(matches)[:limit]]
 
 
+PROVIDER_TOPICS = {
+    "vercel": ("vercel",), "cloudflare": ("cloudflare",), "supabase": ("database", "supabase"),
+    "postgres": ("database",), "hosted-cache": ("caching",), "object-storage": ("storage", "bandwidth"),
+    "background-jobs": ("reliability",), "ai-api": ("ai",),
+}
+FINDING_TOPICS = {
+    "loop-query": ("analysis", "database"), "wildcard-select": ("database", "bandwidth"),
+    "network-timer": ("traffic", "overhead"), "dynamic-page": ("caching", "architecture"),
+    "cache-bypass": ("caching", "freshness"), "unbounded-loop": ("reliability", "overhead"),
+    "provider-call": ("ai",), "image-transform": ("caching", "bandwidth"),
+}
+
+
+def retrieve_from_scan(knowledge, report, tags, limit, *, statuses=()):
+    versioned(report)
+    scope = report.get("scope")
+    if scope not in {"repository", "changed-files", "static-imports"}:
+        raise ValueError("guided retrieval requires a scan or trace report")
+    providers = report.get("services" if scope == "static-imports" else "providers")
+    findings = report.get("findings")
+    if not isinstance(providers, (dict, list)) or not isinstance(findings, list):
+        raise ValueError("expected provider and finding evidence")
+    topics = set(tags)
+    for provider in providers:
+        if isinstance(provider, str):
+            topics.update(PROVIDER_TOPICS.get(provider, ()))
+    for finding in findings[:8]:
+        rule = finding.get("rule") if isinstance(finding, dict) else None
+        if isinstance(rule, str):
+            topics.update(FINDING_TOPICS.get(rule, ()))
+    return dict(tags=sorted(topics), lessons=retrieve(knowledge, topics, limit, statuses=statuses))
+
+
 def net_value(document):
     versioned(document)
     currency = currency_code(document["currency"])
@@ -188,6 +221,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 SUITES = {
+    "guided-memory": ("rsi/guided-memory-protocol-v1.json", "benchmarks/rsi_guided_memory.py"),
     "weekday-validation": ("rsi/weekday-forecast-protocol-v1.json", "benchmarks/rsi_weekday_forecast.py"),
     "paired-scenario-frontier": ("rsi/paired-frontier-protocol-v1.json", "benchmarks/rsi_paired_frontier.py"),
     "interval-frontier": ("rsi/interval-frontier-protocol-v1.json", "benchmarks/rsi_interval_frontier.py"),
@@ -451,7 +485,8 @@ def verdict(state, evidence, entry=None):
         elif suite == "paired-scenario-frontier":
             passed = all(row["observed"] == reference[key]["expected"]
                          and row["without_pairing"] == reference[key]["without_pairing"] for key, row in rows.items())
-        elif suite in {"interval-frontier", "checkpoint-lifecycle", "bounded-archive", "supabase-egress-split", "cloudflare-offline-import",
+        elif suite in {"guided-memory", "interval-frontier", "checkpoint-lifecycle", "bounded-archive",
+                       "supabase-egress-split", "cloudflare-offline-import",
                        "route-meter-trace", "additive-windows", "concurrent-recording", "evidence-log-audit"}:
             passed = all(row["observed"] == reference[key]["expected"] for key, row in rows.items())
         elif suite == "stale-meter-observation":
@@ -768,7 +803,8 @@ def main():
     schedule.add_argument("--limit", type=int, default=3)
     commands.add_parser("summary", help="summarize recorded outcomes and experiment durations")
     memory = commands.add_parser("retrieve")
-    memory.add_argument("tags", nargs="+")
+    memory.add_argument("tags", nargs="*")
+    memory.add_argument("--from-scan", type=Path, help="choose topics from a saved scan or trace")
     memory.add_argument("--limit", type=int, default=3)
     memory.add_argument("--status", action="append", choices=LESSON_STATUSES, default=[],
                         help="include lessons of this status; repeat to combine statuses")
@@ -789,7 +825,13 @@ def main():
         elif args.command == "summary":
             result = summary(load_state(args.state))
         elif args.command == "retrieve":
-            result = retrieve(load(ROOT / "rsi/knowledge.json"), args.tags, args.limit, statuses=args.status)
+            if not args.tags and args.from_scan is None:
+                raise ValueError("supply lesson tags or a scan report")
+            knowledge = load(ROOT / "rsi/knowledge.json")
+            if args.from_scan is not None:
+                result = retrieve_from_scan(knowledge, load(args.from_scan), args.tags, args.limit, statuses=args.status)
+            else:
+                result = retrieve(knowledge, args.tags, args.limit, statuses=args.status)
         elif args.command == "record":
             result = record(args.state, args.id, args.report)
         elif args.command == "audit":
