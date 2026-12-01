@@ -1,0 +1,90 @@
+{
+  "candidate_base": "861084e51901e33b3eef5172dbc2aae9423d6d05",
+  "candidate_dirty": false,
+  "elapsed_ms": 22,
+  "passed": true,
+  "protocol_anchor": "c754630751209ac8e658efcea0c77aefb11a092e",
+  "protocol_digest": "836ff5f44a61f0afd919c9f3f216d0b0095830e42b2105172b3edb27e488e47f",
+  "rows": {
+    "conditional-crawlers": {
+      "bytes": 530,
+      "digest": "7bbd936192a0e32dc5a199d59b71e2173bee531ec130d32787891b0d91efc31e",
+      "expected": [
+        "origin-reuse"
+      ],
+      "ids": [
+        "origin-reuse"
+      ],
+      "limit": 1,
+      "outcomes": [
+        "conditional"
+      ],
+      "statuses": [
+        "conditional"
+      ]
+    },
+    "default-selection": {
+      "bytes": 516,
+      "digest": "83c7ddccceb576e2f59f20c816ddb4b5f83631783add2b49df15788323bae950",
+      "expected": null,
+      "ids": [
+        "changed-file-scan"
+      ],
+      "limit": 1,
+      "outcomes": [
+        "validated"
+      ],
+      "statuses": []
+    },
+    "failed-forecasts": {
+      "bytes": 980,
+      "digest": "3f7d8d1a5dd444977df9eddc899617dd67499b4c45f939da4f74ab2552e31558",
+      "expected": [
+        "regime-confirmation",
+        "short-forecast-window"
+      ],
+      "ids": [
+        "regime-confirmation",
+        "short-forecast-window"
+      ],
+      "limit": 2,
+      "outcomes": [
+        "rejected",
+        "rejected"
+      ],
+      "statuses": [
+        "rejected"
+      ]
+    },
+    "failed-retries": {
+      "bytes": 647,
+      "digest": "9e766084a711ea7ecc207f7515d11044502b52e0bfa327af583f2a02e1df8007",
+      "expected": [
+        "probe-before-every-admission"
+      ],
+      "ids": [
+        "probe-before-every-admission"
+      ],
+      "limit": 1,
+      "outcomes": [
+        "rejected"
+      ],
+      "statuses": [
+        "rejected"
+      ]
+    },
+    "no-matching-failure": {
+      "bytes": 2,
+      "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "expected": [],
+      "ids": [],
+      "limit": 2,
+      "outcomes": [],
+      "statuses": [
+        "rejected"
+      ]
+    }
+  },
+  "suite": "memory-outcomes",
+  "version": 1
+}

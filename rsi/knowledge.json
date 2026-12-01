@@ -268,6 +268,17 @@
         "traffic"
       ]
     },
+    "retrieve-lessons-by-evidence-outcome": {
+      "conditions": "Use a status filter when looking specifically for failed or conditional approaches. No filter preserves the original overlap ranking.",
+      "evidence": "rsi/evidence/memory-outcomes.json",
+      "lesson": "The bounded search surfaced the failed SQLite probe and both forecast failures instead of filling the output with broader successes. A topic without a matching failure returned an empty list.",
+      "status": "validated",
+      "tags": [
+        "analysis",
+        "context",
+        "benchmark"
+      ]
+    },
     "reuse-constant-comparison-baseline": {
       "conditions": "Reuse applies when the baseline scenario changes are all empty. Scope, output and demand errors must match. Use quote count as the stable comparison; local timing varies.",
       "evidence": "rsi/evidence/sweep-effort.json",

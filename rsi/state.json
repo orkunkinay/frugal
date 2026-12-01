@@ -206,6 +206,7 @@
       "suite": "event-forecast"
     },
     "filter-rsi-lessons-by-outcome": {
+      "baseline_commit": "10733264757a6fdf5435ac7b52810968783e76c5",
       "estimate": {
         "confidence": ".82",
         "effort_usd": 1,
@@ -219,9 +220,13 @@
         "seconds": 10,
         "tokens": 1100
       },
+      "evidence": "rsi/evidence/memory-outcomes.json",
+      "evidence_sha256": "9dddec4f03ad1997cb868002584837242a5e9a4ac4d66f4f4079b26cccf87fd3",
+      "experiment_elapsed_ms": "22",
       "hypothesis": "Retrieve failed or conditional lessons explicitly when relevant, so broad topic overlap cannot use the available context before the negative evidence is shown.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "c754630751209ac8e658efcea0c77aefb11a092e",
+      "status": "accepted",
+      "suite": "memory-outcomes"
     },
     "focus-scan": {
       "estimate": {
@@ -622,6 +627,24 @@
       "protocol_anchor": "7037d616319a90094ae1900e0d20644af2490ccf",
       "status": "rejected",
       "suite": "sqlite-replay-fast-path"
+    },
+    "stale-meter-observation-context": {
+      "estimate": {
+        "confidence": ".87",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".88",
+        "impact_usd": 19,
+        "implementation_usd": 4,
+        "information_usd": 7,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 14,
+        "tokens": 1400
+      },
+      "hypothesis": "Report a reliable last-known observation for a stale forecast meter without treating it as current usage, money, or available budget.",
+      "status": "queued",
+      "suite": null
     },
     "version-check-budget": {
       "baseline_commit": "42d6abf8e7445dcf769c4f98049fa79c959f39ed",
