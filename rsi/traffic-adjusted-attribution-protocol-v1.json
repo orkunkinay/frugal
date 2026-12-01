@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "suites": {
+    "traffic-adjusted-attribution": {
+      "scenarios": [
+        "ordinary", "scaled-only", "gross-up-intensity-down", "omitted", "exact-rank",
+        "uncertain", "zero", "missing", "wrong-window", "wrong-filter", "invalid-count",
+        "rounding-boundary", "incomparable"
+      ],
+      "expected": {
+        "ordinary": null,
+        "scaled-only": {"status": "comparable", "direction": "unchanged", "route": ["0", "0"], "total": ["0", "0"]},
+        "gross-up-intensity-down": {"status": "comparable", "direction": "decreased", "route": ["-50", "-50"], "total": ["0", "0"]},
+        "omitted": {"status": "comparable", "direction": "decreased", "route": ["-600", "-400"], "total": ["0", "0"]},
+        "exact-rank": {"status": "comparable", "direction": "decreased", "route": ["-500", "-350"], "total": null},
+        "uncertain": {"status": "comparable", "direction": "unknown", "route": ["-200", "100"], "total": ["0", "0"]},
+        "zero": {"status": "unknown", "blockers": ["baseline-zero-requests"]},
+        "missing": {"status": "unknown", "blockers": ["candidate-missing-requests"]},
+        "wrong-window": {"status": "unknown", "blockers": ["candidate-request-scope-mismatch"]},
+        "wrong-filter": {"status": "unknown", "blockers": ["baseline-request-scope-mismatch"]},
+        "invalid-count": {"error": "reference request counts must be whole numbers"},
+        "rounding-boundary": {"status": "comparable", "direction": "decreased", "route": ["-0.000000000000000001", "0"], "total": ["-0.000000000000000001", "0"]},
+        "incomparable": null
+      },
+      "quality": "Preserve all gross usage reports. An opt-in comparison must use positive, independent request counts for the same account, project, environment, filters and exact windows as the resource observations. Carry through omitted-route bounds and round outward so that a true value cannot disappear from an interval. Determine sign from the exact comparison. Keep rate comparisons separate from billing and causation."
+    }
+  }
+}
