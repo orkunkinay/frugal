@@ -17,7 +17,7 @@ Frugal independently queried **Vercel production Observability from 2026-11-24 0
 
 Vercel labeled 584,102 requests `MISS`, about 95.4% of total CDN requests. The earlier analysis recorded GPTBot, GoogleOther, and ClaudeBot as dominant named crawler traffic. The independent query above verifies route concentration and cache misses. Crawler classification comes from the earlier analysis in the application checkout (`docs/cost/ROOT_CAUSE.md`).
 
-The baseline at `54e70795` contains `await searchParams` in the three Next.js pages. Frugal flagged all three (`area/[slug]` line 30, `category/[slug]` line 37, `whats-on/[when]` line 59), consistent with the earlier investigation's production `private, no-store` evidence. Linked, crawlable facet combinations expanded the expensive URL set. The current inspected revision `f10d5f1c` no longer produced those signals on the canonical listing pages. Source inspection can narrow the investigation. Live metrics establish where the meter moved. Supabase egress was unavailable to this study, so its contribution remains unquantified.
+The baseline at `54e70795` contains `await searchParams` in the three Next.js pages. Frugal flagged all three (`area/[slug]` line 30, `category/[slug]` line 37, `whats-on/[when]` line 59), consistent with the earlier investigation's production `private, no-store` evidence. Linked, crawlable facet combinations expanded the expensive URL set. At `f10d5f1c`, the three canonical listing pages had no such warning and all three filtered `/r/` variants still had one. All nine traces could reach a Postgres dependency. The trace identifies possible work. The replay and production measurements establish when and how often work happens. Supabase egress remains unquantified. [Archived source trace](../rsi/evidence/ambleout-route-graph.json)
 
 ## Options and modeled consequences
 
@@ -46,6 +46,8 @@ The original application benchmark built both variants and ran the traffic local
 The robots-respecting flow made 1,500 requests on baseline and 1,209 on the current implementation. Fewer reachable links are part of that result. A separate regression check required equal request counts before judging changes to origin bytes. The other three flows met that requirement and passed. The robots-respecting flow was reported as an unmatched workload. The replay models origin behavior using locally measured responses. Full CDN, database, regeneration and billing overhead remain unmeasured. [Matched replay evidence](../rsi/evidence/ambleout-demand.json)
 
 Reproduce the gate with `python3 benchmarks/run.py`. With the Ambleout checkout and its local database available, the original application benchmark can produce a fresh replay via `npm run cost:bench`, as described in its `docs/cost/BENCHMARKS.md`. For a rollout, compare the same routes and equivalent observation windows, confirm crawler and human responses, and track errors, freshness, regeneration, database egress and full invoice totals. Consider a bounded worker-side refresh reservation only after measuring refresh work. Place cache and authorized edge controls before metered origin when possible. No guard, billing change, or deployment was applied to Ambleout.
+
+To reproduce the source check from a local Ambleout checkout with both commits, run `python3 benchmarks/rsi_ambleout_source.py --application /path/to/ambleout --anchor 0457701`. The runner copies supported source from the two commits into temporary directories and publishes only counts and route signals.
 
 
 ## What the improvement loop carries forward

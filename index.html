@@ -194,6 +194,7 @@
           <p class="replay-foot">The replay used real local page responses and a simulated delivery network. Post-change production bills, performance and reliability were not measured here.</p>
         </div>
         <details class="disclosure case-disclosure"><summary>See the live totals and a monthly projection</summary>
+          <p>Frugal checked both versions of the code. The original three listing pages could rebuild on each visit. After the change, only their custom-filter versions showed the same signs of rebuilding on demand. Both versions could still reach the database. The local replay shows how often the server actually ran.</p>
           <p>The separate 24–30 November query recorded 19.56 GB of outbound data, 586,959 server runs and 611,997 delivery requests. These figures describe the investigation window, which differs from the provider’s reported allowance incident. The saved records confirm the server runs for that window. The amount billed for sending data from the main server and from the database remains unknown.</p>
           <p>In a separate model of 600,000 monthly listing requests, rebuilding every page would transfer 19.50 GB. Preparing common pages in advance would transfer about 2.05 GB if 10% of visits still required fresh work and there were 3,000 scheduled rebuilds. Those assumptions still need production verification. <a href="https://github.com/orkunkinay/frugal/blob/main/benchmarks/fixtures/ambleout/workload.json">Inspect the projection inputs</a>.</p>
         </details>

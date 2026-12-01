@@ -142,6 +142,8 @@ Measured policies and meter-only forecasts now use their supplied counters witho
 
 Four Python fixtures extended the trace to explicit relative imports. The worker reached Postgres and Supabase, while a package import reached an AI SDK. A local module sharing a provider name and an import outside the scan root produced no provider links. The scan read the same files as before. [Evidence](../rsi/evidence/python-relative-imports.json)
 
+The Ambleout source check then compared 534 historical files and 551 updated files from two local archives. Dynamic-rendering signals went from three canonical routes to zero and remained present on all three filtered routes. Every trace could still reach Postgres. The static graphs identify where to measure. The archived traffic replay estimates request-time work separately. [Archived route evidence](../rsi/evidence/ambleout-route-graph.json)
+
 ## Resume
 
 ```sh
@@ -195,6 +197,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Check route traces against the two archived Ambleout revisions and see whether static signals distinguish the serving changes.
+1. Test whether a pacing hint can reduce repeated attempts at deferred optional jobs without changing admission or disrupting essential work.
 2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
 3. Revisit a persistent repository index only when measured repeated audits justify its cost.
