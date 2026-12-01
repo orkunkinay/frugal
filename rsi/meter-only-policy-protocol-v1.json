@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "suites": {
+    "meter-only-policy": {
+      "scenarios": ["usage-pass", "usage-regression", "unit-mismatch", "malformed-meter", "unknown-plan", "catalogue-unavailable", "cost-only", "cost-unavailable", "cost-denominator", "mixed-policy", "override"],
+      "reference": {"unknown-plan": "usage-pass", "catalogue-unavailable": "usage-pass"},
+      "effort": {
+        "usage-pass": [0, 0],
+        "usage-regression": [0, 0],
+        "unit-mismatch": [0, 0],
+        "malformed-meter": [0, 0],
+        "unknown-plan": [0, 0],
+        "catalogue-unavailable": [0, 0],
+        "cost-only": [1, 8],
+        "cost-unavailable": [1, 0],
+        "cost-denominator": [1, 8],
+        "mixed-policy": [1, 8],
+        "override": [2, 8]
+      },
+      "quality": "Preserve exact check output and codes from healthy priced inputs, including regressions and unknown units. Match the ordinary usage case when catalogue or plan is unavailable. Preserve checks on account references, cost rules, cost denominators and explicitly requested pricing validation. Effort records catalogue reads followed by quote calls."
+    }
+  }
+}
