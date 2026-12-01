@@ -162,6 +162,7 @@
       "suite": "route-change-bounds"
     },
     "bounded-audit-ancestry-reuse": {
+      "baseline_commit": "44fb12d31c05c2ba0c5bc0464f85130f4f2b3a72",
       "estimate": {
         "confidence": ".87",
         "effort_usd": 1,
@@ -175,9 +176,13 @@
         "seconds": 30,
         "tokens": 3400
       },
+      "evidence": "rsi/evidence/bounded-audit-ancestry.json",
+      "evidence_sha256": "11fae339c6cba186cdaf508d80c56a18261a3d68a546d7d41d7bef0530d8968b",
+      "experiment_elapsed_ms": "7647",
       "hypothesis": "Reuse a small read-only Git parent graph across a deep audit. Prove only known positive ancestry and use native checks for absent, shallow or unrelated objects. Preserve all decision results and measure subprocess effort.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "8be70c97963fe9cc583e63066a1361e4e8529b65",
+      "status": "accepted",
+      "suite": "bounded-audit-ancestry"
     },
     "bounded-history-archival": {
       "baseline_commit": "7865adbc5283e96b5763f0a22e1541bbd34295a1",

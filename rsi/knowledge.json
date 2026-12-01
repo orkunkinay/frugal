@@ -83,6 +83,18 @@
         "context"
       ]
     },
+    "bounded-git-ancestry-audit": {
+      "conditions": "Only positive paths from the bounded Git history replace calls. Missing objects and incomplete proof use native validation. Single-record verification and quick audits do not build the graph.",
+      "evidence": "rsi/evidence/bounded-audit-ancestry.json",
+      "lesson": "A 61-decision audit needed 62 Git subprocesses instead of 242. Rehashed tree, missing and reversed candidates still failed, including when native fallback was needed.",
+      "status": "validated",
+      "tags": [
+        "git",
+        "evidence",
+        "overhead",
+        "analysis"
+      ]
+    },
     "bounded-ranked-route-changes": {
       "conditions": "Keep numeric route aliases stable across equal-duration disjoint windows and match project, account, environment and filters. Bounds are marginal and share the unattributed remainder. Traffic and causation require independent evidence. A verified exact descending ranking can further bound absent routes by the lowest returned value.",
       "evidence": "rsi/evidence/route-change-bounds.json",
