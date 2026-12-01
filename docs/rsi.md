@@ -194,6 +194,8 @@ The opt-in estimate reduced ordinary error from 180 MB to zero on the stable wee
 
 `retrieve --from-scan` uses saved provider and rule codes to select bounded lessons. Seven cases surfaced provider-specific findings or past failures without reopening source files. Unknown signals produced no suggestions. Manual tags and outcome filters still apply. [Evidence](../rsi/evidence/guided-memory.json)
 
+For grouped route traces, Frugal looks up one shared lesson set. The four-route fixture used one lookup instead of four and returned 378 bytes instead of 1,506. Mixed-provider and mixed-schedule inputs retained every expected lesson. The single-route report was identical and invalid batches made zero lookups. The byte counts measure serialized output from the fixture. [Evidence](../rsi/evidence/batch-trace-guidance.json)
+
 ## Comparable measured windows
 
 A 12-hour run previously looked cheaper than a 24-hour baseline. The optional measured window gate rejected the comparison and retained the absolute cap result. It accepts equal spans in duration mode and requires the same UTC endpoints in exact mode. Missing windows stay unknown and demand matching still applies. [Evidence](../rsi/evidence/measured-window-match.json)
@@ -398,6 +400,7 @@ python3 benchmarks/rsi_plan_precision.py --anchor 7cb13e4
 python3 benchmarks/rsi_ambleout_attribution.py --anchor ff03f69
 python3 benchmarks/rsi_policy_precision.py --anchor 687ad96
 python3 benchmarks/rsi_batch_trace.py --anchor 5792b94
+python3 benchmarks/rsi_batch_guidance.py --anchor d8925d5
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.

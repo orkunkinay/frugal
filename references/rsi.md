@@ -12,4 +12,6 @@ For a financial comparison, `python3 <skill-dir>/scripts/rsi.py value comparison
 
 With an existing scan or trace JSON file, use `retrieve --from-scan report.json --limit 3`. This selects topics from recognized provider and rule codes and reads only the saved report and memory. Add manual tags when the project context calls for them.
 
+A trace covering multiple routes supplies one combined set of topics and one shared lesson limit. Use individual trace reports when each route needs a separate investigation.
+
 Structured cron and static schedule entries select scheduling topics even when the target is unresolved. SDK signals provide a separate clue. A narrow scheduled route trace prioritizes the matching lesson. For a whole-repository report, add `scheduling` to focus on jobs when other signals are present. Results include evidence links and exclude source literals.
