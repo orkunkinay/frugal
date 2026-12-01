@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "suites": {
+    "cloudflare-offline-import": {
+      "scenarios": ["summary", "sampled-decimal", "explicit-zero", "empty", "billing-unknown", "grouped", "multiple-accounts", "partial-errors", "wrong-window"],
+      "quality": "Normalize one ungrouped Workers Analytics summary as estimates, retain genuine zero and unknown, and do not promote request estimates or CPU quantiles to billed usage. Decline ambiguous inputs without outputting account IDs, scope filters or provider error details."
+    }
+  }
+}
