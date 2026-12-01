@@ -363,29 +363,6 @@
       "status": "accepted",
       "suite": "cloudflare-offline-import"
     },
-    "comparable-measurement-window": {
-      "baseline_commit": "da71fc2d0624f8e91aaddf3a7075268e52e2a984",
-      "estimate": {
-        "confidence": ".9",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".89",
-        "impact_usd": 32,
-        "implementation_usd": 6,
-        "information_usd": 8,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 25,
-        "tokens": 2450
-      },
-      "evidence": "rsi/evidence/measured-window-match.json",
-      "evidence_sha256": "ac932da3235e1a37fc242505711c78cad0d7ad1fcd8dedc43000a2245c33efd5",
-      "experiment_elapsed_ms": "12",
-      "hypothesis": "Gate measured regression comparisons on an explicit duration or exact time window so partial sampling periods cannot look like cheaper code.",
-      "protocol_anchor": "beef2e334445fe75c914be1411f585f30e51c086",
-      "status": "accepted",
-      "suite": "measured-window-match"
-    },
     "confirmed-regime-switch": {
       "estimate": {
         "confidence": ".55",
@@ -909,29 +886,6 @@
       "status": "accepted",
       "suite": "python-iteration-fanout"
     },
-    "relative-python-service-links": {
-      "baseline_commit": "7e957e5266261d7f538654fb2349cf87bbfebf8b",
-      "estimate": {
-        "confidence": ".8",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".88",
-        "impact_usd": 25,
-        "implementation_usd": 5,
-        "information_usd": 7,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 19,
-        "tokens": 1900
-      },
-      "evidence": "rsi/evidence/python-relative-imports.json",
-      "evidence_sha256": "b0704188c0ea1bda0d8c0bdcd60553ba48b63d9c0961316ea21469eb06a61cae",
-      "experiment_elapsed_ms": "31",
-      "hypothesis": "Resolve explicit Python relative imports for service traces without confusing third-party names, following files outside the scan root, or reading additional sources.",
-      "protocol_anchor": "3fbdd6f7eff8fa30870e24ca88487b216440c8e4",
-      "status": "accepted",
-      "suite": "python-relative-imports"
-    },
     "responsive-forecast": {
       "estimate": {
         "confidence": ".55",
@@ -1045,29 +999,6 @@
       "status": "accepted",
       "suite": "concurrent-revision"
     },
-    "route-meter-trace": {
-      "baseline_commit": "ec0c78b0e62687d6358b39f50971429a50652746",
-      "estimate": {
-        "confidence": ".68",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".86",
-        "impact_usd": 39,
-        "implementation_usd": 9,
-        "information_usd": 8,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 27,
-        "tokens": 2750
-      },
-      "evidence": "rsi/evidence/route-meter-trace.json",
-      "evidence_sha256": "92e346a47be6622ce1d79231455a00d42f2dfc118903d6b1487804e47f434201",
-      "experiment_elapsed_ms": "21",
-      "hypothesis": "Trace statically resolved imports from one entrypoint to potential service meters with bounded traversal, preserve provenance, and test paths against a small mixed-architecture fixture.",
-      "protocol_anchor": "8854949e02722a7f467a9a30d19a0bc47032e56d",
-      "status": "accepted",
-      "suite": "route-meter-trace"
-    },
     "route-schedule-memory": {
       "baseline_commit": "ca1e15be4d60009cf183a53a4fef9f9a87f8ca8f",
       "estimate": {
@@ -1137,29 +1068,6 @@
       "status": "accepted",
       "suite": "concurrent-recording"
     },
-    "shared-allowance-comparisons": {
-      "baseline_commit": "852ff454088cea8f9b74c04214032f75eff17bf0",
-      "estimate": {
-        "confidence": ".82",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".9",
-        "impact_usd": 44,
-        "implementation_usd": 7,
-        "information_usd": 9,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 25,
-        "tokens": 2550
-      },
-      "evidence": "rsi/evidence/shared-allowance.json",
-      "evidence_sha256": "10184e24479816ed3c1f8e57c4390939d9761ff37a7c1295a61051759ad25c62",
-      "experiment_elapsed_ms": "17",
-      "hypothesis": "Compare application variants in the same billing account context, with explicit unchanged background usage consuming shared allowances and separate workload demand checks.",
-      "protocol_anchor": "ac34783a0d0262a81f2e255246c433f3514215d6",
-      "status": "accepted",
-      "suite": "shared-allowance"
-    },
     "single-date-projected-gate": {
       "baseline_commit": "a0cf7fd4d14b6cf19f26d65cac93795319432c42",
       "estimate": {
@@ -1182,29 +1090,6 @@
       "protocol_anchor": "1a4a54a43385a042edb6e005a31af3b11bf288cf",
       "status": "accepted",
       "suite": "policy-clock"
-    },
-    "small-batch-scheduler": {
-      "baseline_commit": "99568a95326bc12f4a3c50f0e5cdffac618dc11e",
-      "estimate": {
-        "confidence": ".85",
-        "effort_usd": 2,
-        "experiment_usd": 0,
-        "generalisability": ".9",
-        "impact_usd": 29,
-        "implementation_usd": 4,
-        "information_usd": 8,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 8,
-        "tokens": 900
-      },
-      "evidence": "rsi/evidence/bounded-planning.json",
-      "evidence_sha256": "dc62a6c717584bc0038fa909deb695cf6beb923e7936815a57a3ec6fa5f31d7f",
-      "experiment_elapsed_ms": "18",
-      "hypothesis": "Search feasible combinations for short queues to improve estimated total value under both time and context caps while keeping a bounded fallback.",
-      "protocol_anchor": "9efc2c5ba5a9c995e33f1eab431fd22a81698c35",
-      "status": "accepted",
-      "suite": "bounded-planning"
     },
     "specific-schedule-memory-ranking": {
       "baseline_commit": "0828f772ae1b73337f0cfc84f908cfd142e65ca0",
