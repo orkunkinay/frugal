@@ -1,0 +1,212 @@
+{
+  "candidate_base": "700f0833e3c97c5e561ce395f5ba8b3bbc328906",
+  "candidate_dirty": false,
+  "elapsed_ms": 2616,
+  "passed": null,
+  "protocol_anchor": "700f0833e3c97c5e561ce395f5ba8b3bbc328906",
+  "protocol_digest": "aad171ca54cc47613481dbed3501d4fcf5d9ae3751c1edda1e3e422127a3e739",
+  "rows": {
+    "brief-scan": {
+      "artifact_sha256": null,
+      "code": 0,
+      "median_us": 131292.0,
+      "modules": [
+        "engine.comparison",
+        "engine.cost",
+        "engine.data",
+        "engine.discovery",
+        "engine.generate",
+        "engine.imports",
+        "engine.measurement",
+        "engine.model",
+        "engine.policy",
+        "engine.providers",
+        "engine.reconciliation",
+        "runtime.governor"
+      ],
+      "output_sha256": "d4fe3c66dbbfd9973d9922094f3689de1e3b4ce4db5d9d452fcd8ce97eedc4e9",
+      "samples_us": [
+        92696.8,
+        141389.3,
+        131292.0
+      ]
+    },
+    "check": {
+      "artifact_sha256": null,
+      "code": 0,
+      "median_us": 101366.0,
+      "modules": [
+        "engine.comparison",
+        "engine.cost",
+        "engine.data",
+        "engine.discovery",
+        "engine.generate",
+        "engine.imports",
+        "engine.measurement",
+        "engine.model",
+        "engine.policy",
+        "engine.providers",
+        "engine.reconciliation",
+        "runtime.governor"
+      ],
+      "output_sha256": "3b422235768f7c0ea8376f55add1882fc3e21710116d4af3bcec3f64c4c4cac1",
+      "samples_us": [
+        106376.2,
+        72091.7,
+        101366.0
+      ]
+    },
+    "estimate": {
+      "artifact_sha256": null,
+      "code": 0,
+      "median_us": 104945.5,
+      "modules": [
+        "engine.comparison",
+        "engine.cost",
+        "engine.data",
+        "engine.discovery",
+        "engine.generate",
+        "engine.imports",
+        "engine.measurement",
+        "engine.model",
+        "engine.policy",
+        "engine.providers",
+        "engine.reconciliation",
+        "runtime.governor"
+      ],
+      "output_sha256": "5663912c7de875d63795f5bc679faae083552dea0d000b270dbefedf6a4280dc",
+      "samples_us": [
+        178068.6,
+        104945.5,
+        102436.7
+      ]
+    },
+    "failed-scan": {
+      "artifact_sha256": null,
+      "code": 2,
+      "median_us": 114649.9,
+      "modules": [
+        "engine.comparison",
+        "engine.cost",
+        "engine.data",
+        "engine.discovery",
+        "engine.generate",
+        "engine.imports",
+        "engine.measurement",
+        "engine.model",
+        "engine.policy",
+        "engine.providers",
+        "engine.reconciliation",
+        "runtime.governor"
+      ],
+      "output_sha256": "0c39b945d5ff716b13a416eee236c8fa55f9dce29b8fa1fb3b44e01cc22fac47",
+      "samples_us": [
+        123036.1,
+        114649.9,
+        110902.6
+      ]
+    },
+    "forecast": {
+      "artifact_sha256": null,
+      "code": 0,
+      "median_us": 69090.1,
+      "modules": [
+        "engine.comparison",
+        "engine.cost",
+        "engine.data",
+        "engine.discovery",
+        "engine.generate",
+        "engine.imports",
+        "engine.measurement",
+        "engine.model",
+        "engine.policy",
+        "engine.providers",
+        "engine.reconciliation",
+        "runtime.governor"
+      ],
+      "output_sha256": "c692ca65522cd1a0b2c0ce116ef7578b8a40425f84f5da82f9bd5c53f03f2ef6",
+      "samples_us": [
+        120357.0,
+        65052.8,
+        69090.1
+      ]
+    },
+    "frontier": {
+      "artifact_sha256": null,
+      "code": 0,
+      "median_us": 68309.8,
+      "modules": [
+        "engine.comparison",
+        "engine.cost",
+        "engine.data",
+        "engine.discovery",
+        "engine.generate",
+        "engine.imports",
+        "engine.measurement",
+        "engine.model",
+        "engine.policy",
+        "engine.providers",
+        "engine.reconciliation",
+        "runtime.governor"
+      ],
+      "output_sha256": "50c2c18d458e42f40f8c1acdac17e733938afcd457f532e03f2957e1fd3386c4",
+      "samples_us": [
+        64998.1,
+        75633.8,
+        68309.8
+      ]
+    },
+    "guard": {
+      "artifact_sha256": "228b44cac4aa54008bb0fcd149fab7654f2382c9b4f20216417032d8a2e0214d",
+      "code": 0,
+      "median_us": 91652.8,
+      "modules": [
+        "engine.comparison",
+        "engine.cost",
+        "engine.data",
+        "engine.discovery",
+        "engine.generate",
+        "engine.imports",
+        "engine.measurement",
+        "engine.model",
+        "engine.policy",
+        "engine.providers",
+        "engine.reconciliation",
+        "runtime.governor"
+      ],
+      "output_sha256": "f80cec02778642c63fd810154fdc948ae3149eef30f534cdd045607a652a0776",
+      "samples_us": [
+        91652.8,
+        123522.9,
+        84228.5
+      ]
+    },
+    "help": {
+      "artifact_sha256": null,
+      "code": 0,
+      "median_us": 56577.3,
+      "modules": [
+        "engine.comparison",
+        "engine.cost",
+        "engine.data",
+        "engine.discovery",
+        "engine.generate",
+        "engine.imports",
+        "engine.measurement",
+        "engine.model",
+        "engine.policy",
+        "engine.providers",
+        "engine.reconciliation",
+        "runtime.governor"
+      ],
+      "output_sha256": "a94ea078585873c9875ca1d0a9db54c87c10faa51009af050c5558bde57b4e41",
+      "samples_us": [
+        307399.7,
+        55271.0,
+        56577.3
+      ]
+    }
+  },
+  "suite": "lean-cli-startup",
+  "version": 1
+}
