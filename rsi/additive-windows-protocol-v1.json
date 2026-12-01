@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "suites": {
+    "additive-windows": {
+      "scenarios": ["shuffled-complete", "exact-only", "gap", "overlap", "duplicate", "provisional", "unconfirmed", "incompatible-unit", "outside-target", "other-scope"],
+      "quality": "Sum explicitly additive, finalized counters only when nonoverlapping fragments exactly cover the requested window. Preserve the exact-window default and lost-coverage distinctions. Never return a partial sum as a resolved meter."
+    }
+  }
+}
