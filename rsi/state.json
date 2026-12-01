@@ -92,29 +92,6 @@
       "status": "accepted",
       "suite": "evidence-log-audit"
     },
-    "batch-evidence-inputs": {
-      "baseline_commit": "6081b71f5f074fd100fd934cc435f3c5cddf3a05",
-      "estimate": {
-        "confidence": ".78",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".87",
-        "impact_usd": 17,
-        "implementation_usd": 5,
-        "information_usd": 7,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 14,
-        "tokens": 1650
-      },
-      "evidence": "rsi/evidence/batch-evidence-inputs.json",
-      "evidence_sha256": "e74bd6228ae8ef2ad802df6437169d9b16b692635e2ebae85f7512fe2cca95b5",
-      "experiment_elapsed_ms": "570",
-      "hypothesis": "Batch immutable Git input reads during evidence validation and check if this reduces cost while preserving every historical verdict and rejection control.",
-      "protocol_anchor": "23425093a1830bcde5665f33a14142ac7fba15ef",
-      "status": "accepted",
-      "suite": "batch-evidence-inputs"
-    },
     "batched-admission-reservations": {
       "baseline_commit": "cd63006845f45754017f72850b99f0006b3c6eba",
       "estimate": {
@@ -551,29 +528,6 @@
       "status": "accepted",
       "suite": "route-rank-tail"
     },
-    "filter-rsi-lessons-by-outcome": {
-      "baseline_commit": "10733264757a6fdf5435ac7b52810968783e76c5",
-      "estimate": {
-        "confidence": ".82",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".82",
-        "impact_usd": 18,
-        "implementation_usd": 3,
-        "information_usd": 6,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 10,
-        "tokens": 1100
-      },
-      "evidence": "rsi/evidence/memory-outcomes.json",
-      "evidence_sha256": "9dddec4f03ad1997cb868002584837242a5e9a4ac4d66f4f4079b26cccf87fd3",
-      "experiment_elapsed_ms": "22",
-      "hypothesis": "Retrieve failed or conditional lessons explicitly when relevant, so broad topic overlap cannot use the available context before the negative evidence is shown.",
-      "protocol_anchor": "c754630751209ac8e658efcea0c77aefb11a092e",
-      "status": "accepted",
-      "suite": "memory-outcomes"
-    },
     "freeze-legacy-baselines": {
       "baseline_commit": "e54f7c290ef23d382b031d4c51a562d65383e762",
       "estimate": {
@@ -914,29 +868,6 @@
       "status": "accepted",
       "suite": "python-relative-imports"
     },
-    "repeated-price-evaluation": {
-      "baseline_commit": "3b3e851c9bc29a881f295693350e34b09dad2b29",
-      "estimate": {
-        "confidence": ".72",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".85",
-        "impact_usd": 15,
-        "implementation_usd": 4,
-        "information_usd": 6,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 12,
-        "tokens": 1400
-      },
-      "evidence": "rsi/evidence/sweep-effort.json",
-      "evidence_sha256": "66e02ad7288386e077e44081c9c9d5330ffc9f1ebb4daf37b1c07a4f66d54682",
-      "experiment_elapsed_ms": "44",
-      "hypothesis": "Measure whether comparison sweeps can reuse identical quote inputs locally while preserving prices, allowances, stale-data handling and reporting.",
-      "protocol_anchor": "0eb5150cb661d48f2d9d18c3cec3ee51d4c7bffd",
-      "status": "accepted",
-      "suite": "sweep-effort"
-    },
     "responsive-forecast": {
       "estimate": {
         "confidence": ".55",
@@ -1142,29 +1073,6 @@
       "status": "accepted",
       "suite": "shared-allowance"
     },
-    "shared-budget-crossing": {
-      "baseline_commit": "fddf37ccaee85faf3ed47e47fd9dbc08c7af45f7",
-      "estimate": {
-        "confidence": ".78",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".88",
-        "impact_usd": 24,
-        "implementation_usd": 4,
-        "information_usd": 6,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 13,
-        "tokens": 1450
-      },
-      "evidence": "rsi/evidence/shared-budget-crossing.json",
-      "evidence_sha256": "78a0f6acc35b24ab59bf5e78502733d83ca85297797e828eaafa8c73490fd057",
-      "experiment_elapsed_ms": "27",
-      "hypothesis": "Share the budget crossing search across forecast bands with identical trajectories for every billable meter, preserving distinct bands and unknown status.",
-      "protocol_anchor": "894df2a08e2e932a450bc34b074dca0e921bf239",
-      "status": "accepted",
-      "suite": "shared-budget-crossing"
-    },
     "single-date-projected-gate": {
       "baseline_commit": "a0cf7fd4d14b6cf19f26d65cac93795319432c42",
       "estimate": {
@@ -1343,29 +1251,6 @@
       "protocol_anchor": "ad7dfe15e9dcae779a0e62fa85dfa57894a5e77e",
       "status": "accepted",
       "suite": "supabase-egress-split"
-    },
-    "unpriced-paths-skip-catalog": {
-      "baseline_commit": "ca89e1fadea4bb0a595a8a14bcc3d15e75a68b88",
-      "estimate": {
-        "confidence": ".92",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".88",
-        "impact_usd": 19,
-        "implementation_usd": 4,
-        "information_usd": 7,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 14,
-        "tokens": 1450
-      },
-      "evidence": "rsi/evidence/unpriced-paths.json",
-      "evidence_sha256": "e7f6500640f235f61d96f79106d269636117fe4b431fb8237540518596273460",
-      "experiment_elapsed_ms": "23",
-      "hypothesis": "Avoid loading price catalogs for measured policies and meter-only forecasts when no pricing override was requested.",
-      "protocol_anchor": "4d0ef8a3efe264bd855be0b2020f7e5f46446358",
-      "status": "accepted",
-      "suite": "unpriced-paths"
     },
     "validated-weekday-forecast": {
       "baseline_commit": "1f03baacb6b8f06cc61b4cb2e307cfb7f42d6797",

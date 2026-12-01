@@ -36,18 +36,6 @@
         "database"
       ]
     },
-    "batch-immutable-evidence-inputs": {
-      "conditions": "The protocol and runner must still match their pinned bytes. Commit lineage and malformed-artifact checks still run. Timing is local; Git invocation count is the stable result.",
-      "evidence": "rsi/evidence/batch-evidence-inputs.json",
-      "lesson": "Batched blob reads preserved all 20 historical decisions, rejected all four invalid controls, and reduced Git calls for the valid reports from 112 to 76.",
-      "status": "validated",
-      "tags": [
-        "benchmark",
-        "git",
-        "overhead",
-        "quality"
-      ]
-    },
     "bounded-admission-groups": {
       "conditions": "Submit ordered groups of at most 32 already-ready background jobs. Larger transactions can hold the ledger lock longer. Within the transaction the single locked budget snapshot can be reused. Jobs and effects need durable state and idempotency.",
       "evidence": "rsi/evidence/batched-admissions.json",
@@ -277,17 +265,6 @@
         "overhead"
       ]
     },
-    "identical-budget-trajectories": {
-      "conditions": "Share only within one forecast and only when every billable rate agrees. Preserve distinct projections and unknown inputs. The savings are local quote calls, not lower projected infrastructure bills.",
-      "evidence": "rsi/evidence/shared-budget-crossing.json",
-      "lesson": "The budget search reduced pricing calls from 18 to 8 in three same-rate controls. All eight complete reports were identical, including distinct-rate and unknown-budget cases.",
-      "status": "validated",
-      "tags": [
-        "forecast",
-        "pricing",
-        "overhead"
-      ]
-    },
     "javascript-repeated-query-scope": {
       "conditions": "A bounded lexical scan recognizes braced for loops and inline map or forEach callbacks. It cannot determine whether a nested deferred closure executes.",
       "evidence": "rsi/evidence/javascript-iteration.json",
@@ -476,17 +453,6 @@
         "traffic"
       ]
     },
-    "resource-only-paths-skip-pricebook": {
-      "conditions": "When no pricing override is requested, measured policies use the supplied snapshot and meter-only forecasts use usage without looking up tariffs. Projected money paths still read the book.",
-      "evidence": "rsi/evidence/unpriced-paths.json",
-      "lesson": "Five cases no longer read the default price catalog. A measured gate ran with the catalog unavailable, and all healthy outputs and status codes were unchanged.",
-      "status": "validated",
-      "tags": [
-        "overhead",
-        "billing",
-        "measurement"
-      ]
-    },
     "retrieve-from-scan-context": {
       "conditions": "Use a saved scan or trace first. Topic mapping uses known provider and rule codes and returns bounded lessons with their evidence conditions. Explicit topics and narrow scheduled traces receive priority. Broad unprompted repository scans keep their ranking.",
       "evidence": "rsi/evidence/guided-memory.json",
@@ -496,28 +462,6 @@
         "context",
         "analysis",
         "overhead"
-      ]
-    },
-    "retrieve-lessons-by-evidence-outcome": {
-      "conditions": "Use a status filter when looking specifically for failed or conditional approaches. No filter preserves the original overlap ranking.",
-      "evidence": "rsi/evidence/memory-outcomes.json",
-      "lesson": "The bounded search surfaced the failed SQLite probe and both forecast failures instead of filling the output with broader successes. A topic without a matching failure returned an empty list.",
-      "status": "validated",
-      "tags": [
-        "analysis",
-        "context",
-        "benchmark"
-      ]
-    },
-    "reuse-constant-comparison-baseline": {
-      "conditions": "Reuse applies when the baseline scenario changes are all empty. Scope, output and demand errors must match. Use quote count as the stable comparison; local timing varies.",
-      "evidence": "rsi/evidence/sweep-effort.json",
-      "lesson": "The 20-point sweep needed 22 quotes instead of 42 with the exact same report. Short sweeps used fewer quotes but did not consistently run faster.",
-      "status": "validated",
-      "tags": [
-        "pricing",
-        "overhead",
-        "simulation"
       ]
     },
     "reuse-unchanged-sensitivity-price": {
