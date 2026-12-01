@@ -1,0 +1,84 @@
+{
+  "candidate_base": "ad7dfe15e9dcae779a0e62fa85dfa57894a5e77e",
+  "candidate_dirty": false,
+  "elapsed_ms": 12,
+  "passed": null,
+  "protocol_anchor": "ad7dfe15e9dcae779a0e62fa85dfa57894a5e77e",
+  "protocol_digest": "ceef9e13f87f1c5ada500f39d41c688ed3b6fcd6c75d4ea7f7829901acb359ed",
+  "rows": {
+    "billing-unknown": {
+      "expected": {
+        "cached": null,
+        "status": "unavailable",
+        "uncached": null
+      },
+      "observed": null
+    },
+    "duplicate-total": {
+      "expected": {
+        "cached": "800",
+        "status": "incomplete",
+        "uncached": null
+      },
+      "observed": null
+    },
+    "inconsistent-total": {
+      "expected": {
+        "cached": null,
+        "status": "inconsistent-total",
+        "uncached": null
+      },
+      "observed": null
+    },
+    "missing-cache": {
+      "expected": {
+        "cached": null,
+        "status": "incomplete",
+        "uncached": null
+      },
+      "observed": null
+    },
+    "mixed-projects": {
+      "expected": {
+        "cached": null,
+        "status": "incomplete",
+        "uncached": null
+      },
+      "observed": null
+    },
+    "mixed-windows": {
+      "expected": {
+        "cached": null,
+        "status": "incomplete",
+        "uncached": null
+      },
+      "observed": null
+    },
+    "real-zero": {
+      "expected": {
+        "cached": "0",
+        "status": "split",
+        "uncached": "0"
+      },
+      "observed": null
+    },
+    "same-scope": {
+      "expected": {
+        "cached": "800",
+        "status": "split",
+        "uncached": "300"
+      },
+      "observed": null
+    },
+    "split-source": {
+      "expected": {
+        "cached": "150.25",
+        "status": "split",
+        "uncached": "300.00"
+      },
+      "observed": null
+    }
+  },
+  "suite": "supabase-egress-split",
+  "version": 1
+}
