@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "suites": {
+    "policy-clock": {
+      "scenarios": ["matched-freshness", "exception-deadline", "explicit-exception", "already-stale", "usage-only", "measured"],
+      "reads": {"matched-freshness": 1, "exception-deadline": 1, "explicit-exception": 0, "already-stale": 1, "usage-only": 1, "measured": 1},
+      "status": {"matched-freshness": "pass", "exception-deadline": "exception", "explicit-exception": "exception", "already-stale": "unknown", "usage-only": "pass", "measured": "pass"},
+      "quality": "A single local date applies to both projected prices and expiry of the exception. Rollover reports equal their frozen stable-clock reports. An explicit date needs no clock and stale prices still block the monetary check."
+    }
+  }
+}
