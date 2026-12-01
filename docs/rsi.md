@@ -184,6 +184,10 @@ The interval frontier retained overlapping and touching options and ranked an op
 
 Pairing the same scenarios resolved one deliberate overlap. Option A used less money and responded faster in each matched case, while each option's combined range overlapped the other's. The paired solver still rejected a peak latency violation and withheld rankings for unavailable or unequal demand. [Evidence](../rsi/evidence/paired-scenario-frontier.json)
 
+## Held-out weekday forecasts
+
+The opt-in estimate reduced ordinary error from 180 MB to zero on the stable weekly and partial-week controls. Flat data, a single spike, a recent gap, and a pattern that had already disappeared produced no extra projection. When the weekly pattern ended only after the cutoff, the estimate added 180 MB of error. All eight ordinary outputs stayed byte-for-byte unchanged. [Evidence](../rsi/evidence/weekday-validation.json)
+
 ## Resume
 
 ```sh
@@ -238,6 +242,7 @@ python3 benchmarks/rsi_archive.py --anchor eba1f3e
 python3 benchmarks/rsi_checkpoint.py --anchor 76063fe
 python3 benchmarks/rsi_interval_frontier.py --anchor a87e795
 python3 benchmarks/rsi_paired_frontier.py --anchor 0a77bac
+python3 benchmarks/rsi_weekday_forecast.py --anchor df288e1
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -250,6 +255,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Check whether a weekday-aware forecast improves a held-out week and when it stops being useful.
+1. Check whether existing scan or trace output can retrieve a small set of relevant lessons without rereading source.
 2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
 3. Revisit a persistent repository index only when measured repeated audits justify its cost.
