@@ -86,6 +86,7 @@ JS_ITERATION = re.compile(r"(?P<loop>\bfor\b\s*(?:await\b\s*)?)\(|\.(?:map|forEa
 JS_INLINE_CALLBACK = re.compile(
     r"\s*(?:async\b\s*)?(?:(?P<function>function(?:\s+[\w$]+)?\s*)?(?P<params>\()|[A-Za-z_$][\w$]*\s*=>)"
 )
+JS_UNBRACED_PREFIX = re.compile(r"(?:(?:await|void)\b\s*){0,2}")
 JS_SPACE = re.compile(r"\s*")
 JS_BORDER = re.compile(r"[()\[\]{},;]")
 JS_OPENER = {"(": ")", "[": "]", "{": "}"}
@@ -284,7 +285,9 @@ def js_loop_query(code, marker):
         start += 1
         stops = "}"
     elif marker["loop"] is not None:
-        return False
+        # Match only an immediate call. Searching ahead would cross into later statements.
+        call = JS_UNBRACED_PREFIX.match(code, start, limit).end()
+        return JS_LOOP_CALL.match(code, call, limit) is not None
     # A complete body can be larger than the scan window. Inspect only its bounded prefix.
     end = js_boundary(code, start, min(len(code), start + 1024), stops)
     return end is not None and JS_LOOP_CALL.search(code, start, end) is not None

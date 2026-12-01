@@ -13,10 +13,12 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "javascript-unbraced-loop-work": ("benchmarks/rsi_js_iteration.py",),
     "ambleout-archived-routes": ("benchmarks/fixtures/ambleout/vercel.json",
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "javascript-unbraced-loop-work": ("rsi/js-unbraced-protocol-v1.json", "benchmarks/rsi_js_unbraced.py"),
     "coalescing-wait-budget": ("rsi/coalescing-wait-protocol-v1.json", "benchmarks/rsi_coalescing_wait.py"),
     "coalescing-overlap-replay": ("rsi/coalescing-replay-protocol-v1.json", "benchmarks/rsi_coalescing_replay.py"),
     "timed-cache-replay": ("rsi/timed-cache-protocol-v1.json", "benchmarks/rsi_timed_cache.py"),
@@ -349,6 +351,13 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                     values = dict(fallbacks=bounded["fallback_requests"], avoided=bounded["avoided_origin_requests"],
                                   extra=bounded["max_extra_latency_ms"])
                     passed &= values == contract["target"][key]
+        elif suite == "javascript-unbraced-loop-work":
+            passed = (all(all(row[field] == reference[key][field] for field in ("calls", "files", "truncated"))
+                          and row["lines"] == ([1] if row["calls"][1] > row["calls"][0]
+                                                and key not in contract["unsupported"] else [])
+                          for key, row in rows.items())
+                      and sum(bool(row["lines"]) and not reference[key]["lines"] for key, row in rows.items())
+                      >= contract["minimum_new"])
         elif suite == "shared-static-route-traces":
             passed = all([row["source_reads"], row["edge_walks"]] == contract["effort"][key]
                          and (row["error"] == contract["invalid"][key] if key in contract["invalid"] else
