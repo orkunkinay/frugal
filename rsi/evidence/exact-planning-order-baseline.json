@@ -1,0 +1,403 @@
+{
+  "candidate_base": "7cb13e4a3d2aa4b4b42711cd4e2de3fde427ec50",
+  "candidate_dirty": false,
+  "elapsed_ms": 11,
+  "passed": null,
+  "protocol_anchor": "7cb13e4a3d2aa4b4b42711cd4e2de3fde427ec50",
+  "protocol_digest": "55b4c203255021561ceb9746eb79a19a40ae71181c69ed03d89a05b29298eeee",
+  "rows": {
+    "close-density": {
+      "ordinary": {
+        "digest": "988592fcaa85e7350c131110c14e67afb857b421c0d98957497942d929ac7a1c",
+        "median_us": 78.9,
+        "values": [
+          [
+            [
+              "a",
+              "32"
+            ]
+          ],
+          [
+            "0",
+            "9"
+          ],
+          "greedy",
+          false
+        ]
+      },
+      "restricted": {
+        "digest": null,
+        "median_us": null,
+        "values": [
+          "Inexact",
+          null,
+          null,
+          null
+        ]
+      },
+      "tight": {
+        "digest": "988592fcaa85e7350c131110c14e67afb857b421c0d98957497942d929ac7a1c",
+        "median_us": 76.5,
+        "values": [
+          [
+            [
+              "a",
+              "32"
+            ]
+          ],
+          [
+            "0",
+            "9"
+          ],
+          "greedy",
+          false
+        ]
+      }
+    },
+    "exact-density-tie": {
+      "ordinary": {
+        "digest": "e8ceea11724d3169ef22c443e50173b263f03d090d9d6f3a10da3a55f0176c2e",
+        "median_us": 74.9,
+        "values": [
+          [
+            [
+              "a",
+              "10"
+            ]
+          ],
+          [
+            "5",
+            "9"
+          ],
+          "greedy",
+          false
+        ]
+      },
+      "restricted": {
+        "digest": "e8ceea11724d3169ef22c443e50173b263f03d090d9d6f3a10da3a55f0176c2e",
+        "median_us": 73.5,
+        "values": [
+          [
+            [
+              "a",
+              "10"
+            ]
+          ],
+          [
+            "5",
+            "9"
+          ],
+          "greedy",
+          false
+        ]
+      },
+      "tight": {
+        "digest": "e8ceea11724d3169ef22c443e50173b263f03d090d9d6f3a10da3a55f0176c2e",
+        "median_us": 73.9,
+        "values": [
+          [
+            [
+              "a",
+              "10"
+            ]
+          ],
+          [
+            "5",
+            "9"
+          ],
+          "greedy",
+          false
+        ]
+      }
+    },
+    "fractional-seconds": {
+      "ordinary": {
+        "digest": "8a12475c382e3dafc26546002fc00a4e071a54eaa257eba6947472bb1de48099",
+        "median_us": 18.5,
+        "values": [
+          [
+            [
+              "a",
+              "2"
+            ]
+          ],
+          [
+            "0.0101",
+            "9"
+          ],
+          "bounded-exact",
+          false
+        ]
+      },
+      "restricted": {
+        "digest": null,
+        "median_us": null,
+        "values": [
+          "Inexact",
+          null,
+          null,
+          null
+        ]
+      },
+      "tight": {
+        "digest": "8ca4b9698d6a72b351d5004770f6de6d2f8f40306fe77486ae3da7ef3bf1d128",
+        "median_us": 17.3,
+        "values": [
+          [
+            [
+              "b",
+              "1"
+            ],
+            [
+              "a",
+              "2"
+            ]
+          ],
+          [
+            "0.0101",
+            "8"
+          ],
+          "bounded-exact",
+          false
+        ]
+      }
+    },
+    "fractional-tokens": {
+      "ordinary": {
+        "digest": "5b47c9c94134b84c5c5a45547f1281e7368d86c8124a9660365d66c6f7522b64",
+        "median_us": 16.5,
+        "values": [
+          [
+            [
+              "a",
+              "2"
+            ]
+          ],
+          [
+            "9",
+            "0.0101"
+          ],
+          "bounded-exact",
+          false
+        ]
+      },
+      "restricted": {
+        "digest": null,
+        "median_us": null,
+        "values": [
+          "Inexact",
+          null,
+          null,
+          null
+        ]
+      },
+      "tight": {
+        "digest": "d8a26045408778b763dd8b44b53ab62782849622b63e3e1a6fd3d31067954043",
+        "median_us": 16.2,
+        "values": [
+          [
+            [
+              "a",
+              "2"
+            ],
+            [
+              "b",
+              "1"
+            ]
+          ],
+          [
+            "8",
+            "0.0101"
+          ],
+          "bounded-exact",
+          false
+        ]
+      }
+    },
+    "ordinary": {
+      "ordinary": {
+        "digest": "92a6d94ce23892b9062569b706c53d126bb35653fe1d5743838d4286bd513b6f",
+        "median_us": 21.9,
+        "values": [
+          [
+            [
+              "b",
+              "8"
+            ],
+            [
+              "c",
+              "8"
+            ]
+          ],
+          [
+            "0",
+            "8"
+          ],
+          "bounded-exact",
+          false
+        ]
+      },
+      "restricted": {
+        "digest": null,
+        "median_us": null,
+        "values": [
+          "Inexact",
+          null,
+          null,
+          null
+        ]
+      },
+      "tight": {
+        "digest": "92a6d94ce23892b9062569b706c53d126bb35653fe1d5743838d4286bd513b6f",
+        "median_us": 21.4,
+        "values": [
+          [
+            [
+              "b",
+              "8"
+            ],
+            [
+              "c",
+              "8"
+            ]
+          ],
+          [
+            "0",
+            "8"
+          ],
+          "bounded-exact",
+          false
+        ]
+      }
+    },
+    "paid-and-high-risk": {
+      "ordinary": {
+        "digest": "2d0aaa97e32fabd4af2a945d75ffd55291f640bee1d0ce12e5f07b28fbaeb0e5",
+        "median_us": 12.5,
+        "values": [
+          [],
+          [
+            "10",
+            "10"
+          ],
+          "bounded-exact",
+          true
+        ]
+      },
+      "restricted": {
+        "digest": "2d0aaa97e32fabd4af2a945d75ffd55291f640bee1d0ce12e5f07b28fbaeb0e5",
+        "median_us": 11.9,
+        "values": [
+          [],
+          [
+            "10",
+            "10"
+          ],
+          "bounded-exact",
+          true
+        ]
+      },
+      "tight": {
+        "digest": "2d0aaa97e32fabd4af2a945d75ffd55291f640bee1d0ce12e5f07b28fbaeb0e5",
+        "median_us": 12.1,
+        "values": [
+          [],
+          [
+            "10",
+            "10"
+          ],
+          "bounded-exact",
+          true
+        ]
+      }
+    },
+    "three-factors": {
+      "ordinary": {
+        "digest": "1a3e198946a6d17483f4eca1c3b18354c25f1526557c05f69bd6e8624e58c86b",
+        "median_us": 9.9,
+        "values": [
+          [
+            [
+              "a",
+              "0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001"
+            ]
+          ],
+          [
+            "9",
+            "9"
+          ],
+          "bounded-exact",
+          false
+        ]
+      },
+      "restricted": {
+        "digest": null,
+        "median_us": null,
+        "values": [
+          "Inexact",
+          null,
+          null,
+          null
+        ]
+      },
+      "tight": {
+        "digest": "1a3e198946a6d17483f4eca1c3b18354c25f1526557c05f69bd6e8624e58c86b",
+        "median_us": 8.8,
+        "values": [
+          [
+            [
+              "a",
+              "0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001"
+            ]
+          ],
+          [
+            "9",
+            "9"
+          ],
+          "bounded-exact",
+          false
+        ]
+      }
+    },
+    "tiny-savings": {
+      "ordinary": {
+        "digest": "62aa0013b2066d943eb50201f32911c1bb1e41f2633ef6fd51bd1e3d249596d0",
+        "median_us": 10.4,
+        "values": [
+          [],
+          [
+            "10",
+            "10"
+          ],
+          "bounded-exact",
+          true
+        ]
+      },
+      "restricted": {
+        "digest": null,
+        "median_us": null,
+        "values": [
+          "Inexact",
+          null,
+          null,
+          null
+        ]
+      },
+      "tight": {
+        "digest": "62aa0013b2066d943eb50201f32911c1bb1e41f2633ef6fd51bd1e3d249596d0",
+        "median_us": 8.8,
+        "values": [
+          [],
+          [
+            "10",
+            "10"
+          ],
+          "bounded-exact",
+          true
+        ]
+      }
+    }
+  },
+  "suite": "exact-planning-order",
+  "version": 1
+}
