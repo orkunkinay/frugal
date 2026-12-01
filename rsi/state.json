@@ -1050,6 +1050,24 @@
       "status": "accepted",
       "suite": "guided-memory"
     },
+    "shared-frozen-benchmark-runner": {
+      "estimate": {
+        "confidence": ".92",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".97",
+        "impact_usd": 78,
+        "implementation_usd": 10,
+        "information_usd": 13,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 28,
+        "tokens": 3650
+      },
+      "hypothesis": "Share the fixed protocol runner used by new local experiments. Reduce copied scaffolding and Git processes while checking that the candidate revision and tracked state stay stable across evaluation.",
+      "status": "queued",
+      "suite": null
+    },
     "single-date-projected-gate": {
       "baseline_commit": "a0cf7fd4d14b6cf19f26d65cac93795319432c42",
       "estimate": {
@@ -1251,6 +1269,24 @@
       "protocol_anchor": "b63c597afc8319d279cac2f8187e8c90eda06d43",
       "status": "accepted",
       "suite": "traffic-mix-decomposition"
+    },
+    "unused-loop-closure-signal": {
+      "estimate": {
+        "confidence": ".68",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".84",
+        "impact_usd": 40,
+        "implementation_usd": 9,
+        "information_usd": 12,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 24,
+        "tokens": 3200
+      },
+      "hypothesis": "Avoid treating work in an uncalled local loop closure as repeated execution. Verify immediate invocation, escaping calls, guarded uses and direct provider calls before claiming fewer false positives.",
+      "status": "queued",
+      "suite": null
     },
     "validated-weekday-forecast": {
       "baseline_commit": "1f03baacb6b8f06cc61b4cb2e307cfb7f42d6797",
