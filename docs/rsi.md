@@ -116,10 +116,15 @@ Filtering lessons by outcome surfaced both failed forecasts and the rejected SQL
 
 When a meter went missing at the latest complete snapshot, Frugal retained its last valid reading and age for investigation. A real historical zero stayed visible. Provisional values, changing units, and decreasing cumulative counters did not become usable readings. All seven cases kept their previous forecast and budget results. [Evidence](../rsi/evidence/stale-meter-observation.json)
 
+## Auditing saved decisions
+
+`python3 scripts/rsi.py audit` checks decision metadata and artifact checksums without running Git or benchmarks. It passed 29 saved decisions and identified five kinds of invalid records in the controlled test. Reads reject named pipes, which previously could block the process. Checksums detect changes against the saved log. The pinned harness remains the independent reproduction step. [Evidence](../rsi/evidence/evidence-log-audit.json)
+
 ## Resume
 
 ```sh
 python3 scripts/rsi.py plan --seconds 30 --tokens 4000
+python3 scripts/rsi.py audit
 python3 scripts/rsi.py retrieve caching bandwidth --limit 3
 python3 benchmarks/rsi.py diff-scan --anchor 6f9b9a5
 python3 benchmarks/rsi.py forecast --anchor 6f9b9a5
@@ -149,6 +154,7 @@ python3 benchmarks/rsi_sqlite_hints.py --anchor 47d2b3f
 python3 benchmarks/rsi_python_iteration.py --anchor 38212e1
 python3 benchmarks/rsi_memory_outcomes.py --anchor c754630
 python3 benchmarks/rsi_stale_meter.py --anchor 34313e0
+python3 benchmarks/rsi_evidence_audit.py --anchor 9c75e1e
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -161,6 +167,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Test whether the saved decision log detects missing or modified evidence with a cheap local pass.
+1. Test whether two local writers can record decisions without overwriting one another.
 2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
 3. Revisit a persistent repository index only when measured repeated audits justify its cost.
