@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "suites": {
+    "specific-memory-priority": {
+      "scenarios": ["broad-unfocused", "broad-focused", "legacy-trace", "beta-trace", "manual-trace", "rejected-trace", "ordinary-diff"],
+      "unchanged": ["broad-unfocused", "rejected-trace", "ordinary-diff"],
+      "ids": {
+        "broad-focused": "trace-vercel-cron-declarations",
+        "legacy-trace": "trace-vercel-cron-declarations",
+        "beta-trace": "vercel-schedule-types"
+      },
+      "max_bytes": 1600,
+      "quality": "Match explicit topics and scoped scheduled route evidence before broad tags. Preserve whole-repository ranking without an explicit topic, the outcome filter, and ordinary non-scheduled reports. Use the actual checked-in TypeScript fixture and a pinned knowledge revision."
+    }
+  }
+}
