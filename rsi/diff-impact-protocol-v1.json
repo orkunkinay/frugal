@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "suites": {
+    "diff-entrypoint-impact": {
+      "scenarios": ["shared-helper", "direct-route", "deleted-helper", "docs-only", "depth-limit", "file-limit", "relative-python"],
+      "quality": "Return only entrypoints connected to the changed graph by exact shortest import chains. Detect direct edits and unresolved deleted files. Respect traversal caps and source-read parity with an ordinary full diff scan."
+    }
+  }
+}
