@@ -226,6 +226,10 @@ Two projected workload files each contained four scenarios. A check on request c
 
 In a fixture with 20 named scenarios in each of two workload files, a monetary gate went from 42 quotes to two. All ten control reports matched, including unknown usage, an invalid tariff, arithmetic failures in unselected scenarios and the full estimate. Full estimates still price all scenarios. [Evidence](../rsi/evidence/selected-policy-scenario.json)
 
+## JavaScript queries inside repeated work
+
+Counting calls at two request sizes confirmed eight repeated-query cases. The detector found all eight, up from three. False positives fell from five to one. The remaining false positive is a query inside a deferred function that the fixture never calls. The detector uses bounded lexical inspection and warrants validation with local counters. The independent Ambleout route replay still passed its original controls. [Evidence](../rsi/evidence/javascript-iteration.json)
+
 ## Resume
 
 ```sh
@@ -290,6 +294,7 @@ python3 benchmarks/rsi_sensitivity_effort.py --anchor 1b998fc
 python3 benchmarks/rsi_pricing_clock.py --anchor 69a7055
 python3 benchmarks/rsi_meter_only_policy.py --anchor 514477b
 python3 benchmarks/rsi_selected_scenario.py --anchor 67c214b
+python3 benchmarks/rsi_js_iteration.py --anchor c36574d
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -302,6 +307,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Replay bounded JavaScript iteration examples to distinguish repeated operations from one-time setup.
+1. Use an ordered cache-key trace to test whether a warm hit-rate assumption survives cold or reordered traffic.
 2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
 3. Revisit a persistent repository index only when measured repeated audits justify its cost.
