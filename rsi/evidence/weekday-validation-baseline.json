@@ -1,0 +1,60 @@
+{
+  "candidate_base": "df288e1c5295bb4bc8afcc6b87c9aa5b1e4f3dca",
+  "candidate_dirty": false,
+  "elapsed_ms": 16,
+  "passed": null,
+  "protocol_anchor": "df288e1c5295bb4bc8afcc6b87c9aa5b1e4f3dca",
+  "protocol_digest": "1a72aa136d0edd56ad854126005693729cd2e7055f815c7197efe6b8b6227014",
+  "rows": {
+    "flat": {
+      "actual": 70,
+      "default_error": "0.000000000000000000",
+      "expected_error": null,
+      "expected_status": "not-improved"
+    },
+    "future-change": {
+      "actual": 70,
+      "default_error": "0.000000000000000000",
+      "expected_error": 180,
+      "expected_status": "qualified"
+    },
+    "partial-week": {
+      "actual": 220,
+      "default_error": "180.000000000000000000",
+      "expected_error": 0,
+      "expected_status": "qualified"
+    },
+    "provisional-day": {
+      "actual": 250,
+      "default_error": "180.000000000000000000",
+      "expected_error": 0,
+      "expected_status": "qualified"
+    },
+    "recent-gap": {
+      "actual": 250,
+      "default_error": "180.000000000000000000",
+      "expected_error": null,
+      "expected_status": "insufficient-history"
+    },
+    "reverted-pattern": {
+      "actual": 70,
+      "default_error": "0.000000000000000000",
+      "expected_error": null,
+      "expected_status": "not-improved"
+    },
+    "single-spike": {
+      "actual": 70,
+      "default_error": "0.000000000000000000",
+      "expected_error": null,
+      "expected_status": "not-improved"
+    },
+    "weekly-stable": {
+      "actual": 250,
+      "default_error": "180.000000000000000000",
+      "expected_error": 0,
+      "expected_status": "qualified"
+    }
+  },
+  "suite": "weekday-validation",
+  "version": 1
+}
