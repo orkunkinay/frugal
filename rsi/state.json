@@ -162,6 +162,7 @@
       "suite": "batch-budget-settlement"
     },
     "batch-in-flight-counts": {
+      "baseline_commit": "ba23c8b654098a13bfde6a450169d3fa358098f2",
       "estimate": {
         "confidence": ".9",
         "effort_usd": 1,
@@ -175,9 +176,13 @@
         "seconds": 20,
         "tokens": 2500
       },
+      "evidence": "rsi/evidence/batch-in-flight-counts.json",
+      "evidence_sha256": "e1bf8b80aa0f2232228424d9084f2f033a78d3adf7b608a8fb2f3269581a35bb",
+      "experiment_elapsed_ms": "47",
       "hypothesis": "Share in-flight counts for the same capped operation and fallback during a locked admission batch. Verify queue limits during mixed routing, replays, concurrent settlement and after process restart.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "3b1742e60cfce60a72e856b29a87d97b1823be72",
+      "status": "accepted",
+      "suite": "batch-in-flight-counts"
     },
     "batched-admission-reservations": {
       "baseline_commit": "cd63006845f45754017f72850b99f0006b3c6eba",
@@ -862,6 +867,24 @@
       "protocol_anchor": "0a77bac290cab8318bc13e905a5ddc5ec3296f07",
       "status": "accepted",
       "suite": "paired-scenario-frontier"
+    },
+    "paired-sensitivity-interactions": {
+      "estimate": {
+        "confidence": ".84",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".89",
+        "impact_usd": 67,
+        "implementation_usd": 10,
+        "information_usd": 13,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 26,
+        "tokens": 3300
+      },
+      "hypothesis": "Evaluate a requested pair of workload assumptions at four independently chosen corners. Surface departures from an additive usage or price forecast while preserving unknown values and the ordinary analysis budget.",
+      "status": "queued",
+      "suite": null
     },
     "precision-independent-net-value": {
       "baseline_commit": "d2ab9cc92b5d93cf17d4a41b8f6972ef837fe46b",
