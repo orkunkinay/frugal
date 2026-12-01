@@ -1,9 +1,10 @@
 from copy import deepcopy
+import os
 from pathlib import Path
 import tempfile
 import unittest
 
-from scripts.rsi import ROOT, load_state, net_value, plan, record, retrieve, verdict
+from scripts.rsi import ROOT, load_state, net_value, plan, record, report_bytes, retrieve, verdict
 from engine.data import as_json, load
 
 
@@ -81,3 +82,11 @@ class RSITests(unittest.TestCase):
             self.assertEqual(record(path, "focus-scan", report)["status"], "accepted")
             with self.assertRaises(ValueError):
                 record(path, "focus-scan", report)
+
+    @unittest.skipUnless(hasattr(os, "mkfifo"), "requires named pipes")
+    def test_report_reader_rejects_a_named_pipe(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "report.json"
+            os.mkfifo(path)
+            with self.assertRaises(OSError):
+                report_bytes(path)

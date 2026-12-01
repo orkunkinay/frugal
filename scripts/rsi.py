@@ -7,7 +7,9 @@ import hashlib
 from io import BytesIO
 from itertools import combinations
 import json
+import os
 from pathlib import Path
+import stat
 import subprocess
 import sys
 import tempfile
@@ -494,7 +496,12 @@ def report_path(path):
 
 
 def report_bytes(path):
-    with path.open("rb") as stream:
+    if not path.is_file():
+        raise OSError("evidence requires a regular file")
+    flags = os.O_RDONLY | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_NOFOLLOW", 0)
+    with os.fdopen(os.open(path, flags), "rb") as stream:
+        if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
+            raise OSError("evidence requires a regular file")
         return stream.read(MAX_INPUT + 1)
 
 
