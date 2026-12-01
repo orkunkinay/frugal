@@ -1,0 +1,89 @@
+{
+  "candidate_base": "9ca84d3d9d1361ce1deaa7c3a2180a0102d28f52",
+  "candidate_dirty": false,
+  "elapsed_ms": 543,
+  "passed": null,
+  "protocol_anchor": "9ca84d3d9d1361ce1deaa7c3a2180a0102d28f52",
+  "protocol_digest": "0146729544f496f4221bd7ec4df9aac6cc02eea9d1dfaa932bb5d34ecf31dd22",
+  "rows": {
+    "bad-digest": {
+      "code": 0,
+      "leaked": false,
+      "numeric_status": "pass",
+      "signals": null,
+      "unchanged_digest": "26c8b36acaa650651d70453ffb79dece2f97493c6d3e92b7a00b7810e5b4a9f0"
+    },
+    "different-extra": {
+      "code": 0,
+      "leaked": false,
+      "numeric_status": "pass",
+      "signals": null,
+      "unchanged_digest": "26c8b36acaa650651d70453ffb79dece2f97493c6d3e92b7a00b7810e5b4a9f0"
+    },
+    "duplicate-names": {
+      "code": 0,
+      "leaked": false,
+      "numeric_status": "pass",
+      "signals": null,
+      "unchanged_digest": "26c8b36acaa650651d70453ffb79dece2f97493c6d3e92b7a00b7810e5b4a9f0"
+    },
+    "fresh": {
+      "code": 0,
+      "leaked": false,
+      "numeric_status": "pass",
+      "signals": null,
+      "unchanged_digest": "26c8b36acaa650651d70453ffb79dece2f97493c6d3e92b7a00b7810e5b4a9f0"
+    },
+    "legacy-policy": {
+      "code": 0,
+      "leaked": false,
+      "numeric_status": "pass",
+      "signals": null,
+      "unchanged_digest": "26c8b36acaa650651d70453ffb79dece2f97493c6d3e92b7a00b7810e5b4a9f0"
+    },
+    "missing-baseline": {
+      "code": 0,
+      "leaked": false,
+      "numeric_status": "pass",
+      "signals": null,
+      "unchanged_digest": "26c8b36acaa650651d70453ffb79dece2f97493c6d3e92b7a00b7810e5b4a9f0"
+    },
+    "missing-output": {
+      "code": 0,
+      "leaked": false,
+      "numeric_status": "pass",
+      "signals": null,
+      "unchanged_digest": "26c8b36acaa650651d70453ffb79dece2f97493c6d3e92b7a00b7810e5b4a9f0"
+    },
+    "not-overrideable": {
+      "code": 0,
+      "leaked": false,
+      "numeric_status": "exception",
+      "signals": null,
+      "unchanged_digest": "07ac4b1924745e78ba10dcc5e7db80a6d4da6a722904354ddc70fd430f512585"
+    },
+    "null-output": {
+      "code": 0,
+      "leaked": false,
+      "numeric_status": "pass",
+      "signals": null,
+      "unchanged_digest": "26c8b36acaa650651d70453ffb79dece2f97493c6d3e92b7a00b7810e5b4a9f0"
+    },
+    "projected": {
+      "code": 0,
+      "leaked": false,
+      "numeric_status": "pass",
+      "signals": null,
+      "unchanged_digest": "b785b8367e58600921480e803a41f090bf30ddef099b14170431d2ed44c29f02"
+    },
+    "stale": {
+      "code": 0,
+      "leaked": false,
+      "numeric_status": "pass",
+      "signals": null,
+      "unchanged_digest": "26c8b36acaa650651d70453ffb79dece2f97493c6d3e92b7a00b7810e5b4a9f0"
+    }
+  },
+  "suite": "measured-output-match",
+  "version": 1
+}
