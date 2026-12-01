@@ -234,6 +234,10 @@ Counting calls at two request sizes confirmed eight repeated-query cases. The de
 
 The warm estimate expected 40 origin reads across 1,000 requests after reuse. The cold replay needed all 1,000 at every tested capacity. At 20 cached objects, two traces with the same key frequencies needed 40 reads when grouped and 1,000 when cyclic. The capacity tool matched the independent replay in every valid case and rejected five invalid controls. Processing 20,000 requests at 16 sizes took 33.6 ms locally in the recorded run. These are modeled origin counters under a cold-start LRU policy. [Evidence](../rsi/evidence/cache-capacity-replay.json)
 
+## Target the changed entries and verify freshness
+
+A 90-request local replay at a 30-object cache size needed 32 origin reads and 1,235 bytes after targeted invalidation, compared with 90 reads and 3,483 bytes after full clears. Every response stayed fresh in both cases. The full-catalogue and all-cold workloads saved zero reads. Invalidating the wrong items produced the same origin totals as the correct targets and served three stale responses. Check returned content as well as resource use. [Evidence](../rsi/evidence/cache-invalidation.json)
+
 ## Resume
 
 ```sh
@@ -300,6 +304,7 @@ python3 benchmarks/rsi_meter_only_policy.py --anchor 514477b
 python3 benchmarks/rsi_selected_scenario.py --anchor 67c214b
 python3 benchmarks/rsi_js_iteration.py --anchor c36574d
 python3 benchmarks/rsi_cache_replay.py --anchor 5b83740
+python3 benchmarks/rsi_cache_invalidation.py --anchor 0469abc
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -312,6 +317,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Test whether targeted invalidation preserves fresh responses while avoiding the repeated work caused by clearing a shared cache.
+1. Replay a priced regression and a dated exception across a midnight boundary.
 2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
 3. Revisit a persistent repository index only when measured repeated audits justify its cost.

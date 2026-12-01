@@ -52,6 +52,8 @@ Use a version 1 file with `strategy: "lru"`, 1–16 strictly increasing `capacit
 
 Each replay starts empty. At capacity zero every request goes to origin. At higher capacities the oldest entry by last use is evicted when the cache fills. The report gives origin requests, known bytes and the number of unknown-size misses. Total origin bytes stay unknown when any missed response has unknown size. The model covers one shared object-count cache with cache-eligible traffic. TTL, concurrent requests, freshness, authorization and provider billing require separate evidence.
 
+To model explicit cache invalidation, add `"invalidations": [[3, 1], [6, null]]`. Each event applies before the request at its zero-based index. An integer removes that key if present. `null` clears the cache. Keep indices in order. You can list distinct keys at one index or clear the cache there. The report counts discarded entries and the resulting origin work. In addition, compare fresh and served content in an application test. Sending invalidation to the wrong keys can have the same resource counts while serving stale data. [Local invalidation controls](../rsi/evidence/cache-invalidation.json)
+
 A larger least-recently-used cache can retain the recent requests retained by a smaller one. For this bounded command, replaying each size directly keeps the implementation small. Larger size sweeps can use reuse-distance algorithms if measured workload justifies the complexity. [Mattson et al., storage hierarchy evaluation](https://publications.gc.ca/collections/collection_2020/isde-ised/Co22/Co22-315-1972-2-eng.pdf#page=77) · [Bender et al., LRU hit-rate curves](https://doi.org/10.1145/3558481.3591085)
 
 
