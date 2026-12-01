@@ -1,0 +1,78 @@
+{
+  "candidate_base": "72d68a26df4d58ef2c9b721b980543c71709ee75",
+  "candidate_dirty": false,
+  "elapsed_ms": 1501,
+  "passed": true,
+  "protocol_anchor": "a5fe77627a45443d6b65919ed32f87457dcaee73",
+  "protocol_digest": "8c9a69ab65dcd6b520200af297934a2f6da4e2896b5215a3c392d4cb5333f4d5",
+  "rows": {
+    "different-decisions": {
+      "expected": {
+        "active": [
+          "accepted",
+          "rejected"
+        ],
+        "results": [
+          "accepted",
+          "rejected"
+        ]
+      },
+      "observed": {
+        "active": [
+          "accepted",
+          "rejected"
+        ],
+        "results": [
+          "accepted",
+          "rejected"
+        ]
+      }
+    },
+    "first-writer-fails": {
+      "expected": {
+        "active": [
+          "queued",
+          "rejected"
+        ],
+        "results": [
+          "error",
+          "rejected"
+        ]
+      },
+      "observed": {
+        "active": [
+          "queued",
+          "rejected"
+        ],
+        "results": [
+          "error",
+          "rejected"
+        ]
+      }
+    },
+    "same-decision": {
+      "expected": {
+        "active": [
+          "accepted",
+          "queued"
+        ],
+        "results": [
+          "accepted",
+          "error"
+        ]
+      },
+      "observed": {
+        "active": [
+          "accepted",
+          "queued"
+        ],
+        "results": [
+          "accepted",
+          "error"
+        ]
+      }
+    }
+  },
+  "suite": "concurrent-recording",
+  "version": 1
+}

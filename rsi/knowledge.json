@@ -350,6 +350,17 @@
         "bandwidth"
       ]
     },
+    "serialize-local-experiment-writes": {
+      "conditions": "Recorder invocations share a local per-file lock. Keep administrative edits serialized too. File replacement remains atomic inside the lock.",
+      "evidence": "rsi/evidence/concurrent-recording.json",
+      "lesson": "Two different reports previously received successful returns while one stored decision disappeared. A repeated report could also be accepted twice. All three controls passed after locking, including a failing writer.",
+      "status": "validated",
+      "tags": [
+        "concurrency",
+        "benchmark",
+        "reliability"
+      ]
+    },
     "short-forecast-window": {
       "conditions": "Before adopting a faster estimator, test continued shifts, transient activity, and periodic recovery independently.",
       "evidence": "rsi/evidence/forecast-short-window.json",
