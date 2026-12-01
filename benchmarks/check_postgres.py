@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Opt-in test using a throwaway PostgreSQL cluster listening only on a private Unix socket."""
 
+import argparse
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import shutil
@@ -18,6 +19,9 @@ from runtime.governor import Governor
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--batch", action="store_true", help="reserve groups of five jobs")
+    args = parser.parse_args()
     for executable in ("initdb", "pg_ctl"):
         if not shutil.which(executable):
             raise SystemExit("initdb and pg_ctl must be on PATH")
@@ -42,15 +46,25 @@ def main():
                           }})
             services = [Governor(config=config, connect=connect, clock=lambda: 100) for _ in range(3)]
             with ThreadPoolExecutor(max_workers=12) as pool:
-                results = list(pool.map(lambda i: services[i % 3].admit("job", str(i)), range(50)))
+                if args.batch:
+                    def apply_group(start):
+                        worker = services[start // 5 % len(services)]
+                        return worker.admit_batch([("job", str(i)) for i in range(start, start + 5)])
+
+                    results = [decision for group in pool.map(apply_group, range(0, 50, 5)) for decision in group]
+                else:
+                    results = list(pool.map(lambda i: services[i % 3].admit("job", str(i)), range(50)))
             admitted = [i for i, result in enumerate(results) if result.status == "admitted"]
             assert len(admitted) == 10
             assert services[1].admit("job", str(admitted[0])).status == "duplicate"
             assert services[2].admit("job", "after").status == "deferred"
             services[2].settle(results[admitted[0]].receipt, {"units": 0})
             assert services[1].admit("job", "after").status == "admitted"
-            print(as_json(dict(backend="postgresql", attempts=50, admitted_before_settlement=10,
-                               max_configured_units=100, overshoot_units=0, service_instances=3)))
+            result = dict(backend="postgresql", attempts=50, admitted_before_settlement=10,
+                          max_configured_units=100, overshoot_units=0, service_instances=3)
+            if args.batch:
+                result["batch_size"] = 5
+            print(as_json(result))
         finally:
             subprocess.run(ctl + ["-m", "fast", "stop"], check=True, timeout=30, stdout=subprocess.DEVNULL)
 
