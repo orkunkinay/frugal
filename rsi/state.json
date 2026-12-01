@@ -115,6 +115,24 @@
       "status": "accepted",
       "suite": "batch-evidence-inputs"
     },
+    "batched-admission-reservations": {
+      "estimate": {
+        "confidence": ".88",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".86",
+        "impact_usd": 42,
+        "implementation_usd": 9,
+        "information_usd": 10,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 30,
+        "tokens": 3400
+      },
+      "hypothesis": "Use one transaction for small ordered groups of background admissions. Preserve each single-item decision, the shared ceilings, duplicate handling, and atomic rollback while measuring lock acquisitions and wall time.",
+      "status": "queued",
+      "suite": null
+    },
     "bounded-history-archival": {
       "baseline_commit": "7865adbc5283e96b5763f0a22e1541bbd34295a1",
       "estimate": {
@@ -1094,6 +1112,7 @@
       "suite": "shared-budget-crossing"
     },
     "single-date-projected-gate": {
+      "baseline_commit": "a0cf7fd4d14b6cf19f26d65cac93795319432c42",
       "estimate": {
         "confidence": ".94",
         "effort_usd": 1,
@@ -1107,9 +1126,13 @@
         "seconds": 18,
         "tokens": 1800
       },
+      "evidence": "rsi/evidence/policy-clock.json",
+      "evidence_sha256": "e2101b54c222860847f0b42ad7e0c2ddb554542eda8fe286ef086d633f47b089",
+      "experiment_elapsed_ms": "170",
       "hypothesis": "Test whether a priced policy can label matched candidate and baseline inputs differently at midnight. If reproduced, use the same date for both prices and the rule exception deadline.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "1a4a54a43385a042edb6e005a31af3b11bf288cf",
+      "status": "accepted",
+      "suite": "policy-clock"
     },
     "small-batch-scheduler": {
       "baseline_commit": "99568a95326bc12f4a3c50f0e5cdffac618dc11e",

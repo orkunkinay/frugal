@@ -624,9 +624,9 @@
       ]
     },
     "single-pricing-date": {
-      "conditions": "The date is the existing local daily pricing boundary. The fixture crosses midnight under a simulated clock. Billing portal reporting delays and production timestamps are outside this experiment.",
-      "evidence": "rsi/evidence/consistent-pricing-clock.json",
-      "lesson": "A rollover split freshness inside one simulation and hid two forecast budget crossing dates. A shared valuation date restored all seven stable-clock outputs.",
+      "conditions": "Use one local valuation date for projections and both sides of a projected policy. A supplied date needs no clock. This does not resolve delayed provider reports.",
+      "evidence": "rsi/evidence/policy-clock.json",
+      "lesson": "A simulated rollover split quote freshness, hid forecast budget dates and made a still-valid rule exception expire during a check. A shared date preserved the stable-day results.",
       "status": "validated",
       "tags": [
         "pricing",
