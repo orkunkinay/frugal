@@ -1,0 +1,117 @@
+{
+  "candidate_base": "8be70c97963fe9cc583e63066a1361e4e8529b65",
+  "candidate_dirty": false,
+  "elapsed_ms": 4245,
+  "passed": null,
+  "protocol_anchor": "8be70c97963fe9cc583e63066a1361e4e8529b65",
+  "protocol_digest": "249e0c9bfb0f7f4364e53d3bb8085526a87fa4aa0387e86c7e7f5ec394deb738",
+  "rows": {
+    "full": {
+      "elapsed_ms": 2726,
+      "git_calls": 242,
+      "history_calls": 0,
+      "report": {
+        "checked": 61,
+        "issues": {},
+        "pass_": true,
+        "version": 1
+      }
+    },
+    "history-unavailable": {
+      "elapsed_ms": 256,
+      "git_calls": 44,
+      "history_calls": 0,
+      "report": {
+        "checked": 11,
+        "issues": {},
+        "pass_": true,
+        "version": 1
+      }
+    },
+    "malformed-history": {
+      "elapsed_ms": 274,
+      "git_calls": 44,
+      "history_calls": 0,
+      "report": {
+        "checked": 11,
+        "issues": {},
+        "pass_": true,
+        "version": 1
+      }
+    },
+    "missing": {
+      "elapsed_ms": 227,
+      "git_calls": 41,
+      "history_calls": 0,
+      "report": {
+        "checked": 11,
+        "issues": {
+          "cache-capacity-replay": "frozen-check-failed"
+        },
+        "pass_": false,
+        "version": 1
+      }
+    },
+    "quick": {
+      "elapsed_ms": 4,
+      "git_calls": 0,
+      "history_calls": 0,
+      "report": {
+        "checked": 61,
+        "issues": {},
+        "pass_": true,
+        "version": 1
+      }
+    },
+    "reversed": {
+      "elapsed_ms": 234,
+      "git_calls": 43,
+      "history_calls": 0,
+      "report": {
+        "checked": 11,
+        "issues": {
+          "cache-capacity-replay": "frozen-check-failed"
+        },
+        "pass_": false,
+        "version": 1
+      }
+    },
+    "short-history": {
+      "elapsed_ms": 252,
+      "git_calls": 44,
+      "history_calls": 0,
+      "report": {
+        "checked": 11,
+        "issues": {},
+        "pass_": true,
+        "version": 1
+      }
+    },
+    "small": {
+      "elapsed_ms": 20,
+      "git_calls": 4,
+      "history_calls": 0,
+      "report": {
+        "checked": 1,
+        "issues": {},
+        "pass_": true,
+        "version": 1
+      }
+    },
+    "tree": {
+      "elapsed_ms": 226,
+      "git_calls": 41,
+      "history_calls": 0,
+      "report": {
+        "checked": 11,
+        "issues": {
+          "cache-capacity-replay": "frozen-check-failed"
+        },
+        "pass_": false,
+        "version": 1
+      }
+    }
+  },
+  "suite": "bounded-audit-ancestry",
+  "version": 1
+}
