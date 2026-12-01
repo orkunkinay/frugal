@@ -188,6 +188,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 SUITES = {
+    "checkpoint-lifecycle": ("rsi/checkpoint-protocol-v1.json", "benchmarks/rsi_checkpoint.py"),
     "bounded-archive": ("rsi/archive-protocol-v1.json", "benchmarks/rsi_archive.py"),
     "diff-entrypoint-impact": ("rsi/diff-impact-protocol-v2.json", "benchmarks/rsi_diff_impact.py"),
     "shared-allowance": ("rsi/shared-allowance-protocol-v1.json", "benchmarks/rsi_shared_allowance.py"),
@@ -432,8 +433,8 @@ def verdict(state, evidence, entry=None):
                          and all(row[field] == reference[key][field]
                                  for field in ("code", "artifact_sha256", "output_sha256"))
                          for key, row in rows.items())
-        elif suite in {"bounded-archive", "supabase-egress-split", "cloudflare-offline-import", "route-meter-trace", "additive-windows",
-                       "concurrent-recording", "evidence-log-audit"}:
+        elif suite in {"checkpoint-lifecycle", "bounded-archive", "supabase-egress-split", "cloudflare-offline-import",
+                       "route-meter-trace", "additive-windows", "concurrent-recording", "evidence-log-audit"}:
             passed = all(row["observed"] == reference[key]["expected"] for key, row in rows.items())
         elif suite == "stale-meter-observation":
             passed = all(row["observed"] == reference[key]["expected"]
@@ -634,8 +635,7 @@ def audit_decision(entry, verification_state):
     except (TypeError, ValueError, UnicodeError, RecursionError):
         return "invalid-artifact"
     expected_pass = entry["status"] == "accepted"
-    if (evidence.get("passed") is not expected_pass or evidence.get("candidate_dirty") is not False
-            or evidence.get("suite") != entry.get("suite")):
+    if not matches_recorded_decision(entry, evidence):
         return "decision-mismatch"
     if verification_state is not None:
         try:
@@ -644,6 +644,11 @@ def audit_decision(entry, verification_state):
         except (OSError, KeyError, TypeError, ValueError, AttributeError, subprocess.SubprocessError):
             return "frozen-check-failed"
     return None
+
+
+def matches_recorded_decision(entry, evidence):
+    return (evidence.get("passed") is (entry["status"] == "accepted")
+            and evidence.get("candidate_dirty") is False and evidence.get("suite") == entry.get("suite"))
 
 
 @contextmanager
@@ -657,13 +662,14 @@ def writable_state(path):
 
 
 def replace_document(path, document):
-    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as stream:
-        temporary = Path(stream.name)
-        try:
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as stream:
+            temporary = Path(stream.name)
             stream.write(as_json(document) + "\n")
-            stream.flush()
-            temporary.replace(path)
-        finally:
+        temporary.replace(path)
+    finally:
+        if temporary is not None:
             temporary.unlink(missing_ok=True)
 
 
@@ -697,8 +703,9 @@ def archive(path, kind, keys):
     if kind not in {"decision", "lesson"}:
         raise ValueError("unknown archive collection")
     collection = "hypotheses" if kind == "decision" else "entries"
+    path = path.resolve()
+    relative = path.relative_to(ROOT.resolve()).as_posix()
     with writable_state(path) as target:
-        relative = target.relative_to(ROOT.resolve()).as_posix()
         commit = commit_hash(git("rev-parse", "--verify", "HEAD^{commit}").decode().strip())
         base, = frozen_blobs([f"{commit}:{relative}"])
         committed = versioned(decode_json(base))[collection]
@@ -729,6 +736,8 @@ def verify_archive_artifacts(commit, entries):
     for entry, content in zip(entries, frozen_blobs(revisions)):
         if hashlib.sha256(content).hexdigest() != entry["evidence_sha256"]:
             raise ValueError("archive evidence checksum differs from the committed artifact")
+        if not matches_recorded_decision(entry, versioned(decode_json(content))):
+            raise ValueError("committed artifact differs from the recorded decision")
 
 
 def main():
