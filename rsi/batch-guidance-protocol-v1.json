@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "suites": {
+    "batch-trace-guidance": {
+      "scenarios": ["shared", "mixed", "schedules", "single", "rejected", "empty", "wrong-route", "wrong-scope", "too-many"],
+      "invalid": ["empty", "wrong-route", "wrong-scope", "too-many"],
+      "smaller": ["shared", "rejected"],
+      "ids": {
+        "shared": ["legacy-cron"],
+        "mixed": ["supabase-egress", "ai-consumption", "worker-analytics"],
+        "schedules": ["legacy-cron", "private-schedule"],
+        "single": ["legacy-cron"],
+        "rejected": ["unverified-runtime"]
+      },
+      "quality": "Retrieve one relevant bounded result from typed traces, preserve individual topic coverage and filtering, and reject malformed inputs before entering the memory lookup. Repeated route contexts must use at least half as many serialized bytes."
+    }
+  }
+}
