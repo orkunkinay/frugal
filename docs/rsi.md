@@ -128,6 +128,10 @@ Two simultaneous record commands could both report success while one decision we
 
 An opt-in additive mode resolved three finalized fragments to 10.25 units, including a real zero. Gaps, overlaps, duplicate reports, and provisional or unconfirmed fragments yielded no resolved total. Scope and unit checks still apply, and exact matching remains the default. The test covers controlled data; the archived Ambleout billing fields remain unknown. [Evidence](../rsi/evidence/additive-windows.json)
 
+## CLI cold starts
+
+Eight isolated CLI commands now load one to four project modules each instead of 12. Their stdout, stderr, exit codes, and generated guard bytes matched exactly. Local wall time was shorter in these runs, though it varied between invocations. Module count is the reproducible result. [Evidence](../rsi/evidence/lean-cli-startup.json)
+
 ## Resume
 
 ```sh
@@ -165,6 +169,7 @@ python3 benchmarks/rsi_stale_meter.py --anchor 34313e0
 python3 benchmarks/rsi_evidence_audit.py --anchor 9c75e1e
 python3 benchmarks/rsi_concurrent_recording.py --anchor a5fe776
 python3 benchmarks/rsi_additive_windows.py --anchor 322d5d4
+python3 benchmarks/rsi_cli_startup.py --anchor 700f083
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -177,6 +182,7 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Measure whether common CLI tasks can run with fewer startup imports while keeping output and exit behavior unchanged.
-2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
-3. Revisit a persistent repository index only when measured repeated audits justify its cost.
+1. Check whether measured policies and meter-only forecasts can run without reading a price catalog.
+2. Test whether a targeted entrypoint trace can show the path to potentially billable services.
+3. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
+4. Revisit a persistent repository index only when measured repeated audits justify its cost.
