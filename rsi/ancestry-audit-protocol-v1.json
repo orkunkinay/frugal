@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "suites": {
+    "bounded-audit-ancestry": {
+      "scenarios": ["full", "quick", "small", "tree", "reversed", "missing", "short-history", "history-unavailable", "malformed-history"],
+      "simple": ["quick", "small"],
+      "fallback": ["short-history", "history-unavailable", "malformed-history"],
+      "quality": "Reproduce all deep and quick audit verdicts, including rehashed tree, reversed and missing candidate attempts. Use a single positive-only history lookup with native fallback for incomplete evidence. Cut Git calls at least in half on cached workloads. Add no calls to quick or single-decision audit."
+    }
+  }
+}
