@@ -12,6 +12,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 SUITES = {
+    "policy-clock": ("rsi/policy-clock-protocol-v1.json", "benchmarks/rsi_policy_clock.py"),
     "cache-invalidation": ("rsi/cache-invalidation-protocol-v1.json", "benchmarks/rsi_cache_invalidation.py"),
     "cache-capacity-replay": ("rsi/cache-replay-protocol-v1.json", "benchmarks/rsi_cache_replay.py"),
     "javascript-iteration": ("rsi/javascript-iteration-protocol-v1.json", "benchmarks/rsi_js_iteration.py"),
@@ -178,6 +179,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs):
                          and number(row["observed_invocations"]) == reference[key]["archive_invocations"]
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
+                         for key, row in rows.items())
+        elif suite == "policy-clock":
+            passed = all(row["digest"] == row["stable_digest"] == reference[key]["stable_digest"]
+                         and row["reads"] == contract["reads"][key] and row["status"] == contract["status"][key]
                          for key, row in rows.items())
         elif suite == "cache-invalidation":
             passed = all(row["observed"] == reference[key]["expected"] and row["quality"] == reference[key]["quality"]

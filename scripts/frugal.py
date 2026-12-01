@@ -187,6 +187,12 @@ def run(args):
     policy = load(args.policy)
     needs_prices = args.pricing or (args.kind == "projected" and uses_cost(policy))
     profiles = pricing_profiles(args.pricing) if needs_prices else None
+    as_of = args.as_of
+    if args.kind == "projected" and profiles is not None and as_of is None:
+        from engine.cost import pricing_date
+
+        # One local date applies to both prices and the policy exception deadline.
+        as_of = pricing_date(None).isoformat()
 
     def sample(path):
         document = load(path)
@@ -196,10 +202,10 @@ def run(args):
             return measurement(document)
         from engine.model import simulate_scenario
 
-        return simulate_scenario(document, profiles, args.scenario, args.as_of)
+        return simulate_scenario(document, profiles, args.scenario, as_of)
 
     result = check(policy, sample(args.candidate),
-                   sample(args.baseline) if args.baseline else None, args.as_of)
+                   sample(args.baseline) if args.baseline else None, as_of)
     result["pass"] = result.pop("pass_")
     return result, 0 if result["pass"] else 1
 
