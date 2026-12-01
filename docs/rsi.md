@@ -148,6 +148,10 @@ The Ambleout source check then compared 534 historical files and 551 updated fil
 
 The opt-in retry hint reduced 51 byte-limited admission attempts and 41 spending-limited attempts to two each. The first eligible times and ledger results stayed the same. Essential, frozen, in-flight, and rollover controls received no hint. Competing work kept a job deferred at its original hint time, so the caller must recheck admission and preserve its deadline. [Evidence](../rsi/evidence/paced-retry.json)
 
+## Offline Cloudflare Workers estimates
+
+The adapter imports a reviewed, ungrouped summary as diagnostic estimates. Nine local fixtures covered decimal counts, real zero, empty data, and GraphQL and scope errors. Billed counts and CPU stayed unknown, and the output excluded the raw provider metadata. No authenticated requests were made. [Evidence](../rsi/evidence/cloudflare-offline-import.json) · [Cloudflare Analytics sampling](https://developers.cloudflare.com/analytics/graphql-api/sampling/)
+
 ## Resume
 
 ```sh
@@ -190,6 +194,7 @@ python3 benchmarks/rsi_optional_pricebook.py --anchor 4d0ef8a
 python3 benchmarks/rsi_route_trace.py --anchor 8854949
 python3 benchmarks/rsi_python_imports.py --anchor 3fbdd6f
 python3 benchmarks/rsi_paced_retry.py --anchor ef57fc3
+python3 benchmarks/rsi_cloudflare_import.py --anchor 8b3d923
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -202,6 +207,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Verify which offline Cloudflare export fields can be imported as usage evidence and which must stay unknown for billing.
+1. Check whether reviewed Supabase dashboard counts can separate cached traffic from the combined egress total without double counting it.
 2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
 3. Revisit a persistent repository index only when measured repeated audits justify its cost.

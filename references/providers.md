@@ -22,7 +22,11 @@ Use grouped queries separately to identify attributed routes and cache classes. 
 
 Prepare a version 1 envelope with `scope`, a reviewed `source`, `account`, optional `workload`, and `exports`. Put each ungrouped CLI JSON object under its matching key `origin_gb`, `invocations`, `cpu_h`, or `edge_requests`. Retain only the numeric `summary` field from each export before committing or sharing. Empty summaries yield unknown. Run `python3 scripts/frugal.py import-vercel envelope.json`. See the [sanitized Ambleout input](../benchmarks/fixtures/ambleout/vercel.json). An explicitly scoped read-only dashboard may be used to capture the same counters if a CLI is unavailable.
 
-For other exports, normalize one `usage` map as documented in [policy](policy.md). Write separate cumulative snapshots in [forecast format](model.md#billing-cycle-forecast) for complete-day projections. No provider authentication is needed for diagnosis from static code, model scenarios, tests, or offline exports.
+## Cloudflare Workers Analytics
+
+Use a reviewed, single-account `workersInvocationsAdaptive` GraphQL summary that requests `sum { requests errors subrequests }` without dimension fields. Add it as `response` in a version 1 envelope with non-sensitive `account` and `scope` aliases and the queried UTC `window`. Run `python3 scripts/frugal.py import-cloudflare envelope.json`. This command reads a local file. Counts go under `estimates`, while billed requests and total CPU remain unknown. Adaptive sampling can yield different counts across queries, and CPU percentiles cannot determine total CPU time. [GraphQL response format](https://developers.cloudflare.com/analytics/graphql-api/tutorials/querying-workers-metrics/) · [Single-worker summary example](https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/configuration/observability/) · [Sampling](https://developers.cloudflare.com/analytics/graphql-api/sampling/) · [Workers pricing meters](https://developers.cloudflare.com/workers/platform/pricing/)
+
+For other exports, normalize one `usage` map as documented in [policy](policy.md). Write separate cumulative snapshots in [forecast format](model.md#billing-cycle-forecast) for complete-day projections. Diagnose static code and offline exports with local tools.
 
 ## Add or update a provider
 
