@@ -1,0 +1,68 @@
+{
+  "candidate_base": "25b6c626f508321abd9e1fd924b1255f7f015356",
+  "candidate_dirty": false,
+  "elapsed_ms": 67,
+  "passed": true,
+  "protocol_anchor": "5792b943827b2ce3e295f61dd22ed503deb7ce92",
+  "protocol_digest": "e4194b88871920b10f576fa2aeb991004be757556fde4e19b23f4792f7152791",
+  "rows": {
+    "duplicate": {
+      "digest": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "edge_walks": 0,
+      "error": "choose 1\u201316 distinct entrypoints",
+      "requested": 2,
+      "source_reads": 0
+    },
+    "limited": {
+      "digest": "67e0bf86ff907d0484f335e40b00c4de35ee93f7d9135fa29f9bd5b81e0de2a7",
+      "edge_walks": 1,
+      "error": null,
+      "requested": 4,
+      "source_reads": 7
+    },
+    "maximum": {
+      "digest": "6a76df058ac4c4bd22b6e3dfca4f4c8151d0d10c9273d653b51ae656d5df6c2e",
+      "edge_walks": 1,
+      "error": null,
+      "requested": 16,
+      "source_reads": 19
+    },
+    "mixed": {
+      "digest": "056636cf111d1641daf9669a32de37e7d5bd4018783d8ca15483d09ae2623e3e",
+      "edge_walks": 1,
+      "error": null,
+      "requested": 5,
+      "source_reads": 7
+    },
+    "scheduled": {
+      "digest": "a026deca73ca0d96db8a4841e720a3ce93e0e5840a9c650203950a6b7b65aa72",
+      "edge_walks": 1,
+      "error": null,
+      "requested": 3,
+      "source_reads": 9
+    },
+    "single": {
+      "digest": "39520a2179db6a165eec6d943c9d1444b97aa84d4c072c0fef30a89b39aef96c",
+      "edge_walks": 1,
+      "error": null,
+      "requested": 1,
+      "source_reads": 7
+    },
+    "too-many": {
+      "digest": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "edge_walks": 0,
+      "error": "choose 1\u201316 distinct entrypoints",
+      "requested": 17,
+      "source_reads": 0
+    },
+    "unknown": {
+      "digest": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "edge_walks": 0,
+      "error": "unknown entrypoint in static inventory",
+      "requested": 2,
+      "source_reads": 7
+    }
+  },
+  "suite": "shared-static-route-traces",
+  "version": 1
+}

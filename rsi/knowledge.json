@@ -524,7 +524,7 @@
       ]
     },
     "route-static-cost-evidence": {
-      "conditions": "Use resolved import paths to narrow investigation. Imports and possible hosting establish potential meters; measured usage is needed for charges and request-time execution.",
+      "conditions": "Use resolved import paths to narrow investigation. Imports and possible hosting establish potential meters; measured usage is needed for charges and request-time execution. When checking multiple entrypoints in the same project, group paths in one trace command to share the scan and edge index.",
       "evidence": "rsi/evidence/route-meter-trace.json",
       "lesson": "Six mixed-fixture cases returned the expected per-route service evidence or explicit limit/error, with unrelated packages excluded and a cyclic catalogue trace bounded.",
       "status": "validated",

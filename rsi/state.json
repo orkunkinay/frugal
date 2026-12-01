@@ -959,6 +959,7 @@
       "suite": "sensitivity-quote-effort"
     },
     "reuse-static-scan-for-route-batch": {
+      "baseline_commit": "df118fcc871017756c6a0802f8abefd185459587",
       "estimate": {
         "confidence": ".94",
         "effort_usd": 1,
@@ -972,9 +973,13 @@
         "seconds": 30,
         "tokens": 3400
       },
+      "evidence": "rsi/evidence/shared-static-route-traces.json",
+      "evidence_sha256": "377e5a4a39186a101f8874b48c272be9cf14478cb55d5cdca263d53e0ba11627",
+      "experiment_elapsed_ms": "67",
       "hypothesis": "Trace several selected routes from one bounded repository scan and one graph index. Compare with single-route reports and measure repeated file reads and edge walks on representative fixtures.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "5792b943827b2ce3e295f61dd22ed503deb7ce92",
+      "status": "accepted",
+      "suite": "shared-static-route-traces"
     },
     "revision-aware-reuse": {
       "baseline_commit": "3fdb7f63b384d27a30e8e949be5e5e6ded93b076",
@@ -1269,6 +1274,24 @@
       "protocol_anchor": "ad7dfe15e9dcae779a0e62fa85dfa57894a5e77e",
       "status": "accepted",
       "suite": "supabase-egress-split"
+    },
+    "trace-batch-guidance": {
+      "estimate": {
+        "confidence": ".89",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".92",
+        "impact_usd": 28,
+        "implementation_usd": 6,
+        "information_usd": 9,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 25,
+        "tokens": 2800
+      },
+      "hypothesis": "Use a saved multi-route trace to retrieve one bounded lesson set. Preserve direct, provider-specific guidance and quantify duplicate context avoided when routes share infrastructure.",
+      "status": "queued",
+      "suite": null
     },
     "validated-weekday-forecast": {
       "baseline_commit": "1f03baacb6b8f06cc61b4cb2e307cfb7f42d6797",
