@@ -3,6 +3,7 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from engine.discovery import scan
 
@@ -58,9 +59,26 @@ class DiscoveryTests(unittest.TestCase):
             (sub / "new.js").write_text("setInterval(() => fetch('x'),1)")
             (root / "outside.js").write_text("setInterval(() => fetch('x'),1)")
             data = scan(sub, "HEAD")
+            focused = scan(sub, "HEAD", focus=True)
+            self.assertEqual(focused["scope"], "changed-files")
+            self.assertEqual(focused["files"], 2)
+            self.assertEqual(focused["findings"], data["findings"])
             self.assertEqual(data["changed_paths"], ["new.js", "update.js"])
             self.assertEqual({row["path"] for row in data["findings"]}, {"new.js", "update.js"})
 
+
+    def test_focus_skips_deleted_and_symlinked_paths(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            with self.assertRaises(ValueError):
+                scan(root, focus=True)
+            (root / "nested").symlink_to(root, target_is_directory=True)
+            (root / "worker.py").write_text("while True:\n    client.query()\n")
+            with patch("engine.discovery.changed_paths", return_value={
+                    "deleted.py", "nested/worker.py", ".env.py", "../outside.py", "README.md"}):
+                report = scan(root, "HEAD", focus=True)
+            self.assertEqual(report["files"], 0)
+            self.assertEqual(report["findings"], [])
 
 if __name__ == "__main__":
     unittest.main()

@@ -114,6 +114,34 @@ def read_source(path):
     return None
 
 
+CANDIDATE_NAMES = {"package.json", "tsconfig.json"} | {
+    Path(name).name for provider in PROVIDERS for name in provider.configs
+}
+
+
+def is_candidate(path):
+    return path.suffix in CODE or path.name in CANDIDATE_NAMES
+
+
+def focused_candidates(root, changes):
+    paths = []
+    for name in islice(sorted(changes), MAX_ENTRIES):
+        relative = Path(name)
+        if relative.is_absolute() or any(part.startswith(".") or part in SKIP for part in relative.parts):
+            continue
+        path = root / relative
+        if not is_candidate(path):
+            continue
+        if any((root / member).is_symlink() for member in (*reversed(relative.parents), relative)
+               if member != Path(".")):
+            continue
+        if path.is_file():
+            paths.append(path)
+            if len(paths) >= MAX_FILES:
+                return paths, True
+    return paths, len(changes) > MAX_ENTRIES
+
+
 def candidates(root):
     stack = [root]
     paths = []
@@ -137,9 +165,7 @@ def candidates(root):
                     stack.append(Path(entry.path))
                 elif entry.is_file(follow_symlinks=False):
                     path = Path(entry.path)
-                    config = any(path.name == Path(name).name
-                                 for provider in PROVIDERS for name in provider.configs)
-                    if path.suffix in CODE or path.name in {"package.json", "tsconfig.json"} or config:
+                    if is_candidate(path):
                         if len(paths) >= MAX_FILES:
                             return sorted(paths), True
                         paths.append(path)
@@ -270,12 +296,14 @@ def resolve_import(path, module, aliases, root, names):
     return None
 
 
-def scan(root, base=None):
+def scan(root, base=None, *, focus=False):
     root = Path(root).resolve()
     if not root.is_dir():
         raise ValueError("scan target must be a directory")
+    if focus and base is None:
+        raise ValueError("focused scan requires a Git base")
     changes = changed_paths(root, base) if base is not None else None
-    paths, truncated = candidates(root)
+    paths, truncated = focused_candidates(root, changes) if focus else candidates(root)
     names = {path.relative_to(root).as_posix() for path in paths}
     nodes = {}
     edges = set()
@@ -310,7 +338,7 @@ def scan(root, base=None):
 
     vercel = next(provider for provider in PROVIDERS if provider.name == "vercel")
     link = root / ".vercel"
-    if link.is_dir() and not link.is_symlink():
+    if not focus and link.is_dir() and not link.is_symlink():
         for filename in ("project.json", "repo.json"):
             candidate = link / filename
             if candidate.is_file() and not candidate.is_symlink():
@@ -425,7 +453,7 @@ def scan(root, base=None):
     findings.sort(key=lambda item: (-rank[item["impact"]] - rank[item["confidence"]],
                                     rank[item["effort"]], item["path"], item["line"], item["rule"]))
     return {
-        "version": 1, "files": scanned, "skipped": skipped, "truncated": truncated,
+        "version": 1, "scope": "changed-files" if focus else "repository", "files": scanned, "skipped": skipped, "truncated": truncated,
         "changed_paths": sorted(changes) if changes is not None else None,
         "providers": {name: [dict(path=path, line=line, kind=kind) for path, line, kind in sorted(signals)]
                       for name, signals in sorted(providers.items())},

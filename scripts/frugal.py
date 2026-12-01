@@ -28,6 +28,7 @@ def cli():
     inventory = commands.add_parser("scan", help="inspect a repository without running it")
     inventory.add_argument("repo", type=Path, nargs="?", default=Path("."))
     inventory.add_argument("--base", help="compare working tree with this Git commit")
+    inventory.add_argument("--focus", action="store_true", help="with --base, read changed files only")
     inventory.add_argument("--json", action="store_true", help="emit full graph and findings")
 
     estimates = commands.add_parser("estimate", help="price a workload and its scenarios")
@@ -62,10 +63,12 @@ def cli():
 
 def run(args):
     if args.command == "scan":
-        result = scan(args.repo, args.base)
+        result = scan(args.repo, args.base, focus=args.focus)
         if args.json:
             return result, 0
         print(f"Scanned {result['files']} candidate files; {result['skipped']} skipped or unparsed.")
+        if result["scope"] == "changed-files":
+            print("Changed files only. Provider inventory and graph are partial.")
         if result["truncated"]:
             print("Scan hit a traversal or file limit. Scan relevant subdirectories separately.")
         print("Services with static evidence:", ", ".join(result["providers"]) or "none")
