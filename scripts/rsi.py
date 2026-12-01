@@ -2,18 +2,16 @@
 """Plan and record bounded Frugal experiments, retrieve lessons, and calculate net value."""
 
 import argparse
-from contextlib import closing, contextmanager
+from contextlib import contextmanager
 from decimal import Decimal, localcontext
 import hashlib
 from io import BytesIO
 from itertools import combinations
 import os
 from pathlib import Path
-import sqlite3
 import stat
 import subprocess
 import sys
-import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -373,6 +371,9 @@ def matches_recorded_decision(entry, evidence):
 
 @contextmanager
 def writable_state(path):
+    from contextlib import closing
+    import sqlite3
+
     path = path.resolve()
     lock_path = path.with_name(f".{path.name}.lock")
     # Hold a local SQLite write reservation without storing any experiment data in the lock file.
@@ -382,9 +383,11 @@ def writable_state(path):
 
 
 def replace_document(path, document):
+    from tempfile import NamedTemporaryFile
+
     temporary = None
     try:
-        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as stream:
+        with NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as stream:
             temporary = Path(stream.name)
             stream.write(as_json(document) + "\n")
         temporary.replace(path)
@@ -486,7 +489,12 @@ def main():
     value = commands.add_parser("value")
     value.add_argument("document", type=Path)
     args = parser.parse_args()
+    database_errors = ()
     try:
+        if args.command in {"record", "archive"}:
+            from sqlite3 import Error
+
+            database_errors = (Error,)
         if args.command == "plan":
             result = plan(load_state(args.state), args.seconds, args.tokens, args.limit)
         elif args.command == "summary":
@@ -508,7 +516,8 @@ def main():
             result = archive(path, args.kind, args.keys)
         else:
             result = net_value(load(args.document))
-    except (OSError, KeyError, TypeError, ValueError, AttributeError, sqlite3.Error, subprocess.SubprocessError) as error:
+    except (OSError, KeyError, TypeError, ValueError, AttributeError, ImportError,
+            subprocess.SubprocessError, *database_errors) as error:
         print(f"frugal-rsi: invalid or unavailable input ({type(error).__name__})", file=sys.stderr)
         return 2
     print(as_json(result))

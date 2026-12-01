@@ -12,6 +12,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 SUITES = {
+    "lazy-rsi-write-backends": ("rsi/write-imports-protocol-v1.json", "benchmarks/rsi_write_imports.py"),
     "specific-memory-priority": ("rsi/memory-priority-protocol-v1.json", "benchmarks/rsi_topic_priority.py"),
     "schedule-memory": ("rsi/schedule-memory-protocol-v1.json", "benchmarks/rsi_schedule_memory.py"),
     "route-rank-tail": ("rsi/route-rank-tail-protocol-v1.json", "benchmarks/rsi_route_rank_bound.py"),
@@ -189,6 +190,13 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs):
                          and number(row["observed_invocations"]) == reference[key]["archive_invocations"]
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
+                         for key, row in rows.items())
+        elif suite == "lazy-rsi-write-backends":
+            expected = contract["reference"]
+            passed = all(row["code"] == contract["exit_codes"][key] and row["saved"] is (key == "record")
+                         and row["modules"] == contract["modules"].get(key, []) and row["escaped"] is False
+                         and (row["missing_module_error"] is True if key == "blocked-record"
+                              else row["digest"] == reference[expected.get(key, key)]["digest"])
                          for key, row in rows.items())
         elif suite == "specific-memory-priority":
             passed = all(number(row["bytes"]) <= number(contract["max_bytes"])
