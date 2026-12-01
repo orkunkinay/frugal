@@ -54,6 +54,8 @@ Supply two workload models with the same scope, workload ID, currency and scenar
 Each delta is candidate minus baseline. A total stays unknown when coverage is partial, a charge is unavailable or pricing is stale. Meter lines show both sides and distinguish a missing entry from an explicit zero. Vary reuse and demand across representative scenarios before drawing a break-even conclusion. Use the [net-value calculation](rsi.md) to account for migration and operating effort.
 
 
+Use `--shared-usage common.json` when other projects or features consume the same account allowance. The version 1 file contains the comparison `scope`, an `evidence` label (`measured`, `inferred`, or `assumed`), a `source`, and a `usage` map of account-qualified meters to `unit` and `value`. Supply only unchanged usage in the same cycle and accounts. Frugal adds it to both bills before pricing and keeps matched application demand separate. A missing shared quantity keeps the affected bill unknown.
+
 ## Sweep a candidate assumption
 
 Pass `--sweep axis.json` to `compare-workloads` with default-only models. To vary the candidate's `reuse` variable, use:
