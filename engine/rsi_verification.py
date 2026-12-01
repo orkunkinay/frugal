@@ -12,6 +12,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 SUITES = {
+    "batch-budget-state": ("rsi/batch-budget-state-protocol-v1.json", "benchmarks/rsi_batch_budget_state.py"),
     "batched-admissions": ("rsi/batch-admission-protocol-v1.json", "benchmarks/rsi_batch_admission.py"),
     "policy-clock": ("rsi/policy-clock-protocol-v1.json", "benchmarks/rsi_policy_clock.py"),
     "cache-invalidation": ("rsi/cache-invalidation-protocol-v1.json", "benchmarks/rsi_cache_invalidation.py"),
@@ -180,6 +181,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs):
                          and number(row["observed_invocations"]) == reference[key]["archive_invocations"]
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
+                         for key, row in rows.items())
+        elif suite == "batch-budget-state":
+            passed = all([row["effort"]["reads"], row["effort"]["writes"]] == contract["effort"][key]
+                         and all(row[field] == reference[key][field] for field in ("quality", "admitted", "error"))
                          for key, row in rows.items())
         elif suite == "batched-admissions":
             passed = all(row["writes"] == contract["writes"][key]

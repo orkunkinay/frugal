@@ -2,6 +2,7 @@
 
 from contextlib import contextmanager
 from dataclasses import dataclass
+from functools import cache
 import hashlib
 import json
 import re
@@ -170,8 +171,7 @@ class Governor:
     def admit(self, operation, key, *, retry_hint=False):
         """Only status 'admitted' permits execution. The caller owns idempotent effects."""
         request = self._admission_input(operation, key)
-        with self.transaction() as execute:
-            return self._admit_in_transaction(execute, *request, retry_hint=retry_hint)
+        return self._admit_prepared((request,), retry_hint)[0]
 
     def admit_batch(self, requests, *, retry_hint=False):
         """Reserve an ordered group atomically and return decisions after commit."""
@@ -182,8 +182,7 @@ class Governor:
             if not isinstance(item, (list, tuple)) or len(item) != 2:
                 raise ValueError("each admission request needs an operation and an idempotency key")
             prepared.append(self._admission_input(*item))
-        with self.transaction() as execute:
-            return [self._admit_in_transaction(execute, *item, retry_hint=retry_hint) for item in prepared]
+        return self._admit_prepared(prepared, retry_hint)
 
     def _admission_input(self, operation, key):
         choices = self.config["operations"][operation]
@@ -191,7 +190,22 @@ class Governor:
             raise ValueError("expected a bounded, opaque idempotency key")
         return operation, choices, digest(key)
 
-    def _admit_in_transaction(self, execute, operation, choices, key_hash, *, retry_hint):
+    def _admit_prepared(self, requests, retry_hint):
+        with self.transaction() as execute:
+            # The ledger lock holds through commit. Each admission can update this
+            # transaction's total without rereading or writing the shared row.
+            @cache
+            def budget_state():
+                return self.state(execute)
+
+            decisions = [self._admit_in_transaction(execute, budget_state, *item, retry_hint=retry_hint)
+                         for item in requests]
+            if any(decision.status == "admitted" for decision in decisions):
+                total, _, _ = budget_state()
+                execute("UPDATE frugal_cycles SET total = ? WHERE start = ?", (compact(total), self.start))
+            return decisions
+
+    def _admit_in_transaction(self, execute, budget_state, operation, choices, key_hash, *, retry_hint):
         retry_at = None
         previous = execute("SELECT operation, action FROM frugal_admissions WHERE key = ?", (key_hash,)).fetchone()
         if previous:
@@ -201,7 +215,7 @@ class Governor:
         now = self.now(execute)
         if not self.start <= now < self.end:
             return Decision("outside-cycle")
-        total, external, frozen = self.state(execute)
+        total, external, frozen = budget_state()
         if frozen:
             return Decision("frozen")
         can_hint = retry_hint and all(rule["priority"] == "optional" and "max_in_flight" not in rule
@@ -227,8 +241,8 @@ class Governor:
             receipt = secrets.token_hex(32)
             execute("INSERT INTO frugal_admissions VALUES (?, ?, ?, ?, ?, ?, NULL)",
                     (key_hash, self.start, operation, action, digest(receipt), compact(cost)))
-            committed = {key: total[key] + cost[key] for key in self.dims}
-            execute("UPDATE frugal_cycles SET total = ? WHERE start = ?", (compact(committed), self.start))
+            for key, units in cost.items():
+                total[key] += units
             return Decision("admitted", action, receipt)
         return Decision("deferred", retry_at=retry_at)
 
