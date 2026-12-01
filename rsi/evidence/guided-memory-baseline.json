@@ -1,0 +1,100 @@
+{
+  "candidate_base": "42d613589e7b56a6c95cc5a376ca56aa735808cf",
+  "candidate_dirty": false,
+  "elapsed_ms": 9,
+  "passed": null,
+  "protocol_anchor": "42d613589e7b56a6c95cc5a376ca56aa735808cf",
+  "protocol_digest": "f16a3e4a03ff411c9a749b2755688180baebe4bd1a7ae7692a415962968eedbb",
+  "rows": {
+    "cloudflare-brief": {
+      "expected": {
+        "ids": [
+          "cloudflare-analytics-estimates"
+        ],
+        "tags": [
+          "cloudflare"
+        ]
+      },
+      "observed": {
+        "manual": []
+      }
+    },
+    "failed-runtime": {
+      "expected": {
+        "ids": [
+          "probe-before-every-admission"
+        ],
+        "tags": [
+          "overhead",
+          "reliability"
+        ]
+      },
+      "observed": {
+        "manual": []
+      }
+    },
+    "manual-plus-scan": {
+      "expected": {
+        "ids": [
+          "event-conditioned-forecast"
+        ],
+        "tags": [
+          "forecast"
+        ]
+      },
+      "observed": {
+        "manual": [
+          "event-conditioned-forecast"
+        ]
+      }
+    },
+    "python-loop": {
+      "expected": {
+        "ids": [
+          "ambleout-source-rendering-evidence",
+          "python-iteration-fanout"
+        ],
+        "tags": [
+          "analysis",
+          "database"
+        ]
+      },
+      "observed": {
+        "manual": []
+      }
+    },
+    "supabase-trace": {
+      "expected": {
+        "ids": [
+          "supabase-egress-inclusive-totals"
+        ],
+        "tags": [
+          "database",
+          "supabase"
+        ]
+      },
+      "observed": {
+        "manual": []
+      }
+    },
+    "unknown-signals": {
+      "expected": {
+        "ids": [],
+        "tags": []
+      },
+      "observed": {
+        "manual": []
+      }
+    },
+    "wrong-report": {
+      "expected": {
+        "invalid": true
+      },
+      "observed": {
+        "manual": []
+      }
+    }
+  },
+  "suite": "guided-memory",
+  "version": 1
+}
