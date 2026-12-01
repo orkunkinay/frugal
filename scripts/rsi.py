@@ -161,6 +161,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 SUITES = {
+    "shared-budget-crossing": ("rsi/budget-crossing-protocol-v1.json", "benchmarks/rsi_budget_crossing.py"),
     "legacy-baseline": ("rsi/legacy-baseline-protocol-v1.json", "benchmarks/rsi_legacy_baseline.py"),
     "batch-evidence-inputs": ("rsi/batch-input-protocol-v1.json", "benchmarks/rsi_batch_inputs.py"),
     "relative-git-inventory": ("rsi/git-relative-protocol-v1.json", "benchmarks/rsi_relative_git.py"),
@@ -320,6 +321,14 @@ def verdict(state, evidence, entry=None):
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
                          for key, row in rows.items())
+        elif suite == "shared-budget-crossing":
+            passed = True
+            for key, row in rows.items():
+                prior = reference[key]
+                quotes, before = number(row["quotes"]), number(prior["quotes"])
+                passed &= (row["output_sha256"] == prior["output_sha256"] and row["budget"] == prior["budget"]
+                           and (0 < quotes < before if key in {"steady", "unbilled-variation", "already-reached"}
+                                else quotes == before))
         elif suite == "legacy-baseline":
             passed = all(row["observed"] == reference[key]["expected"] for key, row in rows.items())
         elif suite == "batch-evidence-inputs":

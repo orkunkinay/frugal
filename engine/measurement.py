@@ -125,6 +125,7 @@ def _forecast(series, profiles, as_of):
         if "budget" in series:
             cap = number(series["budget"])
             budget = {"limit": cap, "days_to_limit": {}, "status": {}}
+            crossings = {}
             for label, bill in bills.items():
                 result = None
                 status = "unknown"
@@ -132,20 +133,11 @@ def _forecast(series, profiles, as_of):
                     status = "beyond_cycle"
                     if bill["modeled_total"] >= cap:
                         status = "reaches_limit"
-                        lo, hi = 0, (end - cutoff).days
-                        while lo < hi:
-                            middle = (lo + hi) // 2
-                            at_day = {
-                                key: dict(unit=unit, value=(meter_results[key]["current"] +
-                                          meter_results[key]["rate_per_day"][label] * middle).quantize(number("1e-18")))
-                                for key, unit in keys.items()
-                            }
-                            current = quote(profiles, series["accounts"], at_day, series["currency"], as_of)
-                            if current["modeled_total"] >= cap:
-                                hi = middle
-                            else:
-                                lo = middle + 1
-                        result = lo
+                        rates = tuple(meter_results[key]["rate_per_day"][label] for key in keys)
+                        if rates not in crossings:
+                            crossings[rates] = days_to_budget(series, profiles, as_of, keys, meter_results,
+                                                              rates, cap, (end - cutoff).days)
+                        result = crossings[rates]
                 budget["days_to_limit"][label] = result
                 budget["status"][label] = status
     result = dict(version=1, kind="projected", scope=series["scope"], source=series["source"],
@@ -164,6 +156,20 @@ def _forecast(series, profiles, as_of):
             price = quote(profiles, series["accounts"], conditional_meters, series["currency"], as_of)
         result["conditional"] = dict(kind="projected", events=windows, usage=usage, pricing=price)
     return result
+
+
+def days_to_budget(series, profiles, as_of, units, meters, rates, cap, days):
+    lo, hi = 0, days
+    while lo < hi:
+        middle = (lo + hi) // 2
+        usage = {key: dict(unit=unit, value=(meters[key]["current"] + rate * middle).quantize(number("1e-18")))
+                 for (key, unit), rate in zip(units.items(), rates)}
+        bill = quote(profiles, series["accounts"], usage, series["currency"], as_of)
+        if bill["modeled_total"] >= cap:
+            hi = middle
+        else:
+            lo = middle + 1
+    return lo
 
 
 def project_events(events, meters, expected, cutoff, end):
