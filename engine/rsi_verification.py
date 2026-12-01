@@ -17,6 +17,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "timed-cache-replay": ("rsi/timed-cache-protocol-v1.json", "benchmarks/rsi_timed_cache.py"),
     "reuse-paired-evaluation-points": ("rsi/reused-paired-points-protocol-v1.json",
                                        "benchmarks/rsi_reused_pair_points.py"),
     "paired-sensitivity-interactions": ("rsi/paired-sensitivity-protocol-v1.json",
@@ -310,6 +311,20 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                          and number(row["evaluations"]) <= number(contract["evaluation_limits"][key])
                          and number(row["quotes"]) <= number(reference[key]["quotes"])
                          for key, row in rows.items())
+        elif suite == "timed-cache-replay":
+            passed = True
+            for key, row in rows.items():
+                if key in contract["errors"]:
+                    passed &= row["error"] == contract["errors"][key]
+                elif key == "legacy":
+                    passed &= row["digest"] == reference[key]["digest"]
+                else:
+                    passed &= row["oracle"] is True
+                    if key in contract["differences"]:
+                        before = reference[key]["capacities"]
+                        differences = [after["origin_requests"] - prior["origin_requests"]
+                                       for prior, after in zip(before, row["capacities"], strict=True)]
+                        passed &= differences == contract["differences"][key]
         elif suite == "shared-static-route-traces":
             passed = all([row["source_reads"], row["edge_walks"]] == contract["effort"][key]
                          and (row["error"] == contract["invalid"][key] if key in contract["invalid"] else
