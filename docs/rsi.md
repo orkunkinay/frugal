@@ -318,6 +318,10 @@ Five earlier decisions moved out of active state after all 62 records passed. Th
 
 The 16-route fixture went from 304 source-read calls to 19 and from 16 edge walks to one. All successful per-route reports matched the separate commands, including schedule details and traversal limits. For the nine reviewed Ambleout routes across two local archives, separate scans made 4,917 read calls. One scan per revision made 1,087 and returned the same traces. These are local source analysis counts. [Frozen trace evidence](../rsi/evidence/shared-static-route-traces.json) · [Ambleout source replay](ambleout.md#local-replay)
 
+Larger inventories also share provider and finding lookups. Path field reads fell from 96,403 to 6,173 in the sparse fixture and from 240,308 to 13,214 in the dense fixture. All seven outputs matched, including ranked findings and omission counts. An unconditional index added about 36–57 microseconds in the archived Ambleout graphs. Both now use direct filtering because their inventories have fewer than 64 evidence rows. Paired local timings there were mixed in the accepted version. [Evidence](../rsi/evidence/trace-evidence-sharing.json)
+
+Five earlier decisions moved out of active state after all 61 passed deep verification. The 56 retained decisions passed again. Recover the original entries with `git show 3b4b001:rsi/state.json`.
+
 ## Resume
 
 ```sh
@@ -406,6 +410,7 @@ python3 benchmarks/rsi_policy_precision.py --anchor 687ad96
 python3 benchmarks/rsi_batch_trace.py --anchor 5792b94
 python3 benchmarks/rsi_batch_guidance.py --anchor d8925d5
 python3 benchmarks/rsi_irregular_forecast.py --anchor f836cbb
+python3 benchmarks/rsi_trace_evidence.py --anchor 23cf357
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.

@@ -536,9 +536,9 @@
       ]
     },
     "route-static-cost-evidence": {
-      "conditions": "Use resolved import paths to narrow investigation. Imports and possible hosting establish potential meters; measured usage is needed for charges and request-time execution. When checking multiple entrypoints in the same project, group paths in one trace command to share the scan and edge index.",
-      "evidence": "rsi/evidence/route-meter-trace.json",
-      "lesson": "Six mixed-fixture cases returned the expected per-route service evidence or explicit limit/error, with unrelated packages excluded and a cyclic catalogue trace bounded.",
+      "conditions": "Use resolved import paths to narrow investigation. Imports and possible hosting establish potential meters. Group paths in one trace command to share the scan and edge index. Frugal indexes evidence only for larger inventories.",
+      "evidence": "rsi/evidence/trace-evidence-sharing.json",
+      "lesson": "Large route batches share evidence lookup while preserving each report. Field reads fell from 96,403 to 6,173 for sparse evidence and from 240,308 to 13,214 for dense evidence. The two Ambleout archives used the small-inventory path.",
       "status": "validated",
       "tags": [
         "analysis",
