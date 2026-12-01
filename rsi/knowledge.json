@@ -94,6 +94,17 @@
         "overhead"
       ]
     },
+    "close-before-atomic-replace": {
+      "conditions": "Failure-injection tests exercise ordering and cleanup on this platform. Windows behavior still requires a native test run.",
+      "evidence": "rsi/evidence/checkpoint-lifecycle.json",
+      "lesson": "Temporary checkpoints now close before replacement. Failed replacements preserve state, archive rejects malformed evidence, and outside targets have no side effects.",
+      "status": "validated",
+      "tags": [
+        "git",
+        "reliability",
+        "quality"
+      ]
+    },
     "cloudflare-analytics-estimates": {
       "conditions": "Use a reviewed single-account ungrouped GraphQL summary. Adaptive sampling can change counts, and CPU quantiles cannot establish total billable CPU.",
       "evidence": "rsi/evidence/cloudflare-offline-import.json",

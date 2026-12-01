@@ -185,6 +185,7 @@
       "suite": "brief-graph-effort"
     },
     "checkpoint-lifecycle-controls": {
+      "baseline_commit": "63d6a0a4b563a037d26121498bb74cb58a5d2229",
       "estimate": {
         "confidence": ".9",
         "effort_usd": 1,
@@ -198,9 +199,13 @@
         "seconds": 16,
         "tokens": 1800
       },
+      "evidence": "rsi/evidence/checkpoint-lifecycle.json",
+      "evidence_sha256": "8f8be0e6fb014a058769a156721d0cc538ac60c87744da49102cd9cc15fe234f",
+      "experiment_elapsed_ms": "331",
       "hypothesis": "Close temporary checkpoints before replacement, prevent rejected archives from touching paths outside the checkout, and require committed archives to contain valid decision metadata.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "76063fe51fc7f059f8f6e64fdddde3652dff2452",
+      "status": "accepted",
+      "suite": "checkpoint-lifecycle"
     },
     "cloudflare-offline-analytics-evidence": {
       "baseline_commit": "96a37d7e53bab22ef8365b2575f7b9299e21d242",
@@ -496,6 +501,24 @@
       "protocol_anchor": "dbf469867c0f489286896c75e09ab842f08bc750",
       "status": "accepted",
       "suite": "revision-reuse"
+    },
+    "frontier-with-uncertainty": {
+      "estimate": {
+        "confidence": ".79",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".88",
+        "impact_usd": 35,
+        "implementation_usd": 5,
+        "information_usd": 8,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 24,
+        "tokens": 2550
+      },
+      "hypothesis": "Test an interval-aware Pareto comparison that preserves point results, reports uncertain quality constraints, and avoids treating overlapping estimates as decisive.",
+      "status": "queued",
+      "suite": null
     },
     "lean-cli-cold-start": {
       "baseline_commit": "9cfbbcb4a3305b695232c3ba4427c60e89e00921",

@@ -1,0 +1,58 @@
+{
+  "candidate_base": "d5b922749e6b09b28858aab951b78fe207800c7e",
+  "candidate_dirty": false,
+  "elapsed_ms": 331,
+  "passed": true,
+  "protocol_anchor": "76063fe51fc7f059f8f6e64fdddde3652dff2452",
+  "protocol_digest": "f5dbbab4602f7c593f16d1b5f757b4abc2235e1e7e83b127121217834a0f913a",
+  "rows": {
+    "closed-replace": {
+      "expected": {
+        "completed": true,
+        "leftover": 0,
+        "original": false
+      },
+      "observed": {
+        "completed": true,
+        "leftover": 0,
+        "original": false
+      }
+    },
+    "corrupt-evidence": {
+      "expected": {
+        "rejected": true,
+        "unchanged": true
+      },
+      "observed": {
+        "rejected": true,
+        "unchanged": true
+      }
+    },
+    "outside-checkout": {
+      "expected": {
+        "lock_exists": false,
+        "rejected": true,
+        "unchanged": true
+      },
+      "observed": {
+        "lock_exists": false,
+        "rejected": true,
+        "unchanged": true
+      }
+    },
+    "replace-failure": {
+      "expected": {
+        "completed": false,
+        "leftover": 0,
+        "original": true
+      },
+      "observed": {
+        "completed": false,
+        "leftover": 0,
+        "original": true
+      }
+    }
+  },
+  "suite": "checkpoint-lifecycle",
+  "version": 1
+}
