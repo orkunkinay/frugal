@@ -94,6 +94,17 @@
         "storage"
       ]
     },
+    "command-specific-cli-imports": {
+      "conditions": "Load project modules in the chosen command. Retain frozen stdout, stderr, exit codes, and generated script bytes. Measured wall time is local.",
+      "evidence": "rsi/evidence/lean-cli-startup.json",
+      "lesson": "Eight isolated CLI invocations loaded 1\u20134 project modules each instead of 12 and produced identical outputs.",
+      "status": "validated",
+      "tags": [
+        "overhead",
+        "analysis",
+        "runtime"
+      ]
+    },
     "compact-review-handoff": {
       "conditions": "Expand the full report when omitted findings or cross-service dependencies can change the decision. Serialized bytes are a context-size proxy.",
       "evidence": "rsi/evidence/context-brief.json",

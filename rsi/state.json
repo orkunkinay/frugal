@@ -342,6 +342,7 @@
       "suite": "revision-reuse"
     },
     "lean-cli-cold-start": {
+      "baseline_commit": "9cfbbcb4a3305b695232c3ba4427c60e89e00921",
       "estimate": {
         "confidence": ".83",
         "effort_usd": 1,
@@ -355,9 +356,13 @@
         "seconds": 16,
         "tokens": 1600
       },
+      "evidence": "rsi/evidence/lean-cli-startup.json",
+      "evidence_sha256": "d8098a589b889c5b6496ee01c3af5a8eb23819f3d5ad70ced1c0111466f99130",
+      "experiment_elapsed_ms": "1999",
       "hypothesis": "Load only command-specific modules at startup while preserving every exercised CLI output, exit code and generated artifact.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "700f0833e3c97c5e561ce395f5ba8b3bbc328906",
+      "status": "accepted",
+      "suite": "lean-cli-startup"
     },
     "long-lived-index": {
       "estimate": {
@@ -605,6 +610,24 @@
       "status": "accepted",
       "suite": "concurrent-revision"
     },
+    "route-meter-trace": {
+      "estimate": {
+        "confidence": ".68",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".86",
+        "impact_usd": 39,
+        "implementation_usd": 9,
+        "information_usd": 8,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 27,
+        "tokens": 2750
+      },
+      "hypothesis": "Trace statically resolved imports from one entrypoint to potential service meters with bounded traversal, preserve provenance, and test paths against a small mixed-architecture fixture.",
+      "status": "queued",
+      "suite": null
+    },
     "serialize-local-decisions": {
       "baseline_commit": "f6435ab5bafa5145ae14a207a377fcc601d0de88",
       "estimate": {
@@ -737,6 +760,24 @@
       "protocol_anchor": "34313e0e9e79f7309a4b760d4c47244ebf2b35b9",
       "status": "accepted",
       "suite": "stale-meter-observation"
+    },
+    "unpriced-paths-skip-catalog": {
+      "estimate": {
+        "confidence": ".92",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".88",
+        "impact_usd": 19,
+        "implementation_usd": 4,
+        "information_usd": 7,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 14,
+        "tokens": 1450
+      },
+      "hypothesis": "Avoid loading price catalogs for measured policies and meter-only forecasts when no pricing override was requested.",
+      "status": "queued",
+      "suite": null
     },
     "version-check-budget": {
       "baseline_commit": "42d6abf8e7445dcf769c4f98049fa79c959f39ed",
