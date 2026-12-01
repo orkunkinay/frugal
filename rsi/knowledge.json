@@ -292,9 +292,9 @@
       ]
     },
     "javascript-repeated-query-scope": {
-      "conditions": "A bounded lexical scan recognizes braced for loops and inline map or forEach callbacks. It cannot determine whether a nested deferred closure executes.",
-      "evidence": "rsi/evidence/javascript-iteration.json",
-      "lesson": "Counted JavaScript replays found all eight repeated-query cases instead of three. False positives fell from five to one. A query in an uncalled closure is still flagged.",
+      "conditions": "A bounded lexical scan recognizes braced for loops and inline map or forEach callbacks. It cannot determine whether a nested deferred closure executes. An unbraced loop looks only for a direct call at its statement start.",
+      "evidence": "rsi/evidence/javascript-unbraced-loop-work.json",
+      "lesson": "Counted JavaScript replays found all eight repeated-query cases instead of three. False positives fell from five to one. A query in an uncalled closure is still flagged. This detected seven additional direct loops without adding false alarms in the fourteen-case test.",
       "status": "validated",
       "tags": [
         "analysis",

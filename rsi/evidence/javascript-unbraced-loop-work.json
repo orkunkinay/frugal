@@ -1,0 +1,154 @@
+{
+  "candidate_base": "b27f66dae93e7679ee61c1e0b2dc3bd34d58f7c2",
+  "candidate_dirty": false,
+  "elapsed_ms": 418,
+  "passed": true,
+  "protocol_anchor": "af0b2b0420a42627780af7314c3358f37ac1688a",
+  "protocol_digest": "f4d8e34d9e97f35471832a80a8e31251f3553530cbc4e63c6ac998ca26a2c6ab",
+  "rows": {
+    "async-iterator": {
+      "calls": [
+        2,
+        5
+      ],
+      "files": 1,
+      "lines": [
+        1
+      ],
+      "truncated": false
+    },
+    "automatic-semicolon": {
+      "calls": [
+        1,
+        1
+      ],
+      "files": 1,
+      "lines": [],
+      "truncated": false
+    },
+    "await": {
+      "calls": [
+        2,
+        5
+      ],
+      "files": 1,
+      "lines": [
+        1
+      ],
+      "truncated": false
+    },
+    "body-next-line": {
+      "calls": [
+        2,
+        5
+      ],
+      "files": 1,
+      "lines": [
+        1
+      ],
+      "truncated": false
+    },
+    "braced": {
+      "calls": [
+        2,
+        5
+      ],
+      "files": 1,
+      "lines": [
+        1
+      ],
+      "truncated": false
+    },
+    "classic": {
+      "calls": [
+        2,
+        5
+      ],
+      "files": 1,
+      "lines": [
+        1
+      ],
+      "truncated": false
+    },
+    "deferred": {
+      "calls": [
+        0,
+        0
+      ],
+      "files": 1,
+      "lines": [],
+      "truncated": false
+    },
+    "empty-statement": {
+      "calls": [
+        1,
+        1
+      ],
+      "files": 1,
+      "lines": [],
+      "truncated": false
+    },
+    "guarded": {
+      "calls": [
+        1,
+        4
+      ],
+      "files": 1,
+      "lines": [],
+      "truncated": false
+    },
+    "in": {
+      "calls": [
+        2,
+        5
+      ],
+      "files": 1,
+      "lines": [
+        1
+      ],
+      "truncated": false
+    },
+    "iterator-setup": {
+      "calls": [
+        1,
+        1
+      ],
+      "files": 1,
+      "lines": [],
+      "truncated": false
+    },
+    "next-statement": {
+      "calls": [
+        1,
+        1
+      ],
+      "files": 1,
+      "lines": [],
+      "truncated": false
+    },
+    "of": {
+      "calls": [
+        2,
+        5
+      ],
+      "files": 1,
+      "lines": [
+        1
+      ],
+      "truncated": false
+    },
+    "void": {
+      "calls": [
+        2,
+        5
+      ],
+      "files": 1,
+      "lines": [
+        1
+      ],
+      "truncated": false
+    }
+  },
+  "suite": "javascript-unbraced-loop-work",
+  "version": 1
+}

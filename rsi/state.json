@@ -690,6 +690,7 @@
       "suite": "javascript-iteration"
     },
     "javascript-unbraced-loop-work": {
+      "baseline_commit": "40d45bdcd853aa9783b16d8ab8bdc16178f23142",
       "estimate": {
         "confidence": ".85",
         "effort_usd": 1,
@@ -703,9 +704,13 @@
         "seconds": 24,
         "tokens": 2950
       },
+      "evidence": "rsi/evidence/javascript-unbraced-loop-work.json",
+      "evidence_sha256": "cd881c614294a67420aca36236bfe4bc8fc669fec89cc977769f34d28e7f6909",
+      "experiment_elapsed_ms": "418",
       "hypothesis": "Detect direct network and database expression statements in unbraced JavaScript loops without treating a later one-time request or deferred callback as repeated work.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "af0b2b0420a42627780af7314c3358f37ac1688a",
+      "status": "accepted",
+      "suite": "javascript-unbraced-loop-work"
     },
     "lazy-rsi-write-backends": {
       "baseline_commit": "d46efade308f444bddb73d1248db3635907a2130",
