@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "suites": {
+    "concurrent-recording": {
+      "scenarios": ["different-decisions", "same-decision", "first-writer-fails"],
+      "quality": "Keep both decisions from concurrent writers of distinct hypotheses. Exactly one writer may record a single queued hypothesis. A failed first writer must leave the state live and must not prevent the other writer from completing."
+    }
+  }
+}
