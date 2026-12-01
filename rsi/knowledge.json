@@ -400,6 +400,18 @@
         "traffic"
       ]
     },
+    "paired-workload-assumptions": {
+      "conditions": "Choose two explicit, credible sensitivity ranges and evaluate their four combinations at the same pricing date. A numeric interaction applies to the selected ranges and available cost coverage.",
+      "evidence": "rsi/evidence/paired-sensitivity-interactions.json",
+      "lesson": "In local fixtures independent changes missed a four-dollar joint increase when crossing either an allowance or a pricing tier. Constant billing made eight unbilled pairs reuse one quote.",
+      "status": "validated",
+      "tags": [
+        "pricing",
+        "simulation",
+        "growth",
+        "sensitivity"
+      ]
+    },
     "periodic-anomaly-context": {
       "conditions": "Only use the comparison when the held-out weekday model qualifies. It uses past occurrences of the same weekday and keeps the ordinary alert available.",
       "evidence": "rsi/evidence/weekday-anomaly.json",

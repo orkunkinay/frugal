@@ -823,6 +823,7 @@
       "suite": "paired-scenario-frontier"
     },
     "paired-sensitivity-interactions": {
+      "baseline_commit": "fd813465e5ce856b0a17dc0762aee40e966fe85d",
       "estimate": {
         "confidence": ".84",
         "effort_usd": 1,
@@ -836,9 +837,13 @@
         "seconds": 26,
         "tokens": 3300
       },
+      "evidence": "rsi/evidence/paired-sensitivity-interactions.json",
+      "evidence_sha256": "0183b944e0109800e56fdf56bdc6d763ebb9158129256cff3f2de4571a4ed29d",
+      "experiment_elapsed_ms": "17",
       "hypothesis": "Evaluate a requested pair of workload assumptions at four independently chosen corners. Surface departures from an additive usage or price forecast while preserving unknown values and the ordinary analysis budget.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "433c5dedf009f2416c31f7e325c00a8f199924ff",
+      "status": "accepted",
+      "suite": "paired-sensitivity-interactions"
     },
     "precision-independent-net-value": {
       "baseline_commit": "d2ab9cc92b5d93cf17d4a41b8f6972ef837fe46b",
@@ -952,6 +957,24 @@
       "protocol_anchor": "a2aec3e6a82da6b7fda2ba9e81ed24b126f1dab8",
       "status": "accepted",
       "suite": "batch-budget-state"
+    },
+    "reuse-paired-evaluation-points": {
+      "estimate": {
+        "confidence": ".87",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".84",
+        "impact_usd": 24,
+        "implementation_usd": 6,
+        "information_usd": 8,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 21,
+        "tokens": 2650
+      },
+      "hypothesis": "Reuse expected and one-factor reports when a pair corner repeats the exact workload assumptions. Count deterministic equation evaluations and quote calls. Keep selection and unknown outcomes unchanged.",
+      "status": "queued",
+      "suite": null
     },
     "reuse-sensitivity-baseline-price": {
       "baseline_commit": "35d7a93a46b0cbac089ae0d8a28872b1799a4357",
