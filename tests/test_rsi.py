@@ -22,6 +22,7 @@ class RSITests(unittest.TestCase):
     def test_uneconomic_or_paid_options_are_deferred(self):
         state = deepcopy(self.state)
         entry = state["hypotheses"]["meter-coupling"]
+        entry["status"] = "queued"
         entry["estimate"]["experiment_usd"] = 1
         result = plan(state, 90, 18000, 10)
         self.assertEqual(result["deferred"]["meter-coupling"], "needs-review-or-paid-authorization")
