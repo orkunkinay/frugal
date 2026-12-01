@@ -1,0 +1,54 @@
+{
+  "candidate_base": "e8ed05dc295ce2f99ad6fdbf5cdaad3a9c71c4fb",
+  "candidate_dirty": false,
+  "elapsed_ms": 18,
+  "passed": null,
+  "protocol_anchor": "e8ed05dc295ce2f99ad6fdbf5cdaad3a9c71c4fb",
+  "protocol_digest": "751d192811ad5b7151ab3950ef67992dc86d2e66e86dde2427f54c011f7aa564",
+  "rows": {
+    "churn": {
+      "direct": {
+        "mismatches": 0,
+        "origin_reads": 382,
+        "peak_entries": 0,
+        "revision_reads": 0
+      },
+      "ttl": {
+        "mismatches": 247,
+        "origin_reads": 135,
+        "peak_entries": 8,
+        "revision_reads": 0
+      }
+    },
+    "cold": {
+      "direct": {
+        "mismatches": 0,
+        "origin_reads": 382,
+        "peak_entries": 0,
+        "revision_reads": 0
+      },
+      "ttl": {
+        "mismatches": 0,
+        "origin_reads": 382,
+        "peak_entries": 16,
+        "revision_reads": 0
+      }
+    },
+    "warm": {
+      "direct": {
+        "mismatches": 0,
+        "origin_reads": 382,
+        "peak_entries": 0,
+        "revision_reads": 0
+      },
+      "ttl": {
+        "mismatches": 22,
+        "origin_reads": 135,
+        "peak_entries": 8,
+        "revision_reads": 0
+      }
+    }
+  },
+  "suite": "revision-reuse",
+  "version": 1
+}

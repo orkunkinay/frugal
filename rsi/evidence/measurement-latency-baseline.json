@@ -1,0 +1,34 @@
+{
+  "candidate_base": "e8ed05dc295ce2f99ad6fdbf5cdaad3a9c71c4fb",
+  "candidate_dirty": false,
+  "elapsed_ms": 18,
+  "passed": null,
+  "protocol_anchor": "e8ed05dc295ce2f99ad6fdbf5cdaad3a9c71c4fb",
+  "protocol_digest": "751d192811ad5b7151ab3950ef67992dc86d2e66e86dde2427f54c011f7aa564",
+  "rows": {
+    "no-complete-points": {
+      "baseline_rate": "0",
+      "expected": {
+        "rejected": true
+      }
+    },
+    "provisional-zero": {
+      "baseline_rate": "0",
+      "expected": {
+        "complete_through": "2026-11-04",
+        "provisional": 4,
+        "rate": 100
+      }
+    },
+    "verified-zero": {
+      "baseline_rate": "0",
+      "expected": {
+        "complete_through": "2026-11-08",
+        "provisional": 0,
+        "rate": 0
+      }
+    }
+  },
+  "suite": "measurement-latency",
+  "version": 1
+}
