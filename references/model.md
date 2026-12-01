@@ -73,3 +73,6 @@ To price a scenario separately from the ordinary forecast, add an `events` list 
 ```
 
 Dates are inclusive at the start and exclusive at the end. An event replaces the expected daily increment only in that window, which must be in the unobserved portion of the cycle. Use the measured meter's unit. Windows cannot overlap for one meter. The additional `conditional` section reports usage and any configured price model. The ordinary forecast and budget decision retain their original meaning. Conditional pricing is subject to its listed pricing coverage and freshness. If a schedule changes, revise the scenario instead of interpreting it as measured usage.
+
+
+Mark a dated snapshot with `"complete": false` when its data is provisional. Frugal leaves its values outside the cumulative forecast and reports the latest known complete cutoff separately. Unmarked snapshots carry the existing assumption of completeness. Keep explicit final zeros when the provider confirms them. A series of provisional snapshots alone has no observed baseline.

@@ -36,6 +36,12 @@ The combined evaluation portions took about 25 ms on the development machine. Th
 
 The fixtures use assumed tariffs and loads. They establish neither customer savings nor production forecast accuracy.
 
+## Fourth round
+
+Revision-aware reuse matched every response from the direct path in the isolated, access-controlled replay. Warm traffic needed 38 origin reads instead of 382. A remote revision check per authorised request would have raised that total to 420. Cold and high-churn traffic saved no origin reads. The TTL comparison returned 12 stale responses in the warm trace and 184 in the high-churn trace. The candidate cache stayed within 16 entries. The measurements support testing reuse where an authoritative revision is already available and cheap to read. Any real design still needs concurrency, authorization and version-source guarantees. [Evidence](../rsi/evidence/revision-reuse.json)
+
+Frugal now ignores snapshots marked provisional. In the delayed-feed fixture, four provisional cumulative placeholders would previously have moved the forecast from 100 MB per day to zero. The explicit cutoff preserves 100 MB per day while the four snapshots are pending. The identical finalized series forecasts zero, and a series with no complete snapshot fails clearly. [Evidence](../rsi/evidence/measurement-latency.json)
+
 ## Resume
 
 ```sh
@@ -48,6 +54,8 @@ python3 benchmarks/rsi_round2.py regime-confirmation --anchor c8951ef
 python3 benchmarks/rsi_round2.py meter-coupling --anchor c8951ef
 python3 benchmarks/rsi_round3.py reuse-sweep --anchor 4d7a61b
 python3 benchmarks/rsi_round3.py event-forecast --anchor 4d7a61b
+python3 benchmarks/rsi_round4.py revision-reuse --anchor dbf4698
+python3 benchmarks/rsi_round4.py measurement-latency --anchor dbf4698
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Scores rank expected benefit plus information value, less implementation effort and risk, per estimated experiment second. Treat those inputs as guesses. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -60,6 +68,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Compare version-aware reuse with direct reads and a TTL under sparse demand, warm traffic and high churn. Preserve freshness and access and account for version checks as well as saved reads.
-2. Prevent explicitly provisional billing snapshots from becoming false evidence of zero demand.
-3. Reconcile real usage and tariff scopes when approved inputs are available. Revisit a persistent repository index only when measured repeated audits justify its cost.
+1. Reconcile archived usage and tariff scopes. Keep observability, billing and missing storage or database usage separate.
+2. Test a bounded authority lookup for version-aware reuse. Include the cost of checking versions and account for freshness under failures.
+3. Revisit a persistent repository index only when measured repeated audits justify its cost.
