@@ -1,0 +1,136 @@
+{
+  "candidate_base": "5ef18eb7f7af1da7c2cc0526137841b45e4e0887",
+  "candidate_dirty": false,
+  "elapsed_ms": 18,
+  "passed": true,
+  "protocol_anchor": "9efc2c5ba5a9c995e33f1eab431fd22a81698c35",
+  "protocol_digest": "39831c3d7caa58c1d29cebe050fe87703f50f61044c515604890ab476eab57a9",
+  "rows": {
+    "already-optimal": {
+      "candidate": "26",
+      "choice_ids": [
+        "h00",
+        "h01",
+        "h02"
+      ],
+      "limit": 3,
+      "median_us": 21.0,
+      "oracle": 26,
+      "passes": true,
+      "samples_us": [
+        21.4,
+        22.0,
+        21.0,
+        20.0,
+        23.4,
+        19.5,
+        19.5
+      ],
+      "seconds": 8,
+      "seconds_used": "6",
+      "selection": "bounded-exact",
+      "tokens": 9,
+      "tokens_used": "6"
+    },
+    "context-trap": {
+      "candidate": "16",
+      "choice_ids": [
+        "h01",
+        "h02"
+      ],
+      "limit": 3,
+      "median_us": 24.0,
+      "oracle": 16,
+      "passes": true,
+      "samples_us": [
+        28.0,
+        24.9,
+        24.0,
+        24.2,
+        23.8,
+        23.9,
+        23.9
+      ],
+      "seconds": 8,
+      "seconds_used": "6",
+      "selection": "bounded-exact",
+      "tokens": 9,
+      "tokens_used": "9"
+    },
+    "large-queue": {
+      "candidate": "41",
+      "choice_ids": [
+        "h20"
+      ],
+      "limit": 5,
+      "median_us": 138.8,
+      "oracle": 41,
+      "passes": true,
+      "samples_us": [
+        148.5,
+        142.9,
+        138.8,
+        138.2,
+        137.2,
+        138.2,
+        291.0
+      ],
+      "seconds": 22,
+      "seconds_used": "22",
+      "selection": "greedy",
+      "tokens": 25,
+      "tokens_used": "21"
+    },
+    "limit-one": {
+      "candidate": "19",
+      "choice_ids": [
+        "h01"
+      ],
+      "limit": 1,
+      "median_us": 14.6,
+      "oracle": 19,
+      "passes": true,
+      "samples_us": [
+        16.6,
+        15.0,
+        14.8,
+        14.6,
+        14.6,
+        14.5,
+        14.6
+      ],
+      "seconds": 8,
+      "seconds_used": "7",
+      "selection": "bounded-exact",
+      "tokens": 5,
+      "tokens_used": "4"
+    },
+    "time-trap": {
+      "candidate": "18",
+      "choice_ids": [
+        "h01",
+        "h02"
+      ],
+      "limit": 3,
+      "median_us": 23.7,
+      "oracle": 18,
+      "passes": true,
+      "samples_us": [
+        81.8,
+        29.5,
+        25.0,
+        23.7,
+        23.0,
+        22.8,
+        22.8
+      ],
+      "seconds": 10,
+      "seconds_used": "10",
+      "selection": "bounded-exact",
+      "tokens": 10,
+      "tokens_used": "10"
+    }
+  },
+  "suite": "bounded-planning",
+  "version": 1
+}

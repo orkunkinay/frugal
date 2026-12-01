@@ -261,6 +261,7 @@
       "suite": null
     },
     "small-batch-scheduler": {
+      "baseline_commit": "99568a95326bc12f4a3c50f0e5cdffac618dc11e",
       "estimate": {
         "confidence": ".85",
         "effort_usd": 2,
@@ -274,9 +275,13 @@
         "seconds": 8,
         "tokens": 900
       },
+      "evidence": "rsi/evidence/bounded-planning.json",
+      "evidence_sha256": "dc62a6c717584bc0038fa909deb695cf6beb923e7936815a57a3ec6fa5f31d7f",
+      "experiment_elapsed_ms": "18",
       "hypothesis": "Search feasible combinations for short queues to improve estimated total value under both time and context caps while keeping a bounded fallback.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "9efc2c5ba5a9c995e33f1eab431fd22a81698c35",
+      "status": "accepted",
+      "suite": "bounded-planning"
     },
     "version-check-budget": {
       "baseline_commit": "42d6abf8e7445dcf769c4f98049fa79c959f39ed",
