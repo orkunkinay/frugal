@@ -1,0 +1,248 @@
+{
+  "candidate_base": "2c774e28dd9845b772e8ba7b3062d65d116ec186",
+  "candidate_dirty": false,
+  "elapsed_ms": 14,
+  "passed": true,
+  "protocol_anchor": "a87e795bc08e751604b4495640a281d6a1728119",
+  "protocol_digest": "e772c803c5e711c91d6b7538155a3c6e44c6ecabe5d08b449cdefc682b2b6a5c",
+  "rows": {
+    "contradictory-limits": {
+      "expected": {
+        "invalid": true
+      },
+      "observed": {
+        "invalid": true
+      }
+    },
+    "disjoint": {
+      "expected": {
+        "efficient": [
+          "a"
+        ],
+        "excluded": {},
+        "feasible": [
+          "a",
+          "b"
+        ],
+        "uncertain": {},
+        "version": 1
+      },
+      "observed": {
+        "efficient": [
+          "a"
+        ],
+        "excluded": {},
+        "feasible": [
+          "a",
+          "b"
+        ],
+        "uncertain": {},
+        "version": 1
+      }
+    },
+    "missing-metric": {
+      "expected": {
+        "efficient": [
+          "a"
+        ],
+        "excluded": {
+          "c": [
+            "cost"
+          ]
+        },
+        "feasible": [
+          "a"
+        ],
+        "uncertain": {
+          "b": [
+            "latency"
+          ]
+        },
+        "version": 1
+      },
+      "observed": {
+        "efficient": [
+          "a"
+        ],
+        "excluded": {
+          "c": [
+            "cost"
+          ]
+        },
+        "feasible": [
+          "a"
+        ],
+        "uncertain": {
+          "b": [
+            "latency"
+          ]
+        },
+        "version": 1
+      }
+    },
+    "mixed-direction": {
+      "expected": {
+        "efficient": [
+          "a",
+          "c"
+        ],
+        "excluded": {},
+        "feasible": [
+          "a",
+          "b",
+          "c"
+        ],
+        "uncertain": {},
+        "version": 1
+      },
+      "observed": {
+        "efficient": [
+          "a",
+          "c"
+        ],
+        "excluded": {},
+        "feasible": [
+          "a",
+          "b",
+          "c"
+        ],
+        "uncertain": {},
+        "version": 1
+      }
+    },
+    "overlap": {
+      "expected": {
+        "efficient": [
+          "a",
+          "b"
+        ],
+        "excluded": {},
+        "feasible": [
+          "a",
+          "b"
+        ],
+        "uncertain": {},
+        "version": 1
+      },
+      "observed": {
+        "efficient": [
+          "a",
+          "b"
+        ],
+        "excluded": {},
+        "feasible": [
+          "a",
+          "b"
+        ],
+        "uncertain": {},
+        "version": 1
+      }
+    },
+    "point-equivalence": {
+      "expected": {
+        "efficient": [
+          "a",
+          "b"
+        ],
+        "excluded": {},
+        "feasible": [
+          "a",
+          "b",
+          "c"
+        ],
+        "version": 1
+      },
+      "observed": {
+        "efficient": [
+          "a",
+          "b"
+        ],
+        "excluded": {},
+        "feasible": [
+          "a",
+          "b",
+          "c"
+        ],
+        "version": 1
+      }
+    },
+    "reversed-range": {
+      "expected": {
+        "invalid": true
+      },
+      "observed": {
+        "invalid": true
+      }
+    },
+    "straddled-limit": {
+      "expected": {
+        "efficient": [
+          "b"
+        ],
+        "excluded": {
+          "c": [
+            "cost"
+          ]
+        },
+        "feasible": [
+          "b"
+        ],
+        "uncertain": {
+          "a": [
+            "cost"
+          ]
+        },
+        "version": 1
+      },
+      "observed": {
+        "efficient": [
+          "b"
+        ],
+        "excluded": {
+          "c": [
+            "cost"
+          ]
+        },
+        "feasible": [
+          "b"
+        ],
+        "uncertain": {
+          "a": [
+            "cost"
+          ]
+        },
+        "version": 1
+      }
+    },
+    "touching": {
+      "expected": {
+        "efficient": [
+          "a",
+          "b"
+        ],
+        "excluded": {},
+        "feasible": [
+          "a",
+          "b"
+        ],
+        "uncertain": {},
+        "version": 1
+      },
+      "observed": {
+        "efficient": [
+          "a",
+          "b"
+        ],
+        "excluded": {},
+        "feasible": [
+          "a",
+          "b"
+        ],
+        "uncertain": {},
+        "version": 1
+      }
+    }
+  },
+  "suite": "interval-frontier",
+  "version": 1
+}

@@ -503,6 +503,7 @@
       "suite": "revision-reuse"
     },
     "frontier-with-uncertainty": {
+      "baseline_commit": "3c1ecc32cce313635ec66d98ba3ebbb8e88b1d58",
       "estimate": {
         "confidence": ".79",
         "effort_usd": 1,
@@ -516,9 +517,13 @@
         "seconds": 24,
         "tokens": 2550
       },
+      "evidence": "rsi/evidence/interval-frontier.json",
+      "evidence_sha256": "f54d7ec391b60b359d41d12983a03d6013a33a33399a84320174b040d1451227",
+      "experiment_elapsed_ms": "14",
       "hypothesis": "Test an interval-aware Pareto comparison that preserves point results, reports uncertain quality constraints, and avoids treating overlapping estimates as decisive.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "a87e795bc08e751604b4495640a281d6a1728119",
+      "status": "accepted",
+      "suite": "interval-frontier"
     },
     "lean-cli-cold-start": {
       "baseline_commit": "9cfbbcb4a3305b695232c3ba4427c60e89e00921",
@@ -652,6 +657,24 @@
       "protocol_anchor": "ef57fc335aa34f4b10f6355ad7dae1b00d4252df",
       "status": "accepted",
       "suite": "paced-retry"
+    },
+    "paired-scenario-frontier": {
+      "estimate": {
+        "confidence": ".77",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".87",
+        "impact_usd": 36,
+        "implementation_usd": 7,
+        "information_usd": 9,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 25,
+        "tokens": 2700
+      },
+      "hypothesis": "Compare alternatives within labelled common scenarios so correlated load does not turn clear decisions into artificial overlap or let average savings hide stressed constraints.",
+      "status": "queued",
+      "suite": null
     },
     "python-comprehension-fanout": {
       "baseline_commit": "a2039de2034f5488cdd0d436e8f2ab0d150267aa",

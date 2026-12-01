@@ -542,6 +542,17 @@
         "database"
       ]
     },
+    "uncertainty-aware-architecture-frontier": {
+      "conditions": "Use conservative low/high ranges from matched scope and units. Cross-scenario correlation is not represented by independent intervals.",
+      "evidence": "rsi/evidence/interval-frontier.json",
+      "lesson": "The interval comparison retained overlapping and touching alternatives, established dominance for disjoint ranges, and surfaced uncertain and missing quality limits without changing point results.",
+      "status": "validated",
+      "tags": [
+        "architecture",
+        "forecast",
+        "quality"
+      ]
+    },
     "workload-counter-matching": {
       "conditions": "Pick counters that represent the same demand, such as sessions or successful operations. Match is exact and checks only declared counters, so use matched test seeds, traffic mix, window, and cache state too.",
       "evidence": "rsi/evidence/policy-demand-match.json",
