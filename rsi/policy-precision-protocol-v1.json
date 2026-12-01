@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "suites": {
+    "exact-policy-boundary": {
+      "scenarios": ["per-max", "per-min", "equal-per", "per-increase", "growth", "reserve", "strict-exception", "within-exception", "unknown-denominator", "growth-from-zero", "stale-cost", "ordinary"],
+      "unchanged": ["equal-per", "within-exception", "unknown-denominator", "growth-from-zero", "stale-cost", "ordinary"],
+      "expected": {
+        "per-max": ["violation", null, false],
+        "per-min": ["violation", null, false],
+        "equal-per": ["pass", null, true],
+        "per-increase": ["violation", null, false],
+        "growth": ["violation", null, false],
+        "reserve": ["violation", null, false],
+        "strict-exception": ["violation", null, false],
+        "within-exception": ["exception", "review-1", true],
+        "unknown-denominator": ["unknown", null, false],
+        "growth-from-zero": ["growth-from-zero", null, false],
+        "stale-cost": ["unknown", null, false],
+        "ordinary": ["pass", null, true]
+      },
+      "quality": "Determine exact policy decisions from finite supplied values before display rounding. Preserve report quantities and legacy controls. Treat missing evidence and zero denominators as unknown and reserve thresholds and exceptions as real bounds."
+    }
+  }
+}
