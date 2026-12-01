@@ -4,6 +4,7 @@
 import argparse
 from decimal import Decimal
 import hashlib
+from io import BytesIO
 from itertools import combinations
 import json
 from pathlib import Path
@@ -14,7 +15,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from engine.data import ONE, ZERO, as_json, currency_code, identifier, load, number, versioned
+from engine.data import MAX_INPUT, ONE, ZERO, as_json, currency_code, identifier, load, number, versioned
 
 
 def load_state(path):
@@ -154,9 +155,55 @@ def net_value(document):
     return result
 
 
-def git(*args):
+LEGACY_SUITES = {"diff-scan", "context", "forecast", "regime-confirmation"}
+SUITES = {
+    "batch-evidence-inputs": ("rsi/batch-input-protocol-v1.json", "benchmarks/rsi_batch_inputs.py"),
+    "relative-git-inventory": ("rsi/git-relative-protocol-v1.json", "benchmarks/rsi_relative_git.py"),
+    "brief-graph-effort": ("rsi/brief-graph-protocol-v1.json", "benchmarks/rsi_brief_graph.py"),
+    "ambleout-demand": ("rsi/ambleout-demand-protocol-v1.json", "benchmarks/rsi_ambleout_demand.py"),
+    "policy-demand-match": ("rsi/policy-demand-protocol-v1.json", "benchmarks/rsi_policy_demand.py"),
+    "focused-coverage": ("rsi/focused-coverage-protocol-v1.json", "benchmarks/rsi_focus_coverage.py"),
+    "evidence-provenance": ("rsi/provenance-protocol-v1.json", "benchmarks/rsi_provenance.py"),
+    "sweep-effort": ("rsi/sweep-effort-protocol-v1.json", "benchmarks/rsi_sweep_effort.py"),
+    "concurrent-revision": ("rsi/concurrent-cache-protocol-v1.json", "benchmarks/rsi_concurrent.py"),
+    "bounded-planning": ("rsi/scheduler-protocol-v1.json", "benchmarks/rsi_scheduler.py"),
+    "bounded-authority": ("rsi/authority-protocol-v1.json", "benchmarks/rsi_authority.py"),
+    "usage-coverage": ("rsi/coverage-protocol-v1.json", "benchmarks/rsi_coverage.py"),
+    "revision-reuse": ("rsi/round4-protocol-v1.json", "benchmarks/rsi_round4.py"),
+    "measurement-latency": ("rsi/round4-protocol-v1.json", "benchmarks/rsi_round4.py"),
+    "reuse-sweep": ("rsi/round3-protocol-v1.json", "benchmarks/rsi_round3.py"),
+    "event-forecast": ("rsi/round3-protocol-v1.json", "benchmarks/rsi_round3.py"),
+    "regime-confirmation": ("rsi/round2-protocol-v1.json", "benchmarks/rsi_round2.py"),
+    "meter-coupling": ("rsi/round2-protocol-v1.json", "benchmarks/rsi_round2.py"),
+    "context": ("rsi/context-protocol-v1.json", "benchmarks/rsi_context.py"),
+    "diff-scan": ("rsi/protocol-v1.json", "benchmarks/rsi.py"),
+    "forecast": ("rsi/protocol-v1.json", "benchmarks/rsi.py"),
+}
+
+
+def git(*args, input=None):
     return subprocess.check_output(["git", "--no-replace-objects", "-C", str(ROOT), *args],
-                                   stderr=subprocess.DEVNULL, timeout=15)
+                                   stderr=subprocess.DEVNULL, timeout=15, input=input)
+
+
+def frozen_blobs(revisions):
+    batch = ("\n".join(revisions) + "\n").encode("ascii")
+    output = BytesIO(git("cat-file", "--batch", input=batch))
+    blobs = []
+    for _ in revisions:
+        header = output.readline(128).split()
+        if len(header) != 3 or header[1] != b"blob":
+            raise ValueError("frozen evidence input is unavailable")
+        size = int(header[2])
+        if not 0 <= size <= MAX_INPUT:
+            raise ValueError("frozen evidence input exceeds size limit")
+        content = output.read(size)
+        if len(content) != size or output.read(1) != b"\n":
+            raise ValueError("received incomplete frozen evidence input")
+        blobs.append(content)
+    if output.read(1):
+        raise ValueError("received unexpected frozen evidence input")
+    return blobs
 
 
 def commit_hash(value):
@@ -185,41 +232,15 @@ def verdict(state, evidence, entry=None):
         raise ValueError("report uses a different protocol anchor")
     verify_revision(anchor, entry.get("baseline_commit"), evidence.get("candidate_base"))
     suite = evidence["suite"]
-    if suite == "relative-git-inventory":
-        protocol_path, runner = "rsi/git-relative-protocol-v1.json", "benchmarks/rsi_relative_git.py"
-    elif suite == "brief-graph-effort":
-        protocol_path, runner = "rsi/brief-graph-protocol-v1.json", "benchmarks/rsi_brief_graph.py"
-    elif suite == "ambleout-demand":
-        protocol_path, runner = "rsi/ambleout-demand-protocol-v1.json", "benchmarks/rsi_ambleout_demand.py"
-    elif suite == "policy-demand-match":
-        protocol_path, runner = "rsi/policy-demand-protocol-v1.json", "benchmarks/rsi_policy_demand.py"
-    elif suite == "focused-coverage":
-        protocol_path, runner = "rsi/focused-coverage-protocol-v1.json", "benchmarks/rsi_focus_coverage.py"
-    elif suite == "evidence-provenance":
-        protocol_path, runner = "rsi/provenance-protocol-v1.json", "benchmarks/rsi_provenance.py"
-    elif suite == "sweep-effort":
-        protocol_path, runner = "rsi/sweep-effort-protocol-v1.json", "benchmarks/rsi_sweep_effort.py"
-    elif suite == "concurrent-revision":
-        protocol_path, runner = "rsi/concurrent-cache-protocol-v1.json", "benchmarks/rsi_concurrent.py"
-    elif suite == "bounded-planning":
-        protocol_path, runner = "rsi/scheduler-protocol-v1.json", "benchmarks/rsi_scheduler.py"
-    elif suite == "bounded-authority":
-        protocol_path, runner = "rsi/authority-protocol-v1.json", "benchmarks/rsi_authority.py"
-    elif suite == "usage-coverage":
-        protocol_path, runner = "rsi/coverage-protocol-v1.json", "benchmarks/rsi_coverage.py"
-    elif suite in {"revision-reuse", "measurement-latency"}:
-        protocol_path, runner = "rsi/round4-protocol-v1.json", "benchmarks/rsi_round4.py"
-    elif suite in {"reuse-sweep", "event-forecast"}:
-        protocol_path, runner = "rsi/round3-protocol-v1.json", "benchmarks/rsi_round3.py"
-    elif suite in {"regime-confirmation", "meter-coupling"}:
-        protocol_path, runner = "rsi/round2-protocol-v1.json", "benchmarks/rsi_round2.py"
-    elif suite == "context":
-        protocol_path, runner = "rsi/context-protocol-v1.json", "benchmarks/rsi_context.py"
-    else:
-        protocol_path, runner = "rsi/protocol-v1.json", "benchmarks/rsi.py"
+    protocol_path, runner = SUITES[suite]
+    pinned_paths = (protocol_path, runner)
+    revisions = [f"{anchor}:{path}" for path in pinned_paths]
+    if suite not in LEGACY_SUITES:
+        baseline = commit_hash(entry["baseline_commit"])
+        revisions.append(f"{baseline}:rsi/evidence/{suite}-baseline.json")
+    protocol_bytes, runner_bytes, *baseline_blobs = frozen_blobs(revisions)
     digest = hashlib.sha256()
-    for path in (protocol_path, runner):
-        pinned = git("show", f"{anchor}:{path}")
+    for path, pinned in zip(pinned_paths, (protocol_bytes, runner_bytes)):
         if pinned != (ROOT / path).read_bytes():
             raise ValueError("protocol or runner changed; begin a reviewed protocol revision")
         digest.update(pinned)
@@ -251,9 +272,8 @@ def verdict(state, evidence, entry=None):
         errors = [(number(row["baseline_error"]), number(row["candidate_error"])) for row in rows.values()]
         passed = all(after <= before for before, after in errors) and any(
             after < before for before, after in errors)
-    elif suite in {"meter-coupling", "event-forecast", "reuse-sweep", "revision-reuse", "measurement-latency", "usage-coverage", "bounded-authority", "bounded-planning", "concurrent-revision", "sweep-effort", "evidence-provenance", "focused-coverage", "policy-demand-match", "ambleout-demand", "brief-graph-effort", "relative-git-inventory"}:
-        baseline = commit_hash(entry["baseline_commit"])
-        reference = json.loads(git("show", f"{baseline}:rsi/evidence/{suite}-baseline.json"))["rows"]
+    else:
+        reference = json.loads(baseline_blobs[0])["rows"]
 
         def decimal_or_none(value):
             return None if value is None else number(value, signed=True)
@@ -292,6 +312,15 @@ def verdict(state, evidence, entry=None):
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
                          for key, row in rows.items())
+        elif suite == "batch-evidence-inputs":
+            historic = rows["historical-reports"]
+            prior = reference["historical-reports"]
+            passed = (historic.keys() == prior.keys()
+                      and all(row["decision"] == prior[key]["decision"]
+                              and number(row["git_calls"]) < number(prior[key]["git_calls"])
+                              for key, row in historic.items())
+                      and all(row["decision"] == "invalid" for key, row in rows.items()
+                              if key != "historical-reports"))
         elif suite == "relative-git-inventory":
             passed = all(row["paths"] == reference[key]["expected"]
                          and number(row["processes"]) == (reference[key]["processes"]
@@ -375,8 +404,6 @@ def verdict(state, evidence, entry=None):
                            and number(row["reads_with_remote_revision"]) == number(revision["origin_reads"]) + baseline_reads
                            and (number(revision["origin_reads"]) < baseline_reads if key == "warm"
                                 else number(revision["origin_reads"]) == baseline_reads))
-    else:
-        raise ValueError("suite requires a supported evaluator")
     if evidence["passed"] != passed or evidence["candidate_dirty"] is not False:
         raise ValueError("record a consistent report from a clean tracked revision")
     return passed
