@@ -27,6 +27,15 @@ The frozen trials took approximately 3.09 s, 0.01 s, and 0.11 s respectively, in
 
 The combined evaluation portions took about 25 ms on the development machine. The tariffs and counters were synthetic. The comparison says nothing about actual Ambleout costs or savings. In the fixture, the direct path costs $15 and the cached path costs $8.40 plus $0.012 per miss. They tie at 550 misses out of 1,000 requests, or 45% reuse. Actual break-even moves with tiers, credits, storage and other costs.
 
+## Third round
+
+| Hypothesis | Controlled comparison | Decision |
+| --- | --- | --- |
+| A reuse sweep needs to allow costs to turn around. | In the synthetic two-account tariff, projected cost delta was +$1.50 at zero reuse, −$0.50 at 40%, tied at 50%, and +$2.50 at full reuse. The sweep reported a sign-change bracket from 20–40% and the exact 50% tie. Stale tariffs yielded no rankings. | Accepted as an opt-in sweep. Sampled results do not establish all possible crossings. [Evidence](../rsi/evidence/reuse-sweep.json) |
+| An explicit schedule can inform a separate conditional forecast. | The schedule removed 400 MB and 420 MB of error in two matching synthetic cases. When a scheduled event was cancelled, the conditional forecast added 400 MB of error. The ordinary outputs stayed identical for all three cases. | Accepted as a separate scenario. The source is supplied by the caller. [Evidence](../rsi/evidence/event-forecast.json) |
+
+The fixtures use assumed tariffs and loads. They establish neither customer savings nor production forecast accuracy.
+
 ## Resume
 
 ```sh
@@ -37,6 +46,8 @@ python3 benchmarks/rsi.py forecast --anchor 6f9b9a5
 python3 benchmarks/rsi_context.py --anchor 1f6631d
 python3 benchmarks/rsi_round2.py regime-confirmation --anchor c8951ef
 python3 benchmarks/rsi_round2.py meter-coupling --anchor c8951ef
+python3 benchmarks/rsi_round3.py reuse-sweep --anchor 4d7a61b
+python3 benchmarks/rsi_round3.py event-forecast --anchor 4d7a61b
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Scores rank expected benefit plus information value, less implementation effort and risk, per estimated experiment second. Treat those inputs as guesses. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -49,6 +60,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Sweep reuse across billing tiers, storage residency and multiple providers. Replay a matched catalogue and a different workload if origin, database, cache and regeneration inputs are available.
-2. Test an explicit forecast scenario conditioned on a scheduled or independently verified event. Keep the default estimate visible and evaluate against separately held-out schedules.
-3. Test version-aware reuse under high churn, authorisation boundaries, restart and retention. Revisit a persistent full-repository index only if repeated auditing demand justifies its maintenance and validation overhead.
+1. Compare version-aware reuse with direct reads and a TTL under sparse demand, warm traffic and high churn. Preserve freshness and access and account for version checks as well as saved reads.
+2. Prevent explicitly provisional billing snapshots from becoming false evidence of zero demand.
+3. Reconcile real usage and tariff scopes when approved inputs are available. Revisit a persistent repository index only when measured repeated audits justify its cost.

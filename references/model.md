@@ -52,3 +52,24 @@ python3 scripts/frugal.py compare-workloads direct.json cached.json --demand req
 Supply two workload models with the same scope, workload ID, currency and scenario names. Repeat `--demand` for every metric that needs to match, such as requests and payload bytes. Each specified metric must have the same unit and value on both sides in every scenario. Model complete affected billing scopes and include changed fees, credits and services. Pair matching scenarios only when latency, freshness, access and other product requirements also match. The tool checks modelled demand. It cannot verify product equivalence or an inventory declared complete.
 
 Each delta is candidate minus baseline. A total stays unknown when coverage is partial, a charge is unavailable or pricing is stale. Meter lines show both sides and distinguish a missing entry from an explicit zero. Vary reuse and demand across representative scenarios before drawing a break-even conclusion. Use the [net-value calculation](rsi.md) to account for migration and operating effort.
+
+
+## Sweep a candidate assumption
+
+Pass `--sweep axis.json` to `compare-workloads` with default-only models. To vary the candidate's `reuse` variable, use:
+
+```json
+{"version": 1, "variable": "reuse", "values": [0, "0.2", "0.4", "0.5", "0.6", 1]}
+```
+
+Supply 2–20 strictly increasing values. The baseline stays fixed, and demand must still match at every point. A sweep gives per-point projected deltas, exact sampled ties and brackets between adjacent known values of opposite signs. Costs may move in both directions as tiers or storage change. Unknown points break adjacency. A narrow grid can miss crossings.
+
+## Forecast a scheduled event
+
+To price a scenario separately from the ordinary forecast, add an `events` list to the series document:
+
+```json
+{"events": [{"meter": "app/transfer", "unit": "MB", "start": "2026-11-20", "end": "2026-11-22", "rate_per_day": 300, "source": "Approved launch schedule and tested per-day envelope"}]}
+```
+
+Dates are inclusive at the start and exclusive at the end. An event replaces the expected daily increment only in that window, which must be in the unobserved portion of the cycle. Use the measured meter's unit. Windows cannot overlap for one meter. The additional `conditional` section reports usage and any configured price model. The ordinary forecast and budget decision retain their original meaning. Conditional pricing is subject to its listed pricing coverage and freshness. If a schedule changes, revise the scenario instead of interpreting it as measured usage.
