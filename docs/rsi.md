@@ -176,6 +176,8 @@ The reverse trace linked changed TypeScript helpers and Python modules to the re
 
 `archive decision <id>` or `archive lesson <id>` removes explicitly selected entries from active state once Git holds the same records. Decision artifacts must also exist at that commit with the stored checksum. Queued work stays active. The receipt gives the commit and path for recovering the selected entries with `git show`. [Evidence](../rsi/evidence/bounded-archive.json)
 
+The checkpoint follow-up closed temporary handles before replacement, preserved the old file when replacement failed, and rejected archives outside the checkout before creating a lock. It also rejected a committed malformed report even when its bytes matched the stored checksum. File-sharing failure was simulated locally. [Evidence](../rsi/evidence/checkpoint-lifecycle.json) · [Python temporary file behavior](https://docs.python.org/3.11/library/tempfile.html)
+
 ## Resume
 
 ```sh
@@ -227,6 +229,7 @@ python3 benchmarks/rsi_progress_summary.py --anchor 55973fa
 python3 benchmarks/rsi_shared_allowance.py --anchor ac34783
 python3 benchmarks/rsi_diff_impact.py --anchor 2fe13d4
 python3 benchmarks/rsi_archive.py --anchor eba1f3e
+python3 benchmarks/rsi_checkpoint.py --anchor 76063fe
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -239,6 +242,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Check checkpoint replacement and archival failure paths under simulated file-sharing and filesystem constraints.
+1. Check whether interval-valued comparisons preserve valid trade-offs when budgets, latency, or reliability overlap.
 2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
 3. Revisit a persistent repository index only when measured repeated audits justify its cost.
