@@ -5,6 +5,9 @@ from pathlib import Path
 
 from .discovery import is_candidate, wider_review
 
+FINDING_LIMIT = 10
+MIN_SHARED_EVIDENCE_ROWS = 64
+
 
 def bounded_paths(links, origins, max_depth, max_files):
     if type(max_depth) is not int or not 0 <= max_depth <= 20:
@@ -39,6 +42,30 @@ def trace(report, entrypoint, *, max_depth=8, max_files=80):
     return trace_many(report, (entrypoint,), max_depth=max_depth, max_files=max_files)[entrypoint]
 
 
+def index_evidence(report, reachable):
+    """Keep the best provider row and first ranked findings per reachable path."""
+    provider_index = {}
+    for provider, rows in report["providers"].items():
+        provider_index[provider] = best = {}
+        for row in rows:
+            path = row["path"]
+            if path not in reachable:
+                continue
+            prior = best.get(path)
+            if prior is None or (row["line"], row["kind"]) < (prior["line"], prior["kind"]):
+                best[path] = row
+
+    findings = defaultdict(list)
+    counts = defaultdict(int)
+    for order, row in enumerate(report["findings"]):
+        path = row["path"]
+        if path in reachable:
+            if counts[path] < FINDING_LIMIT:
+                findings[path].append((order, row))
+            counts[path] += 1
+    return provider_index, findings, counts
+
+
 def trace_many(report, entrypoints, *, max_depth=8, max_files=80):
     """Trace individual entrypoints using one static graph and a shared edge index."""
     validate_entrypoints(entrypoints)
@@ -67,29 +94,44 @@ def trace_many(report, entrypoints, *, max_depth=8, max_files=80):
             elif prefix == "schedule-beta":
                 beta_schedules[target].append(config)
 
-    def describe(entrypoint):
+    evidence = None
+
+    def describe(entrypoint, paths, limited):
         start = "entry:" + entrypoint
-        paths, limited = bounded_paths(imports, (entrypoint,), max_depth, max_files)
         limited = limited or report["truncated"] or report["scope"] != "repository"
         services = {}
-        for provider, evidence in report["providers"].items():
-            reachable = [item for item in evidence if item["path"] in paths]
+        sources = evidence[0] if evidence else report["providers"]
+        for provider, rows in sources.items():
+            reachable = ([rows[path] for path in paths if path in rows] if evidence else
+                         [item for item in rows if item["path"] in paths])
             if reachable:
                 closest = min(reachable, key=lambda item: (len(paths[item["path"]]), item["path"],
-                                                           item["line"], item["kind"]))
+                                                          item["line"], item["kind"]))
                 services[provider] = dict(via=paths[closest["path"]], kind=closest["kind"],
                                           line=closest["line"], meters=sorted(meters[provider]))
         for host in sorted(hosts[start]):
             services.setdefault(host, dict(via=[entrypoint], kind="possible-host", line=None,
                                            meters=sorted(meters[host])))
-        findings = []
         omitted_findings = 0
-        for item in report["findings"]:
-            if item["path"] not in paths:
-                continue
-            if len(findings) == 10:
-                omitted_findings += 1
-                continue
+        if evidence:
+            from heapq import merge
+            from itertools import islice
+
+            _, by_path, counts = evidence
+            ranked = merge(*(by_path[path] for path in paths if path in by_path))
+            rows = [row for _, row in islice(ranked, FINDING_LIMIT)]
+            omitted_findings = sum(counts.get(path, 0) for path in paths) - len(rows)
+        else:
+            rows = []
+            for row in report["findings"]:
+                if row["path"] not in paths:
+                    continue
+                if len(rows) == FINDING_LIMIT:
+                    omitted_findings += 1
+                else:
+                    rows.append(row)
+        findings = []
+        for item in rows:
             fields = {key: item[key] for key in ("rule", "line", "confidence", "impact", "evidence")}
             findings.append(dict(fields, via=paths[item["path"]]))
         result = dict(version=1, scope="static-imports", entrypoint=entrypoint, files=len(paths),
@@ -101,7 +143,17 @@ def trace_many(report, entrypoints, *, max_depth=8, max_files=80):
             result["vercel_scheduled_by"] = sorted(beta_schedules[start])
         return result
 
-    return {entrypoint: describe(entrypoint) for entrypoint in entrypoints}
+    # Small inventories cost less to filter directly than to prepare and merge.
+    if (len(entrypoints) == 1 or len(report["findings"]) + sum(map(len, report["providers"].values()))
+            < MIN_SHARED_EVIDENCE_ROWS):
+        return {entrypoint: describe(entrypoint, *bounded_paths(imports, (entrypoint,), max_depth, max_files))
+                for entrypoint in entrypoints}
+
+    walks = {entrypoint: bounded_paths(imports, (entrypoint,), max_depth, max_files)
+             for entrypoint in entrypoints}
+    reachable = {path for paths, _ in walks.values() for path in paths}
+    evidence = index_evidence(report, reachable)
+    return {entrypoint: describe(entrypoint, *walk) for entrypoint, walk in walks.items()}
 
 
 def impact(report, *, max_depth=8, max_files=160):
