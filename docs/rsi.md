@@ -272,6 +272,8 @@ In the synthetic 1 GB sample, the ranked routes explained 0.8 GB and left 0.2 GB
 
 A route that dropped out of the later ranked list had an observed decline between 650 and 700 bytes in the fixture. The lower and upper bounds account for up to 50 unassigned bytes in the later window. Another route's interval crossed zero in a separate replay, so the direction stayed unknown. Matching explicit zeros, missing totals and rejected windows each had their own controls. The method reports observed changes and leaves billing and causal claims to separate evidence. [Evidence](../rsi/evidence/route-change-bounds.json)
 
+In a separate replay, a verified exact descending ranked list narrowed an absent route's change from −150–400 bytes to an increase of 350–400 bytes. Approximate and count-based rankings left the bounds unchanged. The tie case still allowed zero change. All 11 controls preserved their default reports when ranking metadata was absent. [Exact ranking evidence](../rsi/evidence/route-rank-tail.json) · [Vercel ranking options](https://vercel.com/docs/cli/metrics#query-fields)
+
 ## Resume
 
 ```sh
@@ -347,6 +349,7 @@ python3 benchmarks/rsi_cron_attribution.py --anchor e545499
 python3 benchmarks/rsi_vercel_schedules.py --anchor e727ed5
 python3 benchmarks/rsi_vercel_attribution.py --anchor f92cb60
 python3 benchmarks/rsi_route_change_bounds.py --anchor d29f9aa
+python3 benchmarks/rsi_route_rank_bound.py --anchor 627a0dc
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -359,6 +362,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Check whether verified exact ranking can narrow the bound on an omitted route without overstating incomplete evidence.
+1. Use small structured schedule signals to retrieve focused validated lessons and measure how much context the result needs.
 2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
 3. Revisit a persistent repository index only when measured repeated audits justify its cost.
