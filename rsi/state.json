@@ -46,6 +46,24 @@
       "status": "accepted",
       "suite": "ambleout-demand"
     },
+    "ambleout-route-graph-validation": {
+      "estimate": {
+        "confidence": ".9",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".8",
+        "impact_usd": 33,
+        "implementation_usd": 5,
+        "information_usd": 9,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 22,
+        "tokens": 2400
+      },
+      "hypothesis": "Check the static route trace against two known Ambleout revisions and verify which findings distinguish canonical serving from dynamic filtering.",
+      "status": "queued",
+      "suite": null
+    },
     "audit-persisted-evidence": {
       "baseline_commit": "557069c2514c69446a67d43385e6b9521217f86e",
       "estimate": {
@@ -521,6 +539,7 @@
       "suite": "relative-git-inventory"
     },
     "relative-python-service-links": {
+      "baseline_commit": "7e957e5266261d7f538654fb2349cf87bbfebf8b",
       "estimate": {
         "confidence": ".8",
         "effort_usd": 1,
@@ -534,9 +553,13 @@
         "seconds": 19,
         "tokens": 1900
       },
+      "evidence": "rsi/evidence/python-relative-imports.json",
+      "evidence_sha256": "b0704188c0ea1bda0d8c0bdcd60553ba48b63d9c0961316ea21469eb06a61cae",
+      "experiment_elapsed_ms": "31",
       "hypothesis": "Resolve explicit Python relative imports for service traces without confusing third-party names, following files outside the scan root, or reading additional sources.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "3fbdd6f7eff8fa30870e24ca88487b216440c8e4",
+      "status": "accepted",
+      "suite": "python-relative-imports"
     },
     "repeated-price-evaluation": {
       "baseline_commit": "3b3e851c9bc29a881f295693350e34b09dad2b29",

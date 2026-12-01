@@ -1,0 +1,88 @@
+{
+  "candidate_base": "63812d7ffff867e89323d98527824505c7d4dea9",
+  "candidate_dirty": false,
+  "elapsed_ms": 31,
+  "passed": true,
+  "protocol_anchor": "3fbdd6f7eff8fa30870e24ca88487b216440c8e4",
+  "protocol_digest": "7e74da5a8ad26864bb17c07aeca0f14b36742ef9004d88236a4fc6c32d38c297",
+  "rows": {
+    "outside-root": {
+      "expected": {},
+      "findings": 0,
+      "observed": {},
+      "providers": [
+        "ai-api",
+        "postgres",
+        "supabase"
+      ],
+      "reads": 11,
+      "truncated": false
+    },
+    "relative-package": {
+      "expected": {
+        "ai-api": [
+          "job/workers/package.py",
+          "job/pkg/plugins.py"
+        ]
+      },
+      "findings": 0,
+      "observed": {
+        "ai-api": [
+          "job/workers/package.py",
+          "job/pkg/plugins.py"
+        ]
+      },
+      "providers": [
+        "ai-api",
+        "postgres",
+        "supabase"
+      ],
+      "reads": 11,
+      "truncated": false
+    },
+    "relative-worker": {
+      "expected": {
+        "postgres": [
+          "job/workers/sync.py",
+          "job/workers/reader.py"
+        ],
+        "supabase": [
+          "job/workers/sync.py",
+          "job/billing.py"
+        ]
+      },
+      "findings": 0,
+      "observed": {
+        "postgres": [
+          "job/workers/sync.py",
+          "job/workers/reader.py"
+        ],
+        "supabase": [
+          "job/workers/sync.py",
+          "job/billing.py"
+        ]
+      },
+      "providers": [
+        "ai-api",
+        "postgres",
+        "supabase"
+      ],
+      "reads": 11,
+      "truncated": false
+    },
+    "shadowed-provider": {
+      "expected": {},
+      "findings": 0,
+      "observed": {},
+      "providers": [
+        "ai-api",
+        "postgres",
+        "supabase"
+      ],
+      "reads": 11,
+      "truncated": false
+    }
+  },
+  "suite": "python-relative-imports",
+  "version": 1
+}

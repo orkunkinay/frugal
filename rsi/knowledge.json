@@ -417,6 +417,17 @@
         "growth"
       ]
     },
+    "trace-relative-python-modules": {
+      "conditions": "The scanner resolves explicit relative references when the corresponding source is already in the inventory. Absolute package roots and dynamic imports remain uncertain.",
+      "evidence": "rsi/evidence/python-relative-imports.json",
+      "lesson": "The four Python controls traced Postgres, Supabase and an AI SDK without extra source reads. Local provider-name collisions and out-of-scope imports produced no false service links.",
+      "status": "validated",
+      "tags": [
+        "analysis",
+        "architecture",
+        "database"
+      ]
+    },
     "workload-counter-matching": {
       "conditions": "Pick counters that represent the same demand, such as sessions or successful operations. Match is exact and checks only declared counters, so use matched test seeds, traffic mix, window, and cache state too.",
       "evidence": "rsi/evidence/policy-demand-match.json",
