@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "currency": "USD",
+  "principles": [
+    "Compare identical demand and product contracts. Preserve legitimate access, security, accessibility, reliability, latency, freshness and data integrity.",
+    "Price shifted costs over the same scope and time window. Keep observed resource changes, measured money and projected money separate.",
+    "Freeze the benchmark, inputs and acceptance criteria before editing a candidate. Preserve unfavorable and inconclusive results.",
+    "Use local, bounded experiments. Paid work and external changes require authorization. Keep sensitive data outside shared evidence."
+  ],
+  "suites": {
+    "diff-scan": {
+      "scenarios": ["js-monorepo", "python-services", "mixed-no-targets"],
+      "max_ratio": "0.2",
+      "metric": "source reads",
+      "quality": "Findings identical for every workload"
+    },
+    "forecast": {
+      "scenarios": ["flat", "surge-reverts", "shift-up", "shift-down", "weekly"],
+      "max_ratio": "1",
+      "metric": "absolute next-period forecast error",
+      "quality": "No workload has higher absolute error"
+    }
+  }
+}
