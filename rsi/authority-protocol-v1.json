@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "suites": {
+    "bounded-authority": {
+      "scenarios": ["warm", "cold", "authority-failures"],
+      "quality": "Match direct authorised outcomes under the batch snapshot contract, bound the cache, charge every authority lookup, and use direct reads on stale or missing authority."
+    }
+  }
+}
