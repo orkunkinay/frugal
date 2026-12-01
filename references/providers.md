@@ -20,7 +20,7 @@ vercel metrics vercel.function_invocation.fot_out_bytes -a sum \
 
 Use grouped queries separately to identify attributed routes and cache classes. Top-N groups do not replace ungrouped totals. Outbound function transfer excludes other products, and may differ from billed Fast Origin Transfer. Edge requests from Observability can differ from invoiced edge requests. Avoid mixing cycle totals with partial windows.
 
-Prepare a version 1 envelope with `scope`, a reviewed `source`, `account`, optional `workload`, and `exports`. Put each ungrouped CLI JSON object under its matching key `origin_gb`, `invocations`, `cpu_h`, or `edge_requests`. Retain only the numeric `summary` field from each export before committing or sharing. Empty summaries yield unknown. Run `python3 scripts/frugal.py import-vercel envelope.json`. See the [sanitized Ambleout input](../benchmarks/fixtures/ambleout/vercel.json). An explicitly scoped read-only dashboard may be used to capture the same counters if a CLI is unavailable.
+Prepare a version 1 envelope with `scope`, a reviewed `source`, `account`, optional `workload` and UTC `window`, and `exports`. Put each ungrouped CLI JSON object under its matching key `origin_gb`, `invocations`, `cpu_h`, or `edge_requests`. Retain only the numeric `summary` field from each export before committing or sharing. Empty summaries yield unknown. Run `python3 scripts/frugal.py import-vercel envelope.json`. An explicitly scoped read-only dashboard may be used to capture the same counters if a CLI is unavailable. [Sanitized Ambleout input](../benchmarks/fixtures/ambleout/vercel.json)
 
 ## Cloudflare Workers Analytics
 

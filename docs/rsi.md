@@ -192,6 +192,10 @@ The opt-in estimate reduced ordinary error from 180 MB to zero on the stable wee
 
 `retrieve --from-scan` uses saved provider and rule codes to select bounded lessons. Seven cases surfaced provider-specific findings or past failures without reopening source files. Unknown signals produced no suggestions. Manual tags and outcome filters still apply. [Evidence](../rsi/evidence/guided-memory.json)
 
+## Comparable measured windows
+
+A 12-hour run previously looked cheaper than a 24-hour baseline. The optional measured window gate rejected the comparison and retained the absolute cap result. It accepts equal spans in duration mode and requires the same UTC endpoints in exact mode. Missing windows stay unknown and demand matching still applies. [Evidence](../rsi/evidence/measured-window-match.json)
+
 ## Resume
 
 ```sh
@@ -248,6 +252,7 @@ python3 benchmarks/rsi_interval_frontier.py --anchor a87e795
 python3 benchmarks/rsi_paired_frontier.py --anchor 0a77bac
 python3 benchmarks/rsi_weekday_forecast.py --anchor df288e1
 python3 benchmarks/rsi_guided_memory.py --anchor 42d6135
+python3 benchmarks/rsi_policy_window.py --anchor beef2e3
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -260,6 +265,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Test whether measured policy checks can detect mismatched sampling windows without interfering with absolute caps.
+1. Check whether repeated evidence artifacts can inflate the recorded experiment duration and report count.
 2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
 3. Revisit a persistent repository index only when measured repeated audits justify its cost.
