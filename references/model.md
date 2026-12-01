@@ -58,6 +58,11 @@ To model explicit cache invalidation, add `"invalidations": [[3, 1], [6, null]]`
 
 A larger least-recently-used cache can retain the recent requests retained by a smaller one. For this bounded command, replaying each size directly keeps the implementation small. Larger size sweeps can use reuse-distance algorithms if measured workload justifies the complexity. [Mattson et al., storage hierarchy evaluation](https://publications.gc.ca/collections/collection_2020/isde-ised/Co22/Co22-315-1972-2-eng.pdf#page=77) · [Bender et al., LRU hit-rate curves](https://doi.org/10.1145/3558481.3591085)
 
+### Test whether overlapping requests can share work
+
+Run `python3 scripts/frugal.py replay-coalescing examples/coalescing-trace.json`. The trace takes 1–20,000 rows of `[opaque_id, origin_bytes_or_null, arrival_ms, origin_duration_ms]` ordered by elapsed arrival time. Include work that would have gone to origin in both alternatives. A request joins an identical operation still in flight and receives its result at completion. A later request arriving at or after completion starts its own operation.
+
+The report compares origin starts, bytes, peak concurrency and response latency. It also gives the number of requests that slowed down and the largest additional wait. The model keeps the input timings fixed and assumes successful equivalent results. Use the same key only when authorization, representation, version and relevant inputs permit sharing the result. Account for provider behavior, cancellation, failures and coordination overhead in a real test. [Local example](../examples/coalescing-trace.json) · [HTTP request collapsing](https://www.rfc-editor.org/rfc/rfc9111.html#section-4) · [Go's singleflight implementation](https://pkg.go.dev/golang.org/x/sync/singleflight)
 
 Use `"mode": "intervals"` with `frontier` when values are uncertain. Each metric accepts a number or `{ "low": x, "high": y }`. An alternative enters `feasible` only if the full range meets each constraint. `uncertain` identifies missing or straddled limits that need more evidence. One option dominates another only if its worst bound is no worse than the other's best bound on every objective, with a strict improvement on at least one. Ranges alone cannot show how alternatives respond to the same change in demand.
 
