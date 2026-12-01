@@ -1,0 +1,88 @@
+{
+  "candidate_base": "6b673b7758d0ebf192b45e3d370d1b1a72be7e12",
+  "candidate_dirty": false,
+  "elapsed_ms": 13,
+  "passed": true,
+  "protocol_anchor": "ec5c4b9360465b4e85eed47ceedc266128c3786b",
+  "protocol_digest": "bdbe2fcf83d7db31da08d14312f8b7f34087e1d85cbc4db1ba80a78e3d7080ec",
+  "rows": {
+    "irregular": {
+      "expected": null,
+      "observed": null,
+      "ordinary": true,
+      "unchanged_digest": "ab80ecd620dd00782acb4b49fbdc515d8261f73b439334c96529d9b5a40f4ac7"
+    },
+    "provisional": {
+      "expected": [
+        false,
+        "100",
+        "100",
+        2
+      ],
+      "observed": [
+        false,
+        "100",
+        "100",
+        2
+      ],
+      "ordinary": true,
+      "unchanged_digest": "1db7e08d63f0c2c10f2bfb2e2557004ae60b9facdddfee5f963e0b4ced34ebfb"
+    },
+    "recent-gap": {
+      "expected": null,
+      "observed": null,
+      "ordinary": null,
+      "unchanged_digest": "a82a53d7c5395200d7fda4f50c97e969c514faa0e24605a15fd7b0bae33e2479"
+    },
+    "routine-weekend": {
+      "expected": [
+        false,
+        "100",
+        "100",
+        2
+      ],
+      "observed": [
+        false,
+        "100",
+        "100",
+        2
+      ],
+      "ordinary": true,
+      "unchanged_digest": "aacb70145415ba79127d3ade41364a124d17a885443ad04706537c12bd317cc9"
+    },
+    "weekday-spike": {
+      "expected": [
+        true,
+        "10",
+        "60",
+        3
+      ],
+      "observed": [
+        true,
+        "10",
+        "60",
+        3
+      ],
+      "ordinary": true,
+      "unchanged_digest": "c69c902d7820eafce121ab84eea1813f6a7208957bd182d4c2670c38423d1df3"
+    },
+    "weekend-spike": {
+      "expected": [
+        true,
+        "100",
+        "400",
+        2
+      ],
+      "observed": [
+        true,
+        "100",
+        "400",
+        2
+      ],
+      "ordinary": true,
+      "unchanged_digest": "d584c785690a3f6b445df85a8e278b55ee8a28450b35ff6f016d1a5444385f56"
+    }
+  },
+  "suite": "weekday-anomaly",
+  "version": 1
+}

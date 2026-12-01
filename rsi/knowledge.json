@@ -357,6 +357,17 @@
         "traffic"
       ]
     },
+    "periodic-anomaly-context": {
+      "conditions": "Only use the comparison when the held-out weekday model qualifies. It uses past occurrences of the same weekday and keeps the ordinary alert available.",
+      "evidence": "rsi/evidence/weekday-anomaly.json",
+      "lesson": "A normal weekend peak became expected, while both real spikes were detected. Partial and sparse observations did not create new assurance.",
+      "status": "validated",
+      "tags": [
+        "forecast",
+        "traffic",
+        "measurement"
+      ]
+    },
     "pin-early-baseline-objects": {
       "conditions": "Keep full Git history for these immutable comparisons. An initial extra ancestry lookup removed performance gains for two suites, so the final check uses the Git-pinned baseline report to verify its original anchor.",
       "evidence": "rsi/evidence/legacy-baseline.json",
