@@ -1,5 +1,6 @@
 """Optional weekday estimates qualified against a held-out week."""
 
+from datetime import timedelta
 from statistics import median
 
 from .data import ZERO
@@ -19,6 +20,15 @@ def daily_tail(observations, start):
 
 def weekday_rates(daily):
     return [median([amount for day, amount in daily if day == weekday]) for weekday in range(7)]
+
+
+def latest_comparison(daily, cutoff):
+    weekday, actual = daily[-1]
+    earlier = [amount for day, amount in daily[:-1] if day == weekday]
+    expected = median(earlier)
+    spread = median([abs(amount - expected) for amount in earlier])
+    return dict(period_start=cutoff - timedelta(days=1), actual=actual, expected=expected,
+                comparable_days=len(earlier), upward_anomaly=actual > expected + max(4 * spread, expected / 2))
 
 
 def weekday_projection(history, meters, start, cutoff, end):
@@ -43,6 +53,7 @@ def weekday_projection(history, meters, start, cutoff, end):
             continue
 
         detail["status"] = "qualified"
+        detail["latest_comparison"] = latest_comparison(daily, cutoff)
         forecast_rates = weekday_rates(daily)
         weeks, remaining = divmod((end - cutoff).days, 7)
         upcoming = sum(forecast_rates, ZERO) * weeks
