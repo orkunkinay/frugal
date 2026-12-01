@@ -54,7 +54,7 @@ def replay(name, mode):
     versions = {}
     for index in range(400):
         tenant = index % 2
-        listing = index if name == "cold" else index % 8
+        listing = index if name == "cold" else (index // 2) % 8
         key = tenant, listing
         if index % 17 == 0 or name == "churn":
             versions[key] = versions.get(key, 0) + 1
