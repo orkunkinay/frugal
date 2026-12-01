@@ -322,6 +322,10 @@ Larger inventories also share provider and finding lookups. Path field reads fel
 
 Five earlier decisions moved out of active state after all 61 passed deep verification. The 56 retained decisions passed again. Recover the original entries with `git show 3b4b001:rsi/state.json`.
 
+## Separate gross resource use from traffic-adjusted use
+
+One route's observed transfer rose from 400 to 700 bytes as project traffic doubled. Its adjusted transfer fell from 400 to 350 bytes per 1,000 project requests. The overall project rate was unchanged. Thirteen controls preserved the gross reports, carried through omitted-route uncertainty, and withheld rate verdicts for missing, zero or mismatched request counts. This is a synthetic comparison. The Ambleout archive still lacks a matched second production window. [Evidence](../rsi/evidence/traffic-adjusted-attribution.json) · [Input format](../references/providers.md#check-how-much-ranked-routes-explain)
+
 ## Resume
 
 ```sh
@@ -411,6 +415,7 @@ python3 benchmarks/rsi_batch_trace.py --anchor 5792b94
 python3 benchmarks/rsi_batch_guidance.py --anchor d8925d5
 python3 benchmarks/rsi_irregular_forecast.py --anchor f836cbb
 python3 benchmarks/rsi_trace_evidence.py --anchor 23cf357
+python3 benchmarks/rsi_traffic_attribution.py --anchor 6ada59d
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
