@@ -12,6 +12,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 SUITES = {
+    "javascript-iteration": ("rsi/javascript-iteration-protocol-v1.json", "benchmarks/rsi_js_iteration.py"),
     "selected-policy-scenario": ("rsi/selected-scenario-protocol-v1.json", "benchmarks/rsi_selected_scenario.py"),
     "meter-only-policy": ("rsi/meter-only-policy-protocol-v1.json", "benchmarks/rsi_meter_only_policy.py"),
     "consistent-pricing-clock": ("rsi/pricing-clock-protocol-v1.json", "benchmarks/rsi_pricing_clock.py"),
@@ -175,6 +176,12 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs):
                          and number(row["observed_invocations"]) == reference[key]["archive_invocations"]
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
+                         for key, row in rows.items())
+        elif suite == "javascript-iteration":
+            passed = all(row["calls"] == reference[key]["calls"]
+                         and row["repeated"] is contract["repeated"][key]
+                         and (len(row["lines"]) <= len(reference[key]["lines"]) if key in contract["limitations"]
+                              else row["lines"] == ([1] if row["repeated"] else []))
                          for key, row in rows.items())
         elif suite == "selected-policy-scenario":
             passed = all(row["quotes"] == contract["quotes"][key]

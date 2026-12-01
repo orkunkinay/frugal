@@ -82,9 +82,16 @@ RULES = {
 LEX = re.compile(r"""//[^\n]*|/\*[\s\S]*?\*/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`""")
 NETWORK = r"\b(?:fetch|axios\.(?:get|post)|\w+\.query)\s*\("
 QUERY = r"\b\w+\.(?:query|findMany|findUnique|select|execute|rpc)\s*\("
+JS_ITERATION = re.compile(r"(?P<loop>\bfor\b\s*(?:await\b\s*)?)\(|\.(?:map|forEach)\s*\(")
+JS_INLINE_CALLBACK = re.compile(
+    r"\s*(?:async\b\s*)?(?:(?P<function>function(?:\s+[\w$]+)?\s*)?(?P<params>\()|[A-Za-z_$][\w$]*\s*=>)"
+)
+JS_SPACE = re.compile(r"\s*")
+JS_BORDER = re.compile(r"[()\[\]{},;]")
+JS_OPENER = {"(": ")", "[": "]", "{": "}"}
+JS_LOOP_CALL = re.compile(NETWORK + "|" + QUERY)
 JS_PATTERNS = {
     "network-timer": re.compile(r"\bsetInterval\s*\([^;]{0,340}?" + NETWORK),
-    "loop-query": re.compile(r"(?:\bfor\s*\([^\n]{1,200}\)\s*\{|\.(?:map|forEach)\s*\()[^}]{0,320}?(?:" + NETWORK + "|" + QUERY + ")"),
     "wildcard-select": re.compile(r"\.select\s*\(\s*['\"]\*['\"]"),
     "dynamic-page": re.compile(r"\bawait\s+(?:props\.)?searchParams\b|\bdynamic\s*=\s*['\"]force-dynamic['\"]"),
     "cache-bypass": re.compile(r"\bfetch\s*\([^;]{0,260}?\bcache\s*:\s*['\"]no-store['\"]"),
@@ -230,6 +237,56 @@ def masked_js(source):
         return value if value in literals else re.sub(r"[^\n]", " ", value)
 
     return LEX.sub(mask, source)
+
+
+def js_boundary(code, start, limit, stops):
+    stack = []
+    for match in JS_BORDER.finditer(code, start, limit):
+        token = match[0]
+        if not stack and token in stops:
+            return match.start()
+        if token in JS_OPENER:
+            stack.append(JS_OPENER[token])
+        elif token in ")]}" and (not stack or stack.pop() != token):
+            return None
+    return limit
+
+
+def js_loop_query(code, marker):
+    start = marker.end()
+    limit = min(len(code), start + 256)
+    if marker["loop"] is not None:
+        end = js_boundary(code, start, limit, ")")
+        if end is None or end == limit:
+            return False
+        start = JS_SPACE.match(code, end + 1, limit).end()
+    else:
+        callback = JS_INLINE_CALLBACK.match(code, start, limit)
+        if callback is None:
+            return False
+        start = callback.end()
+        if callback["params"] is not None:
+            end = js_boundary(code, start, limit, ")")
+            if end is None or end == limit:
+                return False
+            start = JS_SPACE.match(code, end + 1, limit).end()
+            if callback["function"] is None:
+                if not code.startswith("=>", start, limit):
+                    return False
+                start = JS_SPACE.match(code, start + 2, limit).end()
+        else:
+            start = JS_SPACE.match(code, start, limit).end()
+    if start == limit:
+        return False
+    stops = ",;)"
+    if code[start] == "{":
+        start += 1
+        stops = "}"
+    elif marker["loop"] is not None:
+        return False
+    # A complete body can be larger than the scan window. Inspect only its bounded prefix.
+    end = js_boundary(code, start, min(len(code), start + 1024), stops)
+    return end is not None and JS_LOOP_CALL.search(code, start, end) is not None
 
 
 PYTHON_COMPREHENSIONS = (ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)
@@ -461,6 +518,11 @@ def scan(root, base=None, *, focus=False, brief=None):
                                         r"(?:_[A-Z0-9_]+)?\b", code)
                     if env_ref:
                         signal(name, bisect_right(starts, env_ref.start()), provider, "environment-reference")
+            iterations = list(islice(JS_ITERATION.finditer(code), MAX_SIGNALS_PER_FILE + 1))
+            if len(iterations) > MAX_SIGNALS_PER_FILE:
+                truncated = True
+            observations.extend(("loop-query", bisect_right(starts, marker.start()))
+                                for marker in iterations[:MAX_SIGNALS_PER_FILE] if js_loop_query(code, marker))
             for rule, pattern in JS_PATTERNS.items():
                 if rule == "dynamic-page" and not PAGE.search(name):
                     continue

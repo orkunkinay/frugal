@@ -35,6 +35,25 @@ class DiscoveryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             brief_scan(full, 0)
 
+    def test_javascript_loop_markers_and_callback_spacing(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "worker.js").write_text(
+                "const forawait = (callback) => {};"
+                "\nforawait(() => { db.query('once'); });"
+                "\nitems.map(async(item) => db.query(item));\n"
+            )
+            data = scan(root)
+        self.assertEqual([(item["rule"], item["line"]) for item in data["findings"]], [("loop-query", 3)])
+
+    def test_javascript_iteration_limit_surfaces_as_truncation(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "worker.js").write_text("items.map(String);\n" * 257)
+            data = scan(root)
+        self.assertTrue(data["truncated"])
+        self.assertEqual(data["findings"], [])
+
     def test_scan_does_not_follow_symlinks_or_emit_literals(self):
         with TemporaryDirectory() as temp:
             root = Path(temp)
