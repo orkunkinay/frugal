@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "suites": {
+    "python-relative-imports": {
+      "scenarios": ["relative-worker", "relative-package", "shadowed-provider", "outside-root"],
+      "quality": "Trace explicit Python relative modules across packages using existing scan files. Preserve the provider inventory, findings and source-read count. Do not turn a local same-name module or an import outside the scan root into billable evidence."
+    }
+  }
+}
