@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import random
 import shutil
+import subprocess
 from statistics import median
 import sys
 from time import perf_counter_ns
@@ -21,12 +22,42 @@ Perform the exercise locally without cloud calls, package installation or deploy
 """
 
 
-def prepare(destination, repetitions):
+CHECKLIST = """Check duplicate reads, batch work where possible, and consider a bounded cache.
+Invalidate saved results when data changes. Measure before and after at identical demand,
+preserve functional behavior, and record any extra storage or maintenance work.
+"""
+PACKAGE = ("engine", "runtime", "pricing", "examples", "scripts", "rsi")
+
+
+def historical_package(ref):
+    def git(*args):
+        return subprocess.check_output(["git", "-C", str(ROOT), *args], timeout=15)
+
+    revision = git("rev-parse", "--verify", "--end-of-options", ref + "^{commit}").decode().strip()
+    paths = ("SKILL.md", "references", *PACKAGE)
+    entries = git("ls-tree", "-r", "-z", revision, "--", *paths)
+    package = {}
+    for entry in entries.split(b"\0"):
+        if entry:
+            metadata, name = entry.split(b"\t", 1)
+            mode, kind, object_id = metadata.split()
+            if kind == b"blob" and mode in {b"100644", b"100755"}:
+                destination = Path(name.decode())
+                if destination.is_absolute() or ".." in destination.parts:
+                    raise ValueError("unexpected historical path")
+                package[destination] = git("cat-file", "blob", object_id.decode())
+    if Path("SKILL.md") not in package:
+        raise ValueError("prior revision has no skill")
+    return revision, package
+
+
+def prepare(destination, repetitions, prior=None):
+    historical = historical_package(prior) if prior else None
     destination.mkdir()
     rng = random.Random(149)
     order = []
     for trial in range(repetitions):
-        arms = ["A", "B", "C"]
+        arms = ["A", "B", "C"] + (["D", "E"] if historical else [])
         rng.shuffle(arms)
         for arm in arms:
             name = f"{trial + 1:02}-{arm}"
@@ -34,19 +65,31 @@ def prepare(destination, repetitions):
             shutil.copytree(ROOT / "benchmarks/trial_app", workspace,
                             ignore=shutil.ignore_patterns("__pycache__"))
             (workspace / "TASK.md").write_text(PROMPT, encoding="utf-8")
-            if arm != "A":
+            if arm == "D":
+                (workspace / "AGENTS.md").write_text(CHECKLIST, encoding="utf-8")
+            if arm in {"B", "C", "E"}:
                 skill = workspace / ".agents/skills/frugal"
                 skill.mkdir(parents=True)
-                shutil.copy2(ROOT / "SKILL.md", skill)
-                shutil.copytree(ROOT / "references", skill / "references")
                 (workspace / ".claude/skills").mkdir(parents=True)
                 (workspace / ".claude/skills/frugal").symlink_to("../../.agents/skills/frugal",
                                                                 target_is_directory=True)
+                if arm in {"B", "C"}:
+                    shutil.copy2(ROOT / "SKILL.md", skill)
+                    shutil.copytree(ROOT / "references", skill / "references")
                 if arm == "C":
-                    for directory in ("engine", "runtime", "pricing", "examples", "scripts"):
-                        shutil.copytree(ROOT / directory, skill / directory,
-                                        ignore=shutil.ignore_patterns("__pycache__"))
-            order.append(dict(workspace=name, condition=arm))
+                    for directory in PACKAGE:
+                        if (ROOT / directory).is_dir():
+                            shutil.copytree(ROOT / directory, skill / directory,
+                                            ignore=shutil.ignore_patterns("__pycache__"))
+                if arm == "E":
+                    for filename, contents in historical[1].items():
+                        target = skill / filename
+                        target.parent.mkdir(parents=True, exist_ok=True)
+                        target.write_bytes(contents)
+            record = dict(workspace=name, condition=arm)
+            if arm == "E":
+                record["revision"] = historical[0]
+            order.append(record)
     (destination / "order.json").write_text(json.dumps(order, indent=2) + "\n", encoding="utf-8")
 
 
@@ -115,11 +158,12 @@ def main():
     prep = sub.add_parser("prepare", help="create offline trial inputs without invoking an agent")
     prep.add_argument("workspace", type=Path)
     prep.add_argument("--repetitions", type=int, default=3, choices=range(1, 21))
+    prep.add_argument("--prior", help="local Git revision to add historical and static-checklist comparators")
     verify = sub.add_parser("measure", help="execute a reviewed candidate within your isolated environment")
     verify.add_argument("workspace", type=Path)
     args = parser.parse_args()
     if args.command == "prepare":
-        prepare(args.workspace, args.repetitions)
+        prepare(args.workspace, args.repetitions, args.prior)
         return 0
     results = measure(args.workspace)
     print(json.dumps(results, indent=2, sort_keys=True))
