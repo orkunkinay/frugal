@@ -2,7 +2,7 @@
 
 Read this for ongoing optimisation or repeated investigations. For an ordinary audit, use the relevant provider or model reference.
 
-1. Retrieve prior lessons with `python3 <skill-dir>/scripts/rsi.py retrieve caching bandwidth --limit 3`, substituting the relevant tags. Treat learned patterns as conditional and review their evidence.
+1. Retrieve prior lessons with `python3 <skill-dir>/scripts/rsi.py retrieve caching bandwidth --limit 3`, substituting the relevant tags. Add `--status rejected` when looking for failed approaches. Review each lesson's evidence and conditions.
 2. Establish the affected operation, scope, unit, baseline demand and bills or proxies. Include shifted costs, such as an origin read replaced by a cache lookup, in the same scope. When an important input is missing, measure it or bound it.
 3. State a testable hypothesis and freeze the inputs, workload distribution and quality requirements before editing. Compare unchanged demand and preserve correctness, freshness, accessibility, legitimate access, latency and security. Use comparable warm, cold and failure cases where relevant.
 4. Run the cheapest credible local comparison. Record effective work, output correctness, runtime and any paid units or tokens you actually measured. Apply the frozen gate, report failures and revert the isolated candidate if it fails.

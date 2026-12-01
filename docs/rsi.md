@@ -108,6 +108,10 @@ A 32-entry hint moved 81 of 100 retry-heavy admissions from write transactions t
 
 The scanner now considers repeated calls in Python comprehensions and generators. It skips one-time iterable setup and loop completion blocks unless an outer loop repeats them. Across ten snippets with counted calls, the old scan found three of eight repeated locations and added two false positives. The updated scan found all eight with no false positives in this fixture. These are method-name signals. Confirm that calls reach a metered service in the application. [Evidence](../rsi/evidence/python-iteration-fanout.json)
 
+## Retrieving failed experiments
+
+Filtering lessons by outcome surfaced both failed forecasts and the rejected SQLite probe within the existing result caps. A deployment query with no failure returned an empty list, and the default output stayed byte-for-byte identical. [Evidence](../rsi/evidence/memory-outcomes.json)
+
 ## Resume
 
 ```sh
@@ -139,6 +143,7 @@ python3 benchmarks/rsi_budget_crossing.py --anchor 894df2a
 python3 benchmarks/rsi_sqlite_replay.py --anchor 7037d61
 python3 benchmarks/rsi_sqlite_hints.py --anchor 47d2b3f
 python3 benchmarks/rsi_python_iteration.py --anchor 38212e1
+python3 benchmarks/rsi_memory_outcomes.py --anchor c754630
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -151,6 +156,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Measure whether outcome filters retrieve relevant failed experiments under a short context budget.
+1. Check how forecast reports can explain a missing current meter without substituting old usage for live consumption.
 2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
 3. Revisit a persistent repository index only when measured repeated audits justify its cost.
