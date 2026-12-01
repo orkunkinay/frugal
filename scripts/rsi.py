@@ -188,6 +188,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 SUITES = {
+    "diff-entrypoint-impact": ("rsi/diff-impact-protocol-v2.json", "benchmarks/rsi_diff_impact.py"),
     "shared-allowance": ("rsi/shared-allowance-protocol-v1.json", "benchmarks/rsi_shared_allowance.py"),
     "progress-summary": ("rsi/progress-summary-protocol-v1.json", "benchmarks/rsi_progress_summary.py"),
     "deep-log-audit": ("rsi/deep-audit-protocol-v1.json", "benchmarks/rsi_deep_audit.py"),
@@ -367,6 +368,9 @@ def verdict(state, evidence, entry=None):
                          and number(row["observed_invocations"]) == reference[key]["archive_invocations"]
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
+                         for key, row in rows.items())
+        elif suite == "diff-entrypoint-impact":
+            passed = all(row["observed"] == reference[key]["expected"] and row["reads"] == reference[key]["reads"]
                          for key, row in rows.items())
         elif suite == "shared-allowance":
             passed = (all(all(row["observed"].get(field) == value

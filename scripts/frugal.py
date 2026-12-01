@@ -31,6 +31,12 @@ def cli():
     dependencies.add_argument("--max-depth", type=int, default=8)
     dependencies.add_argument("--max-files", type=int, default=80)
 
+    effects = commands.add_parser("impact", help="find entrypoints connected to changed files")
+    effects.add_argument("repo", type=Path)
+    effects.add_argument("--base", required=True)
+    effects.add_argument("--max-depth", type=int, default=8)
+    effects.add_argument("--max-files", type=int, default=160)
+
     estimates = commands.add_parser("estimate", help="price a workload and its scenarios")
     estimates.add_argument("workload")
     estimates.add_argument("--no-sensitivity", action="store_true")
@@ -115,6 +121,11 @@ def run(args):
         from engine.trace import trace
 
         return trace(scan(args.repo), args.entrypoint, max_depth=args.max_depth, max_files=args.max_files), 0
+    if args.command == "impact":
+        from engine.discovery import scan
+        from engine.trace import impact
+
+        return impact(scan(args.repo, args.base), max_depth=args.max_depth, max_files=args.max_files), 0
     if args.command == "import-vercel":
         from engine.imports import vercel_snapshot
 

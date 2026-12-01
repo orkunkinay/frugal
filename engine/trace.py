@@ -1,13 +1,34 @@
 """Trace possible cost dependencies through the static inventory graph."""
 
 from collections import defaultdict, deque
+from pathlib import Path
+
+from .discovery import is_candidate, wider_review
 
 
-def trace(report, entrypoint, *, max_depth=8, max_files=80):
+def bounded_paths(links, origins, max_depth, max_files):
     if type(max_depth) is not int or not 0 <= max_depth <= 20:
         raise ValueError("trace depth must be 0–20")
     if type(max_files) is not int or not 1 <= max_files <= 200:
         raise ValueError("trace file limit must be 1–200")
+    ordered = sorted(origins)
+    paths = {path: [path] for path in ordered[:max_files]}
+    pending = deque(paths)
+    limited = len(ordered) > max_files
+    while pending:
+        path = pending.popleft()
+        for imported in sorted(links[path]):
+            if imported in paths:
+                continue
+            if len(paths[path]) > max_depth or len(paths) >= max_files:
+                limited = True
+                continue
+            paths[imported] = [*paths[path], imported]
+            pending.append(imported)
+    return paths, limited
+
+
+def trace(report, entrypoint, *, max_depth=8, max_files=80):
     graph = report["graph"]
     start = "entry:" + entrypoint
     if not any(node["id"] == start and node["kind"] == "entrypoint" for node in graph["nodes"]):
@@ -25,19 +46,8 @@ def trace(report, entrypoint, *, max_depth=8, max_files=80):
         elif relation == "possible-host" and source == start:
             hosts.add(target.removeprefix("service:"))
 
-    paths = {entrypoint: [entrypoint]}
-    pending = deque([entrypoint])
-    limited = report["truncated"] or report["scope"] != "repository"
-    while pending:
-        path = pending.popleft()
-        for imported in sorted(imports[path]):
-            if imported in paths:
-                continue
-            if len(paths[path]) > max_depth or len(paths) >= max_files:
-                limited = True
-                continue
-            paths[imported] = [*paths[path], imported]
-            pending.append(imported)
+    paths, limited = bounded_paths(imports, (entrypoint,), max_depth, max_files)
+    limited = limited or report["truncated"] or report["scope"] != "repository"
 
     services = {}
     for provider, evidence in report["providers"].items():
@@ -63,3 +73,25 @@ def trace(report, entrypoint, *, max_depth=8, max_files=80):
     return dict(version=1, scope="static-imports", entrypoint=entrypoint, files=len(paths),
                 truncated=limited, skipped=report["skipped"], services=services,
                 findings=findings, omitted_findings=omitted_findings)
+
+
+def impact(report, *, max_depth=8, max_files=160):
+    changes = report["changed_paths"]
+    if changes is None:
+        raise ValueError("entrypoint impact requires a Git comparison")
+    graph = report["graph"]
+    files = {node["id"].removeprefix("file:") for node in graph["nodes"] if node["kind"] == "file"}
+    sources = {path for path in changes if is_candidate(Path(path))}
+    reverse = defaultdict(set)
+    for edge in graph["edges"]:
+        if edge["relationship"] == "imports":
+            reverse[edge["target"].removeprefix("file:")].add(edge["source"].removeprefix("file:"))
+    paths, limited = bounded_paths(reverse, sources & files, max_depth, max_files)
+    entries = {node["id"].removeprefix("entry:") for node in graph["nodes"] if node["kind"] == "entrypoint"}
+    reached = sorted(entries & paths.keys(), key=lambda path: (len(paths[path]), path))
+    entrypoints = [dict(path=path, relationship="direct" if len(paths[path]) == 1 else "import",
+                        via=list(reversed(paths[path]))) for path in reached[:20]]
+    return dict(version=1, scope="static-diff-impact", entrypoints=entrypoints, visited_files=len(paths),
+                unmapped_sources=len(sources - files), skipped=report["skipped"],
+                omitted_entrypoints=max(0, len(reached) - len(entrypoints)), review_reasons=wider_review(changes),
+                truncated=limited or report["truncated"] or report["scope"] != "repository")
