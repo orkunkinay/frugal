@@ -1,0 +1,134 @@
+{
+  "candidate_base": "6e4fb793d2065fa70cb5e15ea3e18725b085aa48",
+  "candidate_dirty": false,
+  "elapsed_ms": 570,
+  "passed": true,
+  "protocol_anchor": "23425093a1830bcde5665f33a14142ac7fba15ef",
+  "protocol_digest": "462d24c56c59d556d6696f6604c9af90e3b47eab5b94bd1b72e4fe0eca667b22",
+  "rows": {
+    "dirty-report": {
+      "decision": "invalid",
+      "elapsed_ms": 15.31,
+      "git_calls": 4
+    },
+    "historical-reports": {
+      "ambleout-matched-replays": {
+        "decision": "accepted",
+        "elapsed_ms": 23.49,
+        "git_calls": 4
+      },
+      "brief-scan-avoids-graph": {
+        "decision": "accepted",
+        "elapsed_ms": 26.55,
+        "git_calls": 4
+      },
+      "confirmed-regime-switch": {
+        "decision": "rejected",
+        "elapsed_ms": 19.76,
+        "git_calls": 3
+      },
+      "context-handoff": {
+        "decision": "accepted",
+        "elapsed_ms": 19.43,
+        "git_calls": 3
+      },
+      "directional-coverage-scan": {
+        "decision": "accepted",
+        "elapsed_ms": 24.72,
+        "git_calls": 4
+      },
+      "evidence-revision-provenance": {
+        "decision": "accepted",
+        "elapsed_ms": 22.66,
+        "git_calls": 4
+      },
+      "external-event-scenarios": {
+        "decision": "accepted",
+        "elapsed_ms": 17.89,
+        "git_calls": 4
+      },
+      "focus-scan": {
+        "decision": "accepted",
+        "elapsed_ms": 14.31,
+        "git_calls": 3
+      },
+      "freshness-vs-residency": {
+        "decision": "accepted",
+        "elapsed_ms": 23.14,
+        "git_calls": 4
+      },
+      "measurable-workload-match": {
+        "decision": "accepted",
+        "elapsed_ms": 20.88,
+        "git_calls": 4
+      },
+      "measurement-latency": {
+        "decision": "accepted",
+        "elapsed_ms": 16.42,
+        "git_calls": 4
+      },
+      "meter-coupling": {
+        "decision": "accepted",
+        "elapsed_ms": 15.71,
+        "git_calls": 4
+      },
+      "real-meter-coverage": {
+        "decision": "accepted",
+        "elapsed_ms": 16.03,
+        "git_calls": 4
+      },
+      "relative-git-change-inventory": {
+        "decision": "accepted",
+        "elapsed_ms": 16.72,
+        "git_calls": 4
+      },
+      "repeated-price-evaluation": {
+        "decision": "accepted",
+        "elapsed_ms": 20.74,
+        "git_calls": 4
+      },
+      "responsive-forecast": {
+        "decision": "rejected",
+        "elapsed_ms": 16.87,
+        "git_calls": 3
+      },
+      "reuse-break-even-coverage": {
+        "decision": "accepted",
+        "elapsed_ms": 21.25,
+        "git_calls": 4
+      },
+      "revision-aware-reuse": {
+        "decision": "accepted",
+        "elapsed_ms": 17.5,
+        "git_calls": 4
+      },
+      "small-batch-scheduler": {
+        "decision": "accepted",
+        "elapsed_ms": 16.33,
+        "git_calls": 4
+      },
+      "version-check-budget": {
+        "decision": "accepted",
+        "elapsed_ms": 17.39,
+        "git_calls": 4
+      }
+    },
+    "invalid-candidate": {
+      "decision": "invalid",
+      "elapsed_ms": 3.38,
+      "git_calls": 1
+    },
+    "missing-baseline": {
+      "decision": "invalid",
+      "elapsed_ms": 11.2,
+      "git_calls": 3
+    },
+    "wrong-digest": {
+      "decision": "invalid",
+      "elapsed_ms": 15.21,
+      "git_calls": 4
+    }
+  },
+  "suite": "batch-evidence-inputs",
+  "version": 1
+}

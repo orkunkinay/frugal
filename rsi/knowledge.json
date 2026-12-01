@@ -24,6 +24,18 @@
         "database"
       ]
     },
+    "batch-immutable-evidence-inputs": {
+      "conditions": "The protocol and runner must still match their pinned bytes. Commit lineage and malformed-artifact checks still run. Timing is local; Git invocation count is the stable result.",
+      "evidence": "rsi/evidence/batch-evidence-inputs.json",
+      "lesson": "Batched blob reads preserved all 20 historical decisions, rejected all four invalid controls, and reduced Git calls for the valid reports from 112 to 76.",
+      "status": "validated",
+      "tags": [
+        "benchmark",
+        "git",
+        "overhead",
+        "quality"
+      ]
+    },
     "bounded-experiment-selection": {
       "conditions": "The scores are planning estimates. Search at most 12 eligible experiments and preserve greedy ordering for longer queues and exact ties.",
       "evidence": "rsi/evidence/bounded-planning.json",

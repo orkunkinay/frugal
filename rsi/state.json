@@ -24,6 +24,7 @@
       "suite": "ambleout-demand"
     },
     "batch-evidence-inputs": {
+      "baseline_commit": "6081b71f5f074fd100fd934cc435f3c5cddf3a05",
       "estimate": {
         "confidence": ".78",
         "effort_usd": 1,
@@ -37,9 +38,13 @@
         "seconds": 14,
         "tokens": 1650
       },
+      "evidence": "rsi/evidence/batch-evidence-inputs.json",
+      "evidence_sha256": "e74bd6228ae8ef2ad802df6437169d9b16b692635e2ebae85f7512fe2cca95b5",
+      "experiment_elapsed_ms": "570",
       "hypothesis": "Batch immutable Git input reads during evidence validation and check if this reduces cost while preserving every historical verdict and rejection control.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "23425093a1830bcde5665f33a14142ac7fba15ef",
+      "status": "accepted",
+      "suite": "batch-evidence-inputs"
     },
     "brief-scan-avoids-graph": {
       "baseline_commit": "597484e502e9d742d4f9780c3640b762fe6f5a3b",
@@ -197,6 +202,24 @@
       "hypothesis": "Avoid parsing untouched files when reviewing a narrow diff.",
       "status": "accepted",
       "suite": "diff-scan"
+    },
+    "freeze-legacy-baselines": {
+      "estimate": {
+        "confidence": ".9",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".8",
+        "impact_usd": 18,
+        "implementation_usd": 4,
+        "information_usd": 8,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 10,
+        "tokens": 1400
+      },
+      "hypothesis": "Anchor the historical focused and compact scan baselines to reviewed Git objects, so changing a checkout copy cannot alter verdicts.",
+      "status": "queued",
+      "suite": null
     },
     "freshness-vs-residency": {
       "baseline_commit": "81449011fe940ef77c5e3af22aa362966bd8a246",
