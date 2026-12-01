@@ -1,0 +1,230 @@
+#!/usr/bin/env python3
+"""Plan and record bounded Frugal experiments, retrieve lessons, and calculate net value."""
+
+import argparse
+from decimal import Decimal
+import hashlib
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from engine.data import ONE, ZERO, as_json, currency_code, identifier, load, number, versioned
+
+
+def load_state(path):
+    state = versioned(load(path))
+    hypotheses = state["hypotheses"]
+    if not isinstance(hypotheses, dict) or len(hypotheses) > 64:
+        raise ValueError("state supports up to 64 current hypotheses")
+    for key, entry in hypotheses.items():
+        identifier(key)
+        if entry["status"] not in {"queued", "accepted", "rejected", "inconclusive"}:
+            raise ValueError("invalid hypothesis status")
+    return state
+
+
+def plan(state, seconds, tokens, limit):
+    seconds = number(seconds)
+    tokens = number(tokens)
+    if not 1 <= limit <= 10:
+        raise ValueError("limit must be 1–10")
+    ranked = []
+    deferred = {}
+    for key, entry in state["hypotheses"].items():
+        if entry["status"] != "queued":
+            continue
+        estimate = entry["estimate"]
+        risk = estimate["risk"]
+        scope = number(estimate["generalisability"])
+        confidence = number(estimate["confidence"])
+        if scope > ONE or confidence > ONE or risk not in {"low", "medium", "high"}:
+            raise ValueError("invalid planning estimates")
+        expense = number(estimate["experiment_usd"])
+        experiment_seconds = number(estimate["seconds"])
+        experiment_tokens = number(estimate["tokens"])
+        # Information value can justify investigation even when plausible direct savings are small.
+        opportunity = (number(estimate["impact_usd"]) * confidence * scope
+                       + number(estimate["information_usd"]))
+        effort = number(estimate["implementation_usd"]) + number(estimate["effort_usd"])
+        score = opportunity - effort - expense - number(estimate["risk_usd"])
+        if risk == "high" or expense:
+            deferred[key] = "needs-review-or-paid-authorization"
+        elif score <= ZERO:
+            deferred[key] = "estimated-value-does-not-cover-cost"
+        elif experiment_seconds == ZERO:
+            raise ValueError("experiments require a positive time budget")
+        else:
+            ranked.append((score / experiment_seconds, key, score, experiment_seconds, experiment_tokens))
+    choices = []
+    for _, key, score, duration, context in sorted(ranked, key=lambda item: (-item[0], item[1])):
+        if len(choices) == limit or duration > seconds or context > tokens:
+            deferred[key] = "session-cap"
+            continue
+        choices.append(dict(id=key, hypothesis=state["hypotheses"][key]["hypothesis"],
+                            estimated_value_usd=score, seconds=duration, tokens=context))
+        seconds -= duration
+        tokens -= context
+    return dict(choices=choices, deferred=deferred, remaining_seconds=seconds,
+                remaining_tokens=tokens, basis="planning estimates", stop=not choices)
+
+
+def retrieve(knowledge, tags, limit):
+    if not 1 <= limit <= 10:
+        raise ValueError("limit must be 1–10")
+    tags = {identifier(tag) for tag in tags}
+    entries = versioned(knowledge)["entries"]
+    if len(entries) > 64:
+        raise ValueError("keep at most 64 active lessons")
+    matches = []
+    for name, item in entries.items():
+        identifier(name)
+        overlap = tags.intersection(item["tags"])
+        if overlap:
+            matches.append((-len(overlap), name, item))
+    return [dict(id=name, **item) for _, name, item in sorted(matches)[:limit]]
+
+
+def net_value(document):
+    versioned(document)
+    currency = currency_code(document["currency"])
+    kind = document["kind"]
+    if kind not in {"measured", "projected"} or not document["scope"] or not document["period"]:
+        raise ValueError("record the evidence kind, common scope and time horizon")
+
+    def interval(value):
+        if value is None:
+            return None
+        low, high = number(value["low"]), number(value["high"])
+        if low > high:
+            raise ValueError("financial interval is reversed")
+        return low, high
+
+    overhead = document["overhead"]
+    components = {"operating", "experiment", "implementation", "maintenance"}
+    if set(overhead) != components:
+        raise ValueError("explicitly include all overhead components; use null for unknown")
+    costs = [interval(overhead[key]) for key in sorted(components)]
+    before, after = interval(document["baseline"]), interval(document["candidate"])
+    result = dict(currency=currency, kind=kind, scope=document["scope"], period=document["period"],
+                  gross=None, overhead=None, net=None, decision="measure")
+    if before is None or after is None:
+        return result
+    gross = before[0] - after[1], before[1] - after[0]
+    result["gross"] = dict(zip(("low", "high"), gross))
+    if any(cost is None for cost in costs):
+        return result
+    burden = tuple(sum(side, ZERO) for side in zip(*costs))
+    net = gross[0] - burden[1], gross[1] - burden[0]
+    result["overhead"] = dict(zip(("low", "high"), burden))
+    result["net"] = dict(zip(("low", "high"), net))
+    result["decision"] = "candidate-positive" if net[0] > ZERO else "stop" if net[1] <= ZERO else "measure"
+    return result
+
+
+def git(*args):
+    return subprocess.check_output(["git", "-C", str(ROOT), *args],
+                                   stderr=subprocess.DEVNULL, timeout=15)
+
+
+def verdict(state, evidence):
+    versioned(evidence)
+    if evidence["protocol_anchor"] != state["protocol_anchor"]:
+        raise ValueError("report uses a different protocol anchor")
+    anchor = state["protocol_anchor"]
+    if len(anchor) != 40 or any(letter not in "0123456789abcdef" for letter in anchor):
+        raise ValueError("protocol anchor must be a full commit hash")
+    digest = hashlib.sha256()
+    for path in ("rsi/protocol-v1.json", "benchmarks/rsi.py"):
+        pinned = git("show", f"{anchor}:{path}")
+        if pinned != (ROOT / path).read_bytes():
+            raise ValueError("protocol or runner changed; begin a reviewed protocol revision")
+        digest.update(pinned)
+    if digest.hexdigest() != evidence["protocol_digest"]:
+        raise ValueError("report fingerprint does not match the pinned evaluation")
+    suite = evidence["suite"]
+    contract = load(ROOT / "rsi/protocol-v1.json")["suites"][suite]
+    rows = evidence["rows"]
+    if set(rows) != set(contract["scenarios"]) or type(evidence["passed"]) is not bool:
+        raise ValueError("report must contain a complete paired experiment")
+    ratio = number(contract["max_ratio"])
+    if suite == "diff-scan":
+        passed = all(row["quality_passed"] is True
+                     and number(row["candidate"]["reads"]) <= ratio * number(row["baseline"]["reads"])
+                     for row in rows.values())
+    elif suite == "forecast":
+        passed = all(number(row["candidate_error"]) <= ratio * number(row["baseline_error"])
+                     for row in rows.values())
+    else:
+        raise ValueError("suite requires a supported evaluator")
+    if evidence["passed"] != passed or evidence["candidate_dirty"] is not False:
+        raise ValueError("record a consistent report from a clean tracked revision")
+    return passed
+
+
+def record(path, key, artifact):
+    state = load_state(path)
+    entry = state["hypotheses"][identifier(key)]
+    if entry["status"] != "queued":
+        raise ValueError("this experiment already has a decision")
+    artifact = artifact.resolve(strict=True)
+    directory = ROOT / "rsi/evidence"
+    if artifact.parent != directory or artifact.suffix != ".json":
+        raise ValueError("put a reviewed, sanitized report under rsi/evidence")
+    evidence = load(artifact)
+    if entry["suite"] != evidence["suite"]:
+        raise ValueError("report does not match the hypothesis suite")
+    entry["status"] = "accepted" if verdict(state, evidence) else "rejected"
+    entry["evidence"] = artifact.relative_to(ROOT).as_posix()
+    entry["evidence_sha256"] = hashlib.sha256(artifact.read_bytes()).hexdigest()
+    entry["experiment_elapsed_ms"] = number(evidence["elapsed_ms"])
+    # Write a complete local state file or leave the previous state intact.
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as stream:
+        temporary = Path(stream.name)
+        try:
+            stream.write(as_json(state) + "\n")
+            stream.flush()
+            temporary.replace(path)
+        finally:
+            temporary.unlink(missing_ok=True)
+    return dict(id=key, status=entry["status"], evidence=entry["evidence"])
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--state", type=Path, default=ROOT / "rsi/state.json")
+    commands = parser.add_subparsers(dest="command", required=True)
+    schedule = commands.add_parser("plan")
+    schedule.add_argument("--seconds", type=int, default=30)
+    schedule.add_argument("--tokens", type=int, default=4000)
+    schedule.add_argument("--limit", type=int, default=3)
+    memory = commands.add_parser("retrieve")
+    memory.add_argument("tags", nargs="+")
+    memory.add_argument("--limit", type=int, default=3)
+    evaluation = commands.add_parser("record")
+    evaluation.add_argument("id")
+    evaluation.add_argument("report", type=Path)
+    value = commands.add_parser("value")
+    value.add_argument("document", type=Path)
+    args = parser.parse_args()
+    try:
+        if args.command == "plan":
+            result = plan(load_state(args.state), args.seconds, args.tokens, args.limit)
+        elif args.command == "retrieve":
+            result = retrieve(load(ROOT / "rsi/knowledge.json"), args.tags, args.limit)
+        elif args.command == "record":
+            result = record(args.state, args.id, args.report)
+        else:
+            result = net_value(load(args.document))
+    except (OSError, KeyError, TypeError, ValueError, AttributeError, subprocess.SubprocessError) as error:
+        print(f"frugal-rsi: invalid or unavailable input ({type(error).__name__})", file=sys.stderr)
+        return 2
+    print(as_json(result))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

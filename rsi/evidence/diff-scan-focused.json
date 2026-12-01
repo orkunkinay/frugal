@@ -1,0 +1,87 @@
+{
+  "candidate_base": "197fe67b33d66bb99b640f582bccdd3dfc34a4dd",
+  "candidate_dirty": false,
+  "elapsed_ms": 3089,
+  "passed": true,
+  "protocol_anchor": "6f9b9a5f0063cd519d3cbb89ae9b0370d0e06e36",
+  "protocol_digest": "2b52f54c8cf2cb373ad56a014e3aba7a1389c788c681bb8c3213f0457e2eba2d",
+  "rows": {
+    "js-monorepo": {
+      "baseline": {
+        "raw_ms": [
+          76.931,
+          75.377,
+          101.898,
+          91.555,
+          90.54
+        ],
+        "reads": 181
+      },
+      "baseline_findings": 1,
+      "candidate": {
+        "raw_ms": [
+          148.852,
+          135.266,
+          55.754,
+          58.411,
+          46.009
+        ],
+        "reads": 1
+      },
+      "passes": true,
+      "quality_passed": true
+    },
+    "mixed-no-targets": {
+      "baseline": {
+        "raw_ms": [
+          127.679,
+          122.09,
+          124.486,
+          118.238,
+          123.885
+        ],
+        "reads": 181
+      },
+      "baseline_findings": 0,
+      "candidate": {
+        "raw_ms": [
+          48.116,
+          41.545,
+          43.735,
+          59.261,
+          43.836
+        ],
+        "reads": 0
+      },
+      "passes": true,
+      "quality_passed": true
+    },
+    "python-services": {
+      "baseline": {
+        "raw_ms": [
+          186.635,
+          171.482,
+          170.503,
+          179.012,
+          187.563
+        ],
+        "reads": 181
+      },
+      "baseline_findings": 1,
+      "candidate": {
+        "raw_ms": [
+          35.646,
+          36.539,
+          42.897,
+          36.138,
+          40.178
+        ],
+        "reads": 1
+      },
+      "passes": true,
+      "quality_passed": true
+    }
+  },
+  "suite": "diff-scan",
+  "version": 1
+}

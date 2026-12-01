@@ -1,0 +1,120 @@
+{
+  "hypotheses": {
+    "context-handoff": {
+      "estimate": {
+        "confidence": ".75",
+        "effort_usd": 2,
+        "experiment_usd": 0,
+        "generalisability": ".85",
+        "impact_usd": 12,
+        "implementation_usd": 4,
+        "information_usd": 5,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 6,
+        "tokens": 800
+      },
+      "hypothesis": "Pass a small ranked finding set with coverage metadata instead of a full graph for single-feature reviews.",
+      "status": "queued",
+      "suite": null
+    },
+    "focus-scan": {
+      "estimate": {
+        "confidence": ".9",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".8",
+        "impact_usd": 20,
+        "implementation_usd": 5,
+        "information_usd": 4,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 10,
+        "tokens": 800
+      },
+      "evidence": "rsi/evidence/diff-scan-focused.json",
+      "evidence_sha256": "303783684f28abcda74a0f237b210b6cc764aee8e66434d7138186177a5a1def",
+      "experiment_elapsed_ms": "3089",
+      "hypothesis": "Avoid parsing untouched files when reviewing a narrow diff.",
+      "status": "accepted",
+      "suite": "diff-scan"
+    },
+    "long-lived-index": {
+      "estimate": {
+        "confidence": ".2",
+        "effort_usd": 4,
+        "experiment_usd": 0,
+        "generalisability": ".3",
+        "impact_usd": 4,
+        "implementation_usd": 8,
+        "information_usd": 2,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 25,
+        "tokens": 2400
+      },
+      "hypothesis": "A persistent full-repository index is worth its invalidation and maintenance overhead for typical one-off audits.",
+      "status": "queued",
+      "suite": null
+    },
+    "meter-coupling": {
+      "estimate": {
+        "confidence": ".55",
+        "effort_usd": 4,
+        "experiment_usd": 0,
+        "generalisability": ".8",
+        "impact_usd": 40,
+        "implementation_usd": 8,
+        "information_usd": 10,
+        "risk": "medium",
+        "risk_usd": 2,
+        "seconds": 12,
+        "tokens": 1200
+      },
+      "hypothesis": "Account for origin, database and cache work together before selecting a reuse strategy; separate cold and repeat demand.",
+      "status": "queued",
+      "suite": null
+    },
+    "responsive-forecast": {
+      "estimate": {
+        "confidence": ".55",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".8",
+        "impact_usd": 16,
+        "implementation_usd": 3,
+        "information_usd": 6,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 4,
+        "tokens": 400
+      },
+      "evidence": "rsi/evidence/forecast-short-window.json",
+      "evidence_sha256": "cc56969dbf8d21359705f9a6ef18c743de13d512ffa31aaa8bbc6d75cc913c53",
+      "experiment_elapsed_ms": "10",
+      "hypothesis": "A three-day mean reacts to demand shifts with no worse error on transient and weekly workloads.",
+      "status": "rejected",
+      "suite": "forecast"
+    },
+    "revision-aware-reuse": {
+      "estimate": {
+        "confidence": ".45",
+        "effort_usd": 4,
+        "experiment_usd": 0,
+        "generalisability": ".67",
+        "impact_usd": 48,
+        "implementation_usd": 10,
+        "information_usd": 12,
+        "risk": "medium",
+        "risk_usd": 3,
+        "seconds": 15,
+        "tokens": 1600
+      },
+      "hypothesis": "Use a stable data revision to invalidate grouped public reads; benchmark authorization, freshness, and low-reuse break-even.",
+      "status": "queued",
+      "suite": null
+    }
+  },
+  "protocol_anchor": "6f9b9a5f0063cd519d3cbb89ae9b0370d0e06e36",
+  "version": 1
+}

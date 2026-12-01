@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "entries": {
+    "changed-file-scan": {
+      "tags": ["analysis", "git", "context", "overhead"],
+      "status": "validated",
+      "lesson": "Use a changed-file scan for narrow reviews. On the frozen three-fixture suite it preserved findings while reducing source reads from 181 to 0–1.",
+      "conditions": "Use a repository scan for inventory, dependency changes, deployment configuration, or uncertainty about wider effects.",
+      "evidence": "rsi/evidence/diff-scan-focused.json"
+    },
+    "short-forecast-window": {
+      "tags": ["forecast", "bandwidth", "caching", "growth"],
+      "status": "rejected",
+      "lesson": "A three-day moving mean improved sustained shifts but worsened a reverting spike and a weekly pattern.",
+      "conditions": "Before adopting a faster estimator, test continued shifts, transient activity, and periodic recovery independently.",
+      "evidence": "rsi/evidence/forecast-short-window.json"
+    },
+    "separate-workload-regimes": {
+      "tags": ["caching", "traffic", "forecast", "bandwidth"],
+      "status": "validated",
+      "lesson": "A fitted warm-cache model underestimated cold-key transfer by about 96% in a synthetic workload.",
+      "conditions": "Model repeat demand and newly seen keys separately. Replay both workloads and track freshness.",
+      "evidence": "benchmarks/results.json"
+    },
+    "origin-reuse": {
+      "tags": ["vercel", "supabase", "bandwidth", "caching", "crawlers", "architecture"],
+      "status": "conditional",
+      "lesson": "In Ambleout's archived human replay, static canonical listings cut modeled origin work from 480 to 9 calls with the same 561 requests.",
+      "conditions": "Validate regeneration cost, filters, search indexing, and Supabase transfer separately. Production savings remain unmeasured.",
+      "evidence": "docs/ambleout.md"
+    },
+    "scope-and-cost-shifts": {
+      "tags": ["database", "storage", "caching", "ai", "billing"],
+      "status": "hypothesis",
+      "lesson": "A cache can trade origin work for storage, invalidation, and extra lookups. Model all affected meters over a shared billing window.",
+      "conditions": "Use provider dated prices and a comparable workload. Include fixed and shared costs where the decision changes them.",
+      "evidence": "docs/research.md"
+    }
+  }
+}
