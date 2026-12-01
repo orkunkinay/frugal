@@ -123,6 +123,9 @@ def replay_snapshot(workload, row):
 def ambleout(profiles):
     artifact = load(FIXTURES / "ambleout" / "replay.json")
     policy = load(FIXTURES / "ambleout" / "frugal.json")
+    comparison = dict(version=1, scope=policy["scope"], match={"requests": "count"}, constraints=[
+        dict(id="origin-growth", metric="origin", unit="bytes", op="max_increase", limit=0),
+    ])
     results = {}
     for workload, row in artifact["variants"]["baseline"].items():
         before = replay_snapshot(workload, row)
@@ -136,6 +139,7 @@ def ambleout(profiles):
             "before_policy": failure["pass_"],
             "after_policy": pass_result["pass_"],
             "equal_request_count": before["usage"]["requests"] == after["usage"]["requests"],
+            "origin_regression": check(comparison, after, before, as_of=AS_OF)["checks"][0],
         }
     model = simulate(load(FIXTURES / "ambleout" / "workload.json"), profiles, AS_OF)
     forecasts = {name: scenario["usage"] for name, scenario in model["scenarios"].items()}
