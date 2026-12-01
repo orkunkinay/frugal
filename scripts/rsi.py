@@ -161,6 +161,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 SUITES = {
+    "bounded-sqlite-hints": ("rsi/sqlite-hints-protocol-v1.json", "benchmarks/rsi_sqlite_hints.py"),
     "sqlite-replay-fast-path": ("rsi/sqlite-replay-protocol-v1.json", "benchmarks/rsi_sqlite_replay.py"),
     "shared-budget-crossing": ("rsi/budget-crossing-protocol-v1.json", "benchmarks/rsi_budget_crossing.py"),
     "legacy-baseline": ("rsi/legacy-baseline-protocol-v1.json", "benchmarks/rsi_legacy_baseline.py"),
@@ -322,6 +323,21 @@ def verdict(state, evidence, entry=None):
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
                          for key, row in rows.items())
+        elif suite == "bounded-sqlite-hints":
+            passed = True
+            controls = {"stale-hint": (1, 1), "restart": (1, 0), "wrong-operation": (0, 1)}
+            for key, row in rows.items():
+                prior, before, after = reference[key]["baseline"], row["baseline"], row["candidate"]
+                writes, probes = number(after["writes"]), number(after["probes"])
+                passed &= number(after["peak_hints"]) <= 32 and before["writes"] == prior["writes"]
+                if key in controls:
+                    passed &= before["status"] == after["status"] == prior["status"] and (writes, probes) == controls[key]
+                else:
+                    passed &= before["quality"] == after["quality"] == prior["quality"]
+                if key == "replay-heavy":
+                    passed &= 2 * writes <= number(before["writes"]) and probes > 0
+                if key == "all-fresh":
+                    passed &= writes == number(before["writes"]) and probes == 0
         elif suite == "sqlite-replay-fast-path":
             passed = True
             for key, row in rows.items():
