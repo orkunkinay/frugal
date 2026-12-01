@@ -1,5 +1,41 @@
 {
   "hypotheses": {
+    "ambleout-matched-replays": {
+      "estimate": {
+        "confidence": ".9",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".65",
+        "impact_usd": 14,
+        "implementation_usd": 3,
+        "information_usd": 8,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 10,
+        "tokens": 1200
+      },
+      "hypothesis": "Use a matched-request policy on the archived Ambleout replays to separate supported serving reductions from the crawler flow with a changed request count.",
+      "status": "queued",
+      "suite": null
+    },
+    "brief-scan-avoids-graph": {
+      "estimate": {
+        "confidence": ".75",
+        "effort_usd": 2,
+        "experiment_usd": 0,
+        "generalisability": ".85",
+        "impact_usd": 30,
+        "implementation_usd": 7,
+        "information_usd": 7,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 16,
+        "tokens": 1650
+      },
+      "hypothesis": "Skip unused dependency-graph work in brief scans without changing any report fields or findings.",
+      "status": "queued",
+      "suite": null
+    },
     "confirmed-regime-switch": {
       "estimate": {
         "confidence": ".55",
