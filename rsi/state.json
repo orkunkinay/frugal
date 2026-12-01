@@ -89,6 +89,7 @@
       "suite": "diff-scan"
     },
     "freshness-vs-residency": {
+      "baseline_commit": "81449011fe940ef77c5e3af22aa362966bd8a246",
       "estimate": {
         "confidence": ".6",
         "effort_usd": 1,
@@ -102,9 +103,13 @@
         "seconds": 14,
         "tokens": 1600
       },
+      "evidence": "rsi/evidence/revision-reuse.json",
+      "evidence_sha256": "0c5648e607758114c758a31bf12a59ffe31d385c3696251e209bd5c70fdf2eeb",
+      "experiment_elapsed_ms": "14",
       "hypothesis": "Compare revision-aware invalidation against direct reads and a bounded TTL across sparse, warm and high-churn traffic while preserving freshness and tenant isolation.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "dbf469867c0f489286896c75e09ab842f08bc750",
+      "status": "accepted",
+      "suite": "revision-reuse"
     },
     "long-lived-index": {
       "estimate": {
@@ -125,6 +130,7 @@
       "suite": null
     },
     "measurement-latency": {
+      "baseline_commit": "81449011fe940ef77c5e3af22aa362966bd8a246",
       "estimate": {
         "confidence": ".5",
         "effort_usd": 1,
@@ -138,9 +144,13 @@
         "seconds": 9,
         "tokens": 900
       },
+      "evidence": "rsi/evidence/measurement-latency.json",
+      "evidence_sha256": "fa60a2e70a77ae54e02c10559c11e72cebbe3608a252fe360556f99be06510ff",
+      "experiment_elapsed_ms": "13",
       "hypothesis": "Distinguish stale or suppressed billing feeds from true zero demand before forecasting a decline.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "dbf469867c0f489286896c75e09ab842f08bc750",
+      "status": "accepted",
+      "suite": "measurement-latency"
     },
     "meter-coupling": {
       "baseline_commit": "4a87e94976874de54f4fbfaa398b90815e884bae",
@@ -242,6 +252,24 @@
         "tokens": 1600
       },
       "hypothesis": "Use a stable data revision to invalidate grouped public reads; benchmark authorization, freshness, and low-reuse break-even.",
+      "status": "queued",
+      "suite": null
+    },
+    "version-check-budget": {
+      "estimate": {
+        "confidence": ".4",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".8",
+        "impact_usd": 38,
+        "implementation_usd": 7,
+        "information_usd": 8,
+        "risk": "medium",
+        "risk_usd": 0,
+        "seconds": 14,
+        "tokens": 1600
+      },
+      "hypothesis": "Evaluate a bounded, coalesced authoritative revision lookup as a separate cost line; fail closed on stale manifests and quantify lookup break-even.",
       "status": "queued",
       "suite": null
     }

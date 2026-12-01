@@ -72,6 +72,18 @@
         "architecture"
       ]
     },
+    "provisional-measurement": {
+      "conditions": "The producer must supply the completeness flag. Previously unflagged observations remain treated as complete.",
+      "evidence": "rsi/evidence/measurement-latency.json",
+      "lesson": "A feed marked incomplete cannot advance the measured cutoff, even if its cumulative placeholders look like zero new usage.",
+      "status": "validated",
+      "tags": [
+        "forecast",
+        "billing",
+        "measurement",
+        "delay"
+      ]
+    },
     "regime-confirmation": {
       "conditions": "Use separately verified change evidence or report conditional scenarios. Treat recent rates alone as weak evidence for the cause or duration of a shift.",
       "evidence": "rsi/evidence/regime-confirmation.json",
@@ -81,6 +93,18 @@
         "forecast",
         "growth",
         "traffic"
+      ]
+    },
+    "revision-lookup-penalty": {
+      "conditions": "Include lookup cost and authority freshness. Direct reads remain a strong baseline for cold or high-churn demand. This prototype is not production cache infrastructure.",
+      "evidence": "rsi/evidence/revision-reuse.json",
+      "lesson": "Warm replay cut origin reads from 382 to 38 with valid versions already available. A same-cost remote version lookup per request raised total reads to 420.",
+      "status": "validated",
+      "tags": [
+        "caching",
+        "storage",
+        "database",
+        "freshness"
       ]
     },
     "scope-and-cost-shifts": {

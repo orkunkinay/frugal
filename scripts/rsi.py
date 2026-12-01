@@ -140,7 +140,9 @@ def verdict(state, evidence, entry=None):
     if len(anchor) != 40 or any(letter not in "0123456789abcdef" for letter in anchor):
         raise ValueError("protocol anchor must be a full commit hash")
     suite = evidence["suite"]
-    if suite in {"reuse-sweep", "event-forecast"}:
+    if suite in {"revision-reuse", "measurement-latency"}:
+        protocol_path, runner = "rsi/round4-protocol-v1.json", "benchmarks/rsi_round4.py"
+    elif suite in {"reuse-sweep", "event-forecast"}:
         protocol_path, runner = "rsi/round3-protocol-v1.json", "benchmarks/rsi_round3.py"
     elif suite in {"regime-confirmation", "meter-coupling"}:
         protocol_path, runner = "rsi/round2-protocol-v1.json", "benchmarks/rsi_round2.py"
@@ -182,7 +184,7 @@ def verdict(state, evidence, entry=None):
         errors = [(number(row["baseline_error"]), number(row["candidate_error"])) for row in rows.values()]
         passed = all(after <= before for before, after in errors) and any(
             after < before for before, after in errors)
-    elif suite in {"meter-coupling", "event-forecast", "reuse-sweep"}:
+    elif suite in {"meter-coupling", "event-forecast", "reuse-sweep", "revision-reuse", "measurement-latency"}:
         baseline = entry["baseline_commit"]
         if len(baseline) != 40 or any(letter not in "0123456789abcdef" for letter in baseline):
             raise ValueError("baseline must be a full commit hash")
@@ -205,12 +207,31 @@ def verdict(state, evidence, entry=None):
                          and all(decimals(row["observed_" + metric]) == decimals(reference[key]["expected_" + metric])
                                  for metric in ("deltas", "brackets", "ties"))
                          for key, row in rows.items())
-        else:
+        elif suite == "event-forecast":
             passed = all(row["unchanged_default"] is True
                          and row["actual"] == reference[key]["actual"]
                          and number(row["baseline_error"]) == number(reference[key]["baseline_error"])
                          and number(row["candidate_error"]) == number(reference[key]["expected_event_error"])
                          for key, row in rows.items())
+        elif suite == "measurement-latency":
+            passed = True
+            for key, row in rows.items():
+                expected = reference[key]["expected"]
+                observed = dict(row["observed"])
+                if "rate" in observed:
+                    observed["rate"] = number(observed["rate"])
+                passed &= observed == expected and number(row["baseline_rate"]) == number(reference[key]["baseline_rate"])
+        else:
+            passed = True
+            for key, row in rows.items():
+                baseline_reads = reference[key]["direct"]["origin_reads"]
+                revision = row["revision"]
+                passed &= (row["direct"] == reference[key]["direct"] and row["ttl"] == reference[key]["ttl"]
+                           and revision["mismatches"] == 0 and number(revision["peak_entries"]) <= 16
+                           and number(revision["revision_reads"]) == baseline_reads
+                           and number(row["reads_with_remote_revision"]) == number(revision["origin_reads"]) + baseline_reads
+                           and (number(revision["origin_reads"]) < baseline_reads if key == "warm"
+                                else number(revision["origin_reads"]) == baseline_reads))
     else:
         raise ValueError("suite requires a supported evaluator")
     if evidence["passed"] != passed or evidence["candidate_dirty"] is not False:

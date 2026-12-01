@@ -1,0 +1,50 @@
+{
+  "candidate_base": "36ba6c2d9d0380d9d53cce857653035438a3f19d",
+  "candidate_dirty": false,
+  "elapsed_ms": 13,
+  "passed": true,
+  "protocol_anchor": "dbf469867c0f489286896c75e09ab842f08bc750",
+  "protocol_digest": "63e975a7482d356ebb13a8c7330e04e72a4a46913679d197434199b4c010b062",
+  "rows": {
+    "no-complete-points": {
+      "baseline_rate": "0",
+      "expected": {
+        "rejected": true
+      },
+      "observed": {
+        "rejected": true
+      },
+      "passes": true
+    },
+    "provisional-zero": {
+      "baseline_rate": "0",
+      "expected": {
+        "complete_through": "2026-11-04",
+        "provisional": 4,
+        "rate": 100
+      },
+      "observed": {
+        "complete_through": "2026-11-04",
+        "provisional": 4,
+        "rate": "100"
+      },
+      "passes": true
+    },
+    "verified-zero": {
+      "baseline_rate": "0",
+      "expected": {
+        "complete_through": "2026-11-08",
+        "provisional": 0,
+        "rate": 0
+      },
+      "observed": {
+        "complete_through": "2026-11-08",
+        "provisional": 0,
+        "rate": "0"
+      },
+      "passes": true
+    }
+  },
+  "suite": "measurement-latency",
+  "version": 1
+}
