@@ -1,0 +1,471 @@
+{
+  "candidate_base": "71617495bdb8a4521428d0f56fe2cf8b5a22b2f9",
+  "candidate_dirty": false,
+  "elapsed_ms": 13,
+  "passed": true,
+  "protocol_anchor": "9a254ec48bc44124762892d91e1aa5ea8a5e3864",
+  "protocol_digest": "73837e9239738232ef370a06fa863090c68fe2af58d944c6cf45c39a38f515ec",
+  "rows": {
+    "gross-negative": {
+      "restricted": {
+        "digest": "22b4264b0f4dd5eaae201fa5c687d4e5b599308292a725678d0c11e070d42826",
+        "values": [
+          "stop",
+          [
+            "-4",
+            "-1"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "-4",
+            "-1"
+          ]
+        ]
+      },
+      "standard": {
+        "digest": "22b4264b0f4dd5eaae201fa5c687d4e5b599308292a725678d0c11e070d42826",
+        "values": [
+          "stop",
+          [
+            "-4",
+            "-1"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "-4",
+            "-1"
+          ]
+        ]
+      },
+      "tight": {
+        "digest": "22b4264b0f4dd5eaae201fa5c687d4e5b599308292a725678d0c11e070d42826",
+        "values": [
+          "stop",
+          [
+            "-4",
+            "-1"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "-4",
+            "-1"
+          ]
+        ]
+      }
+    },
+    "large-invalid": {
+      "restricted": {
+        "digest": null,
+        "values": [
+          "ValueError",
+          null,
+          null,
+          null
+        ]
+      },
+      "standard": {
+        "digest": null,
+        "values": [
+          "ValueError",
+          null,
+          null,
+          null
+        ]
+      },
+      "tight": {
+        "digest": null,
+        "values": [
+          "ValueError",
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    "large-valid": {
+      "restricted": {
+        "digest": "82cba6cd5d228cd888a714ae054da52ddadf866c94f66048e750ce85678ec9bd",
+        "values": [
+          "candidate-positive",
+          [
+            "10000000000000000000000000000.01",
+            "10000000000000000000000000000.01"
+          ],
+          [
+            "10000000000000000000000000000",
+            "10000000000000000000000000000"
+          ],
+          [
+            "0.01",
+            "0.01"
+          ]
+        ]
+      },
+      "standard": {
+        "digest": "82cba6cd5d228cd888a714ae054da52ddadf866c94f66048e750ce85678ec9bd",
+        "values": [
+          "candidate-positive",
+          [
+            "10000000000000000000000000000.01",
+            "10000000000000000000000000000.01"
+          ],
+          [
+            "10000000000000000000000000000",
+            "10000000000000000000000000000"
+          ],
+          [
+            "0.01",
+            "0.01"
+          ]
+        ]
+      },
+      "tight": {
+        "digest": "82cba6cd5d228cd888a714ae054da52ddadf866c94f66048e750ce85678ec9bd",
+        "values": [
+          "candidate-positive",
+          [
+            "10000000000000000000000000000.01",
+            "10000000000000000000000000000.01"
+          ],
+          [
+            "10000000000000000000000000000",
+            "10000000000000000000000000000"
+          ],
+          [
+            "0.01",
+            "0.01"
+          ]
+        ]
+      }
+    },
+    "micro-margin": {
+      "restricted": {
+        "digest": "be08e2b0aae09afa06503b95fa96b63158d2c3aee2c8a45763ec92c899b9952e",
+        "values": [
+          "candidate-positive",
+          [
+            "1.000000000000000000000000000001",
+            "1.000000000000000000000000000001"
+          ],
+          [
+            "1",
+            "1"
+          ],
+          [
+            "0.000000000000000000000000000001",
+            "0.000000000000000000000000000001"
+          ]
+        ]
+      },
+      "standard": {
+        "digest": "be08e2b0aae09afa06503b95fa96b63158d2c3aee2c8a45763ec92c899b9952e",
+        "values": [
+          "candidate-positive",
+          [
+            "1.000000000000000000000000000001",
+            "1.000000000000000000000000000001"
+          ],
+          [
+            "1",
+            "1"
+          ],
+          [
+            "0.000000000000000000000000000001",
+            "0.000000000000000000000000000001"
+          ]
+        ]
+      },
+      "tight": {
+        "digest": "be08e2b0aae09afa06503b95fa96b63158d2c3aee2c8a45763ec92c899b9952e",
+        "values": [
+          "candidate-positive",
+          [
+            "1.000000000000000000000000000001",
+            "1.000000000000000000000000000001"
+          ],
+          [
+            "1",
+            "1"
+          ],
+          [
+            "0.000000000000000000000000000001",
+            "0.000000000000000000000000000001"
+          ]
+        ]
+      }
+    },
+    "missing-overhead": {
+      "restricted": {
+        "digest": "ba523647dcf0ccf1a594a076bfc2ee31d469b4673a72c07f119012fc63384d21",
+        "values": [
+          "measure",
+          [
+            "1000000.17",
+            "1000000.17"
+          ],
+          null,
+          null
+        ]
+      },
+      "standard": {
+        "digest": "ba523647dcf0ccf1a594a076bfc2ee31d469b4673a72c07f119012fc63384d21",
+        "values": [
+          "measure",
+          [
+            "1000000.17",
+            "1000000.17"
+          ],
+          null,
+          null
+        ]
+      },
+      "tight": {
+        "digest": "ba523647dcf0ccf1a594a076bfc2ee31d469b4673a72c07f119012fc63384d21",
+        "values": [
+          "measure",
+          [
+            "1000000.17",
+            "1000000.17"
+          ],
+          null,
+          null
+        ]
+      }
+    },
+    "negative-cent": {
+      "restricted": {
+        "digest": "5c8dc560b7ebfa26d3d0f49bd51c9fdece68134d07ac0c2e10c4adea47f24726",
+        "values": [
+          "stop",
+          [
+            "1000000.15",
+            "1000000.15"
+          ],
+          [
+            "1000000.16",
+            "1000000.16"
+          ],
+          [
+            "-0.01",
+            "-0.01"
+          ]
+        ]
+      },
+      "standard": {
+        "digest": "5c8dc560b7ebfa26d3d0f49bd51c9fdece68134d07ac0c2e10c4adea47f24726",
+        "values": [
+          "stop",
+          [
+            "1000000.15",
+            "1000000.15"
+          ],
+          [
+            "1000000.16",
+            "1000000.16"
+          ],
+          [
+            "-0.01",
+            "-0.01"
+          ]
+        ]
+      },
+      "tight": {
+        "digest": "5c8dc560b7ebfa26d3d0f49bd51c9fdece68134d07ac0c2e10c4adea47f24726",
+        "values": [
+          "stop",
+          [
+            "1000000.15",
+            "1000000.15"
+          ],
+          [
+            "1000000.16",
+            "1000000.16"
+          ],
+          [
+            "-0.01",
+            "-0.01"
+          ]
+        ]
+      }
+    },
+    "ordinary": {
+      "restricted": {
+        "digest": "523580ec0c38e05401d62217b21004e7a4b3b965beabed34ca28e592e8e7b595",
+        "values": [
+          "measure",
+          [
+            "10",
+            "19"
+          ],
+          [
+            "4",
+            "12"
+          ],
+          [
+            "-2",
+            "15"
+          ]
+        ]
+      },
+      "standard": {
+        "digest": "523580ec0c38e05401d62217b21004e7a4b3b965beabed34ca28e592e8e7b595",
+        "values": [
+          "measure",
+          [
+            "10",
+            "19"
+          ],
+          [
+            "4",
+            "12"
+          ],
+          [
+            "-2",
+            "15"
+          ]
+        ]
+      },
+      "tight": {
+        "digest": "523580ec0c38e05401d62217b21004e7a4b3b965beabed34ca28e592e8e7b595",
+        "values": [
+          "measure",
+          [
+            "10",
+            "19"
+          ],
+          [
+            "4",
+            "12"
+          ],
+          [
+            "-2",
+            "15"
+          ]
+        ]
+      }
+    },
+    "positive-cent": {
+      "restricted": {
+        "digest": "f58dd6306ea2986ec11a7198d4150ba1900273ffbfd34353177e3c8aa4f574af",
+        "values": [
+          "candidate-positive",
+          [
+            "1000000.17",
+            "1000000.17"
+          ],
+          [
+            "1000000.16",
+            "1000000.16"
+          ],
+          [
+            "0.01",
+            "0.01"
+          ]
+        ]
+      },
+      "standard": {
+        "digest": "f58dd6306ea2986ec11a7198d4150ba1900273ffbfd34353177e3c8aa4f574af",
+        "values": [
+          "candidate-positive",
+          [
+            "1000000.17",
+            "1000000.17"
+          ],
+          [
+            "1000000.16",
+            "1000000.16"
+          ],
+          [
+            "0.01",
+            "0.01"
+          ]
+        ]
+      },
+      "tight": {
+        "digest": "f58dd6306ea2986ec11a7198d4150ba1900273ffbfd34353177e3c8aa4f574af",
+        "values": [
+          "candidate-positive",
+          [
+            "1000000.17",
+            "1000000.17"
+          ],
+          [
+            "1000000.16",
+            "1000000.16"
+          ],
+          [
+            "0.01",
+            "0.01"
+          ]
+        ]
+      }
+    },
+    "threshold-zero": {
+      "restricted": {
+        "digest": "285fdc0da259b8a38f95ec635c7095bb27373680a0cc5b49784179cf3f4150c5",
+        "values": [
+          "stop",
+          [
+            "6",
+            "6"
+          ],
+          [
+            "6",
+            "6"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ]
+      },
+      "standard": {
+        "digest": "285fdc0da259b8a38f95ec635c7095bb27373680a0cc5b49784179cf3f4150c5",
+        "values": [
+          "stop",
+          [
+            "6",
+            "6"
+          ],
+          [
+            "6",
+            "6"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ]
+      },
+      "tight": {
+        "digest": "285fdc0da259b8a38f95ec635c7095bb27373680a0cc5b49784179cf3f4150c5",
+        "values": [
+          "stop",
+          [
+            "6",
+            "6"
+          ],
+          [
+            "6",
+            "6"
+          ],
+          [
+            "0",
+            "0"
+          ]
+        ]
+      }
+    }
+  },
+  "suite": "net-value-precision",
+  "version": 1
+}

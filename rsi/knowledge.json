@@ -231,6 +231,18 @@
         "quality"
       ]
     },
+    "exact-local-net-value": {
+      "conditions": "This guarantees arithmetic for supported decimal inputs in the tested contexts. Input uncertainty and missing overhead still govern whether a real intervention can be attributed.",
+      "evidence": "rsi/evidence/net-value-precision.json",
+      "lesson": "The net-value fixture lost one cent under tight precision and a 30-decimal margin under standard precision. A fixed context preserved both signs, uncertainty and valid bounds.",
+      "status": "validated",
+      "tags": [
+        "pricing",
+        "analysis",
+        "overhead",
+        "regression"
+      ]
+    },
     "explicit-recoverable-archival": {
       "conditions": "Archive only reviewed selections already held in Git history. The receipt identifies where to recover an entry. Summaries describe active state.",
       "evidence": "rsi/evidence/bounded-archive.json",

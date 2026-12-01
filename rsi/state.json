@@ -390,6 +390,24 @@
       "status": "accepted",
       "suite": "consistent-pricing-clock"
     },
+    "context-free-decimal-input-bounds": {
+      "estimate": {
+        "confidence": ".95",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".95",
+        "impact_usd": 27,
+        "implementation_usd": 3,
+        "information_usd": 8,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 20,
+        "tokens": 2100
+      },
+      "hypothesis": "Make the shared decimal range check exact before billing or policy arithmetic. Test both signs, restricted Decimal contexts, unsupported exponents, and preservation of ordinary inputs.",
+      "status": "queued",
+      "suite": null
+    },
     "deduplicate-reused-evidence-time": {
       "baseline_commit": "215763be2ed56a41c3ba882fbc13ddd152252821",
       "estimate": {
@@ -777,6 +795,7 @@
       "suite": "paired-scenario-frontier"
     },
     "precision-independent-net-value": {
+      "baseline_commit": "d2ab9cc92b5d93cf17d4a41b8f6972ef837fe46b",
       "estimate": {
         "confidence": ".95",
         "effort_usd": 1,
@@ -790,9 +809,13 @@
         "seconds": 20,
         "tokens": 2200
       },
+      "evidence": "rsi/evidence/net-value-precision.json",
+      "evidence_sha256": "13b31be55fa5ad1d528204e130f208ce9c79ae5de99b09b932c8891993e6783a",
+      "experiment_elapsed_ms": "13",
       "hypothesis": "Keep net-value decisions invariant to the caller's decimal context, including small savings near break-even and large valid inputs. Check the exact sign before accepting or stopping an experiment.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "9a254ec48bc44124762892d91e1aa5ea8a5e3864",
+      "status": "accepted",
+      "suite": "net-value-precision"
     },
     "price-selected-policy-scenario": {
       "baseline_commit": "086fbbe5807427c065e90cf39edf827029640714",
