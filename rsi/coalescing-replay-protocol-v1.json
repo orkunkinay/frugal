@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "suites": {
+    "coalescing-overlap-replay": {
+      "scenarios": [
+        "burst", "disjoint", "mixed", "slow-leader", "unknown", "zero-duration", "irregular",
+        "empty", "out-of-order", "invalid-duration", "invalid-size"
+      ],
+      "errors": {
+        "empty": "coalescing replay requires 1–20000 ordered requests",
+        "out-of-order": "arrival times must be nondecreasing elapsed milliseconds",
+        "invalid-duration": "origin duration must be a whole number of milliseconds within range",
+        "invalid-size": "origin bytes must be a nonnegative integer within range or null"
+      },
+      "target": {
+        "burst": {"avoided": 11, "slower": 0, "extra": 0},
+        "disjoint": {"avoided": 0, "slower": 0, "extra": 0},
+        "mixed": {"avoided": 6, "slower": 0, "extra": 0},
+        "slow-leader": {"avoided": 2, "slower": 2, "extra": 185},
+        "unknown": {"avoided": 2, "slower": 0, "extra": 0},
+        "zero-duration": {"avoided": 1, "slower": 0, "extra": 0}
+      },
+      "quality": "Recognize only equivalent work with the same opaque key while its first completion is still pending. Hold all arrivals and reference durations fixed, retain no completed result, and count zero-duration completions before subsequent arrivals at the same time. Preserve one response per request and calculate latency trade-offs separately from origin work. Preserve unknown bytes and match a separate reference implementation."
+    }
+  }
+}
