@@ -461,6 +461,18 @@
         "reliability"
       ]
     },
+    "shared-account-quota-context": {
+      "conditions": "Supply unchanged context for a matching billing scope and profile. Keep app demand separate from invoice usage, and do not treat missing input as zero.",
+      "evidence": "rsi/evidence/shared-allowance.json",
+      "lesson": "An application-only improvement had a zero projected delta. Adding unchanged usage that consumed the shared allowance exposed a synthetic $3.60 reduction. Ten controls covered demand, scopes, units, unknown usage and sweeps.",
+      "status": "validated",
+      "tags": [
+        "billing",
+        "pricing",
+        "simulation",
+        "architecture"
+      ]
+    },
     "short-forecast-window": {
       "conditions": "Before adopting a faster estimator, test continued shifts, transient activity, and periodic recovery independently.",
       "evidence": "rsi/evidence/forecast-short-window.json",

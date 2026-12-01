@@ -274,6 +274,24 @@
       "status": "accepted",
       "suite": "deep-log-audit"
     },
+    "diff-entrypoint-impact": {
+      "estimate": {
+        "confidence": ".74",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".9",
+        "impact_usd": 37,
+        "implementation_usd": 6,
+        "information_usd": 8,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 23,
+        "tokens": 2400
+      },
+      "hypothesis": "Map changed helpers to known entrypoints with a bounded reverse import traversal, surfacing direct changes, indirect evidence, and missing graph coverage.",
+      "status": "queued",
+      "suite": null
+    },
     "directional-coverage-scan": {
       "baseline_commit": "e5f3a37bc51803ddea0ceca8a6f5c4e2db34a750",
       "estimate": {
@@ -795,6 +813,7 @@
       "suite": "concurrent-recording"
     },
     "shared-allowance-comparisons": {
+      "baseline_commit": "852ff454088cea8f9b74c04214032f75eff17bf0",
       "estimate": {
         "confidence": ".82",
         "effort_usd": 1,
@@ -808,9 +827,13 @@
         "seconds": 25,
         "tokens": 2550
       },
+      "evidence": "rsi/evidence/shared-allowance.json",
+      "evidence_sha256": "10184e24479816ed3c1f8e57c4390939d9761ff37a7c1295a61051759ad25c62",
+      "experiment_elapsed_ms": "17",
       "hypothesis": "Compare application variants in the same billing account context, with explicit unchanged background usage consuming shared allowances and separate workload demand checks.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "ac34783a0d0262a81f2e255246c433f3514215d6",
+      "status": "accepted",
+      "suite": "shared-allowance"
     },
     "shared-budget-crossing": {
       "baseline_commit": "fddf37ccaee85faf3ed47e47fd9dbc08c7af45f7",

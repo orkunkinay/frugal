@@ -1,0 +1,163 @@
+{
+  "candidate_base": "20a72616b10bf79ad6fe6d4215b5f5d737edb300",
+  "candidate_dirty": false,
+  "elapsed_ms": 17,
+  "passed": true,
+  "protocol_anchor": "ac34783a0d0262a81f2e255246c433f3514215d6",
+  "protocol_digest": "ce963fe6e879d4c3a4ca97ea088f54ec4fb9f0f1fafba75e79292886e9653494",
+  "rows": {
+    "account-mismatch": {
+      "expected": {
+        "error": true
+      },
+      "observed": {
+        "error": true
+      }
+    },
+    "demand-mismatch": {
+      "expected": {
+        "error": true
+      },
+      "observed": {
+        "error": true
+      }
+    },
+    "missing-app-meter": {
+      "expected": {
+        "account_requests": "100",
+        "app_demand": "100",
+        "baseline": "30.40",
+        "candidate": null,
+        "delta": null,
+        "records_background": true
+      },
+      "observed": {
+        "account_requests": "100",
+        "app_demand": "100",
+        "baseline": "30.40",
+        "candidate": null,
+        "delta": null,
+        "digest": "b6b2afe20127f641c38919572d45dae612b625fa671931b42f8d3a4bcbdcad8b",
+        "records_background": true
+      }
+    },
+    "scope-mismatch": {
+      "expected": {
+        "error": true
+      },
+      "observed": {
+        "error": true
+      }
+    },
+    "shared-demand-meter": {
+      "expected": {
+        "account_requests": "300",
+        "app_demand": "100",
+        "baseline": "30.40",
+        "candidate": "26.80",
+        "delta": "-3.60",
+        "records_background": true
+      },
+      "observed": {
+        "account_requests": "300",
+        "app_demand": "100",
+        "baseline": "30.40",
+        "candidate": "26.80",
+        "delta": "-3.60",
+        "digest": "5b721381df94552c71614e9bc4f8a018d9594c3a7348376daf83f10382b8943e",
+        "records_background": true
+      }
+    },
+    "standalone": {
+      "expected": {
+        "account_requests": "100",
+        "app_demand": "100",
+        "baseline": "25.00",
+        "candidate": "25.00",
+        "delta": "0.00",
+        "records_background": false
+      },
+      "observed": {
+        "account_requests": "100",
+        "app_demand": "100",
+        "baseline": "25.00",
+        "candidate": "25.00",
+        "delta": "0.00",
+        "digest": "f1830558d0a4d4d59d64c25312e5bf471344803ed11ab95807ddd927eeec8e0b",
+        "records_background": false
+      }
+    },
+    "sweep": {
+      "expected": {
+        "deltas": [
+          "-5.40",
+          "-3.60",
+          "0.00"
+        ],
+        "records_background": true,
+        "ties": [
+          "80"
+        ]
+      },
+      "observed": {
+        "deltas": [
+          "-5.40",
+          "-3.60",
+          "0.00"
+        ],
+        "records_background": true,
+        "ties": [
+          "80"
+        ]
+      }
+    },
+    "unit-mismatch": {
+      "expected": {
+        "error": true
+      },
+      "observed": {
+        "error": true
+      }
+    },
+    "unknown-background": {
+      "expected": {
+        "account_requests": "100",
+        "app_demand": "100",
+        "baseline": null,
+        "candidate": null,
+        "delta": null,
+        "records_background": true
+      },
+      "observed": {
+        "account_requests": "100",
+        "app_demand": "100",
+        "baseline": null,
+        "candidate": null,
+        "delta": null,
+        "digest": "6c375c63cdfe54b323d695d1c68884f75930078647c5605b4d3a55ea5d2f82b1",
+        "records_background": true
+      }
+    },
+    "used-allowance": {
+      "expected": {
+        "account_requests": "100",
+        "app_demand": "100",
+        "baseline": "30.40",
+        "candidate": "26.80",
+        "delta": "-3.60",
+        "records_background": true
+      },
+      "observed": {
+        "account_requests": "100",
+        "app_demand": "100",
+        "baseline": "30.40",
+        "candidate": "26.80",
+        "delta": "-3.60",
+        "digest": "cfbd0740c9821224ce5f7adc12122110522c053347e8e24fc3c99a95a6c7bcf0",
+        "records_background": true
+      }
+    }
+  },
+  "suite": "shared-allowance",
+  "version": 1
+}
