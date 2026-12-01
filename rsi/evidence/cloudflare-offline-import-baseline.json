@@ -1,0 +1,103 @@
+{
+  "candidate_base": "8b3d923707a8d190146f41f40c1227e2a5e212c8",
+  "candidate_dirty": false,
+  "elapsed_ms": 17,
+  "passed": null,
+  "protocol_anchor": "8b3d923707a8d190146f41f40c1227e2a5e212c8",
+  "protocol_digest": "1781bd33cc8d5a94fccc08cdd4d031f062d50bf74c00dc92be7e976f967d223d",
+  "rows": {
+    "billing-unknown": {
+      "expected": {
+        "coverage": "partial",
+        "result": "unavailable"
+      },
+      "observed": null
+    },
+    "empty": {
+      "expected": {
+        "adaptive": true,
+        "counts": {
+          "errors": null,
+          "requests": null,
+          "subrequests": null
+        },
+        "coverage": "partial",
+        "cpu_billed": null,
+        "requests_billed": null,
+        "result": "inferred"
+      },
+      "observed": null
+    },
+    "explicit-zero": {
+      "expected": {
+        "adaptive": true,
+        "counts": {
+          "errors": "0",
+          "requests": "0",
+          "subrequests": "0"
+        },
+        "coverage": "partial",
+        "cpu_billed": null,
+        "requests_billed": null,
+        "result": "inferred"
+      },
+      "observed": null
+    },
+    "grouped": {
+      "expected": {
+        "result": "invalid"
+      },
+      "observed": null
+    },
+    "multiple-accounts": {
+      "expected": {
+        "result": "invalid"
+      },
+      "observed": null
+    },
+    "partial-errors": {
+      "expected": {
+        "result": "invalid"
+      },
+      "observed": null
+    },
+    "sampled-decimal": {
+      "expected": {
+        "adaptive": true,
+        "counts": {
+          "errors": "3",
+          "requests": "130.25",
+          "subrequests": "500"
+        },
+        "coverage": "partial",
+        "cpu_billed": null,
+        "requests_billed": null,
+        "result": "inferred"
+      },
+      "observed": null
+    },
+    "summary": {
+      "expected": {
+        "adaptive": true,
+        "counts": {
+          "errors": "3",
+          "requests": "130",
+          "subrequests": "500"
+        },
+        "coverage": "partial",
+        "cpu_billed": null,
+        "requests_billed": null,
+        "result": "inferred"
+      },
+      "observed": null
+    },
+    "wrong-window": {
+      "expected": {
+        "result": "invalid"
+      },
+      "observed": null
+    }
+  },
+  "suite": "cloudflare-offline-import",
+  "version": 1
+}
