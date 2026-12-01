@@ -1,0 +1,78 @@
+{
+  "candidate_base": "514477b3bb08d79c36da47c5770a6314bbbd8bd8",
+  "candidate_dirty": false,
+  "elapsed_ms": 34,
+  "passed": null,
+  "protocol_anchor": "514477b3bb08d79c36da47c5770a6314bbbd8bd8",
+  "protocol_digest": "1c20f7e038fb928427908ddd8fa612b8b5290aedae74c5bab5a829c3f4cc4f73",
+  "rows": {
+    "catalogue-unavailable": {
+      "code": 2,
+      "digest": "0a2151beded3fe637a231340bb2b3b67d4fa1061d2d7fa5620ee5c06a4a3040a",
+      "quotes": 0,
+      "reads": 1
+    },
+    "cost-denominator": {
+      "code": 0,
+      "digest": "a4493cf39c8403552347090cdf1dee6b0cf04adfeb91aac40a86555b4b6dbb32",
+      "quotes": 8,
+      "reads": 1
+    },
+    "cost-only": {
+      "code": 0,
+      "digest": "2e5b8657c54aa507d5525876574a0f299b5c0f63f40a262c27ef83b35ef52496",
+      "quotes": 8,
+      "reads": 1
+    },
+    "cost-unavailable": {
+      "code": 2,
+      "digest": "0a2151beded3fe637a231340bb2b3b67d4fa1061d2d7fa5620ee5c06a4a3040a",
+      "quotes": 0,
+      "reads": 1
+    },
+    "malformed-meter": {
+      "code": 2,
+      "digest": "0705410204abd0bfcecd35fa86e74a9c30439d70838f72eac685b9b31b11d24c",
+      "quotes": 1,
+      "reads": 1
+    },
+    "mixed-policy": {
+      "code": 1,
+      "digest": "8f8fea4160b989f6883510ec172b091e7ad2f8e160669c4283479819e0af8447",
+      "quotes": 8,
+      "reads": 1
+    },
+    "override": {
+      "code": 0,
+      "digest": "f4c10cc19d92405d32cbed678a7534a3e13f0adcb133d3420c27c7cca0b85a23",
+      "quotes": 8,
+      "reads": 2
+    },
+    "unit-mismatch": {
+      "code": 1,
+      "digest": "6f6de5ed04b148642523e7652c5bfded096c2bc9d4b778840bfc9757b542a787",
+      "quotes": 8,
+      "reads": 1
+    },
+    "unknown-plan": {
+      "code": 2,
+      "digest": "da0113fd4d85d4780d9c5f5c583f6080325bc2b83657e949b7dec920a68503d9",
+      "quotes": 1,
+      "reads": 1
+    },
+    "usage-pass": {
+      "code": 0,
+      "digest": "f4c10cc19d92405d32cbed678a7534a3e13f0adcb133d3420c27c7cca0b85a23",
+      "quotes": 8,
+      "reads": 1
+    },
+    "usage-regression": {
+      "code": 1,
+      "digest": "dd9bd782fd4dd105ff566255e3159aefc66941fe91ed358e97a78e9dfd6328d2",
+      "quotes": 8,
+      "reads": 1
+    }
+  },
+  "suite": "meter-only-policy",
+  "version": 1
+}
