@@ -172,6 +172,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 SUITES = {
+    "ambleout-route-graph": ("rsi/ambleout-source-protocol-v1.json", "benchmarks/rsi_ambleout_source.py"),
     "python-relative-imports": ("rsi/python-import-protocol-v1.json", "benchmarks/rsi_python_imports.py"),
     "route-meter-trace": ("rsi/route-trace-protocol-v1.json", "benchmarks/rsi_route_trace.py"),
     "unpriced-paths": ("rsi/optional-pricebook-protocol-v1.json", "benchmarks/rsi_optional_pricebook.py"),
@@ -278,7 +279,8 @@ def verdict(state, evidence, entry=None):
         digest.update(pinned)
     if digest.hexdigest() != evidence["protocol_digest"]:
         raise ValueError("report fingerprint does not match the pinned evaluation")
-    contract = load(ROOT / protocol_path)["suites"][suite]
+    protocol = load(ROOT / protocol_path)
+    contract = protocol["suites"][suite]
     rows = evidence["rows"]
     if set(rows) != set(contract["scenarios"]) or type(evidence["passed"]) is not bool:
         raise ValueError("report must contain a complete paired experiment")
@@ -344,6 +346,20 @@ def verdict(state, evidence, entry=None):
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
                          for key, row in rows.items())
+        elif suite == "ambleout-route-graph":
+            prior = reference["old-canonical"]
+            passed = all(rows["old-canonical"][field] == prior[field]
+                         for field in ("routes", "application_commit", "source_files", "scan_skipped"))
+            for key, row in rows.items():
+                updated = key != "old-canonical"
+                expected = protocol["revisions"]["updated" if updated else "before"]
+                routes = row["routes"]
+                passed &= (commit_hash(row["application_commit"]).startswith(expected)
+                           and set(routes) == set(prior["routes"]) and number(row["scan_skipped"]) == 0
+                           and all(route["dynamic_signal"] is (key != "updated-canonical")
+                                   and bool(route["signal_lines"]) is route["dynamic_signal"]
+                                   and route["postgres"] is True and route["truncated"] is False
+                                   for route in routes.values()))
         elif suite == "python-relative-imports":
             passed = all(row["observed"] == reference[key]["expected"]
                          and all(row[field] == reference[key][field]
