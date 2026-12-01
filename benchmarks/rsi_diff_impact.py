@@ -16,7 +16,7 @@ from engine import discovery
 from engine.data import as_json, load
 from scripts import frugal
 
-PROTOCOL = "rsi/diff-impact-protocol-v1.json"
+PROTOCOL = "rsi/diff-impact-protocol-v2.json"
 HARNESS = "benchmarks/rsi_diff_impact.py"
 A = "web/app/a/route.ts"
 B = "web/app/b/route.ts"
@@ -24,7 +24,7 @@ HELPER = "web/lib/shared.ts"
 NEXT = "web/lib/next.ts"
 MID = "web/lib/mid.ts"
 WORKER = "job/workers/sync.py"
-PY_HELPER = "job/workers/helper.py"
+PY_HELPER = "job/lib/helper.py"
 
 
 def git(root, *args):
@@ -46,7 +46,7 @@ def fixture(root, name):
     write(root, HELPER, "import './next';\nexport const x=1;")
     write(root, NEXT, "import './shared';")
     write(root, MID, "import './next';")
-    write(root, WORKER, "from .helper import task\n")
+    write(root, WORKER, "from ..lib.helper import task\n")
     write(root, PY_HELPER, "def task():\n    pass\n")
     git(root, "add", ".")
     git(root, "-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
