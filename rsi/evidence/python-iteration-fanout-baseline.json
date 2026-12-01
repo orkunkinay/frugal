@@ -1,0 +1,152 @@
+{
+  "candidate_base": "38212e1847a236c48cd8b51ec9e128691e8431d0",
+  "candidate_dirty": false,
+  "elapsed_ms": 26,
+  "passed": null,
+  "protocol_anchor": "38212e1847a236c48cd8b51ec9e128691e8431d0",
+  "protocol_digest": "aa025e7172b7f2d68d218cfb24444b9a878347d29fba84c476f3d6863021bbd3",
+  "rows": {
+    "dict-filter": {
+      "counts": [
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "expected": [
+        1,
+        2
+      ],
+      "observed": [],
+      "unbounded": []
+    },
+    "first-iterator": {
+      "counts": [
+        [
+          1,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "expected": [],
+      "observed": [
+        1
+      ],
+      "unbounded": []
+    },
+    "function-boundary": {
+      "counts": [],
+      "expected": [],
+      "observed": [],
+      "unbounded": []
+    },
+    "generator": {
+      "counts": [
+        [
+          1,
+          5
+        ]
+      ],
+      "expected": [
+        1
+      ],
+      "observed": [],
+      "unbounded": []
+    },
+    "later-comprehension-iterator": {
+      "counts": [
+        [
+          2,
+          5
+        ]
+      ],
+      "expected": [
+        2
+      ],
+      "observed": [],
+      "unbounded": []
+    },
+    "list-comprehension": {
+      "counts": [
+        [
+          1,
+          5
+        ]
+      ],
+      "expected": [
+        1
+      ],
+      "observed": [],
+      "unbounded": []
+    },
+    "loop-else": {
+      "counts": [
+        [
+          4,
+          1
+        ]
+      ],
+      "expected": [],
+      "observed": [
+        4
+      ],
+      "unbounded": []
+    },
+    "nested-iterator": {
+      "counts": [
+        [
+          2,
+          5
+        ]
+      ],
+      "expected": [
+        2
+      ],
+      "observed": [
+        2
+      ],
+      "unbounded": []
+    },
+    "ordinary-for": {
+      "counts": [
+        [
+          2,
+          5
+        ]
+      ],
+      "expected": [
+        2
+      ],
+      "observed": [
+        2
+      ],
+      "unbounded": []
+    },
+    "ordinary-while": {
+      "counts": [
+        [
+          3,
+          3
+        ]
+      ],
+      "expected": [
+        3
+      ],
+      "observed": [
+        3
+      ],
+      "unbounded": [
+        3
+      ]
+    }
+  },
+  "suite": "python-iteration-fanout",
+  "version": 1
+}
