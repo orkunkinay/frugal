@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "suites": {
+    "unpriced-paths": {
+      "scenarios": ["measured-pass", "measured-failure", "measured-cost", "meter-only-forecast", "unavailable-catalog", "projected-policy", "priced-forecast", "explicit-override"],
+      "quality": "Measures and meter-only forecasts run without a default pricebook. Preserve report bytes and exit codes on healthy inputs. Keep catalog reads for priced projections and explicitly requested overrides."
+    }
+  }
+}
