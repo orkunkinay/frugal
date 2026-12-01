@@ -1,0 +1,98 @@
+{
+  "candidate_base": "eba1f3eddd71af27af27470665bad8a8d41437fb",
+  "candidate_dirty": false,
+  "elapsed_ms": 223,
+  "passed": null,
+  "protocol_anchor": "eba1f3eddd71af27af27470665bad8a8d41437fb",
+  "protocol_digest": "69bfb8a2d65b8b2664e1ef78f0d7219a15aea2528d1df544921bd0e9fbccd0f8",
+  "rows": {
+    "committed-decision": {
+      "expected": {
+        "accepted": true,
+        "archived": [
+          "chosen"
+        ],
+        "committed_recovery": true,
+        "preserved_other": true,
+        "retained": [
+          "stay"
+        ]
+      }
+    },
+    "committed-lesson": {
+      "expected": {
+        "accepted": true,
+        "archived": [
+          "chosen"
+        ],
+        "committed_recovery": true,
+        "preserved_other": true,
+        "retained": [
+          "stay"
+        ]
+      }
+    },
+    "edited-decision": {
+      "expected": {
+        "accepted": false,
+        "archived": [],
+        "committed_recovery": false,
+        "preserved_other": true,
+        "retained": [
+          "chosen",
+          "stay"
+        ]
+      }
+    },
+    "mixed-selection": {
+      "expected": {
+        "accepted": false,
+        "archived": [],
+        "committed_recovery": false,
+        "preserved_other": true,
+        "retained": [
+          "chosen",
+          "stay"
+        ]
+      }
+    },
+    "queued-decision": {
+      "expected": {
+        "accepted": false,
+        "archived": [],
+        "committed_recovery": false,
+        "preserved_other": true,
+        "retained": [
+          "chosen",
+          "stay"
+        ]
+      }
+    },
+    "uncommitted-evidence": {
+      "expected": {
+        "accepted": false,
+        "archived": [],
+        "committed_recovery": false,
+        "preserved_other": true,
+        "retained": [
+          "chosen",
+          "stay"
+        ]
+      }
+    },
+    "wrong-committed-checksum": {
+      "expected": {
+        "accepted": false,
+        "archived": [],
+        "committed_recovery": false,
+        "preserved_other": true,
+        "retained": [
+          "chosen",
+          "stay"
+        ]
+      }
+    }
+  },
+  "suite": "bounded-archive",
+  "version": 1
+}
