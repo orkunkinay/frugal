@@ -92,6 +92,10 @@ The recorder reads its pinned protocol, runner, and available frozen baseline in
 
 The two earliest scan baselines previously came from the checkout. An edited copy could invalidate a genuine report or admit a report with matching false counts. The verifier now uses the original committed baselines and retains the prior forecast rejection. An initial fix added a Git invocation for both reports and lost part of the batch savings. The final check reads the original protocol anchor from each pinned baseline report and preserves the 76-call result. [Evidence](../rsi/evidence/legacy-baseline.json)
 
+## Shared budget crossing searches
+
+Forecast bands with identical usage rates for every priced meter now share their search for the first day that reaches the budget. Three fixtures used eight price calculations instead of 18. All eight serialized forecasts matched, including the three distinct crossing days and cases where a budget decision was unknown. [Evidence](../rsi/evidence/shared-budget-crossing.json)
+
 ## Resume
 
 ```sh
@@ -119,6 +123,7 @@ python3 benchmarks/rsi_brief_graph.py --anchor a96b5be
 python3 benchmarks/rsi_relative_git.py --anchor 10748ea
 python3 benchmarks/rsi_batch_inputs.py --anchor 2342509
 python3 benchmarks/rsi_legacy_baseline.py --anchor 91f183f
+python3 benchmarks/rsi_budget_crossing.py --anchor 894df2a
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -131,6 +136,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Check whether identical billable forecasts can share budget exhaustion calculations while preserving their reported cost and uncertainty.
+1. Check whether a SQLite replay fast path reduces ledger work without taxing fresh requests.
 2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
 3. Revisit a persistent repository index only when measured repeated audits justify its cost.
