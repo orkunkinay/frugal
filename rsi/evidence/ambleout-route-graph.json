@@ -1,0 +1,117 @@
+{
+  "candidate_base": "6cc804a4e0aa7621bd53cfc5af5ee58708cd4499",
+  "candidate_dirty": false,
+  "elapsed_ms": 1183,
+  "passed": true,
+  "protocol_anchor": "0457701996faa131adf637d8da2a30da0575c2a1",
+  "protocol_digest": "eb0815bf97ec3ef4193611f8d28f61d067b6bd9df7727d11cbd5be83f1095ee5",
+  "rows": {
+    "old-canonical": {
+      "application_commit": "54e70795c9b61c18953c238673ffba00f84a4aab",
+      "passes": true,
+      "routes": {
+        "area/[slug]": {
+          "dynamic_signal": true,
+          "postgres": true,
+          "signal_lines": [
+            30
+          ],
+          "traced_files": 49,
+          "truncated": false
+        },
+        "category/[slug]": {
+          "dynamic_signal": true,
+          "postgres": true,
+          "signal_lines": [
+            37
+          ],
+          "traced_files": 49,
+          "truncated": false
+        },
+        "whats-on/[when]": {
+          "dynamic_signal": true,
+          "postgres": true,
+          "signal_lines": [
+            59
+          ],
+          "traced_files": 49,
+          "truncated": false
+        }
+      },
+      "scan_elapsed_ms": 416.1,
+      "scan_skipped": 0,
+      "source_files": 534
+    },
+    "updated-canonical": {
+      "application_commit": "f10d5f1c30a28656462430bd8c487e70ba41a8f9",
+      "passes": true,
+      "routes": {
+        "area/[slug]": {
+          "dynamic_signal": false,
+          "postgres": true,
+          "signal_lines": [],
+          "traced_files": 51,
+          "truncated": false
+        },
+        "category/[slug]": {
+          "dynamic_signal": false,
+          "postgres": true,
+          "signal_lines": [],
+          "traced_files": 51,
+          "truncated": false
+        },
+        "whats-on/[when]": {
+          "dynamic_signal": false,
+          "postgres": true,
+          "signal_lines": [],
+          "traced_files": 51,
+          "truncated": false
+        }
+      },
+      "scan_elapsed_ms": 443.6,
+      "scan_skipped": 0,
+      "source_files": 551
+    },
+    "updated-filtered": {
+      "application_commit": "f10d5f1c30a28656462430bd8c487e70ba41a8f9",
+      "passes": true,
+      "routes": {
+        "area/[slug]": {
+          "dynamic_signal": true,
+          "postgres": true,
+          "signal_lines": [
+            6,
+            29
+          ],
+          "traced_files": 51,
+          "truncated": false
+        },
+        "category/[slug]": {
+          "dynamic_signal": true,
+          "postgres": true,
+          "signal_lines": [
+            6,
+            29
+          ],
+          "traced_files": 51,
+          "truncated": false
+        },
+        "whats-on/[when]": {
+          "dynamic_signal": true,
+          "postgres": true,
+          "signal_lines": [
+            5,
+            29
+          ],
+          "traced_files": 51,
+          "truncated": false
+        }
+      },
+      "scan_elapsed_ms": 443.6,
+      "scan_skipped": 0,
+      "source_files": 551
+    }
+  },
+  "suite": "ambleout-route-graph",
+  "version": 1
+}

@@ -47,6 +47,7 @@
       "suite": "ambleout-demand"
     },
     "ambleout-route-graph-validation": {
+      "baseline_commit": "69e6637caa1379d22bb7334b59af5110f34f08c1",
       "estimate": {
         "confidence": ".9",
         "effort_usd": 1,
@@ -60,9 +61,13 @@
         "seconds": 22,
         "tokens": 2400
       },
+      "evidence": "rsi/evidence/ambleout-route-graph.json",
+      "evidence_sha256": "8ecfd67b599333cc813ab74ea7f79a41c45d395971833aad41218dd6b145cdf2",
+      "experiment_elapsed_ms": "1183",
       "hypothesis": "Check the static route trace against two known Ambleout revisions and verify which findings distinguish canonical serving from dynamic filtering.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "0457701996faa131adf637d8da2a30da0575c2a1",
+      "status": "accepted",
+      "suite": "ambleout-route-graph"
     },
     "audit-persisted-evidence": {
       "baseline_commit": "557069c2514c69446a67d43385e6b9521217f86e",
@@ -468,6 +473,24 @@
       "protocol_anchor": "c8951ef558571f032dbf4a1fff53251c66f2488f",
       "status": "accepted",
       "suite": "meter-coupling"
+    },
+    "paced-workload-retry-hint": {
+      "estimate": {
+        "confidence": ".72",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".87",
+        "impact_usd": 38,
+        "implementation_usd": 7,
+        "information_usd": 9,
+        "risk": "medium",
+        "risk_usd": 2,
+        "seconds": 23,
+        "tokens": 2400
+      },
+      "hypothesis": "Use a bounded conditional hint to delay retry of optional work until pacing can admit it, without changing admission decisions or promising a refund or retry time for essential work.",
+      "status": "queued",
+      "suite": null
     },
     "python-comprehension-fanout": {
       "baseline_commit": "a2039de2034f5488cdd0d436e8f2ab0d150267aa",

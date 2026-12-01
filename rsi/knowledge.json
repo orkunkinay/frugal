@@ -12,6 +12,18 @@
         "vercel"
       ]
     },
+    "ambleout-source-rendering-evidence": {
+      "conditions": "Static rendering signals narrow the investigation. Source traces do not establish how often a database read runs, which account is charged, or actual production savings.",
+      "evidence": "rsi/evidence/ambleout-route-graph.json",
+      "lesson": "All three old canonical listings showed dynamic rendering. The updated canonical routes showed none, the three filtered twins still did, and all nine traces could still reach Postgres.",
+      "status": "validated",
+      "tags": [
+        "analysis",
+        "vercel",
+        "database",
+        "architecture"
+      ]
+    },
     "archive-meter-scope": {
       "conditions": "Require an exact window, scope, meter unit and evidence kind. Reconciliation does not authenticate a source or establish full invoice coverage.",
       "evidence": "rsi/evidence/usage-coverage.json",
