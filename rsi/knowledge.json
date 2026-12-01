@@ -58,6 +58,18 @@
         "analysis"
       ]
     },
+    "concurrent-immutable-reuse": {
+      "conditions": "Here each authorization and latest-version lookup still runs before reuse. The prototype assumes authorization at request entry, immutable reads and a process-local cache. Treat it as unverified for production costs, durable revocation guarantees and multiple workers.",
+      "evidence": "rsi/evidence/concurrent-revision.json",
+      "lesson": "Across five repeated runs, the SQLite serving fixture reduced warm source reads from 16 to 1 and overlapping update reads from 10 to 2, while preserving all response and access decisions. Cold read count was unchanged.",
+      "status": "validated",
+      "tags": [
+        "caching",
+        "freshness",
+        "database",
+        "concurrency"
+      ]
+    },
     "event-conditioned-forecast": {
       "conditions": "Use only as an explicit scenario and retain the default. Independently check whether and when the change occurred.",
       "evidence": "rsi/evidence/event-forecast.json",

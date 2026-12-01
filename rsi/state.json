@@ -198,6 +198,24 @@
       "status": "accepted",
       "suite": "usage-coverage"
     },
+    "repeated-price-evaluation": {
+      "estimate": {
+        "confidence": ".72",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".85",
+        "impact_usd": 15,
+        "implementation_usd": 4,
+        "information_usd": 6,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 12,
+        "tokens": 1400
+      },
+      "hypothesis": "Measure whether comparison sweeps can reuse identical quote inputs locally while preserving prices, allowances, stale-data handling and reporting.",
+      "status": "queued",
+      "suite": null
+    },
     "responsive-forecast": {
       "estimate": {
         "confidence": ".55",
@@ -243,6 +261,7 @@
       "suite": "reuse-sweep"
     },
     "revision-aware-reuse": {
+      "baseline_commit": "3fdb7f63b384d27a30e8e949be5e5e6ded93b076",
       "estimate": {
         "confidence": ".45",
         "effort_usd": 4,
@@ -256,9 +275,13 @@
         "seconds": 15,
         "tokens": 1600
       },
+      "evidence": "rsi/evidence/concurrent-revision.json",
+      "evidence_sha256": "cc67de01399d2be4be62ce849e5abdea84b53f679f1f8c6c8aab350fd3eef9e0",
+      "experiment_elapsed_ms": "92",
       "hypothesis": "Test a real serving boundary with immutable versions and compare access and freshness under concurrent updates; reuse the existing cache and authority replay results.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "8db52ad67d062ec9a516d3714c03388145c2119e",
+      "status": "accepted",
+      "suite": "concurrent-revision"
     },
     "small-batch-scheduler": {
       "baseline_commit": "99568a95326bc12f4a3c50f0e5cdffac618dc11e",

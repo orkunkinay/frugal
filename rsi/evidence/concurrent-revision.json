@@ -1,0 +1,251 @@
+{
+  "candidate_base": "b0184ede40ff467fd7a7e9c3e14d54deae192144",
+  "candidate_dirty": false,
+  "elapsed_ms": 92,
+  "passed": true,
+  "protocol_anchor": "8db52ad67d062ec9a516d3714c03388145c2119e",
+  "protocol_digest": "2aacdd0dcd735dc5d664b663cf5e82e081ca17b6f28fe1d6e3093612be477299",
+  "rows": {
+    "cold": {
+      "candidate": {
+        "correct": true,
+        "output": [
+          "a:0:1",
+          "a:1:1",
+          "a:2:1",
+          "a:3:1",
+          "a:4:1",
+          "a:5:1",
+          "a:6:1",
+          "a:7:1",
+          "b:0:1",
+          "b:1:1",
+          "b:2:1",
+          "b:3:1",
+          "b:4:1",
+          "b:5:1",
+          "b:6:1",
+          "b:7:1"
+        ],
+        "peak_entries": 8,
+        "peak_inflight": 8,
+        "scope_queries": 16,
+        "source_reads": 16
+      },
+      "candidate_ms": 7.92,
+      "direct": {
+        "correct": true,
+        "output": [
+          "a:0:1",
+          "a:1:1",
+          "a:2:1",
+          "a:3:1",
+          "a:4:1",
+          "a:5:1",
+          "a:6:1",
+          "a:7:1",
+          "b:0:1",
+          "b:1:1",
+          "b:2:1",
+          "b:3:1",
+          "b:4:1",
+          "b:5:1",
+          "b:6:1",
+          "b:7:1"
+        ],
+        "peak_entries": 0,
+        "peak_inflight": 0,
+        "scope_queries": 16,
+        "source_reads": 16
+      },
+      "direct_ms": 9.7,
+      "passes": true
+    },
+    "failed-read": {
+      "candidate": {
+        "correct": true,
+        "output": [
+          "read-failed",
+          "a:0:1",
+          "a:0:1",
+          "a:0:1",
+          "a:0:1",
+          "a:0:1",
+          "a:0:1",
+          "a:0:1",
+          "a:0:1"
+        ],
+        "peak_entries": 1,
+        "peak_inflight": 1,
+        "scope_queries": 9,
+        "source_reads": 2
+      },
+      "candidate_ms": 4.76,
+      "direct": {
+        "correct": true,
+        "output": [
+          "read-failed",
+          "a:0:1",
+          "a:0:1",
+          "a:0:1",
+          "a:0:1",
+          "a:0:1",
+          "a:0:1",
+          "a:0:1",
+          "a:0:1"
+        ],
+        "peak_entries": 0,
+        "peak_inflight": 0,
+        "scope_queries": 9,
+        "source_reads": 9
+      },
+      "direct_ms": 5.0,
+      "passes": true
+    },
+    "tenant-and-revoke": {
+      "candidate": {
+        "correct": true,
+        "output": [
+          "a:0:1",
+          "b:0:1",
+          "a:0:1",
+          "b:0:1",
+          "a:0:1",
+          "b:0:1",
+          "a:0:1",
+          "b:0:1",
+          "denied",
+          "denied",
+          "b:0:1"
+        ],
+        "peak_entries": 2,
+        "peak_inflight": 2,
+        "scope_queries": 11,
+        "source_reads": 2
+      },
+      "candidate_ms": 6.48,
+      "direct": {
+        "correct": true,
+        "output": [
+          "a:0:1",
+          "b:0:1",
+          "a:0:1",
+          "b:0:1",
+          "a:0:1",
+          "b:0:1",
+          "a:0:1",
+          "b:0:1",
+          "denied",
+          "denied",
+          "b:0:1"
+        ],
+        "peak_entries": 0,
+        "peak_inflight": 0,
+        "scope_queries": 11,
+        "source_reads": 9
+      },
+      "direct_ms": 8.22,
+      "passes": true
+    },
+    "update-during-read": {
+      "candidate": {
+        "correct": true,
+        "output": [
+          "a:0:1",
+          "a:0:2",
+          "a:0:2",
+          "a:0:2",
+          "a:0:2",
+          "a:0:2",
+          "a:0:2",
+          "a:0:2",
+          "a:0:2",
+          "a:0:2"
+        ],
+        "peak_entries": 2,
+        "peak_inflight": 2,
+        "scope_queries": 10,
+        "source_reads": 2
+      },
+      "candidate_ms": 4.68,
+      "direct": {
+        "correct": true,
+        "output": [
+          "a:0:1",
+          "a:0:2",
+          "a:0:2",
+          "a:0:2",
+          "a:0:2",
+          "a:0:2",
+          "a:0:2",
+          "a:0:2",
+          "a:0:2",
+          "a:0:2"
+        ],
+        "peak_entries": 0,
+        "peak_inflight": 0,
+        "scope_queries": 10,
+        "source_reads": 10
+      },
+      "direct_ms": 6.91,
+      "passes": true
+    },
+    "warm": {
+      "candidate": {
+        "correct": true,
+        "output": [
+          "a:0:1",
+          "a:0:1",
+          "a:0:1",
+          "a:0:1",
+          "a:0:1",
+          "a:0:1",
+          "a:0:1",
+          "a:0:1",
+          "a:0:1",
+          "a:0:1",
+          "a:0:1",
+          "a:0:1",
+          "a:0:1",
+          "a:0:1",
+          "a:0:1",
+          "a:0:1"
+        ],
+        "peak_entries": 1,
+        "peak_inflight": 1,
+        "scope_queries": 16,
+        "source_reads": 1
+      },
+      "candidate_ms": 6.28,
+      "direct": {
+        "correct": true,
+        "output": [
+          "a:0:1",
+          "a:0:1",
+          "a:0:1",
+          "a:0:1",
+          "a:0:1",
+          "a:0:1",
+          "a:0:1",
+          "a:0:1",
+          "a:0:1",
+          "a:0:1",
+          "a:0:1",
+          "a:0:1",
+          "a:0:1",
+          "a:0:1",
+          "a:0:1",
+          "a:0:1"
+        ],
+        "peak_entries": 0,
+        "peak_inflight": 0,
+        "scope_queries": 16,
+        "source_reads": 16
+      },
+      "direct_ms": 10.26,
+      "passes": true
+    }
+  },
+  "suite": "concurrent-revision",
+  "version": 1
+}
