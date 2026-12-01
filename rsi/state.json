@@ -92,6 +92,24 @@
       "status": "accepted",
       "suite": "ambleout-route-graph"
     },
+    "attribution-traffic-normalization": {
+      "estimate": {
+        "confidence": ".84",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".83",
+        "impact_usd": 68,
+        "implementation_usd": 10,
+        "information_usd": 15,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 30,
+        "tokens": 3500
+      },
+      "hypothesis": "Compare route resource consumption per thousand observed project requests using independent same-scope exposure counts. Preserve gross usage and interval uncertainty, and distinguish traffic-scaled comparisons from deployment causality.",
+      "status": "queued",
+      "suite": null
+    },
     "audit-persisted-evidence": {
       "baseline_commit": "557069c2514c69446a67d43385e6b9521217f86e",
       "estimate": {
@@ -1299,6 +1317,7 @@
       "suite": "supabase-egress-split"
     },
     "trace-batch-evidence-index": {
+      "baseline_commit": "cd14f24e476d1e4d86dc5fc9f122f2ef3e05ec77",
       "estimate": {
         "confidence": ".82",
         "effort_usd": 1,
@@ -1312,9 +1331,13 @@
         "seconds": 23,
         "tokens": 2300
       },
+      "evidence": "rsi/evidence/trace-evidence-sharing.json",
+      "evidence_sha256": "f1c945292bf9397b905a9729996b419e9fc0df21160a9a3df201cd002e096e64",
+      "experiment_elapsed_ms": "62",
       "hypothesis": "Index provider and finding evidence once across many route traces to avoid rescanning off-route rows. Preserve path ordering, route isolation, omission counts and single-route effort.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "23cf357cb2359db4f8fad42c10a95550ae5fa6ae",
+      "status": "accepted",
+      "suite": "trace-evidence-sharing"
     },
     "trace-batch-guidance": {
       "baseline_commit": "b78ecc2d033f3530ebcf5fb1d4e0f67f0d12740b",
