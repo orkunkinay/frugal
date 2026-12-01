@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "suites": {
+    "vercel-group-attribution": {
+      "scenarios": ["partial", "rounding", "explicit-zero", "no-total", "no-groups", "null-group", "over-total", "duplicate", "raw-label", "extra-bucket", "provider-remainder", "project-mismatch", "env-mismatch", "filter-mismatch", "window-mismatch", "bad-meter"],
+      "expected": {
+        "partial": ["partial-attribution", ["1", "0.8", "0.2"], [[1, "0.6", "0.6"], [2, "0.2", "0.2"]], null],
+        "rounding": ["reconciled", ["0.000000833333333333", "0.000000833333333333", "0"], [[1, "0.000000555555555556", "0.666667"], [2, "0.000000277777777778", "0.333333"]], null],
+        "explicit-zero": ["reconciled", ["0", "0", "0"], [[1, "0", null], [2, "0", null]], null],
+        "no-total": ["unknown-total", [null, "0.8", null], [[1, "0.6", null], [2, "0.2", null]], null],
+        "no-groups": ["no-groups", ["1", "0", "1"], [], null],
+        "null-group": ["partial-attribution", ["1", "0.6", "0.4"], [[1, "0.6", "0.6"], [2, null, null]], null],
+        "over-total": ["inconsistent", ["1", "1.2", null], [[1, "0.6", null], [2, "0.6", null]], null],
+        "duplicate": ["invalid", null, null, null],
+        "raw-label": ["invalid", null, null, null],
+        "extra-bucket": ["invalid", null, null, null],
+        "provider-remainder": ["invalid", null, null, null],
+        "project-mismatch": ["scope-mismatch", [null, null, null], [], ["project"]],
+        "env-mismatch": ["scope-mismatch", [null, null, null], [], ["environment"]],
+        "filter-mismatch": ["scope-mismatch", [null, null, null], [], ["filter"]],
+        "window-mismatch": ["scope-mismatch", [null, null, null], [], ["window"]],
+        "bad-meter": ["invalid", null, null, null]
+      },
+      "quality": "Preserve the independently imported ungrouped total and separate incomplete or mismatched groups from billing. Reconcile native quantities before display conversion. Accept only numeric local aliases, one reviewed route grouping, and comparable windows. Never silently merge dimensions, rows or provider remainder buckets."
+    }
+  }
+}
