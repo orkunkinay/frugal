@@ -172,6 +172,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 SUITES = {
+    "additive-windows": ("rsi/additive-windows-protocol-v1.json", "benchmarks/rsi_additive_windows.py"),
     "concurrent-recording": ("rsi/recording-concurrency-protocol-v1.json", "benchmarks/rsi_concurrent_recording.py"),
     "evidence-log-audit": ("rsi/evidence-audit-protocol-v1.json", "benchmarks/rsi_evidence_audit.py"),
     "stale-meter-observation": ("rsi/stale-meter-protocol-v1.json", "benchmarks/rsi_stale_meter.py"),
@@ -339,7 +340,7 @@ def verdict(state, evidence, entry=None):
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
                          for key, row in rows.items())
-        elif suite in {"concurrent-recording", "evidence-log-audit"}:
+        elif suite in {"additive-windows", "concurrent-recording", "evidence-log-audit"}:
             passed = all(row["observed"] == reference[key]["expected"] for key, row in rows.items())
         elif suite == "stale-meter-observation":
             passed = all(row["observed"] == reference[key]["expected"]
