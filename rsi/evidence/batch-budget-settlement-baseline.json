@@ -1,0 +1,2076 @@
+{
+  "candidate_base": "d12720913dbf60223e2ee96d4d4939a56791ba01",
+  "candidate_dirty": false,
+  "elapsed_ms": 596,
+  "passed": null,
+  "protocol_anchor": "d12720913dbf60223e2ee96d4d4939a56791ba01",
+  "protocol_digest": "4b3b1890d296af378cd9dcdf13f17ab638c79d51f8428395b964522869e00ac7",
+  "rows": {
+    "conflict": {
+      "after": {
+        "cycles": [
+          {
+            "frozen": false,
+            "start": 100,
+            "total": {
+              "bytes": 22,
+              "calls": 10
+            }
+          }
+        ],
+        "receipts": [
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          }
+        ]
+      },
+      "before": {
+        "cycles": [
+          {
+            "frozen": false,
+            "start": 100,
+            "total": {
+              "bytes": 29,
+              "calls": 13
+            }
+          }
+        ],
+        "receipts": [
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          }
+        ]
+      },
+      "effort": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "elapsed_us": 461,
+      "error": "conflict",
+      "extra": {
+        "before": null
+      }
+    },
+    "cross-cycle": {
+      "after": {
+        "cycles": [
+          {
+            "frozen": false,
+            "start": 100,
+            "total": {
+              "bytes": 36,
+              "calls": 16
+            }
+          },
+          {
+            "frozen": false,
+            "start": 200,
+            "total": {
+              "bytes": 2,
+              "calls": 1
+            }
+          }
+        ],
+        "receipts": [
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 200
+          }
+        ]
+      },
+      "before": {
+        "cycles": [
+          {
+            "frozen": false,
+            "start": 100,
+            "total": {
+              "bytes": 36,
+              "calls": 16
+            }
+          },
+          {
+            "frozen": false,
+            "start": 200,
+            "total": {
+              "bytes": 9,
+              "calls": 4
+            }
+          }
+        ],
+        "receipts": [
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 200
+          }
+        ]
+      },
+      "effort": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "elapsed_us": 556,
+      "error": "cross-cycle",
+      "extra": {
+        "before": null
+      }
+    },
+    "duplicate": {
+      "after": {
+        "cycles": [
+          {
+            "frozen": false,
+            "start": 100,
+            "total": {
+              "bytes": 8,
+              "calls": 4
+            }
+          }
+        ],
+        "receipts": [
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          }
+        ]
+      },
+      "before": {
+        "cycles": [
+          {
+            "frozen": false,
+            "start": 100,
+            "total": {
+              "bytes": 36,
+              "calls": 16
+            }
+          }
+        ],
+        "receipts": [
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          }
+        ]
+      },
+      "effort": [
+        5,
+        4,
+        4,
+        4
+      ],
+      "elapsed_us": 1698,
+      "error": null,
+      "extra": {
+        "before": null
+      }
+    },
+    "invalid": {
+      "after": {
+        "cycles": [
+          {
+            "frozen": false,
+            "start": 100,
+            "total": {
+              "bytes": 36,
+              "calls": 16
+            }
+          }
+        ],
+        "receipts": [
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          }
+        ]
+      },
+      "before": {
+        "cycles": [
+          {
+            "frozen": false,
+            "start": 100,
+            "total": {
+              "bytes": 36,
+              "calls": 16
+            }
+          }
+        ],
+        "receipts": [
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          }
+        ]
+      },
+      "effort": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "elapsed_us": 0,
+      "error": "invalid",
+      "extra": {
+        "before": null
+      }
+    },
+    "overshoot": {
+      "after": {
+        "cycles": [
+          {
+            "frozen": true,
+            "start": 100,
+            "total": {
+              "bytes": 5,
+              "calls": 7
+            }
+          }
+        ],
+        "receipts": [
+          {
+            "actual": {
+              "bytes": 1,
+              "calls": 5
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 0,
+              "calls": 0
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          }
+        ]
+      },
+      "before": {
+        "cycles": [
+          {
+            "frozen": false,
+            "start": 100,
+            "total": {
+              "bytes": 36,
+              "calls": 16
+            }
+          }
+        ],
+        "receipts": [
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          }
+        ]
+      },
+      "effort": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "elapsed_us": 1634,
+      "error": null,
+      "extra": {
+        "after": "frozen",
+        "before": null
+      }
+    },
+    "parallel": {
+      "after": {
+        "cycles": [
+          {
+            "frozen": false,
+            "start": 100,
+            "total": {
+              "bytes": 64,
+              "calls": 32
+            }
+          }
+        ],
+        "receipts": [
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          }
+        ]
+      },
+      "before": {
+        "cycles": [
+          {
+            "frozen": false,
+            "start": 100,
+            "total": {
+              "bytes": 288,
+              "calls": 128
+            }
+          }
+        ],
+        "receipts": [
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          }
+        ]
+      },
+      "effort": [
+        40,
+        32,
+        32,
+        32
+      ],
+      "elapsed_us": 29861,
+      "error": null,
+      "extra": {
+        "after": "admitted",
+        "before": null
+      }
+    },
+    "release-in-flight": {
+      "after": {
+        "cycles": [
+          {
+            "frozen": false,
+            "start": 100,
+            "total": {
+              "bytes": 4,
+              "calls": 2
+            }
+          }
+        ],
+        "receipts": [
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          }
+        ]
+      },
+      "before": {
+        "cycles": [
+          {
+            "frozen": false,
+            "start": 100,
+            "total": {
+              "bytes": 18,
+              "calls": 8
+            }
+          }
+        ],
+        "receipts": [
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          }
+        ]
+      },
+      "effort": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "elapsed_us": 845,
+      "error": null,
+      "extra": {
+        "after": "admitted",
+        "before": "deferred"
+      }
+    },
+    "steady": {
+      "after": {
+        "cycles": [
+          {
+            "frozen": false,
+            "start": 100,
+            "total": {
+              "bytes": 192,
+              "calls": 96
+            }
+          }
+        ],
+        "receipts": [
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          }
+        ]
+      },
+      "before": {
+        "cycles": [
+          {
+            "frozen": false,
+            "start": 100,
+            "total": {
+              "bytes": 864,
+              "calls": 384
+            }
+          }
+        ],
+        "receipts": [
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          }
+        ]
+      },
+      "effort": [
+        96,
+        96,
+        96,
+        96
+      ],
+      "elapsed_us": 41068,
+      "error": null,
+      "extra": {
+        "before": null
+      },
+      "samples_us": [
+        98940,
+        43157,
+        41068,
+        33096,
+        40137
+      ]
+    },
+    "unknown": {
+      "after": {
+        "cycles": [
+          {
+            "frozen": false,
+            "start": 100,
+            "total": {
+              "bytes": 29,
+              "calls": 13
+            }
+          }
+        ],
+        "receipts": [
+          {
+            "actual": {
+              "bytes": 2,
+              "calls": 1
+            },
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          }
+        ]
+      },
+      "before": {
+        "cycles": [
+          {
+            "frozen": false,
+            "start": 100,
+            "total": {
+              "bytes": 36,
+              "calls": 16
+            }
+          }
+        ],
+        "receipts": [
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          },
+          {
+            "actual": null,
+            "start": 100
+          }
+        ]
+      },
+      "effort": [
+        2,
+        1,
+        1,
+        1
+      ],
+      "elapsed_us": 499,
+      "error": "unknown",
+      "extra": {
+        "before": null
+      }
+    }
+  },
+  "suite": "batch-budget-settlement",
+  "version": 1
+}
