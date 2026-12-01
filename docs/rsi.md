@@ -178,6 +178,8 @@ The reverse trace linked changed TypeScript helpers and Python modules to the re
 
 The checkpoint follow-up closed temporary handles before replacement, preserved the old file when replacement failed, and rejected archives outside the checkout before creating a lock. It also rejected a committed malformed report even when its bytes matched the stored checksum. File-sharing failure was simulated locally. [Evidence](../rsi/evidence/checkpoint-lifecycle.json) · [Python temporary file behavior](https://docs.python.org/3.11/library/tempfile.html)
 
+Six completed decisions and two overlapping lessons moved out of the active files after all 52 decisions passed verification. The archived entries and evidence are recoverable from `f4b85f093cad70fc998c69467a5f4ed1ad18b836`. The retained state still passed all 46 decision checks. [Archived state](https://github.com/orkunkinay/frugal/blob/f4b85f093cad70fc998c69467a5f4ed1ad18b836/rsi/state.json) · [Archived lessons](https://github.com/orkunkinay/frugal/blob/f4b85f093cad70fc998c69467a5f4ed1ad18b836/rsi/knowledge.json)
+
 ## Comparing architecture ranges
 
 The interval frontier retained overlapping and touching options and ranked an option only when its supplied bounds demonstrated dominance. A budget range crossing the limit remained uncertain. Numeric examples kept their original results. The method compares worst and best bounds directly and assumes no probability distribution. [Evidence](../rsi/evidence/interval-frontier.json) · [Robust multiobjective approaches](https://arxiv.org/abs/1308.4616)
@@ -199,6 +201,10 @@ A 12-hour run previously looked cheaper than a 24-hour baseline. The optional me
 ## Counting reused evidence once
 
 One 10 ms report can support two decisions. The summary previously counted that as two runs and 20 ms. It now preserves both decisions and counts the report once by checksum. Conflicting durations stay unknown. The quick audit also detects recorded times that differ from the evidence. [Evidence](../rsi/evidence/reused-evidence-time.json)
+
+## Loading verification only when needed
+
+The routine RSI entry script fell from 49,347 to 21,591 bytes after the pinned verifier moved to a lazily loaded module. Five command outputs remained identical. Only the deep audit loaded the verifier in those controls. [Evidence](../rsi/evidence/lazy-rsi-verification.json)
 
 ## Resume
 
@@ -258,6 +264,7 @@ python3 benchmarks/rsi_weekday_forecast.py --anchor df288e1
 python3 benchmarks/rsi_guided_memory.py --anchor 42d6135
 python3 benchmarks/rsi_policy_window.py --anchor beef2e3
 python3 benchmarks/rsi_reused_evidence.py --anchor 6c6cb4e
+python3 benchmarks/rsi_lazy_verifier.py --anchor ffdfdf7
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -270,6 +277,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Measure whether routine RSI commands can avoid loading the full evidence verifier while keeping historical outcomes stable.
+1. Check whether a weekday baseline can explain routine peaks while still flagging real surges.
 2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
 3. Revisit a persistent repository index only when measured repeated audits justify its cost.
