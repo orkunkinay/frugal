@@ -5,22 +5,12 @@ import argparse
 from collections import Counter
 from decimal import DecimalException
 from pathlib import Path
-import sqlite3
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from engine.comparison import compare_workloads, sweep_workloads
-from engine.cost import prices
 from engine.data import as_json, load, versioned
-from engine.discovery import scan
-from engine.generate import generate
-from engine.imports import vercel_snapshot
-from engine.measurement import forecast, measurement
-from engine.model import simulate
-from engine.policy import check, frontier
-from engine.reconciliation import reconcile
 
 
 def cli():
@@ -76,6 +66,8 @@ def cli():
 
 def run(args):
     if args.command == "scan":
+        from engine.discovery import scan
+
         if args.brief is not None:
             return scan(args.repo, args.base, focus=args.focus, brief=args.brief), 0
         result = scan(args.repo, args.base, focus=args.focus)
@@ -100,19 +92,33 @@ def run(args):
         return None, 0
 
     if args.command == "import-vercel":
+        from engine.imports import vercel_snapshot
+
         return vercel_snapshot(load(args.exports)), 0
     if args.command == "reconcile-usage":
+        from engine.reconciliation import reconcile
+
         return reconcile(load(args.manifest)), 0
     if args.command == "frontier":
+        from engine.policy import frontier
+
         return frontier(load(args.alternatives)), 0
     if args.command == "generate-guard":
+        from engine.generate import generate
+
         generate(load(args.config), args.output)
         return dict(version=1, generated=True), 0
 
+    from engine.cost import prices
+
     profiles = prices(load(ROOT / "pricing" / "catalog.json"), load(args.pricing) if args.pricing else None)
     if args.command == "estimate":
+        from engine.model import simulate
+
         return simulate(load(args.workload), profiles, args.as_of, sensitivity=not args.no_sensitivity), 0
     if args.command == "compare-workloads":
+        from engine.comparison import compare_workloads, sweep_workloads
+
         baseline, candidate = load(args.baseline), load(args.candidate)
         if args.sweep:
             axis = versioned(load(args.sweep))
@@ -120,12 +126,20 @@ def run(args):
                                    axis["variable"], axis["values"], args.as_of), 0
         return compare_workloads(baseline, candidate, profiles, args.demand, args.as_of), 0
     if args.command == "forecast":
+        from engine.measurement import forecast
+
         return forecast(load(args.series), profiles, args.as_of), 0
+
+    from engine.policy import check
 
     def sample(path):
         document = load(path)
         if args.kind == "measured":
+            from engine.measurement import measurement
+
             return measurement(document)
+        from engine.model import simulate
+
         return simulate(document, profiles, args.as_of, sensitivity=False)["scenarios"][args.scenario]
 
     result = check(load(args.policy), sample(args.candidate),
@@ -139,7 +153,7 @@ def main():
     try:
         result, status = run(args)
     except (ValueError, KeyError, AttributeError, TypeError, OSError, UnicodeError, SyntaxError,
-            DecimalException, OverflowError, RecursionError, sqlite3.Error) as error:
+            DecimalException, OverflowError, RecursionError) as error:
         # User inputs can contain secrets or control sequences. Avoid echoing raw keys, source, or args.
         safe = str(error) if type(error) is ValueError and type(error).__module__ == "builtins" else ""
         # Only emit validation strings raised by the engine itself.
