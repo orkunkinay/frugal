@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "suites": {
+    "irregular-forecast-duration": {
+      "scenarios": [
+        "daily-flat",
+        "daily-even-median",
+        "irregular-flat",
+        "oversampled-burst",
+        "old-burst-in-a-gap",
+        "sustained-rise",
+        "sustained-fall",
+        "under-sampled-rise",
+        "provider-fills-a-gap"
+      ],
+      "minimum_improved": 2,
+      "quality": "Apply the candidate to the same last seven completed cumulative intervals as the current estimator. Compare absolute projected usage error against five held-out days. Accept only if at least two workloads improve, none deteriorates, and the flat and regular controls are unchanged."
+    }
+  }
+}
