@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "suites": {
+    "measured-output-match": {
+      "scenarios": ["fresh", "stale", "missing-output", "null-output", "missing-baseline", "different-extra", "not-overrideable", "legacy-policy", "bad-digest", "duplicate-names", "projected"],
+      "codes": {"fresh": 0, "stale": 1, "missing-output": 1, "null-output": 1, "missing-baseline": 1, "different-extra": 0, "not-overrideable": 1, "legacy-policy": 0, "bad-digest": 2, "duplicate-names": 2, "projected": 2},
+      "matches": {
+        "fresh": {"responses": "matched"},
+        "stale": {"responses": "different"},
+        "missing-output": {"responses": "unknown"},
+        "null-output": {"responses": "unknown"},
+        "missing-baseline": {"responses": "unknown"},
+        "different-extra": {"responses": "matched"},
+        "not-overrideable": {"responses": "different"}
+      },
+      "quality": "Only opt-in measured replay comparisons use output digests. Missing and changed evidence fail closed even when a numerical policy passes or has an exception. Same content and ordinary policies preserve existing results. No input digest or raw content appears in the CLI report."
+    }
+  }
+}
