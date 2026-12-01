@@ -172,6 +172,10 @@ In a controlled example the app used 80 GB before and 40 GB after, both within t
 
 The reverse trace linked changed TypeScript helpers and Python modules to the relevant routes and workers. Its seven fixtures preserved the original source-read counts and surfaced a deleted helper as unmapped. The first fixture version put a Python library under `workers/`, where the existing heuristic treats it as an entrypoint. The revised fixture places it in `lib/` and was frozen before candidate implementation. [Evidence](../rsi/evidence/diff-entrypoint-impact.json)
 
+## Bounded active history
+
+`archive decision <id>` or `archive lesson <id>` removes explicitly selected entries from active state once Git holds the same records. Decision artifacts must also exist at that commit with the stored checksum. Queued work stays active. The receipt gives the commit and path for recovering the selected entries with `git show`. [Evidence](../rsi/evidence/bounded-archive.json)
+
 ## Resume
 
 ```sh
@@ -222,6 +226,7 @@ python3 benchmarks/rsi_deep_audit.py --anchor 6ac3fb0
 python3 benchmarks/rsi_progress_summary.py --anchor 55973fa
 python3 benchmarks/rsi_shared_allowance.py --anchor ac34783
 python3 benchmarks/rsi_diff_impact.py --anchor 2fe13d4
+python3 benchmarks/rsi_archive.py --anchor eba1f3e
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -234,6 +239,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Test a reversible way to keep active state bounded while retaining committed evidence and lessons.
+1. Check checkpoint replacement and archival failure paths under simulated file-sharing and filesystem constraints.
 2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
 3. Revisit a persistent repository index only when measured repeated audits justify its cost.
