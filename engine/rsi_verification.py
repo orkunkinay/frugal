@@ -17,6 +17,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "exact-policy-boundary": ("rsi/policy-precision-protocol-v1.json", "benchmarks/rsi_policy_precision.py"),
     "ambleout-archived-routes": ("rsi/ambleout-attribution-protocol-v1.json", "benchmarks/rsi_ambleout_attribution.py"),
     "exact-planning-order": ("rsi/plan-precision-protocol-v1.json", "benchmarks/rsi_plan_precision.py"),
     "decimal-input-bounds": ("rsi/decimal-bounds-protocol-v1.json", "benchmarks/rsi_decimal_bounds.py"),
@@ -235,6 +236,14 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                          and number(row["observed_invocations"]) == reference[key]["archive_invocations"]
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
+                         for key, row in rows.items())
+        elif suite == "exact-policy-boundary":
+            passed = all(set(row) == {"ordinary", "restricted"}
+                         and row["ordinary"] == row["restricted"]
+                         and row["ordinary"]["state"] == contract["expected"][key]
+                         and row["ordinary"]["displayed"] == reference[key]["ordinary"]["displayed"]
+                         and (key not in contract["unchanged"] or row["ordinary"]["digest"] ==
+                              reference[key]["ordinary"]["digest"])
                          for key, row in rows.items())
         elif suite == "ambleout-archived-routes":
             passed = all(row["kind"] == "observability" and row["coverage"] == "partial"

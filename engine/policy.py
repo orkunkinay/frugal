@@ -1,7 +1,8 @@
 """Evaluate declarative financial constraints and comparable baselines."""
 
 from datetime import date
-from decimal import localcontext
+from decimal import Context, localcontext
+from fractions import Fraction
 
 from .data import ZERO, calendar_date, identifier, number, output_hashes, utc_window, versioned, window_seconds
 
@@ -27,13 +28,22 @@ def value_of(sample, key, unit):
     return None if value is None else number(value)
 
 
-def read_metric(sample, rule):
+def metric_values(sample, rule):
     value = value_of(sample, rule["metric"], rule["unit"])
     if value is None or "per" not in rule:
-        return value
+        return value, value
     per = rule["per"]
     count = value_of(sample, per["metric"], per["unit"])
-    return value / count if count else None
+    return (value / count, Fraction(value) / Fraction(count)) if count else (None, None)
+
+
+def regression_change(value, before, op):
+    if op == "max_increase":
+        return value - before
+    if before:
+        return (value - before) * 100 / before
+    # A positive increase from zero has no percentage value.
+    return ZERO if value == ZERO else None
 
 
 def match_workload(metrics, candidate, baseline):
@@ -83,8 +93,7 @@ def match_outputs(names, candidate, baseline):
 
 
 def check(policy, candidate, baseline=None, as_of=None):
-    with localcontext() as context:
-        context.prec = 48
+    with localcontext(Context(prec=48)):
         return _check(versioned(policy), candidate, baseline, as_of)
 
 
@@ -135,41 +144,41 @@ def _check(policy, candidate, baseline, as_of):
         if op not in {"max", "min"} | REGRESSION_OPERATORS:
             raise ValueError("unknown policy operator")
         threshold = number(rule["limit"])
+        exact_threshold = threshold
         if "reserve" in rule:
             reserve = number(rule["reserve"])
             if op != "max" or reserve > threshold:
                 raise ValueError("reserve requires a max and must fit within it")
+            exact_threshold = Fraction(threshold) - Fraction(reserve)
             threshold -= reserve
-        value = read_metric(candidate, rule)
+        value, exact_value = metric_values(candidate, rule)
         before = None
         if op in REGRESSION_OPERATORS:
             if not candidate.get("workload"):
                 raise ValueError("regression checks require a comparable workload id")
-            before = read_metric(baseline, rule) if baseline is not None else None
+            before, exact_before = metric_values(baseline, rule) if baseline is not None else (None, None)
             if match_failure or before is None or value is None:
-                result = None
-            elif op == "max_increase":
-                result = value - before
-            elif before:
-                result = (value - before) * 100 / before
+                result = exact_result = None
             else:
-                # Any positive growth from zero breaches a relative guardrail.
-                result = ZERO if value == ZERO else None
+                result = regression_change(value, before, op)
+                exact_result = regression_change(Fraction(exact_value), Fraction(exact_before), op)
         else:
             result = value
+            exact_result = exact_value
         if op in REGRESSION_OPERATORS and match_failure:
             status = match_failure
-        elif result is None:
+        elif exact_result is None:
             status = "unknown"
             if op == "max_growth_percent" and before == ZERO and value is not None:
                 status = "growth-from-zero"
         else:
-            status = "pass" if (result >= threshold if op == "min" else result <= threshold) else "violation"
+            passes = exact_result >= exact_threshold if op == "min" else exact_result <= exact_threshold
+            status = "pass" if passes else "violation"
         exception = exceptions.get(rule_id)
         approval = None
         if status == "violation" and exception and today <= calendar_date(exception["expires"]):
             bound = number(exception["bound"], signed=True)
-            if (result >= bound if op == "min" else result <= bound):
+            if (exact_result >= bound if op == "min" else exact_result <= bound):
                 status = "exception"
                 approval = exception["approval"]
         checks.append(dict(id=rule_id, metric=rule["metric"], observed=value, baseline=before,
