@@ -4,6 +4,7 @@ Frugal uses versioned JSON (`frugal.json`) to avoid an additional parser. See th
 
 - `max` and `min` enforce absolute bounds. `reserve` on a maximum reduces its available headroom.
 - `max_growth_percent` and `max_increase` require a comparable baseline and workload ID. Use absolute growth for a meaningful increase from zero.
+- Optional `match` maps demand metrics to units, for example `"match": {"requests": "count"}`. Regression checks fail when a selected counter differs, is missing, or uses another unit. Absolute checks still evaluate on their own. Pick demand measures your implementation should preserve.
 - `per` with {metric, unit} defines a per-session, per-operation or per-byte threshold. A missing or zero denominator fails the check.
 - `exceptions` keyed by rule ID can allow a bounded violation with `bound`, `reason`, `approval` (a review-record reference), and inclusive `expires` date. Exceptions cannot replace missing evidence. Configure your repository to require a human reviewer for exceptions.
 
