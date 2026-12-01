@@ -37,6 +37,14 @@ class ComparisonTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "same named scenarios"):
             self.compare()
 
+    def test_identical_baseline_scenarios_return_independent_reports(self):
+        self.before["scenarios"] = {key: {} for key in self.after["scenarios"]}
+        rows = self.compare("2027-12-01")
+        rows["warm"]["baseline"]["stale"].clear()
+        rows["warm"]["demand"]["requests"]["value"] = 0
+        self.assertTrue(rows["expected"]["baseline"]["stale"])
+        self.assertEqual(rows["expected"]["demand"]["requests"]["value"], 1000)
+
 
 class SweepTests(unittest.TestCase):
     def setUp(self):

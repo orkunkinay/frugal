@@ -17,7 +17,7 @@ def bill_summary(side):
     if pricing["stale"]:
         blockers.append("stale-pricing")
     return dict(total=None if blockers else pricing["modeled_total"], blockers=blockers,
-                unknown=pricing["unknown"], stale=pricing["stale"], accounts={
+                unknown=list(pricing["unknown"]), stale=list(pricing["stale"]), accounts={
                     key: dict(profile=account["profile"], fixed=account["fixed"],
                               credit_applied=account["credit_applied"])
                     for key, account in pricing["accounts"].items()
@@ -41,12 +41,17 @@ def compare_workloads(baseline, candidate, profiles, demand, as_of=None):
     if baseline.get("scenarios", {}).keys() != candidate.get("scenarios", {}).keys():
         raise ValueError("comparison needs the same named scenarios")
     as_of = as_of if as_of is not None else date.today().isoformat()
-    before = simulate(baseline, profiles, as_of, sensitivity=False)["scenarios"]
+    baseline_scenarios = baseline.get("scenarios", {})
+    constant_baseline = bool(baseline_scenarios) and all(
+        isinstance(changes, dict) and not changes for changes in baseline_scenarios.values())
+    before = simulate(dict(baseline, scenarios={}) if constant_baseline else baseline,
+                      profiles, as_of, sensitivity=False)["scenarios"]
     after = simulate(candidate, profiles, as_of, sensitivity=False)["scenarios"]
     comparisons = {}
     with localcontext() as context:
         context.prec = 40
-        for name, original in before.items():
+        for name in ("expected", *baseline_scenarios):
+            original = before["expected" if constant_baseline else name]
             changed = after[name]
             # Compare demand before prices; different volumes cannot establish an architectural effect.
             matched = {key: original["usage"].get(key) for key in keys}
@@ -66,7 +71,8 @@ def compare_workloads(baseline, candidate, profiles, demand, as_of=None):
                 fields = ("unit", "value", "cost")
                 meters[meter] = dict(baseline={key: left_item[key] for key in fields} if left_item else None,
                                      candidate={key: right_item[key] for key in fields} if right_item else None)
-            comparisons[name] = dict(demand=matched, delta=delta, direction=direction,
+            comparisons[name] = dict(demand={key: dict(item) for key, item in matched.items()},
+                                     delta=delta, direction=direction,
                                      baseline=baseline_bill, candidate=candidate_bill, meters=meters)
     return dict(version=1, kind="projected", scope=baseline["scope"], workload=baseline["workload"],
                 currency=baseline["currency"], as_of=as_of, scenarios=comparisons)

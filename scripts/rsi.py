@@ -168,7 +168,9 @@ def verdict(state, evidence, entry=None):
     if len(anchor) != 40 or any(letter not in "0123456789abcdef" for letter in anchor):
         raise ValueError("protocol anchor must be a full commit hash")
     suite = evidence["suite"]
-    if suite == "concurrent-revision":
+    if suite == "sweep-effort":
+        protocol_path, runner = "rsi/sweep-effort-protocol-v1.json", "benchmarks/rsi_sweep_effort.py"
+    elif suite == "concurrent-revision":
         protocol_path, runner = "rsi/concurrent-cache-protocol-v1.json", "benchmarks/rsi_concurrent.py"
     elif suite == "bounded-planning":
         protocol_path, runner = "rsi/scheduler-protocol-v1.json", "benchmarks/rsi_scheduler.py"
@@ -220,7 +222,7 @@ def verdict(state, evidence, entry=None):
         errors = [(number(row["baseline_error"]), number(row["candidate_error"])) for row in rows.values()]
         passed = all(after <= before for before, after in errors) and any(
             after < before for before, after in errors)
-    elif suite in {"meter-coupling", "event-forecast", "reuse-sweep", "revision-reuse", "measurement-latency", "usage-coverage", "bounded-authority", "bounded-planning", "concurrent-revision"}:
+    elif suite in {"meter-coupling", "event-forecast", "reuse-sweep", "revision-reuse", "measurement-latency", "usage-coverage", "bounded-authority", "bounded-planning", "concurrent-revision", "sweep-effort"}:
         baseline = entry["baseline_commit"]
         if len(baseline) != 40 or any(letter not in "0123456789abcdef" for letter in baseline):
             raise ValueError("baseline must be a full commit hash")
@@ -263,6 +265,14 @@ def verdict(state, evidence, entry=None):
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
                          for key, row in rows.items())
+        elif suite == "sweep-effort":
+            passed = True
+            for key, row in rows.items():
+                prior = reference[key]
+                count, baseline_count = number(row["quotes"]), number(prior["quotes"])
+                passed &= (row["output_sha256"] == prior["output_sha256"] and row["error"] == prior["error"]
+                           and (count == baseline_count if key in {"changing-baseline", "mismatched-demand"}
+                                else 0 < count < baseline_count))
         elif suite == "concurrent-revision":
             passed = True
             for key, row in rows.items():
