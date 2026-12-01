@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "suites": {
+    "route-rank-tail": {
+      "scenarios": ["exact", "missing-total", "remainder-tighter", "null", "unordered", "unfilled-limit", "ranked-by-count", "approximate", "tied", "malformed-limit", "default"],
+      "expected": {
+        "exact": ["increased", [350, 400], ["compatible", 50]],
+        "missing-total": ["increased", [350, 400], ["compatible", 50]],
+        "remainder-tighter": ["increased", [370, 400], ["compatible", 50]],
+        "null": ["unknown", [-200, 400], ["unusable", null]],
+        "unordered": ["unknown", [-150, 400], ["unusable", null]],
+        "unfilled-limit": ["unknown", [-150, 400], ["unusable", null]],
+        "ranked-by-count": ["unknown", [-150, 400], ["unverified", null]],
+        "approximate": ["unknown", [-150, 400], ["unverified", null]],
+        "tied": ["unknown", [0, 50], ["compatible", 50]],
+        "malformed-limit": ["invalid", null, null],
+        "default": ["unknown", [-150, 400], null]
+      },
+      "quality": "Only a caller-verified exact descending value query with a filled, numeric and correctly ordered limit can bound omitted routes by the lowest returned value. Keep the tighter of the independent remainder and rank. Ties remain possible. Wrong ordering, approximate ranking and missing data preserve the default bounds and default report bytes."
+    }
+  }
+}
