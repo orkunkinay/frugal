@@ -236,6 +236,8 @@ In a fixture with 20 named scenarios in each of two workload files, a monetary g
 
 Counting calls at two request sizes confirmed eight repeated-query cases. The detector found all eight, up from three. False positives fell from five to one. The remaining false positive is a query inside a deferred function that the fixture never calls. The detector uses bounded lexical inspection and warrants validation with local counters. The independent Ambleout route replay still passed its original controls. [Evidence](../rsi/evidence/javascript-iteration.json)
 
+The next 14-case replay found seven previously missed unbraced loops, including `for await` and expressions on the following line. One-time setup and requests after the loop stayed quiet, including when JavaScript inserted a semicolon. The guarded unbraced example still needs analysis. [Evidence](../rsi/evidence/javascript-unbraced-loop-work.json)
+
 ## Cache costs depend on the order of requests
 
 The warm estimate expected 40 origin reads across 1,000 requests after reuse. The cold replay needed all 1,000 at every tested capacity. At 20 cached objects, two traces with the same key frequencies needed 40 reads when grouped and 1,000 when cyclic. The capacity tool matched the independent replay in every valid case and rejected five invalid controls. Processing 20,000 requests at 16 sizes took 33.6 ms locally in the recorded run. These are modeled origin counters under a cold-start LRU policy. [Evidence](../rsi/evidence/cache-capacity-replay.json)
@@ -350,6 +352,10 @@ When several pairs touch the expected workload, Frugal reuses evaluations of the
 
 Four older decisions and four lessons moved out of active memory. Both saved files remain recoverable at `15a9402`. All 60 active decisions passed before archival and the retained 56 passed after it.
 
+## Latest checkpoint
+
+The active queue prioritises sharing repeated benchmark setup and checking a known false positive for a closure defined inside a loop. Both experiments remain queued. Five previously verified decisions are recoverable with `git show 3be6495:rsi/state.json`. The retained 57 decisions passed a deep audit after archival.
+
 ## Resume
 
 ```sh
@@ -448,6 +454,7 @@ python3 benchmarks/rsi_reused_pair_points.py --anchor 8342c7f
 python3 benchmarks/rsi_timed_cache.py --anchor 2dcb8a8
 python3 benchmarks/rsi_coalescing_replay.py --anchor b4470a8
 python3 benchmarks/rsi_coalescing_wait.py --anchor 761b4b2
+python3 benchmarks/rsi_js_unbraced.py --anchor af0b2b0
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
