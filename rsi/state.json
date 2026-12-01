@@ -14,9 +14,13 @@
         "seconds": 10,
         "tokens": 1000
       },
+      "evidence": "rsi/evidence/regime-confirmation.json",
+      "evidence_sha256": "9768386bead98c61cc9c6c432de49639b073bf8efb32f2fa4c1fde338e8b4d8f",
+      "experiment_elapsed_ms": "14",
       "hypothesis": "Require independent signals or consecutive evidence before changing a default forecast; test weekly recovery and one-off bursts.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "c8951ef558571f032dbf4a1fff53251c66f2488f",
+      "status": "rejected",
+      "suite": "regime-confirmation"
     },
     "context-handoff": {
       "estimate": {
@@ -39,6 +43,24 @@
       "protocol_anchor": "1f6631daaef1c2a56b4c7edd3c726d34caf44d51",
       "status": "accepted",
       "suite": "context"
+    },
+    "external-event-scenarios": {
+      "estimate": {
+        "confidence": ".5",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".8",
+        "impact_usd": 25,
+        "implementation_usd": 3,
+        "information_usd": 10,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 10,
+        "tokens": 1000
+      },
+      "hypothesis": "Compare a scheduled or independently confirmed demand change as an explicitly conditioned forecast scenario while preserving the default.",
+      "status": "queued",
+      "suite": null
     },
     "focus-scan": {
       "estimate": {
@@ -80,6 +102,7 @@
       "suite": null
     },
     "meter-coupling": {
+      "baseline_commit": "4a87e94976874de54f4fbfaa398b90815e884bae",
       "estimate": {
         "confidence": ".55",
         "effort_usd": 4,
@@ -93,9 +116,13 @@
         "seconds": 12,
         "tokens": 1200
       },
+      "evidence": "rsi/evidence/meter-coupling.json",
+      "evidence_sha256": "bca9c2a4dbe81e04d4f9445e6ca13af578b9b32a8044cbd9fb9cfdc696cf53e0",
+      "experiment_elapsed_ms": "11",
       "hypothesis": "Account for origin, database and cache work together before selecting a reuse strategy; separate cold and repeat demand.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "c8951ef558571f032dbf4a1fff53251c66f2488f",
+      "status": "accepted",
+      "suite": "meter-coupling"
     },
     "responsive-forecast": {
       "estimate": {
@@ -117,6 +144,24 @@
       "hypothesis": "A three-day mean reacts to demand shifts with no worse error on transient and weekly workloads.",
       "status": "rejected",
       "suite": "forecast"
+    },
+    "reuse-break-even-coverage": {
+      "estimate": {
+        "confidence": ".65",
+        "effort_usd": 4,
+        "experiment_usd": 0,
+        "generalisability": ".8",
+        "impact_usd": 46,
+        "implementation_usd": 8,
+        "information_usd": 11,
+        "risk": "medium",
+        "risk_usd": 2,
+        "seconds": 12,
+        "tokens": 1200
+      },
+      "hypothesis": "Compare a profiled reuse sweep spanning billing tier boundaries, storage residency and multiple providers, then replay a matched real workload if inputs are available.",
+      "status": "queued",
+      "suite": null
     },
     "revision-aware-reuse": {
       "estimate": {

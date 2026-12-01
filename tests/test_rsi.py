@@ -61,6 +61,16 @@ class RSITests(unittest.TestCase):
         with self.assertRaises(ValueError):
             verdict(self.state, report)
 
+    def test_round_two_decisions_check_frozen_evidence(self):
+        hypotheses = self.state["hypotheses"]
+        report = load(ROOT / "rsi/evidence/meter-coupling.json")
+        self.assertTrue(verdict(self.state, report, hypotheses["meter-coupling"]))
+        report["rows"]["expected"]["observed_delta"] = "-1.20"
+        with self.assertRaises(ValueError):
+            verdict(self.state, report, hypotheses["meter-coupling"])
+        forecast = load(ROOT / "rsi/evidence/regime-confirmation.json")
+        self.assertFalse(verdict(self.state, forecast, hypotheses["confirmed-regime-switch"]))
+
     def test_record_is_explicit_and_cannot_repeat_a_decision(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "state.json"

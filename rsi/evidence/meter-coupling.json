@@ -1,0 +1,48 @@
+{
+  "candidate_base": "af38c57b3d8904e53793b90c966956bfc22293f2",
+  "candidate_dirty": false,
+  "elapsed_ms": 11,
+  "passed": true,
+  "protocol_anchor": "c8951ef558571f032dbf4a1fff53251c66f2488f",
+  "protocol_digest": "97358214959408f149ac46aa27a9956859e0ed15c85842579f684474e6525bbf",
+  "rows": {
+    "cold": {
+      "baseline": "15.000",
+      "expected_delta": "5.40",
+      "expected_direction": "higher",
+      "observed_delta": "5.400",
+      "observed_direction": "higher",
+      "origin_only": "same",
+      "passes": true
+    },
+    "expected": {
+      "baseline": "15.000",
+      "expected_delta": "1.20",
+      "expected_direction": "higher",
+      "observed_delta": "1.200",
+      "observed_direction": "higher",
+      "origin_only": "lower",
+      "passes": true
+    },
+    "missing-cache": {
+      "baseline": "15.000",
+      "expected_delta": null,
+      "expected_direction": "unknown",
+      "observed_delta": null,
+      "observed_direction": "unknown",
+      "origin_only": "lower",
+      "passes": true
+    },
+    "warm": {
+      "baseline": "15.000",
+      "expected_delta": "-4.20",
+      "expected_direction": "lower",
+      "observed_delta": "-4.200",
+      "observed_direction": "lower",
+      "origin_only": "lower",
+      "passes": true
+    }
+  },
+  "suite": "meter-coupling",
+  "version": 1
+}

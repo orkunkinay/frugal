@@ -4,6 +4,7 @@
 import argparse
 from decimal import Decimal
 import hashlib
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -139,8 +140,12 @@ def verdict(state, evidence, entry=None):
     if len(anchor) != 40 or any(letter not in "0123456789abcdef" for letter in anchor):
         raise ValueError("protocol anchor must be a full commit hash")
     suite = evidence["suite"]
-    protocol_path, runner = (("rsi/context-protocol-v1.json", "benchmarks/rsi_context.py")
-                             if suite == "context" else ("rsi/protocol-v1.json", "benchmarks/rsi.py"))
+    if suite in {"regime-confirmation", "meter-coupling"}:
+        protocol_path, runner = "rsi/round2-protocol-v1.json", "benchmarks/rsi_round2.py"
+    elif suite == "context":
+        protocol_path, runner = "rsi/context-protocol-v1.json", "benchmarks/rsi_context.py"
+    else:
+        protocol_path, runner = "rsi/protocol-v1.json", "benchmarks/rsi.py"
     digest = hashlib.sha256()
     for path in (protocol_path, runner):
         pinned = git("show", f"{anchor}:{path}")
@@ -153,7 +158,7 @@ def verdict(state, evidence, entry=None):
     rows = evidence["rows"]
     if set(rows) != set(contract["scenarios"]) or type(evidence["passed"]) is not bool:
         raise ValueError("report must contain a complete paired experiment")
-    ratio = number(contract["max_ratio"])
+    ratio = number(contract.get("max_ratio", 1))
     if suite == "diff-scan":
         reference = load(ROOT / "rsi/evidence/diff-scan-baseline.json")["rows"]
         passed = all(row["quality_passed"] is True
@@ -171,6 +176,23 @@ def verdict(state, evidence, entry=None):
     elif suite == "forecast":
         passed = all(number(row["candidate_error"]) <= ratio * number(row["baseline_error"])
                      for row in rows.values())
+    elif suite == "regime-confirmation":
+        errors = [(number(row["baseline_error"]), number(row["candidate_error"])) for row in rows.values()]
+        passed = all(after <= before for before, after in errors) and any(
+            after < before for before, after in errors)
+    elif suite == "meter-coupling":
+        baseline = entry["baseline_commit"]
+        if len(baseline) != 40 or any(letter not in "0123456789abcdef" for letter in baseline):
+            raise ValueError("baseline must be a full commit hash")
+        reference = json.loads(git("show", f"{baseline}:rsi/evidence/meter-coupling-baseline.json"))["rows"]
+
+        def decimal_or_none(value):
+            return None if value is None else number(value, signed=True)
+
+        passed = all(number(row["baseline"]) == number(reference[key]["baseline"])
+                     and decimal_or_none(row["observed_delta"]) == decimal_or_none(reference[key]["expected_delta"])
+                     and row["observed_direction"] == reference[key]["expected_direction"]
+                     for key, row in rows.items())
     else:
         raise ValueError("suite requires a supported evaluator")
     if evidence["passed"] != passed or evidence["candidate_dirty"] is not False:

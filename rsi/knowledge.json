@@ -23,6 +23,18 @@
         "analysis"
       ]
     },
+    "matched-meter-cost": {
+      "conditions": "Match demand and product quality, include all changed meters and fees, and sweep several reuse levels. The synthetic dollars are illustrative.",
+      "evidence": "rsi/evidence/meter-coupling.json",
+      "lesson": "With the frozen synthetic tariff, 35% fewer origin calls still produced a $1.20 higher projected bill after cache and regeneration charges.",
+      "status": "validated",
+      "tags": [
+        "caching",
+        "database",
+        "billing",
+        "architecture"
+      ]
+    },
     "origin-reuse": {
       "conditions": "Validate regeneration cost, filters, search indexing, and Supabase transfer separately. Production savings remain unmeasured.",
       "evidence": "docs/ambleout.md",
@@ -35,6 +47,17 @@
         "caching",
         "crawlers",
         "architecture"
+      ]
+    },
+    "regime-confirmation": {
+      "conditions": "Use separately verified change evidence or report conditional scenarios. Treat recent rates alone as weak evidence for the cause or duration of a shift.",
+      "evidence": "rsi/evidence/regime-confirmation.json",
+      "lesson": "Three consecutive outliers improved sustained demand changes, but mistook a three-day burst for a persistent change.",
+      "status": "rejected",
+      "tags": [
+        "forecast",
+        "growth",
+        "traffic"
       ]
     },
     "scope-and-cost-shifts": {
