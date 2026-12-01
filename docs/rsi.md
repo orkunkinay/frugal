@@ -46,6 +46,10 @@ Frugal now ignores snapshots marked provisional. In the delayed-feed fixture, fo
 
 The reconciliation pass retained the archived **586,959 observed invocations** and left billed origin transfer and database egress unknown for that exact window. The other four cases used synthetic controls for compatible bills, a different window, duplicate reports and incompatible units. The result clarifies available evidence and cannot establish production savings. [Evidence](../rsi/evidence/usage-coverage.json)
 
+## Bounded authority lookups
+
+Under the fixture's batch snapshot contract, 240 warm requests needed 8 origin reads and 30 batched authority calls. An authority call could cost up to about 7.73 origin reads at break-even for that trace. Cold traffic needed all 240 origin reads plus 30 authority calls. When the authority was stale or missing, 160 requests fell back to direct reads, bringing that trace to 200 origin reads and 30 authority calls. Responses matched the direct baseline in all three traces. These are operation counts from a prototype, with no production latency, billing, or concurrent serving guarantee. [Evidence](../rsi/evidence/bounded-authority.json)
+
 ## Resume
 
 ```sh
@@ -61,6 +65,7 @@ python3 benchmarks/rsi_round3.py event-forecast --anchor 4d7a61b
 python3 benchmarks/rsi_round4.py revision-reuse --anchor dbf4698
 python3 benchmarks/rsi_round4.py measurement-latency --anchor dbf4698
 python3 benchmarks/rsi_coverage.py --anchor decad87
+python3 benchmarks/rsi_authority.py --anchor bfa144f
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Scores rank expected benefit plus information value, less implementation effort and risk, per estimated experiment second. Treat those inputs as guesses. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -73,5 +78,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Test a bounded authority lookup for version-aware reuse. Include the cost of checking versions and account for freshness under failures.
-2. Revisit a persistent repository index only when measured repeated audits justify its cost.
+1. Test whether bounded combination search improves the local planning queue under simultaneous time and context caps.
+2. Bring a real, approved trace if testing a production-style cache boundary. Check version availability and application semantics under concurrent changes.
+3. Revisit a persistent repository index only when measured repeated audits justify its cost.
