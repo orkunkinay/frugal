@@ -460,6 +460,7 @@
       "suite": "diff-entrypoint-impact"
     },
     "duration-weighted-irregular-forecast": {
+      "baseline_commit": "a60b8f8882a2b3d816d39000d584d3b9715a7ad9",
       "estimate": {
         "confidence": ".55",
         "effort_usd": 1,
@@ -473,9 +474,13 @@
         "seconds": 22,
         "tokens": 2400
       },
+      "evidence": "rsi/evidence/irregular-forecast-duration.json",
+      "evidence_sha256": "5b4ba728458ada573f7ea65350b4bf3d5e0355510e4df83918613212ab500179",
+      "experiment_elapsed_ms": "0",
       "hypothesis": "Weight the recent interval median by reporting duration to reduce forecast error for irregular cumulative meter snapshots without losing sensitivity to sustained recent demand changes.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "f836cbb515bba8b5d57fd673ce4958cbfff69497",
+      "status": "rejected",
+      "suite": "irregular-forecast-duration"
     },
     "evidence-revision-provenance": {
       "baseline_commit": "801ca847eca9a645b6e4cb70f8b5fcc6135e391f",
@@ -1292,6 +1297,24 @@
       "protocol_anchor": "ad7dfe15e9dcae779a0e62fa85dfa57894a5e77e",
       "status": "accepted",
       "suite": "supabase-egress-split"
+    },
+    "trace-batch-evidence-index": {
+      "estimate": {
+        "confidence": ".82",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".85",
+        "impact_usd": 18,
+        "implementation_usd": 5,
+        "information_usd": 7,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 23,
+        "tokens": 2300
+      },
+      "hypothesis": "Index provider and finding evidence once across many route traces to avoid rescanning off-route rows. Preserve path ordering, route isolation, omission counts and single-route effort.",
+      "status": "queued",
+      "suite": null
     },
     "trace-batch-guidance": {
       "baseline_commit": "b78ecc2d033f3530ebcf5fb1d4e0f67f0d12740b",

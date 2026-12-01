@@ -289,6 +289,18 @@
         "overhead"
       ]
     },
+    "irregular-duration-weighting": {
+      "conditions": "Report uncertainty for uneven cumulative readings. A gap averages over unobserved demand, and neither weighting scheme can locate a change inside it.",
+      "evidence": "rsi/evidence/irregular-forecast-duration.json",
+      "lesson": "Duration weighting helped two cases and worsened four on a five-day holdout. It overemphasized one old 15-day interval after six days of ordinary demand and missed two sustained recent shifts.",
+      "status": "rejected",
+      "tags": [
+        "forecast",
+        "measurement",
+        "growth",
+        "traffic"
+      ]
+    },
     "javascript-repeated-query-scope": {
       "conditions": "A bounded lexical scan recognizes braced for loops and inline map or forEach callbacks. It cannot determine whether a nested deferred closure executes.",
       "evidence": "rsi/evidence/javascript-iteration.json",
