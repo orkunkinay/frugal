@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "suites": {
+    "decimal-input-bounds": {
+      "scenarios": ["positive-limit", "signed-limit", "above-limit", "signed-outside-limit", "below-limit", "too-fine", "zero-too-fine", "too-large-exponent", "ordinary", "negative-zero", "normal-signed", "unsigned-negative", "nan", "boolean", "float"],
+      "unchanged": ["ordinary", "negative-zero", "normal-signed", "unsigned-negative", "nan", "boolean", "float"],
+      "expected": {
+        "positive-limit": ["accepted", "1E+30"],
+        "signed-limit": ["accepted", "-1E+30"],
+        "above-limit": ["ValueError", null],
+        "signed-outside-limit": ["ValueError", null],
+        "below-limit": ["accepted", "999999999999999999999999999999.99"],
+        "too-fine": ["ValueError", null],
+        "zero-too-fine": ["ValueError", null],
+        "too-large-exponent": ["ValueError", null],
+        "ordinary": ["accepted", "12.3400"],
+        "negative-zero": ["accepted", "-0.00"],
+        "normal-signed": ["accepted", "-42.5"],
+        "unsigned-negative": ["ValueError", null],
+        "nan": ["ValueError", null],
+        "boolean": ["ValueError", null],
+        "float": ["ValueError", null]
+      },
+      "quality": "Check the supported magnitude and precision before rounding, under each caller context. Reject out-of-range values as data errors and preserve the exact Decimal representation of accepted inputs."
+    }
+  }
+}
