@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "suites": {
+    "consistent-pricing-clock": {
+      "scenarios": ["simulation-rollover", "forecast-rollover", "unpriced-forecast", "explicit-forecast", "already-stale", "comparison", "single-quote"],
+      "expected_reads": {
+        "simulation-rollover": 1,
+        "forecast-rollover": 1,
+        "unpriced-forecast": 0,
+        "explicit-forecast": 0,
+        "already-stale": 1,
+        "comparison": 1,
+        "single-quote": 1
+      },
+      "quality": "All serialized reports must match pre-change reports from the stable clock or supplied pricing date. Automatic date selection reads the local clock once per priced operation and never for unpriced or explicit-date controls."
+    }
+  }
+}
