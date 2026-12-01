@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "suites": {
+    "stale-meter-observation": {
+      "scenarios": ["stale-meter", "last-zero", "recent-provisional", "unit-conflict", "falling-counter", "never-observed", "current-meter"],
+      "quality": "Explain the latest valid historical reading for stale meters. Preserve the existing forecasts and budget decisions, including unknown totals. Do not use provisional, inconsistent, or missing observations as current usage."
+    }
+  }
+}
