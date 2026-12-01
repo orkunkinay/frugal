@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "suites": {
+    "coalescing-wait-budget": {
+      "scenarios": ["ordinary", "warm-burst", "slow-leader", "losing-fallback", "equal-boundary",
+                    "zero-wait", "unknown-bytes", "mixed-load", "invalid-wait", "fractional-wait", "null-wait"],
+      "errors": {
+        "invalid-wait": "shared wait must be whole milliseconds within range",
+        "fractional-wait": "shared wait must be whole milliseconds within range",
+        "null-wait": "shared wait must be whole milliseconds within range"
+      },
+      "target": {
+        "warm-burst": {"fallbacks": 0, "avoided": 11, "extra": 0},
+        "slow-leader": {"fallbacks": 2, "avoided": 0, "extra": 20},
+        "losing-fallback": {"fallbacks": 1, "avoided": 0, "extra": 0},
+        "equal-boundary": {"fallbacks": 0, "avoided": 2, "extra": 8},
+        "zero-wait": {"fallbacks": 1, "avoided": 0, "extra": 0},
+        "unknown-bytes": {"fallbacks": 1, "avoided": 0, "extra": 10}
+      },
+      "quality": "Preserve the standalone and unbounded coalescing reports. A waiter may start standalone work only after its wait limit if the leader has not completed. Every fallback incurs full origin work even if the leader responds first. Treat leader completion at the wait limit as timely. Match an independent timing replay for request counts, bytes, latency and peak in-flight work. Under fixed durations, extra latency may not exceed the configured wait and total launches may not exceed standalone."
+    }
+  }
+}
