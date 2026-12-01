@@ -108,6 +108,7 @@ DEPENDENCY_FILES = {"package.json", "package-lock.json", "npm-shrinkwrap.json", 
                     "go.mod", "go.sum", "Cargo.toml", "Cargo.lock", "Gemfile", "Gemfile.lock"}
 ROUTING_FILES = {"tsconfig.json", "jsconfig.json", "next.config.js", "next.config.cjs",
                  "next.config.mjs", "next.config.ts", "_redirects", "_headers"}
+NEXT_ROUTING = re.compile(r"\b(?:rewrites|redirects|basePath|pageExtensions)\b")
 DEPLOYMENT_FILES = {"Dockerfile", "Containerfile", "Procfile", "compose.yaml", "compose.yml",
                     "docker-compose.yaml", "docker-compose.yml", "fly.toml", "netlify.toml", "render.yaml"}
 PROVIDER_CONFIGS = tuple(config for provider in PROVIDERS for config in provider.configs)
@@ -434,6 +435,8 @@ def scan(root, base=None, *, focus=False, brief=None):
                 except (ValueError, AttributeError, RecursionError):
                     pass
     hosting_roots = {}
+    cron_configs = {}
+    custom_routing = set()
 
     def edge(source, target, relationship):
         edges.add((source, target, relationship))
@@ -469,6 +472,9 @@ def scan(root, base=None, *, focus=False, brief=None):
         observations = []
         imports = []
         source = read_source(path)
+        if build_graph and path.name in ROUTING_FILES and path.stem == "next.config":
+            if source is None or NEXT_ROUTING.search(source):
+                custom_routing.add(path.parent)
         if source is None:
             skipped += 1
             continue
@@ -484,9 +490,17 @@ def scan(root, base=None, *, focus=False, brief=None):
                         hosting_roots[path.parent] = provider
                         try:
                             config_data = json.loads(source)
-                            if isinstance(config_data, dict) and isinstance(config_data.get("crons"), list) and config_data["crons"]:
+                            if not isinstance(config_data, dict):
+                                continue
+                            crons = config_data.get("crons")
+                            if isinstance(crons, list) and crons:
                                 nodes["schedule:" + name] = "schedule"
                                 edge("schedule:" + name, file_id, "configured-in")
+                                cron_configs[path.parent] = (name, len(crons), crons[:MAX_SIGNALS_PER_FILE])
+                                if len(crons) > MAX_SIGNALS_PER_FILE:
+                                    truncated = True
+                            if any(config_data.get(key) for key in ("rewrites", "redirects", "routes")):
+                                custom_routing.add(path.parent)
                         except (ValueError, RecursionError):
                             pass
         if path.name == "package.json":
@@ -575,6 +589,15 @@ def scan(root, base=None, *, focus=False, brief=None):
                 break
             if parent == root:
                 break
+    cron_jobs = None
+    if cron_configs:
+        from .schedules import attribute
+
+        project_roots = {path.parent for path in paths if path.name == "vercel.json"}
+        cron_jobs, targets = attribute(root, cron_configs, project_roots, custom_routing,
+                                       (node for node in nodes if nodes[node] == "entrypoint"),
+                                       complete=not (focus or truncated))
+        edges.update(targets)
     rank = {"high": 2, "medium": 1, "low": 0}
     findings.sort(key=lambda item: (-rank[item["impact"]] - rank[item["confidence"]],
                                     rank[item["effort"]], item["path"], item["line"], item["rule"]))
@@ -591,6 +614,8 @@ def scan(root, base=None, *, focus=False, brief=None):
         reasons = wider_review(changes)
         if reasons:
             report["review_reasons"] = reasons
+    if cron_jobs is not None:
+        report["cron_jobs"] = cron_jobs
     return report if build_graph else brief_scan(report, brief)
 
 

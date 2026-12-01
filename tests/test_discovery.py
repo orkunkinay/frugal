@@ -110,5 +110,19 @@ class DiscoveryTests(unittest.TestCase):
             self.assertEqual(report["files"], 0)
             self.assertEqual(report["findings"], [])
 
+    def test_focused_cron_scan_keeps_incomplete_route_attribution_unknown(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            route = root / "app/api/refresh/route.ts"
+            route.parent.mkdir(parents=True)
+            route.write_text("export function GET() {}")
+            config = root / "vercel.json"
+            config.write_text('{"crons":[{"path":"/api/refresh","schedule":"0 * * * *"}]}')
+            with patch("engine.discovery.changed_paths", return_value={"app/api/refresh/route.ts", "vercel.json"}):
+                focused = scan(root, "HEAD", focus=True)
+            full = scan(root)
+        self.assertEqual(focused["cron_jobs"][0]["unresolved"], 1)
+        self.assertEqual(full["cron_jobs"][0]["linked"], 1)
+
 if __name__ == "__main__":
     unittest.main()

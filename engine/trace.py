@@ -37,6 +37,7 @@ def trace(report, entrypoint, *, max_depth=8, max_files=80):
     imports = defaultdict(set)
     meters = defaultdict(set)
     hosts = set()
+    schedules = []
     for edge in graph["edges"]:
         source, target, relation = edge["source"], edge["target"], edge["relationship"]
         if relation == "imports":
@@ -45,6 +46,8 @@ def trace(report, entrypoint, *, max_depth=8, max_files=80):
             meters[source.removeprefix("service:")].add(target.rsplit("/", 1)[-1])
         elif relation == "possible-host" and source == start:
             hosts.add(target.removeprefix("service:"))
+        elif relation == "possible-target" and target == start and source.startswith("schedule:"):
+            schedules.append(source.removeprefix("schedule:"))
 
     paths, limited = bounded_paths(imports, (entrypoint,), max_depth, max_files)
     limited = limited or report["truncated"] or report["scope"] != "repository"
@@ -70,9 +73,12 @@ def trace(report, entrypoint, *, max_depth=8, max_files=80):
             continue
         fields = {key: item[key] for key in ("rule", "line", "confidence", "impact", "evidence")}
         findings.append(dict(fields, via=paths[item["path"]]))
-    return dict(version=1, scope="static-imports", entrypoint=entrypoint, files=len(paths),
-                truncated=limited, skipped=report["skipped"], services=services,
-                findings=findings, omitted_findings=omitted_findings)
+    result = dict(version=1, scope="static-imports", entrypoint=entrypoint, files=len(paths),
+                  truncated=limited, skipped=report["skipped"], services=services,
+                  findings=findings, omitted_findings=omitted_findings)
+    if schedules:
+        result["scheduled_by"] = sorted(schedules)
+    return result
 
 
 def impact(report, *, max_depth=8, max_files=160):

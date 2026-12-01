@@ -12,6 +12,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 SUITES = {
+    "static-cron-attribution": ("rsi/cron-attribution-protocol-v1.json", "benchmarks/rsi_cron_attribution.py"),
     "measured-output-match": ("rsi/measured-outputs-protocol-v1.json", "benchmarks/rsi_measured_outputs.py"),
     "batch-budget-state": ("rsi/batch-budget-state-protocol-v1.json", "benchmarks/rsi_batch_budget_state.py"),
     "batched-admissions": ("rsi/batch-admission-protocol-v1.json", "benchmarks/rsi_batch_admission.py"),
@@ -182,6 +183,13 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs):
                          and number(row["observed_invocations"]) == reference[key]["archive_invocations"]
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
+                         for key, row in rows.items())
+        elif suite == "static-cron-attribution":
+            passed = all(row["linked"] == contract["links"].get(key, [])
+                         and row["jobs"] == contract["jobs"].get(key)
+                         and row["traces"] == {target: [config] for config, target in row["linked"]}
+                         and row["leaked"] is False
+                         and all(row[field] == reference[key][field] for field in ("reads", "brief_digest"))
                          for key, row in rows.items())
         elif suite == "measured-output-match":
             passed = all(row["code"] == contract["codes"][key] and row["leaked"] is False
