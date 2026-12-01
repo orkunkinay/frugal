@@ -112,6 +112,10 @@ The scanner now considers repeated calls in Python comprehensions and generators
 
 Filtering lessons by outcome surfaced both failed forecasts and the rejected SQLite probe within the existing result caps. A deployment query with no failure returned an empty list, and the default output stayed byte-for-byte identical. [Evidence](../rsi/evidence/memory-outcomes.json)
 
+## Stale meter observations
+
+When a meter went missing at the latest complete snapshot, Frugal retained its last valid reading and age for investigation. A real historical zero stayed visible. Provisional values, changing units, and decreasing cumulative counters did not become usable readings. All seven cases kept their previous forecast and budget results. [Evidence](../rsi/evidence/stale-meter-observation.json)
+
 ## Resume
 
 ```sh
@@ -144,6 +148,7 @@ python3 benchmarks/rsi_sqlite_replay.py --anchor 7037d61
 python3 benchmarks/rsi_sqlite_hints.py --anchor 47d2b3f
 python3 benchmarks/rsi_python_iteration.py --anchor 38212e1
 python3 benchmarks/rsi_memory_outcomes.py --anchor c754630
+python3 benchmarks/rsi_stale_meter.py --anchor 34313e0
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -156,6 +161,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Check how forecast reports can explain a missing current meter without substituting old usage for live consumption.
+1. Test whether the saved decision log detects missing or modified evidence with a cheap local pass.
 2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
 3. Revisit a persistent repository index only when measured repeated audits justify its cost.
