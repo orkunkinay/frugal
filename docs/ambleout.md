@@ -14,6 +14,9 @@ Frugal independently queried **Vercel production Observability from 2026-11-24 0
 | `/category/[slug]` | 198,376 | 4,590,624,178 |
 | `/area/[slug]` | 126,800 | 4,783,024,611 |
 | **Three listing routes** | **563,882 (96.1%)** | **18,307,315,571 (93.6%)** |
+| **Outside the three listed routes** | **23,077** | **1,250,771,160** |
+
+Frugal rechecked this split offline by pairing the documented route rows with the archived independent totals for the same UTC window. The remaining 1.251 GB is observed outbound function data that the three rows do not explain. The grouped rows come from the published case table and the ungrouped summary comes from the saved CLI data. This establishes the arithmetic and date scope. It supplies no invoice attribution and no after-change production reading. [Structured route rows](../benchmarks/fixtures/ambleout/vercel-routes.json) · [Reconciliation evidence](../rsi/evidence/ambleout-archived-routes.json)
 
 Vercel labeled 584,102 requests `MISS`, about 95.4% of total CDN requests. The earlier analysis recorded GPTBot, GoogleOther, and ClaudeBot as dominant named crawler traffic. The independent query above verifies route concentration and cache misses. Crawler classification comes from the earlier analysis in the application checkout (`docs/cost/ROOT_CAUSE.md`).
 
