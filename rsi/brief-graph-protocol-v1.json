@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "suites": {
+    "brief-graph-effort": {
+      "scenarios": ["typescript-tree", "focused-patch", "python-tree", "docs-only", "unreadable-source"],
+      "quality": "Preserve the complete serialized brief and JSON graph outputs. Eliminate import graph resolution in brief mode and avoid extra source reads. Preserve normal full-scan resolver calls and source reads."
+    }
+  }
+}
