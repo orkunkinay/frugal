@@ -17,6 +17,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "paired-sensitivity-interactions": ("rsi/paired-sensitivity-protocol-v1.json",
+                                        "benchmarks/rsi_paired_sensitivity.py"),
     "batch-in-flight-counts": ("rsi/batch-in-flight-protocol-v1.json", "benchmarks/rsi_in_flight_counts.py"),
     "batch-budget-settlement": ("rsi/batch-settlement-protocol-v1.json", "benchmarks/rsi_batch_settlement.py"),
     "traffic-mix-decomposition": ("rsi/traffic-mix-protocol-v1.json", "benchmarks/rsi_traffic_mix.py"),
@@ -292,6 +294,14 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
             passed = all(row["queries"] == contract["queries"][key]
                          and {field: value for field, value in row.items() if field != "queries"}
                          == {field: value for field, value in reference[key].items() if field != "queries"}
+                         for key, row in rows.items())
+        elif suite == "paired-sensitivity-interactions":
+            passed = all(row["interaction"] == contract["expected"][key]
+                         and row["digest"] == (None if "error" in (row["interaction"] or {}) else
+                                               reference[key]["digest"])
+                         and number(row["quotes"]) <= number(reference[key]["quotes"]) + (
+                             0 if key in contract["no_extra_quotes"] else
+                             4 * (row["interaction"] or {}).get("pairs", 0))
                          for key, row in rows.items())
         elif suite == "shared-static-route-traces":
             passed = all([row["source_reads"], row["edge_walks"]] == contract["effort"][key]

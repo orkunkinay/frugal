@@ -91,6 +91,40 @@ def billing_signature(billable):
     return result
 
 
+def sensitivity_pairs(raw, variables):
+    if not isinstance(raw, list) or len(raw) > 8:
+        raise ValueError("choose at most eight sensitivity interaction pairs")
+    pairs = {}
+    for pair in raw:
+        if (not isinstance(pair, list) or len(pair) != 2
+                or any(not isinstance(name, str) or name not in variables
+                       or variables[name].get("sensitivity") is None for name in pair)
+                or pair[0] == pair[1]):
+            raise ValueError("each sensitivity interaction needs two distinct bracketed variables")
+        ordered = tuple(sorted(pair))
+        if ordered in pairs:
+            raise ValueError("duplicate sensitivity interaction pair")
+        pairs[ordered] = tuple(tuple(map(number, variables[name]["sensitivity"])) for name in ordered)
+    return pairs
+
+
+def mixed_difference(corners):
+    low_low, low_high, high_low, high_high = corners
+    return None if None in corners else high_high - high_low - low_high + low_low
+
+
+def paired_effects(pairs, values, evaluate, reference_quote, *, price):
+    effects = []
+    for (left, right), (span_left, span_right) in pairs.items():
+        corners = [evaluate(values | {left: a, right: b}, reference_quote, price=price)[0]
+                   for a in span_left for b in span_right]
+        usage = {key: mixed_difference([corner["usage"][key]["value"] for corner in corners])
+                 for key in corners[0]["usage"]}
+        costs = [corner["pricing"].get("modeled_total") for corner in corners]
+        effects.append(dict(variables=[left, right], usage_interaction=usage, cost_interaction=mixed_difference(costs)))
+    return effects
+
+
 def _simulate(document, profiles, as_of, sensitivity, billing_background, *, selected=None):
     variables = document.get("variables", {})
     if len(variables) > 100 or len(document["terms"]) > 200 or len(document.get("scenarios", {})) > 20:
@@ -204,4 +238,9 @@ def _simulate(document, profiles, as_of, sensitivity, billing_background, *, sel
                                        -abs(item["cost_delta"] or ZERO), item["variable"]))
     reported_variables = {name: {key: item[key] for key in ("value", "evidence", "source", "sensitivity")
                                  if key in item} for name, item in variables.items()}
-    return dict(version=1, scenarios=output, variables=reported_variables, sensitivity=effects)
+    result = dict(version=1, scenarios=output, variables=reported_variables, sensitivity=effects)
+    if sensitivity and "interaction_pairs" in document:
+        pairs = sensitivity_pairs(document["interaction_pairs"], variables)
+        price = profiles is not None and expected["coverage"] == "complete" and not expected["pricing"].get("stale")
+        result["interactions"] = paired_effects(pairs, values, evaluate, shared_quote, price=price)
+    return result
