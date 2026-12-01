@@ -52,6 +52,8 @@ For an additive counter, set `"aggregation": "sum"` on its required meter and `"
 
 ## Trace a particular route
 
+A full inventory can connect legacy Vercel `crons` in `vercel.json` to direct Next.js route handlers or API files in the same deployment root. The report counts configured, linked and unresolved declarations. A linked trace lists the file under `scheduled_by`. Confirm deployed routing and the HTTP handler, especially if the project changes routing, uses dynamic paths or has an incomplete scan. Frugal does not count how often a configured cron ran. Vercel's newer Schedules beta uses a separate configuration. [Vercel cron configuration](https://vercel.com/docs/project-configuration/vercel-json#crons) · [Next.js route handlers](https://nextjs.org/docs/app/getting-started/route-handlers) · [Vercel Schedules](https://vercel.com/docs/schedules)
+
 `python3 scripts/frugal.py trace <repo> <relative-route-file>` follows import paths known to the scanner and reports one evidence chain per possible service, plus ranked findings. Paths cover supported JavaScript imports and aliases and explicit Python relative imports. Use `--max-depth` and `--max-files` to bound the trace. Verify the actual request path, provider account, and metered usage before attributing spend.
 
 Use `python3 scripts/frugal.py impact <repo> --base <ref>` to find entrypoints that import changed files directly or indirectly. Use `via` to inspect a route-to-change chain. Check `unmapped_sources`, `review_reasons`, and omitted or truncated entries before narrowing the test scope. Deleted paths and unresolved imports can hide affected entrypoints.

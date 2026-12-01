@@ -252,6 +252,10 @@ A subsequent 32-item group used one budget-row read and one write, down from 32 
 
 Both cache candidates passed the 35-read gate with 32 origin reads. The measured output check accepted the fresh responses and rejected the stale ones. It also rejected missing evidence, including when a separately approved numeric exception applied. The local replay supplies evidence for the responses it checked. [Evidence](../rsi/evidence/measured-output-match.json)
 
+## Trace legacy scheduled work to source
+
+The static scan linked six configured Vercel cron declarations in the unambiguous Next.js fixtures. Dynamic, ambiguous, private-query and customized routing cases stayed unresolved without copying the configured URL. All 13 fixtures kept their original brief reports and source read counts. The old compact-report experiment still reproduces at its recorded commit. Its full-report fixture now includes the intended cron counts. [Evidence](../rsi/evidence/static-cron-attribution.json)
+
 ## Resume
 
 ```sh
@@ -323,6 +327,7 @@ python3 benchmarks/rsi_policy_clock.py --anchor 1a4a54a
 python3 benchmarks/rsi_batch_admission.py --anchor d2fa053
 python3 benchmarks/rsi_batch_budget_state.py --anchor a2aec3e
 python3 benchmarks/rsi_measured_outputs.py --anchor 9ca84d3
+python3 benchmarks/rsi_cron_attribution.py --anchor e545499
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -335,6 +340,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Connect static scheduled work to its source handler without exposing route parameters or guessing through rewrites.
+1. Test the separate Vercel Schedules beta declaration shapes and require evidence for private function targets.
 2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
 3. Revisit a persistent repository index only when measured repeated audits justify its cost.
