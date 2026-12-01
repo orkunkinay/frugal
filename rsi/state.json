@@ -959,6 +959,7 @@
       "suite": "batch-budget-state"
     },
     "reuse-paired-evaluation-points": {
+      "baseline_commit": "d3bf69a6db82063a1765799779946706e3550d5d",
       "estimate": {
         "confidence": ".87",
         "effort_usd": 1,
@@ -972,9 +973,13 @@
         "seconds": 21,
         "tokens": 2650
       },
+      "evidence": "rsi/evidence/reuse-paired-evaluation-points.json",
+      "evidence_sha256": "b7db36282f3147b0b2440c027c2961dedeb0287097d7037c3a0c904b3d278982",
+      "experiment_elapsed_ms": "29",
       "hypothesis": "Reuse expected and one-factor reports when a pair corner repeats the exact workload assumptions. Count deterministic equation evaluations and quote calls. Keep selection and unknown outcomes unchanged.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "8342c7f9546efc81b52e0d9f561ee5d40414b0fa",
+      "status": "accepted",
+      "suite": "reuse-paired-evaluation-points"
     },
     "reuse-sensitivity-baseline-price": {
       "baseline_commit": "35d7a93a46b0cbac089ae0d8a28872b1799a4357",
@@ -1200,6 +1205,24 @@
       "protocol_anchor": "ad7dfe15e9dcae779a0e62fa85dfa57894a5e77e",
       "status": "accepted",
       "suite": "supabase-egress-split"
+    },
+    "timed-cache-replay": {
+      "estimate": {
+        "confidence": ".88",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".91",
+        "impact_usd": 67,
+        "implementation_usd": 10,
+        "information_usd": 11,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 26,
+        "tokens": 3300
+      },
+      "hypothesis": "Replay object-count cache capacity with a non-sliding expiry on timestamped requests. Quantify extra origin work during gaps and distinguish expiry from explicit invalidations without changing existing ordered reports.",
+      "status": "queued",
+      "suite": null
     },
     "trace-batch-evidence-index": {
       "baseline_commit": "cd14f24e476d1e4d86dc5fc9f122f2ef3e05ec77",

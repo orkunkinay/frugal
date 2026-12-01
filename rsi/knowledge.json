@@ -401,9 +401,9 @@
       ]
     },
     "paired-workload-assumptions": {
-      "conditions": "Choose two explicit, credible sensitivity ranges and evaluate their four combinations at the same pricing date. A numeric interaction applies to the selected ranges and available cost coverage.",
-      "evidence": "rsi/evidence/paired-sensitivity-interactions.json",
-      "lesson": "In local fixtures independent changes missed a four-dollar joint increase when crossing either an allowance or a pricing tier. Constant billing made eight unbilled pairs reuse one quote.",
+      "conditions": "Choose two explicit, credible sensitivity ranges and evaluate their four combinations at the same pricing date. A numeric interaction applies to the selected ranges and available cost coverage. Evaluation reuse applies when the complete assumption point and decimal representations agree.",
+      "evidence": "rsi/evidence/reuse-paired-evaluation-points.json",
+      "lesson": "In local fixtures independent changes missed a four-dollar joint increase when crossing either an allowance or a pricing tier. Constant billing made eight unbilled pairs reuse one quote. Repeated points in the eight-pair workload used 18 equation evaluations instead of 51 and 18 quotes instead of 34.",
       "status": "validated",
       "tags": [
         "pricing",
