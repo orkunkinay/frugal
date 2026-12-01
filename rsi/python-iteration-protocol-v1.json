@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "suites": {
+    "python-iteration-fanout": {
+      "scenarios": ["ordinary-for", "ordinary-while", "list-comprehension", "dict-filter", "generator", "first-iterator", "nested-iterator", "later-comprehension-iterator", "loop-else", "function-boundary"],
+      "quality": "Find the frozen repeated billable call locations exactly. The labels must also match counted execution of the safe synthetic snippets. Preserve the existing infinite-loop signal and avoid reporting one-time iterator setup and loop else blocks as repeated work."
+    }
+  }
+}
