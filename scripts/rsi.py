@@ -3,7 +3,7 @@
 
 import argparse
 from contextlib import closing
-from decimal import Decimal
+from decimal import Decimal, localcontext
 import hashlib
 from io import BytesIO
 from itertools import combinations
@@ -22,6 +22,7 @@ sys.path.insert(0, str(ROOT))
 from engine.data import MAX_INPUT, ONE, ZERO, as_json, currency_code, decode_json, identifier, load, number, versioned
 
 LESSON_STATUSES = ("conditional", "hypothesis", "rejected", "validated")
+HYPOTHESIS_STATUSES = ("accepted", "rejected", "inconclusive", "queued")
 
 
 def load_state(path):
@@ -31,9 +32,24 @@ def load_state(path):
         raise ValueError("state supports up to 64 current hypotheses")
     for key, entry in hypotheses.items():
         identifier(key)
-        if entry["status"] not in {"queued", "accepted", "rejected", "inconclusive"}:
+        if entry["status"] not in HYPOTHESIS_STATUSES:
             raise ValueError("invalid hypothesis status")
     return state
+
+
+def summary(state):
+    counts = dict.fromkeys(HYPOTHESIS_STATUSES, 0)
+    duration = []
+    for entry in state["hypotheses"].values():
+        status = entry["status"]
+        counts[status] += 1
+        if status != "queued" and entry.get("experiment_elapsed_ms") is not None:
+            duration.append(number(entry["experiment_elapsed_ms"]))
+    with localcontext() as context:
+        context.prec = 64
+        known_elapsed = sum(duration, ZERO) if duration else None
+    return dict(version=1, counts=counts, recorded_elapsed_ms=known_elapsed, recorded_runs=len(duration),
+                missing_elapsed=sum(counts.values()) - counts["queued"] - len(duration))
 
 
 def plan(state, seconds, tokens, limit):
@@ -172,6 +188,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 SUITES = {
+    "progress-summary": ("rsi/progress-summary-protocol-v1.json", "benchmarks/rsi_progress_summary.py"),
     "deep-log-audit": ("rsi/deep-audit-protocol-v1.json", "benchmarks/rsi_deep_audit.py"),
     "supabase-egress-split": ("rsi/supabase-egress-protocol-v1.json", "benchmarks/rsi_supabase_egress.py"),
     "cloudflare-offline-import": ("rsi/cloudflare-import-protocol-v1.json", "benchmarks/rsi_cloudflare_import.py"),
@@ -350,6 +367,10 @@ def verdict(state, evidence, entry=None):
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
                          for key, row in rows.items())
+        elif suite == "progress-summary":
+            passed = (all(row["observed"] == reference[key]["expected"]
+                          and row["state_bytes"] == reference[key]["state_bytes"] for key, row in rows.items())
+                      and 10 * number(rows["historical"]["summary_bytes"]) <= number(reference["historical"]["state_bytes"]))
         elif suite == "deep-log-audit":
             passed = number(rows["full-log"]["verification"]["git_calls"]) > 0
             edited = {"changed-digest", "changed-metric", "unknown-suite"}
@@ -656,6 +677,7 @@ def main():
     schedule.add_argument("--seconds", type=int, default=30)
     schedule.add_argument("--tokens", type=int, default=4000)
     schedule.add_argument("--limit", type=int, default=3)
+    commands.add_parser("summary", help="summarize recorded outcomes and experiment durations")
     memory = commands.add_parser("retrieve")
     memory.add_argument("tags", nargs="+")
     memory.add_argument("--limit", type=int, default=3)
@@ -672,6 +694,8 @@ def main():
     try:
         if args.command == "plan":
             result = plan(load_state(args.state), args.seconds, args.tokens, args.limit)
+        elif args.command == "summary":
+            result = summary(load_state(args.state))
         elif args.command == "retrieve":
             result = retrieve(load(ROOT / "rsi/knowledge.json"), args.tags, args.limit, statuses=args.status)
         elif args.command == "record":
