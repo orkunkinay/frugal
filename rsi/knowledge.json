@@ -575,6 +575,18 @@
         "growth"
       ]
     },
+    "single-pricing-date": {
+      "conditions": "The date is the existing local daily pricing boundary. The fixture crosses midnight under a simulated clock. Billing portal reporting delays and production timestamps are outside this experiment.",
+      "evidence": "rsi/evidence/consistent-pricing-clock.json",
+      "lesson": "A rollover split freshness inside one simulation and hid two forecast budget crossing dates. A shared valuation date restored all seven stable-clock outputs.",
+      "status": "validated",
+      "tags": [
+        "pricing",
+        "forecasts",
+        "billing",
+        "budget"
+      ]
+    },
     "supabase-egress-inclusive-totals": {
       "conditions": "Split only matched totals and cached values in GB. The Usage dashboard includes cached egress in its combined total. Keep tariff and invoice coverage separate.",
       "evidence": "rsi/evidence/supabase-egress-split.json",

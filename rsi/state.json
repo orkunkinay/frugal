@@ -299,6 +299,7 @@
       "suite": "regime-confirmation"
     },
     "consistent-price-clock": {
+      "baseline_commit": "1281c0045bf999c7b2d564e1104fa3c4839dd66a",
       "estimate": {
         "confidence": ".88",
         "effort_usd": 1,
@@ -312,9 +313,13 @@
         "seconds": 19,
         "tokens": 2200
       },
+      "evidence": "rsi/evidence/consistent-pricing-clock.json",
+      "evidence_sha256": "69490a6838bebe1611a751403efad434b59117856e4e512e41380f368b7ae9f3",
+      "experiment_elapsed_ms": "15",
       "hypothesis": "Resolve one pricing date per analysis so a local midnight transition cannot give different freshness decisions for the same price snapshot.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "69a7055302c68245f4baeae644e60fc74baa3ea5",
+      "status": "accepted",
+      "suite": "consistent-pricing-clock"
     },
     "context-handoff": {
       "estimate": {
@@ -652,6 +657,24 @@
       "protocol_anchor": "c8951ef558571f032dbf4a1fff53251c66f2488f",
       "status": "accepted",
       "suite": "meter-coupling"
+    },
+    "meter-only-projected-policy": {
+      "estimate": {
+        "confidence": ".9",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".88",
+        "impact_usd": 30,
+        "implementation_usd": 5,
+        "information_usd": 9,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 25,
+        "tokens": 3000
+      },
+      "hypothesis": "Evaluate projected usage-only policies without loading or applying tariffs. Check that cost-dependent policies still price every applicable sample and that malformed meter references still fail.",
+      "status": "queued",
+      "suite": null
     },
     "paced-workload-retry-hint": {
       "baseline_commit": "5ff41fbbcf0eaf2b4efddb2fda3d2910614e46bd",
