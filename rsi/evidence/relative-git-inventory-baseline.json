@@ -1,0 +1,130 @@
+{
+  "candidate_base": "10748ea4844626214693e9ddefc839777ada1884",
+  "candidate_dirty": false,
+  "elapsed_ms": 1825,
+  "passed": null,
+  "protocol_anchor": "10748ea4844626214693e9ddefc839777ada1884",
+  "protocol_digest": "8f0d15e13a987863d5644cd93414cae6e253128946b393e9cd59c82b3c831d8c",
+  "rows": {
+    "invalid-ref": {
+      "expected": null,
+      "median_us": 6876.4,
+      "paths": null,
+      "processes": 1,
+      "samples_us": [
+        6171.1,
+        6962.6,
+        6324.5,
+        7573.6,
+        6876.4
+      ]
+    },
+    "nested": {
+      "expected": [
+        "add.ts",
+        "change.ts",
+        "remove.ts",
+        "space tab\tline\n.ts"
+      ],
+      "median_us": 48898.1,
+      "paths": [
+        "add.ts",
+        "change.ts",
+        "remove.ts",
+        "space tab\tline\n.ts"
+      ],
+      "processes": 4,
+      "samples_us": [
+        81738.6,
+        48898.1,
+        57971.6,
+        33926.2,
+        45775.8
+      ]
+    },
+    "newline-in-root": {
+      "expected": [
+        "api/app/change.ts",
+        "app/add.ts",
+        "app/change.ts",
+        "app/remove.ts",
+        "app/space tab\tline\n.ts"
+      ],
+      "median_us": 17663.1,
+      "paths": null,
+      "processes": 2,
+      "samples_us": [
+        16876.2,
+        17663.1,
+        16564.5,
+        20430.0,
+        23713.4
+      ]
+    },
+    "non-git": {
+      "expected": null,
+      "median_us": 13114.7,
+      "paths": null,
+      "processes": 1,
+      "samples_us": [
+        6012.9,
+        13346.9,
+        13114.7,
+        6725.2,
+        13439.7
+      ]
+    },
+    "root": {
+      "expected": [
+        "api/app/change.ts",
+        "app/add.ts",
+        "app/change.ts",
+        "app/remove.ts",
+        "app/space tab\tline\n.ts"
+      ],
+      "median_us": 82728.9,
+      "paths": [
+        "api/app/change.ts",
+        "app/add.ts",
+        "app/change.ts",
+        "app/remove.ts",
+        "app/space tab\tline\n.ts"
+      ],
+      "processes": 4,
+      "samples_us": [
+        55439.9,
+        82728.9,
+        74465.0,
+        135426.8,
+        100269.6
+      ]
+    },
+    "unusual-names": {
+      "expected": [
+        "api/app/change.ts",
+        "app/add.ts",
+        "app/change.ts",
+        "app/remove.ts",
+        "app/space tab\tline\n.ts"
+      ],
+      "median_us": 76957.7,
+      "paths": [
+        "api/app/change.ts",
+        "app/add.ts",
+        "app/change.ts",
+        "app/remove.ts",
+        "app/space tab\tline\n.ts"
+      ],
+      "processes": 4,
+      "samples_us": [
+        118846.5,
+        76957.7,
+        90883.6,
+        40770.6,
+        45752.9
+      ]
+    }
+  },
+  "suite": "relative-git-inventory",
+  "version": 1
+}
