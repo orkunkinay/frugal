@@ -47,18 +47,28 @@ def _forecast(series, profiles, as_of):
         raise ValueError("forecast requires an ordered cycle, scope and measurement source")
     points = series["points"]
     if not points or len(points) > 366:
-        raise ValueError("forecast requires 1–366 fully reported snapshots")
+        raise ValueError("forecast requires 1–366 dated snapshots")
     history = defaultdict(list)
     previous = start
+    cutoff = start
+    provisional_count = 0
     for point in points:
         through = calendar_date(point["through"])
         if not previous < through <= end:
             raise ValueError("snapshot dates must increase within the cycle")
         previous = through
+        complete = point.get("complete", True)
+        if type(complete) is not bool:
+            raise ValueError("snapshot completeness must be a boolean")
+        if not complete:
+            provisional_count += 1
+            continue
+        cutoff = through
         for key, item in metrics(point["usage"]).items():
             if item["value"] is not None:
                 history[key].append((through, item["unit"], item["value"]))
-    cutoff = previous
+    if cutoff == start:
+        raise ValueError("forecast needs at least one complete snapshot")
     meter_results = {}
     projected = {label: {} for label in ("low", "expected", "high")}
     limits = metrics(series.get("limits", {}))
@@ -142,6 +152,9 @@ def _forecast(series, profiles, as_of):
                   cycle=dict(start=start, end=end, complete_through=cutoff,
                              unreported_days=max(0, (calendar_date(as_of) - cutoff).days) if as_of else None),
                   meters=meter_results, projected=projected, pricing=bills, budget=budget)
+    if provisional_count:
+        result["cycle"]["provisional_points"] = provisional_count
+        result["cycle"]["latest_report_through"] = previous
     if "events" in series:
         usage, windows = project_events(series["events"], meter_results, projected["expected"], cutoff, end)
         price = None
