@@ -138,6 +138,24 @@
       "status": "accepted",
       "suite": "evidence-log-audit"
     },
+    "batch-budget-settlement": {
+      "estimate": {
+        "confidence": ".87",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".84",
+        "impact_usd": 52,
+        "implementation_usd": 10,
+        "information_usd": 14,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 28,
+        "tokens": 3500
+      },
+      "hypothesis": "Let workers settle a bounded group of completed reservations in one transaction. Preserve idempotent settlement, refund arithmetic, overshoot freezes, cross-cycle isolation and concurrent ledger safety.",
+      "status": "queued",
+      "suite": null
+    },
     "batched-admission-reservations": {
       "baseline_commit": "cd63006845f45754017f72850b99f0006b3c6eba",
       "estimate": {
@@ -1253,6 +1271,7 @@
       "suite": "batch-trace-guidance"
     },
     "traffic-mix-standardization": {
+      "baseline_commit": "5a09fd033ac1f5c8b276060c0e034537a3ba74eb",
       "estimate": {
         "confidence": ".73",
         "effort_usd": 1,
@@ -1266,9 +1285,13 @@
         "seconds": 27,
         "tokens": 3500
       },
+      "evidence": "rsi/evidence/traffic-mix-decomposition.json",
+      "evidence_sha256": "97d48d97fcbcf5e1c6fca7eb10017ec6f0f308ad53c9afb390d0cf5b9290f435",
+      "experiment_elapsed_ms": "14",
       "hypothesis": "Decompose a measured per-request change into workload composition and within-class resource intensity. Require exhaustively matched workload classes and expose incomplete comparability instead of inferring savings.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "b63c597afc8319d279cac2f8187e8c90eda06d43",
+      "status": "accepted",
+      "suite": "traffic-mix-decomposition"
     },
     "validated-weekday-forecast": {
       "baseline_commit": "1f03baacb6b8f06cc61b4cb2e307cfb7f42d6797",

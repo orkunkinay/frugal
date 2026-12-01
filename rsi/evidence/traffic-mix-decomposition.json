@@ -1,0 +1,112 @@
+{
+  "candidate_base": "49c2c169f1fc878ec9d925e6732cc978ca2f3d80",
+  "candidate_dirty": false,
+  "elapsed_ms": 14,
+  "passed": true,
+  "protocol_anchor": "b63c597afc8319d279cac2f8187e8c90eda06d43",
+  "protocol_digest": "b03988a221dba5e096af79751e86b37e7591b57e526f8c88e29173f051af1529",
+  "rows": {
+    "different-classification": {
+      "blockers": [
+        "different-classification"
+      ],
+      "crude": "4800"
+    },
+    "fractional": {
+      "components": [
+        "4000/63",
+        "-250/27",
+        "13750/189"
+      ],
+      "crude": "4000/63"
+    },
+    "inactive": {
+      "components": [
+        "4800",
+        "4800",
+        "0"
+      ],
+      "crude": "4800"
+    },
+    "interaction": {
+      "components": [
+        "3000",
+        "4500",
+        "-1500"
+      ],
+      "crude": "3000"
+    },
+    "missing": {
+      "blockers": [
+        "candidate-missing-class-usage"
+      ],
+      "crude": "4800"
+    },
+    "new-class": {
+      "blockers": [
+        "different-active-classes"
+      ],
+      "crude": "94400/11"
+    },
+    "overlap": {
+      "blockers": [
+        "overlapping-windows"
+      ],
+      "crude": "4800"
+    },
+    "partial": {
+      "blockers": [
+        "candidate-partial-coverage"
+      ],
+      "crude": "4800"
+    },
+    "pure-intensity": {
+      "components": [
+        "-1800",
+        "0",
+        "-1800"
+      ],
+      "crude": "-1800"
+    },
+    "pure-mix": {
+      "components": [
+        "4800",
+        "4800",
+        "0"
+      ],
+      "crude": "4800"
+    },
+    "simpson": {
+      "components": [
+        "3800",
+        "4800",
+        "-1000"
+      ],
+      "crude": "3800"
+    },
+    "too-many": {
+      "crude": "-2600",
+      "error": "workload breakdown requires 1\u201364 named classes"
+    },
+    "unreconciled": {
+      "blockers": [
+        "candidate-totals-do-not-reconcile"
+      ],
+      "crude": "4810"
+    },
+    "zero-project": {
+      "blockers": [
+        "baseline-no-requests"
+      ],
+      "crude": null
+    },
+    "zero-request-usage": {
+      "blockers": [
+        "baseline-usage-without-requests"
+      ],
+      "crude": "4750"
+    }
+  },
+  "suite": "traffic-mix-decomposition",
+  "version": 1
+}

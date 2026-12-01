@@ -372,6 +372,18 @@
         "architecture"
       ]
     },
+    "observed-workload-mix": {
+      "conditions": "Use independently reconciled totals and complete, disjoint classes defined by incoming demand. Keep class definitions and units identical. Hidden variation and observation bias may still explain within-class changes.",
+      "evidence": "rsi/evidence/traffic-mix-decomposition.json",
+      "lesson": "In a frozen example, both classes used less per request and the project rate still rose by 3,800 bytes per thousand requests. The higher-share heavy workload added 4,800 and the within-class change removed 1,000.",
+      "status": "validated",
+      "tags": [
+        "traffic",
+        "measurement",
+        "growth",
+        "architecture"
+      ]
+    },
     "origin-reuse": {
       "conditions": "Validate regeneration cost, filters, search indexing, and Supabase transfer separately. Production savings remain unmeasured.",
       "evidence": "docs/ambleout.md",
