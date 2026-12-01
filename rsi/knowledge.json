@@ -451,6 +451,18 @@
         "growth"
       ]
     },
+    "supabase-egress-inclusive-totals": {
+      "conditions": "Split only matched totals and cached values in GB. The Usage dashboard includes cached egress in its combined total. Keep tariff and invoice coverage separate.",
+      "evidence": "rsi/evidence/supabase-egress-split.json",
+      "lesson": "The offline derivation split 1,100 GB into 300 GB uncached and 800 GB cached, and withheld the uncached estimate when scope, time, or completeness did not align.",
+      "status": "validated",
+      "tags": [
+        "billing",
+        "database",
+        "supabase",
+        "measurement"
+      ]
+    },
     "trace-relative-python-modules": {
       "conditions": "The scanner resolves explicit relative references when the corresponding source is already in the inventory. Absolute package roots and dynamic imports remain uncertain.",
       "evidence": "rsi/evidence/python-relative-imports.json",

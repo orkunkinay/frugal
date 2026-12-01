@@ -228,6 +228,24 @@
       "status": "accepted",
       "suite": "context"
     },
+    "deep-evidence-log-audit": {
+      "estimate": {
+        "confidence": ".92",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".89",
+        "impact_usd": 23,
+        "implementation_usd": 4,
+        "information_usd": 8,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 13,
+        "tokens": 1650
+      },
+      "hypothesis": "Optionally re-apply frozen acceptance checks to every recorded decision, catching changes to an artifact and its recorded checksum while retaining the cheap default recovery check.",
+      "status": "queued",
+      "suite": null
+    },
     "directional-coverage-scan": {
       "baseline_commit": "e5f3a37bc51803ddea0ceca8a6f5c4e2db34a750",
       "estimate": {
@@ -859,6 +877,7 @@
       "suite": "stale-meter-observation"
     },
     "supabase-egress-scope-derivation": {
+      "baseline_commit": "fe390749a062d079d8d3cad875e46b51e322dc68",
       "estimate": {
         "confidence": ".8",
         "effort_usd": 1,
@@ -872,9 +891,13 @@
         "seconds": 22,
         "tokens": 2350
       },
+      "evidence": "rsi/evidence/supabase-egress-split.json",
+      "evidence_sha256": "c4b077ffb18223b1b1d0d09479b8686dc0be8d8ca8f01a9ab40bf8c983c0dbfb",
+      "experiment_elapsed_ms": "25",
       "hypothesis": "Derive uncached Supabase usage from same-scope reviewed dashboard totals and isolate billing evidence to prevent double counting cached traffic.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "ad7dfe15e9dcae779a0e62fa85dfa57894a5e77e",
+      "status": "accepted",
+      "suite": "supabase-egress-split"
     },
     "unpriced-paths-skip-catalog": {
       "baseline_commit": "ca89e1fadea4bb0a595a8a14bcc3d15e75a68b88",

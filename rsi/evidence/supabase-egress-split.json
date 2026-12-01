@@ -1,0 +1,120 @@
+{
+  "candidate_base": "603567a316283d90bdfb2c561cde360d38496d48",
+  "candidate_dirty": false,
+  "elapsed_ms": 25,
+  "passed": true,
+  "protocol_anchor": "ad7dfe15e9dcae779a0e62fa85dfa57894a5e77e",
+  "protocol_digest": "ceef9e13f87f1c5ada500f39d41c688ed3b6fcd6c75d4ea7f7829901acb359ed",
+  "rows": {
+    "billing-unknown": {
+      "expected": {
+        "cached": null,
+        "status": "unavailable",
+        "uncached": null
+      },
+      "observed": {
+        "cached": null,
+        "status": "unavailable",
+        "uncached": null
+      }
+    },
+    "duplicate-total": {
+      "expected": {
+        "cached": "800",
+        "status": "incomplete",
+        "uncached": null
+      },
+      "observed": {
+        "cached": "800",
+        "status": "incomplete",
+        "uncached": null
+      }
+    },
+    "inconsistent-total": {
+      "expected": {
+        "cached": null,
+        "status": "inconsistent-total",
+        "uncached": null
+      },
+      "observed": {
+        "cached": null,
+        "status": "inconsistent-total",
+        "uncached": null
+      }
+    },
+    "missing-cache": {
+      "expected": {
+        "cached": null,
+        "status": "incomplete",
+        "uncached": null
+      },
+      "observed": {
+        "cached": null,
+        "status": "incomplete",
+        "uncached": null
+      }
+    },
+    "mixed-projects": {
+      "expected": {
+        "cached": null,
+        "status": "incomplete",
+        "uncached": null
+      },
+      "observed": {
+        "cached": null,
+        "status": "incomplete",
+        "uncached": null
+      }
+    },
+    "mixed-windows": {
+      "expected": {
+        "cached": null,
+        "status": "incomplete",
+        "uncached": null
+      },
+      "observed": {
+        "cached": null,
+        "status": "incomplete",
+        "uncached": null
+      }
+    },
+    "real-zero": {
+      "expected": {
+        "cached": "0",
+        "status": "split",
+        "uncached": "0"
+      },
+      "observed": {
+        "cached": "0",
+        "status": "split",
+        "uncached": "0"
+      }
+    },
+    "same-scope": {
+      "expected": {
+        "cached": "800",
+        "status": "split",
+        "uncached": "300"
+      },
+      "observed": {
+        "cached": "800",
+        "status": "split",
+        "uncached": "300"
+      }
+    },
+    "split-source": {
+      "expected": {
+        "cached": "150.25",
+        "status": "split",
+        "uncached": "300.00"
+      },
+      "observed": {
+        "cached": "150.25",
+        "status": "split",
+        "uncached": "300.00"
+      }
+    }
+  },
+  "suite": "supabase-egress-split",
+  "version": 1
+}
