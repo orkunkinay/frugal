@@ -1,0 +1,48 @@
+{
+  "candidate_base": "c8951ef558571f032dbf4a1fff53251c66f2488f",
+  "candidate_dirty": false,
+  "elapsed_ms": 14,
+  "passed": false,
+  "protocol_anchor": "c8951ef558571f032dbf4a1fff53251c66f2488f",
+  "protocol_digest": "97358214959408f149ac46aa27a9956859e0ed15c85842579f684474e6525bbf",
+  "rows": {
+    "one-day-spike": {
+      "baseline_error": "2400",
+      "candidate_error": "2400",
+      "origins": 16,
+      "passes": true
+    },
+    "stable": {
+      "baseline_error": "0",
+      "candidate_error": "0",
+      "origins": 16,
+      "passes": true
+    },
+    "sustained-down": {
+      "baseline_error": "3000",
+      "candidate_error": "2400",
+      "origins": 16,
+      "passes": true
+    },
+    "sustained-up": {
+      "baseline_error": "3000",
+      "candidate_error": "2400",
+      "origins": 16,
+      "passes": true
+    },
+    "three-day-spike": {
+      "baseline_error": "7200",
+      "candidate_error": "9600",
+      "origins": 16,
+      "passes": false
+    },
+    "weekly": {
+      "baseline_error": "1800",
+      "candidate_error": "1800",
+      "origins": 16,
+      "passes": true
+    }
+  },
+  "suite": "regime-confirmation",
+  "version": 1
+}

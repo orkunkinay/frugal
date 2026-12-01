@@ -1,0 +1,36 @@
+{
+  "candidate_base": "c8951ef558571f032dbf4a1fff53251c66f2488f",
+  "candidate_dirty": false,
+  "elapsed_ms": 8,
+  "passed": null,
+  "protocol_anchor": "c8951ef558571f032dbf4a1fff53251c66f2488f",
+  "protocol_digest": "97358214959408f149ac46aa27a9956859e0ed15c85842579f684474e6525bbf",
+  "rows": {
+    "cold": {
+      "baseline": "15.000",
+      "expected_delta": "5.40",
+      "expected_direction": "higher",
+      "origin_only": "same"
+    },
+    "expected": {
+      "baseline": "15.000",
+      "expected_delta": "1.20",
+      "expected_direction": "higher",
+      "origin_only": "lower"
+    },
+    "missing-cache": {
+      "baseline": "15.000",
+      "expected_delta": null,
+      "expected_direction": "unknown",
+      "origin_only": "lower"
+    },
+    "warm": {
+      "baseline": "15.000",
+      "expected_delta": "-4.20",
+      "expected_direction": "lower",
+      "origin_only": "lower"
+    }
+  },
+  "suite": "meter-coupling",
+  "version": 1
+}
