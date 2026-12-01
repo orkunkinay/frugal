@@ -1,0 +1,61 @@
+{
+  "candidate_base": "c812cf389fcd71c94af0a6ce49a5c02b1e8473d1",
+  "candidate_dirty": false,
+  "elapsed_ms": 14,
+  "passed": true,
+  "protocol_anchor": "093726619ea1d7a1f924204b9499f3f4c03380a6",
+  "protocol_digest": "207d59ea86d4bbf8f11935e17a3d39aba1b6fe97c84d376ed7b74b4e91a9bef9",
+  "rows": {
+    "beta-trace": {
+      "bytes": 1011,
+      "contains_manual": false,
+      "digest": "79dd3db42143cd685acf40ebb89604e9640239070cb6e853d3e5252b78560c3a",
+      "id": "vercel-schedule-types",
+      "status": "validated"
+    },
+    "broad-focused": {
+      "bytes": 960,
+      "contains_manual": false,
+      "digest": "bb03ced127fe07ed8d678574d164d3c44bcb6307e766412f62bc2082fc55de23",
+      "id": "trace-vercel-cron-declarations",
+      "status": "validated"
+    },
+    "broad-unfocused": {
+      "bytes": 790,
+      "contains_manual": true,
+      "digest": "e94b75220e8e3bfdcd9206c8dee16fe00cc4c6145c87d0f453fe036e1057e15e",
+      "id": "origin-reuse",
+      "status": "conditional"
+    },
+    "legacy-trace": {
+      "bytes": 960,
+      "contains_manual": false,
+      "digest": "bb03ced127fe07ed8d678574d164d3c44bcb6307e766412f62bc2082fc55de23",
+      "id": "trace-vercel-cron-declarations",
+      "status": "validated"
+    },
+    "manual-trace": {
+      "bytes": 790,
+      "contains_manual": true,
+      "digest": "e94b75220e8e3bfdcd9206c8dee16fe00cc4c6145c87d0f453fe036e1057e15e",
+      "id": "origin-reuse",
+      "status": "conditional"
+    },
+    "ordinary-diff": {
+      "bytes": 723,
+      "contains_manual": false,
+      "digest": "075070d5df00e4543d67e04ddd01922bb7697f3e8baa9957125ec21ca7b07948",
+      "id": "ambleout-source-rendering-evidence",
+      "status": "validated"
+    },
+    "rejected-trace": {
+      "bytes": 903,
+      "contains_manual": false,
+      "digest": "a7506992680cc4288b08be47573c814d2364bf78ef11a14f41f025b08e62bd90",
+      "id": "probe-before-every-admission",
+      "status": "rejected"
+    }
+  },
+  "suite": "specific-memory-priority",
+  "version": 1
+}

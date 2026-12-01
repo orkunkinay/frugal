@@ -1184,6 +1184,7 @@
       "suite": "bounded-planning"
     },
     "specific-schedule-memory-ranking": {
+      "baseline_commit": "0828f772ae1b73337f0cfc84f908cfd142e65ca0",
       "estimate": {
         "confidence": ".94",
         "effort_usd": 1,
@@ -1197,9 +1198,13 @@
         "seconds": 23,
         "tokens": 2600
       },
+      "evidence": "rsi/evidence/specific-memory-priority.json",
+      "evidence_sha256": "1200476785cb9c6ae37e77e3fc318d1b1946d726ba6110d4934ce2039551cee7",
+      "experiment_elapsed_ms": "14",
       "hypothesis": "A broad repository's unrelated signals can outrank schedule guidance. Give explicit topics and narrow scheduled route traces priority while preserving ordinary whole-repository rankings.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "093726619ea1d7a1f924204b9499f3f4c03380a6",
+      "status": "accepted",
+      "suite": "specific-memory-priority"
     },
     "sqlite-probe-wall-time": {
       "estimate": {
