@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "suites": {
+    "selected-policy-scenario": {
+      "scenarios": ["wide-policy", "named-policy", "single-policy", "unknown-usage", "full-estimate", "unpriced-policy", "unknown-scenario", "invalid-unselected", "aggregate-overflow", "invalid-price"],
+      "quotes": {
+        "wide-policy": 2,
+        "named-policy": 2,
+        "single-policy": 2,
+        "unknown-usage": 2,
+        "full-estimate": 21,
+        "unpriced-policy": 0,
+        "unknown-scenario": 0,
+        "invalid-unselected": 1,
+        "aggregate-overflow": 1,
+        "invalid-price": 1
+      },
+      "quality": "Retain serialized results and exit codes for selected scenarios, unpriced policies, full estimates, and malformed data. Validate arithmetic in all scenarios. Price just the policy's selected candidate and baseline."
+    }
+  }
+}
