@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "suites": {
+    "lazy-rsi-write-backends": {
+      "scenarios": ["help", "summary", "plan", "audit", "deep-audit", "blocked-summary", "blocked-plan", "record", "blocked-record", "unavailable-lock"],
+      "exit_codes": {"help": 0, "summary": 0, "plan": 0, "audit": 0, "deep-audit": 0, "blocked-summary": 0, "blocked-plan": 0, "record": 0, "blocked-record": 2, "unavailable-lock": 2},
+      "modules": {"record": ["sqlite3", "tempfile"], "unavailable-lock": ["sqlite3"]},
+      "reference": {"blocked-summary": "summary", "blocked-plan": "plan"},
+      "quality": "Keep CLI outputs byte-identical for existing commands on healthy and locked stores. Read-only commands require neither checkpoint dependency, and plans and summaries work when SQLite is unavailable. A blocked mutation fails cleanly without changing the checkpoint."
+    }
+  }
+}
