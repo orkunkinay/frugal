@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "suites": {
+    "paired-scenario-frontier": {
+      "scenarios": ["paired-dominance", "real-tradeoff", "hidden-stress", "unknown-stress", "unequal-demand", "missing-scenario", "unmeasured-demand", "reordered"],
+      "quality": "Check every labeled scenario at equal declared demand. Report dominance only across all paired objectives and keep stress violations and unknown checks visible. Refuse missing scenarios, changed demand or missing matching counters."
+    }
+  }
+}
