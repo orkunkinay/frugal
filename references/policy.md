@@ -10,6 +10,8 @@ Frugal uses versioned JSON (`frugal.json`) to avoid an additional parser. See th
 - `per` with {metric, unit} defines a per-session, per-operation or per-byte threshold. A missing or zero denominator fails the check.
 - `exceptions` keyed by rule ID can allow a bounded violation with `bound`, `reason`, `approval` (a review-record reference), and inclusive `expires` date. Exceptions cannot replace missing evidence. Configure your repository to require a human reviewer for exceptions.
 
+Frugal compares recorded quantities to ratios, growth limits, reserves and exception bounds before rounding for display. A `violation` can therefore appear next to a displayed number equal to the limit.
+
 A version 1 measured snapshot has `scope`, `workload`, `source`, `usage` (keys map to {unit, value}), and optional `coverage` and `cost` ({currency, value}). Use `coverage: "complete"` for an invoice covering the entire declared scope. Generated Vercel Observability snapshots use partial coverage. A projected check takes a workload file and uses the named scenario. Both candidate and baseline must use the same evidence kind, scope and workload. Keep test seeds, traffic mix, geography, cache warm state, window length and allowed implementation changes comparable. A shared workload identifier is a caller assertion.
 
 A projected check on usage quantities can run without a price catalogue, including for a plan that Frugal cannot price. Rules that use `cost` as the metric or denominator still need pricing. Supply `--pricing` to apply and validate an explicit set of overrides.

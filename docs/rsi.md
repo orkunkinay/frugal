@@ -302,6 +302,12 @@ The planner now keeps fractional time and token budgets exact and compares estim
 
 The three documented listing routes explained 563,882 of 586,959 observed runs and 18.307 GB of 19.558 GB in their historical window. That left 23,077 invocations and 1.251 GB outside the listed routes. The six replays covered smaller ranked lists, missing totals, overlapping counters and mismatched windows. This adds an independently reproducible arithmetic check to the existing case study. [Evidence](../rsi/evidence/ambleout-archived-routes.json) · [Case study](ambleout.md#evidence-from-production)
 
+## Enforce exact policy boundaries
+
+Six synthetic per-operation, growth, reserve or exception decisions previously rounded past an exact boundary. The gate now rejects them while preserving display values. Ordinary limits, missing evidence, zero inputs and valid exceptions matched the earlier outputs. [Evidence](../rsi/evidence/exact-policy-boundary.json)
+
+Five earlier decisions moved out of active state after all 62 records passed. The retained 57 passed after archival. Recover the earlier entries with `git show 7acfd83:rsi/state.json`.
+
 ## Resume
 
 ```sh
@@ -386,6 +392,7 @@ python3 benchmarks/rsi_net_precision.py --anchor 9a254ec
 python3 benchmarks/rsi_decimal_bounds.py --anchor 933835a
 python3 benchmarks/rsi_plan_precision.py --anchor 7cb13e4
 python3 benchmarks/rsi_ambleout_attribution.py --anchor ff03f69
+python3 benchmarks/rsi_policy_precision.py --anchor 687ad96
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -398,6 +405,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Test financial policy decisions at exact per-operation limits and growth boundaries.
+1. Check whether several route traces can reuse a single repository scan and graph index.
 2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
 3. Revisit a persistent repository index only when measured repeated audits justify its cost.
