@@ -96,6 +96,10 @@ The two earliest scan baselines previously came from the checkout. An edited cop
 
 Forecast bands with identical usage rates for every priced meter now share their search for the first day that reaches the budget. Three fixtures used eight price calculations instead of 18. All eight serialized forecasts matched, including the three distinct crossing days and cases where a budget decision was unknown. [Evidence](../rsi/evidence/shared-budget-crossing.json)
 
+## Rejected read-first admission
+
+A SQLite prototype checked for a duplicate before opening the normal write transaction. In the retry-heavy case it cut write-lock acquisitions from 100 to 10. The fresh workload still needed 100 writes and added 100 probes, exceeding the frozen overhead limit. All decisions, receipt checks, and budget totals matched, including eight admissions under contention. The prototype remains in the benchmark, with no change to the runtime governor. [Evidence](../rsi/evidence/sqlite-replay-fast-path.json)
+
 ## Resume
 
 ```sh
@@ -124,6 +128,7 @@ python3 benchmarks/rsi_relative_git.py --anchor 10748ea
 python3 benchmarks/rsi_batch_inputs.py --anchor 2342509
 python3 benchmarks/rsi_legacy_baseline.py --anchor 91f183f
 python3 benchmarks/rsi_budget_crossing.py --anchor 894df2a
+python3 benchmarks/rsi_sqlite_replay.py --anchor 7037d61
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -136,6 +141,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Check whether a SQLite replay fast path reduces ledger work without taxing fresh requests.
+1. Check whether bounded replay hints avoid extra database operations for fresh requests while retaining durable ledger checks.
 2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
 3. Revisit a persistent repository index only when measured repeated audits justify its cost.
