@@ -17,6 +17,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "coalescing-wait-budget": ("rsi/coalescing-wait-protocol-v1.json", "benchmarks/rsi_coalescing_wait.py"),
     "coalescing-overlap-replay": ("rsi/coalescing-replay-protocol-v1.json", "benchmarks/rsi_coalescing_replay.py"),
     "timed-cache-replay": ("rsi/timed-cache-protocol-v1.json", "benchmarks/rsi_timed_cache.py"),
     "reuse-paired-evaluation-points": ("rsi/reused-paired-points-protocol-v1.json",
@@ -331,6 +332,23 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                          row["oracle"] is True and row["standalone"] == reference[key]["standalone"]
                          and (key not in contract["target"] or row["changes"] == contract["target"][key])
                          for key, row in rows.items())
+        elif suite == "coalescing-wait-budget":
+            passed = True
+            for key, row in rows.items():
+                if key in contract["errors"]:
+                    passed &= row.get("error") == contract["errors"][key]
+                    continue
+                passed &= row["raw"] == reference[key]["raw"]
+                bounded = row["bounded"]
+                if key == "ordinary":
+                    passed &= bounded is None
+                    continue
+                passed &= (row["correct"] is True and
+                           number(bounded["max_extra_latency_ms"]) <= number(bounded["wait_budget_ms"]))
+                if key in contract["target"]:
+                    values = dict(fallbacks=bounded["fallback_requests"], avoided=bounded["avoided_origin_requests"],
+                                  extra=bounded["max_extra_latency_ms"])
+                    passed &= values == contract["target"][key]
         elif suite == "shared-static-route-traces":
             passed = all([row["source_reads"], row["edge_walks"]] == contract["effort"][key]
                          and (row["error"] == contract["invalid"][key] if key in contract["invalid"] else

@@ -27,53 +27,87 @@ def validate_trace(rows):
         previous = arrival
 
 
-def scheduled_work(rows, *, coalesce):
+def peak_work(events):
+    active = peak = 0
+    for _, change in sorted(events):
+        active += change
+        peak = max(peak, active)
+    return peak
+
+
+def scheduled_work(rows, *, coalesce, wait_budget=None):
     completing, in_flight = [], {}
     durations = []
     starts = known = unknown = peak = 0
+    events = [] if wait_budget is not None else None
+    fallbacks = 0
     for key, size, arrival, duration in rows:
         while completing and completing[0][0] <= arrival:
             _, finished = heappop(completing)
             if coalesce:
                 del in_flight[finished]
+        launch = arrival
         if coalesce and key in in_flight:
-            durations.append(in_flight[key] - arrival)
-            continue
+            shared = in_flight[key] - arrival
+            if wait_budget is None or shared <= wait_budget:
+                durations.append(shared)
+                continue
+            launch += wait_budget
+            fallbacks += 1
+            durations.append(min(shared, wait_budget + duration))
+        else:
+            durations.append(duration)
+            if duration:
+                finish = arrival + duration
+                heappush(completing, (finish, key))
+                peak = max(peak, len(completing))
+                if coalesce:
+                    in_flight[key] = finish
         starts += 1
         if size is None:
             unknown += 1
         else:
             known += size
-        durations.append(duration)
-        if duration:
-            finish = arrival + duration
-            heappush(completing, (finish, key))
-            peak = max(peak, len(completing))
-            if coalesce:
-                in_flight[key] = finish
+        if events is not None and duration:
+            events.extend(((launch, 1), (launch + duration, -1)))
     ordered = sorted(durations)
     p95 = ordered[(len(ordered) * 95 + 99) // 100 - 1]
-    return dict(origin_requests=starts, origin_bytes=None if unknown else known, known_origin_bytes=known,
-                unknown_origin_responses=unknown, peak_origin_in_flight=peak,
-                p95_latency_ms=p95, max_latency_ms=ordered[-1]), durations
+    result = dict(origin_requests=starts, origin_bytes=None if unknown else known, known_origin_bytes=known,
+                  unknown_origin_responses=unknown, peak_origin_in_flight=peak,
+                  p95_latency_ms=p95, max_latency_ms=ordered[-1])
+    if events is not None:
+        result.update(wait_budget_ms=wait_budget, fallback_requests=fallbacks, peak_origin_in_flight=peak_work(events))
+    return result, durations
 
 
-def replay_coalescing(document):
-    """Replay origin work at identical arrivals with and without overlap sharing."""
-    versioned(document)
-    if set(document) != {"version", "requests"}:
-        raise ValueError("coalescing replay requires a versioned request trace")
-    requests = document["requests"]
-    validate_trace(requests)
-    standalone, before = scheduled_work(requests, coalesce=False)
-    coalesced, after = scheduled_work(requests, coalesce=True)
-    baseline_bytes, candidate_bytes = standalone["origin_bytes"], coalesced["origin_bytes"]
+def impact(standalone, candidate, before, after):
+    baseline_bytes, candidate_bytes = standalone["origin_bytes"], candidate["origin_bytes"]
     slower = extra = 0
     for left, right in zip(before, after, strict=True):
         delay = right - left
         slower += delay > 0
         extra = max(extra, delay)
-    return dict(version=1, kind="projected", requests=len(requests), standalone=standalone, coalesced=coalesced,
-                avoided_origin_requests=standalone["origin_requests"] - coalesced["origin_requests"],
+    return dict(avoided_origin_requests=standalone["origin_requests"] - candidate["origin_requests"],
                 avoided_origin_bytes=None if None in (baseline_bytes, candidate_bytes) else baseline_bytes - candidate_bytes,
                 slower_requests=slower, max_extra_latency_ms=extra)
+
+
+def replay_coalescing(document):
+    """Replay origin work at identical arrivals with and without overlap sharing."""
+    versioned(document)
+    required = {"version", "requests"}
+    if not required <= document.keys() <= required | {"wait_budget_ms"}:
+        raise ValueError("coalescing replay requires a versioned request trace")
+    wait = document.get("wait_budget_ms")
+    if "wait_budget_ms" in document and (type(wait) is not int or not 0 <= wait <= MAX_MILLISECONDS):
+        raise ValueError("shared wait must be whole milliseconds within range")
+    requests = document["requests"]
+    validate_trace(requests)
+    standalone, before = scheduled_work(requests, coalesce=False)
+    coalesced, after = scheduled_work(requests, coalesce=True)
+    report = dict(version=1, kind="projected", requests=len(requests), standalone=standalone, coalesced=coalesced,
+                  **impact(standalone, coalesced, before, after))
+    if wait is not None:
+        bounded, after_wait = scheduled_work(requests, coalesce=True, wait_budget=wait)
+        report["bounded_wait"] = dict(bounded, **impact(standalone, bounded, before, after_wait))
+    return report
