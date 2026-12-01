@@ -390,29 +390,6 @@
       "status": "rejected",
       "suite": "regime-confirmation"
     },
-    "consistent-price-clock": {
-      "baseline_commit": "1281c0045bf999c7b2d564e1104fa3c4839dd66a",
-      "estimate": {
-        "confidence": ".88",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".89",
-        "impact_usd": 21,
-        "implementation_usd": 5,
-        "information_usd": 9,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 19,
-        "tokens": 2200
-      },
-      "evidence": "rsi/evidence/consistent-pricing-clock.json",
-      "evidence_sha256": "69490a6838bebe1611a751403efad434b59117856e4e512e41380f368b7ae9f3",
-      "experiment_elapsed_ms": "15",
-      "hypothesis": "Resolve one pricing date per analysis so a local midnight transition cannot give different freshness decisions for the same price snapshot.",
-      "protocol_anchor": "69a7055302c68245f4baeae644e60fc74baa3ea5",
-      "status": "accepted",
-      "suite": "consistent-pricing-clock"
-    },
     "context-free-decimal-input-bounds": {
       "baseline_commit": "8e0ad340b3fcc968536dbfc5047b422fe0402a67",
       "estimate": {
@@ -436,29 +413,6 @@
       "status": "accepted",
       "suite": "decimal-input-bounds"
     },
-    "deduplicate-reused-evidence-time": {
-      "baseline_commit": "215763be2ed56a41c3ba882fbc13ddd152252821",
-      "estimate": {
-        "confidence": ".88",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".89",
-        "impact_usd": 18,
-        "implementation_usd": 4,
-        "information_usd": 8,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 15,
-        "tokens": 1750
-      },
-      "evidence": "rsi/evidence/reused-evidence-time.json",
-      "evidence_sha256": "7e91aa48f8d0aa94020824938d746a7be7b6618f8aaa44a2d6fc5df2e1fdde51",
-      "experiment_elapsed_ms": "14",
-      "hypothesis": "Count reused experiment artifacts once in progress timing and surface conflicting durations without preventing useful evidence reuse.",
-      "protocol_anchor": "6c6cb4e99154921f03bf8b03d22e30e5b2552f19",
-      "status": "accepted",
-      "suite": "reused-evidence-time"
-    },
     "deep-evidence-log-audit": {
       "baseline_commit": "7ee9672a8a536e02a89c8789582befb71e473b8d",
       "estimate": {
@@ -481,29 +435,6 @@
       "protocol_anchor": "6ac3fb0d42f0f0607c52ab07a672abab811b08db",
       "status": "accepted",
       "suite": "deep-log-audit"
-    },
-    "defer-rsi-verifier-load": {
-      "baseline_commit": "0427822f625ecd438543c70895ff16eba4450dfc",
-      "estimate": {
-        "confidence": ".85",
-        "effort_usd": 2,
-        "experiment_usd": 0,
-        "generalisability": ".86",
-        "impact_usd": 25,
-        "implementation_usd": 7,
-        "information_usd": 8,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 27,
-        "tokens": 2900
-      },
-      "evidence": "rsi/evidence/lazy-rsi-verification.json",
-      "evidence_sha256": "bee7b180aebf74d12b1ea6ff916e093d26f10f5ffe72fa229d6a4a34b3aac40e",
-      "experiment_elapsed_ms": "1631",
-      "hypothesis": "Defer the growing acceptance verifier until record or deep audit so routine planning and reporting load less code without changing historical decisions.",
-      "protocol_anchor": "ffdfdf736861040501b6530ab265d2ff2479f1b9",
-      "status": "accepted",
-      "suite": "lazy-rsi-verification"
     },
     "diff-entrypoint-impact": {
       "baseline_commit": "1d0458498b5f4971e5613afc231d637ebada7c2d",
@@ -937,29 +868,6 @@
       "status": "accepted",
       "suite": "python-iteration-fanout"
     },
-    "relative-git-change-inventory": {
-      "baseline_commit": "9a07f0c19886528e388ec35810ea68553d0cfef2",
-      "estimate": {
-        "confidence": ".8",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".92",
-        "impact_usd": 22,
-        "implementation_usd": 4,
-        "information_usd": 6,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 14,
-        "tokens": 1550
-      },
-      "evidence": "rsi/evidence/relative-git-inventory.json",
-      "evidence_sha256": "f13ca39d94df5394c56f3aa8a5a540a8a7712d5b5ad82c35d0be55e70690a4f4",
-      "experiment_elapsed_ms": "908",
-      "hypothesis": "Use Git-relative changed paths directly to remove a subprocess from each focused review while preserving subtree scope and NUL-delimited path handling.",
-      "protocol_anchor": "10748ea4844626214693e9ddefc839777ada1884",
-      "status": "accepted",
-      "suite": "relative-git-inventory"
-    },
     "relative-python-service-links": {
       "baseline_commit": "7e957e5266261d7f538654fb2349cf87bbfebf8b",
       "estimate": {
@@ -1297,29 +1205,6 @@
       "protocol_anchor": "7037d616319a90094ae1900e0d20644af2490ccf",
       "status": "rejected",
       "suite": "sqlite-replay-fast-path"
-    },
-    "stale-meter-observation-context": {
-      "baseline_commit": "5fff7484dd157a2929f872e8e3dd85b009b65a35",
-      "estimate": {
-        "confidence": ".87",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".88",
-        "impact_usd": 19,
-        "implementation_usd": 4,
-        "information_usd": 7,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 14,
-        "tokens": 1400
-      },
-      "evidence": "rsi/evidence/stale-meter-observation.json",
-      "evidence_sha256": "0b60460e05c225c35ef8a7f2cca3eb166fe2718c608938f54d997e6e0cf159e6",
-      "experiment_elapsed_ms": "17",
-      "hypothesis": "Report a reliable last-known observation for a stale forecast meter without treating it as current usage, money, or available budget.",
-      "protocol_anchor": "34313e0e9e79f7309a4b760d4c47244ebf2b35b9",
-      "status": "accepted",
-      "suite": "stale-meter-observation"
     },
     "static-cron-attribution": {
       "baseline_commit": "72e5482eabb2a0e6b69a1cf25e6af0624946a2d0",
