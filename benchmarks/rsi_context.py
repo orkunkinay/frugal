@@ -55,12 +55,20 @@ def main():
     contract = json.loads((ROOT / protocol_path).read_bytes())["suites"]["context"]
     started = perf_counter()
     with TemporaryDirectory(prefix="frugal-context-") as directory:
-        synthetic = Path(directory)
+        root = Path(directory)
+        synthetic = root / "synthetic"
+        synthetic.mkdir()
         for i in range(100):
             (synthetic / f"module-{i}.ts").write_text(
                 "import client from '@supabase/supabase-js';\nclient.from('x').select('*');\n")
-        paths = {name: ROOT / "benchmarks/fixtures" / name for name in ("node", "unfamiliar")}
-        paths["generated-layers"] = synthetic
+        paths = {"generated-layers": synthetic}
+        for name in ("node", "unfamiliar"):
+            prefix = f"benchmarks/fixtures/{name}/"
+            paths[name] = root / name
+            for entry in git("ls-tree", "-r", "--name-only", revision, "--", prefix).decode().splitlines():
+                target = paths[name] / entry.removeprefix(prefix)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(git("show", f"{revision}:{entry}"))
         rows = {name: evaluate(paths[name], contract["limit"], args.baseline_only,
                                float(contract["max_ratio"])) for name in contract["scenarios"]}
     print(as_json(dict(version=1, protocol_anchor=revision, protocol_digest=digest.hexdigest(),
