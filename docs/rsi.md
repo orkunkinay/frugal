@@ -54,6 +54,10 @@ Under the fixture's batch snapshot contract, 240 warm requests needed 8 origin r
 
 The planner now maximizes the sum of estimated values for queues of up to 12 eligible experiments. In frozen controls, selection improved from 12 to 18 when time dominated, 6 to 16 when context dominated, and 8 to 19 when only one experiment could run. An unconstrained short queue and the larger greedy fallback kept their previous selections. The added median work was 3.6–8.3 microseconds per call on the local fixture. The values are synthetic inputs to scheduling, with no measured monetary return. [Evidence](../rsi/evidence/bounded-planning.json)
 
+## Concurrent reads through a local database
+
+The in-process prototype ran through a SQLite serving boundary with the same authorization and current-version query on every request. In five repeated runs, warm traffic went from 16 payload reads to one. When an update overlapped an earlier read, it went from 10 to two, and readers received the version authorized at entry. A tenant access check after revocation still returned denied. The cold case saved no reads, and retry after a simulated read failure succeeded. The longest tested cache and in-flight sets held eight entries each. These are local operation counts with no production latency or financial result. [Evidence](../rsi/evidence/concurrent-revision.json)
+
 ## Resume
 
 ```sh
@@ -71,6 +75,7 @@ python3 benchmarks/rsi_round4.py measurement-latency --anchor dbf4698
 python3 benchmarks/rsi_coverage.py --anchor decad87
 python3 benchmarks/rsi_authority.py --anchor bfa144f
 python3 benchmarks/rsi_scheduler.py --anchor 9efc2c5
+python3 benchmarks/rsi_concurrent.py --anchor 8db52ad
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -83,5 +88,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Check duplicate computation, authorization, freshness, and version availability at a local serving boundary under concurrent reads and writes. Bring an approved trace before drawing a production-specific conclusion.
-2. Revisit a persistent repository index only when measured repeated audits justify its cost.
+1. Check whether identical baseline scenarios in cost comparisons cause unnecessary simulation work.
+2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
+3. Revisit a persistent repository index only when measured repeated audits justify its cost.
