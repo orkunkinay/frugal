@@ -17,6 +17,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "irregular-forecast-duration": ("rsi/irregular-forecast-protocol-v1.json", "benchmarks/rsi_irregular_forecast.py"),
     "batch-trace-guidance": ("rsi/batch-guidance-protocol-v1.json", "benchmarks/rsi_batch_guidance.py"),
     "shared-static-route-traces": ("rsi/batch-trace-protocol-v1.json", "benchmarks/rsi_batch_trace.py"),
     "exact-policy-boundary": ("rsi/policy-precision-protocol-v1.json", "benchmarks/rsi_policy_precision.py"),
@@ -247,6 +248,19 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                               number(reference[key]["bytes"]))
                          and (key != "single" or row["digest"] == reference[key]["digest"])
                          for key, row in rows.items())
+        elif suite == "irregular-forecast-duration":
+            errors = []
+            for key, row in rows.items():
+                same = ("current", "baseline", "actual")
+                if any(number(row[field]) != number(reference[key][field]) for field in same):
+                    raise ValueError("irregular forecast uses different holdout evidence")
+                current, before, actual = (number(row[field]) for field in same)
+                after = number(row["candidate"])
+                if after < current:
+                    raise ValueError("forecast falls below already measured use")
+                errors.append((abs(before - actual), abs(after - actual)))
+            passed = (all(after <= before for before, after in errors)
+                      and sum(after < before for before, after in errors) >= contract["minimum_improved"])
         elif suite == "shared-static-route-traces":
             passed = all([row["source_reads"], row["edge_walks"]] == contract["effort"][key]
                          and (row["error"] == contract["invalid"][key] if key in contract["invalid"] else
