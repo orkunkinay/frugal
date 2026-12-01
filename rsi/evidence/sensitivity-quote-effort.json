@@ -1,0 +1,172 @@
+{
+  "candidate_base": "955613a8160b57ba0fa8be8ecdef59cc7e0b4693",
+  "candidate_dirty": false,
+  "elapsed_ms": 54,
+  "passed": true,
+  "protocol_anchor": "1b998fc6ad0d73f07036a0963f1a7d30e3ebd5eb",
+  "protocol_digest": "263406b6067f48dd104ecbafe5278afbc3d2091516e5866102192ce1e7c8716e",
+  "rows": {
+    "decimal-scale": {
+      "digest": "1ec028bb790944006593c1078dd4bfcd89c2cf44c54c7d72238b6e49287b1ba1",
+      "expected_quotes": 3,
+      "independent": true,
+      "median_us": 125.6,
+      "quotes": 3,
+      "samples_us": [
+        163.8,
+        142.2,
+        132.9,
+        135.0,
+        127.6,
+        125.6,
+        122.8,
+        123.5,
+        123.8,
+        121.9,
+        123.2
+      ]
+    },
+    "identical-endpoint": {
+      "digest": "fbb18f8b4fd1efbb54b9f19ad441ee9810f0f20da0e30271ee9b000ed7712c6d",
+      "expected_quotes": 2,
+      "independent": true,
+      "median_us": 95.4,
+      "quotes": 2,
+      "samples_us": [
+        112.9,
+        112.5,
+        97.1,
+        95.4,
+        94.4,
+        94.2,
+        94.3,
+        96.0,
+        104.8,
+        94.5,
+        93.7
+      ]
+    },
+    "mixed-meters": {
+      "digest": "8b2236bf3023f6b60c084910e9e9d80f1721fe8fdfb8d4af9a6a67965595bd26",
+      "expected_quotes": 3,
+      "independent": true,
+      "median_us": 185.6,
+      "quotes": 3,
+      "samples_us": [
+        205.0,
+        186.7,
+        177.5,
+        180.8,
+        176.5,
+        446.0,
+        210.6,
+        196.7,
+        185.6,
+        180.5,
+        177.7
+      ]
+    },
+    "named-scenarios": {
+      "digest": "5aa6facc0267a78416e4d293d7c69f1137916b57da38fe7e07511fd7715d05e8",
+      "expected_quotes": 3,
+      "independent": true,
+      "median_us": 166.9,
+      "quotes": 3,
+      "samples_us": [
+        196.3,
+        179.8,
+        169.1,
+        167.9,
+        167.4,
+        166.9,
+        163.5,
+        162.5,
+        161.5,
+        163.4,
+        163.5
+      ]
+    },
+    "sensitivity-off": {
+      "digest": "d9fd74363b10cb7e6ab4850033a487b7134b8e0eb0a326b243d86bae435da521",
+      "expected_quotes": 1,
+      "independent": true,
+      "median_us": 69.0,
+      "quotes": 1,
+      "samples_us": [
+        81.4,
+        490.9,
+        84.2,
+        74.1,
+        70.2,
+        69.0,
+        65.9,
+        65.3,
+        68.8,
+        64.8,
+        64.8
+      ]
+    },
+    "stale-price": {
+      "digest": "b8f4e79152488f1a6f306e064ba9c9e3dfbf0e6a40037b0a1fb675daee6962fc",
+      "expected_quotes": 1,
+      "independent": true,
+      "median_us": 96.2,
+      "quotes": 1,
+      "samples_us": [
+        127.5,
+        110.7,
+        105.9,
+        101.1,
+        96.2,
+        93.2,
+        94.8,
+        91.8,
+        97.9,
+        95.4,
+        92.7
+      ]
+    },
+    "unbilled-metrics": {
+      "digest": "ec57a530a1bb6db1db165ee6f6673f308ff2b053702c37b42f748b1d2f9e7ac7",
+      "expected_quotes": 1,
+      "independent": true,
+      "median_us": 418.1,
+      "quotes": 1,
+      "samples_us": [
+        717.2,
+        655.9,
+        554.9,
+        442.9,
+        418.1,
+        421.5,
+        407.3,
+        404.5,
+        397.8,
+        406.0,
+        410.0
+      ]
+    },
+    "unknown-price": {
+      "digest": "c5b1d6211f515949da4153411b6c8d7462081538e7a792f26ffba3c3cfcf9cf3",
+      "expected_quotes": 1,
+      "independent": true,
+      "median_us": 102.8,
+      "quotes": 1,
+      "samples_us": [
+        360.4,
+        391.4,
+        169.0,
+        122.0,
+        108.0,
+        102.8,
+        101.5,
+        98.7,
+        101.6,
+        96.6,
+        100.2
+      ]
+    }
+  },
+  "suite": "sensitivity-quote-effort",
+  "version": 1
+}

@@ -298,6 +298,24 @@
       "status": "rejected",
       "suite": "regime-confirmation"
     },
+    "consistent-price-clock": {
+      "estimate": {
+        "confidence": ".88",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".89",
+        "impact_usd": 21,
+        "implementation_usd": 5,
+        "information_usd": 9,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 19,
+        "tokens": 2200
+      },
+      "hypothesis": "Resolve one pricing date per analysis so a local midnight transition cannot give different freshness decisions for the same price snapshot.",
+      "status": "queued",
+      "suite": null
+    },
     "context-handoff": {
       "estimate": {
         "confidence": ".75",
@@ -795,6 +813,7 @@
       "suite": "forecast"
     },
     "reuse-sensitivity-baseline-price": {
+      "baseline_commit": "35d7a93a46b0cbac089ae0d8a28872b1799a4357",
       "estimate": {
         "confidence": ".84",
         "effort_usd": 1,
@@ -808,9 +827,13 @@
         "seconds": 20,
         "tokens": 2300
       },
+      "evidence": "rsi/evidence/sensitivity-quote-effort.json",
+      "evidence_sha256": "c0f128f3658c5228b11b3c4db3ba49adbf73721375c54a2f6c039c1b58a238ed",
+      "experiment_elapsed_ms": "54",
       "hypothesis": "Skip repeated sensitivity quotes when a scenario changes only unbilled data or leaves the billing vector unchanged, preserving all quantities and decimal representation.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "1b998fc6ad0d73f07036a0963f1a7d30e3ebd5eb",
+      "status": "accepted",
+      "suite": "sensitivity-quote-effort"
     },
     "revision-aware-reuse": {
       "baseline_commit": "3fdb7f63b384d27a30e8e949be5e5e6ded93b076",
