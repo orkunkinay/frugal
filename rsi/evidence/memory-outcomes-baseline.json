@@ -1,0 +1,94 @@
+{
+  "candidate_base": "c754630751209ac8e658efcea0c77aefb11a092e",
+  "candidate_dirty": false,
+  "elapsed_ms": 12,
+  "passed": null,
+  "protocol_anchor": "c754630751209ac8e658efcea0c77aefb11a092e",
+  "protocol_digest": "836ff5f44a61f0afd919c9f3f216d0b0095830e42b2105172b3edb27e488e47f",
+  "rows": {
+    "conditional-crawlers": {
+      "bytes": 530,
+      "digest": "7bbd936192a0e32dc5a199d59b71e2173bee531ec130d32787891b0d91efc31e",
+      "expected": [
+        "origin-reuse"
+      ],
+      "ids": [
+        "origin-reuse"
+      ],
+      "limit": 1,
+      "outcomes": [
+        "conditional"
+      ],
+      "statuses": [
+        "conditional"
+      ]
+    },
+    "default-selection": {
+      "bytes": 516,
+      "digest": "83c7ddccceb576e2f59f20c816ddb4b5f83631783add2b49df15788323bae950",
+      "expected": null,
+      "ids": [
+        "changed-file-scan"
+      ],
+      "limit": 1,
+      "outcomes": [
+        "validated"
+      ],
+      "statuses": []
+    },
+    "failed-forecasts": {
+      "bytes": 985,
+      "digest": "5089f562f587cc19782368b1c614e8cb8fa73735c83c67a03f231fac4c6ae00a",
+      "expected": [
+        "regime-confirmation",
+        "short-forecast-window"
+      ],
+      "ids": [
+        "event-conditioned-forecast",
+        "regime-confirmation"
+      ],
+      "limit": 2,
+      "outcomes": [
+        "validated",
+        "rejected"
+      ],
+      "statuses": [
+        "rejected"
+      ]
+    },
+    "failed-retries": {
+      "bytes": 737,
+      "digest": "3f234f2eb5a2390cec15c83edbe8c179673ee43ea18ee3cf741f9022d73b191f",
+      "expected": [
+        "probe-before-every-admission"
+      ],
+      "ids": [
+        "bounded-authoritative-admission-hints"
+      ],
+      "limit": 1,
+      "outcomes": [
+        "validated"
+      ],
+      "statuses": [
+        "rejected"
+      ]
+    },
+    "no-matching-failure": {
+      "bytes": 621,
+      "digest": "30e9516a788077fb2933f7648dcaad5a0d340e1a8d020314d313670a2660a35c",
+      "expected": [],
+      "ids": [
+        "focused-coverage-signals"
+      ],
+      "limit": 2,
+      "outcomes": [
+        "validated"
+      ],
+      "statuses": [
+        "rejected"
+      ]
+    }
+  },
+  "suite": "memory-outcomes",
+  "version": 1
+}
