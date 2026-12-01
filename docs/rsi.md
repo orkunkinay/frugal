@@ -214,6 +214,10 @@ For qualified weekly patterns, the forecast now compares the latest complete day
 
 The unbilled-metrics fixture needed one quote instead of 19. Frugal reuses the baseline only when all billed inputs agree, including their decimal representation. The eight frozen reports were identical. Named scenarios retained independently mutable price reports. [Evidence](../rsi/evidence/sensitivity-quote-effort.json)
 
+## A shared pricing date for multi-scenario reports
+
+A simulated midnight rollover gave the expected and stress scenarios different tariff freshness labels and hid two of three forecast budget crossing dates. After capturing the local date once, all seven reports matched the stable-clock baseline. Explicit-date and unpriced controls made zero clock reads. [Evidence](../rsi/evidence/consistent-pricing-clock.json)
+
 ## Resume
 
 ```sh
@@ -275,6 +279,7 @@ python3 benchmarks/rsi_reused_evidence.py --anchor 6c6cb4e
 python3 benchmarks/rsi_lazy_verifier.py --anchor ffdfdf7
 python3 benchmarks/rsi_weekday_anomaly.py --anchor ec5c4b9
 python3 benchmarks/rsi_sensitivity_effort.py --anchor 1b998fc
+python3 benchmarks/rsi_pricing_clock.py --anchor 69a7055
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -287,6 +292,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Check whether a multi-quote run uses a consistent pricing date when the system clock crosses midnight.
+1. Test whether projected usage-only policies can run without a price catalogue and preserve policy results.
 2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
 3. Revisit a persistent repository index only when measured repeated audits justify its cost.
