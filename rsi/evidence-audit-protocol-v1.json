@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "suites": {
+    "evidence-log-audit": {
+      "scenarios": ["valid-decisions", "changed-bytes", "missing-artifact", "path-escape", "changed-decision", "invalid-hash", "unqueued-evidence"],
+      "quality": "Audit both accepted and rejected records without re-running their benchmarks. Detect byte changes, missing files, escaped paths, status mismatches and malformed hashes. Ignore hypotheses with no decision and never disclose report contents."
+    }
+  }
+}
