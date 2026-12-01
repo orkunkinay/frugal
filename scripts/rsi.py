@@ -168,7 +168,9 @@ def verdict(state, evidence, entry=None):
     if len(anchor) != 40 or any(letter not in "0123456789abcdef" for letter in anchor):
         raise ValueError("protocol anchor must be a full commit hash")
     suite = evidence["suite"]
-    if suite == "bounded-planning":
+    if suite == "concurrent-revision":
+        protocol_path, runner = "rsi/concurrent-cache-protocol-v1.json", "benchmarks/rsi_concurrent.py"
+    elif suite == "bounded-planning":
         protocol_path, runner = "rsi/scheduler-protocol-v1.json", "benchmarks/rsi_scheduler.py"
     elif suite == "bounded-authority":
         protocol_path, runner = "rsi/authority-protocol-v1.json", "benchmarks/rsi_authority.py"
@@ -218,7 +220,7 @@ def verdict(state, evidence, entry=None):
         errors = [(number(row["baseline_error"]), number(row["candidate_error"])) for row in rows.values()]
         passed = all(after <= before for before, after in errors) and any(
             after < before for before, after in errors)
-    elif suite in {"meter-coupling", "event-forecast", "reuse-sweep", "revision-reuse", "measurement-latency", "usage-coverage", "bounded-authority", "bounded-planning"}:
+    elif suite in {"meter-coupling", "event-forecast", "reuse-sweep", "revision-reuse", "measurement-latency", "usage-coverage", "bounded-authority", "bounded-planning", "concurrent-revision"}:
         baseline = entry["baseline_commit"]
         if len(baseline) != 40 or any(letter not in "0123456789abcdef" for letter in baseline):
             raise ValueError("baseline must be a full commit hash")
@@ -261,6 +263,16 @@ def verdict(state, evidence, entry=None):
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
                          for key, row in rows.items())
+        elif suite == "concurrent-revision":
+            passed = True
+            for key, row in rows.items():
+                direct, candidate = reference[key]["direct"], row["candidate"]
+                before, after = number(direct["source_reads"]), number(candidate["source_reads"])
+                passed &= (row["direct"] == direct and direct["correct"] is True and candidate["correct"] is True
+                           and candidate["output"] == direct["output"]
+                           and number(candidate["scope_queries"]) == number(direct["scope_queries"])
+                           and number(candidate["peak_entries"]) <= 8 and number(candidate["peak_inflight"]) <= 8
+                           and (after < before if key in {"warm", "update-during-read"} else after <= before))
         elif suite == "bounded-planning":
             passed = (all(number(row["candidate"]) == number(reference[key]["oracle"])
                           and number(row["seconds_used"]) <= number(reference[key]["seconds"])
