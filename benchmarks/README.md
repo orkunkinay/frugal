@@ -21,6 +21,8 @@ Add `--batch` to test groups of five on the same PostgreSQL scenario. The record
 
 Add `--settle-batch` to check concurrent settlements, identical receipt retries, a conflicting group's rollback and freeze on a recorded overrun. This also runs entirely on the throwaway PostgreSQL cluster. [Settlement result](postgres-settlement-results.json)
 
+Run with `--batch --in-flight` to exercise an in-flight cap across three workers. The recorded run admitted seven before settlement from 50 attempts against a budget that could cover ten. [In-flight result](postgres-in-flight-results.json)
+
 ## Matched coding-agent trials
 
 ```sh
