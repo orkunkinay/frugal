@@ -1,0 +1,220 @@
+{
+  "candidate_base": "0a77bac290cab8318bc13e905a5ddc5ec3296f07",
+  "candidate_dirty": false,
+  "elapsed_ms": 9,
+  "passed": null,
+  "protocol_anchor": "0a77bac290cab8318bc13e905a5ddc5ec3296f07",
+  "protocol_digest": "99be15d572426725cb403d85a7c6622323883fa68928eee91315b6e651413f34",
+  "rows": {
+    "hidden-stress": {
+      "expected": {
+        "efficient": [
+          "b"
+        ],
+        "excluded": {
+          "a": [
+            "burst/latency"
+          ]
+        },
+        "feasible": [
+          "b"
+        ],
+        "uncertain": {},
+        "version": 1
+      },
+      "observed": null,
+      "without_pairing": {
+        "efficient": [
+          "b"
+        ],
+        "excluded": {},
+        "feasible": [
+          "b"
+        ],
+        "uncertain": {
+          "a": [
+            "latency"
+          ]
+        },
+        "version": 1
+      }
+    },
+    "missing-scenario": {
+      "expected": {
+        "invalid": true
+      },
+      "observed": null,
+      "without_pairing": {
+        "efficient": [
+          "a",
+          "b"
+        ],
+        "excluded": {},
+        "feasible": [
+          "a",
+          "b"
+        ],
+        "uncertain": {},
+        "version": 1
+      }
+    },
+    "paired-dominance": {
+      "expected": {
+        "efficient": [
+          "a"
+        ],
+        "excluded": {},
+        "feasible": [
+          "a",
+          "b"
+        ],
+        "uncertain": {},
+        "version": 1
+      },
+      "observed": null,
+      "without_pairing": {
+        "efficient": [
+          "a",
+          "b"
+        ],
+        "excluded": {},
+        "feasible": [
+          "a",
+          "b"
+        ],
+        "uncertain": {},
+        "version": 1
+      }
+    },
+    "real-tradeoff": {
+      "expected": {
+        "efficient": [
+          "a",
+          "b"
+        ],
+        "excluded": {},
+        "feasible": [
+          "a",
+          "b"
+        ],
+        "uncertain": {},
+        "version": 1
+      },
+      "observed": null,
+      "without_pairing": {
+        "efficient": [
+          "a",
+          "b"
+        ],
+        "excluded": {},
+        "feasible": [
+          "a",
+          "b"
+        ],
+        "uncertain": {},
+        "version": 1
+      }
+    },
+    "reordered": {
+      "expected": {
+        "efficient": [
+          "a"
+        ],
+        "excluded": {},
+        "feasible": [
+          "a",
+          "b"
+        ],
+        "uncertain": {},
+        "version": 1
+      },
+      "observed": null,
+      "without_pairing": {
+        "efficient": [
+          "a",
+          "b"
+        ],
+        "excluded": {},
+        "feasible": [
+          "a",
+          "b"
+        ],
+        "uncertain": {},
+        "version": 1
+      }
+    },
+    "unequal-demand": {
+      "expected": {
+        "invalid": true
+      },
+      "observed": null,
+      "without_pairing": {
+        "efficient": [
+          "a",
+          "b"
+        ],
+        "excluded": {},
+        "feasible": [
+          "a",
+          "b"
+        ],
+        "uncertain": {},
+        "version": 1
+      }
+    },
+    "unknown-stress": {
+      "expected": {
+        "efficient": [
+          "b"
+        ],
+        "excluded": {},
+        "feasible": [
+          "b"
+        ],
+        "uncertain": {
+          "a": [
+            "burst/latency"
+          ]
+        },
+        "version": 1
+      },
+      "observed": null,
+      "without_pairing": {
+        "efficient": [
+          "b"
+        ],
+        "excluded": {},
+        "feasible": [
+          "b"
+        ],
+        "uncertain": {
+          "a": [
+            "latency"
+          ]
+        },
+        "version": 1
+      }
+    },
+    "unmeasured-demand": {
+      "expected": {
+        "invalid": true
+      },
+      "observed": null,
+      "without_pairing": {
+        "efficient": [
+          "a",
+          "b"
+        ],
+        "excluded": {},
+        "feasible": [
+          "a",
+          "b"
+        ],
+        "uncertain": {},
+        "version": 1
+      }
+    }
+  },
+  "suite": "paired-scenario-frontier",
+  "version": 1
+}
