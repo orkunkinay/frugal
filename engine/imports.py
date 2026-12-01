@@ -62,3 +62,33 @@ def cloudflare_snapshot(document):
              f"{account}/cpu_ms": dict(unit="ms", value=None)}
     return dict(version=1, kind="observability", evidence="inferred", source="Cloudflare Workers GraphQL Analytics",
                 scope=scope, window=period, sampling="adaptive", coverage="partial", usage=usage, estimates=estimates)
+
+
+def supabase_snapshot(document):
+    """Split reviewed dashboard totals while retaining the billing evidence boundary."""
+    from .reconciliation import reconcile
+
+    versioned(document)
+    account = identifier(document["account"])
+    scope = identifier(document["scope"])
+    total_key, cached_key = f"{account}/total_egress_gb", f"{account}/cached_egress_gb"
+    required = {key: dict(kind="observability", unit="GB") for key in (total_key, cached_key)}
+    evidence = reconcile(dict(document, scope=scope, required=required))
+    reported = evidence["meters"]
+    total, cached = reported[total_key]["value"], reported[cached_key]["value"]
+    status = "incomplete"
+    uncached = None
+    if total is not None and cached is not None:
+        if cached > total:
+            status, cached = "inconsistent-total", None
+        else:
+            status = "split"
+            with localcontext() as context:
+                context.prec = 64
+                uncached = total - cached
+    estimates = {f"{account}/egress_gb": dict(unit="GB", value=uncached),
+                 cached_key: dict(unit="GB", value=cached)}
+    usage = {key: dict(value, value=None) for key, value in estimates.items()}
+    return dict(version=1, kind="observability", evidence="inferred", source="Supabase Usage dashboard",
+                scope=scope, window=evidence["window"], status=status, coverage="partial", usage=usage,
+                estimates=estimates, reported=reported)

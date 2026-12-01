@@ -61,6 +61,9 @@ def cli():
     import_cloudflare = commands.add_parser("import-cloudflare", help="normalize offline Workers Analytics estimates")
     import_cloudflare.add_argument("export")
 
+    import_supabase = commands.add_parser("import-supabase", help="split reviewed Supabase dashboard egress")
+    import_supabase.add_argument("export")
+
     coverage = commands.add_parser("reconcile-usage", help="audit usage by exact billing or observability scope")
     coverage.add_argument("manifest")
 
@@ -119,6 +122,10 @@ def run(args):
         from engine.imports import cloudflare_snapshot
 
         return cloudflare_snapshot(load(args.export)), 0
+    if args.command == "import-supabase":
+        from engine.imports import supabase_snapshot
+
+        return supabase_snapshot(load(args.export)), 0
     if args.command == "reconcile-usage":
         from engine.reconciliation import reconcile
 

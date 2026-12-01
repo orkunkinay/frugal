@@ -172,6 +172,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 SUITES = {
+    "supabase-egress-split": ("rsi/supabase-egress-protocol-v1.json", "benchmarks/rsi_supabase_egress.py"),
     "cloudflare-offline-import": ("rsi/cloudflare-import-protocol-v1.json", "benchmarks/rsi_cloudflare_import.py"),
     "paced-retry": ("rsi/paced-retry-protocol-v1.json", "benchmarks/rsi_paced_retry.py"),
     "ambleout-route-graph": ("rsi/ambleout-source-protocol-v1.json", "benchmarks/rsi_ambleout_source.py"),
@@ -387,8 +388,8 @@ def verdict(state, evidence, entry=None):
                          and all(row[field] == reference[key][field]
                                  for field in ("code", "artifact_sha256", "output_sha256"))
                          for key, row in rows.items())
-        elif suite in {"cloudflare-offline-import", "route-meter-trace", "additive-windows", "concurrent-recording",
-                       "evidence-log-audit"}:
+        elif suite in {"supabase-egress-split", "cloudflare-offline-import", "route-meter-trace", "additive-windows",
+                       "concurrent-recording", "evidence-log-audit"}:
             passed = all(row["observed"] == reference[key]["expected"] for key, row in rows.items())
         elif suite == "stale-meter-observation":
             passed = all(row["observed"] == reference[key]["expected"]
