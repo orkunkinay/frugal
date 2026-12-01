@@ -1,0 +1,105 @@
+{
+  "candidate_base": "5816d635a107c5f951c50f1111f0013c8c383a9f",
+  "candidate_dirty": false,
+  "elapsed_ms": 378,
+  "passed": null,
+  "protocol_anchor": "5816d635a107c5f951c50f1111f0013c8c383a9f",
+  "protocol_digest": "efc55b0ed102256cfd3de9c7aba4dee0c633d207f947e26d07743887d8b8ceb2",
+  "rows": {
+    "deleted-helper": {
+      "expected": {
+        "chains": {},
+        "files": 0,
+        "limited": false,
+        "unresolved": 1
+      },
+      "reads": 9
+    },
+    "depth-limit": {
+      "expected": {
+        "chains": {
+          "web/app/a/route.ts": [
+            "web/app/a/route.ts",
+            "web/lib/shared.ts"
+          ]
+        },
+        "files": 3,
+        "limited": true,
+        "unresolved": 0
+      },
+      "reads": 10
+    },
+    "direct-route": {
+      "expected": {
+        "chains": {
+          "web/app/a/route.ts": [
+            "web/app/a/route.ts"
+          ]
+        },
+        "files": 1,
+        "limited": false,
+        "unresolved": 0
+      },
+      "reads": 10
+    },
+    "docs-only": {
+      "expected": {
+        "chains": {},
+        "files": 0,
+        "limited": false,
+        "unresolved": 0
+      },
+      "reads": 10
+    },
+    "file-limit": {
+      "expected": {
+        "chains": {
+          "web/app/a/route.ts": [
+            "web/app/a/route.ts",
+            "web/lib/shared.ts"
+          ]
+        },
+        "files": 2,
+        "limited": true,
+        "unresolved": 0
+      },
+      "reads": 10
+    },
+    "relative-python": {
+      "expected": {
+        "chains": {
+          "job/workers/sync.py": [
+            "job/workers/sync.py",
+            "job/workers/helper.py"
+          ]
+        },
+        "files": 2,
+        "limited": false,
+        "unresolved": 0
+      },
+      "reads": 10
+    },
+    "shared-helper": {
+      "expected": {
+        "chains": {
+          "web/app/a/route.ts": [
+            "web/app/a/route.ts",
+            "web/lib/shared.ts"
+          ],
+          "web/app/b/route.ts": [
+            "web/app/b/route.ts",
+            "web/lib/mid.ts",
+            "web/lib/next.ts",
+            "web/lib/shared.ts"
+          ]
+        },
+        "files": 5,
+        "limited": false,
+        "unresolved": 0
+      },
+      "reads": 10
+    }
+  },
+  "suite": "diff-entrypoint-impact",
+  "version": 1
+}
