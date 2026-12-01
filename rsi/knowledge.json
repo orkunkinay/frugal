@@ -377,6 +377,18 @@
         "architecture"
       ]
     },
+    "overlapping-equivalent-origin-work": {
+      "conditions": "Use only independent, successful origin operations with an exact match for authorization, representation and revision. Compare matched traffic and record both resource use and wait times.",
+      "evidence": "rsi/evidence/coalescing-overlap-replay.json",
+      "lesson": "A 12-request overlapping burst needed one origin start, and the disjoint control saved none. Joining a slow leader saved two starts while making two requests slower, one by 185 ms.",
+      "status": "validated",
+      "tags": [
+        "caching",
+        "traffic",
+        "runtime",
+        "latency"
+      ]
+    },
     "pacing-aware-optional-retry": {
       "conditions": "Opt in only for optional jobs whose deadline and freshness permit delay. The hint uses fixed local ledger totals, and every retry must call admit again.",
       "evidence": "rsi/evidence/paced-retry.json",

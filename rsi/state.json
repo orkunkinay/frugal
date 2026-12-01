@@ -392,6 +392,7 @@
       "suite": "cloudflare-offline-import"
     },
     "coalescing-overlap-replay": {
+      "baseline_commit": "4131acfd6e5b96946d19d11ba886a5fb8b93a593",
       "estimate": {
         "confidence": ".79",
         "effort_usd": 1,
@@ -405,7 +406,29 @@
         "seconds": 29,
         "tokens": 3650
       },
+      "evidence": "rsi/evidence/coalescing-overlap-replay.json",
+      "evidence_sha256": "dc7c8c6a9efe6e7a80162bd6b9ade3192302a2a3d3a1d6697c52129776063132",
+      "experiment_elapsed_ms": "24",
       "hypothesis": "Compare standalone and coalesced work for a bounded timed trace of equivalent origin operations. Distinguish work avoided from response delays and include zero-overlap controls that yield no savings.",
+      "protocol_anchor": "b4470a8372403e6fca2388bda32879f82723ff64",
+      "status": "accepted",
+      "suite": "coalescing-overlap-replay"
+    },
+    "coalescing-wait-budget": {
+      "estimate": {
+        "confidence": ".78",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".85",
+        "impact_usd": 63,
+        "implementation_usd": 11,
+        "information_usd": 14,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 27,
+        "tokens": 3480
+      },
+      "hypothesis": "Simulate starting standalone fallback only after a fixed shared-wait limit. Count every launched fallback, even if it loses, and find where a modeled latency bound erases the resource savings.",
       "status": "queued",
       "suite": null
     },
