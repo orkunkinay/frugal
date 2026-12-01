@@ -3,7 +3,7 @@
 
 import argparse
 from contextlib import contextmanager
-from decimal import Decimal, localcontext
+from decimal import Context, Decimal, localcontext
 import hashlib
 from io import BytesIO
 from itertools import combinations
@@ -226,7 +226,12 @@ def retrieve_from_scan(knowledge, report, tags, limit, *, statuses=()):
 
 
 def net_value(document):
-    versioned(document)
+    # The largest accepted amount and the smallest fractional unit fit together.
+    with localcontext(Context(prec=64)):
+        return _net_value(versioned(document))
+
+
+def _net_value(document):
     currency = currency_code(document["currency"])
     kind = document["kind"]
     if kind not in {"measured", "projected"} or not document["scope"] or not document["period"]:
