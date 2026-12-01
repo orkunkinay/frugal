@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "suites": {
+    "interval-frontier": {
+      "scenarios": ["point-equivalence", "overlap", "disjoint", "touching", "straddled-limit", "missing-metric", "mixed-direction", "reversed-range", "contradictory-limits"],
+      "quality": "Keep numeric Pareto output stable. For intervals, require dominance and feasibility throughout the supplied ranges, retain overlaps, distinguish unknown feasibility from a confirmed violation, and reject malformed ranges or contradictory constraints."
+    }
+  }
+}
