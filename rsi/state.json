@@ -728,6 +728,7 @@
       "suite": "policy-demand-match"
     },
     "measured-output-match": {
+      "baseline_commit": "2f3b82d9c855262e57fb7fb756908f018f7e3e4a",
       "estimate": {
         "confidence": ".93",
         "effort_usd": 1,
@@ -741,9 +742,13 @@
         "seconds": 28,
         "tokens": 3200
       },
+      "evidence": "rsi/evidence/measured-output-match.json",
+      "evidence_sha256": "cbb0dc77d12c03cd4fa0c039453add344f5b04fb655cbaefc0145b1e0e964bcb",
+      "experiment_elapsed_ms": "385",
       "hypothesis": "Add an opt-in measured policy check that matches replay output fingerprints, so lower origin usage cannot overrule missing or changed content such as stale cache responses.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "9ca84d3d9d1361ce1deaa7c3a2180a0102d28f52",
+      "status": "accepted",
+      "suite": "measured-output-match"
     },
     "meter-coupling": {
       "baseline_commit": "4a87e94976874de54f4fbfaa398b90815e884bae",
@@ -1266,6 +1271,24 @@
       "protocol_anchor": "34313e0e9e79f7309a4b760d4c47244ebf2b35b9",
       "status": "accepted",
       "suite": "stale-meter-observation"
+    },
+    "static-cron-attribution": {
+      "estimate": {
+        "confidence": ".9",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".82",
+        "impact_usd": 36,
+        "implementation_usd": 8,
+        "information_usd": 10,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 30,
+        "tokens": 3500
+      },
+      "hypothesis": "Connect static Vercel cron job declarations to unambiguous file-based HTTP handlers in the same deployment root. Preserve scan read counts, identify unresolved targets, and withhold links when routing depends on external or private data.",
+      "status": "queued",
+      "suite": null
     },
     "supabase-egress-scope-derivation": {
       "baseline_commit": "fe390749a062d079d8d3cad875e46b51e322dc68",

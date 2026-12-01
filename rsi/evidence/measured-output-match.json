@@ -1,0 +1,103 @@
+{
+  "candidate_base": "a5f89cc147386743d24d424a9835886481875a01",
+  "candidate_dirty": false,
+  "elapsed_ms": 385,
+  "passed": true,
+  "protocol_anchor": "9ca84d3d9d1361ce1deaa7c3a2180a0102d28f52",
+  "protocol_digest": "0146729544f496f4221bd7ec4df9aac6cc02eea9d1dfaa932bb5d34ecf31dd22",
+  "rows": {
+    "bad-digest": {
+      "code": 2,
+      "leaked": false,
+      "numeric_status": null,
+      "signals": null,
+      "unchanged_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "different-extra": {
+      "code": 0,
+      "leaked": false,
+      "numeric_status": "pass",
+      "signals": {
+        "responses": "matched"
+      },
+      "unchanged_digest": "26c8b36acaa650651d70453ffb79dece2f97493c6d3e92b7a00b7810e5b4a9f0"
+    },
+    "duplicate-names": {
+      "code": 2,
+      "leaked": false,
+      "numeric_status": null,
+      "signals": null,
+      "unchanged_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "fresh": {
+      "code": 0,
+      "leaked": false,
+      "numeric_status": "pass",
+      "signals": {
+        "responses": "matched"
+      },
+      "unchanged_digest": "26c8b36acaa650651d70453ffb79dece2f97493c6d3e92b7a00b7810e5b4a9f0"
+    },
+    "legacy-policy": {
+      "code": 0,
+      "leaked": false,
+      "numeric_status": "pass",
+      "signals": null,
+      "unchanged_digest": "26c8b36acaa650651d70453ffb79dece2f97493c6d3e92b7a00b7810e5b4a9f0"
+    },
+    "missing-baseline": {
+      "code": 1,
+      "leaked": false,
+      "numeric_status": "pass",
+      "signals": {
+        "responses": "unknown"
+      },
+      "unchanged_digest": "26c8b36acaa650651d70453ffb79dece2f97493c6d3e92b7a00b7810e5b4a9f0"
+    },
+    "missing-output": {
+      "code": 1,
+      "leaked": false,
+      "numeric_status": "pass",
+      "signals": {
+        "responses": "unknown"
+      },
+      "unchanged_digest": "26c8b36acaa650651d70453ffb79dece2f97493c6d3e92b7a00b7810e5b4a9f0"
+    },
+    "not-overrideable": {
+      "code": 1,
+      "leaked": false,
+      "numeric_status": "exception",
+      "signals": {
+        "responses": "different"
+      },
+      "unchanged_digest": "07ac4b1924745e78ba10dcc5e7db80a6d4da6a722904354ddc70fd430f512585"
+    },
+    "null-output": {
+      "code": 1,
+      "leaked": false,
+      "numeric_status": "pass",
+      "signals": {
+        "responses": "unknown"
+      },
+      "unchanged_digest": "26c8b36acaa650651d70453ffb79dece2f97493c6d3e92b7a00b7810e5b4a9f0"
+    },
+    "projected": {
+      "code": 2,
+      "leaked": false,
+      "numeric_status": null,
+      "signals": null,
+      "unchanged_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "stale": {
+      "code": 1,
+      "leaked": false,
+      "numeric_status": "pass",
+      "signals": {
+        "responses": "different"
+      },
+      "unchanged_digest": "26c8b36acaa650651d70453ffb79dece2f97493c6d3e92b7a00b7810e5b4a9f0"
+    }
+  },
+  "suite": "measured-output-match",
+  "version": 1
+}

@@ -356,6 +356,18 @@
         "architecture"
       ]
     },
+    "measured-replay-output-match": {
+      "conditions": "Trusted measured runs must hash comparable, deterministic output and share a workload ID. A digest covers only what the replay observed. Unknown and different output cannot use a numeric exception.",
+      "evidence": "rsi/evidence/measured-output-match.json",
+      "lesson": "At 32 origin reads, both fresh and stale replays passed the numeric gate. The measured output gate accepted the fresh content, rejected stale or missing evidence, and disclosed no hashes.",
+      "status": "validated",
+      "tags": [
+        "regression",
+        "data-freshness",
+        "policy",
+        "caching"
+      ]
+    },
     "nonmonotonic-reuse": {
       "conditions": "Sample tier boundaries and high reuse, and treat unknown pricing as unknown at each point. This is tariff arithmetic, not evidence of real savings.",
       "evidence": "rsi/evidence/reuse-sweep.json",
