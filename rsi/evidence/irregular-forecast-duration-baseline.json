@@ -1,0 +1,66 @@
+{
+  "candidate_base": "f836cbb515bba8b5d57fd673ce4958cbfff69497",
+  "candidate_dirty": false,
+  "elapsed_ms": 0,
+  "passed": false,
+  "protocol_anchor": "f836cbb515bba8b5d57fd673ce4958cbfff69497",
+  "protocol_digest": "c149dbc8a6d14004e1d35dbf71e285f00be1560fa1d3147b403f7d6e89c6b895",
+  "rows": {
+    "daily-even-median": {
+      "actual": 1100,
+      "baseline": "1100.000000000000000000",
+      "candidate": "1100.000000000000000000",
+      "current": 600
+    },
+    "daily-flat": {
+      "actual": 1200,
+      "baseline": "1200.000000000000000000",
+      "candidate": "1200.000000000000000000",
+      "current": 700
+    },
+    "irregular-flat": {
+      "actual": 1900,
+      "baseline": "1900.000000000000000000",
+      "candidate": "1900.000000000000000000",
+      "current": 1400
+    },
+    "old-burst-in-a-gap": {
+      "actual": 4400,
+      "baseline": "4400.000000000000000000",
+      "candidate": "4400.000000000000000000",
+      "current": 3900
+    },
+    "oversampled-burst": {
+      "actual": 3280,
+      "baseline": "3880.000000000000000000",
+      "candidate": "3880.000000000000000000",
+      "current": 2780
+    },
+    "provider-fills-a-gap": {
+      "actual": 2400,
+      "baseline": "2400.000000000000000000",
+      "candidate": "2400.000000000000000000",
+      "current": 1900
+    },
+    "sustained-fall": {
+      "actual": 3975,
+      "baseline": "3975.000000000000000000",
+      "candidate": "3975.000000000000000000",
+      "current": 3475
+    },
+    "sustained-rise": {
+      "actual": 3450,
+      "baseline": "3450.000000000000000000",
+      "candidate": "3450.000000000000000000",
+      "current": 2575
+    },
+    "under-sampled-rise": {
+      "actual": 3000,
+      "baseline": "2750.000000000000000000",
+      "candidate": "2750.000000000000000000",
+      "current": 2250
+    }
+  },
+  "suite": "irregular-forecast-duration",
+  "version": 1
+}
