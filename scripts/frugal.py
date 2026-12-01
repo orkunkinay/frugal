@@ -187,9 +187,9 @@ def run(args):
             from engine.measurement import measurement
 
             return measurement(document)
-        from engine.model import simulate
+        from engine.model import simulate_scenario
 
-        return simulate(document, profiles, args.as_of, sensitivity=False)["scenarios"][args.scenario]
+        return simulate_scenario(document, profiles, args.scenario, args.as_of)
 
     result = check(policy, sample(args.candidate),
                    sample(args.baseline) if args.baseline else None, args.as_of)

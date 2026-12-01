@@ -61,6 +61,14 @@ def simulate(document, profiles, as_of=None, *, sensitivity=True, billing_backgr
         return _simulate(versioned(document), profiles, as_of, sensitivity, billing_background or {})
 
 
+def simulate_scenario(document, profiles, scenario, as_of=None):
+    """Validate the workload and return only the selected scenario for a policy check."""
+    with localcontext() as context:
+        context.prec = 64
+        result = _simulate(versioned(document), profiles, as_of, False, {}, selected=scenario)
+        return result["scenarios"][scenario]
+
+
 def add_billing_background(billable, background):
     for key, item in background.items():
         existing = billable.get(key)
@@ -83,7 +91,7 @@ def billing_signature(billable):
     return result
 
 
-def _simulate(document, profiles, as_of, sensitivity, billing_background):
+def _simulate(document, profiles, as_of, sensitivity, billing_background, *, selected=None):
     variables = document.get("variables", {})
     if len(variables) > 100 or len(document["terms"]) > 200 or len(document.get("scenarios", {})) > 20:
         raise ValueError("workload exceeds model limits")
@@ -107,7 +115,7 @@ def _simulate(document, profiles, as_of, sensitivity, billing_background):
     extra = document.get("metrics", {})
     metrics = {key: expression(item["expression"], values) for key, item in extra.items()}
 
-    def evaluate(environment, shared_quote=None):
+    def evaluate(environment, shared_quote=None, *, price=True):
         collected = defaultdict(list)
         attribution = []
         for term, calculate in terms:
@@ -134,8 +142,11 @@ def _simulate(document, profiles, as_of, sensitivity, billing_background):
             usage[key] = dict(unit=extra[key]["unit"], value=calculate(environment))
         billable = {key: usage[key] for key in collected.keys() | required.keys()}
         add_billing_background(billable, billing_background)
-        if profiles is None:
+        if profiles is None or not price:
             usage_by_account(accounts, billable)
+            for item in billable.values():
+                if item["value"] is not None:
+                    number(item["value"])
             bill = {}
         elif shared_quote is not None and billing_signature(billable) == shared_quote[0]:
             bill = shared_quote[1]
@@ -150,6 +161,8 @@ def _simulate(document, profiles, as_of, sensitivity, billing_background):
     scenarios = document.get("scenarios", {})
     if "expected" in scenarios or any(set(changes) - values.keys() for changes in scenarios.values()):
         raise ValueError("scenario references an unknown variable or replaces expected case")
+    if selected not in (None, "expected") and selected not in scenarios:
+        raise KeyError(selected)
     if profiles is None:
         currency_code(document["currency"])
         for account, profile in accounts.items():
@@ -157,12 +170,12 @@ def _simulate(document, profiles, as_of, sensitivity, billing_background):
             identifier(profile)
     else:
         as_of = pricing_date(as_of)
-    expected, reference_billable = evaluate(values)
+    expected, reference_billable = evaluate(values, price=selected in (None, "expected"))
     output = {"expected": expected}
     for name, changes in scenarios.items():
         identifier(name)
         output[name], _ = evaluate(values | {key: None if value is None else number(value)
-                                             for key, value in changes.items()})
+                                             for key, value in changes.items()}, price=selected in (None, name))
     effects = []
     if sensitivity:
         shared_quote = None
