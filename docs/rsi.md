@@ -124,6 +124,10 @@ When a meter went missing at the latest complete snapshot, Frugal retained its l
 
 Two simultaneous record commands could both report success while one decision went missing. The recorder now holds a local lock across validation and replacement. Trials preserved distinct decisions, allowed one success for duplicate submissions, and allowed the second writer to finish when the first failed. [Evidence](../rsi/evidence/concurrent-recording.json)
 
+## Composing finalized usage windows
+
+An opt-in additive mode resolved three finalized fragments to 10.25 units, including a real zero. Gaps, overlaps, duplicate reports, and provisional or unconfirmed fragments yielded no resolved total. Scope and unit checks still apply, and exact matching remains the default. The test covers controlled data; the archived Ambleout billing fields remain unknown. [Evidence](../rsi/evidence/additive-windows.json)
+
 ## Resume
 
 ```sh
@@ -160,6 +164,7 @@ python3 benchmarks/rsi_memory_outcomes.py --anchor c754630
 python3 benchmarks/rsi_stale_meter.py --anchor 34313e0
 python3 benchmarks/rsi_evidence_audit.py --anchor 9c75e1e
 python3 benchmarks/rsi_concurrent_recording.py --anchor a5fe776
+python3 benchmarks/rsi_additive_windows.py --anchor 322d5d4
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -172,6 +177,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Test whether finalized additive meter records can safely cover a billing window when split across reports.
+1. Measure whether common CLI tasks can run with fewer startup imports while keeping output and exit behavior unchanged.
 2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
 3. Revisit a persistent repository index only when measured repeated audits justify its cost.
