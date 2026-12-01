@@ -24,6 +24,17 @@
         "database"
       ]
     },
+    "audit-recorded-evidence": {
+      "conditions": "Use the fast local check after recovering the state. It checks saved bytes and decision metadata. Use the pinned runner to independently reproduce candidate evidence.",
+      "evidence": "rsi/evidence/evidence-log-audit.json",
+      "lesson": "Audit passed 29 saved decisions and detected changed bytes, a missing file, a path escape, a modified decision and a malformed checksum in controlled fixtures. Evidence reads reject named pipes.",
+      "status": "validated",
+      "tags": [
+        "benchmark",
+        "git",
+        "quality"
+      ]
+    },
     "batch-immutable-evidence-inputs": {
       "conditions": "The protocol and runner must still match their pinned bytes. Commit lineage and malformed-artifact checks still run. Timing is local; Git invocation count is the stable result.",
       "evidence": "rsi/evidence/batch-evidence-inputs.json",

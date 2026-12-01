@@ -1,0 +1,130 @@
+{
+  "candidate_base": "963404bbea1a2efaf66e76db4c6a9cfc1e33b2f2",
+  "candidate_dirty": false,
+  "elapsed_ms": 22,
+  "passed": true,
+  "protocol_anchor": "9c75e1e5c81497c6d307dc30c0a2e22fe6c4fe6b",
+  "protocol_digest": "63e6d22855780812d8bac8e7826f0490e17fd539b7d94395f14fbfe1b64624d7",
+  "rows": {
+    "changed-bytes": {
+      "expected": {
+        "checked": 2,
+        "issues": {
+          "focus-scan": "checksum-mismatch"
+        },
+        "pass_": false,
+        "version": 1
+      },
+      "observed": {
+        "checked": 2,
+        "issues": {
+          "focus-scan": "checksum-mismatch"
+        },
+        "pass_": false,
+        "version": 1
+      }
+    },
+    "changed-decision": {
+      "expected": {
+        "checked": 2,
+        "issues": {
+          "focus-scan": "decision-mismatch"
+        },
+        "pass_": false,
+        "version": 1
+      },
+      "observed": {
+        "checked": 2,
+        "issues": {
+          "focus-scan": "decision-mismatch"
+        },
+        "pass_": false,
+        "version": 1
+      }
+    },
+    "invalid-hash": {
+      "expected": {
+        "checked": 2,
+        "issues": {
+          "focus-scan": "invalid-checksum"
+        },
+        "pass_": false,
+        "version": 1
+      },
+      "observed": {
+        "checked": 2,
+        "issues": {
+          "focus-scan": "invalid-checksum"
+        },
+        "pass_": false,
+        "version": 1
+      }
+    },
+    "missing-artifact": {
+      "expected": {
+        "checked": 2,
+        "issues": {
+          "focus-scan": "unavailable-artifact"
+        },
+        "pass_": false,
+        "version": 1
+      },
+      "observed": {
+        "checked": 2,
+        "issues": {
+          "focus-scan": "unavailable-artifact"
+        },
+        "pass_": false,
+        "version": 1
+      }
+    },
+    "path-escape": {
+      "expected": {
+        "checked": 2,
+        "issues": {
+          "focus-scan": "invalid-artifact-path"
+        },
+        "pass_": false,
+        "version": 1
+      },
+      "observed": {
+        "checked": 2,
+        "issues": {
+          "focus-scan": "invalid-artifact-path"
+        },
+        "pass_": false,
+        "version": 1
+      }
+    },
+    "unqueued-evidence": {
+      "expected": {
+        "checked": 0,
+        "issues": {},
+        "pass_": true,
+        "version": 1
+      },
+      "observed": {
+        "checked": 0,
+        "issues": {},
+        "pass_": true,
+        "version": 1
+      }
+    },
+    "valid-decisions": {
+      "expected": {
+        "checked": 2,
+        "issues": {},
+        "pass_": true,
+        "version": 1
+      },
+      "observed": {
+        "checked": 2,
+        "issues": {},
+        "pass_": true,
+        "version": 1
+      }
+    }
+  },
+  "suite": "evidence-log-audit",
+  "version": 1
+}

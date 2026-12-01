@@ -24,6 +24,7 @@
       "suite": "ambleout-demand"
     },
     "audit-persisted-evidence": {
+      "baseline_commit": "557069c2514c69446a67d43385e6b9521217f86e",
       "estimate": {
         "confidence": ".86",
         "effort_usd": 1,
@@ -37,9 +38,13 @@
         "seconds": 14,
         "tokens": 1550
       },
+      "evidence": "rsi/evidence/evidence-log-audit.json",
+      "evidence_sha256": "23e992e652ba42b9fee98db2c6dd85b399677cca0c8d14148f1cecda41664e06",
+      "experiment_elapsed_ms": "22",
       "hypothesis": "Audit the recorded evidence hashes and decisions before trusting long-running memory, without replaying every benchmark when the artifacts are unchanged.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "9c75e1e5c81497c6d307dc30c0a2e22fe6c4fe6b",
+      "status": "accepted",
+      "suite": "evidence-log-audit"
     },
     "batch-evidence-inputs": {
       "baseline_commit": "6081b71f5f074fd100fd934cc435f3c5cddf3a05",
@@ -558,6 +563,24 @@
       "protocol_anchor": "8db52ad67d062ec9a516d3714c03388145c2119e",
       "status": "accepted",
       "suite": "concurrent-revision"
+    },
+    "serialize-local-decisions": {
+      "estimate": {
+        "confidence": ".92",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".9",
+        "impact_usd": 21,
+        "implementation_usd": 4,
+        "information_usd": 8,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 17,
+        "tokens": 1650
+      },
+      "hypothesis": "Serialize simultaneous local experiment decisions so a clean atomic file write cannot erase another recorded decision or accept the same hypothesis twice.",
+      "status": "queued",
+      "suite": null
     },
     "shared-budget-crossing": {
       "baseline_commit": "fddf37ccaee85faf3ed47e47fd9dbc08c7af45f7",
