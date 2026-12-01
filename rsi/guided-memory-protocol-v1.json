@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "knowledge": "c2ecc89607f9297dfe2836ed39aa5c3b42fd2a2b",
+  "suites": {
+    "guided-memory": {
+      "scenarios": ["cloudflare-brief", "supabase-trace", "python-loop", "failed-runtime", "unknown-signals", "manual-plus-scan", "wrong-report"],
+      "quality": "Return expected relevant lessons from a stored scan or trace using recognized provider and rule evidence only. Honour result bounds and status filters, ignore unrecognized text, and preserve explicit manual tags."
+    }
+  }
+}
