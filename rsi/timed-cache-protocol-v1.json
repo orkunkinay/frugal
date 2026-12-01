@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "suites": {
+    "timed-cache-replay": {
+      "scenarios": [
+        "legacy", "gaps", "same-second", "non-sliding", "expiry-before-eviction",
+        "expire-before-invalidation", "unknown-size", "ordered-load", "zero-ttl",
+        "null-ttl", "missing-time", "bad-order", "boolean-time", "large-time"
+      ],
+      "errors": {
+        "zero-ttl": "cache TTL must be a positive whole number of seconds within range",
+        "null-ttl": "cache TTL must be a positive whole number of seconds within range",
+        "missing-time": "timed cache requests require an opaque integer ID, origin bytes or null, and elapsed seconds",
+        "bad-order": "cache request times must be nondecreasing whole seconds within range",
+        "boolean-time": "cache request times must be nondecreasing whole seconds within range",
+        "large-time": "cache request times must be nondecreasing whole seconds within range"
+      },
+      "differences": {"gaps": [0, 0, 4], "expiry-before-eviction": [0, 0, -1]},
+      "quality": "Match a separate list-based expiration and LRU oracle for every valid trace. Expire old writes before explicit invalidations and cache lookup without extending their TTL on a hit. Compare ordered no-expiry baselines and preserve their existing output shape. Compare origin requests, bytes, unknown bytes and expiry/invalidation counters. Keep the cache state bounded by capacity."
+    }
+  }
+}
