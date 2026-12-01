@@ -1,0 +1,10 @@
+{
+  "admitted_before_settlement": 7,
+  "attempts": 50,
+  "backend": "postgresql",
+  "batch_size": 5,
+  "in_flight_limit": 7,
+  "max_configured_units": 100,
+  "overshoot_units": 0,
+  "service_instances": 3
+}

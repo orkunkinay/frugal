@@ -22,7 +22,9 @@ from runtime.governor import Governor
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--batch", action="store_true", help="reserve groups of five jobs")
-    parser.add_argument("--settle-batch", action="store_true", help="settle concurrent groups and test atomic rollback")
+    checks = parser.add_mutually_exclusive_group()
+    checks.add_argument("--settle-batch", action="store_true", help="settle concurrent groups and test atomic rollback")
+    checks.add_argument("--in-flight", action="store_true", help="apply a concurrency limit below the budget cap")
     args = parser.parse_args()
     for executable in ("initdb", "pg_ctl"):
         if not shutil.which(executable):
@@ -46,6 +48,8 @@ def main():
                           reserve={"units": 0}, burst={"units": 100}, operations={"job": {
                               "run": {"priority": "optional", "cost": {"units": 10}}
                           }})
+            if args.in_flight:
+                config["operations"]["job"]["run"]["max_in_flight"] = 7
             services = [Governor(config=config, connect=connect, clock=lambda: 100) for _ in range(3)]
             with ThreadPoolExecutor(max_workers=12) as pool:
                 if args.batch:
@@ -57,11 +61,13 @@ def main():
                 else:
                     results = list(pool.map(lambda i: services[i % 3].admit("job", str(i)), range(50)))
             admitted = [i for i, result in enumerate(results) if result.status == "admitted"]
-            assert len(admitted) == 10
+            assert len(admitted) == (7 if args.in_flight else 10)
             assert services[1].admit("job", str(admitted[0])).status == "duplicate"
             assert services[2].admit("job", "after").status == "deferred"
-            result = dict(backend="postgresql", attempts=50, admitted_before_settlement=10,
+            result = dict(backend="postgresql", attempts=50, admitted_before_settlement=len(admitted),
                           max_configured_units=100, overshoot_units=0, service_instances=3)
+            if args.in_flight:
+                result["in_flight_limit"] = 7
             if args.settle_batch:
                 receipts = [results[index].receipt for index in admitted]
                 result["settlement"] = check_settlements(services, receipts, connect)
