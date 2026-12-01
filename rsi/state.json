@@ -415,6 +415,7 @@
       "suite": "coalescing-overlap-replay"
     },
     "coalescing-wait-budget": {
+      "baseline_commit": "cb6f7f104dea2b4295a71ada5c5b2a27cc01de6d",
       "estimate": {
         "confidence": ".78",
         "effort_usd": 1,
@@ -428,9 +429,13 @@
         "seconds": 27,
         "tokens": 3480
       },
+      "evidence": "rsi/evidence/coalescing-wait-budget.json",
+      "evidence_sha256": "ad451a4f986c60d89a0f2f67f7144693a097c02e3d9b1aa542a73beff1c5ec73",
+      "experiment_elapsed_ms": "27",
       "hypothesis": "Simulate starting standalone fallback only after a fixed shared-wait limit. Count every launched fallback, even if it loses, and find where a modeled latency bound erases the resource savings.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "761b4b2f6d5ad9318c755f58fa9f6cf8c6c8c6d6",
+      "status": "accepted",
+      "suite": "coalescing-wait-budget"
     },
     "confirmed-regime-switch": {
       "estimate": {
@@ -683,6 +688,24 @@
       "protocol_anchor": "c36574d10f8054fedcc97e62bc3e2954342b2715",
       "status": "accepted",
       "suite": "javascript-iteration"
+    },
+    "javascript-unbraced-loop-work": {
+      "estimate": {
+        "confidence": ".85",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".86",
+        "impact_usd": 42,
+        "implementation_usd": 7,
+        "information_usd": 11,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 24,
+        "tokens": 2950
+      },
+      "hypothesis": "Detect direct network and database expression statements in unbraced JavaScript loops without treating a later one-time request or deferred callback as repeated work.",
+      "status": "queued",
+      "suite": null
     },
     "lazy-rsi-write-backends": {
       "baseline_commit": "d46efade308f444bddb73d1248db3635907a2130",

@@ -1,0 +1,164 @@
+{
+  "candidate_base": "19482a154bfec453714d725faf72edea8575dd9c",
+  "candidate_dirty": false,
+  "elapsed_ms": 27,
+  "passed": true,
+  "protocol_anchor": "761b4b2f6d5ad9318c755f58fa9f6cf8c6c8c6d6",
+  "protocol_digest": "d3df8e6de51cbc6cbab3deb208854c2319d43e3d0bc834c90faa7157339584b2",
+  "rows": {
+    "equal-boundary": {
+      "bounded": {
+        "avoided_origin_bytes": 100,
+        "avoided_origin_requests": 2,
+        "fallback_requests": 0,
+        "known_origin_bytes": 50,
+        "max_extra_latency_ms": 8,
+        "max_latency_ms": 20,
+        "origin_bytes": 50,
+        "origin_requests": 1,
+        "p95_latency_ms": 20,
+        "peak_origin_in_flight": 1,
+        "slower_requests": 2,
+        "unknown_origin_responses": 0,
+        "wait_budget_ms": 15
+      },
+      "correct": true,
+      "raw": "39bbce61107e1381d9a51f362213eeeb01e247dc712c8eb61cbb6753590ff979"
+    },
+    "fractional-wait": {
+      "bounded": null,
+      "error": "shared wait must be whole milliseconds within range",
+      "raw": null
+    },
+    "invalid-wait": {
+      "bounded": null,
+      "error": "shared wait must be whole milliseconds within range",
+      "raw": null
+    },
+    "losing-fallback": {
+      "bounded": {
+        "avoided_origin_bytes": 0,
+        "avoided_origin_requests": 0,
+        "fallback_requests": 1,
+        "known_origin_bytes": 290,
+        "max_extra_latency_ms": 0,
+        "max_latency_ms": 100,
+        "origin_bytes": 290,
+        "origin_requests": 3,
+        "p95_latency_ms": 100,
+        "peak_origin_in_flight": 2,
+        "slower_requests": 0,
+        "unknown_origin_responses": 0,
+        "wait_budget_ms": 5
+      },
+      "correct": true,
+      "raw": "35326a6b4ab2b5ae57774c1edb4db71c38f42f4796255480e522797115cb6ff0"
+    },
+    "mixed-load": {
+      "bounded": {
+        "avoided_origin_bytes": 4574,
+        "avoided_origin_requests": 87,
+        "fallback_requests": 235,
+        "known_origin_bytes": 15318,
+        "max_extra_latency_ms": 7,
+        "max_latency_ms": 39,
+        "origin_bytes": 15318,
+        "origin_requests": 313,
+        "p95_latency_ms": 32,
+        "peak_origin_in_flight": 62,
+        "slower_requests": 126,
+        "unknown_origin_responses": 0,
+        "wait_budget_ms": 7
+      },
+      "correct": true,
+      "raw": "f493e23c705adc3bf4f88b5b250916ed2e9c58f75f09fc77dfaf320f167f2a88"
+    },
+    "null-wait": {
+      "bounded": null,
+      "error": "shared wait must be whole milliseconds within range",
+      "raw": null
+    },
+    "ordinary": {
+      "bounded": null,
+      "raw": "d2261157e1e754874edcc4c787861dfb6f298c5317db6a8a38f5c420152651de"
+    },
+    "slow-leader": {
+      "bounded": {
+        "avoided_origin_bytes": 0,
+        "avoided_origin_requests": 0,
+        "fallback_requests": 2,
+        "known_origin_bytes": 600,
+        "max_extra_latency_ms": 20,
+        "max_latency_ms": 200,
+        "origin_bytes": 600,
+        "origin_requests": 3,
+        "p95_latency_ms": 200,
+        "peak_origin_in_flight": 2,
+        "slower_requests": 2,
+        "unknown_origin_responses": 0,
+        "wait_budget_ms": 20
+      },
+      "correct": true,
+      "raw": "298aec42f39f7428ec30f8d6eefe25b07d07a7da72f31bf80a860e3686d7d231"
+    },
+    "unknown-bytes": {
+      "bounded": {
+        "avoided_origin_bytes": null,
+        "avoided_origin_requests": 0,
+        "fallback_requests": 1,
+        "known_origin_bytes": 10,
+        "max_extra_latency_ms": 10,
+        "max_latency_ms": 30,
+        "origin_bytes": null,
+        "origin_requests": 2,
+        "p95_latency_ms": 30,
+        "peak_origin_in_flight": 2,
+        "slower_requests": 1,
+        "unknown_origin_responses": 1,
+        "wait_budget_ms": 10
+      },
+      "correct": true,
+      "raw": "19ed4aaf2eaed1865dc8035936b1494aab5da7bb7f2af68cd30f7c2587fd4689"
+    },
+    "warm-burst": {
+      "bounded": {
+        "avoided_origin_bytes": 2200,
+        "avoided_origin_requests": 11,
+        "fallback_requests": 0,
+        "known_origin_bytes": 200,
+        "max_extra_latency_ms": 0,
+        "max_latency_ms": 40,
+        "origin_bytes": 200,
+        "origin_requests": 1,
+        "p95_latency_ms": 40,
+        "peak_origin_in_flight": 1,
+        "slower_requests": 0,
+        "unknown_origin_responses": 0,
+        "wait_budget_ms": 40
+      },
+      "correct": true,
+      "raw": "d2261157e1e754874edcc4c787861dfb6f298c5317db6a8a38f5c420152651de"
+    },
+    "zero-wait": {
+      "bounded": {
+        "avoided_origin_bytes": 0,
+        "avoided_origin_requests": 0,
+        "fallback_requests": 1,
+        "known_origin_bytes": 150,
+        "max_extra_latency_ms": 0,
+        "max_latency_ms": 5,
+        "origin_bytes": 150,
+        "origin_requests": 3,
+        "p95_latency_ms": 5,
+        "peak_origin_in_flight": 2,
+        "slower_requests": 0,
+        "unknown_origin_responses": 0,
+        "wait_budget_ms": 0
+      },
+      "correct": true,
+      "raw": "d557fc30383b3c155fb6b12233e32f9e41f4b797073835495f6ed29cba58a663"
+    }
+  },
+  "suite": "coalescing-wait-budget",
+  "version": 1
+}
