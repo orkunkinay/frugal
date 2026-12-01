@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "suites": {
+    "schedule-memory": {
+      "scenarios": ["legacy-trace", "beta-trace", "mixed", "unresolved", "sdk", "malformed", "bad-repository-count", "arbitrary-text", "generic", "rejected"],
+      "unchanged": ["malformed", "bad-repository-count", "arbitrary-text", "generic"],
+      "max_bytes": 900,
+      "ids": {
+        "legacy-trace": ["legacy-cron"],
+        "beta-trace": ["beta-schedules"],
+        "mixed": ["beta-schedules", "legacy-cron"],
+        "unresolved": ["legacy-cron"],
+        "sdk": ["beta-schedules"],
+        "malformed": ["a-general-vercel"],
+        "bad-repository-count": ["a-general-vercel"],
+        "arbitrary-text": ["a-general-vercel"],
+        "generic": ["a-general-vercel"],
+        "rejected": ["rejected-schedule-observation"]
+      },
+      "tags": {
+        "legacy-trace": ["legacy-cron", "scheduling", "vercel"],
+        "beta-trace": ["scheduling", "vercel", "vercel-schedules"],
+        "mixed": ["legacy-cron", "scheduling", "vercel", "vercel-schedules"],
+        "unresolved": ["legacy-cron", "scheduling", "vercel"],
+        "sdk": ["scheduling", "vercel", "vercel-schedules"],
+        "rejected": ["legacy-cron", "scheduling", "vercel"]
+      },
+      "quality": "Pick the correct scheduling lesson using typed summary counts, trace fields or the SDK signal. Keep the unchanged generic and malformed reports byte-identical, retain the outcome filter and exclude raw repository text from the result."
+    }
+  }
+}
