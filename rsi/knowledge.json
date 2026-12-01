@@ -414,6 +414,17 @@
         "measurement"
       ]
     },
+    "retrieve-from-scan-context": {
+      "conditions": "Use a saved scan or trace first. Topic mapping uses known provider and rule codes and returns bounded lessons with their evidence conditions.",
+      "evidence": "rsi/evidence/guided-memory.json",
+      "lesson": "Seven controls surfaced relevant provider or failure lessons, left unknown inputs empty and preserved explicit manual tags without reopening source.",
+      "status": "validated",
+      "tags": [
+        "context",
+        "analysis",
+        "overhead"
+      ]
+    },
     "retrieve-lessons-by-evidence-outcome": {
       "conditions": "Use a status filter when looking specifically for failed or conditional approaches. No filter preserves the original overlap ranking.",
       "evidence": "rsi/evidence/memory-outcomes.json",

@@ -253,6 +253,24 @@
       "status": "accepted",
       "suite": "progress-summary"
     },
+    "comparable-measurement-window": {
+      "estimate": {
+        "confidence": ".9",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".89",
+        "impact_usd": 32,
+        "implementation_usd": 6,
+        "information_usd": 8,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 25,
+        "tokens": 2450
+      },
+      "hypothesis": "Gate measured regression comparisons on an explicit duration or exact time window so partial sampling periods cannot look like cheaper code.",
+      "status": "queued",
+      "suite": null
+    },
     "confirmed-regime-switch": {
       "estimate": {
         "confidence": ".55",
@@ -887,6 +905,7 @@
       "suite": "route-meter-trace"
     },
     "scan-driven-lesson-selection": {
+      "baseline_commit": "e46946eb945c779df2851a67e11f89eb22ab0ffc",
       "estimate": {
         "confidence": ".76",
         "effort_usd": 1,
@@ -900,9 +919,13 @@
         "seconds": 16,
         "tokens": 1650
       },
+      "evidence": "rsi/evidence/guided-memory.json",
+      "evidence_sha256": "332c7f36e964e73c00572a70f19c748327421a1942c57bef200e40e0c896dd22",
+      "experiment_elapsed_ms": "14",
       "hypothesis": "Use known provider and problem signals from an existing scan or trace to select a small, relevant memory handoff without rereading project source.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "42d613589e7b56a6c95cc5a376ca56aa735808cf",
+      "status": "accepted",
+      "suite": "guided-memory"
     },
     "serialize-local-decisions": {
       "baseline_commit": "f6435ab5bafa5145ae14a207a377fcc601d0de88",

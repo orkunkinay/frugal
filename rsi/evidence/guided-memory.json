@@ -1,0 +1,128 @@
+{
+  "candidate_base": "36f1829eecbc4aab6cc5ca4e23a6ff3924bbdae1",
+  "candidate_dirty": false,
+  "elapsed_ms": 14,
+  "passed": true,
+  "protocol_anchor": "42d613589e7b56a6c95cc5a376ca56aa735808cf",
+  "protocol_digest": "f16a3e4a03ff411c9a749b2755688180baebe4bd1a7ae7692a415962968eedbb",
+  "rows": {
+    "cloudflare-brief": {
+      "expected": {
+        "ids": [
+          "cloudflare-analytics-estimates"
+        ],
+        "tags": [
+          "cloudflare"
+        ]
+      },
+      "observed": {
+        "ids": [
+          "cloudflare-analytics-estimates"
+        ],
+        "tags": [
+          "cloudflare"
+        ]
+      }
+    },
+    "failed-runtime": {
+      "expected": {
+        "ids": [
+          "probe-before-every-admission"
+        ],
+        "tags": [
+          "overhead",
+          "reliability"
+        ]
+      },
+      "observed": {
+        "ids": [
+          "probe-before-every-admission"
+        ],
+        "tags": [
+          "overhead",
+          "reliability"
+        ]
+      }
+    },
+    "manual-plus-scan": {
+      "expected": {
+        "ids": [
+          "event-conditioned-forecast"
+        ],
+        "tags": [
+          "forecast"
+        ]
+      },
+      "observed": {
+        "ids": [
+          "event-conditioned-forecast"
+        ],
+        "tags": [
+          "forecast"
+        ]
+      }
+    },
+    "python-loop": {
+      "expected": {
+        "ids": [
+          "ambleout-source-rendering-evidence",
+          "python-iteration-fanout"
+        ],
+        "tags": [
+          "analysis",
+          "database"
+        ]
+      },
+      "observed": {
+        "ids": [
+          "ambleout-source-rendering-evidence",
+          "python-iteration-fanout"
+        ],
+        "tags": [
+          "analysis",
+          "database"
+        ]
+      }
+    },
+    "supabase-trace": {
+      "expected": {
+        "ids": [
+          "supabase-egress-inclusive-totals"
+        ],
+        "tags": [
+          "database",
+          "supabase"
+        ]
+      },
+      "observed": {
+        "ids": [
+          "supabase-egress-inclusive-totals"
+        ],
+        "tags": [
+          "database",
+          "supabase"
+        ]
+      }
+    },
+    "unknown-signals": {
+      "expected": {
+        "ids": [],
+        "tags": []
+      },
+      "observed": {
+        "ids": [],
+        "tags": []
+      }
+    },
+    "wrong-report": {
+      "expected": {
+        "invalid": true
+      },
+      "observed": {
+        "invalid": true
+      }
+    }
+  },
+  "suite": "guided-memory",
+  "version": 1
+}
