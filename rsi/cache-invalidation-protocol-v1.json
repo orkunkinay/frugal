@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "suites": {
+    "cache-invalidation": {
+      "scenarios": ["one-target", "one-target-full", "catalogue-target", "catalogue-full", "cold-target", "cold-full", "first-request", "absent-entry", "wrong-target", "no-events", "duplicate-event", "conflicting-event", "past-trace", "unsorted", "raw-target"],
+      "invalid": ["duplicate-event", "conflicting-event", "past-trace", "unsorted", "raw-target"],
+      "quality": "Match the independent content replay's exact read, byte and purge counts for selective and full invalidation. Retain stale-output evidence for wrong targets. Preserve the ordinary output with no events and reject unordered, ambiguous or sensitive input."
+    }
+  }
+}
