@@ -5,7 +5,7 @@ from decimal import localcontext
 from statistics import median
 
 from .cost import quote
-from .data import ZERO, calendar_date, currency_code, number, versioned
+from .data import ZERO, calendar_date, currency_code, number, utc_window, versioned
 
 
 def metrics(data):
@@ -28,6 +28,8 @@ def measurement(value):
         raise ValueError("invalid measurement coverage")
     output = dict(kind="measured", scope=value["scope"], workload=value.get("workload"),
                   coverage=coverage, usage=metrics(value["usage"]), source=value["source"])
+    if "window" in value:
+        output["window"] = utc_window(value["window"])
     if "cost" in value:
         output["pricing"] = dict(currency=currency_code(value["cost"]["currency"]),
                                  modeled_total=number(value["cost"]["value"]), stale=[])

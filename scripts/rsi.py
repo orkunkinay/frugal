@@ -221,6 +221,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 SUITES = {
+    "measured-window-match": ("rsi/policy-window-protocol-v1.json", "benchmarks/rsi_policy_window.py"),
     "guided-memory": ("rsi/guided-memory-protocol-v1.json", "benchmarks/rsi_guided_memory.py"),
     "weekday-validation": ("rsi/weekday-forecast-protocol-v1.json", "benchmarks/rsi_weekday_forecast.py"),
     "paired-scenario-frontier": ("rsi/paired-frontier-protocol-v1.json", "benchmarks/rsi_paired_frontier.py"),
@@ -485,7 +486,7 @@ def verdict(state, evidence, entry=None):
         elif suite == "paired-scenario-frontier":
             passed = all(row["observed"] == reference[key]["expected"]
                          and row["without_pairing"] == reference[key]["without_pairing"] for key, row in rows.items())
-        elif suite in {"guided-memory", "interval-frontier", "checkpoint-lifecycle", "bounded-archive",
+        elif suite in {"measured-window-match", "guided-memory", "interval-frontier", "checkpoint-lifecycle", "bounded-archive",
                        "supabase-egress-split", "cloudflare-offline-import",
                        "route-meter-trace", "additive-windows", "concurrent-recording", "evidence-log-audit"}:
             passed = all(row["observed"] == reference[key]["expected"] for key, row in rows.items())

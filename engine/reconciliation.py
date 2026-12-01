@@ -1,25 +1,11 @@
 """Audit meter evidence by exact scope, UTC window, unit and evidence type."""
 
-from datetime import datetime
 from decimal import localcontext
-import re
 
-from .data import ZERO, identifier, versioned
+from .data import ZERO, identifier, utc_window, versioned
 from .measurement import metrics
 
 KINDS = {"billing", "observability"}
-
-
-def window(value):
-    result = []
-    for key in ("start", "end"):
-        stamp = value[key]
-        if not isinstance(stamp, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", stamp):
-            raise ValueError("windows require UTC timestamps with seconds and a trailing Z")
-        result.append(datetime.fromisoformat(stamp[:-1]))
-    if result[0] >= result[1]:
-        raise ValueError("window must end after it starts")
-    return {key: value[key] for key in ("start", "end")}
 
 
 def readings(snapshots):
@@ -32,7 +18,7 @@ def readings(snapshots):
             raise ValueError("snapshot completeness must be a boolean")
         seen.add(name)
         yield dict(id=name, kind=snapshot["kind"], scope=snapshot["scope"],
-                   window=window(snapshot["window"]), usage=metrics(snapshot["usage"]),
+                   window=utc_window(snapshot["window"]), usage=metrics(snapshot["usage"]),
                    complete=snapshot.get("complete", False))
 
 
@@ -55,7 +41,7 @@ def reconcile(document):
     """Match evidence without summing overlapping or differently scoped reports."""
     versioned(document)
     required, raw = document["required"], document["snapshots"]
-    scope, target = document["scope"], window(document["window"])
+    scope, target = document["scope"], utc_window(document["window"])
     if not isinstance(scope, str) or not scope or not 1 <= len(required) <= 100 or len(raw) > 40:
         raise ValueError("coverage requires a scope, 1–100 required meters and at most 40 snapshots")
     snapshots = list(readings(raw))

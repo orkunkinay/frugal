@@ -1,6 +1,6 @@
 """Strict structured inputs and exact decimal serialization."""
 
-from datetime import date
+from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
 import json
 from pathlib import Path
@@ -63,6 +63,22 @@ def calendar_date(value):
     if not isinstance(value, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
         raise ValueError("expected date in YYYY-MM-DD format")
     return date.fromisoformat(value)
+
+
+def utc_timestamp(stamp):
+    if not isinstance(stamp, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", stamp):
+        raise ValueError("windows require UTC timestamps with seconds and a trailing Z")
+    return datetime.fromisoformat(stamp[:-1])
+
+
+def utc_window(value):
+    if utc_timestamp(value["start"]) >= utc_timestamp(value["end"]):
+        raise ValueError("window must end after it starts")
+    return {key: value[key] for key in ("start", "end")}
+
+
+def window_seconds(value):
+    return int((utc_timestamp(value["end"]) - utc_timestamp(value["start"])).total_seconds())
 
 
 def as_json(value):

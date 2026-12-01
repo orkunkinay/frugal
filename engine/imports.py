@@ -2,7 +2,7 @@
 
 from decimal import localcontext
 
-from .data import identifier, number, versioned
+from .data import identifier, number, utc_window, versioned
 
 VERCEL_METRICS = {
     "invocations": ("vercel_function_invocation_count_count", "count", 1),
@@ -34,18 +34,19 @@ def vercel_snapshot(document):
             usage[account + "/" + meter] = dict(unit=unit, value=amount)
     if not document["source"] or not document["scope"]:
         raise ValueError("import needs a reviewed source description and scope")
-    return dict(version=1, kind="measured", source=document["source"], scope=document["scope"],
-                workload=document.get("workload"), coverage="partial", usage=usage)
+    result = dict(version=1, kind="measured", source=document["source"], scope=document["scope"],
+                  workload=document.get("workload"), coverage="partial", usage=usage)
+    if "window" in document:
+        result["window"] = utc_window(document["window"])
+    return result
 
 
 def cloudflare_snapshot(document):
     """Normalize a reviewed single-account, ungrouped Workers Analytics export."""
-    from .reconciliation import window
-
     versioned(document)
     account = identifier(document["account"])
     scope = identifier(document["scope"])
-    period = window(document["window"])
+    period = utc_window(document["window"])
     response = document["response"]
     if response.get("errors") not in (None, []):
         raise ValueError("Cloudflare Analytics response contains errors")

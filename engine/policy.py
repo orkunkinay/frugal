@@ -3,7 +3,7 @@
 from datetime import date
 from decimal import localcontext
 
-from .data import ZERO, calendar_date, identifier, number, versioned
+from .data import ZERO, calendar_date, identifier, number, utc_window, versioned, window_seconds
 
 REGRESSION_OPERATORS = {"max_growth_percent", "max_increase"}
 
@@ -45,6 +45,21 @@ def match_workload(metrics, candidate, baseline):
     return matches
 
 
+def match_observation_windows(mode, candidate, baseline):
+    if mode not in {"exact", "duration"} or candidate["kind"] != "measured":
+        raise ValueError("window matching requires measured exact or duration comparisons")
+    before = utc_window(baseline["window"]) if baseline and "window" in baseline else None
+    after = utc_window(candidate["window"]) if "window" in candidate else None
+    before_seconds = window_seconds(before) if before else None
+    after_seconds = window_seconds(after) if after else None
+    status = "unknown"
+    if before and after:
+        equivalent = before == after if mode == "exact" else before_seconds == after_seconds
+        status = "matched" if equivalent else "different"
+    return dict(mode=mode, status=status, baseline=before, candidate=after,
+                baseline_seconds=before_seconds, candidate_seconds=after_seconds)
+
+
 def check(policy, candidate, baseline=None, as_of=None):
     with localcontext() as context:
         context.prec = 48
@@ -77,15 +92,19 @@ def _check(policy, candidate, baseline, as_of):
 
     matches = None
     match_failure = None
+    window_match = None
+    if ("match" in policy or "match_window" in policy) and not any(rule["op"] in REGRESSION_OPERATORS for rule in constraints):
+        raise ValueError("matching evidence requires a regression constraint")
     if "match" in policy:
-        if not any(rule["op"] in REGRESSION_OPERATORS for rule in constraints):
-            raise ValueError("workload match requires a regression constraint")
         matches = match_workload(policy["match"], candidate, baseline)
         statuses = {item["status"] for item in matches.values()}
         if "different" in statuses:
             match_failure = "unmatched-workload"
         elif "unknown" in statuses:
             match_failure = "unknown-workload"
+    if "match_window" in policy:
+        window_match = match_observation_windows(policy["match_window"], candidate, baseline)
+        match_failure = {"different": "window-mismatch", "unknown": "unknown-window"}.get(window_match["status"], match_failure)
 
     checks = []
     for rule, rule_id in zip(constraints, ids):
@@ -136,6 +155,8 @@ def _check(policy, candidate, baseline, as_of):
                    pass_=all(item["status"] in {"pass", "exception"} for item in checks))
     if matches is not None:
         outcome["match"] = matches
+    if window_match is not None:
+        outcome["window_match"] = window_match
     return outcome
 
 
