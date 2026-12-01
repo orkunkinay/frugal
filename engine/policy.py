@@ -141,28 +141,76 @@ def _check(policy, candidate, baseline, as_of):
 
 def frontier(document):
     versioned(document)
+    mode = document.get("mode", "points")
+    if mode not in {"points", "intervals"}:
+        raise ValueError("frontier mode must be points or intervals")
     objectives = document["objectives"]
     if not objectives or any(direction not in {"min", "max"} for direction in objectives.values()):
         raise ValueError("objectives require min/max directions")
-    eligible = {}
-    excluded = {}
-    for name, row in document["alternatives"].items():
-        violated = []
-        for metric, limit in document.get("limits", {}).items():
-            value = row.get(metric)
-            if not limit or set(limit) - {"min", "max"}:
-                raise ValueError("frontier limits require min or max")
-            if value is None or any(number(value) < number(bound) if op == "min" else number(value) > number(bound)
-                                    for op, bound in limit.items()):
-                violated.append(metric)
-        if violated or any(row.get(metric) is None for metric in objectives):
-            excluded[name] = sorted(set(violated) | {metric for metric in objectives if row.get(metric) is None})
+    alternatives = document["alternatives"]
+    use_intervals = mode == "intervals"
+    if use_intervals and (len(alternatives) > 200 or len(objectives) > 16):
+        raise ValueError("interval frontier supports up to 200 alternatives and 16 objectives")
+    limits = {}
+    for metric, rule in document.get("limits", {}).items():
+        if not rule or set(rule) - {"min", "max"}:
+            raise ValueError("frontier limits require min or max")
+        minimum, maximum = (number(rule[key]) if key in rule else None for key in ("min", "max"))
+        if use_intervals and minimum is not None and maximum is not None and minimum > maximum:
+            raise ValueError("interval frontier limits are contradictory")
+        limits[metric] = (minimum, maximum)
+
+    eligible, excluded, uncertain = {}, {}, {}
+    for name, row in alternatives.items():
+        bounds = {metric: interval_value(row[metric], use_intervals) for metric in objectives.keys() | limits.keys()
+                  if row.get(metric) is not None}
+        violated = set(objectives) - bounds.keys()
+        unresolved = set()
+        for metric, (minimum, maximum) in limits.items():
+            if metric not in bounds:
+                (unresolved if use_intervals else violated).add(metric)
+                continue
+            low, high = bounds[metric]
+            if (minimum is not None and high < minimum) or (maximum is not None and low > maximum):
+                violated.add(metric)
+            elif (minimum is not None and low < minimum) or (maximum is not None and high > maximum):
+                unresolved.add(metric)
+        if violated:
+            excluded[name] = sorted(violated)
+        elif unresolved:
+            uncertain[name] = sorted(unresolved)
         else:
-            eligible[name] = tuple(number(row[metric]) * (-1 if direction == "max" else 1)
+            eligible[name] = tuple(bounds[metric] if direction == "min" else negate_interval(bounds[metric])
                                    for metric, direction in objectives.items())
-    return dict(version=1, efficient=sorted(
-        name for name, vector in eligible.items() if not any(
-            other != vector and all(a <= b for a, b in zip(other, vector))
-            for other in eligible.values()
-        )
-    ), excluded=excluded, feasible=sorted(eligible))
+    efficient = sorted(name for name, vector in eligible.items()
+                       if not any(dominates(other, vector) for other in eligible.values()))
+    result = dict(version=1, efficient=efficient, excluded=excluded, feasible=sorted(eligible))
+    if use_intervals:
+        result["uncertain"] = uncertain
+    return result
+
+
+def interval_value(value, use_intervals):
+    if not use_intervals or not isinstance(value, dict):
+        point = number(value)
+        return point, point
+    if set(value) != {"low", "high"}:
+        raise ValueError("frontier intervals require low and high")
+    low, high = number(value["low"]), number(value["high"])
+    if low > high:
+        raise ValueError("frontier interval bounds are reversed")
+    return low, high
+
+
+def negate_interval(bounds):
+    low, high = bounds
+    return high.copy_negate(), low.copy_negate()
+
+
+def dominates(left, right):
+    better = False
+    for (_, worst), (best, _) in zip(left, right):
+        if worst > best:
+            return False
+        better = better or worst < best
+    return better

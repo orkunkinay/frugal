@@ -188,6 +188,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 SUITES = {
+    "interval-frontier": ("rsi/interval-frontier-protocol-v1.json", "benchmarks/rsi_interval_frontier.py"),
     "checkpoint-lifecycle": ("rsi/checkpoint-protocol-v1.json", "benchmarks/rsi_checkpoint.py"),
     "bounded-archive": ("rsi/archive-protocol-v1.json", "benchmarks/rsi_archive.py"),
     "diff-entrypoint-impact": ("rsi/diff-impact-protocol-v2.json", "benchmarks/rsi_diff_impact.py"),
@@ -433,7 +434,7 @@ def verdict(state, evidence, entry=None):
                          and all(row[field] == reference[key][field]
                                  for field in ("code", "artifact_sha256", "output_sha256"))
                          for key, row in rows.items())
-        elif suite in {"checkpoint-lifecycle", "bounded-archive", "supabase-egress-split", "cloudflare-offline-import",
+        elif suite in {"interval-frontier", "checkpoint-lifecycle", "bounded-archive", "supabase-egress-split", "cloudflare-offline-import",
                        "route-meter-trace", "additive-windows", "concurrent-recording", "evidence-log-audit"}:
             passed = all(row["observed"] == reference[key]["expected"] for key, row in rows.items())
         elif suite == "stale-meter-observation":
