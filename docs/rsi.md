@@ -248,6 +248,10 @@ For 96 ready jobs, groups of 16 reduced SQLite transactions from 96 to six. The 
 
 A subsequent 32-item group used one budget-row read and one write, down from 32 of each. Nine controls preserved decisions, receipts, cycle boundaries, settlement and rollback. Duplicate-only and expired groups still make no budget-row query. [Budget query evidence](../rsi/evidence/batch-budget-state.json)
 
+## Match observed output alongside resource use
+
+Both cache candidates passed the 35-read gate with 32 origin reads. The measured output check accepted the fresh responses and rejected the stale ones. It also rejected missing evidence, including when a separately approved numeric exception applied. The local replay supplies evidence for the responses it checked. [Evidence](../rsi/evidence/measured-output-match.json)
+
 ## Resume
 
 ```sh
@@ -318,6 +322,7 @@ python3 benchmarks/rsi_cache_invalidation.py --anchor 0469abc
 python3 benchmarks/rsi_policy_clock.py --anchor 1a4a54a
 python3 benchmarks/rsi_batch_admission.py --anchor d2fa053
 python3 benchmarks/rsi_batch_budget_state.py --anchor a2aec3e
+python3 benchmarks/rsi_measured_outputs.py --anchor 9ca84d3
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -330,6 +335,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Test a measured output check that catches stale responses even when the resource gate sees identical savings.
+1. Connect static scheduled work to its source handler without exposing route parameters or guessing through rewrites.
 2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
 3. Revisit a persistent repository index only when measured repeated audits justify its cost.

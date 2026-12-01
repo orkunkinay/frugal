@@ -6,12 +6,15 @@ Frugal uses versioned JSON (`frugal.json`) to avoid an additional parser. See th
 - `max_growth_percent` and `max_increase` require a comparable baseline and workload ID. Use absolute growth for a meaningful increase from zero.
 - Optional `match` maps demand metrics to units, for example `"match": {"requests": "count"}`. Regression checks fail when a selected counter differs, is missing, or uses another unit. Absolute checks still evaluate on their own. Pick demand measures your implementation should preserve.
 - For measured regressions, `"match_window": "duration"` requires equal spans and `"match_window": "exact"` requires the same start and end. Add a `window` to each snapshot with UTC `start` and `end` timestamps including seconds and a final `Z`. Missing or mismatched windows fail the regression check. Demand and quality still require their own checks.
+- For measured replays, `"match_outputs": ["responses"]` requires the same named SHA-256 digest in both snapshots. Supply up to 16 named digests in each snapshot's `output_sha256` map, using lowercase hex or `null` for unavailable evidence. A missing or different required digest fails the release check even when all numeric limits pass or have exceptions. The report shows the match status without copying digests.
 - `per` with {metric, unit} defines a per-session, per-operation or per-byte threshold. A missing or zero denominator fails the check.
 - `exceptions` keyed by rule ID can allow a bounded violation with `bound`, `reason`, `approval` (a review-record reference), and inclusive `expires` date. Exceptions cannot replace missing evidence. Configure your repository to require a human reviewer for exceptions.
 
 A version 1 measured snapshot has `scope`, `workload`, `source`, `usage` (keys map to {unit, value}), and optional `coverage` and `cost` ({currency, value}). Use `coverage: "complete"` for an invoice covering the entire declared scope. Generated Vercel Observability snapshots use partial coverage. A projected check takes a workload file and uses the named scenario. Both candidate and baseline must use the same evidence kind, scope and workload. Keep test seeds, traffic mix, geography, cache warm state, window length and allowed implementation changes comparable. A shared workload identifier is a caller assertion.
 
 A projected check on usage quantities can run without a price catalogue, including for a plan that Frugal cannot price. Rules that use `cost` as the metric or denominator still need pricing. Supply `--pricing` to apply and validate an explicit set of overrides.
+
+Create output digests in a trusted application test for the same workload ID and deterministic output contract. Compare the ordered responses or stable observable state that the change must preserve. Confirm freshness, permissions and other behaviors with separate assertions wherever the fingerprint does not cover them. Keep private replay artifacts in the application's trusted test environment.
 
 ```sh
 python3 scripts/frugal.py scan . --base origin/main
