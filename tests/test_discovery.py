@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from engine.discovery import scan
+from engine.discovery import brief_scan, scan
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -23,6 +23,17 @@ class DiscoveryTests(unittest.TestCase):
                        "relationship": "possible-host"}, data["graph"]["edges"])
         self.assertIn({"source": "service:vercel", "target": "meter:vercel/origin_gb",
                        "relationship": "possible-meter"}, data["graph"]["edges"])
+
+    def test_brief_keeps_ranked_coverage_and_marks_omissions(self):
+        full = scan(ROOT / "benchmarks/fixtures/node")
+        brief = brief_scan(full, 2)
+        self.assertEqual(brief["scope"], full["scope"])
+        self.assertEqual(brief["omitted"], len(full["findings"]) - 2)
+        self.assertEqual([item["path"] for item in brief["findings"]],
+                         [item["path"] for item in full["findings"][:2]])
+        self.assertNotIn("graph", brief)
+        with self.assertRaises(ValueError):
+            brief_scan(full, 0)
 
     def test_scan_does_not_follow_symlinks_or_emit_literals(self):
         with TemporaryDirectory() as temp:

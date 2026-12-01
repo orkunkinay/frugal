@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT))
 
 from engine.cost import prices
 from engine.data import as_json, load
-from engine.discovery import scan
+from engine.discovery import brief_scan, scan
 from engine.generate import generate
 from engine.imports import vercel_snapshot
 from engine.measurement import forecast, measurement
@@ -29,7 +29,9 @@ def cli():
     inventory.add_argument("repo", type=Path, nargs="?", default=Path("."))
     inventory.add_argument("--base", help="compare working tree with this Git commit")
     inventory.add_argument("--focus", action="store_true", help="with --base, read changed files only")
-    inventory.add_argument("--json", action="store_true", help="emit full graph and findings")
+    output = inventory.add_mutually_exclusive_group()
+    output.add_argument("--json", action="store_true", help="emit full graph and findings")
+    output.add_argument("--brief", type=int, metavar="N", help="emit compact JSON with up to N findings (1–20)")
 
     estimates = commands.add_parser("estimate", help="price a workload and its scenarios")
     estimates.add_argument("workload")
@@ -66,6 +68,8 @@ def run(args):
         result = scan(args.repo, args.base, focus=args.focus)
         if args.json:
             return result, 0
+        if args.brief is not None:
+            return brief_scan(result, args.brief), 0
         print(f"Scanned {result['files']} candidate files; {result['skipped']} skipped or unparsed.")
         if result["scope"] == "changed-files":
             print("Changed files only. Provider inventory and graph are partial.")

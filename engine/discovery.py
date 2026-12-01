@@ -461,3 +461,15 @@ def scan(root, base=None, *, focus=False):
                   "edges": [dict(source=s, target=t, relationship=r) for s, t, r in sorted(edges)]},
         "findings": findings,
     }
+
+
+def brief_scan(report, limit):
+    if type(limit) is not int or not 1 <= limit <= 20:
+        raise ValueError("brief finding limit must be 1–20")
+    fields = ("path", "line", "rule", "confidence", "impact", "evidence")
+    findings = report["findings"]
+    brief = {key: report[key] for key in ("version", "scope", "files", "skipped", "truncated")}
+    return dict(brief, providers=sorted(report["providers"]), finding_count=len(findings),
+                omitted=max(0, len(findings) - limit),
+                changed_count=None if report["changed_paths"] is None else len(report["changed_paths"]),
+                findings=[{key: finding[key] for key in fields} for finding in findings[:limit]])
