@@ -1,0 +1,48 @@
+{
+  "candidate_base": "0457701996faa131adf637d8da2a30da0575c2a1",
+  "candidate_dirty": false,
+  "elapsed_ms": 716,
+  "passed": null,
+  "protocol_anchor": "0457701996faa131adf637d8da2a30da0575c2a1",
+  "protocol_digest": "eb0815bf97ec3ef4193611f8d28f61d067b6bd9df7727d11cbd5be83f1095ee5",
+  "rows": {
+    "old-canonical": {
+      "application_commit": "54e70795c9b61c18953c238673ffba00f84a4aab",
+      "passes": true,
+      "routes": {
+        "area/[slug]": {
+          "dynamic_signal": true,
+          "postgres": true,
+          "signal_lines": [
+            30
+          ],
+          "traced_files": 49,
+          "truncated": false
+        },
+        "category/[slug]": {
+          "dynamic_signal": true,
+          "postgres": true,
+          "signal_lines": [
+            37
+          ],
+          "traced_files": 49,
+          "truncated": false
+        },
+        "whats-on/[when]": {
+          "dynamic_signal": true,
+          "postgres": true,
+          "signal_lines": [
+            59
+          ],
+          "traced_files": 49,
+          "truncated": false
+        }
+      },
+      "scan_elapsed_ms": 467.1,
+      "scan_skipped": 0,
+      "source_files": 534
+    }
+  },
+  "suite": "ambleout-route-graph",
+  "version": 1
+}
