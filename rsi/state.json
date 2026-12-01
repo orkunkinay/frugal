@@ -520,6 +520,24 @@
       "status": "accepted",
       "suite": "relative-git-inventory"
     },
+    "relative-python-service-links": {
+      "estimate": {
+        "confidence": ".8",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".88",
+        "impact_usd": 25,
+        "implementation_usd": 5,
+        "information_usd": 7,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 19,
+        "tokens": 1900
+      },
+      "hypothesis": "Resolve explicit Python relative imports for service traces without confusing third-party names, following files outside the scan root, or reading additional sources.",
+      "status": "queued",
+      "suite": null
+    },
     "repeated-price-evaluation": {
       "baseline_commit": "3b3e851c9bc29a881f295693350e34b09dad2b29",
       "estimate": {
@@ -611,6 +629,7 @@
       "suite": "concurrent-revision"
     },
     "route-meter-trace": {
+      "baseline_commit": "ec0c78b0e62687d6358b39f50971429a50652746",
       "estimate": {
         "confidence": ".68",
         "effort_usd": 1,
@@ -624,9 +643,13 @@
         "seconds": 27,
         "tokens": 2750
       },
+      "evidence": "rsi/evidence/route-meter-trace.json",
+      "evidence_sha256": "92e346a47be6622ce1d79231455a00d42f2dfc118903d6b1487804e47f434201",
+      "experiment_elapsed_ms": "21",
       "hypothesis": "Trace statically resolved imports from one entrypoint to potential service meters with bounded traversal, preserve provenance, and test paths against a small mixed-architecture fixture.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "8854949e02722a7f467a9a30d19a0bc47032e56d",
+      "status": "accepted",
+      "suite": "route-meter-trace"
     },
     "serialize-local-decisions": {
       "baseline_commit": "f6435ab5bafa5145ae14a207a377fcc601d0de88",

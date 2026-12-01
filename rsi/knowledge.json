@@ -358,6 +358,17 @@
         "freshness"
       ]
     },
+    "route-static-cost-evidence": {
+      "conditions": "Use resolved import paths to narrow investigation. Imports and possible hosting establish potential meters; measured usage is needed for charges and request-time execution.",
+      "evidence": "rsi/evidence/route-meter-trace.json",
+      "lesson": "Six mixed-fixture cases returned the expected per-route service evidence or explicit limit/error, with unrelated packages excluded and a cyclic catalogue trace bounded.",
+      "status": "validated",
+      "tags": [
+        "analysis",
+        "architecture",
+        "vercel"
+      ]
+    },
     "scope-and-cost-shifts": {
       "conditions": "Use provider dated prices and a comparable workload. Include fixed and shared costs where the decision changes them.",
       "evidence": "docs/research.md",
