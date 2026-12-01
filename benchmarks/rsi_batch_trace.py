@@ -78,7 +78,8 @@ def evaluate(name, baseline):
         folder = Path(directory).resolve()
         routes, args = fixture(name, folder)
         command = ["trace", str(folder)]
-        with patch("engine.discovery.read_source", wraps=discovery.read_source) as reads, +                patch("engine.discovery.scan", new=scan):
+        with (patch("engine.discovery.read_source", wraps=discovery.read_source) as reads,
+              patch("engine.discovery.scan", new=scan)):
             try:
                 if baseline:
                     report = [invoke([*command, entry, *args]) for entry in routes]
