@@ -47,6 +47,7 @@
       "suite": "batch-evidence-inputs"
     },
     "bounded-sqlite-replay-hints": {
+      "baseline_commit": "a900d3ab4d32d98db5645c756cb637c3fabf722f",
       "estimate": {
         "confidence": ".58",
         "effort_usd": 1,
@@ -60,9 +61,13 @@
         "seconds": 19,
         "tokens": 1900
       },
+      "evidence": "rsi/evidence/bounded-sqlite-hints.json",
+      "evidence_sha256": "45e7c619fa7144001601fbc036fa3422b8a9fb74f47dd4b711beb6b9b7a7d5ef",
+      "experiment_elapsed_ms": "572",
       "hypothesis": "Use a bounded local hint to probe only known replays, then confirm decisions against the ledger and retain the regular write path on cache misses or stale hints.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "47d2b3ff691966b5d87cc73f8f0cd36d579b7b60",
+      "status": "accepted",
+      "suite": "bounded-sqlite-hints"
     },
     "brief-scan-avoids-graph": {
       "baseline_commit": "597484e502e9d742d4f9780c3640b762fe6f5a3b",
@@ -354,6 +359,24 @@
       "status": "accepted",
       "suite": "meter-coupling"
     },
+    "python-comprehension-fanout": {
+      "estimate": {
+        "confidence": ".81",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".85",
+        "impact_usd": 31,
+        "implementation_usd": 5,
+        "information_usd": 6,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 16,
+        "tokens": 1800
+      },
+      "hypothesis": "Check whether Python iteration analysis can detect billable comprehension calls while excluding queries used only to initialize a loop.",
+      "status": "queued",
+      "suite": null
+    },
     "real-meter-coverage": {
       "baseline_commit": "66b7775a814af31d6e50dcabedcf4fd551c3e10e",
       "estimate": {
@@ -535,6 +558,24 @@
       "protocol_anchor": "9efc2c5ba5a9c995e33f1eab431fd22a81698c35",
       "status": "accepted",
       "suite": "bounded-planning"
+    },
+    "sqlite-probe-wall-time": {
+      "estimate": {
+        "confidence": ".31",
+        "effort_usd": 3,
+        "experiment_usd": 0,
+        "generalisability": ".5",
+        "impact_usd": 20,
+        "implementation_usd": 7,
+        "information_usd": 7,
+        "risk": "medium",
+        "risk_usd": 3,
+        "seconds": 24,
+        "tokens": 2400
+      },
+      "hypothesis": "Investigate the elapsed cost of read probes before considering a runtime change. The hint prototype cut write locking but the recorded serial replay was slower.",
+      "status": "queued",
+      "suite": null
     },
     "sqlite-replay-fast-path": {
       "baseline_commit": "1bfd33f1523ac28077839b5b80d3218888242b73",

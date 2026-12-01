@@ -1,0 +1,168 @@
+{
+  "candidate_base": "ede3a9fa2f18b5552c9e6727c1820faf5c963674",
+  "candidate_dirty": false,
+  "elapsed_ms": 572,
+  "passed": true,
+  "protocol_anchor": "47d2b3ff691966b5d87cc73f8f0cd36d579b7b60",
+  "protocol_digest": "822a155568aa40d6332c59bd05e5d6ff463a4b75ea0496a05f4770dd1f329e73",
+  "rows": {
+    "all-fresh": {
+      "baseline": {
+        "elapsed_ms": 58.1,
+        "peak_hints": 0,
+        "probes": 0,
+        "quality": {
+          "counts": {
+            "admitted": 100
+          },
+          "ledger_rows": 100,
+          "ledger_total": "{\"units\":100}",
+          "no_receipt_on_non_admission": true,
+          "unique_live_receipts": true,
+          "within_ceiling": true
+        },
+        "writes": 100
+      },
+      "candidate": {
+        "elapsed_ms": 55.7,
+        "peak_hints": 32,
+        "probes": 0,
+        "quality": {
+          "counts": {
+            "admitted": 100
+          },
+          "ledger_rows": 100,
+          "ledger_total": "{\"units\":100}",
+          "no_receipt_on_non_admission": true,
+          "unique_live_receipts": true,
+          "within_ceiling": true
+        },
+        "writes": 100
+      },
+      "passed": true
+    },
+    "contended-cap": {
+      "baseline": {
+        "elapsed_ms": 116.3,
+        "peak_hints": 0,
+        "probes": 0,
+        "quality": {
+          "counts": {
+            "admitted": 8,
+            "deferred": 96,
+            "duplicate": 40
+          },
+          "ledger_rows": 8,
+          "ledger_total": "{\"units\":8}",
+          "no_receipt_on_non_admission": true,
+          "unique_live_receipts": true,
+          "within_ceiling": true
+        },
+        "writes": 144
+      },
+      "candidate": {
+        "elapsed_ms": 73.5,
+        "peak_hints": 8,
+        "probes": 40,
+        "quality": {
+          "counts": {
+            "admitted": 8,
+            "deferred": 96,
+            "duplicate": 40
+          },
+          "ledger_rows": 8,
+          "ledger_total": "{\"units\":8}",
+          "no_receipt_on_non_admission": true,
+          "unique_live_receipts": true,
+          "within_ceiling": true
+        },
+        "writes": 104
+      },
+      "passed": true
+    },
+    "replay-heavy": {
+      "baseline": {
+        "elapsed_ms": 15.1,
+        "peak_hints": 0,
+        "probes": 0,
+        "quality": {
+          "counts": {
+            "admitted": 10,
+            "duplicate": 90
+          },
+          "ledger_rows": 19,
+          "ledger_total": "{\"units\":19}",
+          "no_receipt_on_non_admission": true,
+          "unique_live_receipts": true,
+          "within_ceiling": true
+        },
+        "writes": 100
+      },
+      "candidate": {
+        "elapsed_ms": 51.0,
+        "peak_hints": 19,
+        "probes": 81,
+        "quality": {
+          "counts": {
+            "admitted": 10,
+            "duplicate": 90
+          },
+          "ledger_rows": 19,
+          "ledger_total": "{\"units\":19}",
+          "no_receipt_on_non_admission": true,
+          "unique_live_receipts": true,
+          "within_ceiling": true
+        },
+        "writes": 19
+      },
+      "passed": true
+    },
+    "restart": {
+      "baseline": {
+        "peak_hints": 0,
+        "probes": 0,
+        "status": "duplicate",
+        "writes": 1
+      },
+      "candidate": {
+        "peak_hints": 1,
+        "probes": 0,
+        "status": "duplicate",
+        "writes": 1
+      },
+      "passed": true
+    },
+    "stale-hint": {
+      "baseline": {
+        "peak_hints": 0,
+        "probes": 0,
+        "status": "admitted",
+        "writes": 1
+      },
+      "candidate": {
+        "peak_hints": 1,
+        "probes": 1,
+        "status": "admitted",
+        "writes": 1
+      },
+      "passed": true
+    },
+    "wrong-operation": {
+      "baseline": {
+        "peak_hints": 0,
+        "probes": 0,
+        "status": "invalid",
+        "writes": 1
+      },
+      "candidate": {
+        "peak_hints": 1,
+        "probes": 1,
+        "status": "invalid",
+        "writes": 0
+      },
+      "passed": true
+    }
+  },
+  "suite": "bounded-sqlite-hints",
+  "version": 1
+}

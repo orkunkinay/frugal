@@ -36,6 +36,18 @@
         "quality"
       ]
     },
+    "bounded-authoritative-admission-hints": {
+      "conditions": "The hint delegates all outcomes to SQLite, has at most 32 entries, and uses the normal transaction on a miss. Benchmark-only. Require a repeated latency benefit under relevant contention before adoption.",
+      "evidence": "rsi/evidence/bounded-sqlite-hints.json",
+      "lesson": "Replay hints converted 81 of 100 writes to reads and added no fresh database operations. Admission totals and restart checks held. The recorded serial replay still took 51.0 ms versus 15.1 ms, so fewer write locks are insufficient grounds to ship it.",
+      "status": "validated",
+      "tags": [
+        "concurrency",
+        "governor",
+        "reliability",
+        "overhead"
+      ]
+    },
     "bounded-experiment-selection": {
       "conditions": "The scores are planning estimates. Search at most 12 eligible experiments and preserve greedy ordering for longer queues and exact ties.",
       "evidence": "rsi/evidence/bounded-planning.json",
