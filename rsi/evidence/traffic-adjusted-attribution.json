@@ -1,0 +1,149 @@
+{
+  "candidate_base": "9f79982aab89bff8be841f5b97f78eaf05459278",
+  "candidate_dirty": false,
+  "elapsed_ms": 11,
+  "passed": true,
+  "protocol_anchor": "6ada59d4a15f3b7bd5592fc11a32a6a87a798550",
+  "protocol_digest": "5f6a6d68e076c839848d1c04203bdcceef52b8f0ac8958406d92a47185346a51",
+  "rows": {
+    "exact-rank": {
+      "raw": "7cb1843637d1622aa82f8ff4521f2f86885722a91f8ca3b8e7c4075f107d5c0f",
+      "traffic": {
+        "direction": "decreased",
+        "route": [
+          "-500",
+          "-350"
+        ],
+        "status": "comparable",
+        "total": null
+      }
+    },
+    "gross-up-intensity-down": {
+      "raw": "7b750b4dfe1e63ddcd9e6bcae22ef4bff957d2b38810b3fae1b88666d0c2b8d8",
+      "traffic": {
+        "direction": "decreased",
+        "route": [
+          "-50",
+          "-50"
+        ],
+        "status": "comparable",
+        "total": [
+          "0",
+          "0"
+        ]
+      }
+    },
+    "incomparable": {
+      "raw": "b7b357bfbc4e78ffa3424374b07f1403cadafb3852be4923394f2bdc11d1738b",
+      "traffic": null
+    },
+    "invalid-count": {
+      "raw": null,
+      "traffic": {
+        "error": "reference request counts must be whole numbers"
+      }
+    },
+    "missing": {
+      "raw": "4533c329c244c51231907957c49ca23605748f5dc4e209508419c8610c0fe5bf",
+      "traffic": {
+        "blockers": [
+          "candidate-missing-requests"
+        ],
+        "status": "unknown"
+      }
+    },
+    "omitted": {
+      "raw": "01337b4756abe0ead8ac266bde468f0a693bb30af55ef50b89eaa61f9baa1752",
+      "traffic": {
+        "direction": "decreased",
+        "route": [
+          "-600",
+          "-400"
+        ],
+        "status": "comparable",
+        "total": [
+          "0",
+          "0"
+        ]
+      }
+    },
+    "ordinary": {
+      "raw": "4533c329c244c51231907957c49ca23605748f5dc4e209508419c8610c0fe5bf",
+      "traffic": null
+    },
+    "rounding-boundary": {
+      "raw": "8721f549cb2c40cb9df5685ef97aad24f7603f3b9604a17000851dbc7f2aebe1",
+      "traffic": {
+        "direction": "decreased",
+        "route": [
+          "-0.000000000000000001",
+          "0"
+        ],
+        "status": "comparable",
+        "total": [
+          "-0.000000000000000001",
+          "0"
+        ]
+      }
+    },
+    "scaled-only": {
+      "raw": "4533c329c244c51231907957c49ca23605748f5dc4e209508419c8610c0fe5bf",
+      "traffic": {
+        "direction": "unchanged",
+        "route": [
+          "0",
+          "0"
+        ],
+        "status": "comparable",
+        "total": [
+          "0",
+          "0"
+        ]
+      }
+    },
+    "uncertain": {
+      "raw": "d5afa2224199d0756a265c739889b6f5b0d874ddacc3dd26f88d02ee87aaf35f",
+      "traffic": {
+        "direction": "unknown",
+        "route": [
+          "-200",
+          "100"
+        ],
+        "status": "comparable",
+        "total": [
+          "0",
+          "0"
+        ]
+      }
+    },
+    "wrong-filter": {
+      "raw": "4533c329c244c51231907957c49ca23605748f5dc4e209508419c8610c0fe5bf",
+      "traffic": {
+        "blockers": [
+          "baseline-request-scope-mismatch"
+        ],
+        "status": "unknown"
+      }
+    },
+    "wrong-window": {
+      "raw": "4533c329c244c51231907957c49ca23605748f5dc4e209508419c8610c0fe5bf",
+      "traffic": {
+        "blockers": [
+          "candidate-request-scope-mismatch"
+        ],
+        "status": "unknown"
+      }
+    },
+    "zero": {
+      "raw": "4533c329c244c51231907957c49ca23605748f5dc4e209508419c8610c0fe5bf",
+      "traffic": {
+        "blockers": [
+          "baseline-zero-requests"
+        ],
+        "status": "unknown"
+      }
+    }
+  },
+  "suite": "traffic-adjusted-attribution",
+  "version": 1
+}

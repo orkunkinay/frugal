@@ -93,6 +93,7 @@
       "suite": "ambleout-route-graph"
     },
     "attribution-traffic-normalization": {
+      "baseline_commit": "5ce7d52cbbdc951c73d28ff65eeb2f6a35bcf25d",
       "estimate": {
         "confidence": ".84",
         "effort_usd": 1,
@@ -106,9 +107,13 @@
         "seconds": 30,
         "tokens": 3500
       },
+      "evidence": "rsi/evidence/traffic-adjusted-attribution.json",
+      "evidence_sha256": "ad9d040895872ca96c1c05c129689d5a57f69f9a55c3bed27ed604b3b4bc4e29",
+      "experiment_elapsed_ms": "11",
       "hypothesis": "Compare route resource consumption per thousand observed project requests using independent same-scope exposure counts. Preserve gross usage and interval uncertainty, and distinguish traffic-scaled comparisons from deployment causality.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "6ada59d4a15f3b7bd5592fc11a32a6a87a798550",
+      "status": "accepted",
+      "suite": "traffic-adjusted-attribution"
     },
     "audit-persisted-evidence": {
       "baseline_commit": "557069c2514c69446a67d43385e6b9521217f86e",
@@ -1246,6 +1251,24 @@
       "protocol_anchor": "d8925d5223a6d6820046afc1ee421009c9c7e16a",
       "status": "accepted",
       "suite": "batch-trace-guidance"
+    },
+    "traffic-mix-standardization": {
+      "estimate": {
+        "confidence": ".73",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".93",
+        "impact_usd": 77,
+        "implementation_usd": 12,
+        "information_usd": 15,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 27,
+        "tokens": 3500
+      },
+      "hypothesis": "Decompose a measured per-request change into workload composition and within-class resource intensity. Require exhaustively matched workload classes and expose incomplete comparability instead of inferring savings.",
+      "status": "queued",
+      "suite": null
     },
     "validated-weekday-forecast": {
       "baseline_commit": "1f03baacb6b8f06cc61b4cb2e307cfb7f42d6797",

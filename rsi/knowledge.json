@@ -641,6 +641,18 @@
         "legacy-cron"
       ]
     },
+    "traffic-adjusted-route-observations": {
+      "conditions": "Compare resource usage per thousand observed project requests using independent counts with identical window, project, account, environment and filters. Check route and traffic composition separately before drawing a deployment conclusion.",
+      "evidence": "rsi/evidence/traffic-adjusted-attribution.json",
+      "lesson": "In a local fixture, origin transfer rose by 300 bytes for one route while its transfer per thousand project requests fell by 50 bytes. Missing and mismatched exposure left rate comparisons unknown and omitted route groups stayed bounded.",
+      "status": "validated",
+      "tags": [
+        "vercel",
+        "traffic",
+        "measurement",
+        "growth"
+      ]
+    },
     "uncertainty-aware-architecture-frontier": {
       "conditions": "Use conservative low/high ranges from matched scope and units. Cross-scenario correlation is not represented by independent intervals.",
       "evidence": "rsi/evidence/interval-frontier.json",
