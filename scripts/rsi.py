@@ -155,8 +155,13 @@ def net_value(document):
     return result
 
 
-LEGACY_SUITES = {"diff-scan", "context", "forecast", "regime-confirmation"}
+BASELINE_FREE_SUITES = {"forecast", "regime-confirmation"}
+HISTORICAL_BASELINES = {
+    "diff-scan": "6f7ee518db26e7d51bf33f53daed9ff3a56082e7",
+    "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
+}
 SUITES = {
+    "legacy-baseline": ("rsi/legacy-baseline-protocol-v1.json", "benchmarks/rsi_legacy_baseline.py"),
     "batch-evidence-inputs": ("rsi/batch-input-protocol-v1.json", "benchmarks/rsi_batch_inputs.py"),
     "relative-git-inventory": ("rsi/git-relative-protocol-v1.json", "benchmarks/rsi_relative_git.py"),
     "brief-graph-effort": ("rsi/brief-graph-protocol-v1.json", "benchmarks/rsi_brief_graph.py"),
@@ -230,13 +235,16 @@ def verdict(state, evidence, entry=None):
     anchor = commit_hash(entry.get("protocol_anchor", state["protocol_anchor"]))
     if evidence["protocol_anchor"] != anchor:
         raise ValueError("report uses a different protocol anchor")
-    verify_revision(anchor, entry.get("baseline_commit"), evidence.get("candidate_base"))
     suite = evidence["suite"]
     protocol_path, runner = SUITES[suite]
+    historical_baseline = HISTORICAL_BASELINES.get(suite)
+    baseline = historical_baseline or entry.get("baseline_commit")
+    verify_revision(historical_baseline or anchor, None if historical_baseline else baseline,
+                    evidence.get("candidate_base"))
     pinned_paths = (protocol_path, runner)
     revisions = [f"{anchor}:{path}" for path in pinned_paths]
-    if suite not in LEGACY_SUITES:
-        baseline = commit_hash(entry["baseline_commit"])
+    if suite not in BASELINE_FREE_SUITES:
+        baseline = commit_hash(baseline)
         revisions.append(f"{baseline}:rsi/evidence/{suite}-baseline.json")
     protocol_bytes, runner_bytes, *baseline_blobs = frozen_blobs(revisions)
     digest = hashlib.sha256()
@@ -251,15 +259,17 @@ def verdict(state, evidence, entry=None):
     if set(rows) != set(contract["scenarios"]) or type(evidence["passed"]) is not bool:
         raise ValueError("report must contain a complete paired experiment")
     ratio = number(contract.get("max_ratio", 1))
+    baseline_report = json.loads(baseline_blobs[0]) if baseline_blobs else None
+    if historical_baseline and baseline_report["protocol_anchor"] != anchor:
+        raise ValueError("historical baseline uses a different protocol anchor")
+    reference = baseline_report["rows"] if baseline_report is not None else None
     if suite == "diff-scan":
-        reference = load(ROOT / "rsi/evidence/diff-scan-baseline.json")["rows"]
         passed = all(row["quality_passed"] is True
                      and row["baseline_findings"] == reference[key]["baseline_findings"]
                      and row["baseline"]["reads"] == reference[key]["baseline"]["reads"]
                      and number(row["candidate"]["reads"]) <= ratio * number(row["baseline"]["reads"])
                      for key, row in rows.items())
     elif suite == "context":
-        reference = load(ROOT / "rsi/evidence/context-baseline.json")["rows"]
         passed = all(row["quality_passed"] is True
                      and row["full_json_bytes"] == reference[key]["full_json_bytes"]
                      and row["full_findings"] == reference[key]["full_findings"]
@@ -273,8 +283,6 @@ def verdict(state, evidence, entry=None):
         passed = all(after <= before for before, after in errors) and any(
             after < before for before, after in errors)
     else:
-        reference = json.loads(baseline_blobs[0])["rows"]
-
         def decimal_or_none(value):
             return None if value is None else number(value, signed=True)
 
@@ -312,6 +320,8 @@ def verdict(state, evidence, entry=None):
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
                          for key, row in rows.items())
+        elif suite == "legacy-baseline":
+            passed = all(row["observed"] == reference[key]["expected"] for key, row in rows.items())
         elif suite == "batch-evidence-inputs":
             historic = rows["historical-reports"]
             prior = reference["historical-reports"]
