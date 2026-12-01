@@ -232,11 +232,35 @@ def masked_js(source):
     return LEX.sub(mask, source)
 
 
+PYTHON_COMPREHENSIONS = (ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)
+PYTHON_CALL_BOUNDARIES = (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)
+
+
+def repeated_context(node, parents):
+    while (parent := parents.get(node)) is not None:
+        if isinstance(parent, PYTHON_CALL_BOUNDARIES):
+            break
+        if isinstance(parent, ast.comprehension):
+            container = parents[parent]
+            if node is not parent.iter or parent is not container.generators[0]:
+                return container
+            # The outermost iterable is evaluated once per comprehension execution.
+            node = container
+            continue
+        if isinstance(parent, PYTHON_COMPREHENSIONS):
+            return parent
+        if isinstance(parent, (ast.For, ast.AsyncFor)) and node is not parent.iter and node not in parent.orelse:
+            return parent
+        if isinstance(parent, ast.While) and node not in parent.orelse:
+            return parent
+        node = parent
+    return None
+
+
 def python_signals(source):
     tree = ast.parse(source)
     imports = []
     observations = []
-    loop_types = (ast.For, ast.AsyncFor, ast.While)
     parents = {}
     for parent in ast.walk(tree):
         for child in ast.iter_child_nodes(parent):
@@ -254,16 +278,13 @@ def python_signals(source):
         if attr == "create" and isinstance(node.func.value, ast.Attribute):
             if node.func.value.attr in {"completions", "responses", "messages"}:
                 observations.append(("provider-call", node.lineno))
-        ancestor = parents.get(node)
-        while ancestor and not isinstance(ancestor, (*loop_types, ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)):
-            ancestor = parents.get(ancestor)
-        if isinstance(ancestor, loop_types):
-            if attr in {"query", "execute", "select", "fetchall", "request", "rpc"}:
-                observations.append(("loop-query", node.lineno))
-                if isinstance(ancestor, ast.While) and isinstance(ancestor.test, ast.Constant) and ancestor.test.value is True:
-                    observations.append(("unbounded-loop", node.lineno))
-            if attr in {"info", "debug", "log"}:
-                observations.append(("loop-logging", node.lineno))
+        query = attr in {"query", "execute", "select", "fetchall", "request", "rpc"}
+        logging = attr in {"info", "debug", "log"}
+        if not (query or logging) or (context := repeated_context(node, parents)) is None:
+            continue
+        observations.append(("loop-query" if query else "loop-logging", node.lineno))
+        if query and isinstance(context, ast.While) and isinstance(context.test, ast.Constant) and context.test.value is True:
+            observations.append(("unbounded-loop", node.lineno))
     return imports, observations
 
 

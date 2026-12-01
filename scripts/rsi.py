@@ -161,6 +161,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 SUITES = {
+    "python-iteration-fanout": ("rsi/python-iteration-protocol-v1.json", "benchmarks/rsi_python_iteration.py"),
     "bounded-sqlite-hints": ("rsi/sqlite-hints-protocol-v1.json", "benchmarks/rsi_sqlite_hints.py"),
     "sqlite-replay-fast-path": ("rsi/sqlite-replay-protocol-v1.json", "benchmarks/rsi_sqlite_replay.py"),
     "shared-budget-crossing": ("rsi/budget-crossing-protocol-v1.json", "benchmarks/rsi_budget_crossing.py"),
@@ -323,6 +324,10 @@ def verdict(state, evidence, entry=None):
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
                          for key, row in rows.items())
+        elif suite == "python-iteration-fanout":
+            passed = all(row["counts"] == reference[key]["counts"]
+                         and row["observed"] == reference[key]["expected"]
+                         and row["unbounded"] == reference[key]["unbounded"] for key, row in rows.items())
         elif suite == "bounded-sqlite-hints":
             passed = True
             controls = {"stale-hint": (1, 1), "restart": (1, 0), "wrong-operation": (0, 1)}
