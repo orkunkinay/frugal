@@ -11,6 +11,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from engine.comparison import compare_workloads
 from engine.cost import prices
 from engine.data import as_json, load
 from engine.discovery import brief_scan, scan
@@ -47,7 +48,12 @@ def cli():
     gate.add_argument("--kind", choices=["measured", "projected"], required=True)
     gate.add_argument("--scenario", default="expected")
 
-    for command in (estimates, projection, gate):
+    paired = commands.add_parser("compare-workloads", help="compare complete projected bills at matched demand")
+    paired.add_argument("baseline")
+    paired.add_argument("candidate")
+    paired.add_argument("--demand", action="append", required=True, help="matching usage metric; repeat as needed")
+
+    for command in (estimates, projection, gate, paired):
         command.add_argument("--pricing", help="JSON price profile overrides")
         command.add_argument("--as-of", help="evaluate pricing and exception age on YYYY-MM-DD")
 
@@ -97,6 +103,8 @@ def run(args):
     profiles = prices(load(ROOT / "pricing" / "catalog.json"), load(args.pricing) if args.pricing else None)
     if args.command == "estimate":
         return simulate(load(args.workload), profiles, args.as_of, sensitivity=not args.no_sensitivity), 0
+    if args.command == "compare-workloads":
+        return compare_workloads(load(args.baseline), load(args.candidate), profiles, args.demand, args.as_of), 0
     if args.command == "forecast":
         return forecast(load(args.series), profiles, args.as_of), 0
 
