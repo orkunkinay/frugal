@@ -307,6 +307,17 @@
         "delay"
       ]
     },
+    "lazy-rsi-verification": {
+      "conditions": "Routine planning, summary and quick audit avoid the verifier. Deep review and recording still load their pinned criteria. Source bytes and local timings are resource proxies.",
+      "evidence": "rsi/evidence/lazy-rsi-verification.json",
+      "lesson": "The routine entry point fell from 49,347 to 21,591 bytes. Five command results matched and verification loaded only for a deep audit.",
+      "status": "validated",
+      "tags": [
+        "overhead",
+        "benchmark",
+        "context"
+      ]
+    },
     "matched-meter-cost": {
       "conditions": "Match demand and product quality, include all changed meters and fees, and sweep several reuse levels. The synthetic dollars are illustrative.",
       "evidence": "rsi/evidence/meter-coupling.json",

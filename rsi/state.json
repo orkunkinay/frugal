@@ -367,6 +367,7 @@
       "suite": "deep-log-audit"
     },
     "defer-rsi-verifier-load": {
+      "baseline_commit": "0427822f625ecd438543c70895ff16eba4450dfc",
       "estimate": {
         "confidence": ".85",
         "effort_usd": 2,
@@ -380,9 +381,13 @@
         "seconds": 27,
         "tokens": 2900
       },
+      "evidence": "rsi/evidence/lazy-rsi-verification.json",
+      "evidence_sha256": "bee7b180aebf74d12b1ea6ff916e093d26f10f5ffe72fa229d6a4a34b3aac40e",
+      "experiment_elapsed_ms": "1631",
       "hypothesis": "Defer the growing acceptance verifier until record or deep audit so routine planning and reporting load less code without changing historical decisions.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "ffdfdf736861040501b6530ab265d2ff2479f1b9",
+      "status": "accepted",
+      "suite": "lazy-rsi-verification"
     },
     "diff-entrypoint-impact": {
       "baseline_commit": "1d0458498b5f4971e5613afc231d637ebada7c2d",
@@ -1220,6 +1225,24 @@
       "protocol_anchor": "bfa144f9381da58fd3df241d47b15d14e7f36901",
       "status": "accepted",
       "suite": "bounded-authority"
+    },
+    "weekday-aware-anomaly": {
+      "estimate": {
+        "confidence": ".68",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".86",
+        "impact_usd": 24,
+        "implementation_usd": 5,
+        "information_usd": 8,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 18,
+        "tokens": 2000
+      },
+      "hypothesis": "Use held-out weekday evidence to explain regular peaks and retain an independent anomaly signal for genuine spikes.",
+      "status": "queued",
+      "suite": null
     }
   },
   "protocol_anchor": "6f9b9a5f0063cd519d3cbb89ae9b0370d0e06e36",
