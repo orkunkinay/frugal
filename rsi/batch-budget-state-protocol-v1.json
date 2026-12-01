@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "suites": {
+    "batch-budget-state": {
+      "scenarios": ["steady", "single", "duplicates-only", "deferred-only", "already-frozen", "outside-cycle", "external-and-fallback", "conflicting-key", "rollover"],
+      "effort": {"steady": [1, 1], "single": [1, 1], "duplicates-only": [0, 0], "deferred-only": [1, 0], "already-frozen": [1, 0], "outside-cycle": [0, 0], "external-and-fallback": [1, 1], "conflicting-key": [1, 0], "rollover": [1, 1]},
+      "quality": "Retain per-item ordered decisions, fallbacks, hints, reservation records, external usage, budget totals, settlement behavior and error handling. Count only budget-row queries. Read no state for duplicate and expired batches, write none for no admissions or an aborted batch."
+    }
+  }
+}
