@@ -138,7 +138,50 @@ def _forecast(series, profiles, as_of):
                         result = lo
                 budget["days_to_limit"][label] = result
                 budget["status"][label] = status
-    return dict(version=1, kind="projected", scope=series["scope"], source=series["source"],
-                cycle=dict(start=start, end=end, complete_through=cutoff,
-                           unreported_days=max(0, (calendar_date(as_of) - cutoff).days) if as_of else None),
-                meters=meter_results, projected=projected, pricing=bills, budget=budget)
+    result = dict(version=1, kind="projected", scope=series["scope"], source=series["source"],
+                  cycle=dict(start=start, end=end, complete_through=cutoff,
+                             unreported_days=max(0, (calendar_date(as_of) - cutoff).days) if as_of else None),
+                  meters=meter_results, projected=projected, pricing=bills, budget=budget)
+    if "events" in series:
+        usage, windows = project_events(series["events"], meter_results, projected["expected"], cutoff, end)
+        price = None
+        if bills:
+            conditional_meters = {key: usage.get(key, {"value": None, "unit": unit})
+                                  for key, unit in series["billable_meters"].items()}
+            price = quote(profiles, series["accounts"], conditional_meters, series["currency"], as_of)
+        result["conditional"] = dict(kind="projected", events=windows, usage=usage, pricing=price)
+    return result
+
+
+def project_events(events, meters, expected, cutoff, end):
+    """Replace expected daily increments for bounded future windows."""
+    if not isinstance(events, list) or not 1 <= len(events) <= 20:
+        raise ValueError("conditional forecast requires 1–20 events")
+    by_meter = defaultdict(list)
+    for item in events:
+        start, until = calendar_date(item["start"]), calendar_date(item["end"])
+        key = item["meter"]
+        if not cutoff <= start < until <= end:
+            raise ValueError("event window must be unobserved and within the cycle")
+        if key not in expected or item["unit"] != expected[key]["unit"]:
+            raise ValueError("event must match a meter and unit with a current projection")
+        if not isinstance(item["source"], str) or not item["source"].strip():
+            raise ValueError("event requires an independent source description")
+        by_meter[key].append(dict(meter=key, unit=item["unit"], start=start, end=until,
+                                  rate_per_day=number(item["rate_per_day"]), source=item["source"]))
+    usage = dict(expected)
+    windows = []
+    for key in sorted(by_meter):
+        meter = meters[key]
+        daily = meter["rate_per_day"]["expected"]
+        amount = meter["current"] + daily * (end - cutoff).days
+        previous = cutoff
+        for window in sorted(by_meter[key], key=lambda item: item["start"]):
+            start, until = window["start"], window["end"]
+            if start < previous:
+                raise ValueError("event windows for a meter must not overlap")
+            amount += (window["rate_per_day"] - daily) * (until - start).days
+            previous = until
+            windows.append(window)
+        usage[key] = dict(unit=meter["unit"], value=amount.quantize(number("1e-18")))
+    return usage, windows
