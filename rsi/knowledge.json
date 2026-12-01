@@ -313,6 +313,17 @@
         "traffic"
       ]
     },
+    "resource-only-paths-skip-pricebook": {
+      "conditions": "When no pricing override is requested, measured policies use the supplied snapshot and meter-only forecasts use usage without looking up tariffs. Projected money paths still read the book.",
+      "evidence": "rsi/evidence/unpriced-paths.json",
+      "lesson": "Five cases no longer read the default price catalog. A measured gate ran with the catalog unavailable, and all healthy outputs and status codes were unchanged.",
+      "status": "validated",
+      "tags": [
+        "overhead",
+        "billing",
+        "measurement"
+      ]
+    },
     "retrieve-lessons-by-evidence-outcome": {
       "conditions": "Use a status filter when looking specifically for failed or conditional approaches. No filter preserves the original overlap ranking.",
       "evidence": "rsi/evidence/memory-outcomes.json",

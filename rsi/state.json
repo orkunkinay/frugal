@@ -762,6 +762,7 @@
       "suite": "stale-meter-observation"
     },
     "unpriced-paths-skip-catalog": {
+      "baseline_commit": "ca89e1fadea4bb0a595a8a14bcc3d15e75a68b88",
       "estimate": {
         "confidence": ".92",
         "effort_usd": 1,
@@ -775,9 +776,13 @@
         "seconds": 14,
         "tokens": 1450
       },
+      "evidence": "rsi/evidence/unpriced-paths.json",
+      "evidence_sha256": "e7f6500640f235f61d96f79106d269636117fe4b431fb8237540518596273460",
+      "experiment_elapsed_ms": "23",
       "hypothesis": "Avoid loading price catalogs for measured policies and meter-only forecasts when no pricing override was requested.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "4d0ef8a3efe264bd855be0b2020f7e5f46446358",
+      "status": "accepted",
+      "suite": "unpriced-paths"
     },
     "version-check-budget": {
       "baseline_commit": "42d6abf8e7445dcf769c4f98049fa79c959f39ed",
