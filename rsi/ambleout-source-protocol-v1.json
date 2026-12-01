@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "revisions": {"before": "54e70795", "updated": "f10d5f1c"},
+  "suites": {
+    "ambleout-route-graph": {
+      "scenarios": ["old-canonical", "updated-canonical", "updated-filtered"],
+      "quality": "Distinguish three old dynamic canonical routes, three static-first canonical routes and their three dynamic filtered twins. PostgreSQL remains a possible dependency on all nine static traces. Report source evidence without measuring or inferring production execution or charges."
+    }
+  }
+}
