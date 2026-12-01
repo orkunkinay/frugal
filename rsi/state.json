@@ -727,6 +727,24 @@
       "status": "accepted",
       "suite": "policy-demand-match"
     },
+    "measured-output-match": {
+      "estimate": {
+        "confidence": ".93",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".9",
+        "impact_usd": 43,
+        "implementation_usd": 8,
+        "information_usd": 11,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 28,
+        "tokens": 3200
+      },
+      "hypothesis": "Add an opt-in measured policy check that matches replay output fingerprints, so lower origin usage cannot overrule missing or changed content such as stale cache responses.",
+      "status": "queued",
+      "suite": null
+    },
     "meter-coupling": {
       "baseline_commit": "4a87e94976874de54f4fbfaa398b90815e884bae",
       "estimate": {
@@ -956,6 +974,7 @@
       "suite": "forecast"
     },
     "reuse-batch-budget-state": {
+      "baseline_commit": "f5e27bc49e48368aeea629bdecca9f1fab4aeb8d",
       "estimate": {
         "confidence": ".86",
         "effort_usd": 1,
@@ -969,9 +988,13 @@
         "seconds": 28,
         "tokens": 3200
       },
+      "evidence": "rsi/evidence/batch-budget-state.json",
+      "evidence_sha256": "9f22f48078e5cc20163ceecc69842416afeeddc043f7edbbcd0b6b97afaea316",
+      "experiment_elapsed_ms": "32",
       "hypothesis": "Once a governor batch owns the ledger lock, read its budget state lazily at most once and persist one final update. Verify every receipt, budget decision, external charge, and rollback against the current grouped behavior.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "a2aec3e6a82da6b7fda2ba9e81ed24b126f1dab8",
+      "status": "accepted",
+      "suite": "batch-budget-state"
     },
     "reuse-sensitivity-baseline-price": {
       "baseline_commit": "35d7a93a46b0cbac089ae0d8a28872b1799a4357",

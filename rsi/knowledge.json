@@ -49,9 +49,9 @@
       ]
     },
     "bounded-admission-groups": {
-      "conditions": "Submit ordered groups of at most 32 already-ready background jobs. Larger transactions can hold the ledger lock longer. Jobs and effects need their own durable state and idempotency.",
+      "conditions": "Submit ordered groups of at most 32 already-ready background jobs. Larger transactions can hold the ledger lock longer. Within the transaction the single locked budget snapshot can be reused. Jobs and effects need durable state and idempotency.",
       "evidence": "rsi/evidence/batched-admissions.json",
-      "lesson": "Grouped admissions took six SQLite transactions instead of 96. Parallel attempts reserved exactly the same ceilings, and a conflicting group rolled back every new reservation.",
+      "lesson": "Grouped admissions took six SQLite transactions instead of 96. A 32-item group later went from 32 budget-row reads and writes each to one each. Controls kept parity on concurrency, receipts and rollback.",
       "status": "validated",
       "tags": [
         "runtime",

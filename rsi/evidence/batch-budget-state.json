@@ -1,0 +1,93 @@
+{
+  "candidate_base": "adb21757ca76c2ab6ae9bfeb579de037c3b11bde",
+  "candidate_dirty": false,
+  "elapsed_ms": 32,
+  "passed": true,
+  "protocol_anchor": "a2aec3e6a82da6b7fda2ba9e81ed24b126f1dab8",
+  "protocol_digest": "b3c2c2cb6e0dcd4542be128fc50ed5f6ddefeebfaee7a2ed29b3497b78c5d939",
+  "rows": {
+    "already-frozen": {
+      "admitted": 0,
+      "effort": {
+        "reads": 1,
+        "writes": 0
+      },
+      "error": false,
+      "quality": "63a4191d54969b02c142a7ba8bb1a41fbaf7b988a8d6a555a1c15a7ba6766c7e"
+    },
+    "conflicting-key": {
+      "admitted": 0,
+      "effort": {
+        "reads": 1,
+        "writes": 0
+      },
+      "error": true,
+      "quality": "c0c533163a62fdf3b3fa9431b7471055d1c70687dff037bd20dbb6f0e4864a36"
+    },
+    "deferred-only": {
+      "admitted": 0,
+      "effort": {
+        "reads": 1,
+        "writes": 0
+      },
+      "error": false,
+      "quality": "11cd66f92c6c9d606367ce6bd037a7b73497fb62e002bab0296ed3b7fccd3156"
+    },
+    "duplicates-only": {
+      "admitted": 0,
+      "effort": {
+        "reads": 0,
+        "writes": 0
+      },
+      "error": false,
+      "quality": "841e71ef01e20af94a885b8b60e854da57d79d54685006e61e1c228a5fb006b2"
+    },
+    "external-and-fallback": {
+      "admitted": 4,
+      "effort": {
+        "reads": 1,
+        "writes": 1
+      },
+      "error": false,
+      "quality": "5f1274485b9b48d22575f61c93856a39ea4d6a8fbedb703905da5f1c6e78ded9"
+    },
+    "outside-cycle": {
+      "admitted": 0,
+      "effort": {
+        "reads": 0,
+        "writes": 0
+      },
+      "error": false,
+      "quality": "f3b9ebc6f6d54d44dff8642d53666e4f3f1de0dd4f2e5408d0af81bdf10dd605"
+    },
+    "rollover": {
+      "admitted": 2,
+      "effort": {
+        "reads": 1,
+        "writes": 1
+      },
+      "error": false,
+      "quality": "12dbfebaa24599be6cd651c5da5cbf035e55ff2a0e5ae74c9c6a5427e1451fa7"
+    },
+    "single": {
+      "admitted": 1,
+      "effort": {
+        "reads": 1,
+        "writes": 1
+      },
+      "error": false,
+      "quality": "4f7c02ebdbeb3a8e6d92c9250fa3c170426fc90f75736f4d7cdfa4e7c5e32daf"
+    },
+    "steady": {
+      "admitted": 32,
+      "effort": {
+        "reads": 1,
+        "writes": 1
+      },
+      "error": false,
+      "quality": "888318d13a878008ef7bc46529386be62ea9ed682bfa002cd2d9aae05ec81620"
+    }
+  },
+  "suite": "batch-budget-state",
+  "version": 1
+}
