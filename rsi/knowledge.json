@@ -23,6 +23,17 @@
         "analysis"
       ]
     },
+    "event-conditioned-forecast": {
+      "conditions": "Use only as an explicit scenario and retain the default. Independently check whether and when the change occurred.",
+      "evidence": "rsi/evidence/event-forecast.json",
+      "lesson": "Schedule inputs removed forecast error in two deliberately matching synthetic cases and added error when an event was cancelled.",
+      "status": "validated",
+      "tags": [
+        "forecast",
+        "growth",
+        "traffic"
+      ]
+    },
     "matched-meter-cost": {
       "conditions": "Match demand and product quality, include all changed meters and fees, and sweep several reuse levels. The synthetic dollars are illustrative.",
       "evidence": "rsi/evidence/meter-coupling.json",
@@ -31,6 +42,18 @@
       "tags": [
         "caching",
         "database",
+        "billing",
+        "architecture"
+      ]
+    },
+    "nonmonotonic-reuse": {
+      "conditions": "Sample tier boundaries and high reuse, and treat unknown pricing as unknown at each point. This is tariff arithmetic, not evidence of real savings.",
+      "evidence": "rsi/evidence/reuse-sweep.json",
+      "lesson": "A synthetic origin tier and growing cache residency produced both a sampled crossing and a later tie. Higher reuse was more expensive at the top of the sweep.",
+      "status": "validated",
+      "tags": [
+        "caching",
+        "storage",
         "billing",
         "architecture"
       ]

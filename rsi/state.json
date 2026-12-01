@@ -45,6 +45,7 @@
       "suite": "context"
     },
     "external-event-scenarios": {
+      "baseline_commit": "8d9a3cf21afc40562a4336fe77ed1f7297438fdc",
       "estimate": {
         "confidence": ".5",
         "effort_usd": 1,
@@ -58,9 +59,13 @@
         "seconds": 10,
         "tokens": 1000
       },
+      "evidence": "rsi/evidence/event-forecast.json",
+      "evidence_sha256": "07401e58b3be20d3f7c3e851d2e012d6ca0d5b2a322bb0d6d650f25e3a072775",
+      "experiment_elapsed_ms": "9",
       "hypothesis": "Compare a scheduled or independently confirmed demand change as an explicitly conditioned forecast scenario while preserving the default.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "4d7a61b7d59384afcb354f7a031c81d00d43d3f6",
+      "status": "accepted",
+      "suite": "event-forecast"
     },
     "focus-scan": {
       "estimate": {
@@ -83,6 +88,24 @@
       "status": "accepted",
       "suite": "diff-scan"
     },
+    "freshness-vs-residency": {
+      "estimate": {
+        "confidence": ".6",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".8",
+        "impact_usd": 50,
+        "implementation_usd": 7,
+        "information_usd": 11,
+        "risk": "medium",
+        "risk_usd": 0,
+        "seconds": 14,
+        "tokens": 1600
+      },
+      "hypothesis": "Compare revision-aware invalidation against direct reads and a bounded TTL across sparse, warm and high-churn traffic while preserving freshness and tenant isolation.",
+      "status": "queued",
+      "suite": null
+    },
     "long-lived-index": {
       "estimate": {
         "confidence": ".2",
@@ -98,6 +121,24 @@
         "tokens": 2400
       },
       "hypothesis": "A persistent full-repository index is worth its invalidation and maintenance overhead for typical one-off audits.",
+      "status": "queued",
+      "suite": null
+    },
+    "measurement-latency": {
+      "estimate": {
+        "confidence": ".5",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".8",
+        "impact_usd": 21,
+        "implementation_usd": 3,
+        "information_usd": 8,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 9,
+        "tokens": 900
+      },
+      "hypothesis": "Distinguish stale or suppressed billing feeds from true zero demand before forecasting a decline.",
       "status": "queued",
       "suite": null
     },
@@ -124,6 +165,24 @@
       "status": "accepted",
       "suite": "meter-coupling"
     },
+    "real-meter-coverage": {
+      "estimate": {
+        "confidence": ".45",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".8",
+        "impact_usd": 42,
+        "implementation_usd": 3,
+        "information_usd": 8,
+        "risk": "medium",
+        "risk_usd": 0,
+        "seconds": 18,
+        "tokens": 1700
+      },
+      "hypothesis": "Reconcile independent usage and tariff scopes for a real service when approved inputs are available; report missing cache and storage residency explicitly.",
+      "status": "queued",
+      "suite": null
+    },
     "responsive-forecast": {
       "estimate": {
         "confidence": ".55",
@@ -146,6 +205,7 @@
       "suite": "forecast"
     },
     "reuse-break-even-coverage": {
+      "baseline_commit": "8d9a3cf21afc40562a4336fe77ed1f7297438fdc",
       "estimate": {
         "confidence": ".65",
         "effort_usd": 4,
@@ -159,9 +219,13 @@
         "seconds": 12,
         "tokens": 1200
       },
+      "evidence": "rsi/evidence/reuse-sweep.json",
+      "evidence_sha256": "206e9e073eb987a538495ce3bb226ab0788fd8af7cb82b9248f8d490de89b696",
+      "experiment_elapsed_ms": "14",
       "hypothesis": "Compare a profiled reuse sweep spanning billing tier boundaries, storage residency and multiple providers, then replay a matched real workload if inputs are available.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "4d7a61b7d59384afcb354f7a031c81d00d43d3f6",
+      "status": "accepted",
+      "suite": "reuse-sweep"
     },
     "revision-aware-reuse": {
       "estimate": {

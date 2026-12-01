@@ -1,0 +1,36 @@
+{
+  "candidate_base": "ed0b65c780ae0031270931124cfb30a290b9e925",
+  "candidate_dirty": false,
+  "elapsed_ms": 9,
+  "passed": true,
+  "protocol_anchor": "4d7a61b7d59384afcb354f7a031c81d00d43d3f6",
+  "protocol_digest": "6ccdd3a29a7cd160a479214b66a3022051a4f348106e65c9d2a6f4ee63147ee9",
+  "rows": {
+    "cancelled-event": {
+      "actual": 700,
+      "baseline_error": "0.000000000000000000",
+      "candidate_error": "400.000000000000000000",
+      "expected_event_error": 400,
+      "passes": true,
+      "unchanged_default": true
+    },
+    "scheduled-burst": {
+      "actual": 1100,
+      "baseline_error": "400.000000000000000000",
+      "candidate_error": "0.000000000000000000",
+      "expected_event_error": 0,
+      "passes": true,
+      "unchanged_default": true
+    },
+    "staged-recovery": {
+      "actual": 1120,
+      "baseline_error": "420.000000000000000000",
+      "candidate_error": "0.000000000000000000",
+      "expected_event_error": 0,
+      "passes": true,
+      "unchanged_default": true
+    }
+  },
+  "suite": "event-forecast",
+  "version": 1
+}

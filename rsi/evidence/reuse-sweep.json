@@ -1,0 +1,74 @@
+{
+  "candidate_base": "00720bf6b9258b17deeb883a48f9d3168d19da33",
+  "candidate_dirty": false,
+  "elapsed_ms": 14,
+  "passed": true,
+  "protocol_anchor": "4d7a61b7d59384afcb354f7a031c81d00d43d3f6",
+  "protocol_digest": "6ccdd3a29a7cd160a479214b66a3022051a4f348106e65c9d2a6f4ee63147ee9",
+  "rows": {
+    "stale-prices": {
+      "baseline": "17.00",
+      "expected_brackets": [],
+      "expected_deltas": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "expected_ties": [],
+      "observed_brackets": [],
+      "observed_deltas": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "observed_ties": [],
+      "passes": true
+    },
+    "tier-crossings": {
+      "baseline": "17.00",
+      "expected_brackets": [
+        [
+          "0.2",
+          "0.4"
+        ]
+      ],
+      "expected_deltas": [
+        "1.5",
+        "0.5",
+        "-0.5",
+        "0",
+        "0.5",
+        "2.5"
+      ],
+      "expected_ties": [
+        "0.5"
+      ],
+      "observed_brackets": [
+        [
+          "0.2",
+          "0.4"
+        ]
+      ],
+      "observed_deltas": [
+        "1.500",
+        "0.500",
+        "-0.500",
+        "0.000",
+        "0.500",
+        "2.500"
+      ],
+      "observed_ties": [
+        "0.5"
+      ],
+      "passes": true
+    }
+  },
+  "suite": "reuse-sweep",
+  "version": 1
+}

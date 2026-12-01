@@ -140,7 +140,9 @@ def verdict(state, evidence, entry=None):
     if len(anchor) != 40 or any(letter not in "0123456789abcdef" for letter in anchor):
         raise ValueError("protocol anchor must be a full commit hash")
     suite = evidence["suite"]
-    if suite in {"regime-confirmation", "meter-coupling"}:
+    if suite in {"reuse-sweep", "event-forecast"}:
+        protocol_path, runner = "rsi/round3-protocol-v1.json", "benchmarks/rsi_round3.py"
+    elif suite in {"regime-confirmation", "meter-coupling"}:
         protocol_path, runner = "rsi/round2-protocol-v1.json", "benchmarks/rsi_round2.py"
     elif suite == "context":
         protocol_path, runner = "rsi/context-protocol-v1.json", "benchmarks/rsi_context.py"
@@ -180,19 +182,35 @@ def verdict(state, evidence, entry=None):
         errors = [(number(row["baseline_error"]), number(row["candidate_error"])) for row in rows.values()]
         passed = all(after <= before for before, after in errors) and any(
             after < before for before, after in errors)
-    elif suite == "meter-coupling":
+    elif suite in {"meter-coupling", "event-forecast", "reuse-sweep"}:
         baseline = entry["baseline_commit"]
         if len(baseline) != 40 or any(letter not in "0123456789abcdef" for letter in baseline):
             raise ValueError("baseline must be a full commit hash")
-        reference = json.loads(git("show", f"{baseline}:rsi/evidence/meter-coupling-baseline.json"))["rows"]
+        reference = json.loads(git("show", f"{baseline}:rsi/evidence/{suite}-baseline.json"))["rows"]
 
         def decimal_or_none(value):
             return None if value is None else number(value, signed=True)
 
-        passed = all(number(row["baseline"]) == number(reference[key]["baseline"])
-                     and decimal_or_none(row["observed_delta"]) == decimal_or_none(reference[key]["expected_delta"])
-                     and row["observed_direction"] == reference[key]["expected_direction"]
-                     for key, row in rows.items())
+        if suite == "meter-coupling":
+            passed = all(number(row["baseline"]) == number(reference[key]["baseline"])
+                         and decimal_or_none(row["observed_delta"]) == decimal_or_none(reference[key]["expected_delta"])
+                         and row["observed_direction"] == reference[key]["expected_direction"]
+                         for key, row in rows.items())
+        elif suite == "reuse-sweep":
+            def decimals(values):
+                return [decimals(value) if isinstance(value, list) else decimal_or_none(value)
+                        for value in values]
+
+            passed = all(number(row["baseline"]) == number(reference[key]["baseline"])
+                         and all(decimals(row["observed_" + metric]) == decimals(reference[key]["expected_" + metric])
+                                 for metric in ("deltas", "brackets", "ties"))
+                         for key, row in rows.items())
+        else:
+            passed = all(row["unchanged_default"] is True
+                         and row["actual"] == reference[key]["actual"]
+                         and number(row["baseline_error"]) == number(reference[key]["baseline_error"])
+                         and number(row["candidate_error"]) == number(reference[key]["expected_event_error"])
+                         for key, row in rows.items())
     else:
         raise ValueError("suite requires a supported evaluator")
     if evidence["passed"] != passed or evidence["candidate_dirty"] is not False:
