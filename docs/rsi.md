@@ -264,6 +264,10 @@ Five older decisions and five overlapping lessons moved out of the active files 
 
 The beta fixtures found two direct HTTP targets and one private function source that could reach Postgres. Ambiguous build identifiers, missing or multiple triggers and targets in another service stayed unresolved. Queue declarations and SDK use stayed separate from source-linked tasks. All 12 fixtures preserved source reads and legacy cron links. [Evidence](../rsi/evidence/vercel-beta-schedules.json) · [Vercel Schedules configuration](https://vercel.com/docs/schedules/configuration)
 
+## Reconcile grouped route observations
+
+In the synthetic 1 GB sample, the ranked routes explained 0.8 GB and left 0.2 GB unattributed. The parser compared native units first, so rounding individual CPU values could not create an artificial discrepancy. It withheld shares where grouping or scope conflicted and kept all results separate from billing. [Evidence](../rsi/evidence/vercel-group-attribution.json) · [Vercel grouped query options](https://vercel.com/docs/cli/metrics)
+
 ## Resume
 
 ```sh
@@ -337,6 +341,7 @@ python3 benchmarks/rsi_batch_budget_state.py --anchor a2aec3e
 python3 benchmarks/rsi_measured_outputs.py --anchor 9ca84d3
 python3 benchmarks/rsi_cron_attribution.py --anchor e545499
 python3 benchmarks/rsi_vercel_schedules.py --anchor e727ed5
+python3 benchmarks/rsi_vercel_attribution.py --anchor f92cb60
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -349,6 +354,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Reconcile grouped Vercel measurements with independent totals without treating top routes as the entire workload.
+1. Test conservative changes in route usage across two comparable windows when a route falls outside the ranked groups.
 2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
 3. Revisit a persistent repository index only when measured repeated audits justify its cost.
