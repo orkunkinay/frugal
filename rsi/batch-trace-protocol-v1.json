@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "suites": {
+    "shared-static-route-traces": {
+      "scenarios": ["single", "mixed", "scheduled", "limited", "maximum", "unknown", "duplicate", "too-many"],
+      "effort": {"single": [7, 1], "mixed": [7, 1], "scheduled": [9, 1], "limited": [7, 1], "maximum": [19, 1], "unknown": [7, 0], "duplicate": [0, 0], "too-many": [0, 0]},
+      "invalid": {"duplicate": "choose 1–16 distinct entrypoints", "too-many": "choose 1–16 distinct entrypoints"},
+      "quality": "Each successful route report must match the single-route baseline byte for byte, including schedules and truncation. One scan and at most one edge walk per valid request group. Reject duplicates and oversized requests before reads and return no partial report for an unknown route."
+    }
+  }
+}
