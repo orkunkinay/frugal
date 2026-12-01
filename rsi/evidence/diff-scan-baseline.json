@@ -1,0 +1,51 @@
+{
+  "candidate_base": "6f9b9a5f0063cd519d3cbb89ae9b0370d0e06e36",
+  "candidate_dirty": false,
+  "elapsed_ms": 1984,
+  "passed": null,
+  "protocol_anchor": "6f9b9a5f0063cd519d3cbb89ae9b0370d0e06e36",
+  "protocol_digest": "2b52f54c8cf2cb373ad56a014e3aba7a1389c788c681bb8c3213f0457e2eba2d",
+  "rows": {
+    "js-monorepo": {
+      "baseline": {
+        "raw_ms": [
+          68.087,
+          67.579,
+          78.267,
+          67.914,
+          78.518
+        ],
+        "reads": 181
+      },
+      "baseline_findings": 1
+    },
+    "mixed-no-targets": {
+      "baseline": {
+        "raw_ms": [
+          110.515,
+          107.386,
+          111.001,
+          117.11,
+          123.522
+        ],
+        "reads": 181
+      },
+      "baseline_findings": 0
+    },
+    "python-services": {
+      "baseline": {
+        "raw_ms": [
+          151.126,
+          176.891,
+          165.261,
+          158.359,
+          160.312
+        ],
+        "reads": 181
+      },
+      "baseline_findings": 1
+    }
+  },
+  "suite": "diff-scan",
+  "version": 1
+}

@@ -1,0 +1,52 @@
+{
+  "candidate_base": "6f9b9a5f0063cd519d3cbb89ae9b0370d0e06e36",
+  "candidate_dirty": false,
+  "elapsed_ms": 10,
+  "passed": false,
+  "protocol_anchor": "6f9b9a5f0063cd519d3cbb89ae9b0370d0e06e36",
+  "protocol_digest": "2b52f54c8cf2cb373ad56a014e3aba7a1389c788c681bb8c3213f0457e2eba2d",
+  "rows": {
+    "flat": {
+      "actual": 300,
+      "baseline": 300,
+      "baseline_error": 0,
+      "candidate": 300,
+      "candidate_error": 0,
+      "passes": true
+    },
+    "shift-down": {
+      "actual": 300,
+      "baseline": 900,
+      "baseline_error": 600,
+      "candidate": 300,
+      "candidate_error": 0,
+      "passes": true
+    },
+    "shift-up": {
+      "actual": 900,
+      "baseline": 300,
+      "baseline_error": 600,
+      "candidate": 900,
+      "candidate_error": 0,
+      "passes": true
+    },
+    "surge-reverts": {
+      "actual": 300,
+      "baseline": 300,
+      "baseline_error": 0,
+      "candidate": 1100,
+      "candidate_error": 800,
+      "passes": false
+    },
+    "weekly": {
+      "actual": 540,
+      "baseline": 540,
+      "baseline_error": 0,
+      "candidate": 300,
+      "candidate_error": 240,
+      "passes": false
+    }
+  },
+  "suite": "forecast",
+  "version": 1
+}
