@@ -17,7 +17,7 @@ def bounded_paths(links, origins, max_depth, max_files):
     limited = len(ordered) > max_files
     while pending:
         path = pending.popleft()
-        for imported in sorted(links[path]):
+        for imported in sorted(links.get(path, ())):
             if imported in paths:
                 continue
             if len(paths[path]) > max_depth or len(paths) >= max_files:
@@ -28,62 +28,80 @@ def bounded_paths(links, origins, max_depth, max_files):
     return paths, limited
 
 
+def validate_entrypoints(entrypoints):
+    if (not isinstance(entrypoints, (tuple, list)) or not 1 <= len(entrypoints) <= 16
+            or any(not isinstance(path, str) for path in entrypoints)
+            or len(set(entrypoints)) != len(entrypoints)):
+        raise ValueError("choose 1–16 distinct entrypoints")
+
+
 def trace(report, entrypoint, *, max_depth=8, max_files=80):
+    return trace_many(report, (entrypoint,), max_depth=max_depth, max_files=max_files)[entrypoint]
+
+
+def trace_many(report, entrypoints, *, max_depth=8, max_files=80):
+    """Trace individual entrypoints using one static graph and a shared edge index."""
+    validate_entrypoints(entrypoints)
     graph = report["graph"]
-    start = "entry:" + entrypoint
-    if not any(node["id"] == start and node["kind"] == "entrypoint" for node in graph["nodes"]):
+    starts = {"entry:" + entrypoint for entrypoint in entrypoints}
+    if not starts <= {node["id"] for node in graph["nodes"] if node["kind"] == "entrypoint"}:
         raise ValueError("unknown entrypoint in static inventory")
 
     imports = defaultdict(set)
     meters = defaultdict(set)
-    hosts = set()
-    schedules = []
-    beta_schedules = []
+    hosts = defaultdict(set)
+    schedules = defaultdict(list)
+    beta_schedules = defaultdict(list)
     for edge in graph["edges"]:
         source, target, relation = edge["source"], edge["target"], edge["relationship"]
         if relation == "imports":
             imports[source.removeprefix("file:")].add(target.removeprefix("file:"))
         elif relation == "possible-meter":
             meters[source.removeprefix("service:")].add(target.rsplit("/", 1)[-1])
-        elif relation == "possible-host" and source == start:
-            hosts.add(target.removeprefix("service:"))
-        elif relation == "possible-target" and target == start and source.startswith("schedule:"):
-            schedules.append(source.removeprefix("schedule:"))
-        elif relation == "possible-target" and target == start and source.startswith("schedule-beta:"):
-            beta_schedules.append(source.removeprefix("schedule-beta:"))
+        elif relation == "possible-host" and source in starts:
+            hosts[source].add(target.removeprefix("service:"))
+        elif relation == "possible-target" and target in starts:
+            prefix, _, config = source.partition(":")
+            if prefix == "schedule":
+                schedules[target].append(config)
+            elif prefix == "schedule-beta":
+                beta_schedules[target].append(config)
 
-    paths, limited = bounded_paths(imports, (entrypoint,), max_depth, max_files)
-    limited = limited or report["truncated"] or report["scope"] != "repository"
+    def describe(entrypoint):
+        start = "entry:" + entrypoint
+        paths, limited = bounded_paths(imports, (entrypoint,), max_depth, max_files)
+        limited = limited or report["truncated"] or report["scope"] != "repository"
+        services = {}
+        for provider, evidence in report["providers"].items():
+            reachable = [item for item in evidence if item["path"] in paths]
+            if reachable:
+                closest = min(reachable, key=lambda item: (len(paths[item["path"]]), item["path"],
+                                                           item["line"], item["kind"]))
+                services[provider] = dict(via=paths[closest["path"]], kind=closest["kind"],
+                                          line=closest["line"], meters=sorted(meters[provider]))
+        for host in sorted(hosts[start]):
+            services.setdefault(host, dict(via=[entrypoint], kind="possible-host", line=None,
+                                           meters=sorted(meters[host])))
+        findings = []
+        omitted_findings = 0
+        for item in report["findings"]:
+            if item["path"] not in paths:
+                continue
+            if len(findings) == 10:
+                omitted_findings += 1
+                continue
+            fields = {key: item[key] for key in ("rule", "line", "confidence", "impact", "evidence")}
+            findings.append(dict(fields, via=paths[item["path"]]))
+        result = dict(version=1, scope="static-imports", entrypoint=entrypoint, files=len(paths),
+                      truncated=limited, skipped=report["skipped"], services=services,
+                      findings=findings, omitted_findings=omitted_findings)
+        if schedules[start]:
+            result["scheduled_by"] = sorted(schedules[start])
+        if beta_schedules[start]:
+            result["vercel_scheduled_by"] = sorted(beta_schedules[start])
+        return result
 
-    services = {}
-    for provider, evidence in report["providers"].items():
-        reachable = [item for item in evidence if item["path"] in paths]
-        if reachable:
-            closest = min(reachable, key=lambda item: (len(paths[item["path"]]), item["path"],
-                                                       item["line"], item["kind"]))
-            services[provider] = dict(via=paths[closest["path"]], kind=closest["kind"],
-                                      line=closest["line"], meters=sorted(meters[provider]))
-    for host in sorted(hosts):
-        services.setdefault(host, dict(via=[entrypoint], kind="possible-host", line=None, meters=sorted(meters[host])))
-
-    findings = []
-    omitted_findings = 0
-    for item in report["findings"]:
-        if item["path"] not in paths:
-            continue
-        if len(findings) == 10:
-            omitted_findings += 1
-            continue
-        fields = {key: item[key] for key in ("rule", "line", "confidence", "impact", "evidence")}
-        findings.append(dict(fields, via=paths[item["path"]]))
-    result = dict(version=1, scope="static-imports", entrypoint=entrypoint, files=len(paths),
-                  truncated=limited, skipped=report["skipped"], services=services,
-                  findings=findings, omitted_findings=omitted_findings)
-    if schedules:
-        result["scheduled_by"] = sorted(schedules)
-    if beta_schedules:
-        result["vercel_scheduled_by"] = sorted(beta_schedules)
-    return result
+    return {entrypoint: describe(entrypoint) for entrypoint in entrypoints}
 
 
 def impact(report, *, max_depth=8, max_files=160):

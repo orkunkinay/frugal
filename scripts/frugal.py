@@ -27,7 +27,7 @@ def cli():
 
     dependencies = commands.add_parser("trace", help="trace a static entrypoint to possible billable services")
     dependencies.add_argument("repo", type=Path)
-    dependencies.add_argument("entrypoint", help="route file relative to the scanned directory")
+    dependencies.add_argument("entrypoint", nargs="+", help="1–16 route files relative to the scanned directory")
     dependencies.add_argument("--max-depth", type=int, default=8)
     dependencies.add_argument("--max-files", type=int, default=80)
 
@@ -127,9 +127,14 @@ def run(args):
 
     if args.command == "trace":
         from engine.discovery import scan
-        from engine.trace import trace
+        from engine.trace import trace_many, validate_entrypoints
 
-        return trace(scan(args.repo), args.entrypoint, max_depth=args.max_depth, max_files=args.max_files), 0
+        entrypoints = args.entrypoint
+        validate_entrypoints(entrypoints)
+        reports = trace_many(scan(args.repo), entrypoints, max_depth=args.max_depth, max_files=args.max_files)
+        if len(entrypoints) == 1:
+            return reports[entrypoints[0]], 0
+        return dict(version=1, scope="static-imports-batch", traces=reports), 0
     if args.command == "impact":
         from engine.discovery import scan
         from engine.trace import impact
