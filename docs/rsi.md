@@ -280,6 +280,10 @@ Recognized schedule counts, route traces and SDK signals selected scheduling les
 
 The follow-up kept the broad repository result and prioritized the scheduler lesson when explicitly requested or when the input was a narrow scheduled route trace. A single explicit lesson on the larger fixture went from 790 to 960 bytes. The benefit was relevance. Neither agent tokens nor engineering time were measured. [Focused retrieval evidence](../rsi/evidence/specific-memory-priority.json)
 
+## Load checkpoint dependencies only for writes
+
+Help, planning, summaries and both audits ran without loading SQLite or temporary-file replacement code. Planning and summaries also passed with SQLite deliberately unavailable. A blocked write returned an error and left the checkpoint unchanged. The median of five isolated summary runs went from 45.1 to 39.2 ms on this machine. Historical recorder benchmarks still use their pinned fixtures and module layout. [Evidence](../rsi/evidence/lazy-rsi-write-backends.json)
+
 ## Resume
 
 ```sh
@@ -358,6 +362,7 @@ python3 benchmarks/rsi_route_change_bounds.py --anchor d29f9aa
 python3 benchmarks/rsi_route_rank_bound.py --anchor 627a0dc
 python3 benchmarks/rsi_schedule_memory.py --anchor 5f3f587
 python3 benchmarks/rsi_topic_priority.py --anchor 0937266
+python3 benchmarks/rsi_write_imports.py --anchor 02c4419
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -370,6 +375,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Check whether planning and audit commands can start without the SQLite and replacement modules used to update state.
+1. Test a bounded Git history scan to reduce repeated ancestry checks during a deep audit.
 2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
 3. Revisit a persistent repository index only when measured repeated audits justify its cost.
