@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "suites": {
+    "reused-evidence-time": {
+      "scenarios": ["same-artifact", "conflicting-durations", "missing-duplicate-time", "zero-duration", "distinct-artifacts", "legacy-no-hash", "edited-duration"],
+      "quality": "Count distinct verified artifact identities once without dropping decision counts. Preserve recorded zero, do not invent identities for missing fingerprints, withhold conflicting durations, and detect edited times during the quick audit."
+    }
+  }
+}
