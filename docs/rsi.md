@@ -240,6 +240,8 @@ Counting calls at two request sizes confirmed eight repeated-query cases. The de
 
 The warm estimate expected 40 origin reads across 1,000 requests after reuse. The cold replay needed all 1,000 at every tested capacity. At 20 cached objects, two traces with the same key frequencies needed 40 reads when grouped and 1,000 when cyclic. The capacity tool matched the independent replay in every valid case and rejected five invalid controls. Processing 20,000 requests at 16 sizes took 33.6 ms locally in the recorded run. These are modeled origin counters under a cold-start LRU policy. [Evidence](../rsi/evidence/cache-capacity-replay.json)
 
+With a five-second expiry in a timed fixture, the two-slot cache needed six origin reads instead of two because demand arrived in ten-second waves. An early expiry saved one origin read in a separate eviction case by retaining a fresh entry. Seven valid timed fixtures and 120 seeded traces matched a separate reference implementation. A local input at the 20,000-request and 16-capacity limits took 57 ms. The untimed report retained its earlier format and result. [Expiry evidence](../rsi/evidence/timed-cache-replay.json)
+
 ## Target the changed entries and verify freshness
 
 A 90-request local replay at a 30-object cache size needed 32 origin reads and 1,235 bytes after targeted invalidation, compared with 90 reads and 3,483 bytes after full clears. Every response stayed fresh in both cases. The full-catalogue and all-cold workloads saved zero reads. Invalidating the wrong items produced the same origin totals as the correct targets and served three stale responses. Check returned content as well as resource use. [Evidence](../rsi/evidence/cache-invalidation.json)
@@ -437,6 +439,7 @@ python3 benchmarks/rsi_batch_settlement.py --anchor 13cc4bb
 python3 benchmarks/rsi_in_flight_counts.py --anchor 3b1742e
 python3 benchmarks/rsi_paired_sensitivity.py --anchor 433c5de
 python3 benchmarks/rsi_reused_pair_points.py --anchor 8342c7f
+python3 benchmarks/rsi_timed_cache.py --anchor 2dcb8a8
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
