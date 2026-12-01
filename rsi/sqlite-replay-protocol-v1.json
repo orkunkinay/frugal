@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "suites": {
+    "sqlite-replay-fast-path": {
+      "scenarios": ["replay-heavy", "all-fresh", "contended-cap"],
+      "quality": "Keep status counts, unique receipts, ledger totals and reservation ceilings identical. Cut write-lock acquisitions in the retry-heavy case by at least half, and keep read probes plus write transactions in the fresh case within 110% of the baseline."
+    }
+  }
+}
