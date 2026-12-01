@@ -63,6 +63,14 @@ def summary(state):
 
 
 def plan(state, seconds, tokens, limit):
+    # Three input factors can contribute up to 90 fractional places.
+    with localcontext(Context(prec=128)):
+        return _plan(state, seconds, tokens, limit)
+
+
+def _plan(state, seconds, tokens, limit):
+    from fractions import Fraction
+
     seconds = number(seconds)
     tokens = number(tokens)
     if not 1 <= limit <= 10:
@@ -93,7 +101,8 @@ def plan(state, seconds, tokens, limit):
         elif experiment_seconds == ZERO:
             raise ValueError("experiments require a positive time budget")
         else:
-            ranked.append((score / experiment_seconds, key, score, experiment_seconds, experiment_tokens))
+            density = Fraction(score) / Fraction(experiment_seconds)
+            ranked.append((density, key, score, experiment_seconds, experiment_tokens))
     ranked.sort(key=lambda item: (-item[0], item[1]))
     short_queue = len(ranked) <= 12
     selected = select_experiments(ranked, seconds, tokens, limit, short_queue)

@@ -13,6 +13,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 SUITES = {
+    "exact-planning-order": ("rsi/plan-precision-protocol-v1.json", "benchmarks/rsi_plan_precision.py"),
     "decimal-input-bounds": ("rsi/decimal-bounds-protocol-v1.json", "benchmarks/rsi_decimal_bounds.py"),
     "net-value-precision": ("rsi/net-precision-protocol-v1.json", "benchmarks/rsi_net_precision.py"),
     "bounded-audit-ancestry": ("rsi/ancestry-audit-protocol-v1.json", "benchmarks/rsi_ancestry_audit.py"),
@@ -225,6 +226,13 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                          and number(row["observed_invocations"]) == reference[key]["archive_invocations"]
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
+                         for key, row in rows.items())
+        elif suite == "exact-planning-order":
+            passed = all(set(row) == {"ordinary", "tight", "restricted"}
+                         and all(result["values"] == contract["expected"][key]
+                                 and result["digest"] == row["ordinary"]["digest"] for result in row.values())
+                         and (key not in contract["unchanged"] or row["ordinary"]["digest"] ==
+                              reference[key]["ordinary"]["digest"])
                          for key, row in rows.items())
         elif suite == "decimal-input-bounds":
             passed = all(set(row) == {"default", "tight", "restricted"}
