@@ -45,6 +45,9 @@ def _forecast(series, profiles, as_of):
     end = calendar_date(series["end"])
     if end <= start or not series["source"] or not series["scope"]:
         raise ValueError("forecast requires an ordered cycle, scope and measurement source")
+    weekday = series.get("weekday", False)
+    if type(weekday) is not bool:
+        raise ValueError("weekday forecast option must be a boolean")
     points = series["points"]
     if not points or len(points) > 366:
         raise ValueError("forecast requires 1–366 dated snapshots")
@@ -155,6 +158,10 @@ def _forecast(series, profiles, as_of):
                                   for key, unit in series["billable_meters"].items()}
             price = quote(profiles, series["accounts"], conditional_meters, series["currency"], as_of)
         result["conditional"] = dict(kind="projected", events=windows, usage=usage, pricing=price)
+    if weekday:
+        from .seasonal import weekday_projection
+
+        result["weekday"] = weekday_projection(history, meter_results, start, cutoff, end)
     return result
 
 

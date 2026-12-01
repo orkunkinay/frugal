@@ -188,6 +188,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 SUITES = {
+    "weekday-validation": ("rsi/weekday-forecast-protocol-v1.json", "benchmarks/rsi_weekday_forecast.py"),
     "paired-scenario-frontier": ("rsi/paired-frontier-protocol-v1.json", "benchmarks/rsi_paired_frontier.py"),
     "interval-frontier": ("rsi/interval-frontier-protocol-v1.json", "benchmarks/rsi_interval_frontier.py"),
     "checkpoint-lifecycle": ("rsi/checkpoint-protocol-v1.json", "benchmarks/rsi_checkpoint.py"),
@@ -375,6 +376,18 @@ def verdict(state, evidence, entry=None):
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
                          for key, row in rows.items())
+        elif suite == "weekday-validation":
+            passed = True
+            for key, row in rows.items():
+                prior = reference[key]
+                expected_error = prior["expected_error"]
+                passed &= (row["same_default"] is True and row["status"] == prior["expected_status"]
+                           and row["actual"] == prior["actual"] and number(row["default_error"]) == number(prior["default_error"])
+                           and decimal_or_none(row["observed_error"]) == decimal_or_none(expected_error))
+                if row["status"] == "qualified":
+                    holdout = row["holdout"]
+                    ordinary = number(holdout["ordinary_error"])
+                    passed &= holdout["days"] == 7 and ordinary > 0 and 5 * number(holdout["weekday_error"]) <= 4 * ordinary
         elif suite == "diff-entrypoint-impact":
             passed = all(row["observed"] == reference[key]["expected"] and row["reads"] == reference[key]["reads"]
                          for key, row in rows.items())
