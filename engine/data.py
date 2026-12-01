@@ -40,6 +40,16 @@ def versioned(value):
     return value
 
 
+def is_hex_digest(value, length):
+    return isinstance(value, str) and len(value) == length and all(char in "0123456789abcdef" for char in value)
+
+
+def commit_hash(value):
+    if not is_hex_digest(value, 40):
+        raise ValueError("experiment revisions require full commit hashes")
+    return value
+
+
 def number(value, *, signed=False):
     if isinstance(value, bool) or not isinstance(value, (int, str, Decimal)):
         raise ValueError("expected a decimal number")
