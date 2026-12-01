@@ -326,6 +326,10 @@ Five earlier decisions moved out of active state after all 61 passed deep verifi
 
 One route's observed transfer rose from 400 to 700 bytes as project traffic doubled. Its adjusted transfer fell from 400 to 350 bytes per 1,000 project requests. The overall project rate was unchanged. Thirteen controls preserved the gross reports, carried through omitted-route uncertainty, and withheld rate verdicts for missing, zero or mismatched request counts. This is a synthetic comparison. The Ambleout archive still lacks a matched second production window. [Evidence](../rsi/evidence/traffic-adjusted-attribution.json) · [Input format](../references/providers.md#check-how-much-ranked-routes-explain)
 
+## Account for changes in what people request
+
+In a local fixture, simple and filtered requests each saved one byte, while average usage rose by 3,800 bytes per 1,000 requests. A larger share of expensive filtered requests added 4,800 bytes, and the improvements within each class removed 1,000. Fifteen frozen controls covered pure shifts, interacting shifts, fractional rates, new traffic and incomplete evidence. In a second local check, 120 seeded cases matched an independent calculation using before and after weights. The archive has no complete paired production breakdown for Ambleout. [Evidence](../rsi/evidence/traffic-mix-decomposition.json) · [Workflow](../references/model.md#explain-a-measured-change-in-resource-use-per-request) · [Original decomposition](https://doi.org/10.1080/01621459.1955.10501299)
+
 ## Resume
 
 ```sh
@@ -416,6 +420,7 @@ python3 benchmarks/rsi_batch_guidance.py --anchor d8925d5
 python3 benchmarks/rsi_irregular_forecast.py --anchor f836cbb
 python3 benchmarks/rsi_trace_evidence.py --anchor 23cf357
 python3 benchmarks/rsi_traffic_attribution.py --anchor 6ada59d
+python3 benchmarks/rsi_traffic_mix.py --anchor b63c597
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.

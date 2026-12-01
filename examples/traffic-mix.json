@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "baseline": {
+    "scope": "local-storefront",
+    "classification": "work-types-v1",
+    "unit": "bytes",
+    "window": {"start": "2026-01-01T00:00:00Z", "end": "2026-01-02T00:00:00Z"},
+    "coverage": "complete",
+    "totals": {"requests": 100, "usage": 360},
+    "classes": {
+      "simple": {"requests": 80, "usage": 160},
+      "filtered": {"requests": 20, "usage": 200}
+    }
+  },
+  "candidate": {
+    "scope": "local-storefront",
+    "classification": "work-types-v1",
+    "unit": "bytes",
+    "window": {"start": "2026-01-02T00:00:00Z", "end": "2026-01-03T00:00:00Z"},
+    "coverage": "complete",
+    "totals": {"requests": 100, "usage": 740},
+    "classes": {
+      "simple": {"requests": 20, "usage": 20},
+      "filtered": {"requests": 80, "usage": 720}
+    }
+  }
+}

@@ -74,6 +74,14 @@ Each delta is candidate minus baseline. A total stays unknown when coverage is p
 
 Use `--shared-usage common.json` when other projects or features consume the same account allowance. The version 1 file contains the comparison `scope`, an `evidence` label (`measured`, `inferred`, or `assumed`), a `source`, and a `usage` map of account-qualified meters to `unit` and `value`. Supply only unchanged usage in the same cycle and accounts. Frugal adds it to both bills before pricing and keeps matched application demand separate. A missing shared quantity keeps the affected bill unknown.
 
+## Explain a measured change in resource use per request
+
+Run `python3 scripts/frugal.py compare-traffic-mix examples/traffic-mix.json`. In the example, simple and filtered requests both get cheaper to serve. The overall resource rate still rises because more visitors send filtered requests.
+
+For each period, supply an independent request count and total for one additive resource meter, such as outbound bytes. Group the same requests by a stable definition of incoming workload. Use a complete, disjoint partition of at most 64 classes with the same scope, unit and versioned classification identifier in both periods. Use disjoint UTC windows, or identical windows for comparable local replays. Frugal checks that the class counts and resource totals add up. A new or absent active class, missing values, partial coverage, or usage in a class without requests leaves the split unknown.
+
+Results are per 1,000 requests. The mix component holds each class's rate at the average of the two observations. The within-class component holds the mix at the average of the two observations. The exact fractions add to the total change even when the displayed decimals round. Classify what arrives, such as request shape. Cache hits, latency and other outcomes can change because of the implementation. Hidden differences within a class and changes in the measurement process can still affect the split. [Example input](../examples/traffic-mix.json) · [U.S. Census Bureau method](https://www.census.gov/library/publications/1993/demo/p23-186.html)
+
 ## Sweep a candidate assumption
 
 Pass `--sweep axis.json` to `compare-workloads` with default-only models. To vary the candidate's `reuse` variable, use:
