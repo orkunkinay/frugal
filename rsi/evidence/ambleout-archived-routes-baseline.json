@@ -1,0 +1,36 @@
+{
+  "candidate_base": "ff03f69ff91241660bebb63354760e4331071b81",
+  "candidate_dirty": false,
+  "elapsed_ms": 11,
+  "passed": null,
+  "protocol_anchor": "ff03f69ff91241660bebb63354760e4331071b81",
+  "protocol_digest": "6043a9b10f9ac9ab40d3a74365f9dde2b64b955b9dae80479bc4f064205fe7ff",
+  "rows": {
+    "invocations": {
+      "grouped": 563882,
+      "total": 586959
+    },
+    "one-route-omitted": {
+      "grouped": 13524290960,
+      "total": 19558086731
+    },
+    "outbound-transfer": {
+      "grouped": 18307315571,
+      "total": 19558086731
+    },
+    "overlap": {
+      "grouped": 1150841,
+      "total": 586959
+    },
+    "without-independent-total": {
+      "grouped": 18307315571,
+      "total": null
+    },
+    "wrong-window": {
+      "grouped": 563882,
+      "total": 586959
+    }
+  },
+  "suite": "ambleout-archived-routes",
+  "version": 1
+}
