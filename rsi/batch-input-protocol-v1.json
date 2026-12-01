@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "history": "3bcb0fbb8a1ccc850a9265abf0d774b32cb1a24e",
+  "suites": {
+    "batch-evidence-inputs": {
+      "scenarios": ["historical-reports", "dirty-report", "wrong-digest", "missing-baseline", "invalid-candidate"],
+      "quality": "Retain every historical decision and reject malformed or unavailable inputs. Save at least one Git process for every valid historical report."
+    }
+  }
+}
