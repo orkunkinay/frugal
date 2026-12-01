@@ -9,3 +9,5 @@ Read this for ongoing optimisation or repeated investigations. For an ordinary a
 5. Keep useful findings with their conditions. Use reported overhead and the net-value check before repeating the experiment. Read the repository [improvement history](../docs/rsi.md) when maintaining Frugal itself.
 
 For a financial comparison, `python3 <skill-dir>/scripts/rsi.py value comparison.json` takes a version 1 document with `kind` (measured or projected), one `currency`, a common `scope` and `period`, and `baseline` and `candidate` intervals with `low` and `high`. In `overhead`, supply intervals or null for `operating`, `experiment`, `implementation`, and `maintenance`. Convert all four to the stated time horizon and avoid double counting. If you only measured resource units, keep the monetary inputs null until you can price them. Net value is indeterminate when required amounts are unknown.
+
+With an existing scan or trace JSON file, use `retrieve --from-scan report.json --limit 3`. This selects topics from recognized provider and rule codes and reads only the saved report and memory. Add manual tags when the project context calls for them.
