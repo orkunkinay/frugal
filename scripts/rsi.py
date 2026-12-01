@@ -172,6 +172,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 SUITES = {
+    "deep-log-audit": ("rsi/deep-audit-protocol-v1.json", "benchmarks/rsi_deep_audit.py"),
     "supabase-egress-split": ("rsi/supabase-egress-protocol-v1.json", "benchmarks/rsi_supabase_egress.py"),
     "cloudflare-offline-import": ("rsi/cloudflare-import-protocol-v1.json", "benchmarks/rsi_cloudflare_import.py"),
     "paced-retry": ("rsi/paced-retry-protocol-v1.json", "benchmarks/rsi_paced_retry.py"),
@@ -349,6 +350,16 @@ def verdict(state, evidence, entry=None):
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
                          for key, row in rows.items())
+        elif suite == "deep-log-audit":
+            passed = number(rows["full-log"]["verification"]["git_calls"]) > 0
+            edited = {"changed-digest", "changed-metric", "unknown-suite"}
+            for key, row in rows.items():
+                prior = reference[key]["quick"]["result"]
+                verified = row["verification"]["result"]
+                expected = (dict(prior, pass_=False, issues={"focus-scan": "frozen-check-failed"})
+                            if key in edited else prior)
+                passed &= (row["quick"]["result"] == prior and number(row["quick"]["git_calls"]) == 0
+                           and verified == expected)
         elif suite == "paced-retry":
             passed = True
             for key, row in rows.items():
@@ -558,20 +569,20 @@ def report_bytes(path):
         return stream.read(MAX_INPUT + 1)
 
 
-def audit(state):
+def audit(state, *, verify=False):
     issues = {}
     checked = 0
     for key, entry in state["hypotheses"].items():
         if entry["status"] not in {"accepted", "rejected"}:
             continue
         checked += 1
-        problem = audit_decision(entry)
+        problem = audit_decision(entry, state if verify else None)
         if problem is not None:
             issues[key] = problem
     return dict(version=1, checked=checked, issues=issues, pass_=not issues)
 
 
-def audit_decision(entry):
+def audit_decision(entry, verification_state):
     expected = entry.get("evidence_sha256")
     if not isinstance(expected, str) or len(expected) != 64 or any(char not in "0123456789abcdef" for char in expected):
         return "invalid-checksum"
@@ -589,9 +600,16 @@ def audit_decision(entry):
         evidence = versioned(decode_json(content))
     except (TypeError, ValueError, UnicodeError, RecursionError):
         return "invalid-artifact"
-    if (evidence.get("passed") is not (entry["status"] == "accepted") or evidence.get("candidate_dirty") is not False
+    expected_pass = entry["status"] == "accepted"
+    if (evidence.get("passed") is not expected_pass or evidence.get("candidate_dirty") is not False
             or evidence.get("suite") != entry.get("suite")):
         return "decision-mismatch"
+    if verification_state is not None:
+        try:
+            if verdict(verification_state, evidence, entry) is not expected_pass:
+                return "frozen-check-failed"
+        except (OSError, KeyError, TypeError, ValueError, AttributeError, subprocess.SubprocessError):
+            return "frozen-check-failed"
     return None
 
 
@@ -646,7 +664,8 @@ def main():
     evaluation = commands.add_parser("record")
     evaluation.add_argument("id")
     evaluation.add_argument("report", type=Path)
-    commands.add_parser("audit", help="check the saved decision log and artifact checksums")
+    review = commands.add_parser("audit", help="check the saved decision log and artifact checksums")
+    review.add_argument("--verify", action="store_true", help="also reapply the frozen acceptance checks")
     value = commands.add_parser("value")
     value.add_argument("document", type=Path)
     args = parser.parse_args()
@@ -658,7 +677,7 @@ def main():
         elif args.command == "record":
             result = record(args.state, args.id, args.report)
         elif args.command == "audit":
-            result = audit(load_state(args.state))
+            result = audit(load_state(args.state), verify=args.verify)
         else:
             result = net_value(load(args.document))
     except (OSError, KeyError, TypeError, ValueError, AttributeError, sqlite3.Error, subprocess.SubprocessError) as error:
