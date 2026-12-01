@@ -48,6 +48,18 @@
         "quality"
       ]
     },
+    "bounded-admission-groups": {
+      "conditions": "Submit ordered groups of at most 32 already-ready background jobs. Larger transactions can hold the ledger lock longer. Jobs and effects need their own durable state and idempotency.",
+      "evidence": "rsi/evidence/batched-admissions.json",
+      "lesson": "Grouped admissions took six SQLite transactions instead of 96. Parallel attempts reserved exactly the same ceilings, and a conflicting group rolled back every new reservation.",
+      "status": "validated",
+      "tags": [
+        "runtime",
+        "scheduling",
+        "database",
+        "budget"
+      ]
+    },
     "bounded-authoritative-admission-hints": {
       "conditions": "The hint delegates all outcomes to SQLite, has at most 32 entries, and uses the normal transaction on a miss. Benchmark-only. Require a repeated latency benefit under relevant contention before adoption.",
       "evidence": "rsi/evidence/bounded-sqlite-hints.json",

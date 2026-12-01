@@ -116,6 +116,7 @@
       "suite": "batch-evidence-inputs"
     },
     "batched-admission-reservations": {
+      "baseline_commit": "cd63006845f45754017f72850b99f0006b3c6eba",
       "estimate": {
         "confidence": ".88",
         "effort_usd": 1,
@@ -129,9 +130,13 @@
         "seconds": 30,
         "tokens": 3400
       },
+      "evidence": "rsi/evidence/batched-admissions.json",
+      "evidence_sha256": "5561d44476ac63a0c96e36a7ecc210b9c6d440c1e7fbb91559acc97e82ca3bb7",
+      "experiment_elapsed_ms": "118",
       "hypothesis": "Use one transaction for small ordered groups of background admissions. Preserve each single-item decision, the shared ceilings, duplicate handling, and atomic rollback while measuring lock acquisitions and wall time.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "d2fa053e3ccfed064d5fdc3ae0db631f0af182e0",
+      "status": "accepted",
+      "suite": "batched-admissions"
     },
     "bounded-history-archival": {
       "baseline_commit": "7865adbc5283e96b5763f0a22e1541bbd34295a1",
@@ -949,6 +954,24 @@
       "hypothesis": "A three-day mean reacts to demand shifts with no worse error on transient and weekly workloads.",
       "status": "rejected",
       "suite": "forecast"
+    },
+    "reuse-batch-budget-state": {
+      "estimate": {
+        "confidence": ".86",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".84",
+        "impact_usd": 28,
+        "implementation_usd": 7,
+        "information_usd": 9,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 28,
+        "tokens": 3200
+      },
+      "hypothesis": "Once a governor batch owns the ledger lock, read its budget state lazily at most once and persist one final update. Verify every receipt, budget decision, external charge, and rollback against the current grouped behavior.",
+      "status": "queued",
+      "suite": null
     },
     "reuse-sensitivity-baseline-price": {
       "baseline_commit": "35d7a93a46b0cbac089ae0d8a28872b1799a4357",

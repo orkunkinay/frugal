@@ -1,0 +1,933 @@
+{
+  "candidate_base": "86f31210319e283a12b58cc2d01e9a58c523dfc1",
+  "candidate_dirty": false,
+  "elapsed_ms": 118,
+  "passed": true,
+  "protocol_anchor": "d2fa053e3ccfed064d5fdc3ae0db631f0af182e0",
+  "protocol_digest": "cb062bbf167a4d24846dbf233df8547426437a01876fc35243099293e28c11b6",
+  "rows": {
+    "conflict": {
+      "counts": {},
+      "elapsed_us": 401,
+      "error": true,
+      "ledger": {
+        "reservations": 1,
+        "units": {
+          "bytes": 7,
+          "calls": 3
+        }
+      },
+      "outcomes": [],
+      "writes": 1
+    },
+    "duplicates": {
+      "counts": {
+        "admitted": 5,
+        "duplicate": 1
+      },
+      "elapsed_us": 366,
+      "error": false,
+      "ledger": {
+        "reservations": 5,
+        "units": {
+          "bytes": 35,
+          "calls": 15
+        }
+      },
+      "outcomes": [
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "duplicate",
+          "serve",
+          null,
+          false
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ]
+      ],
+      "writes": 1
+    },
+    "in-flight": {
+      "counts": {
+        "admitted": 6
+      },
+      "elapsed_us": 398,
+      "error": false,
+      "ledger": {
+        "reservations": 6,
+        "units": {
+          "bytes": 22,
+          "calls": 10
+        }
+      },
+      "outcomes": [
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "reuse",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "reuse",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "reuse",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "reuse",
+          null,
+          true
+        ]
+      ],
+      "writes": 1
+    },
+    "invalid-batches": {
+      "counts": {},
+      "elapsed_us": 7,
+      "error": true,
+      "ledger": {
+        "reservations": 0,
+        "units": {
+          "bytes": 0,
+          "calls": 0
+        }
+      },
+      "outcomes": [],
+      "writes": 0
+    },
+    "outside-cycle": {
+      "counts": {
+        "duplicate": 1,
+        "outside-cycle": 5
+      },
+      "elapsed_us": 113,
+      "error": false,
+      "ledger": {
+        "reservations": 1,
+        "units": {
+          "bytes": 7,
+          "calls": 3
+        }
+      },
+      "outcomes": [
+        [
+          "duplicate",
+          "serve",
+          null,
+          false
+        ],
+        [
+          "outside-cycle",
+          null,
+          null,
+          false
+        ],
+        [
+          "outside-cycle",
+          null,
+          null,
+          false
+        ],
+        [
+          "outside-cycle",
+          null,
+          null,
+          false
+        ],
+        [
+          "outside-cycle",
+          null,
+          null,
+          false
+        ],
+        [
+          "outside-cycle",
+          null,
+          null,
+          false
+        ]
+      ],
+      "writes": 1
+    },
+    "paced-fallback": {
+      "counts": {
+        "admitted": 3,
+        "deferred": 3
+      },
+      "elapsed_us": 372,
+      "error": false,
+      "ledger": {
+        "reservations": 3,
+        "units": {
+          "bytes": 11,
+          "calls": 5
+        }
+      },
+      "outcomes": [
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "reuse",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "reuse",
+          null,
+          true
+        ],
+        [
+          "deferred",
+          null,
+          101,
+          false
+        ],
+        [
+          "deferred",
+          null,
+          101,
+          false
+        ],
+        [
+          "deferred",
+          null,
+          101,
+          false
+        ]
+      ],
+      "writes": 1
+    },
+    "parallel": {
+      "counts": {
+        "admitted": 20,
+        "deferred": 44
+      },
+      "elapsed_us": 73006,
+      "error": false,
+      "ledger": {
+        "reservations": 20,
+        "units": {
+          "bytes": 140,
+          "calls": 60
+        }
+      },
+      "outcomes": null,
+      "writes": 8
+    },
+    "restart": {
+      "counts": {
+        "admitted": 6
+      },
+      "elapsed_us": 619,
+      "error": false,
+      "ledger": {
+        "after_restart": "duplicate",
+        "after_settling": {
+          "reservations": 6,
+          "units": {
+            "bytes": 35,
+            "calls": 15
+          }
+        },
+        "reservations": 6,
+        "units": {
+          "bytes": 42,
+          "calls": 18
+        }
+      },
+      "outcomes": [
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ]
+      ],
+      "writes": 1
+    },
+    "steady": {
+      "counts": {
+        "admitted": 96
+      },
+      "elapsed_us": 3588,
+      "error": false,
+      "ledger": {
+        "reservations": 96,
+        "units": {
+          "bytes": 672,
+          "calls": 288
+        }
+      },
+      "outcomes": [
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "serve",
+          null,
+          true
+        ]
+      ],
+      "samples_us": [
+        4622,
+        3625,
+        3588,
+        3246,
+        3159
+      ],
+      "writes": 6
+    }
+  },
+  "suite": "batched-admissions",
+  "version": 1
+}
