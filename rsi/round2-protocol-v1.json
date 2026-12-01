@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "suites": {
+    "regime-confirmation": {
+      "scenarios": ["stable", "sustained-up", "sustained-down", "one-day-spike", "three-day-spike", "weekly"],
+      "quality": "No workload increases total absolute three-day error across rolling origins; at least one workload improves."
+    },
+    "meter-coupling": {
+      "scenarios": ["expected", "warm", "cold", "missing-cache"],
+      "quality": "The paired total and coverage match fixed independent arithmetic in every scenario, including incomplete data."
+    }
+  }
+}
