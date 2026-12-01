@@ -1,0 +1,76 @@
+{
+  "candidate_base": "f92cb60daa86ca1338b4b0dac3f586a181bd6b4b",
+  "candidate_dirty": false,
+  "elapsed_ms": 23,
+  "passed": null,
+  "protocol_anchor": "f92cb60daa86ca1338b4b0dac3f586a181bd6b4b",
+  "protocol_digest": "7e388d5e1626c687f5c5112e33436953d3284b2b7e1fc90458e0855bb0e6ad0e",
+  "rows": {
+    "bad-meter": {
+      "legacy_accepts_group": false,
+      "legacy_total": null
+    },
+    "duplicate": {
+      "legacy_accepts_group": false,
+      "legacy_total": "1"
+    },
+    "env-mismatch": {
+      "legacy_accepts_group": false,
+      "legacy_total": "1"
+    },
+    "explicit-zero": {
+      "legacy_accepts_group": false,
+      "legacy_total": "0"
+    },
+    "extra-bucket": {
+      "legacy_accepts_group": false,
+      "legacy_total": "1"
+    },
+    "filter-mismatch": {
+      "legacy_accepts_group": false,
+      "legacy_total": "1"
+    },
+    "no-groups": {
+      "legacy_accepts_group": true,
+      "legacy_total": "1"
+    },
+    "no-total": {
+      "legacy_accepts_group": false,
+      "legacy_total": null
+    },
+    "null-group": {
+      "legacy_accepts_group": false,
+      "legacy_total": "1"
+    },
+    "over-total": {
+      "legacy_accepts_group": false,
+      "legacy_total": "1"
+    },
+    "partial": {
+      "legacy_accepts_group": false,
+      "legacy_total": "1"
+    },
+    "project-mismatch": {
+      "legacy_accepts_group": false,
+      "legacy_total": "1"
+    },
+    "provider-remainder": {
+      "legacy_accepts_group": false,
+      "legacy_total": "1"
+    },
+    "raw-label": {
+      "legacy_accepts_group": false,
+      "legacy_total": "1"
+    },
+    "rounding": {
+      "legacy_accepts_group": false,
+      "legacy_total": "0.000000833333333333"
+    },
+    "window-mismatch": {
+      "legacy_accepts_group": false,
+      "legacy_total": "1"
+    }
+  },
+  "suite": "vercel-group-attribution",
+  "version": 1
+}
