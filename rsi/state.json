@@ -139,6 +139,7 @@
       "suite": "batched-admissions"
     },
     "bound-partial-route-deltas": {
+      "baseline_commit": "a334173c34c40640fd74bdb286ffcf8c56a6e27b",
       "estimate": {
         "confidence": ".89",
         "effort_usd": 1,
@@ -152,9 +153,13 @@
         "seconds": 32,
         "tokens": 3600
       },
+      "evidence": "rsi/evidence/route-change-bounds.json",
+      "evidence_sha256": "98c96609b02308a1f8a1e35b4ac508d861a18d2efa65c20053f54cf3df56c31d",
+      "experiment_elapsed_ms": "9",
       "hypothesis": "Compare matched route observations over equal duration windows. Use independently observed remainders to bound changes for routes missing from a top-N group instead of assuming zero traffic.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "d29f9aac82d627f141901a5f4d1a0bea09fcf3ef",
+      "status": "accepted",
+      "suite": "route-change-bounds"
     },
     "bounded-history-archival": {
       "baseline_commit": "7865adbc5283e96b5763f0a22e1541bbd34295a1",
@@ -499,6 +504,24 @@
       "protocol_anchor": "56127b29c5fda883bc2c5cb83d72f83c803cc3df",
       "status": "accepted",
       "suite": "evidence-provenance"
+    },
+    "exact-rank-tail-bound": {
+      "estimate": {
+        "confidence": ".89",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".81",
+        "impact_usd": 36,
+        "implementation_usd": 7,
+        "information_usd": 11,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 28,
+        "tokens": 3300
+      },
+      "hypothesis": "Check whether the smallest value in an independently verified exact descending top-N export can safely tighten bounds on omitted routes. Compare against the default remainder-only method and reject any inference from null or misordered groups.",
+      "status": "queued",
+      "suite": null
     },
     "filter-rsi-lessons-by-outcome": {
       "baseline_commit": "10733264757a6fdf5435ac7b52810968783e76c5",

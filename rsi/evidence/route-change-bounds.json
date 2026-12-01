@@ -1,0 +1,240 @@
+{
+  "candidate_base": "563adc520e50fa16e8458b4451b74ff08fdfd0d2",
+  "candidate_dirty": false,
+  "elapsed_ms": 9,
+  "passed": true,
+  "protocol_anchor": "d29f9aac82d627f141901a5f4d1a0bea09fcf3ef",
+  "protocol_digest": "49684446f9865ae249c30ba1b3f3c1612a16ba192ec34a0920939685de14b6e9",
+  "rows": {
+    "different-meter": {
+      "blockers": [
+        "different-meter"
+      ],
+      "result": [
+        null,
+        null
+      ],
+      "routes": [],
+      "safe": true,
+      "status": "incomparable"
+    },
+    "different-project": {
+      "blockers": [
+        "different-project"
+      ],
+      "result": [
+        "bytes",
+        null
+      ],
+      "routes": [],
+      "safe": true,
+      "status": "incomparable"
+    },
+    "explicit-zero": {
+      "blockers": [],
+      "result": [
+        "bytes",
+        0
+      ],
+      "routes": [
+        [
+          1,
+          0,
+          0,
+          "unchanged"
+        ],
+        [
+          2,
+          0,
+          0,
+          "unchanged"
+        ]
+      ],
+      "safe": true,
+      "status": "comparable"
+    },
+    "inconsistent": {
+      "blockers": [
+        "candidate-inconsistent"
+      ],
+      "result": [
+        "bytes",
+        null
+      ],
+      "routes": [],
+      "safe": true,
+      "status": "incomparable"
+    },
+    "internal-mismatch": {
+      "blockers": [
+        "candidate-scope-mismatch"
+      ],
+      "result": [
+        "bytes",
+        null
+      ],
+      "routes": [],
+      "safe": true,
+      "status": "incomparable"
+    },
+    "native-cpu": {
+      "blockers": [],
+      "result": [
+        "ms",
+        1
+      ],
+      "routes": [
+        [
+          1,
+          1,
+          1,
+          "increased"
+        ]
+      ],
+      "safe": true,
+      "status": "comparable"
+    },
+    "no-total": {
+      "blockers": [],
+      "result": [
+        "bytes",
+        null
+      ],
+      "routes": [
+        [
+          1,
+          -700,
+          null,
+          "unknown"
+        ],
+        [
+          2,
+          200,
+          200,
+          "increased"
+        ],
+        [
+          3,
+          500,
+          600,
+          "increased"
+        ]
+      ],
+      "safe": true,
+      "status": "comparable"
+    },
+    "null-group": {
+      "blockers": [],
+      "result": [
+        "bytes",
+        50
+      ],
+      "routes": [
+        [
+          1,
+          -700,
+          -650,
+          "decreased"
+        ],
+        [
+          2,
+          200,
+          200,
+          "increased"
+        ],
+        [
+          3,
+          500,
+          600,
+          "increased"
+        ]
+      ],
+      "safe": true,
+      "status": "comparable"
+    },
+    "overlap": {
+      "blockers": [
+        "overlapping-or-reversed-windows"
+      ],
+      "result": [
+        "bytes",
+        null
+      ],
+      "routes": [],
+      "safe": true,
+      "status": "incomparable"
+    },
+    "shift": {
+      "blockers": [],
+      "result": [
+        "bytes",
+        50
+      ],
+      "routes": [
+        [
+          1,
+          -700,
+          -650,
+          "decreased"
+        ],
+        [
+          2,
+          200,
+          200,
+          "increased"
+        ],
+        [
+          3,
+          500,
+          600,
+          "increased"
+        ]
+      ],
+      "safe": true,
+      "status": "comparable"
+    },
+    "straddles-zero": {
+      "blockers": [],
+      "result": [
+        "bytes",
+        -750
+      ],
+      "routes": [
+        [
+          1,
+          -700,
+          -450,
+          "decreased"
+        ],
+        [
+          2,
+          0,
+          0,
+          "unchanged"
+        ],
+        [
+          3,
+          -300,
+          100,
+          "unknown"
+        ]
+      ],
+      "safe": true,
+      "status": "comparable"
+    },
+    "unequal-duration": {
+      "blockers": [
+        "different-duration"
+      ],
+      "result": [
+        "bytes",
+        null
+      ],
+      "routes": [],
+      "safe": true,
+      "status": "incomparable"
+    }
+  },
+  "suite": "route-change-bounds",
+  "version": 1
+}

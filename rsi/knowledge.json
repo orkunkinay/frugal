@@ -83,6 +83,18 @@
         "context"
       ]
     },
+    "bounded-ranked-route-changes": {
+      "conditions": "Keep numeric route aliases stable across equal-duration disjoint windows and match project, account, environment and filters. Bounds are marginal and share the unattributed remainder. Traffic and causation require independent evidence.",
+      "evidence": "rsi/evidence/route-change-bounds.json",
+      "lesson": "A route omitted after a change declined by 650\u2013700 bytes in the replay. Its absence alone could not establish an exact decline. When the remaining unobserved amount was too high, the direction stayed unknown.",
+      "status": "validated",
+      "tags": [
+        "vercel",
+        "measurement",
+        "traffic",
+        "bandwidth"
+      ]
+    },
     "cache-capacity-trace-order": {
       "conditions": "Bounded cold-start LRU replay assumes caller-reviewed cache eligibility and ordered requests. No TTL, invalidations, cache sharing or provider-specific accounting was tested. Privacy requires mapping actual keys to opaque IDs locally.",
       "evidence": "rsi/evidence/cache-capacity-replay.json",
