@@ -58,6 +58,10 @@ The planner now maximizes the sum of estimated values for queues of up to 12 eli
 
 The in-process prototype ran through a SQLite serving boundary with the same authorization and current-version query on every request. In five repeated runs, warm traffic went from 16 payload reads to one. When an update overlapped an earlier read, it went from 10 to two, and readers received the version authorized at entry. A tenant access check after revocation still returned denied. The cold case saved no reads, and retry after a simulated read failure succeeded. The longest tested cache and in-flight sets held eight entries each. These are local operation counts with no production latency or financial result. [Evidence](../rsi/evidence/concurrent-revision.json)
 
+## Reusing the comparison baseline
+
+When a comparison keeps its baseline assumptions fixed, Frugal evaluates that baseline once. The 20-point sweep used 22 quotes instead of 42 and returned the same report. All seven serialized results matched, including the stale price, unknown meter, allowance and credit, changing baseline, and mismatched demand controls. Median time for the largest sweep fell from 1.10 to 0.84 ms. Some small cases ran slightly slower, so the repeatable saving is in quote count. [Evidence](../rsi/evidence/sweep-effort.json)
+
 ## Resume
 
 ```sh
@@ -76,6 +80,7 @@ python3 benchmarks/rsi_coverage.py --anchor decad87
 python3 benchmarks/rsi_authority.py --anchor bfa144f
 python3 benchmarks/rsi_scheduler.py --anchor 9efc2c5
 python3 benchmarks/rsi_concurrent.py --anchor 8db52ad
+python3 benchmarks/rsi_sweep_effort.py --anchor 0eb5150
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -88,6 +93,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Check whether identical baseline scenarios in cost comparisons cause unnecessary simulation work.
+1. Test whether revision provenance checks reject invalid evidence while retaining the recorded historical decisions.
 2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
 3. Revisit a persistent repository index only when measured repeated audits justify its cost.
