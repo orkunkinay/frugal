@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "history": "a944d2597808eab26e4884a1d4d69493180bd436",
+  "suites": {
+    "progress-summary": {
+      "scenarios": ["historical", "empty", "queued-only", "partial-time", "measured-zero"],
+      "quality": "Preserve decision counts, add only recorded experiment duration, and distinguish absent duration from zero. Keep the historical progress report within ten percent of the full serialized state."
+    }
+  }
+}
