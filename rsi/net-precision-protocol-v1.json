@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "suites": {
+    "net-value-precision": {
+      "scenarios": ["ordinary", "positive-cent", "negative-cent", "large-valid", "large-invalid", "micro-margin", "threshold-zero", "missing-overhead", "gross-negative"],
+      "unchanged": ["ordinary", "positive-cent", "negative-cent", "threshold-zero", "missing-overhead", "gross-negative"],
+      "expected": {
+        "ordinary": ["measure", ["10", "19"], ["4", "12"], ["-2", "15"]],
+        "positive-cent": ["candidate-positive", ["1000000.17", "1000000.17"], ["1000000.16", "1000000.16"], ["0.01", "0.01"]],
+        "negative-cent": ["stop", ["1000000.15", "1000000.15"], ["1000000.16", "1000000.16"], ["-0.01", "-0.01"]],
+        "large-valid": ["candidate-positive", ["10000000000000000000000000000.01", "10000000000000000000000000000.01"], ["10000000000000000000000000000", "10000000000000000000000000000"], ["0.01", "0.01"]],
+        "large-invalid": ["ValueError", null, null, null],
+        "micro-margin": ["candidate-positive", ["1.000000000000000000000000000001", "1.000000000000000000000000000001"], ["1", "1"], ["0.000000000000000000000000000001", "0.000000000000000000000000000001"]],
+        "threshold-zero": ["stop", ["6", "6"], ["6", "6"], ["0", "0"]],
+        "missing-overhead": ["measure", ["1000000.17", "1000000.17"], null, null],
+        "gross-negative": ["stop", ["-4", "-1"], ["0", "0"], ["-4", "-1"]]
+      },
+      "quality": "Net savings use exact arithmetic for the supported decimal range and are invariant to active precision, exponent limits, rounding and traps. Preserve ordinary output, negative results, missing overhead, strict positivity and input limits."
+    }
+  }
+}
