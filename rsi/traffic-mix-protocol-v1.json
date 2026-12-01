@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "suites": {
+    "traffic-mix-decomposition": {
+      "scenarios": [
+        "pure-mix", "pure-intensity", "simpson", "interaction", "fractional",
+        "inactive", "new-class", "zero-project", "missing", "partial", "unreconciled",
+        "different-classification", "overlap", "zero-request-usage", "too-many"
+      ],
+      "components": {
+        "pure-mix": ["4800", "4800", "0"],
+        "pure-intensity": ["-1800", "0", "-1800"],
+        "simpson": ["3800", "4800", "-1000"],
+        "interaction": ["3000", "4500", "-1500"],
+        "fractional": ["4000/63", "-250/27", "13750/189"],
+        "inactive": ["4800", "4800", "0"]
+      },
+      "blocked": {
+        "new-class": ["different-active-classes"],
+        "zero-project": ["baseline-no-requests"],
+        "missing": ["candidate-missing-class-usage"],
+        "partial": ["candidate-partial-coverage"],
+        "unreconciled": ["candidate-totals-do-not-reconcile"],
+        "different-classification": ["different-classification"],
+        "overlap": ["overlapping-windows"],
+        "zero-request-usage": ["baseline-usage-without-requests"]
+      },
+      "errors": {"too-many": "workload breakdown requires 1–64 named classes"},
+      "quality": "Compare observed resource units per 1,000 requests. Separate a change in workload mix from an equal-mix change in resource use and verify exact conservation. Compare gross totals with an independent crude baseline. Unmatched classifications, incomplete partitions, ambiguous overlap, missing evidence and unsupported class populations must leave decomposition unknown."
+    }
+  }
+}
