@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "suites": {
+    "ambleout-demand": {
+      "scenarios": ["human visitors (40 sessions)", "crawler that obeys robots.txt", "crawler that ignores robots.txt", "crawler that ignores robots.txt, repeat visit"],
+      "quality": "Preserve the archived counters and absolute gate outcomes. The matched-request regression gate must pass the human and both unrestricted crawler replays, and withhold a comparison when fewer crawler requests reached the updated application."
+    }
+  }
+}
