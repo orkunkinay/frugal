@@ -2,7 +2,7 @@
 
 from decimal import localcontext
 
-from .data import ZERO, identifier, number, utc_window, versioned
+from .data import ZERO, identifier, number, utc_window, versioned, window_seconds
 
 VERCEL_METRICS = {
     "invocations": ("vercel_function_invocation_count_count", "count", 1),
@@ -11,6 +11,7 @@ VERCEL_METRICS = {
     "edge_requests": ("vercel_request_count_count", "count", 1),
 }
 MAX_ROUTE_GROUPS = 256
+VERCEL_NATIVE_UNITS = {"origin_gb": "bytes", "cpu_h": "ms"}
 
 
 def vercel_snapshot(document):
@@ -56,14 +57,13 @@ def vercel_attribution_scope(export):
     return scope
 
 
-def vercel_attribution(document):
-    """Attribute reviewed Observability totals to opaque, single-dimension route groups."""
+def _vercel_attribution(document):
     versioned(document)
     meter = document.get("meter")
     if (set(document) != {"version", "meter", "ungrouped", "grouped"}
             or not isinstance(meter, str) or meter not in VERCEL_METRICS):
         raise ValueError("Vercel attribution requires one supported metric and two exports")
-    field, unit, divisor = VERCEL_METRICS[meter]
+    field, unit, _ = VERCEL_METRICS[meter]
     total_export, route_export = document["ungrouped"], document["grouped"]
     scope = vercel_attribution_scope(total_export)
     grouped_scope = vercel_attribution_scope(route_export)
@@ -71,7 +71,7 @@ def vercel_attribution(document):
     mismatches = [key for key in scope if scope[key] != grouped_scope[key]]
     if mismatches:
         return dict(report, status="scope-mismatch", mismatches=mismatches, observed_total=None,
-                    attributed=None, unattributed=None, groups=[])
+                    attributed=None, unattributed=None, groups={})
 
     totals = total_export["summary"]
     if (not isinstance(totals, list) or len(totals) > 1
@@ -108,18 +108,83 @@ def vercel_attribution(document):
                 status = "partial-attribution"
             else:
                 status = "reconciled"
+    return dict(report, status=status, observed_total=total, attributed=attributed,
+                unattributed=remainder, groups=values)
+
+
+def vercel_attribution(document):
+    """Attribute reviewed Observability totals to opaque, single-dimension route groups."""
+    report = _vercel_attribution(document)
+    _, _, divisor = VERCEL_METRICS[report["meter"]]
+    total, remainder = report["observed_total"], report["unattributed"]
+    with localcontext() as context:
+        context.prec = 64
         precision = number("1e-18")
+        share_precision = number("1e-6")
 
         def displayed(value):
             return None if value is None else (value / divisor).quantize(precision)
 
-        rankings = sorted(values.items(), key=lambda item: (item[1] is None, -(item[1] or ZERO), item[0]))
+        rankings = sorted(report["groups"].items(), key=lambda item: (item[1] is None, -(item[1] or ZERO), item[0]))
         rows = [dict(id=route, value=displayed(value),
-                     share_of_total=(value / total).quantize(number("1e-6"))
+                     share_of_total=(value / total).quantize(share_precision)
                      if total and remainder is not None and value is not None else None)
                 for route, value in rankings]
-        return dict(report, status=status, observed_total=displayed(total), attributed=displayed(attributed),
+        return dict(report, observed_total=displayed(total), attributed=displayed(report["attributed"]),
                     unattributed=displayed(remainder), groups=rows)
+
+
+def route_interval(report, route):
+    value = report["groups"].get(route)
+    return (ZERO, report["unattributed"]) if value is None else (value, value)
+
+
+def route_delta(baseline, candidate, route):
+    before_low, before_high = route_interval(baseline, route)
+    after_low, after_high = route_interval(candidate, route)
+    low = None if before_high is None else after_low - before_high
+    high = None if after_high is None else after_high - before_low
+    direction = "unknown"
+    if low is not None and low > ZERO:
+        direction = "increased"
+    elif high is not None and high < ZERO:
+        direction = "decreased"
+    elif low == high == ZERO:
+        direction = "unchanged"
+    return dict(id=route, delta=dict(low=low, high=high), direction=direction)
+
+
+def compare_vercel_attribution(document):
+    """Bound observed route changes without interpreting omitted groups as zero."""
+    versioned(document)
+    if set(document) != {"version", "baseline", "candidate"}:
+        raise ValueError("provide baseline and candidate Vercel attribution exports")
+    before, after = (_vercel_attribution(document[side]) for side in ("baseline", "candidate"))
+    blockers = [f"{side}-{sample['status']}" for side, sample in (("baseline", before), ("candidate", after))
+                if sample["status"] in {"scope-mismatch", "inconsistent"}]
+    for field in ("meter", "account", "project", "environment", "filter"):
+        if before[field] != after[field]:
+            blockers.append("different-" + field)
+    past, present = before["window"], after["window"]
+    if past["end"] > present["start"]:
+        blockers.append("overlapping-or-reversed-windows")
+    if window_seconds(past) != window_seconds(present):
+        blockers.append("different-duration")
+    meter = before["meter"] if before["meter"] == after["meter"] else None
+    unit = None if meter is None else VERCEL_NATIVE_UNITS.get(meter, before["unit"])
+    report = dict(version=1, kind="observability", coverage="partial", meter=meter, unit=unit,
+                  baseline_window=past, candidate_window=present, status="incomparable", total_delta=None, routes=[])
+    if blockers:
+        return dict(report, blockers=blockers)
+
+    with localcontext() as context:
+        context.prec = 64
+        left, right = before["observed_total"], after["observed_total"]
+        routes = sorted(before["groups"].keys() | after["groups"].keys())
+        return dict(report, status="comparable", project=before["project"], environment=before["environment"],
+                    total_delta=None if None in (left, right) else right - left,
+                    unattributed=dict(baseline=before["unattributed"], candidate=after["unattributed"]),
+                    routes=[route_delta(before, after, route) for route in routes])
 
 
 def cloudflare_snapshot(document):

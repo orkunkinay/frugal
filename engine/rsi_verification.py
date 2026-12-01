@@ -12,6 +12,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 SUITES = {
+    "route-change-bounds": ("rsi/route-change-bounds-protocol-v1.json", "benchmarks/rsi_route_change_bounds.py"),
     "vercel-group-attribution": ("rsi/vercel-attribution-protocol-v1.json", "benchmarks/rsi_vercel_attribution.py"),
     "vercel-beta-schedules": ("rsi/vercel-schedules-protocol-v1.json", "benchmarks/rsi_vercel_schedules.py"),
     "static-cron-attribution": ("rsi/cron-attribution-protocol-v1.json", "benchmarks/rsi_cron_attribution.py"),
@@ -186,6 +187,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs):
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
                          for key, row in rows.items())
+        elif suite == "route-change-bounds":
+            passed = all(row["safe"] is True and [row[field] for field in ("status", "result", "routes", "blockers")]
+                         == contract["expected"][key] for key, row in rows.items())
+            passed &= reference["shift"]["zero_imputed"] == [[1, -700], [2, 200], [3, 600]]
         elif suite == "vercel-group-attribution":
             passed = all(row["safe"] is True and [row[field] for field in ("status", "totals", "groups", "mismatches")]
                          == contract["expected"][key]

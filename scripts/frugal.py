@@ -71,6 +71,9 @@ def cli():
     attribution = commands.add_parser("attribute-vercel", help="match reviewed Vercel route metrics to a total")
     attribution.add_argument("exports")
 
+    attribution_delta = commands.add_parser("compare-vercel-attribution", help="bound changes in grouped Vercel usage")
+    attribution_delta.add_argument("comparison")
+
     import_cloudflare = commands.add_parser("import-cloudflare", help="normalize offline Workers Analytics estimates")
     import_cloudflare.add_argument("export")
 
@@ -140,6 +143,10 @@ def run(args):
         from engine.imports import vercel_attribution
 
         return vercel_attribution(load(args.exports)), 0
+    if args.command == "compare-vercel-attribution":
+        from engine.imports import compare_vercel_attribution
+
+        return compare_vercel_attribution(load(args.comparison)), 0
     if args.command == "import-cloudflare":
         from engine.imports import cloudflare_snapshot
 

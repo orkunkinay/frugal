@@ -3,11 +3,12 @@ from decimal import Decimal
 from pathlib import Path
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 import unittest
 
 from engine.cache_replay import replay_cache
 from engine.cost import meter_charge, prices, quote
-from engine.data import decode_json, load
+from engine.data import as_json, decode_json, load
 from engine.imports import vercel_snapshot
 from engine.measurement import forecast, measurement
 from engine.model import simulate
@@ -72,6 +73,24 @@ class CostTests(unittest.TestCase):
         self.assertEqual(report, replay_cache(load(EXAMPLES / "cache-trace.json")))
         self.assertIsNone(report["capacities"][0]["origin_bytes"])
         self.assertEqual(report["capacities"][-1]["origin_bytes"], 2250)
+
+    def test_route_comparison_cli_keeps_native_units(self):
+        before = load(EXAMPLES / "vercel-attribution.json")
+        after = deepcopy(before)
+        for key in ("ungrouped", "grouped"):
+            after[key]["window"] = {"start": "2026-11-26T00:00:00Z", "end": "2026-11-27T00:00:00Z"}
+        field = "vercel_function_invocation_fot_out_bytes_sum"
+        after["ungrouped"]["summary"][0][field] += 1
+        after["grouped"]["summary"][0][field] += 1
+        with TemporaryDirectory() as directory:
+            pair = Path(directory) / "comparison.json"
+            pair.write_text(as_json(dict(version=1, baseline=before, candidate=after)))
+            output = subprocess.check_output([sys.executable, str(ROOT / "scripts/frugal.py"),
+                                              "compare-vercel-attribution", str(pair)])
+        report = decode_json(output)
+        self.assertEqual(report["unit"], "bytes")
+        self.assertEqual(report["total_delta"], "1")
+        self.assertEqual(report["routes"][0]["delta"], {"low": "1", "high": "1"})
 
     def test_missing_required_meter_blocks_total(self):
         model = load(EXAMPLES / "workload.json")
