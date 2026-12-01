@@ -136,10 +136,11 @@ def select_experiments(ranked, seconds, tokens, limit, short_queue):
     return selected
 
 
-def retrieve(knowledge, tags, limit, *, statuses=()):
+def retrieve(knowledge, tags, limit, *, statuses=(), preferred=()):
     if not 1 <= limit <= 10:
         raise ValueError("limit must be 1–10")
     tags = {identifier(tag) for tag in tags}
+    preferred = tags.intersection(preferred)
     statuses = set(statuses)
     if statuses.difference(LESSON_STATUSES):
         raise ValueError("unknown lesson status")
@@ -153,8 +154,8 @@ def retrieve(knowledge, tags, limit, *, statuses=()):
             continue
         overlap = tags.intersection(item["tags"])
         if overlap:
-            matches.append((-len(overlap), name, item))
-    return [dict(id=name, **item) for _, name, item in sorted(matches)[:limit]]
+            matches.append((-len(preferred & overlap), -len(overlap), name, item))
+    return [dict(id=name, **item) for _, _, name, item in sorted(matches)[:limit]]
 
 
 PROVIDER_TOPICS = {
@@ -213,12 +214,17 @@ def retrieve_from_scan(knowledge, report, tags, limit, *, statuses=()):
     for provider in providers:
         if isinstance(provider, str):
             topics.update(PROVIDER_TOPICS.get(provider, ()))
-    topics.update(schedule_topics(report, scope, providers))
+    schedules = schedule_topics(report, scope, providers)
+    topics.update(schedules)
     for finding in findings[:8]:
         rule = finding.get("rule") if isinstance(finding, dict) else None
         if isinstance(rule, str):
             topics.update(FINDING_TOPICS.get(rule, ()))
-    return dict(tags=sorted(topics), lessons=retrieve(knowledge, topics, limit, statuses=statuses))
+    preferred = set(tags)
+    if "scheduling" in preferred or (scope == "static-imports" and not preferred):
+        preferred.update(schedules)
+    return dict(tags=sorted(topics),
+                lessons=retrieve(knowledge, topics, limit, statuses=statuses, preferred=preferred))
 
 
 def net_value(document):
