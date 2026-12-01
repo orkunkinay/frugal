@@ -246,6 +246,8 @@ With a five-second expiry in a timed fixture, the two-slot cache needed six orig
 
 Sharing a twelve-request burst reduced modeled origin starts from twelve to one. The disjoint trace avoided none. Sharing a slow first response saved two origin starts, but two users waited longer and the largest delay was 185 ms. The seven valid cases and 120 seeded cases matched the independent scheduler. A 20,000-request local input took 14 ms. Use this to compare only work the application has verified can share a result. [Overlap evidence](../rsi/evidence/coalescing-overlap-replay.json)
 
+A fixed 20 ms wait brought the slow example's largest additional delay down from 185 ms to 20 ms, at the cost of both saved starts. A separate bounded burst kept eleven savings and needed no fallback. An origin call that finished after the shared response was still counted. Eleven frozen controls and 120 seeded cases checked the result against an independent scheduler. The bounded replay at 20,000 requests took 93 ms in one local run. [Wait budget evidence](../rsi/evidence/coalescing-wait-budget.json)
+
 ## Target the changed entries and verify freshness
 
 A 90-request local replay at a 30-object cache size needed 32 origin reads and 1,235 bytes after targeted invalidation, compared with 90 reads and 3,483 bytes after full clears. Every response stayed fresh in both cases. The full-catalogue and all-cold workloads saved zero reads. Invalidating the wrong items produced the same origin totals as the correct targets and served three stale responses. Check returned content as well as resource use. [Evidence](../rsi/evidence/cache-invalidation.json)
@@ -445,6 +447,7 @@ python3 benchmarks/rsi_paired_sensitivity.py --anchor 433c5de
 python3 benchmarks/rsi_reused_pair_points.py --anchor 8342c7f
 python3 benchmarks/rsi_timed_cache.py --anchor 2dcb8a8
 python3 benchmarks/rsi_coalescing_replay.py --anchor b4470a8
+python3 benchmarks/rsi_coalescing_wait.py --anchor 761b4b2
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.

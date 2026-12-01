@@ -1,5 +1,6 @@
 {
   "version": 1,
+  "wait_budget_ms": 20,
   "requests": [
     [1, 200, 0, 200],
     [1, 200, 10, 5],
