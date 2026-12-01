@@ -256,6 +256,10 @@ Both cache candidates passed the 35-read gate with 32 origin reads. The measured
 
 The static scan linked six configured Vercel cron declarations in the unambiguous Next.js fixtures. Dynamic, ambiguous, private-query and customized routing cases stayed unresolved without copying the configured URL. All 13 fixtures kept their original brief reports and source read counts. The old compact-report experiment still reproduces at its recorded commit. Its full-report fixture now includes the intended cron counts. [Evidence](../rsi/evidence/static-cron-attribution.json)
 
+## Keep the active experiment history bounded
+
+Five older decisions and five overlapping lessons moved out of the active files after all 59 evidence records passed a deep audit. The 54 retained records also passed after archival. Evidence and the full previous entries are still in Git. Use `git show 545268c:rsi/state.json` or `git show 545268c:rsi/knowledge.json` to recover the archived entries.
+
 ## Resume
 
 ```sh
