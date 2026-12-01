@@ -238,6 +238,10 @@ The warm estimate expected 40 origin reads across 1,000 requests after reuse. Th
 
 A 90-request local replay at a 30-object cache size needed 32 origin reads and 1,235 bytes after targeted invalidation, compared with 90 reads and 3,483 bytes after full clears. Every response stayed fresh in both cases. The full-catalogue and all-cold workloads saved zero reads. Invalidating the wrong items produced the same origin totals as the correct targets and served three stale responses. Check returned content as well as resource use. [Evidence](../rsi/evidence/cache-invalidation.json)
 
+## One date for quotes and policy exceptions
+
+A projected regression went unknown when identical tariffs were read on both sides of midnight. A separate check also denied an exception that was valid when the check began. The same local date now applies to both quotes and the exception. All six controls matched their stable-clock reports, including an already-stale price. [Evidence](../rsi/evidence/policy-clock.json)
+
 ## Resume
 
 ```sh
@@ -305,6 +309,7 @@ python3 benchmarks/rsi_selected_scenario.py --anchor 67c214b
 python3 benchmarks/rsi_js_iteration.py --anchor c36574d
 python3 benchmarks/rsi_cache_replay.py --anchor 5b83740
 python3 benchmarks/rsi_cache_invalidation.py --anchor 0469abc
+python3 benchmarks/rsi_policy_clock.py --anchor 1a4a54a
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -317,6 +322,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Replay a priced regression and a dated exception across a midnight boundary.
+1. Test small batches of runtime reservations for lower transaction overhead and unchanged budget safety.
 2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
 3. Revisit a persistent repository index only when measured repeated audits justify its cost.
