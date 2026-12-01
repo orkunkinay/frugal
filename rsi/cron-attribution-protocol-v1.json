@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "suites": {
+    "static-cron-attribution": {
+      "scenarios": ["app-handler", "src-group", "pages-index", "nested-projects", "ambiguous", "routing-configured", "next-routing", "unknown-path", "private-query", "dynamic-path", "src-ignored", "beta-private", "no-crons"],
+      "links": {
+        "app-handler": [["vercel.json", "app/api/refresh/route.ts"]],
+        "src-group": [["vercel.json", "src/app/(internal)/api/refresh/route.js"]],
+        "pages-index": [["vercel.json", "pages/api/refresh/index.ts"]],
+        "nested-projects": [["apps/web/vercel.json", "apps/web/app/api/refresh/route.ts"], ["vercel.json", "app/api/refresh/route.ts"]]
+      },
+      "jobs": {
+        "app-handler": [{"config": "vercel.json", "declared": 2, "linked": 2, "unresolved": 0}],
+        "src-group": [{"config": "vercel.json", "declared": 1, "linked": 1, "unresolved": 0}],
+        "pages-index": [{"config": "vercel.json", "declared": 1, "linked": 1, "unresolved": 0}],
+        "nested-projects": [{"config": "apps/web/vercel.json", "declared": 1, "linked": 1, "unresolved": 0}, {"config": "vercel.json", "declared": 1, "linked": 1, "unresolved": 0}],
+        "ambiguous": [{"config": "vercel.json", "declared": 1, "linked": 0, "unresolved": 1}],
+        "routing-configured": [{"config": "vercel.json", "declared": 1, "linked": 0, "unresolved": 1}],
+        "next-routing": [{"config": "vercel.json", "declared": 1, "linked": 0, "unresolved": 1}],
+        "unknown-path": [{"config": "vercel.json", "declared": 1, "linked": 0, "unresolved": 1}],
+        "private-query": [{"config": "vercel.json", "declared": 1, "linked": 0, "unresolved": 1}],
+        "dynamic-path": [{"config": "vercel.json", "declared": 1, "linked": 0, "unresolved": 1}],
+        "src-ignored": [{"config": "vercel.json", "declared": 1, "linked": 0, "unresolved": 1}]
+      },
+      "quality": "Resolve only unambiguous static Next.js targets within the same Vercel project. Related entrypoint traces show the config. Count unresolved legacy declarations without exposing their literal values, and preserve brief output and all source read counts."
+    }
+  }
+}
