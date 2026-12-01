@@ -1,0 +1,156 @@
+{
+  "candidate_base": "d8925d5223a6d6820046afc1ee421009c9c7e16a",
+  "candidate_dirty": false,
+  "elapsed_ms": 15,
+  "passed": null,
+  "protocol_anchor": "d8925d5223a6d6820046afc1ee421009c9c7e16a",
+  "protocol_digest": "166a70635b5d1e90884a355837718ee5464546189116a921b019ed2a2bb5046e",
+  "rows": {
+    "empty": {
+      "bytes": 2,
+      "calls": 0,
+      "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "ids": [],
+      "safe": true,
+      "tags": []
+    },
+    "mixed": {
+      "bytes": 791,
+      "calls": 3,
+      "digest": "566a04b0426eee5c26ce55e3af4898b6ef2dfb2f4aae8c259a1b7382cb69b1cd",
+      "ids": [
+        "supabase-egress",
+        "ai-consumption",
+        "worker-analytics"
+      ],
+      "safe": true,
+      "tags": [
+        "ai",
+        "cloudflare",
+        "database",
+        "supabase"
+      ]
+    },
+    "rejected": {
+      "bytes": 1446,
+      "calls": 4,
+      "digest": "ed8fac4c18f129696f8e78b1001e71817741c4934f2e2361054e9d439466a76d",
+      "ids": [
+        "unverified-runtime",
+        "unverified-runtime",
+        "unverified-runtime",
+        "unverified-runtime"
+      ],
+      "safe": true,
+      "tags": [
+        "legacy-cron",
+        "scheduling",
+        "vercel"
+      ]
+    },
+    "schedules": {
+      "bytes": 752,
+      "calls": 2,
+      "digest": "6d6659696a098fbcad07c7a553b3d6836dfe25d2006cab32485132b27403e761",
+      "ids": [
+        "legacy-cron",
+        "private-schedule"
+      ],
+      "safe": true,
+      "tags": [
+        "legacy-cron",
+        "scheduling",
+        "vercel",
+        "vercel-schedules"
+      ]
+    },
+    "shared": {
+      "bytes": 1506,
+      "calls": 4,
+      "digest": "7bc1ecd3f8535d2ce680ce189e9ed4d022e9dd52b70a51961ce902c5568b647b",
+      "ids": [
+        "legacy-cron",
+        "legacy-cron",
+        "legacy-cron",
+        "legacy-cron"
+      ],
+      "safe": true,
+      "tags": [
+        "legacy-cron",
+        "scheduling",
+        "vercel"
+      ]
+    },
+    "single": {
+      "bytes": 378,
+      "calls": 1,
+      "digest": "1b725e896d9885433be8bf0fb3c8b36a7655a1227b56290d2901ab612b35999a",
+      "ids": [
+        "legacy-cron"
+      ],
+      "safe": true,
+      "tags": [
+        "legacy-cron",
+        "scheduling",
+        "vercel"
+      ]
+    },
+    "too-many": {
+      "bytes": 6394,
+      "calls": 17,
+      "digest": "9895c70a583444b741c77ad6387dc6d15fc90910e9d258626b2eaa37cc1dbc54",
+      "ids": [
+        "legacy-cron",
+        "legacy-cron",
+        "legacy-cron",
+        "legacy-cron",
+        "legacy-cron",
+        "legacy-cron",
+        "legacy-cron",
+        "legacy-cron",
+        "legacy-cron",
+        "legacy-cron",
+        "legacy-cron",
+        "legacy-cron",
+        "legacy-cron",
+        "legacy-cron",
+        "legacy-cron",
+        "legacy-cron",
+        "legacy-cron"
+      ],
+      "safe": true,
+      "tags": [
+        "legacy-cron",
+        "scheduling",
+        "vercel"
+      ]
+    },
+    "wrong-route": {
+      "bytes": 1506,
+      "calls": 4,
+      "digest": "7bc1ecd3f8535d2ce680ce189e9ed4d022e9dd52b70a51961ce902c5568b647b",
+      "ids": [
+        "legacy-cron",
+        "legacy-cron",
+        "legacy-cron",
+        "legacy-cron"
+      ],
+      "safe": true,
+      "tags": [
+        "legacy-cron",
+        "scheduling",
+        "vercel"
+      ]
+    },
+    "wrong-scope": {
+      "bytes": 0,
+      "calls": 0,
+      "digest": null,
+      "ids": null,
+      "safe": true,
+      "tags": null
+    }
+  },
+  "suite": "batch-trace-guidance",
+  "version": 1
+}
