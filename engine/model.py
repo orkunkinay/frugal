@@ -2,7 +2,7 @@
 
 import ast
 from collections import defaultdict
-from decimal import DivisionByZero, InvalidOperation, localcontext
+from decimal import Decimal, DivisionByZero, InvalidOperation, localcontext
 import operator
 
 from .cost import quote
@@ -72,6 +72,16 @@ def add_billing_background(billable, background):
         billable[key] = dict(unit=item["unit"], value=None if left is None or right is None else left + right)
 
 
+def billing_signature(billable):
+    result = {}
+    for key, item in billable.items():
+        value = item["value"]
+        if value is not None and not isinstance(value, Decimal):
+            value = number(value)
+        result[key] = (item["unit"], None if value is None else value.as_tuple())
+    return result
+
+
 def _simulate(document, profiles, as_of, sensitivity, billing_background):
     variables = document.get("variables", {})
     if len(variables) > 100 or len(document["terms"]) > 200 or len(document.get("scenarios", {})) > 20:
@@ -95,7 +105,7 @@ def _simulate(document, profiles, as_of, sensitivity, billing_background):
     extra = document.get("metrics", {})
     metrics = {key: expression(item["expression"], values) for key, item in extra.items()}
 
-    def evaluate(environment):
+    def evaluate(environment, shared_quote=None):
         collected = defaultdict(list)
         attribution = []
         for term, calculate in terms:
@@ -122,24 +132,28 @@ def _simulate(document, profiles, as_of, sensitivity, billing_background):
             usage[key] = dict(unit=extra[key]["unit"], value=calculate(environment))
         billable = {key: usage[key] for key in collected.keys() | required.keys()}
         add_billing_background(billable, billing_background)
-        bill = quote(profiles, document["accounts"], billable, document["currency"], as_of)
+        if shared_quote is not None and billing_signature(billable) == shared_quote[0]:
+            bill = shared_quote[1]
+        else:
+            bill = quote(profiles, document["accounts"], billable, document["currency"], as_of)
         coverage = document.get("coverage", "partial")
         if coverage not in {"complete", "partial"}:
             raise ValueError("coverage must be complete or partial")
-        return dict(kind="projected", scope=document["scope"], coverage=coverage, workload=document.get("workload"), usage=usage,
-                    pricing=bill, attribution=attribution)
+        return (dict(kind="projected", scope=document["scope"], coverage=coverage, workload=document.get("workload"),
+                     usage=usage, pricing=bill, attribution=attribution), billable)
 
     scenarios = document.get("scenarios", {})
     if "expected" in scenarios or any(set(changes) - values.keys() for changes in scenarios.values()):
         raise ValueError("scenario references an unknown variable or replaces expected case")
-    output = {"expected": evaluate(values)}
+    expected, reference_billable = evaluate(values)
+    output = {"expected": expected}
     for name, changes in scenarios.items():
         identifier(name)
-        output[name] = evaluate(values | {key: None if value is None else number(value)
-                                          for key, value in changes.items()})
+        output[name], _ = evaluate(values | {key: None if value is None else number(value)
+                                             for key, value in changes.items()})
     effects = []
     if sensitivity:
-        reference = output["expected"]
+        shared_quote = None
         for name, value in values.items():
             interval = variables[name].get("sensitivity")
             if interval is None:
@@ -147,10 +161,14 @@ def _simulate(document, profiles, as_of, sensitivity, billing_background):
             low, high = map(number, interval)
             if high < low or (value is not None and not low <= value <= high):
                 raise ValueError("sensitivity endpoints must bracket the central value")
-            cheaper, dearer = evaluate(values | {name: low}), evaluate(values | {name: high})
+            if shared_quote is None:
+                # Sensitivity uses only the total. Named scenario reports retain independent quotes.
+                shared_quote = (billing_signature(reference_billable), expected["pricing"])
+            cheaper, _ = evaluate(values | {name: low}, shared_quote)
+            dearer, _ = evaluate(values | {name: high}, shared_quote)
             a, b = (item["pricing"]["modeled_total"] for item in (cheaper, dearer))
             usage_deltas = {}
-            for key in reference["usage"]:
+            for key in expected["usage"]:
                 lower = cheaper["usage"][key]["value"]
                 upper = dearer["usage"][key]["value"]
                 if lower is not None and upper is not None and lower != upper:

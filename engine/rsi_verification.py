@@ -12,6 +12,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 SUITES = {
+    "sensitivity-quote-effort": ("rsi/sensitivity-effort-protocol-v1.json", "benchmarks/rsi_sensitivity_effort.py"),
     "weekday-anomaly": ("rsi/seasonal-anomaly-protocol-v1.json", "benchmarks/rsi_weekday_anomaly.py"),
     "lazy-rsi-verification": ("rsi/lazy-verifier-protocol-v1.json", "benchmarks/rsi_lazy_verifier.py"),
     "reused-evidence-time": ("rsi/reused-evidence-protocol-v1.json", "benchmarks/rsi_reused_evidence.py"),
@@ -171,6 +172,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs):
                          and number(row["observed_invocations"]) == reference[key]["archive_invocations"]
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
+                         for key, row in rows.items())
+        elif suite == "sensitivity-quote-effort":
+            passed = all(row["quotes"] == reference[key]["expected_quotes"]
+                         and row["digest"] == reference[key]["digest"] and row["independent"] is True
                          for key, row in rows.items())
         elif suite == "weekday-anomaly":
             passed = all(row["observed"] == reference[key]["expected"]
