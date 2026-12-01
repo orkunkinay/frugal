@@ -17,6 +17,8 @@ sys.path.insert(0, str(ROOT))
 
 from engine.data import MAX_INPUT, ONE, ZERO, as_json, currency_code, identifier, load, number, versioned
 
+LESSON_STATUSES = ("conditional", "hypothesis", "rejected", "validated")
+
 
 def load_state(path):
     state = versioned(load(path))
@@ -102,16 +104,21 @@ def select_experiments(ranked, seconds, tokens, limit, short_queue):
     return selected
 
 
-def retrieve(knowledge, tags, limit):
+def retrieve(knowledge, tags, limit, *, statuses=()):
     if not 1 <= limit <= 10:
         raise ValueError("limit must be 1–10")
     tags = {identifier(tag) for tag in tags}
+    statuses = set(statuses)
+    if statuses.difference(LESSON_STATUSES):
+        raise ValueError("unknown lesson status")
     entries = versioned(knowledge)["entries"]
     if len(entries) > 64:
         raise ValueError("keep at most 64 active lessons")
     matches = []
     for name, item in entries.items():
         identifier(name)
+        if statuses and item["status"] not in statuses:
+            continue
         overlap = tags.intersection(item["tags"])
         if overlap:
             matches.append((-len(overlap), name, item))
@@ -161,6 +168,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 SUITES = {
+    "memory-outcomes": ("rsi/memory-outcome-protocol-v1.json", "benchmarks/rsi_memory_outcomes.py"),
     "python-iteration-fanout": ("rsi/python-iteration-protocol-v1.json", "benchmarks/rsi_python_iteration.py"),
     "bounded-sqlite-hints": ("rsi/sqlite-hints-protocol-v1.json", "benchmarks/rsi_sqlite_hints.py"),
     "sqlite-replay-fast-path": ("rsi/sqlite-replay-protocol-v1.json", "benchmarks/rsi_sqlite_replay.py"),
@@ -324,6 +332,12 @@ def verdict(state, evidence, entry=None):
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
                          for key, row in rows.items())
+        elif suite == "memory-outcomes":
+            passed = (rows["default-selection"]["digest"] == reference["default-selection"]["digest"]
+                      and all(row["ids"] == reference[key]["expected"]
+                              and set(row["outcomes"]) <= set(reference[key]["statuses"])
+                              and len(row["outcomes"]) == len(row["ids"]) <= reference[key]["limit"]
+                              for key, row in rows.items() if key != "default-selection"))
         elif suite == "python-iteration-fanout":
             passed = all(row["counts"] == reference[key]["counts"]
                          and row["observed"] == reference[key]["expected"]
@@ -498,6 +512,8 @@ def main():
     memory = commands.add_parser("retrieve")
     memory.add_argument("tags", nargs="+")
     memory.add_argument("--limit", type=int, default=3)
+    memory.add_argument("--status", action="append", choices=LESSON_STATUSES, default=[],
+                        help="include lessons of this status; repeat to combine statuses")
     evaluation = commands.add_parser("record")
     evaluation.add_argument("id")
     evaluation.add_argument("report", type=Path)
@@ -508,7 +524,7 @@ def main():
         if args.command == "plan":
             result = plan(load_state(args.state), args.seconds, args.tokens, args.limit)
         elif args.command == "retrieve":
-            result = retrieve(load(ROOT / "rsi/knowledge.json"), args.tags, args.limit)
+            result = retrieve(load(ROOT / "rsi/knowledge.json"), args.tags, args.limit, statuses=args.status)
         elif args.command == "record":
             result = record(args.state, args.id, args.report)
         else:
