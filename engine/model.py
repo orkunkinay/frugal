@@ -5,7 +5,7 @@ from collections import defaultdict
 from decimal import Decimal, DivisionByZero, InvalidOperation, localcontext
 import operator
 
-from .cost import quote
+from .cost import pricing_date, quote
 from .data import ZERO, identifier, number, versioned
 
 OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv}
@@ -145,6 +145,7 @@ def _simulate(document, profiles, as_of, sensitivity, billing_background):
     scenarios = document.get("scenarios", {})
     if "expected" in scenarios or any(set(changes) - values.keys() for changes in scenarios.values()):
         raise ValueError("scenario references an unknown variable or replaces expected case")
+    as_of = pricing_date(as_of)
     expected, reference_billable = evaluate(values)
     output = {"expected": expected}
     for name, changes in scenarios.items():

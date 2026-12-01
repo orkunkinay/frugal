@@ -1,8 +1,8 @@
 """Compare projected architecture costs over matched demand and billing scope."""
 
-from datetime import date
 from decimal import localcontext
 
+from .cost import pricing_date
 from .data import number, versioned
 from .model import EVIDENCE, simulate
 
@@ -59,7 +59,7 @@ def compare_workloads(baseline, candidate, profiles, demand, as_of=None, *, shar
         raise ValueError("comparison needs the same named scenarios")
     shared = shared_context(baseline, candidate, shared_usage) if shared_usage is not None else None
     background = shared["usage"] if shared else None
-    as_of = as_of if as_of is not None else date.today().isoformat()
+    as_of = pricing_date(as_of)
     baseline_scenarios = baseline.get("scenarios", {})
     constant_baseline = bool(baseline_scenarios) and all(
         isinstance(changes, dict) and not changes for changes in baseline_scenarios.values())
@@ -94,7 +94,7 @@ def compare_workloads(baseline, candidate, profiles, demand, as_of=None, *, shar
                                      delta=delta, direction=direction,
                                      baseline=baseline_bill, candidate=candidate_bill, meters=meters)
     result = dict(version=1, kind="projected", scope=baseline["scope"], workload=baseline["workload"],
-                  currency=baseline["currency"], as_of=as_of, scenarios=comparisons)
+                  currency=baseline["currency"], as_of=as_of.isoformat(), scenarios=comparisons)
     if shared is not None:
         result["shared_usage"] = shared
     return result

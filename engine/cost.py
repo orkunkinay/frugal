@@ -1,7 +1,7 @@
 """Deterministic monthly price calculation, independent of CLI and source discovery."""
 
 from collections import defaultdict
-from datetime import date
+from datetime import date, datetime
 from decimal import localcontext
 
 from .data import ZERO, calendar_date, currency_code, identifier, number, versioned
@@ -51,11 +51,18 @@ def meter_charge(rate, usage):
     return (cost if not excess else None), remaining, max(ZERO, usage - allowance)
 
 
+def pricing_date(as_of):
+    if as_of is None:
+        return date.today()
+    if isinstance(as_of, date) and not isinstance(as_of, datetime):
+        return as_of
+    return calendar_date(as_of)
+
+
 def quote(profiles, accounts, usage, currency, as_of=None):
     with localcontext() as context:
         context.prec = 36
-        return _quote(profiles, accounts, usage, currency,
-                      calendar_date(as_of) if as_of is not None else date.today())
+        return _quote(profiles, accounts, usage, currency, pricing_date(as_of))
 
 
 def _quote(profiles, accounts, usage, currency, as_of):

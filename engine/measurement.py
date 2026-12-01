@@ -4,7 +4,7 @@ from collections import defaultdict
 from decimal import localcontext
 from statistics import median
 
-from .cost import quote
+from .cost import pricing_date, quote
 from .data import ZERO, calendar_date, currency_code, number, utc_window, versioned
 
 
@@ -119,6 +119,7 @@ def _forecast(series, profiles, as_of):
     bills = {}
     budget = None
     if profiles is not None and "accounts" in series:
+        priced_on = pricing_date(as_of)
         keys = series["billable_meters"]
         if not isinstance(keys, dict) or not keys:
             raise ValueError("expected billable meters mapped to units")
@@ -126,7 +127,7 @@ def _forecast(series, profiles, as_of):
             meters = {key: usage.get(key, {"value": None, "unit": unit}) for key, unit in keys.items()}
             if any(meters[key]["unit"] != unit for key, unit in keys.items()):
                 raise ValueError("forecast meter unit differs from billing scope")
-            bills[label] = quote(profiles, series["accounts"], meters, series["currency"], as_of)
+            bills[label] = quote(profiles, series["accounts"], meters, series["currency"], priced_on)
         if "budget" in series:
             cap = number(series["budget"])
             budget = {"limit": cap, "days_to_limit": {}, "status": {}}
@@ -140,7 +141,7 @@ def _forecast(series, profiles, as_of):
                         status = "reaches_limit"
                         rates = tuple(meter_results[key]["rate_per_day"][label] for key in keys)
                         if rates not in crossings:
-                            crossings[rates] = days_to_budget(series, profiles, as_of, keys, meter_results,
+                            crossings[rates] = days_to_budget(series, profiles, priced_on, keys, meter_results,
                                                               rates, cap, (end - cutoff).days)
                         result = crossings[rates]
                 budget["days_to_limit"][label] = result
@@ -158,7 +159,7 @@ def _forecast(series, profiles, as_of):
         if bills:
             conditional_meters = {key: usage.get(key, {"value": None, "unit": unit})
                                   for key, unit in series["billable_meters"].items()}
-            price = quote(profiles, series["accounts"], conditional_meters, series["currency"], as_of)
+            price = quote(profiles, series["accounts"], conditional_meters, series["currency"], priced_on)
         result["conditional"] = dict(kind="projected", events=windows, usage=usage, pricing=price)
     if weekday:
         from .seasonal import weekday_projection
