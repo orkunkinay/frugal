@@ -1,0 +1,281 @@
+{
+  "candidate_base": "e537123ed10a3afae9179c25435e35da8d8c65c4",
+  "candidate_dirty": false,
+  "elapsed_ms": 33,
+  "passed": true,
+  "protocol_anchor": "e54549968dc66cdaa051faf875626f597353c2af",
+  "protocol_digest": "e047ae1c5179dabb031b49d614b7bba18c7ed26c1c9e96083282b1ee56831771",
+  "rows": {
+    "ambiguous": {
+      "brief_digest": "621dfc88bb7a79a8d5ef2a76a03563ac7e1ab7a6ff96958bb1e418186604dd33",
+      "jobs": [
+        {
+          "config": "vercel.json",
+          "declared": 1,
+          "linked": 0,
+          "unresolved": 1
+        }
+      ],
+      "leaked": false,
+      "linked": [],
+      "reads": [
+        3,
+        3
+      ],
+      "traces": {}
+    },
+    "app-handler": {
+      "brief_digest": "56b3bfcaff83340e75321e9700a92b82858899e5d779136ac0e67034c4072b36",
+      "jobs": [
+        {
+          "config": "vercel.json",
+          "declared": 2,
+          "linked": 2,
+          "unresolved": 0
+        }
+      ],
+      "leaked": false,
+      "linked": [
+        [
+          "vercel.json",
+          "app/api/refresh/route.ts"
+        ]
+      ],
+      "reads": [
+        2,
+        2
+      ],
+      "traces": {
+        "app/api/refresh/route.ts": [
+          "vercel.json"
+        ]
+      }
+    },
+    "beta-private": {
+      "brief_digest": "56b3bfcaff83340e75321e9700a92b82858899e5d779136ac0e67034c4072b36",
+      "jobs": null,
+      "leaked": false,
+      "linked": [],
+      "reads": [
+        2,
+        2
+      ],
+      "traces": {}
+    },
+    "dynamic-path": {
+      "brief_digest": "56b3bfcaff83340e75321e9700a92b82858899e5d779136ac0e67034c4072b36",
+      "jobs": [
+        {
+          "config": "vercel.json",
+          "declared": 1,
+          "linked": 0,
+          "unresolved": 1
+        }
+      ],
+      "leaked": false,
+      "linked": [],
+      "reads": [
+        2,
+        2
+      ],
+      "traces": {}
+    },
+    "nested-projects": {
+      "brief_digest": "d9f1c5ea6e53eeaf37e8d7cd73374927aa3fce79993bfbc5512552945003f056",
+      "jobs": [
+        {
+          "config": "apps/web/vercel.json",
+          "declared": 1,
+          "linked": 1,
+          "unresolved": 0
+        },
+        {
+          "config": "vercel.json",
+          "declared": 1,
+          "linked": 1,
+          "unresolved": 0
+        }
+      ],
+      "leaked": false,
+      "linked": [
+        [
+          "apps/web/vercel.json",
+          "apps/web/app/api/refresh/route.ts"
+        ],
+        [
+          "vercel.json",
+          "app/api/refresh/route.ts"
+        ]
+      ],
+      "reads": [
+        4,
+        4
+      ],
+      "traces": {
+        "app/api/refresh/route.ts": [
+          "vercel.json"
+        ],
+        "apps/web/app/api/refresh/route.ts": [
+          "apps/web/vercel.json"
+        ]
+      }
+    },
+    "next-routing": {
+      "brief_digest": "621dfc88bb7a79a8d5ef2a76a03563ac7e1ab7a6ff96958bb1e418186604dd33",
+      "jobs": [
+        {
+          "config": "vercel.json",
+          "declared": 1,
+          "linked": 0,
+          "unresolved": 1
+        }
+      ],
+      "leaked": false,
+      "linked": [],
+      "reads": [
+        3,
+        3
+      ],
+      "traces": {}
+    },
+    "no-crons": {
+      "brief_digest": "56b3bfcaff83340e75321e9700a92b82858899e5d779136ac0e67034c4072b36",
+      "jobs": null,
+      "leaked": false,
+      "linked": [],
+      "reads": [
+        2,
+        2
+      ],
+      "traces": {}
+    },
+    "pages-index": {
+      "brief_digest": "56b3bfcaff83340e75321e9700a92b82858899e5d779136ac0e67034c4072b36",
+      "jobs": [
+        {
+          "config": "vercel.json",
+          "declared": 1,
+          "linked": 1,
+          "unresolved": 0
+        }
+      ],
+      "leaked": false,
+      "linked": [
+        [
+          "vercel.json",
+          "pages/api/refresh/index.ts"
+        ]
+      ],
+      "reads": [
+        2,
+        2
+      ],
+      "traces": {
+        "pages/api/refresh/index.ts": [
+          "vercel.json"
+        ]
+      }
+    },
+    "private-query": {
+      "brief_digest": "56b3bfcaff83340e75321e9700a92b82858899e5d779136ac0e67034c4072b36",
+      "jobs": [
+        {
+          "config": "vercel.json",
+          "declared": 1,
+          "linked": 0,
+          "unresolved": 1
+        }
+      ],
+      "leaked": false,
+      "linked": [],
+      "reads": [
+        2,
+        2
+      ],
+      "traces": {}
+    },
+    "routing-configured": {
+      "brief_digest": "56b3bfcaff83340e75321e9700a92b82858899e5d779136ac0e67034c4072b36",
+      "jobs": [
+        {
+          "config": "vercel.json",
+          "declared": 1,
+          "linked": 0,
+          "unresolved": 1
+        }
+      ],
+      "leaked": false,
+      "linked": [],
+      "reads": [
+        2,
+        2
+      ],
+      "traces": {}
+    },
+    "src-group": {
+      "brief_digest": "56b3bfcaff83340e75321e9700a92b82858899e5d779136ac0e67034c4072b36",
+      "jobs": [
+        {
+          "config": "vercel.json",
+          "declared": 1,
+          "linked": 1,
+          "unresolved": 0
+        }
+      ],
+      "leaked": false,
+      "linked": [
+        [
+          "vercel.json",
+          "src/app/(internal)/api/refresh/route.js"
+        ]
+      ],
+      "reads": [
+        2,
+        2
+      ],
+      "traces": {
+        "src/app/(internal)/api/refresh/route.js": [
+          "vercel.json"
+        ]
+      }
+    },
+    "src-ignored": {
+      "brief_digest": "621dfc88bb7a79a8d5ef2a76a03563ac7e1ab7a6ff96958bb1e418186604dd33",
+      "jobs": [
+        {
+          "config": "vercel.json",
+          "declared": 1,
+          "linked": 0,
+          "unresolved": 1
+        }
+      ],
+      "leaked": false,
+      "linked": [],
+      "reads": [
+        3,
+        3
+      ],
+      "traces": {}
+    },
+    "unknown-path": {
+      "brief_digest": "56b3bfcaff83340e75321e9700a92b82858899e5d779136ac0e67034c4072b36",
+      "jobs": [
+        {
+          "config": "vercel.json",
+          "declared": 1,
+          "linked": 0,
+          "unresolved": 1
+        }
+      ],
+      "leaked": false,
+      "linked": [],
+      "reads": [
+        2,
+        2
+      ],
+      "traces": {}
+    }
+  },
+  "suite": "static-cron-attribution",
+  "version": 1
+}

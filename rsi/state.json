@@ -1273,6 +1273,7 @@
       "suite": "stale-meter-observation"
     },
     "static-cron-attribution": {
+      "baseline_commit": "72e5482eabb2a0e6b69a1cf25e6af0624946a2d0",
       "estimate": {
         "confidence": ".9",
         "effort_usd": 1,
@@ -1286,9 +1287,13 @@
         "seconds": 30,
         "tokens": 3500
       },
+      "evidence": "rsi/evidence/static-cron-attribution.json",
+      "evidence_sha256": "9e50c1565cc8ea06c865d5314d7c32d2ddcb6257fb6af92ebb9775156d29d56d",
+      "experiment_elapsed_ms": "33",
       "hypothesis": "Connect static Vercel cron job declarations to unambiguous file-based HTTP handlers in the same deployment root. Preserve scan read counts, identify unresolved targets, and withhold links when routing depends on external or private data.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "e54549968dc66cdaa051faf875626f597353c2af",
+      "status": "accepted",
+      "suite": "static-cron-attribution"
     },
     "supabase-egress-scope-derivation": {
       "baseline_commit": "fe390749a062d079d8d3cad875e46b51e322dc68",
@@ -1358,6 +1363,24 @@
       "protocol_anchor": "df288e1c5295bb4bc8afcc6b87c9aa5b1e4f3dca",
       "status": "accepted",
       "suite": "weekday-validation"
+    },
+    "vercel-beta-schedule-attribution": {
+      "estimate": {
+        "confidence": ".88",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".75",
+        "impact_usd": 37,
+        "implementation_usd": 8,
+        "information_usd": 11,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 30,
+        "tokens": 3600
+      },
+      "hypothesis": "Distinguish Vercel's static Schedules beta declarations from legacy cron jobs. Connect verified HTTP and private-function targets in a project, and report queue and dynamic declarations only to the extent source evidence permits.",
+      "status": "queued",
+      "suite": null
     },
     "weekday-aware-anomaly": {
       "baseline_commit": "0136b7bc5362b9368615ed5e0319ab46304f463b",

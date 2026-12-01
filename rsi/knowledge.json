@@ -682,6 +682,18 @@
         "database"
       ]
     },
+    "trace-vercel-cron-declarations": {
+      "conditions": "Full static inventories can link legacy crons in the same project to direct Next.js handlers. Custom routing, query parameters, dynamic routes, ambiguous files and partial inventory can require manual verification.",
+      "evidence": "rsi/evidence/static-cron-attribution.json",
+      "lesson": "The detector linked six cron declarations in the unambiguous fixtures. It retained the unresolved counts and never copied the configured URLs. Brief output and source reads matched the baseline.",
+      "status": "validated",
+      "tags": [
+        "vercel",
+        "scheduling",
+        "analysis",
+        "runtime"
+      ]
+    },
     "uncertainty-aware-architecture-frontier": {
       "conditions": "Use conservative low/high ranges from matched scope and units. Cross-scenario correlation is not represented by independent intervals.",
       "evidence": "rsi/evidence/interval-frontier.json",
