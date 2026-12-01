@@ -66,6 +66,10 @@ When a comparison keeps its baseline assumptions fixed, Frugal evaluates that ba
 
 The recorder now checks that the report names a full Git commit that follows its pinned protocol and, where specified, its frozen baseline. It preserved all fourteen prior decisions, including the two rejections, and rejected six variants the previous check accepted. The local suite took 454 ms versus 355 ms before the change. Commit ancestry identifies a valid revision for review. Authenticating outcomes still requires checking the evidence and rerunning the experiment. [Evidence](../rsi/evidence/evidence-provenance.json)
 
+## Focused review coverage
+
+Focused scans now flag common dependency, routing, and deployment changes for a wider review. The seven fixtures include a deleted hosting file, an unread workflow, a lockfile change, and a narrow code change. Existing findings and source-read counts stayed the same in every fixture. The hint comes from filenames and applies to a limited set of conventions. [Evidence](../rsi/evidence/focused-coverage.json)
+
 ## Resume
 
 ```sh
@@ -86,6 +90,7 @@ python3 benchmarks/rsi_scheduler.py --anchor 9efc2c5
 python3 benchmarks/rsi_concurrent.py --anchor 8db52ad
 python3 benchmarks/rsi_sweep_effort.py --anchor 0eb5150
 python3 benchmarks/rsi_provenance.py --anchor 56127b2
+python3 benchmarks/rsi_focus_coverage.py --anchor 8528768
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
@@ -98,6 +103,6 @@ The [initial protocol](../rsi/protocol-v1.json) and [compact report protocol](..
 
 ## Next investigations
 
-1. Test whether a focused scan can flag when a config or dependency change warrants a wider investigation without reading unrelated files.
+1. Test whether financial policies distinguish an unavailable baseline cost from an actual zero when checking changes.
 2. Bring an approved trace before drawing a production-specific conclusion about concurrency, revocation, or caching.
 3. Revisit a persistent repository index only when measured repeated audits justify its cost.
