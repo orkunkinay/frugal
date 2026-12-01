@@ -2,6 +2,7 @@
 """Plan and record bounded Frugal experiments, retrieve lessons, and calculate net value."""
 
 import argparse
+from contextlib import closing
 from decimal import Decimal
 import hashlib
 from io import BytesIO
@@ -9,6 +10,7 @@ from itertools import combinations
 import json
 import os
 from pathlib import Path
+import sqlite3
 import stat
 import subprocess
 import sys
@@ -170,6 +172,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 SUITES = {
+    "concurrent-recording": ("rsi/recording-concurrency-protocol-v1.json", "benchmarks/rsi_concurrent_recording.py"),
     "evidence-log-audit": ("rsi/evidence-audit-protocol-v1.json", "benchmarks/rsi_evidence_audit.py"),
     "stale-meter-observation": ("rsi/stale-meter-protocol-v1.json", "benchmarks/rsi_stale_meter.py"),
     "memory-outcomes": ("rsi/memory-outcome-protocol-v1.json", "benchmarks/rsi_memory_outcomes.py"),
@@ -336,7 +339,7 @@ def verdict(state, evidence, entry=None):
                          and row["coverage"] == ("complete" if all(value == "matched" for value in
                                                                  reference[key]["expected"].values()) else "partial")
                          for key, row in rows.items())
-        elif suite == "evidence-log-audit":
+        elif suite in {"concurrent-recording", "evidence-log-audit"}:
             passed = all(row["observed"] == reference[key]["expected"] for key, row in rows.items())
         elif suite == "stale-meter-observation":
             passed = all(row["observed"] == reference[key]["expected"]
@@ -543,6 +546,15 @@ def audit_decision(entry):
 
 
 def record(path, key, artifact):
+    path = path.resolve()
+    lock_path = path.with_name(f".{path.name}.lock")
+    # Hold a local SQLite write reservation without storing any experiment data in the lock file.
+    with closing(sqlite3.connect(lock_path, timeout=4, isolation_level=None)) as lock:
+        lock.execute("BEGIN IMMEDIATE")
+        return record_locked(path, key, artifact)
+
+
+def record_locked(path, key, artifact):
     state = load_state(path)
     entry = state["hypotheses"][identifier(key)]
     if entry["status"] != "queued":
@@ -599,7 +611,7 @@ def main():
             result = audit(load_state(args.state))
         else:
             result = net_value(load(args.document))
-    except (OSError, KeyError, TypeError, ValueError, AttributeError, subprocess.SubprocessError) as error:
+    except (OSError, KeyError, TypeError, ValueError, AttributeError, sqlite3.Error, subprocess.SubprocessError) as error:
         print(f"frugal-rsi: invalid or unavailable input ({type(error).__name__})", file=sys.stderr)
         return 2
     print(as_json(result))

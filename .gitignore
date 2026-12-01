@@ -3,3 +3,4 @@ __pycache__/
 .venv/
 .frugal/
 .DS_Store
+/rsi/.state.json.lock*
