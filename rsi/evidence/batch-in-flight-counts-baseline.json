@@ -1,0 +1,192 @@
+{
+  "candidate_base": "3b1742e60cfce60a72e856b29a87d97b1823be72",
+  "candidate_dirty": false,
+  "elapsed_ms": 52,
+  "passed": null,
+  "protocol_anchor": "3b1742e60cfce60a72e856b29a87d97b1823be72",
+  "protocol_digest": "771e839132f3757083cf56afff1a976d79bee973cd0b03325a9361a719793505",
+  "rows": {
+    "backlog": {
+      "active": [
+        [
+          "job",
+          "main",
+          2
+        ]
+      ],
+      "admitted": 2,
+      "error": null,
+      "frozen": false,
+      "outcomes": "f1dd79ae758bfda7b7d1ab17f13b62bfed5f392a929165e4b2528beaba0e102a",
+      "queries": 32,
+      "total": {
+        "units": 6
+      }
+    },
+    "budget-skip": {
+      "active": [
+        [
+          "job",
+          "backup",
+          8
+        ]
+      ],
+      "admitted": 8,
+      "error": null,
+      "frozen": false,
+      "outcomes": "7fce510f6114c0140ecbf3b858f26d75a50248c688e93d91edafcd44179094c2",
+      "queries": 0,
+      "total": {
+        "units": 8
+      }
+    },
+    "duplicate": {
+      "active": [
+        [
+          "job",
+          "main",
+          2
+        ]
+      ],
+      "admitted": 2,
+      "error": null,
+      "frozen": false,
+      "outcomes": "117bba04632ff38fbea42aa4f067a05a1097adfb765ab1a4619f85c4f26b66ac",
+      "queries": 7,
+      "total": {
+        "units": 6
+      }
+    },
+    "expired": {
+      "active": [
+        [
+          "job",
+          "main",
+          2
+        ]
+      ],
+      "admitted": 0,
+      "error": null,
+      "frozen": false,
+      "outcomes": "157d636629e6bea19e17dc2eba9c4282887ddcb6f4d696a8a3621c8873bad090",
+      "queries": 0,
+      "total": {
+        "units": 6
+      }
+    },
+    "mixed": {
+      "active": [
+        [
+          "job",
+          "backup",
+          3
+        ],
+        [
+          "job",
+          "main",
+          2
+        ],
+        [
+          "other",
+          "main",
+          1
+        ]
+      ],
+      "admitted": 6,
+      "error": null,
+      "frozen": false,
+      "outcomes": "e045d83519f271efc911a6080756b10d466e97fe750a7cc3ff6698d13c29792e",
+      "queries": 22,
+      "total": {
+        "units": 10
+      }
+    },
+    "parallel": {
+      "active": [
+        [
+          "job",
+          "main",
+          5
+        ]
+      ],
+      "admitted": 5,
+      "error": null,
+      "frozen": false,
+      "outcomes": "518cf20adf9ef5e002e20ece8ebc9191c668d8647480ea76b3c6c6f42e5a1b4b",
+      "queries": 32,
+      "total": {
+        "units": 15
+      }
+    },
+    "refund": {
+      "active": [
+        [
+          "job",
+          "main",
+          2
+        ]
+      ],
+      "admitted": 2,
+      "error": null,
+      "frozen": false,
+      "outcomes": "891dd6c744c82553fea2645fb56caa4d1a07c83e3a67d3f34b81ce6103447613",
+      "queries": 8,
+      "total": {
+        "units": 8
+      }
+    },
+    "restart": {
+      "active": [
+        [
+          "job",
+          "main",
+          2
+        ]
+      ],
+      "admitted": 0,
+      "error": null,
+      "frozen": false,
+      "outcomes": "c146ff36594bee10976351d44f43fc37f6faec2b1fb1fbf9edb510fe5f171914",
+      "queries": 8,
+      "total": {
+        "units": 6
+      }
+    },
+    "rollback": {
+      "active": [
+        [
+          "other",
+          "main",
+          1
+        ]
+      ],
+      "admitted": 0,
+      "error": "idempotency key belongs to a different operation",
+      "frozen": false,
+      "outcomes": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "queries": 1,
+      "total": {
+        "units": 1
+      }
+    },
+    "single": {
+      "active": [
+        [
+          "job",
+          "main",
+          1
+        ]
+      ],
+      "admitted": 1,
+      "error": null,
+      "frozen": false,
+      "outcomes": "d4c00f9a401f57ae49e6055d04aef6634b14c90e71e0242551f791bad32058ad",
+      "queries": 1,
+      "total": {
+        "units": 3
+      }
+    }
+  },
+  "suite": "batch-in-flight-counts",
+  "version": 1
+}
