@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "suites": {
+    "shared-allowance": {
+      "scenarios": ["standalone", "used-allowance", "unknown-background", "shared-demand-meter", "missing-app-meter", "scope-mismatch", "account-mismatch", "unit-mismatch", "demand-mismatch", "sweep"],
+      "quality": "Price shared usage along with each variant exactly once. Preserve application demand separately and reject incompatible scopes, billing accounts and units. Unknown contributions must keep totals unknown. Default reports must remain byte-for-byte identical."
+    }
+  }
+}
