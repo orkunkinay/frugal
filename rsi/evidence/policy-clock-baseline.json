@@ -1,0 +1,54 @@
+{
+  "candidate_base": "1a4a54a43385a042edb6e005a31af3b11bf288cf",
+  "candidate_dirty": false,
+  "elapsed_ms": 43,
+  "passed": null,
+  "protocol_anchor": "1a4a54a43385a042edb6e005a31af3b11bf288cf",
+  "protocol_digest": "e225d2d3c0a6fbb27157d47be383f02f81ba8923a063a7c806703448f072340c",
+  "rows": {
+    "already-stale": {
+      "code": 1,
+      "digest": "ee9309c31801c27182b89ad69af347b844443c36e3136aa1112e55b161d448ed",
+      "reads": 3,
+      "stable_digest": "ee9309c31801c27182b89ad69af347b844443c36e3136aa1112e55b161d448ed",
+      "status": "unknown"
+    },
+    "exception-deadline": {
+      "code": 1,
+      "digest": "478ce77d751e6bbd2e84b86edf985872e5a5bf37f6a51e92a8bde177941f7567",
+      "reads": 2,
+      "stable_digest": "195b5dff577b0d666732b9b0f624ac2a0a21a36d39e75f6123009cffa334b32e",
+      "status": "violation"
+    },
+    "explicit-exception": {
+      "code": 0,
+      "digest": "195b5dff577b0d666732b9b0f624ac2a0a21a36d39e75f6123009cffa334b32e",
+      "reads": 0,
+      "stable_digest": "195b5dff577b0d666732b9b0f624ac2a0a21a36d39e75f6123009cffa334b32e",
+      "status": "exception"
+    },
+    "matched-freshness": {
+      "code": 1,
+      "digest": "039348a9daf61501904cc86025ce82e8a34fcd5356ad62dba5f6ce072dcc1fe4",
+      "reads": 3,
+      "stable_digest": "49316dd7a7e410ea38d654f0c72ac6c1fd6f385cf134cba4941bb49b6754f745",
+      "status": "unknown"
+    },
+    "measured": {
+      "code": 0,
+      "digest": "fb7f0a6d70fde1dd67bd8d08444c8cacc80b31c0b2909eb0990a22f3d11e6494",
+      "reads": 1,
+      "stable_digest": "fb7f0a6d70fde1dd67bd8d08444c8cacc80b31c0b2909eb0990a22f3d11e6494",
+      "status": "pass"
+    },
+    "usage-only": {
+      "code": 0,
+      "digest": "f7db79b3a0f45b5bef870ad16496ebcf13a982a3197d8276b47484925055691a",
+      "reads": 1,
+      "stable_digest": "f7db79b3a0f45b5bef870ad16496ebcf13a982a3197d8276b47484925055691a",
+      "status": "pass"
+    }
+  },
+  "suite": "policy-clock",
+  "version": 1
+}
