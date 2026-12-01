@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "suites": {
+    "shared-budget-crossing": {
+      "scenarios": ["steady", "unbilled-variation", "already-reached", "distinct-rates", "beyond-cycle", "stale-pricing", "missing-meter", "partial-coverage"],
+      "quality": "Preserve complete serialized forecasts, explain missing information as unknown, and reduce quote counts only when at least two billable trajectories have the same rates and use a crossing search."
+    }
+  }
+}
