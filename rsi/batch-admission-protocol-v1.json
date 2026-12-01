@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "suites": {
+    "batched-admissions": {
+      "scenarios": ["steady", "paced-fallback", "duplicates", "in-flight", "parallel", "restart", "outside-cycle", "conflict", "invalid-batches"],
+      "writes": {"steady": 6, "paced-fallback": 1, "duplicates": 1, "in-flight": 1, "parallel": 8, "restart": 1, "outside-cycle": 1, "conflict": 1, "invalid-batches": 0},
+      "ledgers": {"conflict": {"units": {"calls": 3, "bytes": 7}, "reservations": 1}},
+      "quality": "Exact ordered decisions, receipts, retry hints, fallbacks and final ledger results relative to single admission. Concurrent attempts match aggregate counts and cannot exceed either resource ceiling. Invalid groups reach no transaction. Conflicting groups roll back all new reservations. Wall time is recorded locally and has no fixed threshold."
+    }
+  }
+}
