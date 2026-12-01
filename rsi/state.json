@@ -44,6 +44,24 @@
       "status": "accepted",
       "suite": "context"
     },
+    "evidence-revision-provenance": {
+      "estimate": {
+        "confidence": ".9",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".9",
+        "impact_usd": 20,
+        "implementation_usd": 5,
+        "information_usd": 7,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 12,
+        "tokens": 1500
+      },
+      "hypothesis": "Verify that an evidence report names an existing candidate commit descended from both its frozen protocol and baseline, while preserving valid and negative historical evidence.",
+      "status": "queued",
+      "suite": null
+    },
     "external-event-scenarios": {
       "baseline_commit": "8d9a3cf21afc40562a4336fe77ed1f7297438fdc",
       "estimate": {
@@ -199,6 +217,7 @@
       "suite": "usage-coverage"
     },
     "repeated-price-evaluation": {
+      "baseline_commit": "3b3e851c9bc29a881f295693350e34b09dad2b29",
       "estimate": {
         "confidence": ".72",
         "effort_usd": 1,
@@ -212,9 +231,13 @@
         "seconds": 12,
         "tokens": 1400
       },
+      "evidence": "rsi/evidence/sweep-effort.json",
+      "evidence_sha256": "66e02ad7288386e077e44081c9c9d5330ffc9f1ebb4daf37b1c07a4f66d54682",
+      "experiment_elapsed_ms": "44",
       "hypothesis": "Measure whether comparison sweeps can reuse identical quote inputs locally while preserving prices, allowances, stale-data handling and reporting.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "0eb5150cb661d48f2d9d18c3cec3ee51d4c7bffd",
+      "status": "accepted",
+      "suite": "sweep-effort"
     },
     "responsive-forecast": {
       "estimate": {

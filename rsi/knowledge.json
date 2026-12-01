@@ -142,6 +142,17 @@
         "traffic"
       ]
     },
+    "reuse-constant-comparison-baseline": {
+      "conditions": "Reuse applies when the baseline scenario changes are all empty. Scope, output and demand errors must match. Use quote count as the stable comparison; local timing varies.",
+      "evidence": "rsi/evidence/sweep-effort.json",
+      "lesson": "The 20-point sweep needed 22 quotes instead of 42 with the exact same report. Short sweeps used fewer quotes but did not consistently run faster.",
+      "status": "validated",
+      "tags": [
+        "pricing",
+        "overhead",
+        "simulation"
+      ]
+    },
     "revision-lookup-penalty": {
       "conditions": "Include lookup cost and authority freshness. Direct reads remain a strong baseline for cold or high-churn demand. This prototype is not production cache infrastructure.",
       "evidence": "rsi/evidence/revision-reuse.json",

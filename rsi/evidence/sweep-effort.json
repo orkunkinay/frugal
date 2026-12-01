@@ -1,0 +1,152 @@
+{
+  "candidate_base": "e3d2cf0162b7286da8e5a0ce86e5791dbd089510",
+  "candidate_dirty": false,
+  "elapsed_ms": 44,
+  "passed": true,
+  "protocol_anchor": "0eb5150cb661d48f2d9d18c3cec3ee51d4c7bffd",
+  "protocol_digest": "f8d20ef7f83dbf8d5878ee8e81cbbbb074b5908261a665cc1b9ee917afe9ada5",
+  "rows": {
+    "allowance-and-credit": {
+      "error": null,
+      "median_us": 245.7,
+      "output_sha256": "8b77212259aaddb5a42786ceec74acf94e55ccec4662543d7ba2f296e637ec6e",
+      "passes": true,
+      "quotes": 5,
+      "samples_us": [
+        256.9,
+        253.7,
+        250.7,
+        245.7,
+        243.4,
+        233.5,
+        413.3,
+        256.5,
+        229.6,
+        219.2,
+        235.6
+      ]
+    },
+    "changing-baseline": {
+      "error": null,
+      "median_us": 220.8,
+      "output_sha256": "b5803102b0e654ff7f237cea31a4337fc5d3cfa313509bb6a435aaf97bd8b528",
+      "passes": true,
+      "quotes": 6,
+      "samples_us": [
+        232.6,
+        216.5,
+        224.0,
+        221.6,
+        218.9,
+        235.6,
+        220.8,
+        218.6,
+        214.3,
+        218.3,
+        223.9
+      ]
+    },
+    "maximum-sweep": {
+      "error": null,
+      "median_us": 843.0,
+      "output_sha256": "cd3efde517651e1113e69f13ac9321b6f6e16663054fddd2576d50638d6b7c76",
+      "passes": true,
+      "quotes": 22,
+      "samples_us": [
+        1020.7,
+        859.7,
+        1022.0,
+        862.7,
+        859.5,
+        843.0,
+        808.0,
+        775.0,
+        759.8,
+        786.4,
+        751.3
+      ]
+    },
+    "mismatched-demand": {
+      "error": "demand differs or is unavailable in a matched scenario",
+      "median_us": 219.8,
+      "output_sha256": "b1a04613ff328e6ea8362a9ff4c701aca55dc74b40a83360def77d3850a5333a",
+      "passes": true,
+      "quotes": 6,
+      "samples_us": [
+        219.8,
+        225.0,
+        213.1,
+        223.2,
+        207.1,
+        207.4,
+        220.3,
+        214.9,
+        215.2,
+        222.0,
+        272.5
+      ]
+    },
+    "short-sweep": {
+      "error": null,
+      "median_us": 261.1,
+      "output_sha256": "c35e5b2a8f89b06e1fe72afadee0f73fd8cd1fa63453369bbc085bb80063c384",
+      "passes": true,
+      "quotes": 4,
+      "samples_us": [
+        270.4,
+        217.3,
+        281.6,
+        293.6,
+        222.0,
+        230.8,
+        267.4,
+        314.1,
+        261.1,
+        231.1,
+        207.0
+      ]
+    },
+    "stale-prices": {
+      "error": null,
+      "median_us": 242.6,
+      "output_sha256": "1c70f08c1baf42147228018c44513f4632a18f070f803ca24e91c44e3db251af",
+      "passes": true,
+      "quotes": 5,
+      "samples_us": [
+        236.1,
+        362.8,
+        263.9,
+        250.1,
+        235.3,
+        238.7,
+        250.2,
+        235.9,
+        236.4,
+        242.6,
+        247.1
+      ]
+    },
+    "unknown-meter": {
+      "error": null,
+      "median_us": 263.0,
+      "output_sha256": "b938d83f369e21b535debfc3712d4bedde02a46528f5e412b53a658d1eb07c3c",
+      "passes": true,
+      "quotes": 5,
+      "samples_us": [
+        270.1,
+        248.2,
+        243.1,
+        262.1,
+        241.9,
+        333.8,
+        304.5,
+        274.1,
+        261.4,
+        263.0,
+        266.1
+      ]
+    }
+  },
+  "suite": "sweep-effort",
+  "version": 1
+}
