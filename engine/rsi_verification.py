@@ -13,6 +13,11 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "monotonic-model-transport-deadline": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                           "benchmarks/frozen_checked.py", "engine/git_access.py",
+                                           "benchmarks/fixtures/model_attempt_cap.py",
+                                           "benchmarks/fixtures/model_operation_deadline.py",
+                                           "benchmarks/rsi_model_operation_deadline.py"),
     "async-model-operation-deadline": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                        "benchmarks/frozen_checked.py", "engine/git_access.py",
                                        "benchmarks/fixtures/model_attempt_cap.py"),
@@ -206,6 +211,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "monotonic-model-transport-deadline": ("rsi/transport-deadline-protocol-v1.json",
+                                           "benchmarks/rsi_transport_deadline.py"),
     "async-model-operation-deadline": ("rsi/model-deadline-protocol-v1.json",
                                        "benchmarks/rsi_model_operation_deadline.py"),
     "close-inherited-model-attempt-scope": ("rsi/attempt-scope-exit-protocol-v1.json",
@@ -868,6 +875,14 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "monotonic-model-transport-deadline":
+            passed = (all(before["guarded"] is None and rows[name]["baseline"] == before["baseline"]
+                          for name, before in reference.items())
+                      and all(rows[name]["guarded"] == target for name, target in contract["changed"].items())
+                      and all(rows[name]["guarded"] == rows[name]["baseline"] for name in contract["unchanged"])
+                      and rows["swallowed-cancel"]["baseline"]["physical"]["primary"] == 2
+                      and all(rows[name]["baseline"] == "authorized"
+                              for name in ("past-before-callback", "shortened-before-callback")))
         elif suite == "async-model-operation-deadline":
             passed = (all(row["count_only"] == reference[name]["count_only"]
                           and reference[name]["with_deadline"] is None
