@@ -1,0 +1,96 @@
+{
+  "candidate_base": "e1c16dc198a1ab63c243c26e8b4317ea8d19d70e",
+  "candidate_dirty": false,
+  "elapsed_ms": 3,
+  "passed": null,
+  "protocol_anchor": "e1c16dc198a1ab63c243c26e8b4317ea8d19d70e",
+  "protocol_digest": "9911262b712336955fd30e5c8a57f153ae6bfac03935df0e918e84cb4320115b",
+  "rows": {
+    "expiry-and-invalidation": {
+      "correct": false,
+      "error": "cache replay requires a versioned LRU trace and capacities",
+      "fixtures": 1,
+      "raw": "ec14952ad3fea85bb3e28228a85c5154f13c3d84873f755448629140990d9589",
+      "target": null
+    },
+    "footprint-on-hit": {
+      "correct": false,
+      "error": "cache replay requires a versioned LRU trace and capacities",
+      "fixtures": 1,
+      "raw": "6aecf27b8ea1bde414d4f84c684e98a570ac7a54112f40e7cc7adf5e4d38334c",
+      "target": null
+    },
+    "invalid-limit": {
+      "correct": false,
+      "error": "cache replay requires a versioned LRU trace and capacities",
+      "fixtures": 1,
+      "raw": "5203dd5c6fe3138e731580ab56636e79f2591423fbd52b2af8dc34a151f4e30d",
+      "target": null
+    },
+    "large-hot": {
+      "correct": false,
+      "error": "cache replay requires a versioned LRU trace and capacities",
+      "fixtures": 1,
+      "raw": "03713f2fe9a85c71f67e0a4cc6c7e3eab73118f84df8a733684c1bc7694c5742",
+      "target": null
+    },
+    "more-bytes": {
+      "correct": false,
+      "error": "cache replay requires a versioned LRU trace and capacities",
+      "fixtures": 1,
+      "raw": "4c02b79eae5c482060921991fc3d4ae17a703014cf3dedd66cd4d06b7fd01255",
+      "target": null
+    },
+    "object-mode": {
+      "correct": false,
+      "error": "cache replay requires a versioned LRU trace and capacities",
+      "fixtures": 1,
+      "raw": "71856c436dff2a1e435853c98ac167e6ab05951618b8207e891ddee25311e80f",
+      "target": null
+    },
+    "ordinary": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "5203dd5c6fe3138e731580ab56636e79f2591423fbd52b2af8dc34a151f4e30d",
+      "target": null
+    },
+    "physical-cap": {
+      "correct": false,
+      "error": "cache replay requires a versioned LRU trace and capacities",
+      "fixtures": 1,
+      "raw": "0f12e9c16e4ef0f8791bfe120e5216dcbcea38f591a11bc83ce686085f84ee4a",
+      "target": null
+    },
+    "pollution": {
+      "correct": false,
+      "error": "cache replay requires a versioned LRU trace and capacities",
+      "fixtures": 1,
+      "raw": "5203dd5c6fe3138e731580ab56636e79f2591423fbd52b2af8dc34a151f4e30d",
+      "target": null
+    },
+    "seeded": {
+      "correct": false,
+      "error": "cache replay requires a versioned LRU trace and capacities",
+      "fixtures": 60,
+      "raw": "4d5d2d0999248b4a6862ff2a91af79a57d59458f68d7861d2129f0606ca6e2ee",
+      "target": null
+    },
+    "unknown-origin": {
+      "correct": false,
+      "error": "cache replay requires a versioned LRU trace and capacities",
+      "fixtures": 1,
+      "raw": "720acdb425f60d1e6efd0855ad140bccf5350816b7896ab92e5ee9c7d8d4de8d",
+      "target": null
+    },
+    "zero-limit": {
+      "correct": false,
+      "error": "cache replay requires a versioned LRU trace and capacities",
+      "fixtures": 1,
+      "raw": "5203dd5c6fe3138e731580ab56636e79f2591423fbd52b2af8dc34a151f4e30d",
+      "target": null
+    }
+  },
+  "suite": "weighted-cache-object-admission",
+  "version": 1
+}
