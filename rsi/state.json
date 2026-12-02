@@ -437,29 +437,6 @@
       "status": "accepted",
       "suite": "continuous-marginal-meter-bounds"
     },
-    "deadline-aware-ledger-batch-replay": {
-      "baseline_commit": "b34a1a8cf01d60ec0ec23c3f06d13f6a47f57cbb",
-      "estimate": {
-        "confidence": ".86",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".9",
-        "impact_usd": 65,
-        "implementation_usd": 12,
-        "information_usd": 22,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 38,
-        "tokens": 4750
-      },
-      "evidence": "rsi/evidence/deadline-aware-ledger-batch-replay.json",
-      "evidence_sha256": "12152f6f1776a1cf15b85cf18f3d0b2ed8be25eb9873dd0ded4bada209c4501e",
-      "experiment_elapsed_ms": "43",
-      "hypothesis": "An offline replay can show the fewest FIFO batch handoffs under individual job delay limits. Validate a greedy maximal-prefix rule against exhaustive small cases and show where extra wait cannot save transactions.",
-      "protocol_anchor": "c5351b7c11a2ab80ea8144eb4e22f9d4d336922b",
-      "status": "accepted",
-      "suite": "deadline-aware-ledger-batch-replay"
-    },
     "decision-aware-billing-block-evidence": {
       "baseline_commit": "628e559b75e41c11164e8d7c80a94e01aab3bb5a",
       "estimate": {
@@ -869,29 +846,6 @@
       "status": "accepted",
       "suite": "position-aware-marginal-credit-bounds"
     },
-    "postgres-self-time-meter-evidence": {
-      "baseline_commit": "125685a0af694c5b8622ba0404d41fea7a6bf23b",
-      "estimate": {
-        "confidence": ".89",
-        "effort_usd": 3,
-        "experiment_usd": 0,
-        "generalisability": ".88",
-        "impact_usd": 69,
-        "implementation_usd": 11,
-        "information_usd": 19,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 52,
-        "tokens": 7200
-      },
-      "evidence": "rsi/evidence/postgres-self-time-meter-evidence.json",
-      "evidence_sha256": "eb1a0f052d136755a830173b306891a9b16deb3847a5bcdd9420b64107438f15",
-      "experiment_elapsed_ms": "1632",
-      "hypothesis": "Expose measured self time as a separate optional PostgreSQL resource counter and keep overlapping inclusive timings as diagnostics. Verify precise units and missing data with real nested helpers without allowing conflicting meter names.",
-      "protocol_anchor": "accf9b08f36455859294f8d271fe0c927c0b12d5",
-      "status": "accepted",
-      "suite": "postgres-self-time-meter-evidence"
-    },
     "priced-reporting-gap-headroom": {
       "baseline_commit": "6dfc50c935e802b4e926f6008b92c0523ec615b4",
       "estimate": {
@@ -1237,29 +1191,6 @@
       "status": "accepted",
       "suite": "rounded-marginal-meter-bounds"
     },
-    "rounded-monthly-billable-quantities": {
-      "baseline_commit": "9e8beac5440fcfc8ba63a592b770fa7f44c50389",
-      "estimate": {
-        "confidence": ".96",
-        "effort_usd": 3,
-        "experiment_usd": 0,
-        "generalisability": ".92",
-        "impact_usd": 88,
-        "implementation_usd": 14,
-        "information_usd": 26,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 55,
-        "tokens": 7600
-      },
-      "evidence": "rsi/evidence/rounded-monthly-billable-quantities.json",
-      "evidence_sha256": "6420071088ef26d7eb85c9b902add0cd9698218a37a3c53d32dcfd2d0e1d50c1",
-      "experiment_elapsed_ms": "6",
-      "hypothesis": "Some usage products charge in whole billing increments. Model exact round-up once per post-allowance monthly meter, keep physical usage distinct, and test tiers, allowance crossings and high-precision boundaries before adding a priced storage profile.",
-      "protocol_anchor": "9f85068c6f8945882c21a9df70968431f3af3235",
-      "status": "accepted",
-      "suite": "rounded-monthly-billable-quantities"
-    },
     "short-recording-critical-section": {
       "baseline_commit": "932a4d836ed3d376e87c5ee98a1c6a17dfc76269",
       "estimate": {
@@ -1323,29 +1254,6 @@
       "protocol_anchor": "2d1f1b2286b9a18365c9b186aa264fc15d07877e",
       "status": "accepted",
       "suite": "supabase-exact-count-cost-signal"
-    },
-    "transferable-cache-scope-allocation": {
-      "baseline_commit": "fe703fe4848633c2498bb414416dc4c7d58f8b80",
-      "estimate": {
-        "confidence": ".88",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".92",
-        "impact_usd": 60,
-        "implementation_usd": 8,
-        "information_usd": 18,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 28,
-        "tokens": 3800
-      },
-      "evidence": "rsi/evidence/transferable-cache-scope-allocation.json",
-      "evidence_sha256": "99cf3e9476fbd922c03047872b41df8e560930b5de3eab98ea3d4f3fb55e926a",
-      "experiment_elapsed_ms": "1",
-      "hypothesis": "Test whether a cache capacity split optimized for a calibration window retains its savings on unseen demand and storage cost changes. Compare equal total capacity, take full system effects into account, and check an equal-split baseline and a held-out exact oracle.",
-      "protocol_anchor": "3826886f89a17a3b32d14f47468d4a9862a6ca66",
-      "status": "rejected",
-      "suite": "transferable-cache-scope-allocation"
     },
     "unknown-shared-meter-position": {
       "baseline_commit": "fe04ae515c6813f6f232b6c80b60ebf299e4acca",
