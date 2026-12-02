@@ -1,0 +1,82 @@
+{
+  "candidate_base": "c303d16b9254628296ad0cdee2a45357146554e5",
+  "candidate_dirty": false,
+  "elapsed_ms": 572,
+  "passed": null,
+  "protocol_anchor": "c303d16b9254628296ad0cdee2a45357146554e5",
+  "protocol_digest": "a9f631c4353ad0830ece737cc0cc941a7f9173482faf164eb79a92783c345db1",
+  "rows": {
+    "conflict": {
+      "available": false,
+      "ordinary": "66f06a83f10152e6dff69d140f85e0f40bbf8fd7bcd778997f12c35211b41a9d",
+      "ordinary_coverage": "partial"
+    },
+    "cost": {
+      "available": false,
+      "ordinary": "522174aa687c1fec8a70a53885328d90e23e354f05ecded67f9619416cd2260b",
+      "ordinary_coverage": "complete"
+    },
+    "exact-fail": {
+      "available": false,
+      "ordinary": "f29cb2d837373e4f59f0a9031f666f8c8fe24cdc8997cd00bde906fb12127cd0",
+      "ordinary_coverage": "complete"
+    },
+    "exact-pass": {
+      "available": false,
+      "ordinary": "f29cb2d837373e4f59f0a9031f666f8c8fe24cdc8997cd00bde906fb12127cd0",
+      "ordinary_coverage": "complete"
+    },
+    "invalid-output": {
+      "available": false,
+      "ordinary": "f29cb2d837373e4f59f0a9031f666f8c8fe24cdc8997cd00bde906fb12127cd0",
+      "ordinary_coverage": "complete"
+    },
+    "invalid-workload": {
+      "available": false,
+      "ordinary": "f29cb2d837373e4f59f0a9031f666f8c8fe24cdc8997cd00bde906fb12127cd0",
+      "ordinary_coverage": "complete"
+    },
+    "match-output": {
+      "available": false,
+      "ordinary": "f29cb2d837373e4f59f0a9031f666f8c8fe24cdc8997cd00bde906fb12127cd0",
+      "ordinary_coverage": "complete"
+    },
+    "outside-number-range": {
+      "available": false,
+      "ordinary": "a90197a0b21ed0e1ce6f6f4cce00034dd560a997cfa9f97d5c6234d83b70e1a7",
+      "ordinary_coverage": "complete"
+    },
+    "range-fail": {
+      "available": false,
+      "ordinary": "4f77966b229b458a5c90f3c6071559c6356020a8a2e369414a44d96416ceba57",
+      "ordinary_coverage": "partial"
+    },
+    "range-pass": {
+      "available": false,
+      "ordinary": "4f77966b229b458a5c90f3c6071559c6356020a8a2e369414a44d96416ceba57",
+      "ordinary_coverage": "partial"
+    },
+    "range-unknown": {
+      "available": false,
+      "ordinary": "4f77966b229b458a5c90f3c6071559c6356020a8a2e369414a44d96416ceba57",
+      "ordinary_coverage": "partial"
+    },
+    "unavailable": {
+      "available": false,
+      "ordinary": "58c6e03d27e8a56f5b71891012046800b0cd2e3d5c2c795795a3b8f368c0a4af",
+      "ordinary_coverage": "partial"
+    },
+    "unbounded": {
+      "available": false,
+      "ordinary": "b699b3fe9f40ca16056d8d2ae40959f25d03075b1edbcc93e8159ee11257fc89",
+      "ordinary_coverage": "partial"
+    },
+    "without-workload": {
+      "available": false,
+      "ordinary": "f39c112b57ebdcd9d55310f22adbd7ad67ce986ec621206e40e0bd2d8b811acc",
+      "ordinary_coverage": "complete"
+    }
+  },
+  "suite": "reconciled-usage-policy-export",
+  "version": 1
+}
