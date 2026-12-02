@@ -13,6 +13,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "partial-token-quota-bounds": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "direct-responses-cache-meter-import": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                             "benchmarks/rsi_messages_token_import.py"),
     "direct-messages-cache-meter-import": ("benchmarks/frozen.py", "engine/git_evidence.py"),
@@ -191,6 +192,8 @@ SUITES = {
     "incomplete-candidate-evidence": ("rsi/evidence-completeness-protocol-v1.json",
                                       "benchmarks/rsi_evidence_completeness.py"),
     "paired-net-value-scenarios": ("rsi/paired-net-value-protocol-v1.json", "benchmarks/rsi_paired_net_value.py"),
+    "partial-token-quota-bounds": ("rsi/partial-token-bounds-protocol-v1.json",
+                                  "benchmarks/rsi_partial_token_bounds.py"),
     "cache-retention-cost-inversion": ("rsi/cache-retention-cost-protocol-v1.json",
                                      "benchmarks/rsi_cache_retention_cost.py"),
     "timed-cache-residency-accounting": ("rsi/timed-cache-residency-protocol-v1.json",
@@ -1130,6 +1133,19 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                          and (key in contract["invalid"] or (row["equals"] is True
                               and [row["values"], row["diag"]] == contract["expected"][key]))
                          for key, row in rows.items())
+        elif suite == "partial-token-quota-bounds":
+            seeded = rows["seeded"]
+            passed = (reference["seeded"]["ran"] == 0
+                      and seeded["trials"] == seeded["ran"] == seeded["correct"] == contract["trials"]
+                      and all(row["available"] is True and reference[key]["available"] is False
+                              and row["unchanged"] is True
+                              and row["error"] == reference[key]["error"] == contract["errors"].get(key)
+                              and (key in contract["errors"] or (row["ordinary"] == reference[key]["ordinary"]
+                                   and row["meters"] == contract["targets"][key]
+                                   and row["derived"] == contract["zeros"].get(key, [])
+                                   and row["write_total"] == contract["writes"].get(key)
+                                   and row["decisions"] == contract["decisions"].get(key)))
+                              for key, row in rows.items() if key != "seeded"))
         elif suite == "cache-retention-cost-inversion":
             matched = [rows[key] for key in contract["comparable_with_savings"]]
             passed = (rows == reference and all(row["correct"] is True for row in rows.values())

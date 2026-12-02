@@ -34,7 +34,29 @@ def reconcile_write_buckets(raw, total):
     return meters, total, minimum if total is None else total, recovered, derived_total
 
 
-def normalize_token_usage(document):
+def bound_partial_input(values, write_meters, *, total, cached, writes, write_minimum):
+    upper = {}
+    if total is not None:
+        remainder = total - (cached or 0) - write_minimum
+        upper.update(uncached_input_tokens=remainder, cache_read_tokens=remainder)
+        if writes is None:
+            upper.update(dict.fromkeys(write_meters, remainder))
+    if writes is not None:
+        write_remainder = writes - sum(value for value in write_meters.values() if value is not None)
+        upper.update(dict.fromkeys(write_meters, write_remainder))
+
+    bounds, zeros = {}, []
+    for meter, maximum in upper.items():
+        if values[meter] is None:
+            if maximum:
+                bounds[meter] = dict(low=0, high=maximum)
+            else:
+                values[meter] = 0
+                zeros.append(meter)
+    return bounds, sorted(zeros)
+
+
+def normalize_token_usage(document, *, include_bounds=False):
     """Build non-overlapping text token meters without interpreting tariffs."""
     versioned(document)
     required = {"version", "scope", "source", "account", "input_accounting", "input_tokens",
@@ -68,12 +90,23 @@ def normalize_token_usage(document):
         uncached = reported
         total_input = reported + cached + writes if known else None
     values = dict(uncached_input_tokens=uncached, cache_read_tokens=cached, output_tokens=output, **write_meters)
+    bounds, zeros = {}, []
+    if include_bounds:
+        bounds, zeros = bound_partial_input(values, write_meters, total=total_input, cached=cached,
+                                          writes=writes, write_minimum=write_minimum)
+        if writes is None and all(values[key] is not None for key in write_meters):
+            writes = sum(values[key] for key in write_meters)
+            derived_total = True
     usage = {f"{account}/{key}": dict(unit="tokens", value=value) for key, value in values.items()}
     diagnostics = dict(total_input_tokens=total_input, cache_write_tokens=writes, reasoning_tokens=reasoning,
                        derived_cache_write_buckets=recovered, derived_cache_write_total=derived_total)
     workload = identifier(document["workload"]) if document.get("workload") is not None else None
     result = dict(version=1, kind="measured", coverage="partial", scope=scope, source=source,
                   workload=workload, usage=usage, diagnostics=diagnostics)
+    if bounds:
+        result["usage_bounds"] = {f"{account}/{key}": limits for key, limits in bounds.items()}
+    if zeros:
+        diagnostics["zero_from_input_totals"] = zeros
     if "window" in document:
         result["window"] = utc_window(document["window"])
     return result
@@ -98,7 +131,7 @@ def usage_details(value, allowed, label):
     return value
 
 
-def normalize_anthropic_messages(document):
+def normalize_anthropic_messages(document, *, include_bounds=False):
     """Read a reviewed Messages usage object with separate cache lifetimes."""
     reviewed, usage = reviewed_provider_usage(
         document, {"input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens",
@@ -109,10 +142,10 @@ def normalize_anthropic_messages(document):
                     output_tokens=usage.get("output_tokens"), cache_read_tokens=usage.get("cache_read_input_tokens"),
                     cache_write_tokens=usage.get("cache_creation_input_tokens"),
                     cache_write_buckets={name: creation.get(field) for name, field in lifetimes.items()})
-    return normalize_token_usage(reviewed)
+    return normalize_token_usage(reviewed, include_bounds=include_bounds)
 
 
-def normalize_openai_responses(document):
+def normalize_openai_responses(document, *, include_bounds=False):
     """Read reviewed inclusive Responses usage and disjoint billed token classes."""
     reviewed, usage = reviewed_provider_usage(
         document, {"input_tokens", "output_tokens", "input_tokens_details", "output_tokens_details", "total_tokens"})
@@ -130,4 +163,4 @@ def normalize_openai_responses(document):
                     cache_read_tokens=inputs.get("cached_tokens"), cache_write_tokens=inputs.get("cache_write_tokens"),
                     reasoning_tokens=outputs.get("reasoning_tokens"),
                     cache_write_buckets={name: creation.get(field) for name, field in lifetimes.items()})
-    return normalize_token_usage(reviewed)
+    return normalize_token_usage(reviewed, include_bounds=include_bounds)

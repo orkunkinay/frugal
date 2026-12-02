@@ -96,6 +96,7 @@ def cli():
     import_tokens = commands.add_parser("import-token-usage", help="reconcile reviewed text inference token counters")
     import_tokens.add_argument("export")
     import_tokens.add_argument("--format", choices=("reviewed", "anthropic-messages", "openai-responses"), default="reviewed")
+    import_tokens.add_argument("--bounds", action="store_true", help="derive individual input token bounds from reported totals")
 
     coverage = commands.add_parser("reconcile-usage", help="audit usage by exact billing or observability scope")
     coverage.add_argument("manifest")
@@ -192,7 +193,7 @@ def run(args):
 
         converters = {"reviewed": normalize_token_usage, "anthropic-messages": normalize_anthropic_messages,
                       "openai-responses": normalize_openai_responses}
-        return converters[args.format](load(args.export)), 0
+        return converters[args.format](load(args.export), include_bounds=args.bounds), 0
     if args.command == "reconcile-usage":
         from engine.reconciliation import reconcile, reconciled_measurement
 
