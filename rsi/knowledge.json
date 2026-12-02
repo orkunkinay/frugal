@@ -190,6 +190,18 @@
         "quality"
       ]
     },
+    "embedded-row-projection-multiplier": {
+      "conditions": "The detector covers one bounded literal selector on a traced client. Verify actual relationship cardinality, consumers, and access checks. Computed expressions, complex escaping and ambiguous body options require a separate review.",
+      "evidence": "rsi/evidence/supabase-embedded-wildcard-projection.json",
+      "lesson": "An embedded wildcard appeared in eight supported Supabase shapes. A synthetic nested response dropped from 2,092 to 31 bytes for one related row, and from 16,603 to 115 for eight related rows with the same useful IDs.",
+      "status": "validated",
+      "tags": [
+        "supabase",
+        "database",
+        "bandwidth",
+        "analysis"
+      ]
+    },
     "event-conditioned-forecast": {
       "conditions": "Use only as an explicit scenario and retain the default. Independently check whether and when the change occurred.",
       "evidence": "rsi/evidence/event-forecast.json",

@@ -1138,6 +1138,7 @@
       "suite": "sqlite-replay-fast-path"
     },
     "supabase-embedded-wildcard-projection": {
+      "baseline_commit": "f0a082f757bd93ffbce11fb26428264af56699be",
       "estimate": {
         "confidence": ".89",
         "effort_usd": 1,
@@ -1151,7 +1152,29 @@
         "seconds": 28,
         "tokens": 3850
       },
+      "evidence": "rsi/evidence/supabase-embedded-wildcard-projection.json",
+      "evidence_sha256": "e7d2b2d61f81114bdf261ed0de9260502256df42c2a487e034519439b9f9d9c9",
+      "experiment_elapsed_ms": "46",
       "hypothesis": "Detect wide embedded Supabase relationships in literal projections and distinguish their multiplicative payload from narrow, empty and aggregate embeds. Reuse traced SDK bindings and validate quoted, dynamic and bodyless cases conservatively.",
+      "protocol_anchor": "709fd5b70894302d0d1ad5f923d0b64a5777f734",
+      "status": "accepted",
+      "suite": "supabase-embedded-wildcard-projection"
+    },
+    "supabase-exact-count-cost-signal": {
+      "estimate": {
+        "confidence": ".9",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".9",
+        "impact_usd": 74,
+        "implementation_usd": 10,
+        "information_usd": 21,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 28,
+        "tokens": 3900
+      },
+      "hypothesis": "Distinguish exact Supabase count work from row-body transfer when options are a confirmed literal. Preserve projection findings and test real local PostgreSQL scan work, precise indexed counts and planner error before suggesting that approximation can help.",
       "status": "queued",
       "suite": null
     },
