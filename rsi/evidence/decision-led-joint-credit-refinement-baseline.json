@@ -1,0 +1,113 @@
+{
+  "candidate_base": "31d8f79a02268eadae14bdeb5746670eaefb6be4",
+  "candidate_dirty": false,
+  "elapsed_ms": 144,
+  "passed": null,
+  "protocol_anchor": "31d8f79a02268eadae14bdeb5746670eaefb6be4",
+  "protocol_digest": "d0bffdabe25d6d04d3eb682d0a13cca704f79c6389241195723d9f9417abe624",
+  "rows": {
+    "admit": {
+      "actual": 1595,
+      "baseline": {
+        "exact": false,
+        "pairs": 254,
+        "upper": 3190,
+        "witness": 0
+      },
+      "before": "unknown",
+      "extra": 512,
+      "limit": 1600,
+      "result": null
+    },
+    "deny": {
+      "actual": 1595,
+      "baseline": {
+        "exact": false,
+        "pairs": 254,
+        "upper": 3190,
+        "witness": 0
+      },
+      "before": "unknown",
+      "extra": 512,
+      "limit": 1000,
+      "result": null
+    },
+    "no-budget": {
+      "actual": 1595,
+      "baseline": {
+        "exact": false,
+        "pairs": 254,
+        "upper": 3190,
+        "witness": 0
+      },
+      "before": "unknown",
+      "extra": 0,
+      "limit": 1600,
+      "result": null
+    },
+    "obvious-admit": {
+      "actual": 1595,
+      "baseline": {
+        "exact": false,
+        "pairs": 254,
+        "upper": 3190,
+        "witness": 0
+      },
+      "before": "within",
+      "extra": 512,
+      "limit": 3190,
+      "result": null
+    },
+    "obvious-deny": {
+      "actual": 1605,
+      "baseline": {
+        "exact": false,
+        "pairs": 254,
+        "upper": 3200,
+        "witness": 10
+      },
+      "before": "exceeds",
+      "extra": 512,
+      "limit": 9,
+      "result": null
+    },
+    "seeded": {
+      "baseline_unknown": 24,
+      "cases": 80,
+      "checksum": "c58c4e05fca7227cc5449ad1830d448fd61df4a114eb05c303887968eb81cd8b",
+      "feasible": 0,
+      "resolved": 0,
+      "skip_work": 0,
+      "still_unknown": 0
+    },
+    "short-proof": {
+      "actual": 52,
+      "baseline": {
+        "exact": false,
+        "pairs": 0,
+        "upper": 104,
+        "witness": 0
+      },
+      "before": "unknown",
+      "extra": 512,
+      "limit": 55,
+      "result": null
+    },
+    "unknown": {
+      "actual": 1595,
+      "baseline": {
+        "exact": false,
+        "pairs": 254,
+        "upper": 3190,
+        "witness": 0
+      },
+      "before": "unknown",
+      "extra": 512,
+      "limit": 1595,
+      "result": null
+    }
+  },
+  "suite": "decision-led-joint-credit-refinement",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
