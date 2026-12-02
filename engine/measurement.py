@@ -81,6 +81,11 @@ def _forecast(series, profiles, as_of):
         headroom_at = calendar_date(series["headroom_at"])
         if not cutoff <= headroom_at <= end:
             raise ValueError("headroom date must be within the unreported part of the cycle")
+    headroom_cost = series.get("headroom_cost", False)
+    if type(headroom_cost) is not bool:
+        raise ValueError("cost headroom option must be a boolean")
+    if headroom_cost and headroom_at is None:
+        raise ValueError("cost headroom requires a headroom date")
     meter_results = {}
     projected = {label: {} for label in ("low", "expected", "high")}
     limits = metrics(series.get("limits", {}))
@@ -162,6 +167,9 @@ def _forecast(series, profiles, as_of):
         result["cycle"]["latest_report_through"] = previous
     if headroom_at is not None:
         result["headroom"] = allowance_headroom(meter_results, limits, cutoff, headroom_at)
+        if headroom_cost:
+            result["headroom"]["cost"] = budget_headroom(series, profiles, priced_on if bills else None,
+                                                           meter_results, bills, projected, (headroom_at - cutoff).days)
     if "events" in series:
         usage, windows = project_events(series["events"], meter_results, projected["expected"], cutoff, end)
         price = None
@@ -196,6 +204,47 @@ def allowance_headroom(meters, limits, cutoff, through):
                           reported_remaining=meter.get("remaining"), cases=cases)
     return dict(kind="projected", through=through, complete_through=cutoff, lag_days=lag,
                 rate_model="ordinary", meters=rows)
+
+
+def headroom_cost_case(total, cap, blocker=None):
+    gap = None if total is None or cap is None else cap - total
+    return dict(total=total, remaining=None if gap is None else max(ZERO, gap),
+                excess=None if gap is None else max(ZERO, -gap), blockers=[blocker] if blocker else [])
+
+
+def budget_headroom(series, profiles, priced_on, meters, bills, projected, days):
+    cap = number(series["budget"]) if "budget" in series else None
+    currency = series.get("currency")
+    keys = series.get("billable_meters", {})
+    if not bills:
+        blocker = "pricing-unavailable"
+    elif series.get("coverage") != "complete":
+        blocker = "incomplete-coverage"
+    elif any(bill["stale"] for bill in bills.values()):
+        blocker = "stale-pricing"
+    elif any(meters.get(key, {}).get("current") is None for key in keys):
+        blocker = "unknown-charges"
+    else:
+        blocker = None
+    scenarios = ("low", "expected", "high")
+    if blocker:
+        return dict(kind="projected", currency=currency, limit=cap,
+                    at_reported_usage=headroom_cost_case(None, cap, blocker),
+                    cases={name: headroom_cost_case(None, cap, blocker) for name in scenarios})
+
+    quotes = {tuple(projected[label][key]["value"] for key in keys): bill for label, bill in bills.items()}
+    quantum = number("1e-18")
+    outcomes = {}
+    for label in ("reported", *scenarios):
+        amounts = tuple((meters[key]["current"] + meters[key]["rate_per_day"].get(label, ZERO) * days).quantize(quantum)
+                        for key in keys)
+        if amounts not in quotes:
+            usage = {key: dict(value=value, unit=keys[key]) for key, value in zip(keys, amounts, strict=True)}
+            quotes[amounts] = quote(profiles, series["accounts"], usage, currency, priced_on)
+        total = quotes[amounts]["modeled_total"]
+        outcomes[label] = headroom_cost_case(total, cap, "unknown-charges" if total is None else None)
+    reported = outcomes.pop("reported")
+    return dict(kind="projected", currency=currency, limit=cap, at_reported_usage=reported, cases=outcomes)
 
 
 def missing_at_cutoff(observations, limit, cutoff):
