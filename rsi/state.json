@@ -1028,6 +1028,7 @@
       "suite": "reuse-identical-forecast-quotes"
     },
     "route-balanced-lesson-retrieval": {
+      "baseline_commit": "74c633f4ab0fb33ca75dbd9b61c19b9d545ef9b5",
       "estimate": {
         "confidence": ".87",
         "effort_usd": 1,
@@ -1041,9 +1042,13 @@
         "seconds": 29,
         "tokens": 3650
       },
+      "evidence": "rsi/evidence/route-balanced-lesson-retrieval.json",
+      "evidence_sha256": "5e17d0ec4a6f9435d1e708046bb5aa0c655c6a09008dcadaa48870a035a2d2d0",
+      "experiment_elapsed_ms": "23",
       "hypothesis": "A single bounded lesson bundle can support heterogeneous route reviews with fewer repeated evidence bodies than asking for each trace separately. Test ranking and shared evidence on grouped traces with distinct concerns while preserving ordinary retrieval.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "686eeae468f15c655f93145afe9a45ca9e7206e3",
+      "status": "accepted",
+      "suite": "route-balanced-lesson-retrieval"
     },
     "scan-driven-lesson-selection": {
       "baseline_commit": "e46946eb945c779df2851a67e11f89eb22ab0ffc",
@@ -1223,6 +1228,24 @@
       "protocol_anchor": "ab7d2e1e17758bb3f4ceed7616c045de5fe36dce",
       "status": "accepted",
       "suite": "timed-cache-residency-accounting"
+    },
+    "trace-specific-lesson-eligibility": {
+      "estimate": {
+        "confidence": ".86",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".84",
+        "impact_usd": 45,
+        "implementation_usd": 6,
+        "information_usd": 16,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 27,
+        "tokens": 3410
+      },
+      "hypothesis": "Require narrow topic evidence for lessons that assume a particular trigger or provider path during scoped route retrieval. A generic Vercel hosting tag should not select Beta Schedules or Cron advice for a route without a matching trace signal.",
+      "status": "queued",
+      "suite": null
     },
     "traffic-mix-standardization": {
       "baseline_commit": "5a09fd033ac1f5c8b276060c0e034537a3ba74eb",

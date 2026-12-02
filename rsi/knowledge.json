@@ -628,6 +628,18 @@
         "benchmark"
       ]
     },
+    "shared-route-lesson-bodies": {
+      "conditions": "Use first-choice grouping for related routes with reusable evidence. The cap favors lessons shared by the most routes and does not claim support where the top lesson was omitted. Check whether the first choice is sufficiently specific.",
+      "evidence": "rsi/evidence/route-balanced-lesson-retrieval.json",
+      "lesson": "One local bundle reproduced stand-alone first choices across 60 seeded mixes and 10 named controls. Repeated advice across 16 routes went from 8,224 to 1,307 JSON bytes. Distinct advice with no sharing rose from 1,457 to 1,555 bytes.",
+      "status": "validated",
+      "tags": [
+        "analysis",
+        "overhead",
+        "knowledge",
+        "routing"
+      ]
+    },
     "short-forecast-window": {
       "conditions": "Before adopting a faster estimator, test continued shifts, transient activity, and periodic recovery independently.",
       "evidence": "rsi/evidence/forecast-short-window.json",
