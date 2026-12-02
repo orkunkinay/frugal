@@ -86,6 +86,9 @@ def cli():
     import_supabase = commands.add_parser("import-supabase", help="split reviewed Supabase dashboard egress")
     import_supabase.add_argument("export")
 
+    import_plan = commands.add_parser("import-postgres-plan", help="summarize an offline PostgreSQL JSON plan")
+    import_plan.add_argument("export")
+
     import_tokens = commands.add_parser("import-token-usage", help="reconcile reviewed text inference token counters")
     import_tokens.add_argument("export")
 
@@ -173,6 +176,10 @@ def run(args):
         from engine.imports import supabase_snapshot
 
         return supabase_snapshot(load(args.export)), 0
+    if args.command == "import-postgres-plan":
+        from engine.postgres_plan import summarize_postgres_plan
+
+        return summarize_postgres_plan(load(args.export)), 0
     if args.command == "import-token-usage":
         from engine.token_usage import normalize_token_usage
 

@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "postgres-execution-plan-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                         "benchmarks/rsi_supabase_exact_count.py", "benchmarks/rsi_supabase_default_select.py"),
     "supabase-exact-count-cost-signal": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                         "benchmarks/rsi_supabase_default_select.py"),
     "supabase-embedded-wildcard-projection": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -67,6 +69,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "postgres-execution-plan-evidence": ("rsi/postgres-plan-protocol-v1.json", "benchmarks/rsi_postgres_plan.py"),
     "supabase-exact-count-cost-signal": ("rsi/supabase-exact-count-protocol-v1.json",
                                         "benchmarks/rsi_supabase_exact_count.py"),
     "supabase-embedded-wildcard-projection": ("rsi/supabase-embedded-projection-protocol-v1.json",
@@ -738,6 +741,11 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                 and drift["actual"] == 10100 and drift["visits"] == 20000
                 and number(drift["estimated"]) * 4 < number(drift["actual"])
                 and all(item["planned_executed"] is False for item in (before, indexed, drift)))
+        elif suite == "postgres-execution-plan-evidence":
+            passed = (all(not row["available"] for row in reference.values()) and all(
+                row["available"] is True and row["unchanged"] is True and row["private"] is True
+                and row["actual_database_time"] is True and row["error"] == contract["errors"].get(key)
+                and row["values"] == contract["targets"].get(key) for key, row in rows.items()))
         elif suite == "cache-retention-cost-inversion":
             matched = [rows[key] for key in contract["comparable_with_savings"]]
             passed = (rows == reference and all(row["correct"] is True for row in rows.values())
