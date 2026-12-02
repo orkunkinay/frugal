@@ -1,0 +1,188 @@
+{
+  "candidate_base": "6ffbdb2ba54d6af005eaf82d0228257fe7305c75",
+  "candidate_dirty": false,
+  "elapsed_ms": 7,
+  "passed": null,
+  "protocol_anchor": "6ffbdb2ba54d6af005eaf82d0228257fe7305c75",
+  "protocol_digest": "ab39d26fe8391c083be6c626f8c1c865d07c345706d2877bb029dd1af7e855d7",
+  "rows": {
+    "alias": {
+      "brief": [],
+      "lines": [],
+      "other": "1fb5371d284d4cc159f198a272b59602fa272befb7f3bcbf6e1fdb897d886ac0",
+      "path": true,
+      "sanitized": true,
+      "topic": false
+    },
+    "async-comp": {
+      "brief": [],
+      "lines": [],
+      "other": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "path": true,
+      "sanitized": true,
+      "topic": false
+    },
+    "attribute-collection": {
+      "brief": [],
+      "lines": [],
+      "other": "1fb5371d284d4cc159f198a272b59602fa272befb7f3bcbf6e1fdb897d886ac0",
+      "path": true,
+      "sanitized": true,
+      "topic": false
+    },
+    "fixed-small": {
+      "brief": [],
+      "lines": [],
+      "other": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "path": true,
+      "sanitized": true,
+      "topic": false
+    },
+    "module": {
+      "brief": [],
+      "lines": [],
+      "other": "1fb5371d284d4cc159f198a272b59602fa272befb7f3bcbf6e1fdb897d886ac0",
+      "path": true,
+      "sanitized": true,
+      "topic": false
+    },
+    "monkeypatch": {
+      "brief": [],
+      "lines": [],
+      "other": "a8619a3be888c0a3cb2931175208445669eb73d32d48e5323158bbc9c047d1d8",
+      "path": true,
+      "sanitized": true,
+      "topic": false
+    },
+    "named": {
+      "brief": [],
+      "lines": [],
+      "other": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "path": true,
+      "sanitized": true,
+      "topic": false
+    },
+    "named-alias": {
+      "brief": [],
+      "lines": [],
+      "other": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "path": true,
+      "sanitized": true,
+      "topic": false
+    },
+    "nested": {
+      "brief": [],
+      "lines": [],
+      "other": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "path": true,
+      "sanitized": true,
+      "topic": false
+    },
+    "not-made-here": {
+      "brief": [],
+      "lines": [],
+      "other": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "path": true,
+      "sanitized": true,
+      "topic": false
+    },
+    "ordinary": {
+      "brief": [],
+      "lines": [],
+      "other": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "path": true,
+      "sanitized": true,
+      "topic": false
+    },
+    "other-library": {
+      "brief": [],
+      "lines": [],
+      "other": "1fb5371d284d4cc159f198a272b59602fa272befb7f3bcbf6e1fdb897d886ac0",
+      "path": true,
+      "sanitized": true,
+      "topic": false
+    },
+    "prebuilt": {
+      "brief": [],
+      "lines": [],
+      "other": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "path": true,
+      "sanitized": true,
+      "topic": false
+    },
+    "separate-parameters": {
+      "brief": [],
+      "lines": [],
+      "other": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "path": true,
+      "sanitized": true,
+      "topic": false
+    },
+    "shadow-assignment": {
+      "brief": [],
+      "lines": [],
+      "other": "a8619a3be888c0a3cb2931175208445669eb73d32d48e5323158bbc9c047d1d8",
+      "path": true,
+      "sanitized": true,
+      "topic": false
+    },
+    "shadow-comprehension": {
+      "brief": [],
+      "lines": [],
+      "other": "a8619a3be888c0a3cb2931175208445669eb73d32d48e5323158bbc9c047d1d8",
+      "path": true,
+      "sanitized": true,
+      "topic": false
+    },
+    "shadow-import": {
+      "brief": [],
+      "lines": [],
+      "other": "a8619a3be888c0a3cb2931175208445669eb73d32d48e5323158bbc9c047d1d8",
+      "path": true,
+      "sanitized": true,
+      "topic": false
+    },
+    "shadow-parameter": {
+      "brief": [],
+      "lines": [],
+      "other": "1fb5371d284d4cc159f198a272b59602fa272befb7f3bcbf6e1fdb897d886ac0",
+      "path": true,
+      "sanitized": true,
+      "topic": false
+    },
+    "shadow-pattern": {
+      "brief": [],
+      "lines": [],
+      "other": "e712f9884318f34359d0af68c4c2f58c1f6e9bcb3c1697e050c5882b6cecb1ab",
+      "path": true,
+      "sanitized": true,
+      "topic": false
+    },
+    "sliced": {
+      "brief": [],
+      "lines": [],
+      "other": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "path": true,
+      "sanitized": true,
+      "topic": false
+    },
+    "unconfirmed-local": {
+      "brief": [],
+      "lines": [],
+      "other": "a8619a3be888c0a3cb2931175208445669eb73d32d48e5323158bbc9c047d1d8",
+      "path": true,
+      "sanitized": true,
+      "topic": false
+    },
+    "wildcard": {
+      "brief": [],
+      "lines": [],
+      "other": "a8619a3be888c0a3cb2931175208445669eb73d32d48e5323158bbc9c047d1d8",
+      "path": true,
+      "sanitized": true,
+      "topic": false
+    }
+  },
+  "suite": "asyncio-eager-comprehension-signal",
+  "version": 1
+}
