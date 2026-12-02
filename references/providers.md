@@ -82,6 +82,8 @@ With that option, a Responses record with a combined total and one known subtota
 
 When an application retries model calls, review the installed SDK's retry policy too. The documented Python defaults retry some errors twice, so three application attempts can start as many as nine HTTP attempts. Count physical attempts and provider-reported token usage separately. Test late recovery, cancellation, provider retry signals, and ambiguous timeouts before reducing an attempt limit. [OpenAI Python SDK](https://github.com/openai/openai-python#retries) · [Anthropic Python SDK](https://platform.claude.com/docs/en/api/sdks/python#retries) · [Local retry experiment](../rsi/evidence/nested-model-retry-clamp.json)
 
+The Python scan can flag `nested-model-retry` when a directly initialized SDK client is used in an explicit retry loop and the detected SDK setting permits retries. It follows selected SDK methods, literal loop counts, and simple exception handlers in the same file. Dynamic factories, generic decorators, and retry configuration from other files need separate review. [Static retry evidence](../rsi/evidence/python-nested-model-retry-signal.json)
+
 ## Supabase dashboard egress
 
 For a static projection review, Frugal can detect empty `.select()` calls on read and common mutation chains when it can follow a direct SDK client in the same file. Module-level `const` bindings from supported named SDK imports or aliases provide the evidence. Dynamic clients, wrappers and complex syntax need separate review. Match columns to consumers and measure response bytes under the same rows and permissions. [Select API](https://supabase.com/docs/reference/javascript/select) · [Mutation response API](https://supabase.com/docs/reference/javascript/using-modifiers-select)
