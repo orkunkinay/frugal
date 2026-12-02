@@ -13,6 +13,10 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "reviewed-shared-meter-ranges": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                    "benchmarks/frozen_checked.py", "engine/git_access.py",
+                                    "benchmarks/rsi_shared_unknown_delta.py",
+                                    "benchmarks/rsi_unknown_meter_position.py"),
     "unknown-shared-meter-position": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                       "benchmarks/frozen_checked.py", "engine/git_access.py",
                                       "benchmarks/rsi_shared_unknown_delta.py"),
@@ -222,6 +226,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "reviewed-shared-meter-ranges": ("rsi/reviewed-meter-ranges-protocol-v1.json",
+                                    "benchmarks/rsi_reviewed_meter_ranges.py"),
     "unknown-shared-meter-position": ("rsi/unknown-meter-position-protocol-v1.json",
                                       "benchmarks/rsi_unknown_meter_position.py"),
     "conditional-shared-usage-delta": ("rsi/shared-unknown-delta-protocol-v1.json",
@@ -896,6 +902,24 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "reviewed-shared-meter-ranges":
+            def limits(value):
+                if value is None:
+                    return None
+                low, high, direction = value
+                return number(low, signed=True), number(high, signed=True), direction
+
+            row, old = rows["generated"], reference["generated"]
+            passed = (all((rows[name] == expected and "error" not in reference[name])
+                          if "error" in expected else
+                          (limits(rows[name]["bounds"]) == limits(expected["bounds"])
+                           and rows[name]["echoed"] is True and reference[name]["echoed"] is False
+                           and all(rows[name][key] == reference[name][key] for key in ("totals", "delta")))
+                          for name, expected in contract["expected"].items())
+                      and row["cases"] == row["matched"] == row["controlled"] == old["controlled"]
+                      == contract["trials"] and row["targets"] == old["targets"] and old["narrowed"] == 0
+                      and contract["minimum_narrowed"] <= row["narrowed"] <= row["cases"]
+                      and contract["minimum_new_decisions"] <= row["new_decision"] <= row["narrowed"])
         elif suite in {"conditional-shared-usage-delta", "unknown-shared-meter-position"}:
             def limits(value):
                 if value is None:
