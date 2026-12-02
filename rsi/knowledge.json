@@ -99,18 +99,6 @@
         "analysis"
       ]
     },
-    "bounded-ancestry-frontier-reuse": {
-      "conditions": "Only expand a full local 512-commit walk for several missing pins. Use its boundary parents, at most 32 tips and 1,536 additional commits. Native verification still checks unproven ancestry and non-commit data. Timing varied and no monetary cost was measured.",
-      "evidence": "rsi/evidence/bounded-audit-history-frontier.json",
-      "lesson": "A single walk from the cut frontier removed 21 native commands from a 61-decision audit. The frozen run was slower; six alternating repeats had medians of 244 and 114 milliseconds. Ten controls preserved every decision, including the rejected tree and reversed revision.",
-      "status": "validated",
-      "tags": [
-        "benchmark",
-        "overhead",
-        "git",
-        "measurement"
-      ]
-    },
     "bounded-input-token-counts": {
       "conditions": "All terms must be disjoint nonnegative whole token counts from the same reviewed scope. Upper bounds apply individually. Missing tariffs and complete billing evidence remain unresolved.",
       "evidence": "rsi/evidence/partial-token-quota-bounds.json",
@@ -228,18 +216,6 @@
         "database",
         "overhead",
         "analysis"
-      ]
-    },
-    "exact-versioned-compression-reuse": {
-      "conditions": "Use a complete authoritative representation and encoding key and check client eligibility first. Bound both metadata entries and retained encoded bytes. Missing identity or a variant that cannot fit needs ordinary compression. Only fixture-level execution and memory counters were measured.",
-      "evidence": "rsi/evidence/versioned-compression-verdict-reuse.json",
-      "lesson": "First-read reuse cut one warm workload from 20 to one compression and an incompressible workload from 12 to one, with byte-identical output. The incompressible decision retained no body. Byte churn and oversized variants saved no compression calls.",
-      "status": "validated",
-      "tags": [
-        "bandwidth",
-        "compression",
-        "rendering",
-        "architecture"
       ]
     },
     "explicit-postgres-self-time-meters": {
@@ -360,17 +336,6 @@
         "database",
         "measurement",
         "analysis"
-      ]
-    },
-    "offline-diff-base-tree": {
-      "conditions": "Name-only diff still needs the old tree locally. Ordinary scans without a base can use current files even when a historical tree is unavailable. A diff inventory is never silently broadened.",
-      "evidence": "rsi/evidence/offline-discovery-git-diff.json",
-      "lesson": "The old scanner fetched a missing historical tree in a tree-filtered partial clone. The new focused scan reports locally missing data and causes no transport or object-store growth. Complete, blob-filtered, hydrated and nested change lists stayed the same.",
-      "status": "validated",
-      "tags": [
-        "analysis",
-        "git",
-        "overhead"
       ]
     },
     "offline-git-evidence-boundaries": {

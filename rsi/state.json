@@ -184,29 +184,6 @@
       "status": "accepted",
       "suite": "bounded-async-task-footprint"
     },
-    "bounded-audit-history-frontier": {
-      "baseline_commit": "ea9532d2856b67bc1c04c83e8a65afa4eecaff8c",
-      "estimate": {
-        "confidence": ".92",
-        "effort_usd": 2,
-        "experiment_usd": 0,
-        "generalisability": ".91",
-        "impact_usd": 70,
-        "implementation_usd": 11,
-        "information_usd": 24,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 51,
-        "tokens": 7200
-      },
-      "evidence": "rsi/evidence/bounded-audit-history-frontier.json",
-      "evidence_sha256": "b576d2936cd1dd23c73b4a9560b8eceffdf942f81a6613d0708549500939e031",
-      "experiment_elapsed_ms": "5263",
-      "hypothesis": "After batching frozen blobs, older valid commits still cause repeated native ancestry checks. Walk just the cut parents of a full local history window when several pinned refs are missing, replacing repeated proof subprocesses without weakening rejection.",
-      "protocol_anchor": "0f039c84132eb852e6c973775a47ee0666d7153d",
-      "status": "accepted",
-      "suite": "bounded-audit-history-frontier"
-    },
     "bounded-cache-probe-exploration": {
       "baseline_commit": "0c45464efa6f0aeb5125c6d237da05c3c5e5000c",
       "estimate": {
@@ -684,29 +661,6 @@
       "protocol_anchor": "b72f789222a76e1a2eb7c24f8bd7d1142765bf50",
       "status": "accepted",
       "suite": "offline-audit-git-object-access"
-    },
-    "offline-discovery-git-diff": {
-      "baseline_commit": "d8f01ebe41cd8c79fb418382ce4779dce2bef314",
-      "estimate": {
-        "confidence": ".94",
-        "effort_usd": 2,
-        "experiment_usd": 0,
-        "generalisability": ".92",
-        "impact_usd": 74,
-        "implementation_usd": 6,
-        "information_usd": 27,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 46,
-        "tokens": 6300
-      },
-      "evidence": "rsi/evidence/offline-discovery-git-diff.json",
-      "evidence_sha256": "7ab40bbc93133ab5e589e130f32a101c86b15fb20fe2ddb4a3fb1221dc9733f9",
-      "experiment_elapsed_ms": "734",
-      "hypothesis": "A focused diff scan can silently retrieve an older tree in a partial clone. Keep diff inventory local while preserving complete, hydrated, blob-filtered and nested scans, and surface missing base data explicitly.",
-      "protocol_anchor": "9546c74af3fe44a60917b5619241b9e816a3623f",
-      "status": "accepted",
-      "suite": "offline-discovery-git-diff"
     },
     "offline-http-validator-replay": {
       "baseline_commit": "20458e72cc8c9a13f2a7c9c7c441f195c430d089",
@@ -1369,29 +1323,6 @@
       "protocol_anchor": "e727ed5e9a06513037d45ee70c55edd009cde7a2",
       "status": "accepted",
       "suite": "vercel-beta-schedules"
-    },
-    "versioned-compression-verdict-reuse": {
-      "baseline_commit": "750dd9b56fa10a3579a1c383136dc74f19598ad5",
-      "estimate": {
-        "confidence": ".87",
-        "effort_usd": 3,
-        "experiment_usd": 0,
-        "generalisability": ".9",
-        "impact_usd": 82,
-        "implementation_usd": 12,
-        "information_usd": 26,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 56,
-        "tokens": 7600
-      },
-      "evidence": "rsi/evidence/versioned-compression-verdict-reuse.json",
-      "evidence_sha256": "57e3463183ccf1d8cd4084c4ff2154d52b928b971d681c1c29dc6060aa3c231a",
-      "experiment_elapsed_ms": "93",
-      "hypothesis": "An exact first-read compression result can be reused for a verified representation version. Store identity decisions without keeping original bodies, and test whether content work falls at matched transfer and strict memory budgets.",
-      "protocol_anchor": "91a872d9b2edca3369968fadf7244cdab8d92829",
-      "status": "accepted",
-      "suite": "versioned-compression-verdict-reuse"
     },
     "wrangler-r2-declaration-discovery": {
       "baseline_commit": "9013b4173b1f2395213388cd27cbe13a5154b037",
