@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "suites": {
+    "supabase-drain-packaged-cost": {
+      "scenarios": ["single-day", "full-cycle", "fractional-hour", "separate-drains", "pooled-incorrectly", "event-edge", "event-edge-plus-one", "unknown-events", "stale", "empty", "egress-separate", "catalog"],
+      "quality": "Price hours and event packages independently for each drain, preserve unknowns and stale entries, and keep separate billed egress out of the add-on profile. Use the posted hourly rate without inventing invoice display rounding. Other profiles must stay identical.",
+      "sources": ["https://supabase.com/docs/guides/platform/manage-your-usage/log-drains"],
+      "expected": {
+        "single-day": ["1.9728", "1.9728", [], [], ["0"]],
+        "full-cycle": ["60.206", "60.206", [], [], ["1000000"]],
+        "fractional-hour": ["0.0822", "0.0822", [], [], ["0"]],
+        "separate-drains": ["0.5644", "0.5644", [], [], ["1000000", "1000000"]],
+        "pooled-incorrectly": ["0.3644", "0.3644", [], [], ["1000000"]],
+        "event-edge": ["0.2822", "0.2822", [], [], ["1000000"]],
+        "event-edge-plus-one": ["0.4822", "0.4822", [], [], ["2000000"]],
+        "unknown-events": [null, "0.0822", ["drain-1/events"], [], [null]],
+        "stale": ["1.9728", "1.9728", [], ["drain-1"], ["0"]],
+        "empty": ["0", "0", [], [], ["0"]],
+        "egress-separate": [null, "1.9728", ["drain-1/egress_gb"], [], ["0"]]
+      }
+    }
+  }
+}
