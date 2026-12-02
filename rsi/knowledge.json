@@ -202,6 +202,18 @@
         "quality"
       ]
     },
+    "grouped-settlement-receipt-reads": {
+      "conditions": "Load only current-cycle receipts under the same lock. Make each in-transaction settlement visible to later repeats and preserve freezes even if another receipt refunds more than an overrun.",
+      "evidence": "rsi/evidence/batched-settlement-receipt-lookup.json",
+      "lesson": "Thirty-two completed or already settled receipts used one lookup in a batch. Four concurrent groups used four reads instead of 32 while preserving persistent usage and recovery. SQLite and PostgreSQL matched across every checked case.",
+      "status": "validated",
+      "tags": [
+        "runtime",
+        "database",
+        "overhead",
+        "reliability"
+      ]
+    },
     "historical-bands-during-usage-lag": {
       "conditions": "The fixtures use one synthetic tariff. Keep the high band as a historical scenario. Ground enforcement in observable work and explicit limits. Model known event rates independently and keep stale pricing unknown.",
       "evidence": "rsi/evidence/reporting-gap-high-band-transfer.json",

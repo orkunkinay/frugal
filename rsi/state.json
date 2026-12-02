@@ -162,6 +162,7 @@
       "suite": "batched-admissions"
     },
     "batched-settlement-receipt-lookup": {
+      "baseline_commit": "66f689d3c53833de353f78ba823fd43319d44032",
       "estimate": {
         "confidence": ".87",
         "effort_usd": 1,
@@ -175,9 +176,13 @@
         "seconds": 36,
         "tokens": 4400
       },
+      "evidence": "rsi/evidence/batched-settlement-receipt-lookup.json",
+      "evidence_sha256": "4656220f4c824a50a6fc265394b57ff31144d456d62f9ba104f58ec34b295b2b",
+      "experiment_elapsed_ms": "1046",
       "hypothesis": "One bounded settlement receipt lookup per locked transaction can remove repeated ledger reads. Preserve per-cycle scope, replay conflicts, overdue outliers, state freezing, new receipts and rollbacks in SQLite and the existing PostgreSQL adapter.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "0585f6087164617be1c64db44c597588160e1ff5",
+      "status": "accepted",
+      "suite": "batched-settlement-receipt-lookup"
     },
     "bounded-physical-usage-gates": {
       "baseline_commit": "9b860f7a3a2d79b7afc279832525dffa0b7ed017",
@@ -499,6 +504,24 @@
       "protocol_anchor": "a87e795bc08e751604b4495640a281d6a1728119",
       "status": "accepted",
       "suite": "interval-frontier"
+    },
+    "grouped-settlement-receipt-writes": {
+      "estimate": {
+        "confidence": ".85",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".85",
+        "impact_usd": 67,
+        "implementation_usd": 11,
+        "information_usd": 21,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 39,
+        "tokens": 4850
+      },
+      "hypothesis": "Stage validated settlement changes and write distinct updated receipts in one bounded statement while holding the same ledger lock. Preserve individual usage values, cycle totals, freezing, rollback and write failure recovery, and measure actual SQL work on both adapters.",
+      "status": "queued",
+      "suite": null
     },
     "identifying-meter-export-window": {
       "baseline_commit": "3f60c18d78e5087b8cbe6fd9d077321494baad6e",
