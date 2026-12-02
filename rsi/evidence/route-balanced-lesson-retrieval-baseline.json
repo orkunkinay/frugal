@@ -1,0 +1,1533 @@
+{
+  "candidate_base": "686eeae468f15c655f93145afe9a45ca9e7206e3",
+  "candidate_dirty": false,
+  "elapsed_ms": 14,
+  "passed": null,
+  "protocol_anchor": "686eeae468f15c655f93145afe9a45ca9e7206e3",
+  "protocol_digest": "bc98cd1831ace2d024a2ab8eba2e171e825dfeb8e9e06ad66916111d83ed4208",
+  "rows": {
+    "actual-mixed": [
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          2584,
+          null
+        ],
+        "calls": 0,
+        "covered": 5,
+        "eligible": 5,
+        "error": null,
+        "expected": [
+          "database-projection",
+          "database-scan"
+        ],
+        "individual_calls": 5,
+        "matches": false,
+        "ordinary": "5bcdc26b88602ac438c767361b764af0f557b82a4bd63049cc339a789260bda0",
+        "ordinary_error": null,
+        "private": true
+      }
+    ],
+    "actual-scheduled": [
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          1630,
+          null
+        ],
+        "calls": 0,
+        "covered": 3,
+        "eligible": 3,
+        "error": null,
+        "expected": [
+          "beta-trigger",
+          "legacy-trigger"
+        ],
+        "individual_calls": 3,
+        "matches": false,
+        "ordinary": "cea62b5debb3189e81943d642028c0e802b7e5e5f80114d6ecb168353a2b363e",
+        "ordinary_error": null,
+        "private": true
+      }
+    ],
+    "cap": [
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          2995,
+          null
+        ],
+        "calls": 0,
+        "covered": 5,
+        "eligible": 6,
+        "error": null,
+        "expected": [
+          "database-scan",
+          "storage-touch-cost"
+        ],
+        "individual_calls": 6,
+        "matches": false,
+        "ordinary": "415297eb460811d1770f3c55cbc3a62ebe4d39654d7344014f75f402e627b818",
+        "ordinary_error": null,
+        "private": true
+      }
+    ],
+    "explicit": [
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          1860,
+          null
+        ],
+        "calls": 0,
+        "covered": 4,
+        "eligible": 4,
+        "error": null,
+        "expected": [
+          "model-input"
+        ],
+        "individual_calls": 4,
+        "matches": false,
+        "ordinary": "fdd7b6d7e9c9b3194e1079a3dec1fd4ef56fd80f172ce7e70d9cfdda42877a33",
+        "ordinary_error": null,
+        "private": true
+      }
+    ],
+    "filtered": [
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          1462,
+          null
+        ],
+        "calls": 0,
+        "covered": 3,
+        "eligible": 3,
+        "error": null,
+        "expected": [
+          "stale-cache"
+        ],
+        "individual_calls": 4,
+        "matches": false,
+        "ordinary": "f08225da38fe66ea0ec022ad4a6d3e825fb210a7ebf6824c4771166dba953004",
+        "ordinary_error": null,
+        "private": true
+      }
+    ],
+    "invalid": [
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          0,
+          null
+        ],
+        "calls": 0,
+        "covered": 0,
+        "eligible": 0,
+        "error": null,
+        "expected": [],
+        "individual_calls": 0,
+        "matches": false,
+        "ordinary": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "ordinary_error": "expected an individual trace for each named entrypoint",
+        "private": true
+      }
+    ],
+    "seeded": [
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          5022,
+          null
+        ],
+        "calls": 0,
+        "covered": 8,
+        "eligible": 10,
+        "error": null,
+        "expected": [
+          "database-projection",
+          "database-scan",
+          "model-input"
+        ],
+        "individual_calls": 10,
+        "matches": false,
+        "ordinary": "7225393c97ca94016ffffc64fcdb64846daf4629b47b82d69921b7a79a0385cf",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          1057,
+          null
+        ],
+        "calls": 0,
+        "covered": 2,
+        "eligible": 2,
+        "error": null,
+        "expected": [
+          "database-scan",
+          "storage-touch-cost"
+        ],
+        "individual_calls": 3,
+        "matches": false,
+        "ordinary": "932ab11971134a35305e22f3df4e56e0c26c55b8e259e329d467f9231f591a61",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          2307,
+          null
+        ],
+        "calls": 0,
+        "covered": 4,
+        "eligible": 5,
+        "error": null,
+        "expected": [
+          "model-input",
+          "database-projection"
+        ],
+        "individual_calls": 5,
+        "matches": false,
+        "ordinary": "666659eddc33bcee97908fab75fa43e52e97f4df393f4b4e8c567f15ed28446f",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          5191,
+          null
+        ],
+        "calls": 0,
+        "covered": 4,
+        "eligible": 11,
+        "error": null,
+        "expected": [
+          "stale-cache"
+        ],
+        "individual_calls": 11,
+        "matches": false,
+        "ordinary": "bfd35257a0c4d3b6f092a07ad43d39a456367c8315c2e4db51bafdd79799ea95",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          3513,
+          null
+        ],
+        "calls": 0,
+        "covered": 5,
+        "eligible": 7,
+        "error": null,
+        "expected": [
+          "database-projection",
+          "model-input"
+        ],
+        "individual_calls": 8,
+        "matches": false,
+        "ordinary": "680df230a8bb1a0984619e8ac6beff30e7921cb20e775a406fe96371c58fb630",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          2415,
+          null
+        ],
+        "calls": 0,
+        "covered": 4,
+        "eligible": 5,
+        "error": null,
+        "expected": [
+          "stale-cache",
+          "database-projection",
+          "database-scan"
+        ],
+        "individual_calls": 5,
+        "matches": false,
+        "ordinary": "c8f3f70a3f159f87e6ed1d28ed351994ea8d92717bb8d1c80bb65e7236c2c9ca",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          7173,
+          null
+        ],
+        "calls": 0,
+        "covered": 12,
+        "eligible": 14,
+        "error": null,
+        "expected": [
+          "database-projection",
+          "storage-touch-cost",
+          "stale-cache"
+        ],
+        "individual_calls": 16,
+        "matches": false,
+        "ordinary": "7225393c97ca94016ffffc64fcdb64846daf4629b47b82d69921b7a79a0385cf",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          2071,
+          null
+        ],
+        "calls": 0,
+        "covered": 1,
+        "eligible": 4,
+        "error": null,
+        "expected": [
+          "database-projection"
+        ],
+        "individual_calls": 6,
+        "matches": false,
+        "ordinary": "476799ee0146d48c3e7e7df83330038f696dc47ddb1bb33bc0b18a91bc75bb00",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          6527,
+          null
+        ],
+        "calls": 0,
+        "covered": 13,
+        "eligible": 13,
+        "error": null,
+        "expected": [
+          "database-projection",
+          "model-input",
+          "storage-touch-cost",
+          "database-scan",
+          "stale-cache"
+        ],
+        "individual_calls": 16,
+        "matches": false,
+        "ordinary": "b242cf8118dd7cc6f1c39b564639ccf325bbbf7a5805331d024ff6594f744ec9",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          3181,
+          null
+        ],
+        "calls": 0,
+        "covered": 6,
+        "eligible": 6,
+        "error": null,
+        "expected": [
+          "database-scan",
+          "database-projection",
+          "storage-touch-cost"
+        ],
+        "individual_calls": 7,
+        "matches": false,
+        "ordinary": "90ea4e21d66949704542a44af492e87f36c7e0428d1ac52634f424d33779d88b",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          4342,
+          null
+        ],
+        "calls": 0,
+        "covered": 3,
+        "eligible": 9,
+        "error": null,
+        "expected": [
+          "database-scan"
+        ],
+        "individual_calls": 10,
+        "matches": false,
+        "ordinary": "39760f7d29dd0c7969cfd57a1351cd85d5e0433526e062feacc49cab63dd02d5",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          2085,
+          null
+        ],
+        "calls": 0,
+        "covered": 4,
+        "eligible": 4,
+        "error": null,
+        "expected": [
+          "database-scan",
+          "storage-touch-cost"
+        ],
+        "individual_calls": 5,
+        "matches": false,
+        "ordinary": "bbed7cc6dc9540d7b5ac118f685d129159040bda54f79b44052a685c79304d32",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          1928,
+          null
+        ],
+        "calls": 0,
+        "covered": 2,
+        "eligible": 4,
+        "error": null,
+        "expected": [
+          "model-input"
+        ],
+        "individual_calls": 4,
+        "matches": false,
+        "ordinary": "40dd1c6a397a835b50362832b347b807abf1e37a3c7478b3195ff58e49282697",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          5569,
+          null
+        ],
+        "calls": 0,
+        "covered": 7,
+        "eligible": 11,
+        "error": null,
+        "expected": [
+          "database-scan",
+          "database-projection"
+        ],
+        "individual_calls": 12,
+        "matches": false,
+        "ordinary": "31f778fd785b6d776d6f4a40a3e96f4bf64d3a973911a9a079f81bb826994858",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          2187,
+          null
+        ],
+        "calls": 0,
+        "covered": 4,
+        "eligible": 4,
+        "error": null,
+        "expected": [
+          "database-projection",
+          "model-input",
+          "stale-cache"
+        ],
+        "individual_calls": 10,
+        "matches": false,
+        "ordinary": "509b94d6101a6f42e36114e464c1a8b421357e6b4436daad046ac82f761eb4d4",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          3111,
+          null
+        ],
+        "calls": 0,
+        "covered": 6,
+        "eligible": 6,
+        "error": null,
+        "expected": [
+          "database-projection",
+          "stale-cache",
+          "database-scan"
+        ],
+        "individual_calls": 7,
+        "matches": false,
+        "ordinary": "c40a652faeb9c2c3e59b59c39e311596510775bf25d8615dc396309e593352c8",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          5713,
+          null
+        ],
+        "calls": 0,
+        "covered": 11,
+        "eligible": 11,
+        "error": null,
+        "expected": [
+          "database-projection",
+          "database-scan",
+          "storage-touch-cost",
+          "model-input",
+          "stale-cache"
+        ],
+        "individual_calls": 13,
+        "matches": false,
+        "ordinary": "b242cf8118dd7cc6f1c39b564639ccf325bbbf7a5805331d024ff6594f744ec9",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          7066,
+          null
+        ],
+        "calls": 0,
+        "covered": 4,
+        "eligible": 14,
+        "error": null,
+        "expected": [
+          "database-scan"
+        ],
+        "individual_calls": 14,
+        "matches": false,
+        "ordinary": "80a3f7cde9582d1eb45526934ec5fb500db3ecc3df1865cfa3a1857dbef05b4d",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          6881,
+          null
+        ],
+        "calls": 0,
+        "covered": 12,
+        "eligible": 14,
+        "error": null,
+        "expected": [
+          "stale-cache",
+          "database-projection",
+          "model-input"
+        ],
+        "individual_calls": 16,
+        "matches": false,
+        "ordinary": "7225393c97ca94016ffffc64fcdb64846daf4629b47b82d69921b7a79a0385cf",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          1542,
+          null
+        ],
+        "calls": 0,
+        "covered": 3,
+        "eligible": 3,
+        "error": null,
+        "expected": [
+          "database-scan"
+        ],
+        "individual_calls": 3,
+        "matches": false,
+        "ordinary": "5b4b776a5aa8ed4d86115c710f76a0cc07211ceaf60836a7662f8523f628e4ac",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          3090,
+          null
+        ],
+        "calls": 0,
+        "covered": 6,
+        "eligible": 6,
+        "error": null,
+        "expected": [
+          "database-projection",
+          "storage-touch-cost",
+          "database-scan",
+          "stale-cache"
+        ],
+        "individual_calls": 6,
+        "matches": false,
+        "ordinary": "ef2070e9eadf10b743b65318d0293f6fe4a8ae22f9a8a077b52f6ee04c20d806",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          2476,
+          null
+        ],
+        "calls": 0,
+        "covered": 5,
+        "eligible": 5,
+        "error": null,
+        "expected": [
+          "database-projection",
+          "model-input",
+          "database-scan"
+        ],
+        "individual_calls": 5,
+        "matches": false,
+        "ordinary": "8b4736d776ea4f543d8bab65e17c66eee4244777625633f44d2995852667d7eb",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          493,
+          null
+        ],
+        "calls": 0,
+        "covered": 1,
+        "eligible": 1,
+        "error": null,
+        "expected": [
+          "stale-cache"
+        ],
+        "individual_calls": 2,
+        "matches": false,
+        "ordinary": "5c0b4fa2f794e43624abea8c6db11ddd152a50fe607fcfcf427e2bf2f426c5c3",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          3988,
+          null
+        ],
+        "calls": 0,
+        "covered": 6,
+        "eligible": 8,
+        "error": null,
+        "expected": [
+          "database-scan",
+          "model-input",
+          "storage-touch-cost"
+        ],
+        "individual_calls": 10,
+        "matches": false,
+        "ordinary": "7225393c97ca94016ffffc64fcdb64846daf4629b47b82d69921b7a79a0385cf",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          3441,
+          null
+        ],
+        "calls": 0,
+        "covered": 2,
+        "eligible": 7,
+        "error": null,
+        "expected": [
+          "model-input"
+        ],
+        "individual_calls": 8,
+        "matches": false,
+        "ordinary": "80a3f7cde9582d1eb45526934ec5fb500db3ecc3df1865cfa3a1857dbef05b4d",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          1041,
+          null
+        ],
+        "calls": 0,
+        "covered": 1,
+        "eligible": 2,
+        "error": null,
+        "expected": [
+          "database-projection"
+        ],
+        "individual_calls": 3,
+        "matches": false,
+        "ordinary": "11333b9d72bb4e3c944fa9ad650a2daba7449b8bea4ff21bfca66d615be0605e",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          5797,
+          null
+        ],
+        "calls": 0,
+        "covered": 11,
+        "eligible": 11,
+        "error": null,
+        "expected": [
+          "storage-touch-cost",
+          "database-projection",
+          "database-scan",
+          "stale-cache"
+        ],
+        "individual_calls": 16,
+        "matches": false,
+        "ordinary": "ef2070e9eadf10b743b65318d0293f6fe4a8ae22f9a8a077b52f6ee04c20d806",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          3466,
+          null
+        ],
+        "calls": 0,
+        "covered": 7,
+        "eligible": 7,
+        "error": null,
+        "expected": [
+          "database-scan",
+          "model-input",
+          "database-projection",
+          "storage-touch-cost"
+        ],
+        "individual_calls": 7,
+        "matches": false,
+        "ordinary": "9393d103442495b50f0585dbe3c4693fb0eff9e9ebe16211931ce922681dac4b",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          5682,
+          null
+        ],
+        "calls": 0,
+        "covered": 12,
+        "eligible": 12,
+        "error": null,
+        "expected": [
+          "model-input",
+          "storage-touch-cost",
+          "database-scan",
+          "stale-cache"
+        ],
+        "individual_calls": 14,
+        "matches": false,
+        "ordinary": "9715a3955f41bf465a4ed0a005317ac6682fb4204efdf0ae9869ba5351030362",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          3046,
+          null
+        ],
+        "calls": 0,
+        "covered": 3,
+        "eligible": 6,
+        "error": null,
+        "expected": [
+          "stale-cache"
+        ],
+        "individual_calls": 10,
+        "matches": false,
+        "ordinary": "aa3845f1e1817a91c3efa77493515662e5e73fbdc721077a308e7eb4f1308346",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          3046,
+          null
+        ],
+        "calls": 0,
+        "covered": 3,
+        "eligible": 6,
+        "error": null,
+        "expected": [
+          "database-projection",
+          "database-scan"
+        ],
+        "individual_calls": 7,
+        "matches": false,
+        "ordinary": "31f778fd785b6d776d6f4a40a3e96f4bf64d3a973911a9a079f81bb826994858",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          3567,
+          null
+        ],
+        "calls": 0,
+        "covered": 7,
+        "eligible": 7,
+        "error": null,
+        "expected": [
+          "database-projection",
+          "model-input",
+          "database-scan",
+          "storage-touch-cost"
+        ],
+        "individual_calls": 8,
+        "matches": false,
+        "ordinary": "7039d9ec41593ef9bbf9c370da832b3992a60dd2f65e22f91bbabb2b1501de4f",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          466,
+          null
+        ],
+        "calls": 0,
+        "covered": 1,
+        "eligible": 1,
+        "error": null,
+        "expected": [
+          "model-input"
+        ],
+        "individual_calls": 2,
+        "matches": false,
+        "ordinary": "ab790e0e3b6538bc55db2269124a64797a5855ca7511d38c18fab4138b9e2f6d",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          2606,
+          null
+        ],
+        "calls": 0,
+        "covered": 5,
+        "eligible": 5,
+        "error": null,
+        "expected": [
+          "database-scan",
+          "model-input"
+        ],
+        "individual_calls": 11,
+        "matches": false,
+        "ordinary": "5bcdc26b88602ac438c767361b764af0f557b82a4bd63049cc339a789260bda0",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          4251,
+          null
+        ],
+        "calls": 0,
+        "covered": 9,
+        "eligible": 9,
+        "error": null,
+        "expected": [
+          "model-input",
+          "stale-cache",
+          "database-projection",
+          "database-scan",
+          "storage-touch-cost"
+        ],
+        "individual_calls": 9,
+        "matches": false,
+        "ordinary": "b242cf8118dd7cc6f1c39b564639ccf325bbbf7a5805331d024ff6594f744ec9",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          1463,
+          null
+        ],
+        "calls": 0,
+        "covered": 3,
+        "eligible": 3,
+        "error": null,
+        "expected": [
+          "stale-cache",
+          "storage-touch-cost"
+        ],
+        "individual_calls": 4,
+        "matches": false,
+        "ordinary": "0b34520b94200cf832a011fedf5adb0b4815ba1156889a238cc2c6e7f2c1337b",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          7720,
+          null
+        ],
+        "calls": 0,
+        "covered": 10,
+        "eligible": 15,
+        "error": null,
+        "expected": [
+          "database-projection",
+          "storage-touch-cost"
+        ],
+        "individual_calls": 15,
+        "matches": false,
+        "ordinary": "31f778fd785b6d776d6f4a40a3e96f4bf64d3a973911a9a079f81bb826994858",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          4436,
+          null
+        ],
+        "calls": 0,
+        "covered": 6,
+        "eligible": 9,
+        "error": null,
+        "expected": [
+          "stale-cache",
+          "database-scan"
+        ],
+        "individual_calls": 9,
+        "matches": false,
+        "ordinary": "2111e54e0db3f9d6e487e6270adaff9a0bf93c8fbc3995900f6a424a0eed2ab9",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          5791,
+          null
+        ],
+        "calls": 0,
+        "covered": 11,
+        "eligible": 12,
+        "error": null,
+        "expected": [
+          "model-input",
+          "stale-cache",
+          "database-projection",
+          "database-scan"
+        ],
+        "individual_calls": 15,
+        "matches": false,
+        "ordinary": "b7e5be689361e9df612de77889828f5da7bdb47a38a8a5c35bce12166246d39d",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          2247,
+          null
+        ],
+        "calls": 0,
+        "covered": 3,
+        "eligible": 4,
+        "error": null,
+        "expected": [
+          "storage-touch-cost",
+          "database-projection"
+        ],
+        "individual_calls": 9,
+        "matches": false,
+        "ordinary": "b95faf29b3b925dfb892117818a189f6223fe5c2e02973d39fa941ba43a78957",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          532,
+          null
+        ],
+        "calls": 0,
+        "covered": 1,
+        "eligible": 1,
+        "error": null,
+        "expected": [
+          "model-input"
+        ],
+        "individual_calls": 4,
+        "matches": false,
+        "ordinary": "ab790e0e3b6538bc55db2269124a64797a5855ca7511d38c18fab4138b9e2f6d",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          581,
+          null
+        ],
+        "calls": 0,
+        "covered": 1,
+        "eligible": 1,
+        "error": null,
+        "expected": [
+          "database-projection"
+        ],
+        "individual_calls": 2,
+        "matches": false,
+        "ordinary": "7ca8a1cf36e2dbfc0079509ff8062cec4d0504b6a1be82daeb6d30f366a78910",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          4600,
+          null
+        ],
+        "calls": 0,
+        "covered": 8,
+        "eligible": 9,
+        "error": null,
+        "expected": [
+          "database-scan",
+          "database-projection",
+          "stale-cache",
+          "model-input"
+        ],
+        "individual_calls": 12,
+        "matches": false,
+        "ordinary": "b7e5be689361e9df612de77889828f5da7bdb47a38a8a5c35bce12166246d39d",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          2894,
+          null
+        ],
+        "calls": 0,
+        "covered": 6,
+        "eligible": 6,
+        "error": null,
+        "expected": [
+          "model-input",
+          "storage-touch-cost",
+          "database-projection",
+          "stale-cache"
+        ],
+        "individual_calls": 6,
+        "matches": false,
+        "ordinary": "d1cba7161eb6684476945b233d5208c858d959d6f2b9b357025bfdfbcf307b26",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          5765,
+          null
+        ],
+        "calls": 0,
+        "covered": 12,
+        "eligible": 12,
+        "error": null,
+        "expected": [
+          "database-scan",
+          "model-input",
+          "stale-cache",
+          "storage-touch-cost"
+        ],
+        "individual_calls": 13,
+        "matches": false,
+        "ordinary": "2050823571e2c5cf9e248ebff13bb2ace3c0d84b763b3c7030e8beb5feaf9642",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          6111,
+          null
+        ],
+        "calls": 0,
+        "covered": 12,
+        "eligible": 12,
+        "error": null,
+        "expected": [
+          "database-projection",
+          "database-scan",
+          "stale-cache",
+          "model-input",
+          "storage-touch-cost"
+        ],
+        "individual_calls": 12,
+        "matches": false,
+        "ordinary": "b242cf8118dd7cc6f1c39b564639ccf325bbbf7a5805331d024ff6594f744ec9",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          1008,
+          null
+        ],
+        "calls": 0,
+        "covered": 2,
+        "eligible": 2,
+        "error": null,
+        "expected": [
+          "database-projection",
+          "stale-cache"
+        ],
+        "individual_calls": 2,
+        "matches": false,
+        "ordinary": "7adb2da420c3cae25f54b5650715b6f856062f9f8b6512d195acb85a290587da",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          1894,
+          null
+        ],
+        "calls": 0,
+        "covered": 4,
+        "eligible": 4,
+        "error": null,
+        "expected": [
+          "stale-cache",
+          "database-scan"
+        ],
+        "individual_calls": 4,
+        "matches": false,
+        "ordinary": "8aac97c97bed79b34494cce2aae0fd317104bb4a43a1cc61b4f0d9b3d587ab49",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          5988,
+          null
+        ],
+        "calls": 0,
+        "covered": 10,
+        "eligible": 12,
+        "error": null,
+        "expected": [
+          "database-projection",
+          "model-input",
+          "database-scan"
+        ],
+        "individual_calls": 14,
+        "matches": false,
+        "ordinary": "7225393c97ca94016ffffc64fcdb64846daf4629b47b82d69921b7a79a0385cf",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          2498,
+          null
+        ],
+        "calls": 0,
+        "covered": 2,
+        "eligible": 5,
+        "error": null,
+        "expected": [
+          "database-projection",
+          "database-scan"
+        ],
+        "individual_calls": 6,
+        "matches": false,
+        "ordinary": "31f778fd785b6d776d6f4a40a3e96f4bf64d3a973911a9a079f81bb826994858",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          1062,
+          null
+        ],
+        "calls": 0,
+        "covered": 2,
+        "eligible": 2,
+        "error": null,
+        "expected": [
+          "database-projection",
+          "database-scan"
+        ],
+        "individual_calls": 2,
+        "matches": false,
+        "ordinary": "c4a5bab3cce43671c95ddf4e7cd3b42ad30695a15eb049f99425974b5f50b863",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          3618,
+          null
+        ],
+        "calls": 0,
+        "covered": 5,
+        "eligible": 7,
+        "error": null,
+        "expected": [
+          "storage-touch-cost",
+          "database-projection"
+        ],
+        "individual_calls": 10,
+        "matches": false,
+        "ordinary": "680df230a8bb1a0984619e8ac6beff30e7921cb20e775a406fe96371c58fb630",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          7114,
+          null
+        ],
+        "calls": 0,
+        "covered": 14,
+        "eligible": 14,
+        "error": null,
+        "expected": [
+          "database-scan",
+          "database-projection",
+          "model-input",
+          "storage-touch-cost"
+        ],
+        "individual_calls": 15,
+        "matches": false,
+        "ordinary": "7039d9ec41593ef9bbf9c370da832b3992a60dd2f65e22f91bbabb2b1501de4f",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          3555,
+          null
+        ],
+        "calls": 0,
+        "covered": 4,
+        "eligible": 7,
+        "error": null,
+        "expected": [
+          "database-scan",
+          "storage-touch-cost"
+        ],
+        "individual_calls": 9,
+        "matches": false,
+        "ordinary": "31f778fd785b6d776d6f4a40a3e96f4bf64d3a973911a9a079f81bb826994858",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          2634,
+          null
+        ],
+        "calls": 0,
+        "covered": 4,
+        "eligible": 5,
+        "error": null,
+        "expected": [
+          "database-projection",
+          "database-scan"
+        ],
+        "individual_calls": 5,
+        "matches": false,
+        "ordinary": "b95faf29b3b925dfb892117818a189f6223fe5c2e02973d39fa941ba43a78957",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          2548,
+          null
+        ],
+        "calls": 0,
+        "covered": 5,
+        "eligible": 5,
+        "error": null,
+        "expected": [
+          "storage-touch-cost",
+          "database-projection",
+          "database-scan",
+          "model-input"
+        ],
+        "individual_calls": 6,
+        "matches": false,
+        "ordinary": "7039d9ec41593ef9bbf9c370da832b3992a60dd2f65e22f91bbabb2b1501de4f",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          5647,
+          null
+        ],
+        "calls": 0,
+        "covered": 12,
+        "eligible": 12,
+        "error": null,
+        "expected": [
+          "model-input",
+          "stale-cache",
+          "database-scan",
+          "database-projection"
+        ],
+        "individual_calls": 14,
+        "matches": false,
+        "ordinary": "b52198f3a2924aecb74320bcda98a076d67f8c15f0b5c699c65fba4820633be7",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          2448,
+          null
+        ],
+        "calls": 0,
+        "covered": 5,
+        "eligible": 5,
+        "error": null,
+        "expected": [
+          "stale-cache",
+          "database-projection",
+          "database-scan",
+          "model-input"
+        ],
+        "individual_calls": 6,
+        "matches": false,
+        "ordinary": "b52198f3a2924aecb74320bcda98a076d67f8c15f0b5c699c65fba4820633be7",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          5341,
+          null
+        ],
+        "calls": 0,
+        "covered": 10,
+        "eligible": 11,
+        "error": null,
+        "expected": [
+          "model-input",
+          "stale-cache",
+          "database-scan",
+          "storage-touch-cost"
+        ],
+        "individual_calls": 13,
+        "matches": false,
+        "ordinary": "b7e5be689361e9df612de77889828f5da7bdb47a38a8a5c35bce12166246d39d",
+        "ordinary_error": null,
+        "private": true
+      },
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          3712,
+          null
+        ],
+        "calls": 0,
+        "covered": 7,
+        "eligible": 7,
+        "error": null,
+        "expected": [
+          "database-projection",
+          "database-scan",
+          "stale-cache"
+        ],
+        "individual_calls": 9,
+        "matches": false,
+        "ordinary": "3fb6cf1e13bb8a153ced04acec46a7cbcc00b40c5a59fcbe930457fc9bbcf132",
+        "ordinary_error": null,
+        "private": true
+      }
+    ],
+    "shared": [
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          8224,
+          null
+        ],
+        "calls": 0,
+        "covered": 16,
+        "eligible": 16,
+        "error": null,
+        "expected": [
+          "database-scan"
+        ],
+        "individual_calls": 16,
+        "matches": false,
+        "ordinary": "5b4b776a5aa8ed4d86115c710f76a0cc07211ceaf60836a7662f8523f628e4ac",
+        "ordinary_error": null,
+        "private": true
+      }
+    ],
+    "single": [
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          0,
+          null
+        ],
+        "calls": 0,
+        "covered": 0,
+        "eligible": 0,
+        "error": null,
+        "expected": [],
+        "individual_calls": 0,
+        "matches": false,
+        "ordinary": "5b4b776a5aa8ed4d86115c710f76a0cc07211ceaf60836a7662f8523f628e4ac",
+        "ordinary_error": null,
+        "private": true
+      }
+    ],
+    "sparse": [
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          1457,
+          null
+        ],
+        "calls": 0,
+        "covered": 3,
+        "eligible": 3,
+        "error": null,
+        "expected": [
+          "database-scan",
+          "model-input",
+          "storage-touch-cost"
+        ],
+        "individual_calls": 3,
+        "matches": false,
+        "ordinary": "4f04d14d48956f9a5de56e9cdacf1413d0dd136282b2eaf66f13512b135d23bc",
+        "ordinary_error": null,
+        "private": true
+      }
+    ],
+    "unknown": [
+      {
+        "actual": null,
+        "available": false,
+        "bytes": [
+          547,
+          null
+        ],
+        "calls": 0,
+        "covered": 1,
+        "eligible": 1,
+        "error": null,
+        "expected": [
+          "database-scan"
+        ],
+        "individual_calls": 2,
+        "matches": false,
+        "ordinary": "5b4b776a5aa8ed4d86115c710f76a0cc07211ceaf60836a7662f8523f628e4ac",
+        "ordinary_error": null,
+        "private": true
+      }
+    ]
+  },
+  "suite": "route-balanced-lesson-retrieval",
+  "version": 1
+}
