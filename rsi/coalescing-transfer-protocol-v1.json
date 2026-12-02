@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "suites": {
+    "transferable-coalescing-wait": {
+      "scenarios": ["stable-even", "leader-slows", "followers-faster", "changed-burst", "disjoint",
+                    "worker-fragmentation", "nonzero-safe", "new-overlap"],
+      "minimum_better": 2,
+      "quality": "A wait selected on fixed calibration traffic may be carried forward only if every independent holdout replay meets the original extra-latency cap, never starts more origin work than the fixed-wait comparison, and strictly improves at least two holdout cases. The comparison uses a wait equal to the allowed latency. Recheck all reported holdout outcomes independently and retain failures."
+    }
+  }
+}
