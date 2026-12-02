@@ -984,6 +984,24 @@
       "status": "rejected",
       "suite": "postgres-read-only-index-benefit"
     },
+    "postgres-self-time-meter-evidence": {
+      "estimate": {
+        "confidence": ".89",
+        "effort_usd": 3,
+        "experiment_usd": 0,
+        "generalisability": ".88",
+        "impact_usd": 69,
+        "implementation_usd": 11,
+        "information_usd": 19,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 52,
+        "tokens": 7200
+      },
+      "hypothesis": "Expose measured self time as a separate optional PostgreSQL resource counter and keep overlapping inclusive timings as diagnostics. Verify precise units and missing data with real nested helpers without allowing conflicting meter names.",
+      "status": "queued",
+      "suite": null
+    },
     "postgres-transaction-helper-evidence": {
       "baseline_commit": "7c061876bf29bc44d6fbcffb63f513bee1cfcb8d",
       "estimate": {

@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "suites": {
+    "postgres-self-time-meter-evidence": {
+      "scenarios": ["counts-only", "both", "unavailable", "inclusive-only", "zero", "count-unknown", "negative",
+                    "inconsistent", "unexpected-alias", "time-on-zero", "invalid-shape", "time-alias-length",
+                    "alias-separation", "live"],
+      "errors": {
+        "negative": "invalid plan counter",
+        "inconsistent": "function self time exceeds inclusive time",
+        "unexpected-alias": "function timings must name declared counters",
+        "time-on-zero": "zero function calls cannot include positive timing",
+        "invalid-shape": "function timings must name declared counters",
+        "time-alias-length": "invalid identifier"
+      },
+      "expected": {
+        "both": {"counts": {"policy-helper": "12"}, "self_ms": {"policy-helper": "1.7"}, "inclusive_ms": {"policy-helper": "8"}},
+        "counts-only": {"counts": {"policy-helper": "12"}},
+        "unavailable": {"counts": {"policy-helper": "12"}, "self_ms": {"policy-helper": null}, "inclusive_ms": {"policy-helper": "2"}},
+        "inclusive-only": {"counts": {"policy-helper": "12"}, "inclusive_ms": {"policy-helper": "8"}},
+        "zero": {"counts": {"policy-helper": "0"}, "self_ms": {"policy-helper": "0"}},
+        "count-unknown": {"counts": {"policy-helper": null}, "self_ms": {"policy-helper": "3.9"}},
+        "alias-separation": {"counts": {"policy-helper": "12", "policy-helper.self_ms": "4"}, "self_ms": {"policy-helper": "1"}}
+      },
+      "self_gate": {
+        "counts-only": [false, "unknown"], "both": [true, "pass"], "unavailable": [false, "unknown"],
+        "inclusive-only": [false, "unknown"], "zero": [true, "pass"], "count-unknown": [true, "pass"],
+        "alias-separation": [true, "pass"], "live": [true, "pass"]
+      },
+      "quality": "Preserve counts-only plan imports. Keep tracked self time separate from overlapping inclusive diagnostics and billing, and reject contradictory or unscoped timing. Exercise valid zero, unknown data, alias isolation, measured gates and actual nested PostgreSQL transaction results."
+    }
+  }
+}
