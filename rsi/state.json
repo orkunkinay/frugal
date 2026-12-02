@@ -184,29 +184,6 @@
       "status": "accepted",
       "suite": "bounded-cache-probe-exploration"
     },
-    "bounded-cache-version-refresh": {
-      "baseline_commit": "e2cacb832507ed8f5d6bb69f09ca261e1bb11a75",
-      "estimate": {
-        "confidence": ".9",
-        "effort_usd": 3,
-        "experiment_usd": 0,
-        "generalisability": ".88",
-        "impact_usd": 92,
-        "implementation_usd": 12,
-        "information_usd": 41,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 55,
-        "tokens": 7600
-      },
-      "evidence": "rsi/evidence/bounded-cache-version-refresh.json",
-      "evidence_sha256": "cb4b49134c57d073dde32744fb48b82164dedc7767a446eacc35e84f1861b7e3",
-      "experiment_elapsed_ms": "13",
-      "hypothesis": "At a fixed freshness deadline, cheap independent validation can avoid downloading unchanged representations even with duplicate or absent notices. Test matched responses, source uncertainty, and cases where probe charges outweigh full reads.",
-      "protocol_anchor": "e750d4f664be306783f2989078fb88c7b8949ecf",
-      "status": "accepted",
-      "suite": "bounded-cache-version-refresh"
-    },
     "bounded-historical-rsi-lookup": {
       "baseline_commit": "28d839a0d4bafcc53470f6e9e516f59f05b1a5a9",
       "estimate": {
@@ -869,52 +846,6 @@
       "status": "accepted",
       "suite": "priced-reporting-gap-headroom"
     },
-    "prompt-shortening-under-cache-threshold": {
-      "baseline_commit": "edf02b636f2bb989c517ed061c4a85f37e4cffad",
-      "estimate": {
-        "confidence": ".43",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".83",
-        "impact_usd": 58,
-        "implementation_usd": 5,
-        "information_usd": 18,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 25,
-        "tokens": 3250
-      },
-      "evidence": "rsi/evidence/prompt-shortening-under-cache-threshold.json",
-      "evidence_sha256": "4e72cbf7519568b9bf042c91230a4e0898f03064eb211613739c9c1c52b12fcc",
-      "experiment_elapsed_ms": "3",
-      "hypothesis": "Test the assumption that a shorter reusable prompt prefix always costs less. Use identical demand and output assumptions across warm, fragmented, and one-off workloads when shortening crosses a cacheability threshold.",
-      "protocol_anchor": "a3044bd4d13729c6610bb00a83b9998538e37dcb",
-      "status": "rejected",
-      "suite": "prompt-shortening-under-cache-threshold"
-    },
-    "python-comprehension-fanout": {
-      "baseline_commit": "a2039de2034f5488cdd0d436e8f2ab0d150267aa",
-      "estimate": {
-        "confidence": ".81",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".85",
-        "impact_usd": 31,
-        "implementation_usd": 5,
-        "information_usd": 6,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 16,
-        "tokens": 1800
-      },
-      "evidence": "rsi/evidence/python-iteration-fanout.json",
-      "evidence_sha256": "312b74a4c4d408f706344b72e47c92f11432b648dc3b606095e6a0d6cf4f88a4",
-      "experiment_elapsed_ms": "21",
-      "hypothesis": "Check whether Python iteration analysis can detect billable comprehension calls while excluding queries used only to initialize a loop.",
-      "protocol_anchor": "38212e1847a236c48cd8b51ec9e128691e8431d0",
-      "status": "accepted",
-      "suite": "python-iteration-fanout"
-    },
     "python-nested-model-retry-signal": {
       "baseline_commit": "91a49c837b68625409529dd16103540775d6a7fb",
       "estimate": {
@@ -1121,29 +1052,6 @@
       "protocol_anchor": "a5782b8e2d6c4cc6d1816295e775ee63e36e4de6",
       "status": "accepted",
       "suite": "r2-infrequent-object-residency"
-    },
-    "r2-list-index-demand-warmup": {
-      "baseline_commit": "023f82c423cd136986052dd19dbfe289bda451f2",
-      "estimate": {
-        "confidence": ".87",
-        "effort_usd": 3,
-        "experiment_usd": 0,
-        "generalisability": ".9",
-        "impact_usd": 81,
-        "implementation_usd": 13,
-        "information_usd": 29,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 54,
-        "tokens": 7200
-      },
-      "evidence": "rsi/evidence/r2-list-index-demand-warmup.json",
-      "evidence_sha256": "d00aa486cb9f5b32ef1854217f5553bbd13627229f59bb28057d623e6b371f84",
-      "experiment_elapsed_ms": "5",
-      "hypothesis": "Delay a versioned bucket listing index until the same current version receives two authorized reads. This might keep steady-read savings while avoiding eager publication under churn. Test memory eviction and short-lived warm traces separately.",
-      "protocol_anchor": "e5cc3e0f9cdbf31a4b422aff1e5be406b9efd103",
-      "status": "accepted",
-      "suite": "r2-list-index-demand-warmup"
     },
     "r2-storage-daily-peak-accounting": {
       "baseline_commit": "5d5080d3912b2fb80b1d65b9799b084f23525721",

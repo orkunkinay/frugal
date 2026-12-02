@@ -313,18 +313,6 @@
         "forecast"
       ]
     },
-    "lagging-cache-refresh-authority": {
-      "conditions": "A numerically equal version from an eventually consistent source cannot prove the expiry deadline was satisfied. Establish the validation source's consistency and failure semantics before using it to extend expiry.",
-      "evidence": "rsi/evidence/bounded-cache-version-refresh.json",
-      "lesson": "An expired cache entry compared equal to one lagging version read. The prototype served five stale responses with up to four seconds of exposure versus two with up to one second under full reload. Lower cost in this case fails the freshness comparison.",
-      "status": "rejected",
-      "tags": [
-        "caching",
-        "freshness",
-        "reliability",
-        "storage"
-      ]
-    },
     "measured-replay-output-match": {
       "conditions": "Trusted measured runs must hash comparable, deterministic output and share a workload ID. A digest covers only what the replay observed. Unknown and different output cannot use a numeric exception.",
       "evidence": "rsi/evidence/measured-output-match.json",
@@ -412,29 +400,6 @@
         "evidence"
       ]
     },
-    "prompt-cache-threshold-shortening": {
-      "conditions": "Model current cache eligibility, identical demand and output assumptions, write frequency and reuse. Verify response quality separately before changing a prompt.",
-      "evidence": "rsi/evidence/prompt-shortening-under-cache-threshold.json",
-      "lesson": "A shorter prefix cost $29.04 more in the shared warm fixture and $25.44 less in the fully fragmented fixture at identical synthetic rates.",
-      "status": "rejected",
-      "tags": [
-        "ai",
-        "caching",
-        "pricing",
-        "experiment"
-      ]
-    },
-    "python-iteration-fanout": {
-      "conditions": "The scanner traces syntactic repetition and uses method-name signals. Verify billable SDK methods and iteration counts with a representative workload.",
-      "evidence": "rsi/evidence/python-iteration-fanout.json",
-      "lesson": "Python iteration analysis found all eight repeated query locations in ten controlled snippets. The previous scan found three and added two one-time false positives.",
-      "status": "validated",
-      "tags": [
-        "analysis",
-        "database",
-        "performance"
-      ]
-    },
     "queue-chunks-before-aggregation": {
       "conditions": "Use accepted messages under the documented 128 KB limit including metadata, decimal 64 KB chunks, one billing scope and reviewed per-message operation assumptions. Unknown empty pulls or partial cohort coverage leave the upper total open.",
       "evidence": "rsi/evidence/queue-per-message-chunk-accounting.json",
@@ -482,19 +447,6 @@
         "storage",
         "billing",
         "optimization"
-      ]
-    },
-    "r2-index-demand-trigger": {
-      "conditions": "Use a bounded per-worker record with verified scope and revision. Tests used a sequential authoritative fixture. Two observations do not prove future reuse. Distributed publication, coordination, and worker resets need separate costs and quality controls.",
-      "evidence": "rsi/evidence/r2-list-index-demand-warmup.json",
-      "lesson": "Two-read warmup kept the $0.015 read-heavy projection and restored $4.50 for the update-heavy case by avoiding 13 speculative writes. Exactly two reads still wrote an unused index, and worker metadata eviction reduced reuse.",
-      "status": "validated",
-      "tags": [
-        "cloudflare",
-        "r2",
-        "storage",
-        "architecture",
-        "pricing"
       ]
     },
     "r2-operations-and-retrieval-evidence": {
