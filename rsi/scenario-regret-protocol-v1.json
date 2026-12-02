@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "suites": {
+    "scenario-regret-frontier": {
+      "scenarios": ["balanced", "new-reference", "constraints", "missing", "dominated-tie", "tie", "maximize",
+                    "precision", "none-feasible", "single-feasible", "legacy", "unknown-objective", "unpaired", "seeded"],
+      "winners": {"balanced": ["hybrid"], "new-reference": ["cache"], "constraints": ["hybrid"], "missing": ["hybrid"],
+                  "dominated-tie": ["hybrid"], "tie": ["cache", "direct"], "maximize": ["hybrid"],
+                  "precision": ["direct"], "none-feasible": [], "single-feasible": ["hybrid"]},
+      "errors": {"unknown-objective": "regret metric must name a declared objective", "unpaired": "regret requires paired scenarios"},
+      "quality": "Preserve the matched frontier and annotate worst opportunity loss on one declared objective. Use only consistently feasible alternatives for scenario references and only nondominated options for winners. Test missing evidence, hard limits, ties, exact arithmetic, sensitivity to a new reference and fifty independently calculated cases. Keep the default result unchanged."
+    }
+  }
+}
