@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "suites": {
+    "r2-infrequent-object-residency": {
+      "scenarios": ["steady", "rotation", "early", "long", "open", "open-long", "empty", "zero-bytes",
+                    "closed-zero-days", "fractional", "bad-closed", "seeded"],
+      "trials": 80,
+      "expected": {
+        "steady": [3000000000000, 3000000000000, 0, 0, true],
+        "rotation": [3000000000000, 90000000000000, 87000000000000, 87000000000000, true],
+        "early": [5000000000000, 30000000000000, 25000000000000, 25000000000000, true],
+        "long": [31000000000, 31000000000, 0, 0, true],
+        "open": [12000000000, 90000000000, 28000000000, 78000000000, false],
+        "open-long": [40000000000, 40000000000, 0, 0, false],
+        "empty": [0, 0, 0, 0, true],
+        "zero-bytes": [0, 0, 0, 0, true],
+        "closed-zero-days": "a closed cohort needs at least one aligned day",
+        "fractional": "cohort counts, bytes and days must be whole numbers",
+        "bad-closed": "cohort closed must be a boolean"
+      },
+      "charges": {
+        "steady": "1",
+        "rotation": "30",
+        "early": "10"
+      }
+    }
+  }
+}
