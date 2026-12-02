@@ -1,0 +1,267 @@
+{
+  "baseline_commit": "76f195cf70643636bc5db291b86cea332271e093",
+  "candidate_base": "a7462a8b20c4783fbe80cdc783188858587fefb2",
+  "candidate_dirty": false,
+  "elapsed_ms": 1314,
+  "passed": true,
+  "protocol_anchor": "c303d16b9254628296ad0cdee2a45357146554e5",
+  "protocol_digest": "a9f631c4353ad0830ece737cc0cc941a7f9173482faf164eb79a92783c345db1",
+  "rows": {
+    "conflict": {
+      "available": true,
+      "export_status": 0,
+      "gate": [
+        1,
+        [
+          "unknown"
+        ],
+        null
+      ],
+      "ordinary": "66f06a83f10152e6dff69d140f85e0f40bbf8fd7bcd778997f12c35211b41a9d",
+      "ordinary_coverage": "partial",
+      "private": true,
+      "shape": true,
+      "values": [
+        "count",
+        null,
+        null
+      ]
+    },
+    "cost": {
+      "available": true,
+      "export_status": 0,
+      "gate": [
+        1,
+        [
+          "pass",
+          "unknown"
+        ],
+        null
+      ],
+      "ordinary": "522174aa687c1fec8a70a53885328d90e23e354f05ecded67f9619416cd2260b",
+      "ordinary_coverage": "complete",
+      "private": true,
+      "shape": true,
+      "values": [
+        "count",
+        "50",
+        null
+      ]
+    },
+    "exact-fail": {
+      "available": true,
+      "export_status": 0,
+      "gate": [
+        1,
+        [
+          "violation"
+        ],
+        null
+      ],
+      "ordinary": "f29cb2d837373e4f59f0a9031f666f8c8fe24cdc8997cd00bde906fb12127cd0",
+      "ordinary_coverage": "complete",
+      "private": true,
+      "shape": true,
+      "values": [
+        "count",
+        "50",
+        null
+      ]
+    },
+    "exact-pass": {
+      "available": true,
+      "export_status": 0,
+      "gate": [
+        0,
+        [
+          "pass"
+        ],
+        null
+      ],
+      "ordinary": "f29cb2d837373e4f59f0a9031f666f8c8fe24cdc8997cd00bde906fb12127cd0",
+      "ordinary_coverage": "complete",
+      "private": true,
+      "shape": true,
+      "values": [
+        "count",
+        "50",
+        null
+      ]
+    },
+    "invalid-output": {
+      "available": true,
+      "export_status": 2,
+      "ordinary": "f29cb2d837373e4f59f0a9031f666f8c8fe24cdc8997cd00bde906fb12127cd0",
+      "ordinary_coverage": "complete",
+      "private": true
+    },
+    "invalid-workload": {
+      "available": true,
+      "export_status": 2,
+      "ordinary": "f29cb2d837373e4f59f0a9031f666f8c8fe24cdc8997cd00bde906fb12127cd0",
+      "ordinary_coverage": "complete",
+      "private": true
+    },
+    "match-output": {
+      "available": true,
+      "export_status": 0,
+      "gate": [
+        0,
+        [
+          "pass"
+        ],
+        "matched"
+      ],
+      "ordinary": "f29cb2d837373e4f59f0a9031f666f8c8fe24cdc8997cd00bde906fb12127cd0",
+      "ordinary_coverage": "complete",
+      "private": true,
+      "shape": true,
+      "values": [
+        "count",
+        "50",
+        null
+      ]
+    },
+    "outside-number-range": {
+      "available": true,
+      "export_status": 2,
+      "ordinary": "a90197a0b21ed0e1ce6f6f4cce00034dd560a997cfa9f97d5c6234d83b70e1a7",
+      "ordinary_coverage": "complete",
+      "private": true
+    },
+    "range-fail": {
+      "available": true,
+      "export_status": 0,
+      "gate": [
+        1,
+        [
+          "violation"
+        ],
+        null
+      ],
+      "ordinary": "4f77966b229b458a5c90f3c6071559c6356020a8a2e369414a44d96416ceba57",
+      "ordinary_coverage": "partial",
+      "private": true,
+      "shape": true,
+      "values": [
+        "count",
+        null,
+        {
+          "high": "70",
+          "low": "30"
+        }
+      ]
+    },
+    "range-pass": {
+      "available": true,
+      "export_status": 0,
+      "gate": [
+        0,
+        [
+          "pass"
+        ],
+        null
+      ],
+      "ordinary": "4f77966b229b458a5c90f3c6071559c6356020a8a2e369414a44d96416ceba57",
+      "ordinary_coverage": "partial",
+      "private": true,
+      "shape": true,
+      "values": [
+        "count",
+        null,
+        {
+          "high": "70",
+          "low": "30"
+        }
+      ]
+    },
+    "range-unknown": {
+      "available": true,
+      "export_status": 0,
+      "gate": [
+        1,
+        [
+          "unknown"
+        ],
+        null
+      ],
+      "ordinary": "4f77966b229b458a5c90f3c6071559c6356020a8a2e369414a44d96416ceba57",
+      "ordinary_coverage": "partial",
+      "private": true,
+      "shape": true,
+      "values": [
+        "count",
+        null,
+        {
+          "high": "70",
+          "low": "30"
+        }
+      ]
+    },
+    "unavailable": {
+      "available": true,
+      "export_status": 0,
+      "gate": [
+        1,
+        [
+          "unknown"
+        ],
+        null
+      ],
+      "ordinary": "58c6e03d27e8a56f5b71891012046800b0cd2e3d5c2c795795a3b8f368c0a4af",
+      "ordinary_coverage": "partial",
+      "private": true,
+      "shape": true,
+      "values": [
+        "count",
+        null,
+        null
+      ]
+    },
+    "unbounded": {
+      "available": true,
+      "export_status": 0,
+      "gate": [
+        1,
+        [
+          "unknown"
+        ],
+        null
+      ],
+      "ordinary": "b699b3fe9f40ca16056d8d2ae40959f25d03075b1edbcc93e8159ee11257fc89",
+      "ordinary_coverage": "partial",
+      "private": true,
+      "shape": true,
+      "values": [
+        "count",
+        null,
+        {
+          "high": null,
+          "low": "12"
+        }
+      ]
+    },
+    "without-workload": {
+      "available": true,
+      "export_status": 0,
+      "gate": [
+        1,
+        [
+          "violation"
+        ],
+        null
+      ],
+      "ordinary": "f39c112b57ebdcd9d55310f22adbd7ad67ce986ec621206e40e0bd2d8b811acc",
+      "ordinary_coverage": "complete",
+      "private": true,
+      "shape": true,
+      "values": [
+        "count",
+        "60",
+        null
+      ]
+    }
+  },
+  "suite": "reconciled-usage-policy-export",
+  "version": 1
+}

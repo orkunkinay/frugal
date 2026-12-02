@@ -489,6 +489,18 @@
         "performance"
       ]
     },
+    "reconciled-measured-policy-input": {
+      "conditions": "Use the offline audit report for source provenance and its measurement export for resource rules. Confirm scope and output independently and compare available bounds against an explicitly selected policy. Treat invoice data separately.",
+      "evidence": "rsi/evidence/reconciled-usage-policy-export.json",
+      "lesson": "All 14 CLI controls preserved exact usage, ranges and unavailable readings in the same standard measured input. A 30\u201370 range passed a cap of 70, failed as unknown against 60, and proved a violation against 29. Complete meter matching did not satisfy a monetary cap.",
+      "status": "validated",
+      "tags": [
+        "measurement",
+        "policy",
+        "billing",
+        "overhead"
+      ]
+    },
     "regime-confirmation": {
       "conditions": "Use separately verified change evidence or report conditional scenarios. Treat recent rates alone as weak evidence for the cause or duration of a shift.",
       "evidence": "rsi/evidence/regime-confirmation.json",
