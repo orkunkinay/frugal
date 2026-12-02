@@ -1,0 +1,91 @@
+{
+  "candidate_base": "8a51f880e0580909cc3a871c53d268de13e10336",
+  "candidate_dirty": false,
+  "elapsed_ms": 683,
+  "passed": null,
+  "protocol_anchor": "8a51f880e0580909cc3a871c53d268de13e10336",
+  "protocol_digest": "62a78896d90b4e3a09b36572ba43a21a84650c87f4fc5a3bc33e46eea1ec7c67",
+  "rows": {
+    "added-during-run": {
+      "dirty": false,
+      "error": null,
+      "new_packs": 0,
+      "rows": {
+        "one": 2
+      },
+      "transports": 0,
+      "worktree": null
+    },
+    "clean": {
+      "dirty": false,
+      "error": null,
+      "new_packs": 0,
+      "rows": {
+        "one": 2
+      },
+      "transports": 0,
+      "worktree": null
+    },
+    "head-changed": {
+      "dirty": true,
+      "error": null,
+      "new_packs": 0,
+      "rows": {
+        "one": 2
+      },
+      "transports": 0,
+      "worktree": null
+    },
+    "ignored": {
+      "dirty": false,
+      "error": null,
+      "new_packs": 0,
+      "rows": {
+        "one": 2
+      },
+      "transports": 0,
+      "worktree": null
+    },
+    "missing-object": {
+      "dirty": true,
+      "error": null,
+      "new_packs": 4,
+      "rows": {
+        "one": 2
+      },
+      "transports": 4,
+      "worktree": null
+    },
+    "pin-changed": {
+      "dirty": null,
+      "error": "pinned input unavailable or changed",
+      "new_packs": 0,
+      "rows": null,
+      "transports": 0,
+      "worktree": null
+    },
+    "receipts": null,
+    "staged": {
+      "dirty": true,
+      "error": null,
+      "new_packs": 0,
+      "rows": {
+        "one": 2
+      },
+      "transports": 0,
+      "worktree": null
+    },
+    "untracked": {
+      "dirty": false,
+      "error": null,
+      "new_packs": 0,
+      "rows": {
+        "one": 7
+      },
+      "transports": 0,
+      "worktree": null
+    }
+  },
+  "suite": "checked-frozen-worktrees",
+  "version": 1
+}
