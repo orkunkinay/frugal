@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "outcome-aware-optional-telemetry": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                         "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "wrangler-observability-declaration-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                                     "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "observability-retention-peak-replay": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -236,6 +238,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "outcome-aware-optional-telemetry": ("rsi/outcome-telemetry-protocol-v1.json",
+                                         "benchmarks/rsi_outcome_telemetry.py"),
     "wrangler-observability-declaration-evidence": ("rsi/wrangler-observability-protocol-v1.json",
                                                     "benchmarks/rsi_wrangler_observability.py"),
     "observability-retention-peak-replay": ("rsi/observability-retention-protocol-v1.json",
@@ -922,6 +926,27 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "outcome-aware-optional-telemetry":
+            passed = True
+            for name, calls in contract["encoded_calls"].items():
+                row, old = rows[name], reference[name]
+                eager, head, new = (row[key] for key in ("eager", "head", "outcome"))
+                passed &= (old["outcome"] is None and eager == old["eager"] and head == old["head"]
+                           and new["rows"] == eager["rows"] and new["response"] == eager["response"]
+                           and new["critical"] == eager["required"] and new["audit"] == eager["audit"]
+                           and new["optional"] == eager["optional_target"] and new["bytes"] <= eager["bytes"]
+                           and new["mandatory_digest"] == eager["mandatory_digest"]
+                           and new["sampled_digest"] == eager["sampled_digest"]
+                           and new["encoded_calls"] == calls == len(new["critical"]) + len(new["optional"]))
+            sample, seeded, old = rows["mostly-healthy"], rows["seeded"], reference["seeded"]
+            passed &= (all(rows[name]["outcome"]["records"] == rows[name]["eager"]["records"]
+                           for name in contract["identical"])
+                       and 100 * sample["outcome"]["bytes"] <= 50 * sample["eager"]["bytes"]
+                       and sample["head"]["critical"] == [] and sample["outcome"]["critical"] == [1, 11]
+                       and seeded["cases"] == seeded["verified"] == contract["trials"]
+                       and seeded["controls"] == old["controls"]
+                       and seeded["head_losses"] == old["head_losses"] >= contract["minimum_head_losses"]
+                       and contract["minimum_reductions"] <= seeded["reductions"] <= seeded["cases"])
         elif suite == "wrangler-observability-declaration-evidence":
             passed = True
             for name, target in contract["expected"].items():
