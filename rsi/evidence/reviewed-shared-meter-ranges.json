@@ -1,0 +1,189 @@
+{
+  "baseline_commit": "136bac01863f79b215c51964f780754fb2926936",
+  "candidate_base": "58f1d93ead4df6ef68bc979b48317ed7e1615f25",
+  "candidate_dirty": false,
+  "elapsed_ms": 109,
+  "passed": false,
+  "protocol_anchor": "c2ba28e936791fc36e6d0078e3b3a8d8fe230c69",
+  "protocol_digest": "dbb21d69d8de9f6a32d21450d000b05b7ee4a879b1ead3a80a6edeca53bc8e13",
+  "rows": {
+    "bad-shape": {
+      "error": "usage bounds must have an ordered lower and upper endpoint"
+    },
+    "closed-exact": {
+      "bounds": [
+        "0",
+        "0",
+        "same"
+      ],
+      "conditional_key": true,
+      "delta": null,
+      "echoed": true,
+      "totals": [
+        null,
+        null
+      ]
+    },
+    "closed-just-above": {
+      "bounds": [
+        "4",
+        "4",
+        "higher"
+      ],
+      "conditional_key": true,
+      "delta": null,
+      "echoed": true,
+      "totals": [
+        null,
+        null
+      ]
+    },
+    "covered": {
+      "bounds": [
+        "0",
+        "0",
+        "same"
+      ],
+      "conditional_key": true,
+      "delta": null,
+      "echoed": true,
+      "totals": [
+        null,
+        null
+      ]
+    },
+    "explicit-credit": {
+      "bounds": null,
+      "conditional_key": true,
+      "delta": null,
+      "echoed": true,
+      "totals": [
+        null,
+        null
+      ]
+    },
+    "finite-covered": {
+      "bounds": [
+        "0",
+        "0",
+        "same"
+      ],
+      "conditional_key": true,
+      "delta": null,
+      "echoed": true,
+      "totals": [
+        null,
+        null
+      ]
+    },
+    "finite-maximum": {
+      "bounds": [
+        "4",
+        "4",
+        "higher"
+      ],
+      "conditional_key": true,
+      "delta": null,
+      "echoed": true,
+      "totals": [
+        null,
+        null
+      ]
+    },
+    "finite-too-wide": {
+      "bounds": null,
+      "conditional_key": true,
+      "delta": null,
+      "echoed": true,
+      "totals": [
+        null,
+        null
+      ]
+    },
+    "generated": {
+      "cases": 100,
+      "controlled": 100,
+      "matched": 100,
+      "narrowed": 76,
+      "new_decision": 8,
+      "targets": "d4de1ed3ab9e87e20151b14e2df560acadd373df561afac9a868043cee7d4e56"
+    },
+    "known-crossing": {
+      "bounds": [
+        "4",
+        "4",
+        "higher"
+      ],
+      "conditional_key": true,
+      "delta": null,
+      "echoed": true,
+      "totals": [
+        null,
+        null
+      ]
+    },
+    "known-meter": {
+      "error": "usage bounds require a declared meter with an unavailable exact value"
+    },
+    "missing-meter": {
+      "error": "usage bounds require a declared meter with an unavailable exact value"
+    },
+    "negative": {
+      "error": "decimal must be finite and within the supported range and precision"
+    },
+    "open-lower-floor": {
+      "bounds": [
+        "2",
+        "2",
+        "higher"
+      ],
+      "conditional_key": true,
+      "delta": null,
+      "echoed": true,
+      "totals": [
+        null,
+        null
+      ]
+    },
+    "partial": {
+      "bounds": null,
+      "conditional_key": true,
+      "delta": null,
+      "echoed": true,
+      "totals": [
+        null,
+        null
+      ]
+    },
+    "reverse-range": {
+      "error": "usage bounds must have an ordered lower and upper endpoint"
+    },
+    "stale": {
+      "bounds": null,
+      "conditional_key": true,
+      "delta": null,
+      "echoed": true,
+      "totals": [
+        null,
+        null
+      ]
+    },
+    "through-crossing": {
+      "bounds": [
+        "0",
+        "4",
+        "undecided"
+      ],
+      "conditional_key": true,
+      "delta": null,
+      "echoed": true,
+      "totals": [
+        null,
+        null
+      ]
+    }
+  },
+  "suite": "reviewed-shared-meter-ranges",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

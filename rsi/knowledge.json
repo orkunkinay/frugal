@@ -498,6 +498,18 @@
         "cloudflare"
       ]
     },
+    "raw-usage-ranges-did-not-earn-integration": {
+      "conditions": "Assess whether a requested provider export will change the decision before spending effort to collect it. Next experiments should test measurable acquisition effort or evidence about whether usage already occupies a paid block.",
+      "evidence": "rsi/evidence/reviewed-shared-meter-ranges.json",
+      "lesson": "Reviewed meter ranges matched 100 synthetic tariff intervals and tightened 76, but only eight converted an undecided outcome into a direction or tie. The frozen gate required ten. The trial was reverted.",
+      "status": "rejected",
+      "tags": [
+        "billing",
+        "uncertainty",
+        "evidence",
+        "architecture"
+      ]
+    },
     "refine-contested-budget-decisions": {
       "conditions": "Escalate computation only when a feasible lower result and safe upper result straddle the budget. Keep a separate cap on pair expansions and scored partial states. Correlated workload routes still require reviewed joint evidence.",
       "evidence": "rsi/evidence/decision-led-joint-credit-refinement.json",
