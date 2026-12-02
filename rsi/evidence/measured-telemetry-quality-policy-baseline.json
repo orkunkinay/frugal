@@ -1,0 +1,193 @@
+{
+  "candidate_base": "c0dec634cabffb0b6a6a0fb53f01140febe447fb",
+  "candidate_dirty": false,
+  "elapsed_ms": 8,
+  "passed": null,
+  "protocol_anchor": "c0dec634cabffb0b6a6a0fb53f01140febe447fb",
+  "protocol_digest": "a73ce306f73187109f0db46fb7e2a4ad773cc11135b910ccf494088dbd31704e",
+  "rows": {
+    "approval-head": {
+      "basic": {
+        "checks": [
+          "pass",
+          "exception"
+        ],
+        "outputs": null,
+        "private": true,
+        "verdict": true,
+        "workload": null
+      },
+      "byte_evidence": [
+        19437,
+        19907,
+        19907
+      ],
+      "guarded": null
+    },
+    "changed-window": {
+      "basic": {
+        "checks": [
+          "pass",
+          "pass"
+        ],
+        "outputs": null,
+        "private": true,
+        "verdict": true,
+        "workload": null
+      },
+      "byte_evidence": [
+        19437,
+        5353,
+        5353
+      ],
+      "guarded": null
+    },
+    "changed-workload": {
+      "basic": {
+        "checks": [
+          "pass",
+          "pass"
+        ],
+        "outputs": null,
+        "private": true,
+        "verdict": true,
+        "workload": null
+      },
+      "byte_evidence": [
+        19437,
+        5353,
+        5353
+      ],
+      "guarded": null
+    },
+    "empty": {
+      "basic": {
+        "checks": [
+          "pass",
+          "pass"
+        ],
+        "outputs": null,
+        "private": true,
+        "verdict": true,
+        "workload": null
+      },
+      "byte_evidence": [
+        0,
+        0,
+        0
+      ],
+      "guarded": null
+    },
+    "head": {
+      "basic": {
+        "checks": [
+          "pass",
+          "pass"
+        ],
+        "outputs": null,
+        "private": true,
+        "verdict": true,
+        "workload": null
+      },
+      "byte_evidence": [
+        19437,
+        1943,
+        1943
+      ],
+      "guarded": null
+    },
+    "missing-audit": {
+      "basic": {
+        "checks": [
+          "pass",
+          "pass"
+        ],
+        "outputs": null,
+        "private": true,
+        "verdict": true,
+        "workload": null
+      },
+      "byte_evidence": [
+        19486,
+        5353,
+        5353
+      ],
+      "guarded": null
+    },
+    "missing-digest": {
+      "basic": {
+        "checks": [
+          "pass",
+          "pass"
+        ],
+        "outputs": null,
+        "private": true,
+        "verdict": true,
+        "workload": null
+      },
+      "byte_evidence": [
+        19437,
+        5353,
+        5353
+      ],
+      "guarded": null
+    },
+    "safe": {
+      "basic": {
+        "checks": [
+          "pass",
+          "pass"
+        ],
+        "outputs": null,
+        "private": true,
+        "verdict": true,
+        "workload": null
+      },
+      "byte_evidence": [
+        19437,
+        5353,
+        5353
+      ],
+      "guarded": null
+    },
+    "wider-detail": {
+      "basic": {
+        "checks": [
+          "violation",
+          "violation"
+        ],
+        "outputs": null,
+        "private": true,
+        "verdict": false,
+        "workload": null
+      },
+      "byte_evidence": [
+        19437,
+        35317,
+        35317
+      ],
+      "guarded": null
+    },
+    "wrong-measurement-boundary": {
+      "basic": {
+        "checks": [
+          "pass",
+          "pass"
+        ],
+        "outputs": null,
+        "private": true,
+        "verdict": true,
+        "workload": null
+      },
+      "byte_evidence": [
+        19437,
+        35317,
+        345
+      ],
+      "guarded": null
+    }
+  },
+  "suite": "measured-telemetry-quality-policy",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
