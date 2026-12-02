@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "suites": {
+    "cloudflare-r2-rounded-catalog": {
+      "scenarios": ["published-standard", "published-infrequent", "published-assets", "whole-object-holdout",
+                    "cross-allowances", "retrieval-and-buckets", "shared-buckets", "unknown-retrieval",
+                    "separate-worker-cost", "stale-prices", "unit-mismatch", "workers"],
+      "totals": {
+        "published-standard": ["14.85", "14.85"], "published-infrequent": ["29.9", "29.9"],
+        "published-assets": ["104.4", "104.4"], "whole-object-holdout": ["10019.9", "10019.9"],
+        "cross-allowances": ["4.875", "4.875"], "retrieval-and-buckets": ["0.12", "0.12"],
+        "shared-buckets": ["9.11", "9.11"], "unknown-retrieval": [null, "0.9"],
+        "separate-worker-cost": [null, "0"], "stale-prices": ["0.36", "0.36"]
+      },
+      "units": {
+        "published-standard": {"standard_storage_gb_month": "990", "standard_class_a": "0", "standard_class_b": "0"},
+        "published-infrequent": {"infrequent_storage_gb_month": "1000", "infrequent_class_a": "1000000",
+                                 "infrequent_class_b": "1000000", "infrequent_retrieval_gb": "1000"},
+        "published-assets": {"standard_storage_gb_month": "0", "standard_class_a": "0", "standard_class_b": "290000000"},
+        "whole-object-holdout": {"infrequent_storage_gb_month": "1000", "infrequent_class_a": "1000000",
+                                 "infrequent_class_b": "1000000", "infrequent_retrieval_gb": "1000000"},
+        "cross-allowances": {"standard_storage_gb_month": "1", "standard_class_a": "1000000", "standard_class_b": "1000000"},
+        "retrieval-and-buckets": {"infrequent_retrieval_gb": "2"},
+        "shared-buckets": {"standard_class_a": "0", "infrequent_class_a": "1000000",
+                           "standard_storage_gb_month": "0", "infrequent_storage_gb_month": "1"},
+        "unknown-retrieval": {"infrequent_class_b": "1000000", "infrequent_retrieval_gb": null},
+        "stale-prices": {"standard_class_b": "1000000"}
+      },
+      "costs": {
+        "published-standard": {"standard_storage_gb_month": "14.85", "standard_class_a": "0", "standard_class_b": "0",
+                               "standard_retrieval_gb": "0", "direct_egress_gb": "0", "buckets": "0"},
+        "published-infrequent": {"infrequent_storage_gb_month": "10", "infrequent_class_a": "9", "infrequent_class_b": "0.9",
+                                 "infrequent_retrieval_gb": "10", "direct_egress_gb": "0"},
+        "published-assets": {"standard_storage_gb_month": "0", "standard_class_a": "0", "standard_class_b": "104.4"},
+        "whole-object-holdout": {"infrequent_storage_gb_month": "10", "infrequent_class_a": "9", "infrequent_class_b": "0.9",
+                                 "infrequent_retrieval_gb": "10000", "direct_egress_gb": "0"},
+        "cross-allowances": {"standard_storage_gb_month": "0.015", "standard_class_a": "4.5", "standard_class_b": "0.36"},
+        "retrieval-and-buckets": {"infrequent_retrieval_gb": "0.02", "buckets": "0.1"},
+        "shared-buckets": {"standard_class_a": "0", "infrequent_class_a": "9", "standard_storage_gb_month": "0",
+                           "infrequent_storage_gb_month": "0.01", "buckets": "0.1"},
+        "unknown-retrieval": {"infrequent_class_b": "0.9", "infrequent_retrieval_gb": null},
+        "separate-worker-cost": {"requests": null},
+        "stale-prices": {"standard_class_b": "0.36"}
+      },
+      "unknown": {"unknown-retrieval": ["assets/infrequent_retrieval_gb"], "separate-worker-cost": ["assets/requests"]},
+      "errors": {"unit-mismatch": "usage unit does not match price book unit"},
+      "quality": "Use the published standard, archive and asset scenarios with explicit reviewed storage and retrieval quantities. Apply each free allowance once, model shared buckets separately, preserve price freshness and unknown data, and leave Workers prices unchanged."
+    }
+  }
+}

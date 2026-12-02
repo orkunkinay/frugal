@@ -322,6 +322,24 @@
       "status": "accepted",
       "suite": "cache-absolute-age-cap"
     },
+    "cloudflare-r2-rounded-catalog": {
+      "estimate": {
+        "confidence": ".96",
+        "effort_usd": 3,
+        "experiment_usd": 0,
+        "generalisability": ".9",
+        "impact_usd": 89,
+        "implementation_usd": 13,
+        "information_usd": 28,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 54,
+        "tokens": 7300
+      },
+      "hypothesis": "A dated Cloudflare R2 profile can reproduce three published costs from reviewed monthly meters while preserving free direct egress, separately billed retrieval, storage minimums already reflected in the input, and unknown adjacent product costs.",
+      "status": "queued",
+      "suite": null
+    },
     "coalescing-latency-constrained-selection": {
       "baseline_commit": "7dbc88c15cf534ffc6b70b2b8cb32a924633bf41",
       "estimate": {
