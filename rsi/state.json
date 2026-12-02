@@ -299,6 +299,24 @@
       "status": "accepted",
       "suite": "cache-absolute-age-cap"
     },
+    "checked-frozen-worktrees": {
+      "estimate": {
+        "confidence": ".94",
+        "effort_usd": 4,
+        "experiment_usd": 0,
+        "generalisability": ".89",
+        "impact_usd": 83,
+        "implementation_usd": 15,
+        "information_usd": 48,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 57,
+        "tokens": 7600
+      },
+      "hypothesis": "A frozen run can consume an untracked input and still claim a clean Git revision. A reviewed runner for new protocols should count ordinary untracked files at both boundaries, suppress implicit Git transport, and preserve historical report checks.",
+      "status": "queued",
+      "suite": "checked-frozen-worktrees"
+    },
     "cloudflare-r2-rounded-catalog": {
       "baseline_commit": "8ef26f0e58f7997183af4646ad716bff89d93478",
       "estimate": {

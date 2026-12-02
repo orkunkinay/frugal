@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "suites": {
+    "checked-frozen-worktrees": {
+      "scenarios": ["clean", "untracked", "ignored", "staged", "added-during-run", "head-changed", "pin-changed", "missing-object", "receipts"],
+      "worktrees": {
+        "clean": [false, false],
+        "untracked": [false, true],
+        "ignored": [false, false],
+        "staged": [true, true],
+        "added-during-run": [false, true],
+        "head-changed": [true, true]
+      },
+      "receipts": ["valid", "valid", "invalid", "invalid"]
+    }
+  }
+}
