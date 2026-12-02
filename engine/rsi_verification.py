@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "queue-pointer-lifetime-contract": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                       "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "queue-payload-reference-total-cost": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                            "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "queue-durable-per-message-ack": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -252,6 +254,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "queue-pointer-lifetime-contract": ("rsi/queue-pointer-contract-protocol-v1.json",
+                                       "benchmarks/rsi_queue_pointer_contract.py"),
     "queue-payload-reference-total-cost": ("rsi/queue-pointer-economics-protocol-v1.json",
                                            "benchmarks/rsi_queue_pointer_economics.py"),
     "queue-durable-per-message-ack": ("rsi/queue-ack-isolation-protocol-v1.json",
@@ -952,6 +956,15 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "queue-pointer-lifetime-contract":
+            row, old = rows["seeded"], reference["seeded"]
+            passed = (all(rows[name]["guarded"] == expected and reference[name]["guarded"] is None
+                          and rows[name]["mutable"] == reference[name]["mutable"]
+                          for name, expected in contract["expected"].items())
+                      and row["cases"] == row["exact"] == contract["trials"] and old["exact"] == 0
+                      and row["targets"] == old["targets"] and row["naive_violations"] == old["naive_violations"]
+                      and row["naive_violations"] >= contract["minimum_violations"]
+                      and contract["minimum_avoided_reads"] <= row["avoided_reads"] <= row["cases"])
         elif suite == "queue-payload-reference-total-cost":
             row, old = rows["seeded"], reference["seeded"]
             passed = (all(rows[name]["combined"] == expected and reference[name]["combined"] is None
