@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "suites": {
+    "versioned-compression-verdict-reuse": {
+      "scenarios": ["warm", "identity-verdict", "identity-only", "missing-version", "encoded-oversize",
+                    "entry-churn", "byte-churn", "two-versions", "mixed-verdicts", "zero-byte-budget"],
+      "gzip_level": 1,
+      "budgets": {
+        "warm": [8, 10000], "identity-verdict": [8, 10000], "identity-only": [8, 10000],
+        "missing-version": [8, 10000], "encoded-oversize": [8, 1024], "entry-churn": [2, 20000],
+        "byte-churn": [8, 6000], "two-versions": [8, 15000], "mixed-verdicts": [3, 8000],
+        "zero-byte-budget": [2, 0]
+      },
+      "calls": {
+        "warm": [20, 1], "identity-verdict": [12, 1], "identity-only": [0, 0],
+        "missing-version": [6, 6], "encoded-oversize": [6, 6], "entry-churn": [9, 9],
+        "byte-churn": [8, 8], "two-versions": [4, 2], "mixed-verdicts": [5, 3],
+        "zero-byte-budget": [4, 3]
+      },
+      "counters": ["probes", "hits", "writes", "evictions", "oversize"],
+      "expected": {
+        "warm": [20, 19, 1, 0, 0], "identity-verdict": [12, 11, 1, 0, 0],
+        "identity-only": [0, 0, 0, 0, 0], "missing-version": [0, 0, 0, 0, 0],
+        "encoded-oversize": [6, 0, 0, 0, 6], "entry-churn": [9, 0, 9, 7, 0],
+        "byte-churn": [8, 0, 8, 7, 0], "two-versions": [4, 2, 2, 0, 0],
+        "mixed-verdicts": [5, 2, 3, 1, 0], "zero-byte-budget": [4, 1, 1, 0, 2]
+      },
+      "parity": ["requests", "exact", "permitted", "transferred_bytes", "encoded_count", "fingerprint"],
+      "quality": "Compare deterministic, byte-identical encoded outputs, acceptance and decoded bodies. Cache only complete version identities, obey independent entry and encoded-byte bounds, skip lookups for identity-only or versionless requests, and measure rework in cold or capacity-limited traces."
+    }
+  }
+}

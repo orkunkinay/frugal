@@ -1347,6 +1347,24 @@
       "status": "accepted",
       "suite": "vercel-beta-schedules"
     },
+    "versioned-compression-verdict-reuse": {
+      "estimate": {
+        "confidence": ".87",
+        "effort_usd": 3,
+        "experiment_usd": 0,
+        "generalisability": ".9",
+        "impact_usd": 82,
+        "implementation_usd": 12,
+        "information_usd": 26,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 56,
+        "tokens": 7600
+      },
+      "hypothesis": "An exact first-read compression result can be reused for a verified representation version. Store identity decisions without keeping original bodies, and test whether content work falls at matched transfer and strict memory budgets.",
+      "status": "queued",
+      "suite": null
+    },
     "weighted-cache-object-admission": {
       "baseline_commit": "c4ef18b8a9e45bedf00d2ca6d337b90081b6a40c",
       "estimate": {
