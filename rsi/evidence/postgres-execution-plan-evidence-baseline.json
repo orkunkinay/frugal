@@ -1,0 +1,124 @@
+{
+  "candidate_base": "0a3c58870558d425afb34aa9cce995b0ca35d58a",
+  "candidate_dirty": false,
+  "elapsed_ms": 1377,
+  "passed": null,
+  "protocol_anchor": "0a3c58870558d425afb34aa9cce995b0ca35d58a",
+  "protocol_digest": "6e6c13b3e1299305d5b191548255214f3586f34213374d97d665a1cce22bd754",
+  "rows": {
+    "bad-loops": {
+      "actual_database_time": true,
+      "available": false,
+      "error": null,
+      "private": true,
+      "unchanged": true,
+      "values": null
+    },
+    "database": {
+      "actual_database_time": false,
+      "available": false,
+      "error": null,
+      "private": true,
+      "unchanged": true,
+      "values": null
+    },
+    "deep": {
+      "actual_database_time": true,
+      "available": false,
+      "error": null,
+      "private": true,
+      "unchanged": true,
+      "values": null
+    },
+    "empty": {
+      "actual_database_time": true,
+      "available": false,
+      "error": null,
+      "private": true,
+      "unchanged": true,
+      "values": null
+    },
+    "fractional": {
+      "actual_database_time": true,
+      "available": false,
+      "error": null,
+      "private": true,
+      "unchanged": true,
+      "values": null
+    },
+    "incomplete": {
+      "actual_database_time": true,
+      "available": false,
+      "error": null,
+      "private": true,
+      "unchanged": true,
+      "values": null
+    },
+    "loops": {
+      "actual_database_time": true,
+      "available": false,
+      "error": null,
+      "private": true,
+      "unchanged": true,
+      "values": null
+    },
+    "multiple": {
+      "actual_database_time": true,
+      "available": false,
+      "error": null,
+      "private": true,
+      "unchanged": true,
+      "values": null
+    },
+    "negative": {
+      "actual_database_time": true,
+      "available": false,
+      "error": null,
+      "private": true,
+      "unchanged": true,
+      "values": null
+    },
+    "no-buffers": {
+      "actual_database_time": true,
+      "available": false,
+      "error": null,
+      "private": true,
+      "unchanged": true,
+      "values": null
+    },
+    "parallel": {
+      "actual_database_time": true,
+      "available": false,
+      "error": null,
+      "private": true,
+      "unchanged": true,
+      "values": null
+    },
+    "planned": {
+      "actual_database_time": true,
+      "available": false,
+      "error": null,
+      "private": true,
+      "unchanged": true,
+      "values": null
+    },
+    "unsupported": {
+      "actual_database_time": true,
+      "available": false,
+      "error": null,
+      "private": true,
+      "unchanged": true,
+      "values": null
+    },
+    "zero-loops": {
+      "actual_database_time": true,
+      "available": false,
+      "error": null,
+      "private": true,
+      "unchanged": true,
+      "values": null
+    }
+  },
+  "suite": "postgres-execution-plan-evidence",
+  "version": 1
+}
