@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "suites": {
+    "disjoint-window-solver-bypass": {
+      "scenarios": ["disjoint", "gap", "padded-zero", "padded-gap", "all-zero", "many-meters",
+                    "overlap-exact", "overlap-bounds", "duplicate", "cycle", "precision", "exact-legacy", "sum-legacy"],
+      "disjoint": ["disjoint", "gap", "padded-zero", "padded-gap", "all-zero", "many-meters"],
+      "repetitions": 11,
+      "quality": "Use zero graph solver invocations for nonoverlapping finalized input and keep every serialized report byte-identical, including exact decimals and distinct zero and missing values. Preserve existing exact, sum, overlapping and conflicted reports. Compare median runtime as diagnostic only and exercise 100 meters from 40 actual input windows."
+    }
+  }
+}
