@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "suites": {
+    "nested-model-retry-clamp": {
+      "scenarios": ["sustained", "recovery", "early", "ready", "bad-request", "provider-no-retry", "retry-after", "ambiguous", "connection", "sdk-versions"],
+      "versions": {"openai": "3.61.0", "httpx2": "2.17.0"},
+      "replays": {
+        "sustained": [[9, 6, "http-500", null, 0], [3, 0, "http-500", null, 0]],
+        "recovery": [[6, 4, "resp_fixture", 15, 0], [3, 0, "http-500", null, 0]],
+        "early": [[3, 2, "resp_fixture", 15, 0], [3, 0, "resp_fixture", 15, 0]],
+        "ready": [[1, 0, "resp_fixture", 15, 0], [1, 0, "resp_fixture", 15, 0]],
+        "bad-request": [[1, 0, "http-400", null, 0], [1, 0, "http-400", null, 0]],
+        "provider-no-retry": [[3, 0, "http-500", null, 0], [3, 0, "http-500", null, 0]],
+        "retry-after": [[3, 0, "http-500", null, 0], [3, 0, "http-500", null, 0]],
+        "ambiguous": [[5, 3, "resp_fixture", 15, 4], [3, 0, "connection-failure", null, 3]],
+        "connection": [[3, 2, "resp_fixture", 15, 0], [3, 0, "resp_fixture", 15, 0]]
+      }
+    }
+  }
+}
