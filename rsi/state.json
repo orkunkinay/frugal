@@ -1146,6 +1146,7 @@
       "suite": "repeat-external-budget-checkpoint"
     },
     "replay-fingerprint-export-continuity": {
+      "baseline_commit": "63da7e8be7d38131c73a220decb87c6e9b090ebf",
       "estimate": {
         "confidence": ".96",
         "effort_usd": 1,
@@ -1159,8 +1160,12 @@
         "seconds": 36,
         "tokens": 4500
       },
+      "evidence": "rsi/evidence/replay-fingerprint-export-continuity.json",
+      "evidence_sha256": "c75f16a8c5c2f7eeb99b30d6f9f904806af1809dd305a5d089dc35c3daf5345d",
+      "experiment_elapsed_ms": "1450",
       "hypothesis": "A reviewed workload digest disappears when a saved plan or reconciled report is cast into a measured snapshot. Preserve it through the existing commands without reprinting private context or changing plain summary outputs.",
-      "status": "queued",
+      "protocol_anchor": "d198f561f939d89fa5e1174b4fa4472b417df34e",
+      "status": "accepted",
       "suite": "replay-fingerprint-export-continuity"
     },
     "rls-statement-invariant-helper-work": {

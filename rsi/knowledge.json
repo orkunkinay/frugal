@@ -719,6 +719,18 @@
         "traffic"
       ]
     },
+    "workload-export-continuity": {
+      "conditions": "Set the field in the top-level reviewed replay document. A digest on an individual usage fragment cannot describe the whole workload. Summaries omit digests, while measured snapshots retain validated ones only.",
+      "evidence": "rsi/evidence/replay-fingerprint-export-continuity.json",
+      "lesson": "Both measured CLI exports previously lost caller-supplied input digests. Preserving and validating reviewed metadata let equal workloads pass while differing or missing workloads stayed blocked. Malformed exports failed. Ordinary summaries and snapshots without fingerprints were unchanged.",
+      "status": "validated",
+      "tags": [
+        "policy",
+        "measurement",
+        "database",
+        "regression"
+      ]
+    },
     "workload-input-fingerprints": {
       "conditions": "Use matching canonicalization and a trusted, non-sensitive manifest for inputs the harness actually sent. Independently test outputs, authorization, freshness and cache setup. Existing count-only archives cannot prove identical inputs.",
       "evidence": "rsi/evidence/measured-workload-fingerprint-gate.json",

@@ -1,0 +1,105 @@
+{
+  "baseline_commit": "63da7e8be7d38131c73a220decb87c6e9b090ebf",
+  "candidate_base": "e6ab6762cbe555bdbd65c543962d477274d92f68",
+  "candidate_dirty": false,
+  "elapsed_ms": 1450,
+  "passed": true,
+  "protocol_anchor": "d198f561f939d89fa5e1174b4fa4472b417df34e",
+  "protocol_digest": "e90b93266d44bb831e5c17ccea1043a32769d8d17124219078d19188b981602f",
+  "rows": {
+    "postgres/absent": {
+      "check": 0,
+      "code": 0,
+      "field": "absent",
+      "legacy": "0f349950b3757495d90b5974152734348b45be5ce56fc484e036c9e6c6724fa1",
+      "match": null,
+      "private": true,
+      "status": "pass"
+    },
+    "postgres/different": {
+      "check": 1,
+      "code": 0,
+      "field": "different",
+      "legacy": "0f349950b3757495d90b5974152734348b45be5ce56fc484e036c9e6c6724fa1",
+      "match": "different",
+      "private": true,
+      "status": "unmatched-workload-digest"
+    },
+    "postgres/invalid": {
+      "code": 2,
+      "private": true,
+      "rejected": true
+    },
+    "postgres/matched": {
+      "check": 0,
+      "code": 0,
+      "field": "match",
+      "legacy": "0f349950b3757495d90b5974152734348b45be5ce56fc484e036c9e6c6724fa1",
+      "match": "matched",
+      "private": true,
+      "status": "pass"
+    },
+    "postgres/null": {
+      "check": 1,
+      "code": 0,
+      "field": "null",
+      "legacy": "0f349950b3757495d90b5974152734348b45be5ce56fc484e036c9e6c6724fa1",
+      "match": "unknown",
+      "private": true,
+      "status": "unknown-workload-digest"
+    },
+    "postgres/summary": {
+      "code": 0,
+      "private": true,
+      "summary": "ebfeb7a1dcca5e38aba7609aa539d3e53ddeff1d3d1da1c539c4b00764ba9756"
+    },
+    "reconcile/absent": {
+      "check": 0,
+      "code": 0,
+      "field": "absent",
+      "legacy": "671b06eb46cd410f7edd89eda5f7922be44d5931093bdc1509374fc0769e96b9",
+      "match": null,
+      "private": true,
+      "status": "pass"
+    },
+    "reconcile/different": {
+      "check": 1,
+      "code": 0,
+      "field": "different",
+      "legacy": "671b06eb46cd410f7edd89eda5f7922be44d5931093bdc1509374fc0769e96b9",
+      "match": "different",
+      "private": true,
+      "status": "unmatched-workload-digest"
+    },
+    "reconcile/invalid": {
+      "code": 2,
+      "private": true,
+      "rejected": true
+    },
+    "reconcile/matched": {
+      "check": 0,
+      "code": 0,
+      "field": "match",
+      "legacy": "671b06eb46cd410f7edd89eda5f7922be44d5931093bdc1509374fc0769e96b9",
+      "match": "matched",
+      "private": true,
+      "status": "pass"
+    },
+    "reconcile/null": {
+      "check": 1,
+      "code": 0,
+      "field": "null",
+      "legacy": "671b06eb46cd410f7edd89eda5f7922be44d5931093bdc1509374fc0769e96b9",
+      "match": "unknown",
+      "private": true,
+      "status": "unknown-workload-digest"
+    },
+    "reconcile/summary": {
+      "code": 0,
+      "private": true,
+      "summary": "b0af01858c606fd2aebee91b625af22963f33865e396c259bbbc7858e715a645"
+    }
+  },
+  "suite": "replay-fingerprint-export-continuity",
+  "version": 1
+}
