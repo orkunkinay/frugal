@@ -1,0 +1,190 @@
+{
+  "baseline_commit": "078454c061967544695f86bcde135be51ea6e19b",
+  "candidate_base": "aeaaa3bb6a0c9edd00f14a4751d07c8c1546124d",
+  "candidate_dirty": false,
+  "elapsed_ms": 1,
+  "passed": true,
+  "protocol_anchor": "bc20a0a066f1e247bfe28b6be381bab160be1eb4",
+  "protocol_digest": "d27bc2c1badb36be602bc7f7e8336640775d0719295dec3bba33826ba7cb12f6",
+  "rows": {
+    "approved-increase": {
+      "digest_kept": true,
+      "error": null,
+      "match": "matched",
+      "pass_": true,
+      "report_private": true,
+      "report_sha256": "02daf1583cb0fafe39c6fcf9f79256338a142462f6b13d16aa9299fb346de29c",
+      "statuses": [
+        "pass",
+        "exception"
+      ]
+    },
+    "cap-breach": {
+      "digest_kept": true,
+      "error": null,
+      "match": "different",
+      "pass_": false,
+      "report_private": true,
+      "report_sha256": "67fc20f358eb883973ffad73fe74542c32edf98912f2d55437b5da5120811a7e",
+      "statuses": [
+        "violation",
+        "unmatched-workload-digest"
+      ]
+    },
+    "changed-parameter": {
+      "digest_kept": true,
+      "error": null,
+      "match": "different",
+      "pass_": false,
+      "report_private": true,
+      "report_sha256": "c4002918ebf541638e685596f88882574ae529321d337790e9446a9cd9682c37",
+      "statuses": [
+        "pass",
+        "unmatched-workload-digest"
+      ]
+    },
+    "changed-partition": {
+      "digest_kept": true,
+      "error": null,
+      "match": "different",
+      "pass_": false,
+      "report_private": true,
+      "report_sha256": "56e75d5254f786a920052911c481ed62790679cc87b87048ee59fed7df078b61",
+      "statuses": [
+        "pass",
+        "unmatched-workload-partition"
+      ]
+    },
+    "different-unapproved": {
+      "digest_kept": true,
+      "error": null,
+      "match": "different",
+      "pass_": false,
+      "report_private": true,
+      "report_sha256": "0a10b06773f58c23d3375ba3295d964a1b03a4b955c6c1ac6bd7e9ea43663869",
+      "statuses": [
+        "pass",
+        "unmatched-workload-digest"
+      ]
+    },
+    "disabled": {
+      "digest_kept": false,
+      "error": null,
+      "match": null,
+      "pass_": true,
+      "report_private": true,
+      "report_sha256": "bf66e72f518cad5ae95df37e6a4e6099fa485d4a969a2cc9dc7e4933f88deaf4",
+      "statuses": [
+        "pass",
+        "pass"
+      ]
+    },
+    "identical": {
+      "digest_kept": true,
+      "error": null,
+      "match": "matched",
+      "pass_": true,
+      "report_private": true,
+      "report_sha256": "bddba7fb7f9d24fcf702ade22d2d5e00fac4f03b95af69ed285c1c5fc3b83b0d",
+      "statuses": [
+        "pass",
+        "pass"
+      ]
+    },
+    "increase": {
+      "digest_kept": true,
+      "error": null,
+      "match": "matched",
+      "pass_": false,
+      "report_private": true,
+      "report_sha256": "ade351ababcc12e685cf431cedf7a4032e539138504f26f41e86ae6958e9ec3f",
+      "statuses": [
+        "pass",
+        "violation"
+      ]
+    },
+    "missing": {
+      "digest_kept": false,
+      "error": null,
+      "match": "unknown",
+      "pass_": false,
+      "report_private": true,
+      "report_sha256": "5b96c18508a531514f6d0ce8bbb4a851a1e68ef00d152feeee2bbd91ed710460",
+      "statuses": [
+        "pass",
+        "unknown-workload-digest"
+      ]
+    },
+    "no-baseline": {
+      "digest_kept": true,
+      "error": null,
+      "match": "unknown",
+      "pass_": false,
+      "report_private": true,
+      "report_sha256": "d18f39770464b119a7056190a52a9283c1ec1b5e865837f175cb2d9fce6a0125",
+      "statuses": [
+        "pass",
+        "unknown-workload"
+      ]
+    },
+    "no-regression": {
+      "error": "matching evidence requires a regression constraint"
+    },
+    "no-workload": {
+      "error": "workload digest matching requires measured samples and a comparable workload id"
+    },
+    "null-unapproved": {
+      "digest_kept": true,
+      "error": null,
+      "match": "unknown",
+      "pass_": false,
+      "report_private": true,
+      "report_sha256": "75f86d81c6346e7c5981fdbc727006befc7b9a8c2977aee7611ecb3b48df654d",
+      "statuses": [
+        "pass",
+        "unknown-workload-digest"
+      ]
+    },
+    "numeric": {
+      "error": "workload fingerprint requires a lowercase SHA-256 digest or null"
+    },
+    "option-type": {
+      "error": "match_workload_digest must be a boolean"
+    },
+    "ordinary": {
+      "digest_kept": false,
+      "error": null,
+      "match": null,
+      "pass_": true,
+      "report_private": true,
+      "report_sha256": "bf66e72f518cad5ae95df37e6a4e6099fa485d4a969a2cc9dc7e4933f88deaf4",
+      "statuses": [
+        "pass",
+        "pass"
+      ]
+    },
+    "projected": {
+      "error": "workload digest matching requires measured samples and a comparable workload id"
+    },
+    "raw-malformed": {
+      "error": "workload fingerprint requires a lowercase SHA-256 digest or null"
+    },
+    "reordered": {
+      "digest_kept": true,
+      "error": null,
+      "match": "different",
+      "pass_": false,
+      "report_private": true,
+      "report_sha256": "c4002918ebf541638e685596f88882574ae529321d337790e9446a9cd9682c37",
+      "statuses": [
+        "pass",
+        "unmatched-workload-digest"
+      ]
+    },
+    "uppercase": {
+      "error": "workload fingerprint requires a lowercase SHA-256 digest or null"
+    }
+  },
+  "suite": "measured-workload-fingerprint-gate",
+  "version": 1
+}

@@ -525,6 +525,7 @@
       "suite": null
     },
     "measured-workload-fingerprint-gate": {
+      "baseline_commit": "078454c061967544695f86bcde135be51ea6e19b",
       "estimate": {
         "confidence": ".94",
         "effort_usd": 2,
@@ -538,8 +539,12 @@
         "seconds": 48,
         "tokens": 6200
       },
+      "evidence": "rsi/evidence/measured-workload-fingerprint-gate.json",
+      "evidence_sha256": "2b57b15fa15c2ff7718cb13a67066455cfbe1b81b475c3139a1092cfe61b40ff",
+      "experiment_elapsed_ms": "1",
       "hypothesis": "Equal demand and route-class counts can hide changes to ordered replay inputs. Compare independent workload digests before interpreting measured growth while keeping existing policies and absolute caps intact.",
-      "status": "queued",
+      "protocol_anchor": "bc20a0a066f1e247bfe28b6be381bab160be1eb4",
+      "status": "accepted",
       "suite": "measured-workload-fingerprint-gate"
     },
     "measured-workload-partition-gate": {

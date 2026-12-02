@@ -719,6 +719,18 @@
         "traffic"
       ]
     },
+    "workload-input-fingerprints": {
+      "conditions": "Use matching canonicalization and a trusted, non-sensitive manifest for inputs the harness actually sent. Independently test outputs, authorization, freshness and cache setup. Existing count-only archives cannot prove identical inputs.",
+      "evidence": "rsi/evidence/measured-workload-fingerprint-gate.json",
+      "lesson": "Equal request counts and category totals allowed reordered and changed-parameter streams to pass a synthetic cost comparison. An opt-in SHA-256 input match blocked these differences, missing evidence and attempts to cover incomparable runs with numeric exceptions. All 20 controls passed.",
+      "status": "validated",
+      "tags": [
+        "policy",
+        "regression",
+        "measurement",
+        "caching"
+      ]
+    },
     "wrangler-r2-binding-evidence": {
       "conditions": "A structured Wrangler declaration is configuration evidence across supported syntaxes and named environments. Verify the selected environment, storage class and actual call path independently. Generic S3 client packages cannot establish R2 on their own.",
       "evidence": "rsi/evidence/wrangler-r2-declaration-discovery.json",
