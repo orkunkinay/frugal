@@ -299,6 +299,24 @@
       "status": "accepted",
       "suite": "coalescing-latency-constrained-selection"
     },
+    "combined-response-token-residual": {
+      "estimate": {
+        "confidence": ".93",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".56",
+        "impact_usd": 39,
+        "implementation_usd": 5,
+        "information_usd": 15,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 24,
+        "tokens": 3400
+      },
+      "hypothesis": "A reviewed combined Responses total and one observed subtotal can recover the other exactly. An opt-in derivation could supply useful quantities or identify contradictions in partial older exports without silently filling both missing counters.",
+      "status": "queued",
+      "suite": null
+    },
     "conditional-reporting-gap-headroom": {
       "baseline_commit": "23eb001342e9a0035d5aa2fa71c5062128608af4",
       "estimate": {

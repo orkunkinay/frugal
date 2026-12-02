@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "suites": {
+    "combined-response-token-residual": {
+      "scenarios": ["recover-output", "recover-input", "recover-hidden-writes", "reasoning-exceeds-output",
+                    "reasoning-exceeds-both", "inconsistent-derived-input", "none-missing", "both-missing",
+                    "no-combined", "recover-zero", "seeded"],
+      "trials": 75,
+      "expected": {
+        "recover-output": [[70, 30, 40], "output_tokens", null],
+        "recover-input": [[70, 30, 40], "input_tokens", null],
+        "recover-hidden-writes": [[70, 30, null], "input_tokens", 50],
+        "none-missing": [[70, 30, 40], null, null],
+        "both-missing": [[null, null, null], null, null],
+        "no-combined": [[70, null, 40], null, null],
+        "recover-zero": [[100, 0, 70], "output_tokens", null]
+      },
+      "errors": {
+        "reasoning-exceeds-output": "reasoning tokens exceed the reported output total",
+        "reasoning-exceeds-both": "reasoning tokens exceed the combined response total",
+        "inconsistent-derived-input": "cache input exceeds the reported input total"
+      },
+      "quality": "Derive exactly one missing Responses subtotal only from a reviewed combined total and the other observed subtotal. Check the resulting disjoint decomposition, preserve legacy output and leave genuinely missing quantities unresolved. Retain partial coverage and no bill."
+    }
+  }
+}
