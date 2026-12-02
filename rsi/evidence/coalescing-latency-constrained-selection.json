@@ -1,0 +1,137 @@
+{
+  "baseline_commit": "7dbc88c15cf534ffc6b70b2b8cb32a924633bf41",
+  "candidate_base": "9345543c2e1669e3634bf734d09a3f32c0f736cd",
+  "candidate_dirty": false,
+  "elapsed_ms": 18,
+  "passed": true,
+  "protocol_anchor": "1ab1599456ffb14cad554780bb94bb7dfdf8786a",
+  "protocol_digest": "4bf8a09d1d1d597e01f9934238a134c38734aab3d47c94b753ea976441daf68b",
+  "rows": {
+    "explicit-wait": {
+      "choice": {
+        "extra": 10,
+        "origins": 2,
+        "strategy": "bounded-wait",
+        "wait": 10
+      },
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "1a963dd86400b3ce5a321323177ea05ba7cfed65da7bdc666625fe99591b063e"
+    },
+    "fractional-limit": {
+      "choice": null,
+      "correct": false,
+      "error": "maximum added latency must be whole milliseconds within range",
+      "fixtures": 1,
+      "raw": "d2261157e1e754874edcc4c787861dfb6f298c5317db6a8a38f5c420152651de"
+    },
+    "just-threshold": {
+      "choice": {
+        "extra": 10,
+        "origins": 2,
+        "strategy": "bounded-wait",
+        "wait": 10
+      },
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "dc126efc1153c5d82b19ebf5c9c7c2250a9fe7b9db880aa5ef68076fd9300041"
+    },
+    "negative-limit": {
+      "choice": null,
+      "correct": false,
+      "error": "maximum added latency must be whole milliseconds within range",
+      "fixtures": 1,
+      "raw": "d2261157e1e754874edcc4c787861dfb6f298c5317db6a8a38f5c420152651de"
+    },
+    "no-overlap": {
+      "choice": {
+        "extra": 0,
+        "origins": 3,
+        "strategy": "standalone",
+        "wait": null
+      },
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "25532de02059bfdb463861d809adb0b7a42255309ba49af15962055fb5916bb3"
+    },
+    "ordinary": {
+      "choice": null,
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "d2261157e1e754874edcc4c787861dfb6f298c5317db6a8a38f5c420152651de"
+    },
+    "seeded": {
+      "choice": null,
+      "correct": true,
+      "error": null,
+      "fixtures": 60,
+      "raw": "0018830f2486955e62b48850911262873b3eb6d2e5503331720e94dce443769b"
+    },
+    "slow-leader": {
+      "choice": {
+        "extra": 0,
+        "origins": 3,
+        "strategy": "standalone",
+        "wait": null
+      },
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "f0d1272e6c9a554abf3df2e3e101fc52f180ffc5a3b98d5ef4dd9da70cf615a1"
+    },
+    "steady-burst": {
+      "choice": {
+        "extra": 0,
+        "origins": 1,
+        "strategy": "bounded-wait",
+        "wait": 39
+      },
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "d2261157e1e754874edcc4c787861dfb6f298c5317db6a8a38f5c420152651de"
+    },
+    "tie-plateau": {
+      "choice": {
+        "extra": 10,
+        "origins": 2,
+        "strategy": "bounded-wait",
+        "wait": 10
+      },
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "dc126efc1153c5d82b19ebf5c9c7c2250a9fe7b9db880aa5ef68076fd9300041"
+    },
+    "unknown-bytes": {
+      "choice": {
+        "extra": 10,
+        "origins": 2,
+        "strategy": "bounded-wait",
+        "wait": 10
+      },
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "b97c8304d2258f6d0abcf95235c90635ed4c365eae801b4d77aff49b2c381ced"
+    },
+    "zero-duration": {
+      "choice": {
+        "extra": 0,
+        "origins": 3,
+        "strategy": "bounded-wait",
+        "wait": 10
+      },
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "23c13996c767e6002d51e37e2bb88d87d3e89ff8f185ce52c4be214f91a70351"
+    }
+  },
+  "suite": "coalescing-latency-constrained-selection",
+  "version": 1
+}

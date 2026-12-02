@@ -346,6 +346,7 @@
       "suite": "cloudflare-offline-import"
     },
     "coalescing-latency-constrained-selection": {
+      "baseline_commit": "7dbc88c15cf534ffc6b70b2b8cb32a924633bf41",
       "estimate": {
         "confidence": ".87",
         "effort_usd": 1,
@@ -359,9 +360,13 @@
         "seconds": 28,
         "tokens": 3600
       },
+      "evidence": "rsi/evidence/coalescing-latency-constrained-selection.json",
+      "evidence_sha256": "39f53a632d06b7e94da7f1c7bcdee09f6c8031e546f2874f85389ff7a91fb36a",
+      "experiment_elapsed_ms": "18",
       "hypothesis": "Choose the least shared wait that minimizes origin starts under a specified extra-latency limit. Check small exhaustive schedules, tied waits, unchanged traffic and a case in which standalone work is the economical choice.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "1ab1599456ffb14cad554780bb94bb7dfdf8786a",
+      "status": "accepted",
+      "suite": "coalescing-latency-constrained-selection"
     },
     "coalescing-overlap-replay": {
       "baseline_commit": "4131acfd6e5b96946d19d11ba886a5fb8b93a593",
@@ -614,6 +619,24 @@
       "protocol_anchor": "a87e795bc08e751604b4495640a281d6a1728119",
       "status": "accepted",
       "suite": "interval-frontier"
+    },
+    "instance-local-coalescing": {
+      "estimate": {
+        "confidence": ".85",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".91",
+        "impact_usd": 70,
+        "implementation_usd": 10,
+        "information_usd": 15,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 28,
+        "tokens": 3500
+      },
+      "hypothesis": "Measure how routing equivalent work to separate workers changes modeled coalescing savings. Keep global estimates visible and use real shared-state scope before drawing a conclusion.",
+      "status": "queued",
+      "suite": null
     },
     "javascript-iteration-scope": {
       "baseline_commit": "2be6dfbe0c5e4a451793d5d74ee2c95a961a41ac",
