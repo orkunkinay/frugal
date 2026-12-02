@@ -8,6 +8,7 @@ MAX_REQUESTS = 20_000
 MAX_CAPACITIES = 16
 MAX_KEY = 2**31 - 1
 MAX_RESPONSE_BYTES = 10**12
+MAX_CACHE_BYTES = 10**15
 MAX_SECONDS = 10**12
 
 
@@ -15,24 +16,35 @@ def replay_cache(document):
     """Return aggregate origin work for one ordered trace and several capacities."""
     versioned(document)
     required = {"version", "strategy", "capacities", "requests"}
-    if not required <= document.keys() <= required | {"invalidations", "ttl_seconds"} or document["strategy"] != "lru":
+    optional = {"invalidations", "ttl_seconds", "capacity_unit"}
+    if not required <= document.keys() <= required | optional or document["strategy"] != "lru":
         raise ValueError("cache replay requires a versioned LRU trace and capacities")
+    unit = document.get("capacity_unit", "objects")
+    if unit not in ("objects", "bytes"):
+        raise ValueError("cache capacities must use objects or bytes")
+    weighted = unit == "bytes"
     ttl = document.get("ttl_seconds")
     if "ttl_seconds" in document and (type(ttl) is not int or not 1 <= ttl <= MAX_SECONDS):
         raise ValueError("cache TTL must be a positive whole number of seconds within range")
     capacities = document["capacities"]
+    maximum = MAX_CACHE_BYTES if weighted else MAX_REQUESTS
     if (not isinstance(capacities, list) or not 1 <= len(capacities) <= MAX_CAPACITIES
-            or any(type(value) is not int or not 0 <= value <= MAX_REQUESTS for value in capacities)
+            or any(type(value) is not int or not 0 <= value <= maximum for value in capacities)
             or any(left >= right for left, right in zip(capacities, capacities[1:]))):
+        if weighted:
+            raise ValueError("select 1–16 strictly increasing byte capacities within range")
         raise ValueError("select 1–16 strictly increasing cache capacities from 0 to 20000 objects")
     trace = document["requests"]
     if not isinstance(trace, list) or not 1 <= len(trace) <= MAX_REQUESTS:
         raise ValueError("cache replay requires 1–20000 ordered requests")
     keys = set()
-    width = 2 if ttl is None else 3
+    width = 2 + (ttl is not None) + weighted
+    footprint_rows = [] if weighted else None
     previous = 0
     for row in trace:
         if not isinstance(row, list) or len(row) != width:
+            if weighted:
+                raise ValueError("byte-capacity requests need a known stored footprint")
             if ttl is not None:
                 raise ValueError("timed cache requests require an opaque integer ID, origin bytes or null, and elapsed seconds")
             raise ValueError("each cache request requires an opaque integer ID and origin bytes or null")
@@ -46,11 +58,21 @@ def replay_cache(document):
             if type(second) is not int or not previous <= second <= MAX_SECONDS:
                 raise ValueError("cache request times must be nondecreasing whole seconds within range")
             previous = second
+        if weighted:
+            footprint = row[-1]
+            if type(footprint) is not int or not 1 <= footprint <= MAX_RESPONSE_BYTES:
+                raise ValueError("stored footprint must be a positive integer within range")
+            footprint_rows.append((key, size, previous, footprint))
         keys.add(key)
     invalidations = document.get("invalidations", [])
     events = invalidation_schedule(invalidations, len(trace))
     report = dict(version=1, kind="projected", strategy="lru", requests=len(trace), distinct_keys=len(keys))
-    if ttl is None:
+    if weighted:
+        report["capacity_unit"] = unit
+        report["capacities"] = [replay_weighted_capacity(footprint_rows, events, size, ttl) for size in capacities]
+        if ttl is not None:
+            report["ttl_seconds"] = ttl
+    elif ttl is None:
         batches = replay_batches(trace, events)
         report["capacities"] = [replay_capacity(batches, capacity, bool(events)) for capacity in capacities]
     else:
@@ -172,6 +194,60 @@ def replay_timed_capacity(trace, events, capacity, ttl):
             expires[key] = second + ttl
     result = cache_outcome(capacity, requests, known, unknown)
     result["expired_cached_entries"] = expired
+    if events:
+        result["discarded_cached_entries"] = discarded
+    return result
+
+
+def replay_weighted_capacity(trace, events, capacity, ttl):
+    recent = OrderedDict()
+    expires = OrderedDict()
+    requests = known = unknown = expired = discarded = oversized = occupied = peak = 0
+    for index, (key, size, second, footprint) in enumerate(trace):
+        while expires:
+            first = next(iter(expires))
+            if expires[first] > second:
+                break
+            del expires[first]
+            occupied -= recent.pop(first)
+            expired += 1
+        targets = events.get(index)
+        if targets is not None:
+            if None in targets:
+                discarded += len(recent)
+                recent.clear()
+                expires.clear()
+                occupied = 0
+            else:
+                for target in targets:
+                    if target in recent:
+                        discarded += 1
+                        occupied -= recent.pop(target)
+                        expires.pop(target, None)
+        if key in recent:
+            recent.move_to_end(key)
+            continue
+        requests += 1
+        if size is None:
+            unknown += 1
+        else:
+            known += size
+        if footprint > capacity:
+            oversized += 1
+            continue
+        while occupied + footprint > capacity:
+            oldest, resident_bytes = recent.popitem(last=False)
+            occupied -= resident_bytes
+            expires.pop(oldest, None)
+        recent[key] = footprint
+        occupied += footprint
+        peak = max(peak, occupied)
+        if ttl is not None:
+            expires[key] = second + ttl
+    result = cache_outcome(capacity, requests, known, unknown)
+    result.update(peak_cached_bytes=peak, oversize_origin_responses=oversized)
+    if ttl is not None:
+        result["expired_cached_entries"] = expired
     if events:
         result["discarded_cached_entries"] = discarded
     return result
