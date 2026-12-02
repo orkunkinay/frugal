@@ -92,6 +92,24 @@
       "status": "accepted",
       "suite": "ambleout-route-graph"
     },
+    "async-model-transport-attempt-boundary": {
+      "estimate": {
+        "confidence": ".9",
+        "effort_usd": 5,
+        "experiment_usd": 0,
+        "generalisability": ".83",
+        "impact_usd": 154,
+        "implementation_usd": 20,
+        "information_usd": 54,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 58,
+        "tokens": 7800
+      },
+      "hypothesis": "A budget enforced before transport can cap physical SDK and application retries across one operation. Verify distinct and shared async scopes, local exception propagation and legitimate recovery boundaries with a mock transport.",
+      "status": "queued",
+      "suite": "async-model-transport-attempt-boundary"
+    },
     "async-worker-failure-contract-transfer": {
       "baseline_commit": "f561b4198459073113c663fdeed50cbfb93a2eda",
       "estimate": {
