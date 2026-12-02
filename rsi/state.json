@@ -438,6 +438,7 @@
       "suite": "deadline-aware-ledger-batch-replay"
     },
     "decision-led-joint-credit-refinement": {
+      "baseline_commit": "0870c199838679373f935c26988fd3a0a41bc624",
       "estimate": {
         "confidence": ".89",
         "effort_usd": 4,
@@ -451,8 +452,12 @@
         "seconds": 57,
         "tokens": 7800
       },
+      "evidence": "rsi/evidence/decision-led-joint-credit-refinement.json",
+      "evidence_sha256": "34d06c25b0ec25c90c2663caeda0f4df3f618b48f568fb2e93e6c5b7c6331b4a",
+      "experiment_elapsed_ms": "160",
       "hypothesis": "Refine a loose joint bill only when it straddles a real budget threshold. Conditioning on high-spread groups should narrow the upper and feasible lower bounds while preserving completed decisions and a fixed refinement allowance.",
-      "status": "queued",
+      "protocol_anchor": "31d8f79a02268eadae14bdeb5746670eaefb6be4",
+      "status": "accepted",
       "suite": "decision-led-joint-credit-refinement"
     },
     "direct-messages-cache-meter-import": {

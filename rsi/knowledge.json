@@ -523,6 +523,18 @@
         "bandwidth"
       ]
     },
+    "refine-contested-budget-decisions": {
+      "conditions": "Escalate computation only when a feasible lower result and safe upper result straddle the budget. Keep a separate cap on pair expansions and scored partial states. Correlated workload routes still require reviewed joint evidence.",
+      "evidence": "rsi/evidence/decision-led-joint-credit-refinement.json",
+      "lesson": "Threshold-directed refinement resolved 20 of 24 open modeled limits. It skipped all 56 already decided cases. A difficult finite example narrowed its maximum between 1,591 and 1,599 around a true value of 1,595 and stayed unknown at that exact threshold.",
+      "status": "validated",
+      "tags": [
+        "billing",
+        "budget",
+        "overhead",
+        "analysis"
+      ]
+    },
     "required-observation-availability": {
       "conditions": "A frozen paired protocol must name its required observation and quality fields. Declare unavailable data explicitly. Qualified historical decisions continue to use their prior rules. To repeat an inconclusive trial, plan a separately recorded follow-up with evidence for the missing observation.",
       "evidence": "rsi/evidence/incomplete-candidate-evidence.json",

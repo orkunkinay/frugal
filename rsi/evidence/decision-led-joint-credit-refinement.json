@@ -1,0 +1,142 @@
+{
+  "baseline_commit": "0870c199838679373f935c26988fd3a0a41bc624",
+  "candidate_base": "5401fb14fa5a85587df3b7fb6652e48629353004",
+  "candidate_dirty": false,
+  "elapsed_ms": 160,
+  "passed": true,
+  "protocol_anchor": "31d8f79a02268eadae14bdeb5746670eaefb6be4",
+  "protocol_digest": "d0bffdabe25d6d04d3eb682d0a13cca704f79c6389241195723d9f9417abe624",
+  "rows": {
+    "admit": {
+      "actual": 1595,
+      "baseline": {
+        "exact": false,
+        "pairs": 254,
+        "upper": 3190,
+        "witness": 0
+      },
+      "before": "unknown",
+      "extra": 512,
+      "limit": 1600,
+      "result": {
+        "upper": 1599,
+        "witness": 1591,
+        "work": 510
+      }
+    },
+    "deny": {
+      "actual": 1595,
+      "baseline": {
+        "exact": false,
+        "pairs": 254,
+        "upper": 3190,
+        "witness": 0
+      },
+      "before": "unknown",
+      "extra": 512,
+      "limit": 1000,
+      "result": {
+        "upper": 1599,
+        "witness": 1591,
+        "work": 510
+      }
+    },
+    "no-budget": {
+      "actual": 1595,
+      "baseline": {
+        "exact": false,
+        "pairs": 254,
+        "upper": 3190,
+        "witness": 0
+      },
+      "before": "unknown",
+      "extra": 0,
+      "limit": 1600,
+      "result": {
+        "upper": 3190,
+        "witness": 0,
+        "work": 0
+      }
+    },
+    "obvious-admit": {
+      "actual": 1595,
+      "baseline": {
+        "exact": false,
+        "pairs": 254,
+        "upper": 3190,
+        "witness": 0
+      },
+      "before": "within",
+      "extra": 512,
+      "limit": 3190,
+      "result": {
+        "upper": 3190,
+        "witness": 0,
+        "work": 0
+      }
+    },
+    "obvious-deny": {
+      "actual": 1605,
+      "baseline": {
+        "exact": false,
+        "pairs": 254,
+        "upper": 3200,
+        "witness": 10
+      },
+      "before": "exceeds",
+      "extra": 512,
+      "limit": 9,
+      "result": {
+        "upper": 3200,
+        "witness": 10,
+        "work": 0
+      }
+    },
+    "seeded": {
+      "baseline_unknown": 24,
+      "cases": 80,
+      "checksum": "c58c4e05fca7227cc5449ad1830d448fd61df4a114eb05c303887968eb81cd8b",
+      "feasible": 80,
+      "resolved": 20,
+      "skip_work": 56,
+      "still_unknown": 4
+    },
+    "short-proof": {
+      "actual": 52,
+      "baseline": {
+        "exact": false,
+        "pairs": 0,
+        "upper": 104,
+        "witness": 0
+      },
+      "before": "unknown",
+      "extra": 512,
+      "limit": 55,
+      "result": {
+        "upper": 52,
+        "witness": 52,
+        "work": 382
+      }
+    },
+    "unknown": {
+      "actual": 1595,
+      "baseline": {
+        "exact": false,
+        "pairs": 254,
+        "upper": 3190,
+        "witness": 0
+      },
+      "before": "unknown",
+      "extra": 512,
+      "limit": 1595,
+      "result": {
+        "upper": 1599,
+        "witness": 1591,
+        "work": 510
+      }
+    }
+  },
+  "suite": "decision-led-joint-credit-refinement",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
