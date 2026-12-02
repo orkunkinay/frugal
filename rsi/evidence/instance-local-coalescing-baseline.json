@@ -1,0 +1,108 @@
+{
+  "candidate_base": "6368c8b1242a32351c9a7be46c8200d5d45e2287",
+  "candidate_dirty": false,
+  "elapsed_ms": 2,
+  "passed": null,
+  "protocol_anchor": "6368c8b1242a32351c9a7be46c8200d5d45e2287",
+  "protocol_digest": "ce1d566c0ba5650fc74ea95ab100c378344136f2ba3ca66e94d9b11ed0f435d5",
+  "rows": {
+    "bad-worker": {
+      "choice": null,
+      "correct": false,
+      "error": "coalescing replay requires a versioned request trace",
+      "fixtures": 1,
+      "independent": true,
+      "raw": "d2261157e1e754874edcc4c787861dfb6f298c5317db6a8a38f5c420152651de"
+    },
+    "bounded": {
+      "choice": null,
+      "correct": false,
+      "error": "coalescing replay requires a versioned request trace",
+      "fixtures": 1,
+      "independent": true,
+      "raw": "a7fe849b59bba922be1bd05d087a643bf22924a58148c42b2c287502b95328ee"
+    },
+    "key-affinity": {
+      "choice": null,
+      "correct": false,
+      "error": "coalescing replay requires a versioned request trace",
+      "fixtures": 1,
+      "independent": true,
+      "raw": "ff498b64169032a60e9fd0d335c87fb66d6d9905d89cb2710c534369c8a75022"
+    },
+    "limited": {
+      "choice": null,
+      "correct": false,
+      "error": "coalescing replay requires a versioned request trace",
+      "fixtures": 1,
+      "independent": true,
+      "raw": "0207bdb985a6d5a0737332513934c8df35c7ea7c8d6685d1475510a7997c45da"
+    },
+    "missing-worker": {
+      "choice": null,
+      "correct": false,
+      "error": "coalescing replay requires a versioned request trace",
+      "fixtures": 1,
+      "independent": true,
+      "raw": "d2261157e1e754874edcc4c787861dfb6f298c5317db6a8a38f5c420152651de"
+    },
+    "null-workers": {
+      "choice": null,
+      "correct": false,
+      "error": "coalescing replay requires a versioned request trace",
+      "fixtures": 1,
+      "independent": true,
+      "raw": "d2261157e1e754874edcc4c787861dfb6f298c5317db6a8a38f5c420152651de"
+    },
+    "one-worker": {
+      "choice": null,
+      "correct": false,
+      "error": "coalescing replay requires a versioned request trace",
+      "fixtures": 1,
+      "independent": true,
+      "raw": "d2261157e1e754874edcc4c787861dfb6f298c5317db6a8a38f5c420152651de"
+    },
+    "ordinary": {
+      "choice": null,
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "independent": true,
+      "raw": "d2261157e1e754874edcc4c787861dfb6f298c5317db6a8a38f5c420152651de"
+    },
+    "reversal": {
+      "choice": null,
+      "correct": false,
+      "error": "coalescing replay requires a versioned request trace",
+      "fixtures": 1,
+      "independent": true,
+      "raw": "15d54ffd9276366042357ce3f5266418d4dc203022f9a39d3d2b5740b75d3618"
+    },
+    "seeded": {
+      "choice": null,
+      "correct": false,
+      "error": "coalescing replay requires a versioned request trace",
+      "fixtures": 40,
+      "independent": true,
+      "raw": "1ff2658ff952dc4a0d77b876e0bf397b5c50469df03ecde4c486fdc4b2a76356"
+    },
+    "split-workers": {
+      "choice": null,
+      "correct": false,
+      "error": "coalescing replay requires a versioned request trace",
+      "fixtures": 1,
+      "independent": true,
+      "raw": "d2261157e1e754874edcc4c787861dfb6f298c5317db6a8a38f5c420152651de"
+    },
+    "unknown-bytes": {
+      "choice": null,
+      "correct": false,
+      "error": "coalescing replay requires a versioned request trace",
+      "fixtures": 1,
+      "independent": true,
+      "raw": "f45f94a16f2a968e4cd237c9ce9be96bdeffb4c9ce39a2472c75eb1acdaa9554"
+    }
+  },
+  "suite": "instance-local-coalescing",
+  "version": 1
+}
