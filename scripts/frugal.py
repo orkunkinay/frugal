@@ -50,6 +50,9 @@ def cli():
     coalescing = commands.add_parser("replay-coalescing", help="compare sharing overlapping origin work with standalone requests")
     coalescing.add_argument("trace")
 
+    batches = commands.add_parser("replay-batches", help="compare FIFO batch formation under per-job wait limits")
+    batches.add_argument("trace")
+
     gate = commands.add_parser("check", help="evaluate a versioned financial policy")
     gate.add_argument("policy")
     gate.add_argument("candidate")
@@ -232,6 +235,10 @@ def run(args):
         from engine.coalescing import replay_coalescing
 
         return replay_coalescing(load(args.trace)), 0
+    if args.command == "replay-batches":
+        from engine.batching import replay_batches
+
+        return replay_batches(load(args.trace)), 0
 
     from engine.policy import check, uses_cost
 

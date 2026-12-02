@@ -13,6 +13,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "deadline-aware-ledger-batch-replay": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "batched-ledger-lifecycle-overhead": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                          "benchmarks/rsi_batch_history.py", "benchmarks/rsi_supabase_exact_count.py",
                                          "benchmarks/rsi_supabase_default_select.py"),
@@ -109,6 +110,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "deadline-aware-ledger-batch-replay": ("rsi/deadline-batch-protocol-v1.json", "benchmarks/rsi_deadline_batches.py"),
     "batched-ledger-lifecycle-overhead": ("rsi/ledger-lifecycle-protocol-v1.json", "benchmarks/rsi_ledger_lifecycle.py"),
     "grouped-admission-reservation-writes": ("rsi/grouped-reservation-writes-protocol-v1.json",
                                              "benchmarks/rsi_grouped_admission_writes.py"),
@@ -1048,6 +1050,15 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                            and row["contents"] == [{"units": 4 * size}, {"units": 0}, False, size]
                            and row["counts"] == expected and len(row["observed_ns"]) == contract["repetitions"]
                            and number(row["median_ns"]) > 0)
+        elif suite == "deadline-aware-ledger-batch-replay":
+            seeded = rows["seeded"]
+            passed = (seeded["successes"] == seeded["trials"] == contract["seeded_trials"]
+                      and all(row["available"] is True and reference[key]["available"] is False for key, row in rows.items())
+                      and all(row["unchanged"] is True and row["error"] == contract["errors"].get(key)
+                              and (key in contract["errors"] or (row["checks"] is True and row["compact"] is True
+                                   and row["kind"] == "simulation" and row["meaning"] == contract["targets"][key]
+                                   and row["avoided"] == max(0, row["meaning"][0][0] - row["meaning"][1][0])))
+                              for key, row in rows.items() if key != "seeded"))
         elif suite == "cache-retention-cost-inversion":
             matched = [rows[key] for key in contract["comparable_with_savings"]]
             passed = (rows == reference and all(row["correct"] is True for row in rows.values())
