@@ -54,6 +54,8 @@ Expected usage uses the median of up to seven recent interval rates. The low and
 
 Supply `limits` by metric for days to exhaustion and remaining usage. For a modeled budget, supply `accounts`, `billable_meters` (meter to unit), `currency`, `coverage`, and `budget`. A complete, priced, current catalog allows an integer-day search for the first projected crossing. The budget status distinguishes a threshold beyond the cycle from an unknown estimate.
 
+Forecasts for rounded billing meters preserve observed precision and use exact ratios for rates and conditional windows. They convert quantities upward at the supported decimal precision, which preserves the correct side of a billing block boundary. Forecast usage still depends on the stated traffic and reporting assumptions. [Rounded forecast evidence](../rsi/evidence/rounded-forecast-billing-precision.json)
+
 ## Compare architectures
 
 Measure total system effects at constant workload and product requirements. Use `frontier` with [an alternatives file](../examples/frontier.json) to apply hard constraints first and list all nondominated remaining choices. Include migration cost, ongoing ops and freshness alongside spend and latency. Evaluate static serving, client filtering, precomputed publication, bounded cache, event-driven refresh, and rate-aware background scheduling when applicable. Check correctness, access control, accessibility, SEO, cold cache behavior and outage recovery before adopting a design.
