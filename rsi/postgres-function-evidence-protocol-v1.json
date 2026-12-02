@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "suites": {
+    "postgres-transaction-helper-evidence": {
+      "scenarios": ["legacy", "zero", "unavailable", "mixed", "planned", "cumulative", "negative", "fractional",
+                    "unsafe-alias", "long-alias", "extra", "missing-table", "too-many", "live-improved",
+                    "live-reverse", "changed-output"],
+      "live": ["live-improved", "live-reverse", "changed-output"],
+      "minimum_direct": 20000,
+      "counts": {
+        "zero": {"policy-identity": "0"}, "unavailable": {"policy-identity": null},
+        "mixed": {"policy-identity": "0", "row-filter": "17", "opaque-helper": null}
+      },
+      "errors": {
+        "planned": "function stats require observed plan execution",
+        "cumulative": "expected transaction-scoped PostgreSQL function stats",
+        "negative": "invalid plan counter",
+        "fractional": "plan function calls require nonnegative whole counts",
+        "unsafe-alias": "invalid identifier",
+        "long-alias": "invalid identifier",
+        "extra": "expected transaction-scoped PostgreSQL function stats",
+        "missing-table": "provide 1–32 reviewed PostgreSQL function counters",
+        "too-many": "provide 1–32 reviewed PostgreSQL function counters"
+      },
+      "gates": {
+        "legacy": [false, "unknown", null], "zero": [true, "pass", null],
+        "unavailable": [false, "unknown", null], "live-improved": [true, "pass", "matched"],
+        "live-reverse": [false, "violation", "matched"], "changed-output": [false, "pass", "different"]
+      },
+      "quality": "Preserve existing plan mode and scan counters, sanitize raw source and alias handling, never infer missing counts as zero, reject non-transaction totals, and validate the measured policy against a real authorized workload and its output fingerprint."
+    }
+  }
+}
