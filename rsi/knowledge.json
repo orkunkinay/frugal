@@ -299,6 +299,18 @@
         "analysis"
       ]
     },
+    "immutable-audit-blob-reuse": {
+      "conditions": "Only immutable blobs are shared during a deep audit. Working files and ancestry still undergo individual validation. Size checks and a four-mebibyte prefetch cap limit bulk reads, with individual reads for cache misses or unavailable Git batch commands.",
+      "evidence": "rsi/evidence/audit-shared-pinned-blobs.json",
+      "lesson": "A 58-decision audit needed one content batch and one size-check batch instead of 58 content batches. Total Git calls dropped from 80 to 24. All checksums, corrupted evidence, missing objects, and fallback outcomes matched across eleven controls.",
+      "status": "validated",
+      "tags": [
+        "benchmark",
+        "overhead",
+        "git",
+        "measurement"
+      ]
+    },
     "independent-cache-scope-economics": {
       "conditions": "Use actual routing to opaque cache scopes and preserve the same offered requests. Configure local invalidations when observed. Total cache capacity is capacity per scope times observed scopes. The sum of individual peaks is an upper bound on simultaneous usage. These traces model no coordination bill or production outcome.",
       "evidence": "rsi/evidence/partitioned-cache-scope-replay.json",

@@ -1,0 +1,219 @@
+{
+  "baseline_commit": "66509c8e6baac8e989e6931e3fc3a543c5122754",
+  "candidate_base": "7dd670dbb88383ca6ab52630458ba0efb7487476",
+  "candidate_dirty": false,
+  "elapsed_ms": 3224,
+  "passed": true,
+  "protocol_anchor": "e0477c5870afc8bed7cb604e762c8bf38873e4fd",
+  "protocol_digest": "ef13f9f3253113ec22c00029d7200f636d0f2f7f2ad077c392839365c366afb6",
+  "rows": {
+    "changed-result": {
+      "commands": {
+        "batch": 1,
+        "fault_requested": 0,
+        "info": 1,
+        "other": 22,
+        "packed_calls": 1,
+        "packed_objects": 184,
+        "packed_output_bytes": 759363
+      },
+      "elapsed_us": 217560,
+      "report": {
+        "checked": 58,
+        "issues": {
+          "offline-http-validator-replay": "frozen-check-failed"
+        },
+        "pass_": false,
+        "version": 1
+      }
+    },
+    "checksum-failure": {
+      "commands": {
+        "batch": 1,
+        "fault_requested": 0,
+        "info": 1,
+        "other": 22,
+        "packed_calls": 1,
+        "packed_objects": 184,
+        "packed_output_bytes": 759363
+      },
+      "elapsed_us": 178899,
+      "report": {
+        "checked": 58,
+        "issues": {
+          "offline-http-validator-replay": "checksum-mismatch"
+        },
+        "pass_": false,
+        "version": 1
+      }
+    },
+    "contents-unavailable": {
+      "commands": {
+        "batch": 59,
+        "fault_requested": 0,
+        "info": 1,
+        "other": 22,
+        "packed_calls": 1,
+        "packed_objects": 184,
+        "packed_output_bytes": 0
+      },
+      "elapsed_us": 508327,
+      "report": {
+        "checked": 58,
+        "issues": {},
+        "pass_": true,
+        "version": 1
+      }
+    },
+    "full": {
+      "commands": {
+        "batch": 1,
+        "fault_requested": 0,
+        "info": 1,
+        "other": 22,
+        "packed_calls": 1,
+        "packed_objects": 184,
+        "packed_output_bytes": 759363
+      },
+      "elapsed_us": 442775,
+      "report": {
+        "checked": 58,
+        "issues": {},
+        "pass_": true,
+        "version": 1
+      }
+    },
+    "limited-budget": {
+      "commands": {
+        "batch": 54,
+        "fault_requested": 0,
+        "info": 1,
+        "other": 22,
+        "packed_calls": 1,
+        "packed_objects": 23,
+        "packed_output_bytes": 66717
+      },
+      "elapsed_us": 511281,
+      "report": {
+        "checked": 58,
+        "issues": {},
+        "pass_": true,
+        "version": 1
+      }
+    },
+    "malformed-metadata": {
+      "commands": {
+        "batch": 58,
+        "fault_requested": 0,
+        "info": 1,
+        "other": 22,
+        "packed_calls": 0,
+        "packed_objects": 0,
+        "packed_output_bytes": 0
+      },
+      "elapsed_us": 433449,
+      "report": {
+        "checked": 58,
+        "issues": {},
+        "pass_": true,
+        "version": 1
+      }
+    },
+    "metadata-unavailable": {
+      "commands": {
+        "batch": 58,
+        "fault_requested": 0,
+        "info": 1,
+        "other": 22,
+        "packed_calls": 0,
+        "packed_objects": 0,
+        "packed_output_bytes": 0
+      },
+      "elapsed_us": 482423,
+      "report": {
+        "checked": 58,
+        "issues": {},
+        "pass_": true,
+        "version": 1
+      }
+    },
+    "missing-blob": {
+      "commands": {
+        "batch": 1,
+        "fault_requested": 0,
+        "info": 1,
+        "other": 22,
+        "packed_calls": 1,
+        "packed_objects": 183,
+        "packed_output_bytes": 758719
+      },
+      "elapsed_us": 190233,
+      "report": {
+        "checked": 58,
+        "issues": {
+          "offline-http-validator-replay": "frozen-check-failed"
+        },
+        "pass_": false,
+        "version": 1
+      }
+    },
+    "oversize-blob": {
+      "commands": {
+        "batch": 1,
+        "fault_requested": 0,
+        "info": 1,
+        "other": 22,
+        "packed_calls": 1,
+        "packed_objects": 183,
+        "packed_output_bytes": 758719
+      },
+      "elapsed_us": 184276,
+      "report": {
+        "checked": 58,
+        "issues": {
+          "offline-http-validator-replay": "frozen-check-failed"
+        },
+        "pass_": false,
+        "version": 1
+      }
+    },
+    "quick": {
+      "commands": {
+        "batch": 0,
+        "fault_requested": 0,
+        "info": 0,
+        "other": 0,
+        "packed_calls": 0,
+        "packed_objects": 0,
+        "packed_output_bytes": 0
+      },
+      "elapsed_us": 5249,
+      "report": {
+        "checked": 58,
+        "issues": {},
+        "pass_": true,
+        "version": 1
+      }
+    },
+    "small": {
+      "commands": {
+        "batch": 1,
+        "fault_requested": 0,
+        "info": 0,
+        "other": 6,
+        "packed_calls": 0,
+        "packed_objects": 0,
+        "packed_output_bytes": 0
+      },
+      "elapsed_us": 55882,
+      "report": {
+        "checked": 1,
+        "issues": {},
+        "pass_": true,
+        "version": 1
+      }
+    }
+  },
+  "suite": "audit-shared-pinned-blobs",
+  "version": 1
+}
