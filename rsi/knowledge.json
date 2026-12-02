@@ -24,6 +24,18 @@
         "architecture"
       ]
     },
+    "architecture-regret-dependence": {
+      "conditions": "Omission outputs test sensitivity. Keep credible scenarios, original hard constraints and fixed workload assumptions in the main result. Removing a reference option shows the choice among the remaining viable candidates. The cases are synthetic.",
+      "evidence": "rsi/evidence/scenario-regret-dependence.json",
+      "lesson": "Removing a peak-cost reference restored the original hybrid winner. Omitting one modeled scenario changed the scoring winner among the same feasible shortlist. A candidate dominated by only one removed option can become feasible for comparison on the new frontier.",
+      "status": "validated",
+      "tags": [
+        "architecture",
+        "cost-model",
+        "workload",
+        "experiments"
+      ]
+    },
     "batch-completed-reservation-settlements": {
       "conditions": "Use small groups of already-completed work with known actual usage. Keep receipts private and bound delay before recording an overrun. After an uncertain commit, retry with the same receipts and actual values.",
       "evidence": "rsi/evidence/batch-budget-settlement.json",

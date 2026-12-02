@@ -643,6 +643,24 @@
       "status": "accepted",
       "suite": "javascript-iteration"
     },
+    "javascript-timer-callback-scope": {
+      "estimate": {
+        "confidence": ".9",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".95",
+        "impact_usd": 68,
+        "implementation_usd": 9,
+        "information_usd": 15,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 28,
+        "tokens": 3800
+      },
+      "hypothesis": "Locate recurring network calls only inside a bounded inline timer callback. Separate repeated callback work from one-time arguments or following statements, preserve normal scan output, and independently count operations with synthetic stub timers.",
+      "status": "queued",
+      "suite": null
+    },
     "javascript-unbraced-loop-work": {
       "baseline_commit": "40d45bdcd853aa9783b16d8ab8bdc16178f23142",
       "estimate": {
@@ -1028,6 +1046,7 @@
       "suite": "guided-memory"
     },
     "scenario-regret-dependence": {
+      "baseline_commit": "da75af6a6e032885fbb4b54678ab636e2e63d520",
       "estimate": {
         "confidence": ".87",
         "effort_usd": 1,
@@ -1041,9 +1060,13 @@
         "seconds": 28,
         "tokens": 3800
       },
+      "evidence": "rsi/evidence/scenario-regret-dependence.json",
+      "evidence_sha256": "4065e01439d1f6a75103fbea24b50f90971e407cd66431dc7afa40462e92325e",
+      "experiment_elapsed_ms": "19",
       "hypothesis": "Measure which individual workload scenarios or reference alternatives change a worst-regret choice. Keep all original quality constraints and make influence visible without changing the official recommendation or suggesting that a scenario should be omitted.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "bd53c79177cbee1985e625e52107af34cb6610b4",
+      "status": "accepted",
+      "suite": "scenario-regret-dependence"
     },
     "scenario-regret-frontier": {
       "baseline_commit": "2fa603074cfbef438c3147fec379befc364d05df",
