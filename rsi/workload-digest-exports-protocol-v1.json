@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "suites": {
+    "replay-fingerprint-export-continuity": {
+      "scenarios": [
+        "reconcile/matched", "reconcile/different", "reconcile/null", "reconcile/invalid",
+        "reconcile/absent", "reconcile/summary",
+        "postgres/matched", "postgres/different", "postgres/null", "postgres/invalid",
+        "postgres/absent", "postgres/summary"
+      ],
+      "expected": {
+        "matched": ["match", "matched", 0, "pass"],
+        "different": ["different", "different", 1, "unmatched-workload-digest"],
+        "null": ["null", "unknown", 1, "unknown-workload-digest"]
+      }
+    }
+  }
+}
