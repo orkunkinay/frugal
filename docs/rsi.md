@@ -256,6 +256,10 @@ Given a modeled extra-latency limit, Frugal now selects the shortest wait that a
 
 Worker-local replay attributed four starts to a burst that needed one start in a single sharing scope. Another trace with uneven durations needed two starts locally versus four under one scope, with up to 90 ms of extra wait. The modeled 10 ms limit selected standalone for worker-local sharing in that second trace. Twelve controls and forty seeded workloads matched independent replays. [Worker evidence](../rsi/evidence/instance-local-coalescing.json)
 
+### Rejected transfer of calibration waits
+
+A wait chosen on one trace exceeded the additional latency allowance on three of eight holdouts. When followers became faster, it still saved eleven calls and added 37 ms against a 5 ms allowance. A fixed wait equal to the allowance met the latency cap on all eight modeled holdouts, though it lost savings on stable traffic. Two other holdouts also used fewer calls with the fixed wait than with the calibration choice. Timing and work locality both matter when testing a policy on traffic it has yet to see. [Held-out evidence](../rsi/evidence/transferable-coalescing-wait.json)
+
 ## Target the changed entries and verify freshness
 
 A 90-request local replay at a 30-object cache size needed 32 origin reads and 1,235 bytes after targeted invalidation, compared with 90 reads and 3,483 bytes after full clears. Every response stayed fresh in both cases. The full-catalogue and all-cold workloads saved zero reads. Invalidating the wrong items produced the same origin totals as the correct targets and served three stale responses. Check returned content as well as resource use. [Evidence](../rsi/evidence/cache-invalidation.json)
@@ -472,6 +476,7 @@ python3 benchmarks/rsi_js_unused_closure.py --anchor 042ca16 --baseline 6f21294
 python3 benchmarks/rsi_paired_baseline.py --anchor 6920910 --baseline 60a8781
 python3 benchmarks/rsi_coalescing_selection.py --anchor 1ab1599 --baseline 7dbc88c
 python3 benchmarks/rsi_coalescing_workers.py --anchor 6368c8b --baseline de5bb07
+python3 benchmarks/rsi_coalescing_transfer.py --anchor 2067236 --baseline 809bb38
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
