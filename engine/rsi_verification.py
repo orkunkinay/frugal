@@ -13,6 +13,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "javascript-timer-callback-scope": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "scenario-regret-dependence": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                    "benchmarks/rsi_scenario_regret.py"),
     "scenario-regret-frontier": ("benchmarks/frozen.py", "engine/git_evidence.py"),
@@ -47,6 +48,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "javascript-timer-callback-scope": ("rsi/js-timer-scope-protocol-v1.json", "benchmarks/rsi_js_timer_scope.py"),
     "scenario-regret-dependence": ("rsi/regret-dependence-protocol-v1.json", "benchmarks/rsi_regret_dependence.py"),
     "scenario-regret-frontier": ("rsi/scenario-regret-protocol-v1.json", "benchmarks/rsi_scenario_regret.py"),
     "transferable-cache-scope-allocation": ("rsi/cache-allocation-transfer-protocol-v1.json",
@@ -589,6 +591,17 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                          and (row["error"] == contract["errors"][key] if key in contract["errors"] else
                               row["correct"] is True and row["target"] == contract["targets"].get(key))
                          for key, row in rows.items())
+        elif suite == "javascript-timer-callback-scope":
+            fixed = 0
+            passed = True
+            for key, row in rows.items():
+                control = reference[key]
+                repeated = number(row["calls"][1]) > number(row["calls"][0])
+                passed &= (all(row[field] == control[field] for field in ("calls", "other", "reference"))
+                           and row["lines"] == contract["expected_lines"][key] and row["truncated"] is (key == "limit")
+                           and repeated is (bool(row["lines"]) or key in contract["limitations"]))
+                fixed += int(not repeated and len(row["lines"]) < len(control["lines"]))
+            passed &= fixed >= contract["minimum_fixed_followups"]
         elif suite == "cache-retention-cost-inversion":
             matched = [rows[key] for key in contract["comparable_with_savings"]]
             passed = (rows == reference and all(row["correct"] is True for row in rows.values())

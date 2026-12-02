@@ -83,6 +83,7 @@ LEX = re.compile(r"""//[^\n]*|/\*[\s\S]*?\*/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'
 NETWORK = r"\b(?:fetch|axios\.(?:get|post)|\w+\.query)\s*\("
 QUERY = r"\b\w+\.(?:query|findMany|findUnique|select|execute|rpc)\s*\("
 JS_ITERATION = re.compile(r"(?P<loop>\bfor\b\s*(?:await\b\s*)?)\(|\.(?:map|forEach)\s*\(")
+JS_TIMER = re.compile(r"(?<![\w$])setInterval\s*\(")
 JS_INLINE_CALLBACK = re.compile(
     r"\s*(?:async\b\s*)?(?:(?P<function>function(?:\s+[\w$]+)?\s*)?(?P<params>\()|[A-Za-z_$][\w$]*\s*=>)"
 )
@@ -93,8 +94,9 @@ JS_SPACE = re.compile(r"\s*")
 JS_BORDER = re.compile(r"[()\[\]{},;]")
 JS_OPENER = {"(": ")", "[": "]", "{": "}"}
 JS_LOOP_CALL = re.compile(NETWORK + "|" + QUERY)
+JS_NETWORK_CALL = re.compile(NETWORK)
+JS_DEFAULT_NETWORK = re.compile(r"\s*[A-Za-z_$][\w$]*\s*=\s*" + NETWORK)
 JS_PATTERNS = {
-    "network-timer": re.compile(r"\bsetInterval\s*\([^;]{0,340}?" + NETWORK),
     "wildcard-select": re.compile(r"\.select\s*\(\s*['\"]\*['\"]"),
     "dynamic-page": re.compile(r"\bawait\s+(?:props\.)?searchParams\b|\bdynamic\s*=\s*['\"]force-dynamic['\"]"),
     "cache-bypass": re.compile(r"\bfetch\s*\([^;]{0,260}?\bcache\s*:\s*['\"]no-store['\"]"),
@@ -292,6 +294,37 @@ def js_unused_arrows(code, source, start, end):
             yield binding.start(), stop
 
 
+def js_callback_body(code, start, limit):
+    callback = JS_INLINE_CALLBACK.match(code, start, limit)
+    if callback is None:
+        return None, None
+    start = callback.end()
+    parameters = None
+    if callback["params"] is not None:
+        end = js_boundary(code, start, limit, ")")
+        if end is None or end == limit:
+            return None, None
+        parameters = (start, end)
+        start = JS_SPACE.match(code, end + 1, limit).end()
+        if callback["function"] is None:
+            if not code.startswith("=>", start, limit):
+                return None, None
+            start += 2
+    return JS_SPACE.match(code, start, limit).end(), parameters
+
+
+def js_scoped_call(code, source, start, end, pattern, complete_block):
+    call = pattern.search(code, start, end)
+    if call is None or not complete_block:
+        return call is not None
+    for left, right in js_unused_arrows(code, source, start, end):
+        if call is None or call.start() < left:
+            break
+        if call.start() < right:
+            call = pattern.search(code, right, end)
+    return call is not None
+
+
 def js_loop_query(code, source, marker):
     start = marker.end()
     limit = min(len(code), start + 256)
@@ -301,21 +334,9 @@ def js_loop_query(code, source, marker):
             return False
         start = JS_SPACE.match(code, end + 1, limit).end()
     else:
-        callback = JS_INLINE_CALLBACK.match(code, start, limit)
-        if callback is None:
+        start, _ = js_callback_body(code, start, limit)
+        if start is None:
             return False
-        start = callback.end()
-        if callback["params"] is not None:
-            end = js_boundary(code, start, limit, ")")
-            if end is None or end == limit:
-                return False
-            start = JS_SPACE.match(code, end + 1, limit).end()
-            if callback["function"] is None:
-                if not code.startswith("=>", start, limit):
-                    return False
-                start = JS_SPACE.match(code, start + 2, limit).end()
-        else:
-            start = JS_SPACE.match(code, start, limit).end()
     if start == limit:
         return False
     stops = ",;)"
@@ -331,15 +352,36 @@ def js_loop_query(code, source, marker):
     end = js_boundary(code, start, limit, stops)
     if end is None:
         return False
-    call = JS_LOOP_CALL.search(code, start, end)
-    if call is None or stops != "}" or end == limit:
-        return call is not None
-    for left, right in js_unused_arrows(code, source, start, end):
-        if call is None or call.start() < left:
-            break
-        if call.start() < right:
-            call = JS_LOOP_CALL.search(code, right, end)
-    return call is not None
+    return js_scoped_call(code, source, start, end, JS_LOOP_CALL, stops == "}" and end != limit)
+
+
+def js_timer_network(code, source, marker):
+    args = marker.end()
+    header_limit = min(len(code), args + 256)
+    start, parameters = js_callback_body(code, args, header_limit)
+    if start is None or start == header_limit:
+        return False
+    limit = min(len(code), start + 1024)
+    block = code[start] == "{"
+    start += block
+    end = js_boundary(code, start, limit, "}" if block else ",;)")
+    if end is None or end == limit:
+        return False
+    delimiter = JS_SPACE.match(code, end + 1, limit).end() if block else end
+    if delimiter == limit or code[delimiter] not in ",)":
+        return False  # A callback invoked or transformed during setup is outside this signal.
+    if js_scoped_call(code, source, start, end, JS_NETWORK_CALL, block):
+        return True
+    if parameters is None or JS_DEFAULT_NETWORK.match(code, *parameters) is None:
+        return False
+    # The first parameter uses its default only when no argument is forwarded here.
+    if code[delimiter] == ")":
+        return True
+    delay = js_boundary(code, delimiter + 1, limit, ",)")
+    if delay is None or delay == limit:
+        return False
+    after_delay = delay if code[delay] == ")" else JS_SPACE.match(code, delay + 1, limit).end()
+    return after_delay < limit and code[after_delay] == ")"
 
 
 PYTHON_COMPREHENSIONS = (ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)
@@ -599,6 +641,11 @@ def scan(root, base=None, *, focus=False, brief=None):
                 truncated = True
             observations.extend(("loop-query", bisect_right(starts, marker.start()))
                                 for marker in iterations[:MAX_SIGNALS_PER_FILE] if js_loop_query(code, source, marker))
+            timers = list(islice(JS_TIMER.finditer(code), MAX_SIGNALS_PER_FILE + 1))
+            if len(timers) > MAX_SIGNALS_PER_FILE:
+                truncated = True
+            observations.extend(("network-timer", bisect_right(starts, marker.start()))
+                                for marker in timers[:MAX_SIGNALS_PER_FILE] if js_timer_network(code, source, marker))
             for rule, pattern in JS_PATTERNS.items():
                 if rule == "dynamic-page" and not PAGE.search(name):
                     continue
