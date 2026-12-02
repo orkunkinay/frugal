@@ -120,7 +120,7 @@ def _plan(state, seconds, tokens, limit):
                 basis="planning estimates", stop=not choices)
 
 
-def select_experiments(ranked, seconds, tokens, limit, short_queue):
+def greedy_group(ranked, seconds, tokens, limit):
     selected = []
     time_left, context_left = seconds, tokens
     for item in ranked:
@@ -131,7 +131,33 @@ def select_experiments(ranked, seconds, tokens, limit, short_queue):
             selected.append(item)
             time_left -= duration
             context_left -= context
-    if not short_queue or len(selected) == len(ranked):
+    return selected
+
+
+def select_large_queue(ranked, seconds, tokens, limit, incumbent):
+    from fractions import Fraction
+
+    if limit == 1:
+        return [max(ranked, key=lambda item: item[2])]
+    by_value = sorted(ranked, key=lambda item: item[2], reverse=True)
+    plans = [incumbent, greedy_group(by_value, seconds, tokens, limit)]
+    if tokens:
+        def value_per_pressure(item):
+            _, _, value, duration, context = item
+            # Multiply by the opposite budget to compare each resource's share.
+            pressure = max(duration * tokens, context * seconds)
+            return Fraction(value) / Fraction(pressure)
+
+        by_pressure = sorted(ranked, key=value_per_pressure, reverse=True)
+        plans.append(greedy_group(by_pressure, seconds, tokens, limit))
+    return max(plans, key=lambda plan: sum(item[2] for item in plan))
+
+
+def select_experiments(ranked, seconds, tokens, limit, short_queue):
+    selected = greedy_group(ranked, seconds, tokens, limit)
+    if not short_queue:
+        return select_large_queue(ranked, seconds, tokens, limit, selected)
+    if len(selected) == len(ranked):
         return selected
 
     best = sum(item[2] for item in selected)

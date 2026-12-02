@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "bounded-multi-order-scheduling": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                       "benchmarks/rsi_scheduler.py"),
     "ignore-infeasible-scheduling-options": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                             "benchmarks/rsi_scheduler.py"),
     "incomplete-candidate-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py"),
@@ -40,6 +42,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "bounded-multi-order-scheduling": ("rsi/multi-order-scheduler-protocol-v1.json",
+                                       "benchmarks/rsi_multi_order_scheduler.py"),
     "ignore-infeasible-scheduling-options": ("rsi/feasible-scheduler-protocol-v1.json",
                                             "benchmarks/rsi_feasible_scheduler.py"),
     "incomplete-candidate-evidence": ("rsi/evidence-completeness-protocol-v1.json",
@@ -580,6 +584,15 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                       and all(rows[key] == reference[key] for key in contract["unchanged"])
                       and rows["large"]["groups"] == 0
                       and number(rows["time-trap"]["value"]) > number(reference["time-trap"]["value"]))
+        elif suite == "bounded-multi-order-scheduling":
+            passed = (all(len(rows[key]) == len(reference[key]) and all(
+                new["valid"] is True and new["best"] == old["best"] and number(new["value"]) >= number(old["value"])
+                and (new["combinations"] == 0 if key != "small" else all(
+                    new[field] == old[field] for field in ("value", "ids", "combinations")))
+                for new, old in zip(rows[key], reference[key])) for key in rows)
+                and all(rows[key][0]["value"] == value for key, value in contract["expected"].items())
+                and len(rows["holdout"]) == 40 and sum(number(new["value"]) > number(old["value"])
+                    for new, old in zip(rows["holdout"], reference["holdout"])) >= contract["gain_cases"])
         elif suite == "shared-static-route-traces":
             passed = all([row["source_reads"], row["edge_walks"]] == contract["effort"][key]
                          and (row["error"] == contract["invalid"][key] if key in contract["invalid"] else
