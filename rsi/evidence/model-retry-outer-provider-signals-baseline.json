@@ -1,0 +1,156 @@
+{
+  "candidate_base": "6b151ecee580a41bcd0b099cc5ae26c1b44a6ab4",
+  "candidate_dirty": false,
+  "elapsed_ms": 4160,
+  "passed": null,
+  "protocol_anchor": "6b151ecee580a41bcd0b099cc5ae26c1b44a6ab4",
+  "protocol_digest": "c7f77dc561c6eda48e43314c21aa4bf8598df5787e07ab0bf99a85d34a302a5a",
+  "rows": {
+    "connection": {
+      "guarded": null,
+      "single": [
+        5,
+        7500,
+        "resp_fixture"
+      ],
+      "stacked": [
+        5,
+        2000,
+        "resp_fixture"
+      ]
+    },
+    "dated-delay": {
+      "guarded": null,
+      "single": [
+        4,
+        4000,
+        "resp_fixture"
+      ],
+      "stacked": [
+        4,
+        1500,
+        "resp_fixture"
+      ]
+    },
+    "inner-deadline": {
+      "guarded": null,
+      "single": [
+        2,
+        10000,
+        "resp_fixture"
+      ],
+      "stacked": [
+        2,
+        10000,
+        "resp_fixture"
+      ]
+    },
+    "invalid-delay": {
+      "guarded": null,
+      "single": [
+        4,
+        3500,
+        "resp_fixture"
+      ],
+      "stacked": [
+        4,
+        1500,
+        "resp_fixture"
+      ]
+    },
+    "long-delay": {
+      "guarded": null,
+      "single": [
+        1,
+        0,
+        "http-500"
+      ],
+      "stacked": [
+        3,
+        0,
+        "http-500"
+      ]
+    },
+    "past-deadline": {
+      "guarded": null,
+      "single": [
+        4,
+        5500,
+        "resp_fixture"
+      ],
+      "stacked": [
+        4,
+        1500,
+        "resp_fixture"
+      ]
+    },
+    "provider-stop": {
+      "guarded": null,
+      "single": [
+        1,
+        0,
+        "http-500"
+      ],
+      "stacked": [
+        3,
+        0,
+        "http-500"
+      ]
+    },
+    "recovery": {
+      "guarded": null,
+      "single": [
+        6,
+        15500,
+        "resp_fixture"
+      ],
+      "stacked": [
+        6,
+        3000,
+        "resp_fixture"
+      ]
+    },
+    "regular": {
+      "guarded": null,
+      "single": [
+        3,
+        1500,
+        "resp_fixture"
+      ],
+      "stacked": [
+        3,
+        1500,
+        "resp_fixture"
+      ]
+    },
+    "short-delay": {
+      "guarded": null,
+      "single": [
+        4,
+        3500,
+        "resp_fixture"
+      ],
+      "stacked": [
+        4,
+        1500,
+        "resp_fixture"
+      ]
+    },
+    "sustained": {
+      "guarded": null,
+      "single": [
+        9,
+        39500,
+        "http-500"
+      ],
+      "stacked": [
+        9,
+        4500,
+        "http-500"
+      ]
+    }
+  },
+  "suite": "model-retry-outer-provider-signals",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
