@@ -270,6 +270,8 @@ With the same total cache capacity, two independent scopes needed two origin rea
 
 An unequal split calibrated to stable traffic reduced the synthetic bill from $13 to $3. When reuse moved to the other scope, it raised the bill from $3 to $13. Under higher storage prices the same split cost $56.50 versus $49 for equal capacity. Six replay controls took 1 ms locally. Frugal recorded the transfer rule as rejected and left production configuration untouched. [Allocation holdout evidence](../rsi/evidence/transferable-cache-scope-allocation.json)
 
+The paired frontier now optionally compares each feasible design with the best value it could achieve in each scenario. In a two-scenario fixture the balanced design had a worst cost gap of $5, versus $15 for direct serving and $10 for the cache-heavy design. Adding a low-cost peak reference switched the winner. Fourteen controls included fifty independent rational-arithmetic comparisons, and the local suite took 6 ms. [Frontier evidence](../rsi/evidence/scenario-regret-frontier.json) · [Planning under uncertainty](https://arxiv.org/abs/2203.01420)
+
 ## Measure overlapping work and its latency cost
 
 Sharing a twelve-request burst reduced modeled origin starts from twelve to one. The disjoint trace avoided none. Sharing a slow first response saved two origin starts, but two users waited longer and the largest delay was 185 ms. The seven valid cases and 120 seeded cases matched the independent scheduler. A 20,000-request local input took 14 ms. Use this to compare only work the application has verified can share a result. [Overlap evidence](../rsi/evidence/coalescing-overlap-replay.json)
@@ -531,6 +533,7 @@ python3 benchmarks/rsi_feasible_scheduler.py --anchor dcadd23 --baseline c3d0ec1
 python3 benchmarks/rsi_multi_order_scheduler.py --anchor 45f4eec --baseline 2e321ab
 python3 benchmarks/rsi_partitioned_cache.py --anchor 2585b12 --baseline 6ef8c73
 python3 benchmarks/rsi_cache_allocation_transfer.py --anchor 3826886 --baseline fe703fe
+python3 benchmarks/rsi_scenario_regret.py --anchor 8eb3229 --baseline 2fa6030
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
