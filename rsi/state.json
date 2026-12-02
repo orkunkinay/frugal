@@ -253,6 +253,24 @@
       "status": "accepted",
       "suite": "bounded-sqlite-hints"
     },
+    "byte-capacity-cache-replay": {
+      "estimate": {
+        "confidence": ".86",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".91",
+        "impact_usd": 68,
+        "implementation_usd": 10,
+        "information_usd": 14,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 27,
+        "tokens": 3750
+      },
+      "hypothesis": "Replay an LRU cache limited by stored bytes rather than object count. Hold the request trace fixed, model storage footprint separately from origin transfer, and test range limits, oversize bypass, expiry and unequal object sizes.",
+      "status": "queued",
+      "suite": null
+    },
     "cache-capacity-replay": {
       "baseline_commit": "72e15c3579dfb17a0ef6c5b0208d04fa8c157e9d",
       "estimate": {
@@ -708,6 +726,7 @@
       "suite": "measured-output-match"
     },
     "measured-workload-partition-gate": {
+      "baseline_commit": "4646bb727ddd987e6322b3b3062a342288bea036",
       "estimate": {
         "confidence": ".88",
         "effort_usd": 1,
@@ -721,9 +740,13 @@
         "seconds": 26,
         "tokens": 3400
       },
+      "evidence": "rsi/evidence/measured-workload-partition-gate.json",
+      "evidence_sha256": "da572ab3de8a0bb55e1c90bf9d0628c38131956e175f7038023128c5269e4798",
+      "experiment_elapsed_ms": "2",
       "hypothesis": "Require a measured regression to preserve a complete, reconciled workload partition before treating cost movement as an improvement. Preserve absolute caps and reject mismatched class counts, even at the same total traffic.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "a18536f3702d2356b3e9c640177aec89da433838",
+      "status": "accepted",
+      "suite": "measured-workload-partition-gate"
     },
     "meter-coupling": {
       "baseline_commit": "4a87e94976874de54f4fbfaa398b90815e884bae",

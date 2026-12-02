@@ -1,0 +1,310 @@
+{
+  "baseline_commit": "4646bb727ddd987e6322b3b3062a342288bea036",
+  "candidate_base": "e5a4a8e77f24fd78513bf0494d472978e43e3e09",
+  "candidate_dirty": false,
+  "elapsed_ms": 2,
+  "passed": true,
+  "protocol_anchor": "a18536f3702d2356b3e9c640177aec89da433838",
+  "protocol_digest": "ef929e6b874ae8826a022c83f1ca5ae7721daf1b5c87739a2268ff422d759818",
+  "rows": {
+    "approved": {
+      "cap": {
+        "approval": null,
+        "baseline": null,
+        "id": "cap",
+        "limit": "150",
+        "metric": "transfer",
+        "observed": "130",
+        "result": "130",
+        "status": "pass"
+      },
+      "digest": "f0c432389a2b607647d0383f9ba6dd23e683e4163a29d5cd8d61e049b2262f5d",
+      "error": null,
+      "observed": [
+        "exception",
+        "matched",
+        true
+      ]
+    },
+    "different-total": {
+      "cap": {
+        "approval": null,
+        "baseline": null,
+        "id": "cap",
+        "limit": "150",
+        "metric": "transfer",
+        "observed": "80",
+        "result": "80",
+        "status": "pass"
+      },
+      "digest": "96ddbd4102217fdca71298b2bed982b8c0f86b7140ebf7c5d9a7e40ecbde6124",
+      "error": null,
+      "observed": [
+        "unmatched-workload-partition",
+        "different",
+        false
+      ]
+    },
+    "duplicate-names": {
+      "cap": null,
+      "digest": null,
+      "error": "partition matching requires a total and 1\u201315 distinct workload classes",
+      "observed": null
+    },
+    "fractional": {
+      "cap": {
+        "approval": null,
+        "baseline": null,
+        "id": "cap",
+        "limit": "150",
+        "metric": "transfer",
+        "observed": "80",
+        "result": "80",
+        "status": "pass"
+      },
+      "digest": "0bce7c153cc4f720699b7c459f771a7aac09ee1d4f04d48eceadc884f45488fc",
+      "error": null,
+      "observed": [
+        "invalid-workload-partition",
+        "inconsistent",
+        false
+      ]
+    },
+    "matched": {
+      "cap": {
+        "approval": null,
+        "baseline": null,
+        "id": "cap",
+        "limit": "150",
+        "metric": "transfer",
+        "observed": "80",
+        "result": "80",
+        "status": "pass"
+      },
+      "digest": "bfac82e4edeff08b0efbf3c7b3f72bd4eb73add81a9756d311424a0272f16474",
+      "error": null,
+      "observed": [
+        "pass",
+        "matched",
+        true
+      ]
+    },
+    "missing-baseline": {
+      "cap": {
+        "approval": null,
+        "baseline": null,
+        "id": "cap",
+        "limit": "150",
+        "metric": "transfer",
+        "observed": "80",
+        "result": "80",
+        "status": "pass"
+      },
+      "digest": "934b29fbefa8b3e616edfc2759bf863d27baf9e35604c6707f83385caaabfd79",
+      "error": null,
+      "observed": [
+        "unknown-workload-partition",
+        "unknown",
+        false
+      ]
+    },
+    "missing-class": {
+      "cap": {
+        "approval": null,
+        "baseline": null,
+        "id": "cap",
+        "limit": "150",
+        "metric": "transfer",
+        "observed": "80",
+        "result": "80",
+        "status": "pass"
+      },
+      "digest": "c40a926e5c394c8cb8e7a60bb548c278ab82738f2adf2f303c96ba7d12ae4299",
+      "error": null,
+      "observed": [
+        "unknown-workload-partition",
+        "unknown",
+        false
+      ]
+    },
+    "ordinary": {
+      "cap": {
+        "approval": null,
+        "baseline": null,
+        "id": "cap",
+        "limit": "150",
+        "metric": "transfer",
+        "observed": "80",
+        "result": "80",
+        "status": "pass"
+      },
+      "digest": "038085cb310ccd7f8fb14a75a4280d446c7cc901b205cd838c46162f6a50cf19",
+      "error": null,
+      "observed": [
+        "pass",
+        null,
+        true
+      ]
+    },
+    "overlap": {
+      "cap": {
+        "approval": null,
+        "baseline": null,
+        "id": "cap",
+        "limit": "150",
+        "metric": "transfer",
+        "observed": "80",
+        "result": "80",
+        "status": "pass"
+      },
+      "digest": "745bbae2b3f693b59598b15225c42a16480d19d76f434370530cdebdcd960b5d",
+      "error": null,
+      "observed": [
+        "invalid-workload-partition",
+        "inconsistent",
+        false
+      ]
+    },
+    "partial-sum": {
+      "cap": {
+        "approval": null,
+        "baseline": null,
+        "id": "cap",
+        "limit": "150",
+        "metric": "transfer",
+        "observed": "80",
+        "result": "80",
+        "status": "pass"
+      },
+      "digest": "5810946019947e2c901354e7162eed31da9757a01294370240f774e5ce0dd5dc",
+      "error": null,
+      "observed": [
+        "invalid-workload-partition",
+        "inconsistent",
+        false
+      ]
+    },
+    "projected": {
+      "cap": null,
+      "digest": null,
+      "error": "partition matching requires measured regression checks",
+      "observed": null
+    },
+    "shifted": {
+      "cap": {
+        "approval": null,
+        "baseline": null,
+        "id": "cap",
+        "limit": "150",
+        "metric": "transfer",
+        "observed": "80",
+        "result": "80",
+        "status": "pass"
+      },
+      "digest": "b6ad023c66b49f5d7d786c69d750aa454969102578acc38424f715d8a706033c",
+      "error": null,
+      "observed": [
+        "unmatched-workload-partition",
+        "different",
+        false
+      ]
+    },
+    "unapproved-mix": {
+      "cap": {
+        "approval": null,
+        "baseline": null,
+        "id": "cap",
+        "limit": "150",
+        "metric": "transfer",
+        "observed": "130",
+        "result": "130",
+        "status": "pass"
+      },
+      "digest": "9db5b1db16cc863f3dd327140380c540feda1872d45a5005c497194065492bbc",
+      "error": null,
+      "observed": [
+        "unmatched-workload-partition",
+        "different",
+        false
+      ]
+    },
+    "window": {
+      "cap": {
+        "approval": null,
+        "baseline": null,
+        "id": "cap",
+        "limit": "150",
+        "metric": "transfer",
+        "observed": "80",
+        "result": "80",
+        "status": "pass"
+      },
+      "digest": "c59e0c374ab1346b377d3eafd05945e577418fbdae21a8d2403cd04ce747be77",
+      "error": null,
+      "observed": [
+        "unknown-window",
+        "matched",
+        false
+      ]
+    },
+    "wrong-unit": {
+      "cap": {
+        "approval": null,
+        "baseline": null,
+        "id": "cap",
+        "limit": "150",
+        "metric": "transfer",
+        "observed": "80",
+        "result": "80",
+        "status": "pass"
+      },
+      "digest": "c40a926e5c394c8cb8e7a60bb548c278ab82738f2adf2f303c96ba7d12ae4299",
+      "error": null,
+      "observed": [
+        "unknown-workload-partition",
+        "unknown",
+        false
+      ]
+    },
+    "zero": {
+      "cap": {
+        "approval": null,
+        "baseline": null,
+        "id": "cap",
+        "limit": "150",
+        "metric": "transfer",
+        "observed": "80",
+        "result": "80",
+        "status": "pass"
+      },
+      "digest": "b1e2bddba2ec83b66d1b7884e4c1e41d65cd422752edf7c6385d9c4fc8c18560",
+      "error": null,
+      "observed": [
+        "pass",
+        "matched",
+        true
+      ]
+    },
+    "zero-per": {
+      "cap": {
+        "approval": null,
+        "baseline": null,
+        "id": "cap",
+        "limit": "150",
+        "metric": "transfer",
+        "observed": "80",
+        "result": "80",
+        "status": "pass"
+      },
+      "digest": "e0414e203de2d2b6f11dc725c5a63fed087db20d67eb278a16385280f7032261",
+      "error": null,
+      "observed": [
+        "unknown",
+        "matched",
+        false
+      ]
+    }
+  },
+  "suite": "measured-workload-partition-gate",
+  "version": 1
+}

@@ -740,9 +740,9 @@
       ]
     },
     "workload-counter-matching": {
-      "conditions": "Pick counters that represent the same demand, such as sessions or successful operations. Match is exact and checks only declared counters, so use matched test seeds, traffic mix, window, and cache state too.",
-      "evidence": "rsi/evidence/policy-demand-match.json",
-      "lesson": "An optional workload match guard blocked a misleading pass under halved traffic and distinguished missing counters, incompatible units, actual zero, and unknown cost. Legacy and absolute checks remained intact.",
+      "conditions": "Pick counters that represent the same demand, such as sessions or successful operations. Match is exact and checks only declared counters, so use matched test seeds, traffic mix, window, and cache state too. When request mix matters, require an independently counted total and a disjoint partition of raw demand classes.",
+      "evidence": "rsi/evidence/measured-workload-partition-gate.json",
+      "lesson": "An optional workload match guard blocked a misleading pass under halved traffic and distinguished missing counters, incompatible units, actual zero, and unknown cost. Legacy and absolute checks remained intact. Equal total traffic previously admitted an apparent savings after filtered requests fell from 30 to 10. Reconciled class matching rejected it.",
       "status": "validated",
       "tags": [
         "policy",
