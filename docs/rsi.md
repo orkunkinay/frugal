@@ -532,6 +532,10 @@ Summing a parent and child helper's inclusive times counted overlapping work. Th
 
 An executed plan can now carry per-helper self time into measured policies. Inclusive time stays in the observability summary. Fourteen controls covered nested live timings, actual zero, unknown observations, contradictory timing, and distinct namespaces for time and counts. The suite took 1.63 seconds locally. [Timing meter evidence](../rsi/evidence/postgres-self-time-meter-evidence.json)
 
+## Price discrete monthly billing units
+
+A priced meter can now round its monthly post-allowance quantity once before marginal pricing. In the million-operation fixture, one physical operation above the allowance occupied one billing block. The quote kept the observed overage of one beside the billable quantity of one million. Fifteen named cases and 120 rational comparisons covered exact boundaries, tiers, credits and unavailable prices. Exact decimals down to 30 places and legacy quote output matched. The local suite took 6 ms. [Rounding evidence](../rsi/evidence/rounded-monthly-billable-quantities.json) · [R2 billing units](https://developers.cloudflare.com/r2/pricing/)
+
 New paired benchmarks can share a runner that reads an explicit baseline revision and verifies the checkout at both boundaries. A fixture with an extra input used four Git subprocesses instead of six. Reverting a tracked edit during measurement and advancing HEAD both made a report ineligible. The harness also ignored a modified baseline copy and rejected absent committed inputs. All ten controls passed. [Evidence](../rsi/evidence/shared-frozen-benchmark-runner.json) · [Runner](../benchmarks/frozen.py)
 
 The recorder now checks that a shared-runner baseline is an unpaired report from the exact protocol and a clean revision between the anchor and the artifact commit. Eleven previously accepted mismatches were rejected. The clean and legacy controls both retained one verifier Git call once recent history was available. [Evidence](../rsi/evidence/paired-baseline-provenance.json)
@@ -717,6 +721,7 @@ python3 benchmarks/rsi_policy_invocations.py --anchor 3fd2bd7 --baseline 37e5e0d
 python3 benchmarks/rsi_postgres_function_evidence.py --anchor b619871 --baseline 7c06187
 python3 benchmarks/rsi_postgres_inclusive_time.py --anchor b64f31d --baseline 66d586d
 python3 benchmarks/rsi_postgres_self_time.py --anchor accf9b0 --baseline 125685a
+python3 benchmarks/rsi_billing_increments.py --anchor 9f85068 --baseline 9e8beac
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
