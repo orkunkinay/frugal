@@ -146,6 +146,18 @@
         "quality"
       ]
     },
+    "cloudflare-observability-pooled-byte-cost": {
+      "conditions": "Use post-transition Paid accounts with reviewed uncompressed accepted ingestion and daily-peak queryable storage for one account cycle. Legacy Log Explorer, Free daily admission, pre-change usage and delayed Enterprise renewal require separate treatment.",
+      "evidence": "rsi/evidence/cloudflare-observability-byte-pricing.json",
+      "lesson": "Cloudflare Observability's December 2026 byte tariff returned the official $7 example. Equal event counts produced $0 and $7 in two byte-size fixtures, and storage charged $0.05 below the ingestion allowance. Included quantities apply once across shared datasets.",
+      "status": "validated",
+      "tags": [
+        "billing",
+        "cloudflare",
+        "observability",
+        "storage"
+      ]
+    },
     "compare-unknown-common-costs": {
       "conditions": "Use complete models with matched scope, workload demand and billing profiles. The missing fee or shared usage must be common. Keep bill totals unknown. Shared eligible credit can leave the preferred architecture unresolved.",
       "evidence": "rsi/evidence/conditional-shared-usage-delta.json",

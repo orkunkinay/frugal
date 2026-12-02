@@ -1,0 +1,158 @@
+{
+  "baseline_commit": "506a22436bde17cbafc16bac1b71f087ad384e6f",
+  "candidate_base": "e5383b63808d847a56b27e5237f229278e1a0405",
+  "candidate_dirty": false,
+  "elapsed_ms": 1,
+  "passed": true,
+  "protocol_anchor": "a0d0f9a30513e08ced795d11a2598a323620d95c",
+  "protocol_digest": "1f1673d14fbdb74ac603b6525ce320ade99f58541e44f16c9ca5c00d5eb65cef",
+  "rows": {
+    "before-switch": {
+      "catalog": [
+        "7",
+        "7",
+        [],
+        [
+          "logs"
+        ]
+      ],
+      "events": "15000000"
+    },
+    "both-at-allowance": {
+      "catalog": [
+        "0",
+        "0",
+        [],
+        []
+      ],
+      "events": "15000000"
+    },
+    "catalog": {
+      "others": "b4f36e2fe8538eab06766823d55aec83bb95d67a1a658d6237328a2adcbca756",
+      "profile": {
+        "currency": "USD",
+        "fixed": 0,
+        "meters": {
+          "ingestion_gb": {
+            "included": 50,
+            "tiers": [
+              {
+                "price": "0.25",
+                "up_to": null
+              }
+            ],
+            "unit": "GB"
+          },
+          "storage_gb_month": {
+            "included": 10,
+            "tiers": [
+              {
+                "price": "0.10",
+                "up_to": null
+              }
+            ],
+            "unit": "GB-month"
+          }
+        },
+        "retrieved": "2026-12-02",
+        "sources": [
+          "https://developers.cloudflare.com/observability/pricing/"
+        ],
+        "valid_days": 60
+      },
+      "revision": "2026-12-02.2"
+    },
+    "event-count-only": {
+      "catalog": [
+        null,
+        "0",
+        [
+          "logs/event_count",
+          "logs/ingestion_gb",
+          "logs/storage_gb_month"
+        ],
+        []
+      ],
+      "events": "15000000"
+    },
+    "expired": {
+      "catalog": [
+        "7",
+        "7",
+        [],
+        [
+          "logs"
+        ]
+      ],
+      "events": "15000000"
+    },
+    "fractional": {
+      "catalog": [
+        "0.035",
+        "0.035",
+        [],
+        []
+      ],
+      "events": "15000000"
+    },
+    "ingestion-only": {
+      "catalog": [
+        "6.25",
+        "6.25",
+        [],
+        []
+      ],
+      "events": "15000000"
+    },
+    "missing-ingestion": {
+      "catalog": [
+        null,
+        "0.75",
+        [
+          "logs/ingestion_gb"
+        ],
+        []
+      ],
+      "events": "15000000"
+    },
+    "pooled": {
+      "catalog": [
+        "7",
+        "7",
+        [],
+        []
+      ],
+      "events": "15000000"
+    },
+    "published": {
+      "catalog": [
+        "7",
+        "7",
+        [],
+        []
+      ],
+      "events": "15000000"
+    },
+    "same-events-small": {
+      "catalog": [
+        "0",
+        "0",
+        [],
+        []
+      ],
+      "events": "15000000"
+    },
+    "storage-only": {
+      "catalog": [
+        "0.05",
+        "0.05",
+        [],
+        []
+      ],
+      "events": "15000000"
+    }
+  },
+  "suite": "cloudflare-observability-byte-pricing",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
