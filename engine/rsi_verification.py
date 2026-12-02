@@ -13,6 +13,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "transferable-cache-scope-allocation": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "partitioned-cache-scope-replay": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "bounded-multi-order-scheduling": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                        "benchmarks/rsi_scheduler.py"),
@@ -43,6 +44,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "transferable-cache-scope-allocation": ("rsi/cache-allocation-transfer-protocol-v1.json",
+                                           "benchmarks/rsi_cache_allocation_transfer.py"),
     "partitioned-cache-scope-replay": ("rsi/partitioned-cache-protocol-v1.json", "benchmarks/rsi_partitioned_cache.py"),
     "bounded-multi-order-scheduling": ("rsi/multi-order-scheduler-protocol-v1.json",
                                        "benchmarks/rsi_multi_order_scheduler.py"),
@@ -564,6 +567,13 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                          and (row["error"] == contract["errors"][key] if key in contract["errors"] else
                               row["correct"] is True and row["target"] == contract["targets"].get(key))
                          for key, row in rows.items())
+        elif suite == "transferable-cache-scope-allocation":
+            passed = (rows == reference and all(row["correct"] is True and row["observed"] == contract["expected"][key]
+                                               for key, row in rows.items())
+                      and all(row["direction"] in {"lower", "same"}
+                              for key, row in rows.items() if key != "unpriced-storage")
+                      and any(row["direction"] == "lower" for row in rows.values())
+                      and rows["unpriced-storage"]["direction"] == "unknown")
         elif suite == "cache-retention-cost-inversion":
             matched = [rows[key] for key in contract["comparable_with_savings"]]
             passed = (rows == reference and all(row["correct"] is True for row in rows.values())
