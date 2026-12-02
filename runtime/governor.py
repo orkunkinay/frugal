@@ -199,16 +199,24 @@ class Governor:
                 return self.state(execute)
 
             active = {}
-            decisions = [self._admit_in_transaction(execute, budget_state, active, *item, retry_hint=retry_hint)
-                         for item in requests]
+            history = None
+            if len(requests) > 1:
+                keys = tuple(dict.fromkeys(item[2] for item in requests))
+                placeholders = ", ".join("?" for _ in keys)
+                existing = execute(
+                    f"SELECT key, operation, action FROM frugal_admissions WHERE key IN ({placeholders})", keys)
+                history = {key: (operation, action) for key, operation, action in existing.fetchall()}
+            decisions = [self._admit_in_transaction(execute, budget_state, active, history, *item,
+                                                    retry_hint=retry_hint) for item in requests]
             if any(decision.status == "admitted" for decision in decisions):
                 total, _, _ = budget_state()
                 execute("UPDATE frugal_cycles SET total = ? WHERE start = ?", (compact(total), self.start))
             return decisions
 
-    def _admit_in_transaction(self, execute, budget_state, active, operation, choices, key_hash, *, retry_hint):
+    def _admit_in_transaction(self, execute, budget_state, active, history, operation, choices, key_hash, *, retry_hint):
         retry_at = None
-        previous = execute("SELECT operation, action FROM frugal_admissions WHERE key = ?", (key_hash,)).fetchone()
+        previous = (history.get(key_hash) if history is not None else
+                    execute("SELECT operation, action FROM frugal_admissions WHERE key = ?", (key_hash,)).fetchone())
         if previous:
             if previous[0] != operation:
                 raise ValueError("idempotency key belongs to a different operation")
@@ -246,6 +254,9 @@ class Governor:
             receipt = secrets.token_hex(32)
             execute("INSERT INTO frugal_admissions VALUES (?, ?, ?, ?, ?, ?, NULL)",
                     (key_hash, self.start, operation, action, digest(receipt), compact(cost)))
+            if history is not None:
+                # Later requests in the same group must see this reservation.
+                history[key_hash] = (operation, action)
             if max_in_flight is not None:
                 active[slot] += 1
             for key, units in cost.items():
