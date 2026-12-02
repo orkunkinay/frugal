@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "suites": {
+    "reuse-full-footprint-cache-capacities": {
+      "scenarios": ["single", "object-range", "timed", "idle", "hard-age", "weighted", "admission-classification",
+                    "all-bypass", "no-proof", "invalid", "limit-sized"],
+      "replays": {
+        "single": 1, "object-range": 4, "timed": 1, "idle": 1, "hard-age": 1, "weighted": 3,
+        "admission-classification": 3, "all-bypass": 2, "no-proof": 3, "invalid": 0, "limit-sized": 1
+      },
+      "quality": "Share complete outputs only when a documented capacity bound rules out capacity evictions and varying physical bypass. Preserve all visible reports byte for byte, including presence and values of unknown, occupancy and freshness diagnostics. Keep result dictionaries independently mutable. Use one simulation for an entire fitting tail of capacities and preserve the original count when the bound cannot prove equivalence."
+    }
+  }
+}
