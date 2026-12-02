@@ -39,10 +39,10 @@ def inputs(name):
     current = [dict(item) for item in base]
     if name == "missing-audit":
         current[1]["audited"] = False
-    elif name in {"wider-detail", "wrong-measurement-boundary"}:
+    elif name in {"approval-head", "wider-detail", "wrong-measurement-boundary"}:
         for item in current:
             if item["selected"]:
-                item["size"] = 10500
+                item["size"] = 6500 if name == "approval-head" else 10500
     elif name == "changed-workload":
         current[3]["size"] += 1
     incoming = current if name == "changed-workload" else base
@@ -98,6 +98,8 @@ def compare(rows, baseline, contract):
                 != expected):
             return False
     return (rows["safe"]["byte_evidence"] == [19437, 5353, 5353]
+            and rows["approval-head"]["basic"]["checks"] == rows["approval-head"]["guarded"]["checks"]
+            == ["pass", "exception"]
             and rows["wrong-measurement-boundary"]["byte_evidence"][1] > 20000
             and rows["wrong-measurement-boundary"]["byte_evidence"][2] < 20000)
 
