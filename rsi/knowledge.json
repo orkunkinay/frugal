@@ -318,6 +318,18 @@
         "delay"
       ]
     },
+    "literal-gated-javascript-scans": {
+      "conditions": "Each literal gate must follow from every supported regex branch. Preserve marker counts at bounded scanning caps before using evidence absence. Use repeatable effort counts alongside alternating local timings.",
+      "evidence": "rsi/evidence/javascript-negative-source-fast-path.json",
+      "lesson": "Necessary literal prechecks cut compiled regex passes from 1,200 to 400 on the sparse full scan and kept identical reports. The dense fixture retained all passes and had mixed wall-time results.",
+      "status": "validated",
+      "tags": [
+        "analysis",
+        "overhead",
+        "experiments",
+        "javascript"
+      ]
+    },
     "matched-meter-cost": {
       "conditions": "Match demand and product quality, include all changed meters and fees, and sweep several reuse levels. The synthetic dollars are illustrative.",
       "evidence": "rsi/evidence/meter-coupling.json",

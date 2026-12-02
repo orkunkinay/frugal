@@ -643,7 +643,26 @@
       "status": "accepted",
       "suite": "javascript-iteration"
     },
+    "javascript-marker-free-files": {
+      "estimate": {
+        "confidence": ".91",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".94",
+        "impact_usd": 63,
+        "implementation_usd": 6,
+        "information_usd": 16,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 26,
+        "tokens": 3500
+      },
+      "hypothesis": "Avoid lexing and masking JavaScript files with no literal needed by any supported analysis. Preserve path-only middleware and graph signals, all source and truncation coverage, and demonstrate that any further time saving exceeds the cost of the file-level check.",
+      "status": "queued",
+      "suite": null
+    },
     "javascript-negative-source-fast-path": {
+      "baseline_commit": "aabbfa65b974c3b20b86919e1488390fd8c9f06f",
       "estimate": {
         "confidence": ".92",
         "effort_usd": 1,
@@ -657,9 +676,13 @@
         "seconds": 27,
         "tokens": 3600
       },
+      "evidence": "rsi/evidence/javascript-negative-source-fast-path.json",
+      "evidence_sha256": "1f48174b2c397a3fc93f3c7a25a26dd17528ce5c3726523183c76b38fc93b6bd",
+      "experiment_elapsed_ms": "902",
       "hypothesis": "Avoid regular-expression passes when JavaScript source lacks the literal marker required by each independent rule. Preserve complete scan and truncation results over positive and irrelevant code and measure both regex passes and total elapsed work on holdouts.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "ef171da89e60fc57198d541f466b7fdbb0c8634f",
+      "status": "accepted",
+      "suite": "javascript-negative-source-fast-path"
     },
     "javascript-timer-callback-scope": {
       "baseline_commit": "feb2fdb5d99a1d12f356df5ef3e7d5b6b94b6014",

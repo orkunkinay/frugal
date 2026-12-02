@@ -1,0 +1,114 @@
+{
+  "median_ms": {
+    "dense": {
+      "brief": {
+        "baseline": [
+          34.175,
+          33.835,
+          33.829
+        ],
+        "candidate": [
+          33.347,
+          32.249,
+          34.758
+        ]
+      },
+      "full": {
+        "baseline": [
+          48.713,
+          50.45,
+          52.798
+        ],
+        "candidate": [
+          55.382,
+          55.536,
+          57.52
+        ]
+      }
+    },
+    "idle-files": {
+      "brief": {
+        "baseline": [
+          57.722,
+          61.53,
+          57.788
+        ],
+        "candidate": [
+          10.303,
+          10.653,
+          12.205
+        ]
+      },
+      "full": {
+        "baseline": [
+          59.435,
+          56.621,
+          57.482
+        ],
+        "candidate": [
+          12.848,
+          12.291,
+          10.566
+        ]
+      }
+    },
+    "mixed": {
+      "brief": {
+        "baseline": [
+          57.031,
+          54.06,
+          56.916
+        ],
+        "candidate": [
+          12.048,
+          9.824,
+          10.583
+        ]
+      },
+      "full": {
+        "baseline": [
+          55.746,
+          56.417,
+          62.353
+        ],
+        "candidate": [
+          11.385,
+          10.372,
+          11.123
+        ]
+      }
+    },
+    "small": {
+      "brief": {
+        "baseline": [
+          0.075,
+          0.08,
+          0.076
+        ],
+        "candidate": [
+          0.084,
+          0.072,
+          0.097
+        ]
+      },
+      "full": {
+        "baseline": [
+          0.085,
+          0.085,
+          0.096
+        ],
+        "candidate": [
+          0.121,
+          0.079,
+          0.088
+        ]
+      }
+    }
+  },
+  "method": "Three alternating checkouts per revision, five sequential scans per timed case. Values are per-run medians in milliseconds.",
+  "revisions": {
+    "baseline": "aabbfa65b974c3b20b86919e1488390fd8c9f06f",
+    "candidate": "626d760804c8b83ddad8998c787ee022f89dd7c5"
+  },
+  "version": 1
+}

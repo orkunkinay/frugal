@@ -1,0 +1,111 @@
+{
+  "baseline_commit": "aabbfa65b974c3b20b86919e1488390fd8c9f06f",
+  "candidate_base": "626d760804c8b83ddad8998c787ee022f89dd7c5",
+  "candidate_dirty": false,
+  "elapsed_ms": 902,
+  "passed": true,
+  "protocol_anchor": "ef171da89e60fc57198d541f466b7fdbb0c8634f",
+  "protocol_digest": "da4be7b3ade914a63bca85a06658016e9805d8f52a94005ca999d448cfb474e1",
+  "rows": {
+    "dense": {
+      "brief": {
+        "digest": "c376c79e68ba5252553e8a6b83a84a7ba9b550f47899124ead79cea7a67103d8",
+        "median_ms": 30.683,
+        "regex_passes": 4384,
+        "truncated": true
+      },
+      "full": {
+        "digest": "6b7af195cb8fb6d1a756059ec9d534783b2294a903361f6532dfa2e1bb8d1148",
+        "median_ms": 49.861,
+        "regex_passes": 4416,
+        "truncated": true
+      }
+    },
+    "idle-files": {
+      "brief": {
+        "digest": "34221a623065f38973ca8999a961ae197823b8638c39eee477f761bb21aed640",
+        "median_ms": 9.614,
+        "regex_passes": 240,
+        "truncated": false
+      },
+      "full": {
+        "digest": "ce5173505e31eb4028035bfb766493d932161f46f8ed9a47082665779ee30807",
+        "median_ms": 10.467,
+        "regex_passes": 400,
+        "truncated": false
+      }
+    },
+    "mixed": {
+      "brief": {
+        "digest": "006dd56dcf7394a8229ac0d0fc407b566570746b7207844d76ac802ec57cf141",
+        "median_ms": 9.571,
+        "regex_passes": 286,
+        "truncated": false
+      },
+      "full": {
+        "digest": "ab074b8af4e67d63b39bf7d5d4eabecf4c1667acfe9c7a6928e8c3acaa1fc284",
+        "median_ms": 10.629,
+        "regex_passes": 449,
+        "truncated": false
+      }
+    },
+    "route-anchors": {
+      "brief": {
+        "digest": "dfc662cefa55d89199926e315b67443ac9ddc44ae9ec28410e68e47b17028719",
+        "median_ms": 0.591,
+        "regex_passes": 83,
+        "truncated": false
+      },
+      "full": {
+        "digest": "44dabe22ab1a2522139e2f3271652e3ae33bb3d41dc67c66b2c1f5777b9afda5",
+        "median_ms": 0.86,
+        "regex_passes": 92,
+        "truncated": false
+      }
+    },
+    "small": {
+      "brief": {
+        "digest": "96a3171166d6afefaacd168a095f0dd101aafdf6ac85b8fe4dbdc7ab54f4476d",
+        "median_ms": 0.074,
+        "regex_passes": 4,
+        "truncated": false
+      },
+      "full": {
+        "digest": "cb5723e3fc919f4e71b30e51a76c406030e9fd400339422b41a5c4fa0dd911cd",
+        "median_ms": 0.084,
+        "regex_passes": 6,
+        "truncated": false
+      }
+    },
+    "truncation": {
+      "brief": {
+        "digest": "7c40ca8bb20601d2c62501369e88f3849f0120dc19b91c8cb4e12c3bb8c3bee1",
+        "median_ms": 0.844,
+        "regex_passes": 784,
+        "truncated": true
+      },
+      "full": {
+        "digest": "ed5bb66ed6731f10fcbf141967358cc9314888c1b0d33ba586ce6cda0c0fcd89",
+        "median_ms": 0.905,
+        "regex_passes": 786,
+        "truncated": true
+      }
+    },
+    "types-and-spaces": {
+      "brief": {
+        "digest": "2d552b4e862b9c21a48355ed213d74b480c52be03888801de832cd9c0c5c5e11",
+        "median_ms": 0.167,
+        "regex_passes": 22,
+        "truncated": false
+      },
+      "full": {
+        "digest": "e60651db91ac5cb71fc450de29888c39ae4a36932b30298aee096bf34cc796d7",
+        "median_ms": 0.176,
+        "regex_passes": 26,
+        "truncated": false
+      }
+    }
+  },
+  "suite": "javascript-negative-source-fast-path",
+  "version": 1
+}
