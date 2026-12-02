@@ -128,6 +128,8 @@ The read-only checkpoint prototype replaced 79 write-lock acquisitions with auth
 
 The scanner now considers repeated calls in Python comprehensions and generators. It skips one-time iterable setup and loop completion blocks unless an outer loop repeats them. Across ten snippets with counted calls, the old scan found three of eight repeated locations and added two false positives. The updated scan found all eight with no false positives in this fixture. These are method-name signals. Confirm that calls reach a metered service in the application. [Evidence](../rsi/evidence/python-iteration-fanout.json)
 
+On a local asyncio workload, a fixed worker pool and a semaphore inside a full gather both completed 12,000 operations with 16 active slots. Live work tasks fell from 12,000 to 16, median peak traced Python allocations fell from 17.1 MB to 0.73 MB, and elapsed time fell from 78.0 to 21.1 ms across three measurements. An eight-job fixture had the same live task count under either approach. Ordered results, per-item failure handling and cancellation cleanup matched the tested contract. The code measures Python allocations and synthetic operations. Actual application memory and billable calls need their own evidence. [Async task evidence](../rsi/evidence/bounded-async-task-footprint.json) · [Python task behavior](https://docs.python.org/3/library/asyncio-task.html#running-tasks-concurrently)
+
 ## Retrieving failed experiments
 
 Filtering lessons by outcome surfaced both failed forecasts and the rejected SQLite probe within the existing result caps. A deployment query with no failure returned an empty list, and the default output stayed byte-for-byte identical. [Evidence](../rsi/evidence/memory-outcomes.json)
@@ -646,6 +648,7 @@ python3 benchmarks/rsi_grouped_admission_writes.py --anchor f04db02 --baseline b
 python3 benchmarks/rsi_ledger_lifecycle.py --anchor 2f5403e --baseline 6687a82
 python3 benchmarks/rsi_deadline_batches.py --anchor c5351b7 --baseline b34a1a8
 python3 benchmarks/rsi_batch_wait_cap.py --anchor 00b5c5a --baseline b071414
+python3 benchmarks/rsi_bounded_async_tasks.py --anchor 712d499 --baseline d1d83de
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
