@@ -615,6 +615,18 @@
         "javascript"
       ]
     },
+    "supabase-bodyless-query-projection": {
+      "conditions": "The simplification covers literal head: true with optional recognized count and no overriding expression. A HEAD read can still consume database resources. Check row and network costs independently.",
+      "evidence": "rsi/evidence/supabase-head-projection-parity.json",
+      "lesson": "Four confirmed HEAD reads now avoid a wide-row transfer finding. A real data-returning query on the same line, uncertain options, and mutation returns retain it. In the local mock the HEAD row body was zero bytes and the equivalent GET and PATCH bodies were 2,079 bytes.",
+      "status": "validated",
+      "tags": [
+        "supabase",
+        "database",
+        "bandwidth",
+        "analysis"
+      ]
+    },
     "supabase-default-row-projection": {
       "conditions": "Trace direct SDK factory imports and unambiguous const clients in the same module. Verify the needed columns against consumers and independently measure real response size. Wrapper clients, dynamic bindings and large complex chains may need a separate review.",
       "evidence": "rsi/evidence/supabase-implicit-column-projection.json",

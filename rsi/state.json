@@ -1137,7 +1137,26 @@
       "status": "rejected",
       "suite": "sqlite-replay-fast-path"
     },
+    "supabase-embedded-wildcard-projection": {
+      "estimate": {
+        "confidence": ".89",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".86",
+        "impact_usd": 72,
+        "implementation_usd": 9,
+        "information_usd": 18,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 28,
+        "tokens": 3850
+      },
+      "hypothesis": "Detect wide embedded Supabase relationships in literal projections and distinguish their multiplicative payload from narrow, empty and aggregate embeds. Reuse traced SDK bindings and validate quoted, dynamic and bodyless cases conservatively.",
+      "status": "queued",
+      "suite": null
+    },
     "supabase-head-projection-parity": {
+      "baseline_commit": "363fb501dc087dfb310d7db4434a8c92745ce985",
       "estimate": {
         "confidence": ".91",
         "effort_usd": 1,
@@ -1151,9 +1170,13 @@
         "seconds": 26,
         "tokens": 3650
       },
+      "evidence": "rsi/evidence/supabase-head-projection-parity.json",
+      "evidence_sha256": "04486bf084bcb323f61b63bd9408c16a3074a5a51ca74446eaae90458b08373d",
+      "experiment_elapsed_ms": "42",
       "hypothesis": "Withhold wide-row transfer findings for unambiguous Supabase read queries that ask for HEAD only. Preserve wildcard findings when the head option could be overridden, or when the mutation query builder does not use that option.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "1e9a9895f2c0f86b80e7dbfb66d538b5b51f181b",
+      "status": "accepted",
+      "suite": "supabase-head-projection-parity"
     },
     "supabase-implicit-column-projection": {
       "baseline_commit": "3eed9d703d3a1e705a4be58ba82d4663b6d85aae",
