@@ -1,0 +1,314 @@
+{
+  "baseline_commit": "2ba0a9a9532f4f8b61dc7b4742c748e5acb7d654",
+  "candidate_base": "9a29c2cf931a27f4799de688205a79fdc16299d4",
+  "candidate_dirty": false,
+  "elapsed_ms": 8,
+  "passed": true,
+  "protocol_anchor": "c0dec634cabffb0b6a6a0fb53f01140febe447fb",
+  "protocol_digest": "a73ce306f73187109f0db46fb7e2a4ad773cc11135b910ccf494088dbd31704e",
+  "rows": {
+    "approval-head": {
+      "basic": {
+        "checks": [
+          "pass",
+          "exception"
+        ],
+        "outputs": null,
+        "private": true,
+        "verdict": true,
+        "workload": null
+      },
+      "byte_evidence": [
+        19437,
+        19907,
+        19907
+      ],
+      "guarded": {
+        "checks": [
+          "pass",
+          "exception"
+        ],
+        "outputs": {
+          "diagnostics": "different",
+          "responses": "matched"
+        },
+        "private": true,
+        "verdict": false,
+        "workload": "matched"
+      }
+    },
+    "changed-window": {
+      "basic": {
+        "checks": [
+          "pass",
+          "pass"
+        ],
+        "outputs": null,
+        "private": true,
+        "verdict": true,
+        "workload": null
+      },
+      "byte_evidence": [
+        19437,
+        5353,
+        5353
+      ],
+      "guarded": {
+        "checks": [
+          "pass",
+          "window-mismatch"
+        ],
+        "outputs": {
+          "diagnostics": "matched",
+          "responses": "matched"
+        },
+        "private": true,
+        "verdict": false,
+        "workload": "matched"
+      }
+    },
+    "changed-workload": {
+      "basic": {
+        "checks": [
+          "pass",
+          "pass"
+        ],
+        "outputs": null,
+        "private": true,
+        "verdict": true,
+        "workload": null
+      },
+      "byte_evidence": [
+        19437,
+        5353,
+        5353
+      ],
+      "guarded": {
+        "checks": [
+          "pass",
+          "unmatched-workload-digest"
+        ],
+        "outputs": {
+          "diagnostics": "matched",
+          "responses": "matched"
+        },
+        "private": true,
+        "verdict": false,
+        "workload": "different"
+      }
+    },
+    "empty": {
+      "basic": {
+        "checks": [
+          "pass",
+          "pass"
+        ],
+        "outputs": null,
+        "private": true,
+        "verdict": true,
+        "workload": null
+      },
+      "byte_evidence": [
+        0,
+        0,
+        0
+      ],
+      "guarded": {
+        "checks": [
+          "pass",
+          "pass"
+        ],
+        "outputs": {
+          "diagnostics": "matched",
+          "responses": "matched"
+        },
+        "private": true,
+        "verdict": true,
+        "workload": "matched"
+      }
+    },
+    "head": {
+      "basic": {
+        "checks": [
+          "pass",
+          "pass"
+        ],
+        "outputs": null,
+        "private": true,
+        "verdict": true,
+        "workload": null
+      },
+      "byte_evidence": [
+        19437,
+        1943,
+        1943
+      ],
+      "guarded": {
+        "checks": [
+          "pass",
+          "pass"
+        ],
+        "outputs": {
+          "diagnostics": "different",
+          "responses": "matched"
+        },
+        "private": true,
+        "verdict": false,
+        "workload": "matched"
+      }
+    },
+    "missing-audit": {
+      "basic": {
+        "checks": [
+          "pass",
+          "pass"
+        ],
+        "outputs": null,
+        "private": true,
+        "verdict": true,
+        "workload": null
+      },
+      "byte_evidence": [
+        19486,
+        5353,
+        5353
+      ],
+      "guarded": {
+        "checks": [
+          "pass",
+          "pass"
+        ],
+        "outputs": {
+          "diagnostics": "different",
+          "responses": "matched"
+        },
+        "private": true,
+        "verdict": false,
+        "workload": "matched"
+      }
+    },
+    "missing-digest": {
+      "basic": {
+        "checks": [
+          "pass",
+          "pass"
+        ],
+        "outputs": null,
+        "private": true,
+        "verdict": true,
+        "workload": null
+      },
+      "byte_evidence": [
+        19437,
+        5353,
+        5353
+      ],
+      "guarded": {
+        "checks": [
+          "pass",
+          "pass"
+        ],
+        "outputs": {
+          "diagnostics": "unknown",
+          "responses": "matched"
+        },
+        "private": true,
+        "verdict": false,
+        "workload": "matched"
+      }
+    },
+    "safe": {
+      "basic": {
+        "checks": [
+          "pass",
+          "pass"
+        ],
+        "outputs": null,
+        "private": true,
+        "verdict": true,
+        "workload": null
+      },
+      "byte_evidence": [
+        19437,
+        5353,
+        5353
+      ],
+      "guarded": {
+        "checks": [
+          "pass",
+          "pass"
+        ],
+        "outputs": {
+          "diagnostics": "matched",
+          "responses": "matched"
+        },
+        "private": true,
+        "verdict": true,
+        "workload": "matched"
+      }
+    },
+    "wider-detail": {
+      "basic": {
+        "checks": [
+          "violation",
+          "violation"
+        ],
+        "outputs": null,
+        "private": true,
+        "verdict": false,
+        "workload": null
+      },
+      "byte_evidence": [
+        19437,
+        35317,
+        35317
+      ],
+      "guarded": {
+        "checks": [
+          "violation",
+          "violation"
+        ],
+        "outputs": {
+          "diagnostics": "matched",
+          "responses": "matched"
+        },
+        "private": true,
+        "verdict": false,
+        "workload": "matched"
+      }
+    },
+    "wrong-measurement-boundary": {
+      "basic": {
+        "checks": [
+          "pass",
+          "pass"
+        ],
+        "outputs": null,
+        "private": true,
+        "verdict": true,
+        "workload": null
+      },
+      "byte_evidence": [
+        19437,
+        35317,
+        345
+      ],
+      "guarded": {
+        "checks": [
+          "pass",
+          "pass"
+        ],
+        "outputs": {
+          "diagnostics": "matched",
+          "responses": "matched"
+        },
+        "private": true,
+        "verdict": true,
+        "workload": "matched"
+      }
+    }
+  },
+  "suite": "measured-telemetry-quality-policy",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
