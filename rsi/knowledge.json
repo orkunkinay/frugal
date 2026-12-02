@@ -1,5 +1,17 @@
 {
   "entries": {
+    "ack-after-durable-effect": {
+      "conditions": "Acknowledge only after a durable effect or idempotency hit. The in-process fixture uses one transient fault per batch and an idempotent store. Provider traffic, worker retries, ordering guarantees and concurrent consumers need separate evidence.",
+      "evidence": "rsi/evidence/queue-durable-per-message-ack.json",
+      "lesson": "Individual acknowledgement reduced a late failure from 20 to 12 billed reads and from 40 to 32 total queue operations, while both arms took two invocations. All 100 generated cases preserved completed effects and read savings matched independently counted chunks.",
+      "status": "validated",
+      "tags": [
+        "cloudflare",
+        "queues",
+        "background-jobs",
+        "reliability"
+      ]
+    },
     "additive-window-reconciliation": {
       "conditions": "Apply to finalized nonnegative additive quantities with the same scope, meter, unit and evidence kind. Check the reporting semantics and exact window before treating a bound as billing data. A gap can leave the upper bound unknown.",
       "evidence": "rsi/evidence/overlapping-meter-window-bounds.json",

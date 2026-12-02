@@ -1,0 +1,140 @@
+{
+  "baseline_commit": "d30b21c4089d647510ab2c419e3e1bab9b718fff",
+  "candidate_base": "34751cd79dfe811891809bd11b19dc2dcc0fcb8a",
+  "candidate_dirty": false,
+  "elapsed_ms": 26,
+  "passed": true,
+  "protocol_anchor": "d168aff2cd760bcf18650c9d0de28fa03903e022",
+  "protocol_digest": "c83c045d27212a1bb302b3faafe011c6182ef51e69d44d0b0d90ecda759792ed",
+  "rows": {
+    "after-commit": {
+      "individual": {
+        "billed_reads": 12,
+        "completed": true,
+        "final_state": "9b6e2f02c8c112cf77cddab2f627cf0100b35eda3b7ff6daeb98e186dbda345a",
+        "handler_calls": 11,
+        "invocations": 2,
+        "queue_operations": 32,
+        "reads": 12
+      },
+      "whole": {
+        "billed_reads": 20,
+        "completed": true,
+        "final_state": "9b6e2f02c8c112cf77cddab2f627cf0100b35eda3b7ff6daeb98e186dbda345a",
+        "handler_calls": 19,
+        "invocations": 2,
+        "queue_operations": 40,
+        "reads": 20
+      }
+    },
+    "early": {
+      "individual": {
+        "billed_reads": 20,
+        "completed": true,
+        "final_state": "9b6e2f02c8c112cf77cddab2f627cf0100b35eda3b7ff6daeb98e186dbda345a",
+        "handler_calls": 11,
+        "invocations": 2,
+        "queue_operations": 40,
+        "reads": 20
+      },
+      "whole": {
+        "billed_reads": 20,
+        "completed": true,
+        "final_state": "9b6e2f02c8c112cf77cddab2f627cf0100b35eda3b7ff6daeb98e186dbda345a",
+        "handler_calls": 11,
+        "invocations": 2,
+        "queue_operations": 40,
+        "reads": 20
+      }
+    },
+    "empty": {
+      "individual": {
+        "billed_reads": 0,
+        "completed": true,
+        "final_state": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "handler_calls": 0,
+        "invocations": 0,
+        "queue_operations": 0,
+        "reads": 0
+      },
+      "whole": {
+        "billed_reads": 0,
+        "completed": true,
+        "final_state": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "handler_calls": 0,
+        "invocations": 0,
+        "queue_operations": 0,
+        "reads": 0
+      }
+    },
+    "healthy": {
+      "individual": {
+        "billed_reads": 10,
+        "completed": true,
+        "final_state": "9b6e2f02c8c112cf77cddab2f627cf0100b35eda3b7ff6daeb98e186dbda345a",
+        "handler_calls": 10,
+        "invocations": 1,
+        "queue_operations": 30,
+        "reads": 10
+      },
+      "whole": {
+        "billed_reads": 10,
+        "completed": true,
+        "final_state": "9b6e2f02c8c112cf77cddab2f627cf0100b35eda3b7ff6daeb98e186dbda345a",
+        "handler_calls": 10,
+        "invocations": 1,
+        "queue_operations": 30,
+        "reads": 10
+      }
+    },
+    "late": {
+      "individual": {
+        "billed_reads": 12,
+        "completed": true,
+        "final_state": "9b6e2f02c8c112cf77cddab2f627cf0100b35eda3b7ff6daeb98e186dbda345a",
+        "handler_calls": 11,
+        "invocations": 2,
+        "queue_operations": 32,
+        "reads": 12
+      },
+      "whole": {
+        "billed_reads": 20,
+        "completed": true,
+        "final_state": "9b6e2f02c8c112cf77cddab2f627cf0100b35eda3b7ff6daeb98e186dbda345a",
+        "handler_calls": 19,
+        "invocations": 2,
+        "queue_operations": 40,
+        "reads": 20
+      }
+    },
+    "mixed-sizes": {
+      "individual": {
+        "billed_reads": 9,
+        "completed": true,
+        "final_state": "fcca9d2e58f2d9a438c84c0fbe68e43f9e9f22f121d7e68b03df6d950ddfb792",
+        "handler_calls": 5,
+        "invocations": 2,
+        "queue_operations": 23,
+        "reads": 5
+      },
+      "whole": {
+        "billed_reads": 14,
+        "completed": true,
+        "final_state": "fcca9d2e58f2d9a438c84c0fbe68e43f9e9f22f121d7e68b03df6d950ddfb792",
+        "handler_calls": 8,
+        "invocations": 2,
+        "queue_operations": 28,
+        "reads": 8
+      }
+    },
+    "seeded": {
+      "cases": 100,
+      "matched": 100,
+      "reduced": 88,
+      "targets": "5544e2b768369ff10c2759fd187a368b28267ccca78b2a7143eeedf6bd7742da"
+    }
+  },
+  "suite": "queue-durable-per-message-ack",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
