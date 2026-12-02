@@ -191,17 +191,6 @@
         "storage"
       ]
     },
-    "compare-measured-windows": {
-      "conditions": "Use exact windows for paired measurements and equal duration for sequential replays. Demand, workload mix and coverage still need comparable evidence.",
-      "evidence": "rsi/evidence/measured-window-match.json",
-      "lesson": "A 12-hour result had previously passed against 24 hours. The opt-in window gate rejected it while retaining absolute caps and runtime workload checks.",
-      "status": "validated",
-      "tags": [
-        "regression",
-        "policy",
-        "measurement"
-      ]
-    },
     "compose-finalized-additive-counters": {
       "conditions": "Use aggregation sum only for additive counters whose fragments are explicitly complete. Keep exact mode for cumulative snapshots, peaks and unique counts.",
       "evidence": "rsi/evidence/additive-windows.json",
@@ -330,18 +319,6 @@
         "javascript"
       ]
     },
-    "matched-meter-cost": {
-      "conditions": "Match demand and product quality, include all changed meters and fees, and sweep several reuse levels. The synthetic dollars are illustrative.",
-      "evidence": "rsi/evidence/meter-coupling.json",
-      "lesson": "With the frozen synthetic tariff, 35% fewer origin calls still produced a $1.20 higher projected bill after cache and regeneration charges.",
-      "status": "validated",
-      "tags": [
-        "caching",
-        "database",
-        "billing",
-        "architecture"
-      ]
-    },
     "measured-replay-output-match": {
       "conditions": "Trusted measured runs must hash comparable, deterministic output and share a workload ID. A digest covers only what the replay observed. Unknown and different output cannot use a numeric exception.",
       "evidence": "rsi/evidence/measured-output-match.json",
@@ -352,18 +329,6 @@
         "data-freshness",
         "policy",
         "caching"
-      ]
-    },
-    "nonmonotonic-reuse": {
-      "conditions": "Sample tier boundaries and high reuse, and treat unknown pricing as unknown at each point. This is tariff arithmetic, not evidence of real savings.",
-      "evidence": "rsi/evidence/reuse-sweep.json",
-      "lesson": "A synthetic origin tier and growing cache residency produced both a sampled crossing and a later tie. Higher reuse was more expensive at the top of the sweep.",
-      "status": "validated",
-      "tags": [
-        "caching",
-        "storage",
-        "billing",
-        "architecture"
       ]
     },
     "observed-workload-mix": {

@@ -253,29 +253,6 @@
       "status": "accepted",
       "suite": "cache-absolute-age-cap"
     },
-    "cache-capacity-replay": {
-      "baseline_commit": "72e15c3579dfb17a0ef6c5b0208d04fa8c157e9d",
-      "estimate": {
-        "confidence": ".92",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".83",
-        "impact_usd": 38,
-        "implementation_usd": 8,
-        "information_usd": 10,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 28,
-        "tokens": 3000
-      },
-      "evidence": "rsi/evidence/cache-capacity-replay.json",
-      "evidence_sha256": "393784b9280dc2a020194e053b17c6d097f71b754eebc6c5e3e82be7e7acc7fd",
-      "experiment_elapsed_ms": "49",
-      "hypothesis": "Predict origin reads and bytes from ordered opaque-key traces at a few bounded LRU capacities. Compare with the existing warm hit-rate formula and count exact outcomes under cold and reordered traffic.",
-      "protocol_anchor": "5b83740d7b3f9d9ec220a0391cd176c8e1488bd0",
-      "status": "accepted",
-      "suite": "cache-capacity-replay"
-    },
     "cache-idle-expiry-replay": {
       "baseline_commit": "8179b8012c428349e128e65f1882164a008537af",
       "estimate": {
@@ -298,29 +275,6 @@
       "protocol_anchor": "7e6bfbebb396f70c0c9cc8adf058a749179228a7",
       "status": "accepted",
       "suite": "cache-idle-expiry-replay"
-    },
-    "cache-invalidation-replay": {
-      "baseline_commit": "4e542c99845e27f49de9f07fdb4d7f4a68defac5",
-      "estimate": {
-        "confidence": ".91",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".84",
-        "impact_usd": 42,
-        "implementation_usd": 8,
-        "information_usd": 10,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 27,
-        "tokens": 3000
-      },
-      "evidence": "rsi/evidence/cache-invalidation.json",
-      "evidence_sha256": "bfc1b7df2c03e1569c821c99793d04631a6cac7e0214caf7288453089c339d9a",
-      "experiment_elapsed_ms": "16",
-      "hypothesis": "Replay explicit cache invalidations to quantify whole-cache refresh pressure against targeted expiry. Independently verify content correctness and record when targeted refresh offers no advantage.",
-      "protocol_anchor": "0469abc1e7c53c35e2374fa5f245698be7e7800a",
-      "status": "accepted",
-      "suite": "cache-invalidation"
     },
     "cache-retention-cost-inversion": {
       "baseline_commit": "3c8dd446813afedb7b34981d05857b0b422aeef2",
@@ -1223,29 +1177,6 @@
       "protocol_anchor": "e54549968dc66cdaa051faf875626f597353c2af",
       "status": "accepted",
       "suite": "static-cron-attribution"
-    },
-    "timed-cache-replay": {
-      "baseline_commit": "cc4f1313e565ea0eb1e03bd839dae2a2a25d044a",
-      "estimate": {
-        "confidence": ".88",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".91",
-        "impact_usd": 67,
-        "implementation_usd": 10,
-        "information_usd": 11,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 26,
-        "tokens": 3300
-      },
-      "evidence": "rsi/evidence/timed-cache-replay.json",
-      "evidence_sha256": "6c30bdea50a5dea5559793fee7f7605857bc761bf8baab692138cadd016a3b8b",
-      "experiment_elapsed_ms": "98",
-      "hypothesis": "Replay object-count cache capacity with a non-sliding expiry on timestamped requests. Quantify extra origin work during gaps and distinguish expiry from explicit invalidations without changing existing ordered reports.",
-      "protocol_anchor": "2dcb8a8f64ac4a83e3ff636479969ebc50de3613",
-      "status": "accepted",
-      "suite": "timed-cache-replay"
     },
     "timed-cache-residency-accounting": {
       "baseline_commit": "ec4c748bab8a80a4b7f9872f82bccedad68f3837",
