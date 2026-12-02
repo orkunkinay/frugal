@@ -228,6 +228,8 @@ Giving longer reporting intervals more weight removed 600 MB of five-day error a
 
 `retrieve --from-scan` uses saved provider and rule codes to select bounded lessons. Seven cases surfaced provider-specific findings or past failures without reopening source files. Unknown signals produced no suggestions. Manual tags and outcome filters still apply. [Evidence](../rsi/evidence/guided-memory.json)
 
+Guided retrieval now checks specialized lesson prerequisites against saved product signals or explicitly requested topics. A generic Cloudflare fixture returned 208 JSON bytes instead of 1,001, and the generic Supabase fixture returned 234 instead of 1,002. The new results contained applicable lessons. A mixed trace returned three relevant choices instead of one shared recommendation, with a larger response. Explicit topic and older schedule-selection controls passed. The 13-case suite took 6 ms. Returned bytes measure context size for the fixtures. [Product selection evidence](../rsi/evidence/guided-metered-product-lesson-scope.json)
+
 For grouped route traces, Frugal looks up one shared lesson set. The four-route fixture used one lookup instead of four and returned 378 bytes instead of 1,506. Mixed-provider and mixed-schedule inputs retained every expected lesson. The single-route report was identical and invalid batches made zero lookups. The byte counts measure serialized output from the fixture. [Evidence](../rsi/evidence/batch-trace-guidance.json)
 
 ## Comparable measured windows
@@ -872,6 +874,7 @@ python3 benchmarks/rsi_queue_pointer_economics.py --anchor d78fba1 --baseline 6f
 python3 benchmarks/rsi_queue_pointer_contract.py --anchor b16166a --baseline fe7d1e7
 python3 benchmarks/rsi_supabase_log_drain_pricing.py --anchor 95540b2 --baseline 71d2917
 python3 benchmarks/rsi_supabase_drain_fanout.py --anchor b648092 --baseline 6646edd
+python3 benchmarks/rsi_metered_lesson_scope.py --anchor de5f5a9 --baseline 1929cab
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
