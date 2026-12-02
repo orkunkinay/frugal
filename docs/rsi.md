@@ -250,6 +250,8 @@ With a five-second expiry in a timed fixture, the two-slot cache needed six orig
 
 A cache limited by stored bytes can now replay footprints independently of transfer. In one fixture, a 6-byte cache bypassed a 10-byte object and needed four origin reads. The 10-byte cache admitted it, evicted both hot objects, and needed eight reads. All twelve controls and 120 seeded comparisons passed. A local run with 20,000 requests and 16 byte capacities took 103 ms. [Byte-capacity evidence](../rsi/evidence/byte-capacity-cache-replay.json)
 
+At the same 10-byte capacity, an admission limit reduced eight reads to four on the pollution trace. The same limit raised reads from one to twelve for a repeatedly requested large object. A third trace saved one read while increasing transfer from 1,004 to 2,002 bytes. Sixty seeded replays matched the independent cache. [Admission evidence](../rsi/evidence/weighted-cache-object-admission.json)
+
 ## Measure overlapping work and its latency cost
 
 Sharing a twelve-request burst reduced modeled origin starts from twelve to one. The disjoint trace avoided none. Sharing a slow first response saved two origin starts, but two users waited longer and the largest delay was 185 ms. The seven valid cases and 120 seeded cases matched the independent scheduler. A 20,000-request local input took 14 ms. Use this to compare only work the application has verified can share a result. [Overlap evidence](../rsi/evidence/coalescing-overlap-replay.json)
@@ -483,6 +485,7 @@ python3 benchmarks/rsi_coalescing_workers.py --anchor 6368c8b --baseline de5bb07
 python3 benchmarks/rsi_coalescing_transfer.py --anchor 2067236 --baseline 809bb38
 python3 benchmarks/rsi_workload_partition.py --anchor a18536f --baseline 4646bb7
 python3 benchmarks/rsi_byte_cache.py --anchor c35e0b4 --baseline 0095a24
+python3 benchmarks/rsi_cache_admission.py --anchor e1c16dc --baseline c4ef18b
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
