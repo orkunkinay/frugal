@@ -1,0 +1,68 @@
+{
+  "candidate_base": "69209101bc02dcb752f583f3b52aaa4b03e9dff8",
+  "candidate_dirty": false,
+  "elapsed_ms": 496,
+  "passed": null,
+  "protocol_anchor": "69209101bc02dcb752f583f3b52aaa4b03e9dff8",
+  "protocol_digest": "7f162a1cb5ef4c2bbefb6e2c86618694e77791e8f824b9f69d368610287e4b33",
+  "rows": {
+    "clean": {
+      "accepted": true,
+      "git_calls": 1
+    },
+    "dirty": {
+      "accepted": true,
+      "git_calls": 1
+    },
+    "extra-scenario": {
+      "accepted": true,
+      "git_calls": 1
+    },
+    "future-revision": {
+      "accepted": true,
+      "git_calls": 1
+    },
+    "legacy": {
+      "accepted": true,
+      "git_calls": 1
+    },
+    "malformed-revision": {
+      "accepted": true,
+      "git_calls": 1
+    },
+    "missing-reference": {
+      "accepted": true,
+      "git_calls": 1
+    },
+    "older-revision": {
+      "accepted": true,
+      "git_calls": 1
+    },
+    "paired-artifact": {
+      "accepted": true,
+      "git_calls": 1
+    },
+    "unstated-verdict": {
+      "accepted": true,
+      "git_calls": 1
+    },
+    "wrong-anchor": {
+      "accepted": true,
+      "git_calls": 1
+    },
+    "wrong-digest": {
+      "accepted": true,
+      "git_calls": 1
+    },
+    "wrong-reference": {
+      "accepted": false,
+      "git_calls": 0
+    },
+    "wrong-suite": {
+      "accepted": true,
+      "git_calls": 1
+    }
+  },
+  "suite": "paired-baseline-provenance",
+  "version": 1
+}
