@@ -13,6 +13,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "timed-cache-residency-accounting": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "reuse-full-footprint-cache-capacities": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "cache-absolute-age-cap": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "cache-idle-expiry-replay": ("benchmarks/frozen.py", "engine/git_evidence.py"),
@@ -34,6 +35,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "timed-cache-residency-accounting": ("rsi/timed-cache-residency-protocol-v1.json",
+                                        "benchmarks/rsi_cache_residency.py"),
     "reuse-full-footprint-cache-capacities": ("rsi/cache-fit-sharing-protocol-v1.json",
                                              "benchmarks/rsi_cache_fit_sharing.py"),
     "cache-absolute-age-cap": ("rsi/cache-age-cap-protocol-v1.json", "benchmarks/rsi_cache_age_cap.py"),
@@ -495,6 +498,11 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
             passed = (all(row["independent"] is True and row["digest"] == reference[key]["digest"]
                           and row["replays"] == contract["replays"][key] for key, row in rows.items())
                       and number(rows["limit-sized"]["replays"]) < number(reference["limit-sized"]["replays"]))
+        elif suite == "timed-cache-residency-accounting":
+            passed = all(row["raw"] == reference[key]["raw"] and row["fixtures"] == (60 if key == "seeded" else 1)
+                         and (row["error"] == contract["errors"][key] if key in contract["errors"] else
+                              row["correct"] is True and row["target"] == contract["targets"].get(key))
+                         for key, row in rows.items())
         elif suite == "shared-static-route-traces":
             passed = all([row["source_reads"], row["edge_walks"]] == contract["effort"][key]
                          and (row["error"] == contract["invalid"][key] if key in contract["invalid"] else

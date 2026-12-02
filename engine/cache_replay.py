@@ -16,7 +16,8 @@ def replay_cache(document):
     """Return aggregate origin work for one ordered trace and several capacities."""
     versioned(document)
     required = {"version", "strategy", "capacities", "requests"}
-    optional = {"invalidations", "ttl_seconds", "ttl_basis", "capacity_unit", "max_object_bytes", "max_write_age_seconds"}
+    optional = {"invalidations", "ttl_seconds", "ttl_basis", "capacity_unit", "max_object_bytes",
+                "max_write_age_seconds", "residency_end_seconds"}
     if not required <= document.keys() <= required | optional or document["strategy"] != "lru":
         raise ValueError("cache replay requires a versioned LRU trace and capacities")
     unit = document.get("capacity_unit", "objects")
@@ -32,6 +33,9 @@ def replay_cache(document):
     ttl = document.get("ttl_seconds")
     if "ttl_seconds" in document and (type(ttl) is not int or not 1 <= ttl <= MAX_SECONDS):
         raise ValueError("cache TTL must be a positive whole number of seconds within range")
+    residency_end = document.get("residency_end_seconds")
+    if "residency_end_seconds" in document and (not weighted or ttl is None):
+        raise ValueError("cache residency requires timed byte capacities")
     basis = document.get("ttl_basis", "write")
     if basis not in ("write", "access"):
         raise ValueError("cache expiry basis must be write or access")
@@ -83,6 +87,9 @@ def replay_cache(document):
         if footprint_rows is not None:
             footprint_rows.append((key, size, previous, footprint if weighted else 1))
         keys.add(key)
+    if "residency_end_seconds" in document and (type(residency_end) is not int
+                                                or not previous <= residency_end <= MAX_SECONDS):
+        raise ValueError("cache residency horizon must end at or after the final request within range")
     invalidations = document.get("invalidations", [])
     events = invalidation_schedule(invalidations, len(trace))
     report = dict(version=1, kind="projected", strategy="lru", requests=len(trace), distinct_keys=len(keys))
@@ -95,7 +102,7 @@ def replay_cache(document):
         report["capacities"] = replay_capacities(
             capacities, fit, lambda size: replay_weighted_capacity(
                 footprint_rows, events, size, ttl, max_object, idle=idle, report_footprint=weighted,
-                max_write_age=max_write_age))
+                max_write_age=max_write_age, residency_end=residency_end))
         if max_object is not None:
             report["max_object_bytes"] = max_object
         if ttl is not None:
@@ -114,6 +121,8 @@ def replay_cache(document):
         report["ttl_basis"] = basis
     if max_write_age is not None:
         report["max_write_age_seconds"] = max_write_age
+    if residency_end is not None:
+        report["residency_end_seconds"] = residency_end
     return report
 
 
@@ -141,6 +150,8 @@ def replay_capacities(capacities, fit, simulate):
     for capacity in capacities:
         if shared is not None:
             row = dict(shared, capacity=capacity)
+            if "residency" in shared:
+                row["residency"] = dict(shared["residency"])
         else:
             row = simulate(capacity)
             if fit is not None and capacity >= fit:
@@ -266,14 +277,27 @@ def replay_timed_capacity(trace, events, capacity, ttl):
 
 
 def replay_weighted_capacity(trace, events, capacity, ttl, max_object=None, *, idle=False, report_footprint=True,
-                             max_write_age=None):
+                             max_write_age=None, residency_end=None):
     recent = OrderedDict()
     expires = OrderedDict()
-    written = {} if idle else None
+    track_residency = residency_end is not None
+    written = {} if idle or track_residency else None
     max_age = None
     requests = known = unknown = expired = discarded = oversized = occupied = peak = 0
     admission_bypasses = expired_by_age = 0
     cutoff = MAX_RESPONSE_BYTES if max_object is None else max_object
+    eager_seconds = request_cleanup_seconds = 0
+
+    def account_residency(key, removal_second):
+        # Expiring earlier during a gap cannot change the next request's cache hit.
+        nonlocal eager_seconds, request_cleanup_seconds
+        start = written[key]
+        stop = min(removal_second, expires[key])
+        if max_write_age is not None:
+            stop = min(stop, start + max_write_age)
+        eager_seconds += recent[key] * (stop - start)
+        request_cleanup_seconds += recent[key] * (removal_second - start)
+
     for index, (key, size, second, footprint) in enumerate(trace):
         # Hits reorder idle deadlines and keep the original write ordering.
         while max_write_age is not None and written:
@@ -281,6 +305,8 @@ def replay_weighted_capacity(trace, events, capacity, ttl, max_object=None, *, i
             deadline = written[first] + max_write_age
             if deadline > second:
                 break
+            if track_residency:
+                account_residency(first, second)
             expired_by_age += deadline <= expires.pop(first)
             del written[first]
             occupied -= recent.pop(first)
@@ -289,6 +315,8 @@ def replay_weighted_capacity(trace, events, capacity, ttl, max_object=None, *, i
             first = next(iter(expires))
             if expires[first] > second:
                 break
+            if track_residency:
+                account_residency(first, second)
             del expires[first]
             occupied -= recent.pop(first)
             if written is not None:
@@ -298,6 +326,9 @@ def replay_weighted_capacity(trace, events, capacity, ttl, max_object=None, *, i
         if targets is not None:
             if None in targets:
                 discarded += len(recent)
+                if track_residency:
+                    for resident in recent:
+                        account_residency(resident, second)
                 recent.clear()
                 expires.clear()
                 if written is not None:
@@ -307,13 +338,15 @@ def replay_weighted_capacity(trace, events, capacity, ttl, max_object=None, *, i
                 for target in targets:
                     if target in recent:
                         discarded += 1
+                        if track_residency:
+                            account_residency(target, second)
                         occupied -= recent.pop(target)
                         expires.pop(target, None)
                         if written is not None:
                             del written[target]
         if key in recent:
             recent.move_to_end(key)
-            if written is not None:
+            if idle:
                 max_age = max(max_age or 0, second - written[key])
                 expires[key] = second + ttl
                 expires.move_to_end(key)
@@ -330,6 +363,8 @@ def replay_weighted_capacity(trace, events, capacity, ttl, max_object=None, *, i
             admission_bypasses += 1
             continue
         while occupied + footprint > capacity:
+            if track_residency:
+                account_residency(next(iter(recent)), second)
             oldest, resident_bytes = recent.popitem(last=False)
             occupied -= resident_bytes
             expires.pop(oldest, None)
@@ -355,4 +390,9 @@ def replay_weighted_capacity(trace, events, capacity, ttl, max_object=None, *, i
         result["expired_by_write_age"] = expired_by_age
     if events:
         result["discarded_cached_entries"] = discarded
+    if track_residency:
+        for key in recent:
+            account_residency(key, residency_end)
+        result["residency"] = dict(eager_expiry_byte_seconds=eager_seconds,
+                                   request_cleanup_byte_seconds=request_cleanup_seconds)
     return result
