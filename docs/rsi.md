@@ -254,6 +254,8 @@ A fixed 20 ms wait brought the slow example's largest additional delay down from
 
 Given a modeled extra-latency limit, Frugal now selects the shortest wait that achieves the minimum origin starts. It chose no sharing for the slow example at 20 ms and a 10 ms wait for the fixture whose work savings plateaued at 10–12 ms. Sixty seeded cases matched an exhaustive search. In a separate local trace at 20,000 requests, median runtime was 26.5 ms with selection and 14.6 ms without it. Both measurements use fixed replay durations. [Selection evidence](../rsi/evidence/coalescing-latency-constrained-selection.json)
 
+Worker-local replay attributed four starts to a burst that needed one start in a single sharing scope. Another trace with uneven durations needed two starts locally versus four under one scope, with up to 90 ms of extra wait. The modeled 10 ms limit selected standalone for worker-local sharing in that second trace. Twelve controls and forty seeded workloads matched independent replays. [Worker evidence](../rsi/evidence/instance-local-coalescing.json)
+
 ## Target the changed entries and verify freshness
 
 A 90-request local replay at a 30-object cache size needed 32 origin reads and 1,235 bytes after targeted invalidation, compared with 90 reads and 3,483 bytes after full clears. Every response stayed fresh in both cases. The full-catalogue and all-cold workloads saved zero reads. Invalidating the wrong items produced the same origin totals as the correct targets and served three stale responses. Check returned content as well as resource use. [Evidence](../rsi/evidence/cache-invalidation.json)
@@ -359,6 +361,8 @@ Four older decisions and four lessons moved out of active memory. Both saved fil
 ## Resume from the local checkpoint
 
 Five previously verified decisions are recoverable with `git show 3be6495:rsi/state.json`. The retained 57 decisions passed a deep audit after archival. Consult the current queue in [RSI state](../rsi/state.json).
+
+A later five-decision archive is recoverable with `git show 79aed92:rsi/state.json`. The retained 56 decisions passed a deep audit after that archive.
 
 New paired benchmarks can share a runner that reads an explicit baseline revision and verifies the checkout at both boundaries. A fixture with an extra input used four Git subprocesses instead of six. Reverting a tracked edit during measurement and advancing HEAD both made a report ineligible. The harness also ignored a modified baseline copy and rejected absent committed inputs. All ten controls passed. [Evidence](../rsi/evidence/shared-frozen-benchmark-runner.json) · [Runner](../benchmarks/frozen.py)
 
@@ -467,6 +471,7 @@ python3 benchmarks/rsi_frozen_runner.py --anchor 2757ba3
 python3 benchmarks/rsi_js_unused_closure.py --anchor 042ca16 --baseline 6f21294
 python3 benchmarks/rsi_paired_baseline.py --anchor 6920910 --baseline 60a8781
 python3 benchmarks/rsi_coalescing_selection.py --anchor 1ab1599 --baseline 7dbc88c
+python3 benchmarks/rsi_coalescing_workers.py --anchor 6368c8b --baseline de5bb07
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
