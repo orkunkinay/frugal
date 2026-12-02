@@ -505,29 +505,6 @@
       "status": "rejected",
       "suite": "irregular-forecast-duration"
     },
-    "exact-policy-ratio-boundaries": {
-      "baseline_commit": "fad8185e2a6d3b1acfbb31b2561cf9f56e0aea45",
-      "estimate": {
-        "confidence": ".92",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".91",
-        "impact_usd": 35,
-        "implementation_usd": 8,
-        "information_usd": 10,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 29,
-        "tokens": 3300
-      },
-      "evidence": "rsi/evidence/exact-policy-boundary.json",
-      "evidence_sha256": "67eaefd78a3839b9eebec22fb220b74faa40bd788ab0a9c426e3ff9be0e7f9de",
-      "experiment_elapsed_ms": "14",
-      "hypothesis": "Check exact financial policy decisions where divided per-operation use or growth rounds onto a limit. Preserve ordinary report formatting, missing evidence, and the bounds of approved exceptions.",
-      "protocol_anchor": "687ad968f5700a0ae5cb45ed01e17e226ebf372d",
-      "status": "accepted",
-      "suite": "exact-policy-boundary"
-    },
     "exact-rank-tail-bound": {
       "baseline_commit": "dd05133d7584d0e7fd8399046ff904de5e0965bd",
       "estimate": {
@@ -999,29 +976,6 @@
       "status": "accepted",
       "suite": "reuse-full-footprint-cache-capacities"
     },
-    "reuse-paired-evaluation-points": {
-      "baseline_commit": "d3bf69a6db82063a1765799779946706e3550d5d",
-      "estimate": {
-        "confidence": ".87",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".84",
-        "impact_usd": 24,
-        "implementation_usd": 6,
-        "information_usd": 8,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 21,
-        "tokens": 2650
-      },
-      "evidence": "rsi/evidence/reuse-paired-evaluation-points.json",
-      "evidence_sha256": "b7db36282f3147b0b2440c027c2961dedeb0287097d7037c3a0c904b3d278982",
-      "experiment_elapsed_ms": "29",
-      "hypothesis": "Reuse expected and one-factor reports when a pair corner repeats the exact workload assumptions. Count deterministic equation evaluations and quote calls. Keep selection and unknown outcomes unchanged.",
-      "protocol_anchor": "8342c7f9546efc81b52e0d9f561ee5d40414b0fa",
-      "status": "accepted",
-      "suite": "reuse-paired-evaluation-points"
-    },
     "reuse-sensitivity-baseline-price": {
       "baseline_commit": "35d7a93a46b0cbac089ae0d8a28872b1799a4357",
       "estimate": {
@@ -1113,29 +1067,6 @@
       "protocol_anchor": "2757ba3b5c342335cdc88ea972c45827f13c7725",
       "status": "accepted",
       "suite": "shared-frozen-benchmark-runner"
-    },
-    "single-date-projected-gate": {
-      "baseline_commit": "a0cf7fd4d14b6cf19f26d65cac93795319432c42",
-      "estimate": {
-        "confidence": ".94",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".89",
-        "impact_usd": 25,
-        "implementation_usd": 4,
-        "information_usd": 8,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 18,
-        "tokens": 1800
-      },
-      "evidence": "rsi/evidence/policy-clock.json",
-      "evidence_sha256": "e2101b54c222860847f0b42ad7e0c2ddb554542eda8fe286ef086d633f47b089",
-      "experiment_elapsed_ms": "170",
-      "hypothesis": "Test whether a priced policy can label matched candidate and baseline inputs differently at midnight. If reproduced, use the same date for both prices and the rule exception deadline.",
-      "protocol_anchor": "1a4a54a43385a042edb6e005a31af3b11bf288cf",
-      "status": "accepted",
-      "suite": "policy-clock"
     },
     "sqlite-probe-wall-time": {
       "estimate": {

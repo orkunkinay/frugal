@@ -235,29 +235,6 @@
         "traffic"
       ]
     },
-    "evidence-revision-lineage": {
-      "conditions": "Use a full Git history and pinned protocol inputs. Ancestry checks establish which commits can be referenced; they do not authenticate a report or replay the candidate.",
-      "evidence": "rsi/evidence/evidence-provenance.json",
-      "lesson": "The previous recorder accepted six report variants with invalid commit provenance. Revision validation rejected all six and retained all fourteen historical decisions, including two rejections.",
-      "status": "validated",
-      "tags": [
-        "git",
-        "benchmark",
-        "quality"
-      ]
-    },
-    "exact-policy-boundaries": {
-      "conditions": "Use exact comparisons on the recorded quantities, with a fixed rounded representation for report values. Source measurement and pricing uncertainty remain separate.",
-      "evidence": "rsi/evidence/exact-policy-boundary.json",
-      "lesson": "Six ratios, growth figures or reserves rounded onto a limit or exception in the old gate. Exact comparisons rejected all six and preserved the printed values.",
-      "status": "validated",
-      "tags": [
-        "policy",
-        "regression",
-        "pricing",
-        "measurement"
-      ]
-    },
     "explicit-recoverable-archival": {
       "conditions": "Archive only reviewed selections already held in Git history. The receipt identifies where to recover an entry. Summaries describe active state.",
       "evidence": "rsi/evidence/bounded-archive.json",
@@ -527,17 +504,6 @@
         "caching",
         "simulation",
         "overhead"
-      ]
-    },
-    "reuse-unchanged-sensitivity-price": {
-      "conditions": "Reuse expected pricing for internal sensitivity calculations only when billed meters, units and decimal representations match. Keep named outputs independently mutable.",
-      "evidence": "rsi/evidence/sensitivity-quote-effort.json",
-      "lesson": "The unbilled control dropped from 19 to one quote, with exact output preservation across all eight cases including unknown and stale pricing.",
-      "status": "validated",
-      "tags": [
-        "pricing",
-        "overhead",
-        "simulation"
       ]
     },
     "reverse-diff-entrypoint-trace": {
