@@ -1007,6 +1007,24 @@
       "status": "rejected",
       "suite": "postgres-read-only-index-benefit"
     },
+    "prefix-only-compression-transfer": {
+      "estimate": {
+        "confidence": ".55",
+        "effort_usd": 2,
+        "experiment_usd": 0,
+        "generalisability": ".91",
+        "impact_usd": 75,
+        "implementation_usd": 5,
+        "information_usd": 44,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 39,
+        "tokens": 4900
+      },
+      "hypothesis": "A 512-byte compression probe may avoid wasted whole-body compression on representations that cannot shrink. Verify compute and transfer separately and stress whether the prefix prediction holds when large sections differ in entropy.",
+      "status": "queued",
+      "suite": null
+    },
     "priced-reporting-gap-headroom": {
       "baseline_commit": "6dfc50c935e802b4e926f6008b92c0523ec615b4",
       "estimate": {

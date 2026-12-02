@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "suites": {
+    "prefix-only-compression-transfer": {
+      "scenarios": ["structured-text", "uncompressible", "encoded-text", "short-text", "identity-only",
+                    "repetitive-tail", "repetitive-middle", "repetitive-prefix"],
+      "calibration": ["structured-text", "uncompressible", "encoded-text", "short-text", "identity-only"],
+      "holdout": ["repetitive-tail", "repetitive-middle", "repetitive-prefix"],
+      "gzip_level": 1,
+      "repetitions": 7,
+      "sample_bytes": 512,
+      "sample_ratio_percent": 85,
+      "training_retention_percent": 95,
+      "training_input_percent": 80,
+      "holdout_retention_percent": 90,
+      "quality": "Both options must round-trip exactly, honor the fixture's accepted content coding and never transfer more than the identity body. The sampled option must retain aggregate savings on calibration workloads, process fewer compressor inputs, and preserve savings on every holdout with mixed composition."
+    }
+  }
+}
