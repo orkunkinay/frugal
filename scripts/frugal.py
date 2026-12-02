@@ -56,6 +56,9 @@ def cli():
     observability = commands.add_parser("replay-observability", help="model accepted logs and retained queryable bytes")
     observability.add_argument("cohorts")
 
+    queues = commands.add_parser("replay-queue-operations", help="bound billed queue operations from message cohorts")
+    queues.add_argument("cohorts")
+
     cache = commands.add_parser("replay-cache", help="model origin work at different LRU cache sizes")
     cache.add_argument("trace")
 
@@ -272,6 +275,10 @@ def run(args):
         from engine.observability_storage import replay_observability
 
         return replay_observability(load(args.cohorts)), 0
+    if args.command == "replay-queue-operations":
+        from engine.queue_chunks import replay_queue_operations
+
+        return replay_queue_operations(load(args.cohorts)), 0
     if args.command == "replay-cache":
         from engine.cache_replay import replay_cache
 

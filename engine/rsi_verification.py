@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "queue-per-message-chunk-accounting": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                           "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "cloudflare-queues-monthly-pricing": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                           "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "measured-telemetry-quality-policy": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -246,6 +248,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "queue-per-message-chunk-accounting": ("rsi/queue-message-chunks-protocol-v1.json",
+                                           "benchmarks/rsi_queue_message_chunks.py"),
     "cloudflare-queues-monthly-pricing": ("rsi/cloudflare-queues-pricing-protocol-v1.json",
                                           "benchmarks/rsi_cloudflare_queues_pricing.py"),
     "measured-telemetry-quality-policy": ("rsi/telemetry-policy-gate-protocol-v1.json",
@@ -940,6 +944,14 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "queue-per-message-chunk-accounting":
+            row, old = rows["seeded"], reference["seeded"]
+            passed = (all(rows[name]["operations"] == expected and reference[name]["operations"] is None
+                          and rows[name]["aggregate_average"] == reference[name]["aggregate_average"]
+                          for name, expected in contract["expected"].items())
+                      and rows["strict-distribution"]["aggregate_average"]
+                      == rows["average-of-distribution"]["aggregate_average"]
+                      and row["cases"] == row["matched"] == contract["trials"] and row["targets"] == old["targets"])
         elif suite == "cloudflare-queues-monthly-pricing":
             row, old = rows["catalog"], reference["catalog"]
             passed = (all(rows[name] == expected and reference[name] is None
