@@ -1,0 +1,95 @@
+{
+  "baseline_commit": "227f9e72daa1f1bf8c1e666d244f90f65fff644c",
+  "candidate_base": "d110bfa335dab546dee94e656adaaef94dddd21c",
+  "candidate_dirty": false,
+  "elapsed_ms": 819,
+  "passed": true,
+  "protocol_anchor": "8a51f880e0580909cc3a871c53d268de13e10336",
+  "protocol_digest": "62a78896d90b4e3a09b36572ba43a21a84650c87f4fc5a3bc33e46eea1ec7c67",
+  "rows": {
+    "added-during-run": {
+      "dirty": true,
+      "error": null,
+      "new_packs": 0,
+      "rows": {
+        "one": 2
+      },
+      "transports": 0,
+      "worktree": "tracked-and-untracked"
+    },
+    "clean": {
+      "dirty": false,
+      "error": null,
+      "new_packs": 0,
+      "rows": {
+        "one": 2
+      },
+      "transports": 0,
+      "worktree": "tracked-and-untracked"
+    },
+    "head-changed": {
+      "dirty": true,
+      "error": null,
+      "new_packs": 0,
+      "rows": {
+        "one": 2
+      },
+      "transports": 0,
+      "worktree": "tracked-and-untracked"
+    },
+    "ignored": {
+      "dirty": false,
+      "error": null,
+      "new_packs": 0,
+      "rows": {
+        "one": 2
+      },
+      "transports": 0,
+      "worktree": "tracked-and-untracked"
+    },
+    "missing-object": {
+      "dirty": null,
+      "error": "pinned input unavailable or changed",
+      "new_packs": 0,
+      "rows": null,
+      "transports": 0,
+      "worktree": null
+    },
+    "pin-changed": {
+      "dirty": null,
+      "error": "pinned input unavailable or changed",
+      "new_packs": 0,
+      "rows": null,
+      "transports": 0,
+      "worktree": null
+    },
+    "receipts": [
+      "valid",
+      "valid",
+      "invalid",
+      "invalid"
+    ],
+    "staged": {
+      "dirty": true,
+      "error": null,
+      "new_packs": 0,
+      "rows": {
+        "one": 2
+      },
+      "transports": 0,
+      "worktree": "tracked-and-untracked"
+    },
+    "untracked": {
+      "dirty": true,
+      "error": null,
+      "new_packs": 0,
+      "rows": {
+        "one": 7
+      },
+      "transports": 0,
+      "worktree": "tracked-and-untracked"
+    }
+  },
+  "suite": "checked-frozen-worktrees",
+  "version": 1
+}

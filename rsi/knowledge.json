@@ -123,6 +123,18 @@
         "ai"
       ]
     },
+    "checked-offline-benchmark-worktrees": {
+      "conditions": "Use the checked runner for new protocols that require ordinary untracked checks. Keep ignored experiment data and unrelated artifacts outside the checkout when their influence is material. Boundary snapshots supplement reviewed inputs and isolation.",
+      "evidence": "rsi/evidence/checked-frozen-worktrees.json",
+      "lesson": "A local untracked file changed the measured result from two to seven while the old runner reported clean. The checked runner flagged it and files created during evaluation. A missing local pin caused four file transports in the control and zero in the checked run.",
+      "status": "validated",
+      "tags": [
+        "overhead",
+        "reliability",
+        "regression",
+        "analysis"
+      ]
+    },
     "classified-replay-response-coverage": {
       "conditions": "The recorded runner used disjoint cached and origin counts and skipped HTTP errors other than 404. The remainder does not establish every response status, request identity, or application correctness. Keep those controls separately.",
       "evidence": "rsi/evidence/ambleout-classified-replay-coverage.json",
