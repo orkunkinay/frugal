@@ -1,0 +1,253 @@
+{
+  "candidate_base": "e49fa87bb94ac806bbec3694d40c3bfd02843c2b",
+  "candidate_dirty": false,
+  "elapsed_ms": 5,
+  "passed": null,
+  "protocol_anchor": "e49fa87bb94ac806bbec3694d40c3bfd02843c2b",
+  "protocol_digest": "aace9f96217e40713d4c5d8759b1cfc75a2faa00930bd67dcd4027068c8690a7",
+  "rows": {
+    "boundaries": {
+      "adaptive": null,
+      "fast": {
+        "committed": 7,
+        "empty": 13,
+        "maximum": 0,
+        "p95": 0,
+        "polls": 20,
+        "queue_operations": 34,
+        "same": true,
+        "sum_wait": 0
+      },
+      "reference": {
+        "committed": 7,
+        "empty": 5,
+        "maximum": 2,
+        "p95": 2,
+        "polls": 10,
+        "queue_operations": 26,
+        "same": true,
+        "sum_wait": 4
+      },
+      "slow": {
+        "committed": 7,
+        "empty": 1,
+        "maximum": 10,
+        "p95": 10,
+        "polls": 5,
+        "queue_operations": 22,
+        "same": true,
+        "sum_wait": 31
+      }
+    },
+    "burst": {
+      "adaptive": null,
+      "fast": {
+        "committed": 52,
+        "empty": 89,
+        "maximum": 5,
+        "p95": 5,
+        "polls": 100,
+        "queue_operations": 245,
+        "same": true,
+        "sum_wait": 113
+      },
+      "reference": {
+        "committed": 52,
+        "empty": 20,
+        "maximum": 7,
+        "p95": 7,
+        "polls": 31,
+        "queue_operations": 176,
+        "same": true,
+        "sum_wait": 173
+      },
+      "slow": {
+        "committed": 52,
+        "empty": 9,
+        "maximum": 29,
+        "p95": 29,
+        "polls": 20,
+        "queue_operations": 165,
+        "same": true,
+        "sum_wait": 751
+      }
+    },
+    "idle": {
+      "adaptive": null,
+      "fast": {
+        "committed": 0,
+        "empty": 100,
+        "maximum": 0,
+        "p95": 0,
+        "polls": 100,
+        "queue_operations": 100,
+        "same": true,
+        "sum_wait": 0
+      },
+      "reference": {
+        "committed": 0,
+        "empty": 21,
+        "maximum": 0,
+        "p95": 0,
+        "polls": 21,
+        "queue_operations": 21,
+        "same": true,
+        "sum_wait": 0
+      },
+      "slow": {
+        "committed": 0,
+        "empty": 20,
+        "maximum": 0,
+        "p95": 0,
+        "polls": 20,
+        "queue_operations": 20,
+        "same": true,
+        "sum_wait": 0
+      }
+    },
+    "initial-backlog": {
+      "adaptive": null,
+      "fast": {
+        "committed": 130,
+        "empty": 13,
+        "maximum": 16,
+        "p95": 15,
+        "polls": 30,
+        "queue_operations": 403,
+        "same": true,
+        "sum_wait": 992
+      },
+      "reference": {
+        "committed": 130,
+        "empty": 4,
+        "maximum": 16,
+        "p95": 15,
+        "polls": 21,
+        "queue_operations": 394,
+        "same": true,
+        "sum_wait": 992
+      },
+      "slow": {
+        "committed": 130,
+        "empty": 0,
+        "maximum": 80,
+        "p95": 75,
+        "polls": 17,
+        "queue_operations": 390,
+        "same": true,
+        "sum_wait": 4960
+      }
+    },
+    "isolated": {
+      "adaptive": null,
+      "fast": {
+        "committed": 4,
+        "empty": 96,
+        "maximum": 0,
+        "p95": 0,
+        "polls": 100,
+        "queue_operations": 108,
+        "same": true,
+        "sum_wait": 0
+      },
+      "reference": {
+        "committed": 4,
+        "empty": 23,
+        "maximum": 3,
+        "p95": 3,
+        "polls": 27,
+        "queue_operations": 35,
+        "same": true,
+        "sum_wait": 6
+      },
+      "slow": {
+        "committed": 4,
+        "empty": 16,
+        "maximum": 4,
+        "p95": 4,
+        "polls": 20,
+        "queue_operations": 28,
+        "same": true,
+        "sum_wait": 16
+      }
+    },
+    "near-cap": {
+      "adaptive": null,
+      "fast": {
+        "committed": 160,
+        "empty": 0,
+        "maximum": 0,
+        "p95": 0,
+        "polls": 40,
+        "queue_operations": 480,
+        "same": true,
+        "sum_wait": 0
+      },
+      "reference": {
+        "committed": 160,
+        "empty": 0,
+        "maximum": 0,
+        "p95": 0,
+        "polls": 40,
+        "queue_operations": 480,
+        "same": true,
+        "sum_wait": 0
+      },
+      "slow": {
+        "committed": 160,
+        "empty": 0,
+        "maximum": 156,
+        "p95": 148,
+        "polls": 40,
+        "queue_operations": 480,
+        "same": true,
+        "sum_wait": 12480
+      }
+    },
+    "seeded": {
+      "cases": 100,
+      "fewer_fast": 0,
+      "fewer_slow": 0,
+      "matched": 0,
+      "targets": "4138111007c220fa62a97fd45a072172da216163316473dc066c3883f2efe20a",
+      "worse_fast": 0,
+      "worse_slow": 0
+    },
+    "steady": {
+      "adaptive": null,
+      "fast": {
+        "committed": 100,
+        "empty": 0,
+        "maximum": 0,
+        "p95": 0,
+        "polls": 100,
+        "queue_operations": 300,
+        "same": true,
+        "sum_wait": 0
+      },
+      "reference": {
+        "committed": 100,
+        "empty": 0,
+        "maximum": 0,
+        "p95": 0,
+        "polls": 100,
+        "queue_operations": 300,
+        "same": true,
+        "sum_wait": 0
+      },
+      "slow": {
+        "committed": 100,
+        "empty": 0,
+        "maximum": 4,
+        "p95": 4,
+        "polls": 21,
+        "queue_operations": 300,
+        "same": true,
+        "sum_wait": 200
+      }
+    }
+  },
+  "suite": "bounded-empty-queue-polling",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
