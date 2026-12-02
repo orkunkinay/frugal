@@ -359,6 +359,19 @@
         "caching"
       ]
     },
+    "measured-transaction-policy-calls": {
+      "conditions": "Use isolated, reviewed transaction function counts and a matching executed plan. Missing or untracked functions remain null. Require real output fingerprints and comparable workloads, and track price independently.",
+      "evidence": "rsi/evidence/postgres-transaction-helper-evidence.json",
+      "lesson": "Executed-plan exports now carry aliased function calls into the measured gate. The tested 20,001-to-one reduction passed with matching results, the reverse comparison failed, and a changed output stayed rejected.",
+      "status": "validated",
+      "tags": [
+        "postgresql",
+        "supabase",
+        "database",
+        "policy",
+        "measurement"
+      ]
+    },
     "measured-usage-bound-proofs": {
       "conditions": "Use trusted measured bounds on the same meter and scope with absolute resource limits. Keep unavailable endpoints distinct from observed zero, and keep money, ratios and before/after growth on their existing evidence requirements.",
       "evidence": "rsi/evidence/bounded-physical-usage-gates.json",

@@ -1,0 +1,306 @@
+{
+  "baseline_commit": "7c061876bf29bc44d6fbcffb63f513bee1cfcb8d",
+  "candidate_base": "ae93c2a095e338187f25c47e822e93290c8fd295",
+  "candidate_dirty": false,
+  "elapsed_ms": 1316,
+  "passed": true,
+  "protocol_anchor": "b619871c6d403e0c0332b6d9ed869c12269710ca",
+  "protocol_digest": "61bc95505166cac6311c44b026bbeeb78f744e0fb736f576ce16883c80618de3",
+  "rows": {
+    "changed-output": {
+      "counts": {
+        "policy-identity": "1"
+      },
+      "error": null,
+      "gate": [
+        false,
+        "pass",
+        "different"
+      ],
+      "legacy": [
+        "executed",
+        {
+          "Seq Scan": {
+            "loops": "1",
+            "nodes": 1,
+            "row_visits_proxy": "20000"
+          }
+        },
+        "2000"
+      ],
+      "obtained": "1",
+      "private": true,
+      "unchanged": true,
+      "usage": {
+        "policy-identity": {
+          "unit": "count",
+          "value": "1"
+        }
+      }
+    },
+    "cumulative": {
+      "counts": null,
+      "error": "expected transaction-scoped PostgreSQL function stats",
+      "gate": null,
+      "legacy": null,
+      "private": true,
+      "unchanged": true,
+      "usage": null
+    },
+    "extra": {
+      "counts": null,
+      "error": "expected transaction-scoped PostgreSQL function stats",
+      "gate": null,
+      "legacy": null,
+      "private": true,
+      "unchanged": true,
+      "usage": null
+    },
+    "fractional": {
+      "counts": null,
+      "error": "plan function calls require nonnegative whole counts",
+      "gate": null,
+      "legacy": null,
+      "private": true,
+      "unchanged": true,
+      "usage": null
+    },
+    "legacy": {
+      "counts": null,
+      "error": null,
+      "gate": [
+        false,
+        "unknown",
+        null
+      ],
+      "legacy": [
+        "executed",
+        {
+          "Seq Scan": {
+            "loops": "1",
+            "nodes": 1,
+            "row_visits_proxy": "2"
+          }
+        },
+        "2"
+      ],
+      "private": true,
+      "unchanged": true,
+      "usage": {}
+    },
+    "live-improved": {
+      "counts": {
+        "policy-identity": "1"
+      },
+      "error": null,
+      "gate": [
+        true,
+        "pass",
+        "matched"
+      ],
+      "legacy": [
+        "executed",
+        {
+          "Seq Scan": {
+            "loops": "1",
+            "nodes": 1,
+            "row_visits_proxy": "20000"
+          }
+        },
+        "2000"
+      ],
+      "obtained": "1",
+      "private": true,
+      "unchanged": true,
+      "usage": {
+        "policy-identity": {
+          "unit": "count",
+          "value": "1"
+        }
+      }
+    },
+    "live-reverse": {
+      "counts": {
+        "policy-identity": "20001"
+      },
+      "error": null,
+      "gate": [
+        false,
+        "violation",
+        "matched"
+      ],
+      "legacy": [
+        "executed",
+        {
+          "Seq Scan": {
+            "loops": "1",
+            "nodes": 1,
+            "row_visits_proxy": "20000"
+          }
+        },
+        "2000"
+      ],
+      "obtained": "20001",
+      "private": true,
+      "unchanged": true,
+      "usage": {
+        "policy-identity": {
+          "unit": "count",
+          "value": "20001"
+        }
+      }
+    },
+    "long-alias": {
+      "counts": null,
+      "error": "invalid identifier",
+      "gate": null,
+      "legacy": null,
+      "private": true,
+      "unchanged": true,
+      "usage": null
+    },
+    "missing-table": {
+      "counts": null,
+      "error": "provide 1\u201332 reviewed PostgreSQL function counters",
+      "gate": null,
+      "legacy": null,
+      "private": true,
+      "unchanged": true,
+      "usage": null
+    },
+    "mixed": {
+      "counts": {
+        "opaque-helper": null,
+        "policy-identity": "0",
+        "row-filter": "17"
+      },
+      "error": null,
+      "gate": null,
+      "legacy": [
+        "executed",
+        {
+          "Seq Scan": {
+            "loops": "1",
+            "nodes": 1,
+            "row_visits_proxy": "2"
+          }
+        },
+        "2"
+      ],
+      "private": true,
+      "unchanged": true,
+      "usage": {
+        "opaque-helper": {
+          "unit": "count",
+          "value": null
+        },
+        "policy-identity": {
+          "unit": "count",
+          "value": "0"
+        },
+        "row-filter": {
+          "unit": "count",
+          "value": "17"
+        }
+      }
+    },
+    "negative": {
+      "counts": null,
+      "error": "invalid plan counter",
+      "gate": null,
+      "legacy": null,
+      "private": true,
+      "unchanged": true,
+      "usage": null
+    },
+    "planned": {
+      "counts": null,
+      "error": "function stats require observed plan execution",
+      "gate": null,
+      "legacy": null,
+      "private": true,
+      "unchanged": true,
+      "usage": null
+    },
+    "too-many": {
+      "counts": null,
+      "error": "provide 1\u201332 reviewed PostgreSQL function counters",
+      "gate": null,
+      "legacy": null,
+      "private": true,
+      "unchanged": true,
+      "usage": null
+    },
+    "unavailable": {
+      "counts": {
+        "policy-identity": null
+      },
+      "error": null,
+      "gate": [
+        false,
+        "unknown",
+        null
+      ],
+      "legacy": [
+        "executed",
+        {
+          "Seq Scan": {
+            "loops": "1",
+            "nodes": 1,
+            "row_visits_proxy": "2"
+          }
+        },
+        "2"
+      ],
+      "private": true,
+      "unchanged": true,
+      "usage": {
+        "policy-identity": {
+          "unit": "count",
+          "value": null
+        }
+      }
+    },
+    "unsafe-alias": {
+      "counts": null,
+      "error": "invalid identifier",
+      "gate": null,
+      "legacy": null,
+      "private": true,
+      "unchanged": true,
+      "usage": null
+    },
+    "zero": {
+      "counts": {
+        "policy-identity": "0"
+      },
+      "error": null,
+      "gate": [
+        true,
+        "pass",
+        null
+      ],
+      "legacy": [
+        "executed",
+        {
+          "Seq Scan": {
+            "loops": "1",
+            "nodes": 1,
+            "row_visits_proxy": "2"
+          }
+        },
+        "2"
+      ],
+      "private": true,
+      "unchanged": true,
+      "usage": {
+        "policy-identity": {
+          "unit": "count",
+          "value": "0"
+        }
+      }
+    }
+  },
+  "suite": "postgres-transaction-helper-evidence",
+  "version": 1
+}

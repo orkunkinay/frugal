@@ -962,6 +962,7 @@
       "suite": "postgres-read-only-index-benefit"
     },
     "postgres-transaction-helper-evidence": {
+      "baseline_commit": "7c061876bf29bc44d6fbcffb63f513bee1cfcb8d",
       "estimate": {
         "confidence": ".87",
         "effort_usd": 3,
@@ -975,9 +976,13 @@
         "seconds": 50,
         "tokens": 6900
       },
+      "evidence": "rsi/evidence/postgres-transaction-helper-evidence.json",
+      "evidence_sha256": "182ee6f5e1c9575d19a249dafe8cb900867cdb6ffb89ea65f0a5ebabc18b2130",
+      "experiment_elapsed_ms": "1316",
       "hypothesis": "Attach reviewed transaction-scoped function calls to captured PostgreSQL plans so existing measured gates can block repeated helper work even when scan visits stay the same. Preserve workload and output matching and never treat absent tracking as zero.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "b619871c6d403e0c0332b6d9ed869c12269710ca",
+      "status": "accepted",
+      "suite": "postgres-transaction-helper-evidence"
     },
     "prefix-only-compression-transfer": {
       "baseline_commit": "ed41ad4fe4e21fa5c094bf734ce48379afc3571c",
