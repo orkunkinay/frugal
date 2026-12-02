@@ -1,0 +1,63 @@
+{
+  "account": "storage",
+  "group_limit": 50,
+  "response": {
+    "data": {
+      "viewer": {
+        "accounts": [
+          {
+            "r2OperationsAdaptiveGroups": [
+              {
+                "dimensions": {
+                  "actionType": "ListObjects"
+                },
+                "sum": {
+                  "requests": 20
+                }
+              },
+              {
+                "dimensions": {
+                  "actionType": "PutObject"
+                },
+                "sum": {
+                  "requests": 3
+                }
+              },
+              {
+                "dimensions": {
+                  "actionType": "HeadObject"
+                },
+                "sum": {
+                  "requests": 5
+                }
+              },
+              {
+                "dimensions": {
+                  "actionType": "GetObject"
+                },
+                "sum": {
+                  "requests": "20.5"
+                }
+              },
+              {
+                "dimensions": {
+                  "actionType": "DeleteObject"
+                },
+                "sum": {
+                  "requests": 7
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "errors": null
+  },
+  "scope": "reviewed-asset-traffic",
+  "version": 1,
+  "window": {
+    "end": "2026-11-03T00:00:00Z",
+    "start": "2026-11-01T00:00:00Z"
+  }
+}

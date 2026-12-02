@@ -52,6 +52,12 @@ Run `python3 scripts/frugal.py estimate examples/r2-workload.json --as-of 2026-1
 
 Supply the provider's billed storage basis before Frugal rounds it. Infrequent Access has a 30-day minimum even for earlier deletion, movement, or replacement. Frugal prices reviewed GB-month and retrieval quantities and leaves object-lifecycle reconstruction to separate evidence. Obtain retrieved GB separately from request counts. Taxes, invoice rounding and adjacent products need their own inputs. [Storage duration and retrieval](https://developers.cloudflare.com/r2/pricing/#minimum-storage-duration)
 
+### Import R2 operation analytics
+
+Run `python3 scripts/frugal.py import-r2-operations examples/r2-actions.json` on one reviewed account or bucket export from `r2OperationsAdaptiveGroups`. Request only `sum { requests }` and `dimensions { actionType }`. Supply the query's actual `group_limit`, a UTC window of up to 31 days, and local account and scope aliases. Keep credentials, provider account IDs, bucket names and object keys out of the file. [Cloudflare operation query](https://developers.cloudflare.com/r2/platform/metrics-analytics/#operations) · [Synthetic export](../examples/r2-actions.json)
+
+The report uses documented actions such as `ListObjects` for Class A, `HeadObject` and `GetObject` for Class B, and free actions such as `DeleteObject`. An unreadable, unknown or potentially truncated class can still have a known subtotal among returned groups. Adaptive attempts do not establish invoiced operations, storage classes or exemptions for failed requests. Use separate billing evidence for the four priced operation meters. [R2 operation classes and failed requests](https://developers.cloudflare.com/r2/pricing/)
+
 ## Review text inference token usage
 
 Run `python3 scripts/frugal.py import-token-usage examples/token-usage.json` with a reviewed summary for one model, billing rate class, and time window. Use local aliases in `account`, `scope`, `source`, and optional `workload`. Keep prompts, credentials and identifiers from individual requests out of the envelope.
