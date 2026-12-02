@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "suites": {
+    "incomplete-candidate-evidence": {
+      "scenarios": ["positive", "rejected", "unavailable-candidate", "unavailable-baseline", "unknown-quality",
+                    "quality-fail-with-missing", "unavailable-claimed-pass", "absent-observation", "bad-numeric",
+                    "quality-type", "bad-control-quality", "dirty", "dropped-scenario", "unknown-requirement",
+                    "audit-relabel", "archive-inconclusive"],
+      "statuses": {
+        "positive": "accepted",
+        "rejected": "rejected",
+        "unavailable-candidate": "inconclusive",
+        "unavailable-baseline": "inconclusive",
+        "unknown-quality": "inconclusive",
+        "quality-fail-with-missing": "rejected",
+        "unavailable-claimed-pass": "invalid",
+        "absent-observation": "invalid",
+        "bad-numeric": "invalid",
+        "quality-type": "invalid",
+        "bad-control-quality": "invalid",
+        "dirty": "invalid",
+        "dropped-scenario": "invalid",
+        "unknown-requirement": "invalid",
+        "audit-relabel": "inconclusive",
+        "archive-inconclusive": "inconclusive"
+      },
+      "quality": "Use a controlled copy of a committed protocol and valid paired artifact. Validate record, audit and archival in a temporary directory with real Git ancestry and a simulated committed snapshot. Unavailable declared observations must never count as acceptance or rejection when quality is unresolved. A known quality failure still rejects. Preserve known results and local audit rechecks. Refuse malformed inputs without changing the queued entry."
+    }
+  }
+}
