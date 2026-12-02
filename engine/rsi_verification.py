@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "cloudflare-r2-rounded-catalog": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                     "benchmarks/rsi_billing_increments.py"),
     "rounded-monthly-billable-quantities": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "postgres-self-time-meter-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                           "benchmarks/rsi_postgres_function_evidence.py",
@@ -228,6 +230,8 @@ SUITES = {
     "incomplete-candidate-evidence": ("rsi/evidence-completeness-protocol-v1.json",
                                       "benchmarks/rsi_evidence_completeness.py"),
     "paired-net-value-scenarios": ("rsi/paired-net-value-protocol-v1.json", "benchmarks/rsi_paired_net_value.py"),
+    "cloudflare-r2-rounded-catalog": ("rsi/cloudflare-r2-price-protocol-v1.json",
+                                     "benchmarks/rsi_cloudflare_r2_prices.py"),
     "rounded-monthly-billable-quantities": ("rsi/billing-increments-protocol-v1.json",
                                            "benchmarks/rsi_billing_increments.py"),
     "postgres-self-time-meter-evidence": ("rsi/postgres-self-time-protocol-v1.json",
@@ -1234,6 +1238,20 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                          and (key in contract["invalid"] or (row["equals"] is True
                               and [row["values"], row["diag"]] == contract["expected"][key]))
                          for key, row in rows.items())
+        elif suite == "cloudflare-r2-rounded-catalog":
+            passed = rows["workers"] == reference["workers"] and rows["workers"]["total"] == "6.5"
+            for name, row in rows.items():
+                if name == "workers":
+                    continue
+                passed &= (reference[name] == {"present": False} and row["present"] is True
+                           and row["error"] == contract["errors"].get(name))
+                if row["error"] is None:
+                    passed &= (row["source"] is True and row["fixed"] == "0" and row["retrieved"] == "2026-12-02"
+                               and [row["total"], row["known"]] == contract["totals"][name]
+                               and row["unknown"] == contract["unknown"].get(name, [])
+                               and row["stale"] == (["assets"] if name == "stale-prices" else [])
+                               and row["units"] == contract["units"].get(name, {})
+                               and row["costs"] == contract["costs"][name])
         elif suite == "rounded-monthly-billable-quantities":
             seeded = rows["seeded"]
             passed = (reference["seeded"]["tested"] == 0

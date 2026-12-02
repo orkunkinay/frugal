@@ -36,7 +36,7 @@ function setupMenu() {
   });
 }
 
-// Workers Paid snapshot from pricing/catalog.json, revision 2026-11-30.1.
+// Workers Paid snapshot from pricing/catalog.json, revision 2026-12-02.1.
 const pricing = {
   fixed: 5,
   requestsIncluded: 10_000_000,

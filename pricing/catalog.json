@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": "2026-11-30.1",
+  "revision": "2026-12-02.1",
   "profiles": {
     "vercel-hobby": {
       "currency": "USD",
@@ -198,6 +198,122 @@
               "up_to": null,
               "price": "1",
               "per": 1000000
+            }
+          ]
+        }
+      }
+    },
+    "cloudflare-r2": {
+      "currency": "USD",
+      "retrieved": "2026-12-02",
+      "valid_days": 60,
+      "fixed": 0,
+      "sources": [
+        "https://developers.cloudflare.com/r2/pricing/"
+      ],
+      "meters": {
+        "standard_storage_gb_month": {
+          "unit": "GB-month",
+          "included": 10,
+          "billing_increment": 1,
+          "tiers": [
+            {
+              "up_to": null,
+              "price": "0.015"
+            }
+          ]
+        },
+        "standard_class_a": {
+          "unit": "count",
+          "included": 1000000,
+          "billing_increment": 1000000,
+          "tiers": [
+            {
+              "up_to": null,
+              "price": "4.50",
+              "per": 1000000
+            }
+          ]
+        },
+        "standard_class_b": {
+          "unit": "count",
+          "included": 10000000,
+          "billing_increment": 1000000,
+          "tiers": [
+            {
+              "up_to": null,
+              "price": "0.36",
+              "per": 1000000
+            }
+          ]
+        },
+        "standard_retrieval_gb": {
+          "unit": "GB",
+          "tiers": [
+            {
+              "up_to": null,
+              "price": 0
+            }
+          ]
+        },
+        "infrequent_storage_gb_month": {
+          "unit": "GB-month",
+          "billing_increment": 1,
+          "tiers": [
+            {
+              "up_to": null,
+              "price": "0.01"
+            }
+          ]
+        },
+        "infrequent_class_a": {
+          "unit": "count",
+          "billing_increment": 1000000,
+          "tiers": [
+            {
+              "up_to": null,
+              "price": "9.00",
+              "per": 1000000
+            }
+          ]
+        },
+        "infrequent_class_b": {
+          "unit": "count",
+          "billing_increment": 1000000,
+          "tiers": [
+            {
+              "up_to": null,
+              "price": "0.90",
+              "per": 1000000
+            }
+          ]
+        },
+        "infrequent_retrieval_gb": {
+          "unit": "GB",
+          "billing_increment": 1,
+          "tiers": [
+            {
+              "up_to": null,
+              "price": "0.01"
+            }
+          ]
+        },
+        "direct_egress_gb": {
+          "unit": "GB",
+          "tiers": [
+            {
+              "up_to": null,
+              "price": 0
+            }
+          ]
+        },
+        "buckets": {
+          "unit": "count",
+          "included": 100000,
+          "tiers": [
+            {
+              "up_to": null,
+              "price": "0.10"
             }
           ]
         }
