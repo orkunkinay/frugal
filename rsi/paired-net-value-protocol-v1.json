@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "suites": {
+    "paired-net-value-scenarios": {
+      "scenarios": ["growth", "mixed", "no-upside", "unknown-overhead", "unknown-baseline", "ranges",
+                    "near-zero", "measured", "legacy", "empty", "exceeds-limit", "invalid-name", "mixed-mode"],
+      "targets": {
+        "growth": ["candidate-positive", ["35", "270"], ["15", "60"], ["20", "210"]],
+        "mixed": ["measure", ["25", "35"], ["15", "60"], ["-35", "20"]],
+        "no-upside": ["stop", ["10", "20"], ["10", "30"], ["-10", "0"]],
+        "unknown-overhead": ["measure", ["35", "270"], null, null],
+        "unknown-baseline": ["measure", null, null, null],
+        "ranges": ["candidate-positive", ["35", "55"], ["15", "18"], ["17", "40"]],
+        "near-zero": ["candidate-positive", ["1/1000000000000000000000000000000", "1/1000000000000000000000000000000"], ["0", "0"], ["1/1000000000000000000000000000000", "1/1000000000000000000000000000000"]],
+        "measured": ["candidate-positive", ["35", "270"], ["15", "60"], ["20", "210"]],
+        "legacy": ["measure", ["-630", "935"], ["15", "60"], ["-690", "920"]]
+      },
+      "errors": {
+        "empty": "paired net value requires 1–20 scenarios",
+        "exceeds-limit": "paired net value requires 1–20 scenarios",
+        "invalid-name": "invalid identifier",
+        "mixed-mode": "supply either a single cost interval or paired scenarios"
+      },
+      "quality": "Preserve the legacy report and realistic per-scenario bounds. Calculate a robust decision only over the explicit matched scenarios, never by crossing two traffic regimes. Keep unknown and mixed-sign outcomes inconclusive. Verify a precision boundary and reject malformed configuration without changing the unpaired baseline."
+    }
+  }
+}
