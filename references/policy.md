@@ -19,6 +19,8 @@ A projected check on usage quantities can run without a price catalogue, includi
 
 Create output digests in a trusted application test for the same workload ID and deterministic output contract. Compare the ordered responses or stable observable state that the change must preserve. Confirm freshness, permissions and other behaviors with separate assertions wherever the fingerprint does not cover them. Keep private replay artifacts in the application's trusted test environment.
 
+For a PostgreSQL query replay, export each executed plan with `import-postgres-plan --measurement`. For example, a `max_increase` of zero on `postgres/scan_row_visits_proxy` with unit `count` checks for higher approximate scan work. Add `match_outputs` for independently fingerprinted result values. Test write costs and latency separately and keep the replay environment comparable. [Export format](providers.md#postgresql-query-plan-evidence)
+
 ```sh
 python3 scripts/frugal.py scan . --base origin/main
 python3 scripts/frugal.py check frugal.json candidate.json --kind measured --baseline baseline.json

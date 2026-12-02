@@ -72,6 +72,8 @@ Run `python3 scripts/frugal.py import-postgres-plan examples/postgres-plan.json`
 
 Planned output rows are estimates. For supported executed scan nodes, the row-visit proxy combines emitted rows and filter or recheck rejects with the reported loop count. Per-loop averages may have been rounded. The root's buffer counts already include descendants. Unsupported scans and missing observations can leave the aggregate unknown. Use these counts to compare matched workloads and confirm product behavior separately. Provider charges, network transfer and index maintenance need their own evidence. [Local plan evidence](../rsi/evidence/postgres-execution-plan-evidence.json)
 
+Add `--measurement` to export an executed plan as a partial measured snapshot for `frugal check --kind measured`. Available metrics are `postgres/scan_row_visits_proxy`, `postgres/query_output_rows_proxy` and `postgres/shared_block_reads` in `count`, and `postgres/execution_ms` in `ms`. Supply the same reviewed `workload` alias for baseline and candidate. Optional `window` and `output_sha256` follow the [policy format](policy.md). Capture the fingerprint from the actual application response under a known test contract. The number of result rows alone cannot prove equivalent output.
+
 ## Add or update a provider
 
 1. Add config or SDK signals in `engine/providers.py` and a positive and negative fixture. Keep the detector evidentiary.
