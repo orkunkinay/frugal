@@ -60,6 +60,8 @@ When reviewing log volume, distinguish optional application detail from the summ
 
 ### Price Cloudflare Queues
 
+Use `scan <repo> --json` to inspect declared producer and consumer settings. The report keeps queue, binding, and environment names private. It exposes explicit batch limits, retry counts and whether a dead-letter queue is declared. Review the actual environment and queue configuration before using them as assumptions. [Wrangler queue declarations](https://developers.cloudflare.com/workers/wrangler/configuration/#queues)
+
 Run `python3 scripts/frugal.py estimate examples/cloudflare-queues-workload.json --as-of 2026-12-02` to reproduce the provider's modeled $35.60 in monthly operation charges. Supply `standard_operations` and `queues` for one Workers Paid billing account. Pool operations before applying the account allowance. Direct queue egress carries no charge in this tariff. Worker execution, downstream services, and Free daily limits need separate models. [Queue pricing](https://developers.cloudflare.com/queues/platform/pricing/) · [Queue limits](https://developers.cloudflare.com/queues/platform/limits/)
 
 Check how many paid operations each message generated. Queues count reads, writes and deletions in decimal 64 KB chunks. Internal metadata contributes to message size, and retries and empty pull requests add documented reads. A batch can change consumer invocations without reducing operations billed for its individual messages. Review account usage before substituting message or batch counts. [Batching, retries and polling](https://developers.cloudflare.com/queues/configuration/batching-retries/)
