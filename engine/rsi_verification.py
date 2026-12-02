@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "bounded-historical-rsi-lookup": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                    "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "decision-aware-billing-block-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                               "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "reviewed-shared-meter-ranges": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -228,6 +230,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "bounded-historical-rsi-lookup": ("rsi/historical-lookup-protocol-v1.json",
+                                    "benchmarks/rsi_historical_lookup.py"),
     "decision-aware-billing-block-evidence": ("rsi/block-decision-question-protocol-v1.json",
                                               "benchmarks/rsi_block_decision_question.py"),
     "reviewed-shared-meter-ranges": ("rsi/reviewed-meter-ranges-protocol-v1.json",
@@ -906,6 +910,13 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "bounded-historical-rsi-lookup":
+            fields = ("status", "record_status", "message", "revision_valid", "calls", "reason")
+            passed = (all(reference[name]["lookup"] is None and rows[name]["manual"] == reference[name]["manual"]
+                          and [rows[name]["lookup"][key] for key in fields] == expected
+                          for name, expected in contract["expected"].items())
+                      and all(rows[name]["lookup"]["calls"] < reference[name]["manual"]["calls"]
+                              for name in contract["fewer_git_processes"]))
         elif suite == "decision-aware-billing-block-evidence":
             def summarize_block(row):
                 if row is None or "error" in row:

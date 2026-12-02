@@ -408,6 +408,31 @@ def frozen_blobs(revisions):
     return read(revisions, git)
 
 
+def lookup(path, kind, key, limit):
+    from engine.rsi_history import historical_entry
+
+    if not 1 <= limit <= 256 or kind not in {"decision", "lesson"}:
+        raise ValueError("history lookup requires a collection and a 1–256 revision limit")
+    key = identifier(key)
+    collection = "hypotheses" if kind == "decision" else "entries"
+    active_statuses = HYPOTHESIS_STATUSES if kind == "decision" else LESSON_STATUSES
+    try:
+        active = versioned(load(path))[collection].get(key)
+    except FileNotFoundError:
+        active = None
+    result = dict(version=1, id=key, kind=kind)
+    if active is not None:
+        if not isinstance(active, dict) or active.get("status") not in active_statuses:
+            raise ValueError("invalid active record")
+        return dict(result, status="active", record=active)
+    completed = tuple(DECISION_STATUSES.values()) if kind == "decision" else LESSON_STATUSES
+    relative = path.resolve().relative_to(ROOT.resolve()).as_posix()
+    entry, history = historical_entry(relative, collection, key, completed, limit, git)
+    if entry is None:
+        return dict(result, status="unavailable", history=history)
+    return dict(result, status="historical", record=entry, history=history)
+
+
 def verdict(state, evidence, entry=None, *, history=None, blob_reader=None):
     from engine.rsi_verification import verdict as verify
 
@@ -621,6 +646,10 @@ def main():
     retention = commands.add_parser("archive", help="archive selected entries already preserved in Git")
     retention.add_argument("kind", choices=("decision", "lesson"))
     retention.add_argument("keys", nargs="+")
+    recovery = commands.add_parser("lookup", help="find an experiment or lesson by its exact ID")
+    recovery.add_argument("kind", choices=("decision", "lesson"))
+    recovery.add_argument("id")
+    recovery.add_argument("--history-limit", type=int, default=64, help="maximum local file revisions to inspect")
     value = commands.add_parser("value")
     value.add_argument("document", type=Path)
     args = parser.parse_args()
@@ -652,6 +681,9 @@ def main():
         elif args.command == "archive":
             path = args.state if args.kind == "decision" else ROOT / "rsi/knowledge.json"
             result = archive(path, args.kind, args.keys)
+        elif args.command == "lookup":
+            path = args.state if args.kind == "decision" else ROOT / "rsi/knowledge.json"
+            result = lookup(path, args.kind, args.id, args.history_limit)
         else:
             result = net_value(load(args.document))
     except (OSError, KeyError, TypeError, ValueError, AttributeError, ImportError,
