@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "suites": {
+    "instance-local-coalescing": {
+      "scenarios": ["ordinary", "one-worker", "split-workers", "key-affinity", "reversal", "bounded",
+                    "limited", "unknown-bytes", "seeded", "missing-worker", "bad-worker", "null-workers"],
+      "choices": {
+        "one-worker": {"workers": 1, "global": 1, "local": 1},
+        "split-workers": {"workers": 4, "global": 1, "local": 4},
+        "key-affinity": {"workers": 2, "global": 2, "local": 2},
+        "reversal": {"workers": 2, "global": 4, "local": 2}
+      },
+      "errors": {
+        "missing-worker": "worker IDs must align with ordered requests",
+        "bad-worker": "worker IDs must be opaque nonnegative 32-bit integers",
+        "null-workers": "worker IDs must align with ordered requests"
+      },
+      "quality": "Preserve every previous comparison at identical inputs. Apply worker locality independently of route identity, latency constraints and fallback semantics. Compare all modeled metrics with independent replay, including variable durations, competing work and cases where a worker-local leader outlives the single-scope leader. Report only aggregate worker counts."
+    }
+  }
+}
