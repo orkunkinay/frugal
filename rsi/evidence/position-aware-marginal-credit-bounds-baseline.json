@@ -1,0 +1,129 @@
+{
+  "candidate_base": "4247151cbfbb458650dcc99d198c00c4b17326da",
+  "candidate_dirty": false,
+  "elapsed_ms": 124,
+  "passed": null,
+  "protocol_anchor": "4247151cbfbb458650dcc99d198c00c4b17326da",
+  "protocol_digest": "264e0ceb920740f0149d21088879813506df80fde5da7283770a937364a2c2de",
+  "rows": {
+    "after-credit": {
+      "error": null,
+      "gross": [
+        "2",
+        "2"
+      ],
+      "net": [
+        "0",
+        "2"
+      ]
+    },
+    "bad-keys": {
+      "error": null,
+      "gross": [
+        "4",
+        "4"
+      ],
+      "net": [
+        "0",
+        "4"
+      ]
+    },
+    "covered": {
+      "error": null,
+      "gross": [
+        "2",
+        "2"
+      ],
+      "net": [
+        "0",
+        "2"
+      ]
+    },
+    "ineligible": {
+      "error": null,
+      "gross": [
+        "4",
+        "4"
+      ],
+      "net": [
+        "4",
+        "4"
+      ]
+    },
+    "other-exact": {
+      "error": null,
+      "gross": [
+        "4",
+        "4"
+      ],
+      "net": [
+        "0",
+        "4"
+      ]
+    },
+    "other-funds-used": {
+      "error": null,
+      "gross": [
+        "4",
+        "4"
+      ],
+      "net": [
+        "0",
+        "4"
+      ]
+    },
+    "other-range": {
+      "error": null,
+      "gross": [
+        "4",
+        "4"
+      ],
+      "net": [
+        "0",
+        "4"
+      ]
+    },
+    "reverse": {
+      "error": null,
+      "gross": [
+        "4",
+        "4"
+      ],
+      "net": [
+        "0",
+        "4"
+      ]
+    },
+    "rounded": {
+      "error": null,
+      "gross": [
+        "0",
+        "20"
+      ],
+      "net": [
+        "0",
+        "20"
+      ]
+    },
+    "seeded": {
+      "cases": 90,
+      "gross_matches": 90,
+      "net_matches": 42,
+      "targets": "63874e40890b0cbd1d23992eeebf8b57f4cccb319f6a828702460ed715645978",
+      "tightens": 48
+    },
+    "spike": {
+      "error": null,
+      "gross": [
+        "2",
+        "6"
+      ],
+      "net": [
+        "0",
+        "6"
+      ]
+    }
+  },
+  "suite": "position-aware-marginal-credit-bounds",
+  "version": 1
+}
