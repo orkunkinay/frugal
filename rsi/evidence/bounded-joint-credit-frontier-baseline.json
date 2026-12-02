@@ -1,0 +1,92 @@
+{
+  "candidate_base": "629f6d3038d16caee482304cc4b28b5ffc8eeab8",
+  "candidate_dirty": false,
+  "elapsed_ms": 68,
+  "passed": null,
+  "protocol_anchor": "629f6d3038d16caee482304cc4b28b5ffc8eeab8",
+  "protocol_digest": "eb7123d962c9198719b3f4c54a2532f5bf90ac1cff10c461cfa8384530104fad",
+  "rows": {
+    "cutoff": {
+      "cap": 256,
+      "combinations": 4096,
+      "old": 3190,
+      "result": null,
+      "target": 1595
+    },
+    "dominated": {
+      "cap": 64,
+      "combinations": 15625,
+      "old": 30,
+      "result": null,
+      "target": 30
+    },
+    "finite-other": {
+      "cap": 64,
+      "combinations": 1,
+      "old": 5,
+      "result": null,
+      "target": 5
+    },
+    "loose-upper": {
+      "cap": 64,
+      "combinations": 3,
+      "old": 10,
+      "result": null,
+      "target": 3
+    },
+    "mixed": {
+      "cap": 64,
+      "combinations": 1,
+      "old": 6,
+      "result": null,
+      "target": 6
+    },
+    "no-addition": {
+      "cap": 64,
+      "combinations": 1,
+      "old": 4,
+      "result": null,
+      "target": 4
+    },
+    "no-credit": {
+      "cap": 64,
+      "combinations": 4,
+      "old": 7,
+      "result": null,
+      "target": 7
+    },
+    "seeded": {
+      "cases": 120,
+      "combinations": 3016,
+      "loose": 9,
+      "matched": 0,
+      "processed_pairs": 0,
+      "targets": "0e88d00fe6c5bf6a94764727b620ab34bf674f1868ac84043d465609e35b95ba",
+      "zero_search": 0
+    },
+    "shared": {
+      "cap": 64,
+      "combinations": 1,
+      "old": 6,
+      "result": null,
+      "target": 6
+    },
+    "unbounded-other": {
+      "cap": 64,
+      "combinations": 1,
+      "old": 6,
+      "result": null,
+      "target": 6
+    },
+    "within-cap": {
+      "cap": 256,
+      "combinations": 128,
+      "old": 104,
+      "result": null,
+      "target": 52
+    }
+  },
+  "suite": "bounded-joint-credit-frontier",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
