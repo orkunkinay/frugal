@@ -1,0 +1,170 @@
+{
+  "candidate_base": "e34b0cea3383c38e5a74369ad338911aabfb617c",
+  "candidate_dirty": false,
+  "elapsed_ms": 160,
+  "passed": null,
+  "protocol_anchor": "e34b0cea3383c38e5a74369ad338911aabfb617c",
+  "protocol_digest": "268ee6336111ce98c925c7cbabb03062666db6634132372ea9f80593f8e6ca36",
+  "rows": {
+    "above-threshold": {
+      "digest": "7b375b940fda8913d57b4d6ceb6071320d81f7bdf2f9dfd8c888a393fb1c3e4f",
+      "gross": [
+        null,
+        null
+      ],
+      "reason": "variable-rounded-position"
+    },
+    "block": {
+      "digest": "7b375b940fda8913d57b4d6ceb6071320d81f7bdf2f9dfd8c888a393fb1c3e4f",
+      "gross": [
+        null,
+        null
+      ],
+      "reason": "variable-rounded-position"
+    },
+    "both-sides": {
+      "digest": "f424bea05ebeb3535c7642f0baf469e53c46b53cf6b07e717c2e6906543a007a",
+      "gross": [
+        null,
+        null
+      ],
+      "reason": "variable-rounded-position"
+    },
+    "finite": {
+      "digest": "76754171f1c966f8daae12bc2ed32918e285728352c59cc0cd36377acfc56a8d",
+      "gross": [
+        null,
+        null
+      ],
+      "reason": "variable-rounded-position"
+    },
+    "finite-unbounded": {
+      "digest": "76754171f1c966f8daae12bc2ed32918e285728352c59cc0cd36377acfc56a8d",
+      "gross": [
+        null,
+        null
+      ],
+      "reason": "variable-rounded-position"
+    },
+    "fractional-spike": {
+      "digest": "1a145dc17981b790e4d6370615752bf01c20ee7aae8bb0025e5114f0e7e17e25",
+      "gross": [
+        null,
+        null
+      ],
+      "reason": "variable-rounded-position"
+    },
+    "free": {
+      "digest": "f424bea05ebeb3535c7642f0baf469e53c46b53cf6b07e717c2e6906543a007a",
+      "gross": [
+        null,
+        null
+      ],
+      "reason": "variable-rounded-position"
+    },
+    "infinite": {
+      "digest": "76754171f1c966f8daae12bc2ed32918e285728352c59cc0cd36377acfc56a8d",
+      "gross": [
+        null,
+        null
+      ],
+      "reason": "variable-rounded-position"
+    },
+    "legacy-exact": {
+      "digest": "abd8d5cd5532f16c59a4976a320c1245368852f58870f92a87d851de70b9da4c",
+      "gross": [
+        "11",
+        "11"
+      ],
+      "reason": null
+    },
+    "legacy-round-inside": {
+      "digest": "16f6fe4672fceea95051b50ebba347a8a69c014ca50eefe36f74bb4622bdb841",
+      "gross": [
+        "0",
+        "0"
+      ],
+      "reason": null
+    },
+    "legacy-round-start": {
+      "digest": "df37c38fbf18efeced8e9bc97865f15f765ea157f491d0176f2b845371adf88d",
+      "gross": [
+        "2",
+        "2"
+      ],
+      "reason": null
+    },
+    "legacy-stale": {
+      "digest": "34cd0d53b6c76b75308da552e0c1839f077e4ffff5204066ffa6fd7008df326c",
+      "gross": [
+        null,
+        null
+      ],
+      "reason": "stale-pricing"
+    },
+    "monthly-operations": {
+      "digest": "7b375b940fda8913d57b4d6ceb6071320d81f7bdf2f9dfd8c888a393fb1c3e4f",
+      "gross": [
+        null,
+        null
+      ],
+      "reason": "variable-rounded-position"
+    },
+    "near-zero": {
+      "digest": "b2a96d1e0bbc2e843378dde616f203759d3c2fe7572da2464fe015a3255dec8f",
+      "gross": [
+        null,
+        null
+      ],
+      "reason": "variable-rounded-position"
+    },
+    "past-finite": {
+      "digest": "76754171f1c966f8daae12bc2ed32918e285728352c59cc0cd36377acfc56a8d",
+      "gross": [
+        null,
+        null
+      ],
+      "reason": "variable-rounded-position"
+    },
+    "seeded": {
+      "cases": 100,
+      "matched": 0,
+      "targets": "bfa9d4d99b81b4fe19916c2b5ab74a63c698ca936885b8ef8ba290aff330b37f",
+      "unavailable": 100
+    },
+    "spike": {
+      "digest": "76754171f1c966f8daae12bc2ed32918e285728352c59cc0cd36377acfc56a8d",
+      "gross": [
+        null,
+        null
+      ],
+      "reason": "variable-rounded-position"
+    },
+    "threshold": {
+      "digest": "7b375b940fda8913d57b4d6ceb6071320d81f7bdf2f9dfd8c888a393fb1c3e4f",
+      "gross": [
+        null,
+        null
+      ],
+      "reason": "variable-rounded-position"
+    },
+    "whole-block": {
+      "digest": "87104156782924581cc013fef4fc93d1aedf920ea7dcb2fff08d3d58ec0768ae",
+      "gross": [
+        null,
+        null
+      ],
+      "reason": "variable-rounded-position"
+    },
+    "wide": {
+      "digest": "3fe2503cbfb243ae14e66e9a419f85a7d3c49d06bd0d304b4d5fd7187f3b5db8",
+      "gross": [
+        null,
+        null
+      ],
+      "reason": "variable-rounded-position"
+    }
+  },
+  "suite": "rounded-marginal-meter-bounds",
+  "version": 1
+}
