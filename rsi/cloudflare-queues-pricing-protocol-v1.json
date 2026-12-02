@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "suites": {
+    "cloudflare-queues-monthly-pricing": {
+      "scenarios": ["published-small", "published-large", "operation-edge", "queue-edge", "both-edge", "pooled", "unknown-queues", "stale", "catalog"],
+      "quality": "Price reviewed operation counts and queue counts for one Workers Paid billing account. Match Cloudflare examples and both inclusion edges. Pooled operations share one allowance. Keep unavailable queue quantities unresolved and direct queue egress zero. Preserve all other profiles.",
+      "sources": ["https://developers.cloudflare.com/queues/platform/pricing/"],
+      "expected": {
+        "published-small": ["35.6", "35.6", [], [], "0", "0", "0"],
+        "published-large": ["239.6", "239.6", [], [], "0", "0", "0"],
+        "operation-edge": ["0.0000004", "0.0000004", [], [], "0", "0", "0"],
+        "queue-edge": ["0.1", "0.1", [], [], "0", "0", "0"],
+        "both-edge": ["0.1000004", "0.1000004", [], [], "0", "0", "0"],
+        "pooled": ["0.2", "0.2", [], [], "0", "0", "0"],
+        "unknown-queues": [null, "0.2", ["queue/queues"], [], "0", null, "0"],
+        "stale": ["0", "0", [], ["queue"], "0", "0", "0"]
+      }
+    }
+  }
+}
