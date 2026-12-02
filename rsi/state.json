@@ -345,6 +345,24 @@
       "status": "accepted",
       "suite": "cloudflare-offline-import"
     },
+    "coalescing-latency-constrained-selection": {
+      "estimate": {
+        "confidence": ".87",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".86",
+        "impact_usd": 65,
+        "implementation_usd": 9,
+        "information_usd": 13,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 28,
+        "tokens": 3600
+      },
+      "hypothesis": "Choose the least shared wait that minimizes origin starts under a specified extra-latency limit. Check small exhaustive schedules, tied waits, unchanged traffic and a case in which standalone work is the economical choice.",
+      "status": "queued",
+      "suite": null
+    },
     "coalescing-overlap-replay": {
       "baseline_commit": "4131acfd6e5b96946d19d11ba886a5fb8b93a593",
       "estimate": {
@@ -800,6 +818,7 @@
       "suite": "paced-retry"
     },
     "paired-baseline-provenance": {
+      "baseline_commit": "60a8781e331bb9cc30483cca50a872aafbe1266f",
       "estimate": {
         "confidence": ".89",
         "effort_usd": 1,
@@ -813,9 +832,13 @@
         "seconds": 25,
         "tokens": 3100
       },
+      "evidence": "rsi/evidence/paired-baseline-provenance.json",
+      "evidence_sha256": "ef5274102fc2e9e4420c4636e270054c120354ac3e5b399c7df4a9e05871807e",
+      "experiment_elapsed_ms": "390",
       "hypothesis": "Require a new paired benchmark to prove that its committed baseline came from the same protocol and a clean earlier candidate. Preserve historical evidence and reject mismatched envelopes without adding Git calls on the recent-ancestry path.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "69209101bc02dcb752f583f3b52aaa4b03e9dff8",
+      "status": "accepted",
+      "suite": "paired-baseline-provenance"
     },
     "paired-scenario-frontier": {
       "baseline_commit": "5066051528cd09b13414b1002260c42d79767ffb",
