@@ -210,7 +210,7 @@ FINDING_TOPICS = {
     "exact-row-count": ("database", "overhead"),
     "network-timer": ("traffic", "overhead"), "dynamic-page": ("caching", "architecture"),
     "cache-bypass": ("caching", "freshness"), "unbounded-loop": ("reliability", "overhead"),
-    "provider-call": ("ai",), "image-transform": ("caching", "bandwidth"),
+    "provider-call": ("ai",), "nested-model-retry": ("ai", "reliability"), "image-transform": ("caching", "bandwidth"),
 }
 
 

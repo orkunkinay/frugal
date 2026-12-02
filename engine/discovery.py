@@ -2,7 +2,7 @@
 
 import ast
 from bisect import bisect_right
-from collections import defaultdict
+from collections import Counter, defaultdict
 from itertools import islice
 import json
 import os
@@ -73,6 +73,12 @@ RULES = {
                       "Set output and step budgets, deduplicate, and evaluate a smaller model.",
                       "A smaller model can change completion quality and fallback rates.",
                       "Record token counters and quality on a representative task set."),
+    "nested-model-retry": ("high", "high", "medium",
+                           "An identified Python model SDK call can retry inside an explicit application retry loop.",
+                           "operations × application attempts × (1 + SDK retries) × work per attempt",
+                           "Check the installed SDK and coordinate attempt limits, timeouts, and provider retry signals.",
+                           "Reducing retries can lose successful recovery. Failed attempts may have unresolved usage.",
+                           "Count transport attempts and successful responses under sustained failures and late recovery."),
     "unbounded-loop": ("medium", "high", "medium", "A syntactically infinite loop contains an outbound call.",
                        "attempts × per-attempt resource consumption",
                        "Verify exits and cap attempts and elapsed time. Use bounded retries with jitter.",
@@ -682,6 +688,145 @@ def eager_gather(node, modules, functions):
     return False
 
 
+MODEL_FACTORIES = {"openai": {"OpenAI", "AsyncOpenAI"}, "anthropic": {"Anthropic", "AsyncAnthropic"}}
+MODEL_METHODS = {"openai": {("responses", "create"), ("chat", "completions", "create")},
+                 "anthropic": {("messages", "create")}}
+MODEL_RETRY_ERRORS = {
+    provider: {(provider, name) for name in ("APIError", "APIConnectionError", "APITimeoutError", "APIStatusError",
+                                            "ConflictError", "InternalServerError", "RateLimitError")}
+    for provider in MODEL_FACTORIES
+}
+
+
+def attribute_chain(node):
+    members = []
+    while isinstance(node, ast.Attribute):
+        members.append(node.attr)
+        node = node.value
+    return node, tuple(reversed(members))
+
+
+def explicit_retry_setting(call, default):
+    if any(keyword.arg is None for keyword in call.keywords):
+        return None
+    for keyword in call.keywords:
+        if keyword.arg == "max_retries":
+            value = keyword.value
+            if isinstance(value, ast.Constant) and type(value.value) is int and value.value >= 0:
+                return value.value > 0
+            return None
+    return default
+
+
+def can_repeat_model_call(loop, bindings):
+    if isinstance(loop, ast.While):
+        return isinstance(loop.test, ast.Constant) and loop.test.value is True
+    call = loop.iter
+    if (not isinstance(call, ast.Call) or not isinstance(call.func, ast.Name) or call.func.id != "range"
+            or bindings["range"] or call.keywords or not 1 <= len(call.args) <= 3):
+        return False
+    if any(not isinstance(argument, ast.Constant)
+           and not (isinstance(argument, ast.UnaryOp) and isinstance(argument.operand, ast.Constant))
+           for argument in call.args):
+        return False
+    try:
+        values = [ast.literal_eval(argument) for argument in call.args]
+        if any(type(value) is not int for value in values):
+            return False
+        range(*values)[1]
+    except (ValueError, TypeError, IndexError):
+        return False
+    return True
+
+
+def model_retry_signals(tree):
+    bindings, modified, loops = Counter(), set(), []
+    for node in ast.walk(tree):
+        bindings.update(binding_names(node))
+        if isinstance(node, (ast.For, ast.While)) and len(node.body) == 1 and isinstance(node.body[0], ast.Try):
+            loops.append(node)
+        if isinstance(node, ast.Attribute) and isinstance(node.ctx, (ast.Store, ast.Del)):
+            root, _ = attribute_chain(node)
+            if isinstance(root, ast.Name):
+                modified.add(root.id)
+    if not loops or bindings["*"]:
+        return []
+
+    imports, modules, clients = {}, {}, {}
+
+    def unique(name):
+        return bindings[name] == 1 and name not in modified
+
+    for statement in tree.body:
+        if isinstance(statement, ast.Import):
+            for alias in statement.names:
+                name = alias.asname or alias.name
+                if alias.name in MODEL_FACTORIES and unique(name):
+                    modules[name] = alias.name
+        if isinstance(statement, ast.ImportFrom) and statement.level == 0 and statement.module in MODEL_FACTORIES:
+            for alias in statement.names:
+                name = alias.asname or alias.name
+                if unique(name):
+                    imports[name] = statement.module, alias.name
+
+    def sdk_symbol(expression):
+        root, members = attribute_chain(expression)
+        if isinstance(root, ast.Name):
+            if not members:
+                return imports.get(root.id)
+            if len(members) == 1 and root.id in modules:
+                return modules[root.id], members[0]
+
+    for statement in tree.body:
+        if isinstance(statement, ast.Assign) and len(statement.targets) == 1:
+            target, value = statement.targets[0], statement.value
+        elif isinstance(statement, ast.AnnAssign):
+            target, value = statement.target, statement.value
+        else:
+            continue
+        if isinstance(target, ast.Name) and unique(target.id) and isinstance(value, ast.Call):
+            factory = sdk_symbol(value.func)
+            if factory is not None and factory[1] in MODEL_FACTORIES[factory[0]]:
+                clients[target.id] = factory[0], explicit_retry_setting(value, True)
+    if not clients:
+        return []
+
+    signals = []
+    for loop in loops:
+        body = loop.body[0]
+        if (len(body.body) != 1 or not isinstance(body.body[0], ast.Return)
+                or body.finalbody or len(body.handlers) != 1 or not can_repeat_model_call(loop, bindings)):
+            continue
+        returned = body.body[0].value
+        call = returned.value if isinstance(returned, ast.Await) else returned
+        if not isinstance(call, ast.Call):
+            continue
+        receiver, method = attribute_chain(call.func)
+        override = None
+        if isinstance(receiver, ast.Call):
+            override = receiver
+            receiver, wrapper = attribute_chain(override.func)
+            if wrapper != ("with_options",):
+                continue
+        if not isinstance(receiver, ast.Name) or receiver.id not in clients:
+            continue
+        provider, capable = clients[receiver.id]
+        if override is not None:
+            capable = explicit_retry_setting(override, capable)
+        if not capable or method not in MODEL_METHODS[provider]:
+            continue
+        handler = body.handlers[0]
+        if len(handler.body) != 1 or not isinstance(handler.body[0], (ast.Continue, ast.Pass)):
+            continue
+        caught = handler.type.elts if isinstance(handler.type, ast.Tuple) else (handler.type,)
+        if any(error is None
+               or (isinstance(error, ast.Name) and error.id == "Exception" and not bindings["Exception"])
+               or sdk_symbol(error) in MODEL_RETRY_ERRORS[provider]
+               for error in caught):
+            signals.append(("nested-model-retry", call.lineno))
+    return signals
+
+
 def python_signals(source):
     tree = ast.parse(source)
     imports = []
@@ -712,6 +857,8 @@ def python_signals(source):
         unambiguous = {name for name, count in binding_counts.items() if count == 1 and not binding_counts["*"]}
         modules.intersection_update(unambiguous)
         functions.intersection_update(unambiguous)
+    if "try" in source and ("range" in source or "while" in source) and ("openai" in source or "anthropic" in source):
+        observations.extend(model_retry_signals(tree))
     for node in ast.walk(tree):
         if not isinstance(node, ast.Call):
             continue
