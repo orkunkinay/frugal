@@ -44,6 +44,8 @@ The report separates gross meter charges from conservative net bounds after elig
 
 For an eligible meter, optionally provide `other_eligible_gross` with `low` and `high` in the profile's currency. Include only gross charges from other eligible meters in the same account and cycle. A null upper bound means unknown, and omitting the field uses zero through unbounded. Frugal combines those bounds with charges already accrued on the selected meter and finds the net price across any credit crossings. [Shared credit evidence](../rsi/evidence/position-aware-marginal-credit-bounds.json)
 
+For a change that affects multiple meters with the same monthly credit, put all changes into the same `compare-workloads` scenario. In a local control, two $8 additions each fit a $10 credit when quoted individually. The whole account's modeled cost still rose by $6. [Joint credit experiment](../rsi/evidence/joint-increment-shared-credit.json)
+
 ## Billing-cycle forecast
 
 Use [the series example](../examples/series.json). Version 1 has `scope`, reviewed `source`, start and exclusive end dates, and increasing `points` with exclusive `through` dates and cumulative `usage` maps. Include only fully reported counters. Isolate one billing cycle and one consistent scope. The cut-off is the latest complete snapshot. A meter absent at that point remains unknown.

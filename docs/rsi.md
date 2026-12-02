@@ -560,6 +560,8 @@ The next comparison added rounded billing position ranges. One R2 Class A operat
 
 Including current eligible charges and optional bounds for other meters narrowed 48 of 90 modeled marginal net ranges. All 90 gross and net results matched rational enumeration, including rounded tariffs. A $2 increase beyond a depleted credit became exactly $2, and a different $2 increase became zero with enough credit remaining. Eleven controls took 144 ms. The model adds usage to one meter and holds other charges fixed within each comparison. [Credit evidence](../rsi/evidence/position-aware-marginal-credit-bounds.json)
 
+Quoting two $8 changes separately reused the same $10 credit and predicted zero additional cost. A joint accounting run gave $6. The experimental range calculation covered all 100 independent generated cases and reached the exact upper result in 92. Adding individual net estimates underestimated the upper cost in 16. In one correlated case, independent inputs produced $0–$8 around an exact $1 result, so preserve joint scenarios when available. Ten controls took 4 ms. [Joint credit evidence](../rsi/evidence/joint-increment-shared-credit.json)
+
 The dated R2 profile reproduced Cloudflare's $14.85 Standard, $29.90 Infrequent Access, and $104.40 asset-hosting estimates using the usage quantities in its tables. At the same operation count, a counterfactual using one million retrieved GB instead of the table's 1,000 GB came to $10,019.90. Twelve controls covered free allowances, shared buckets, rounding, missing quantities, stale prices, and the unchanged Workers quote. These are modeled examples, with the Infrequent Access minimum supplied as a reviewed storage quantity. [R2 profile evidence](../rsi/evidence/cloudflare-r2-rounded-catalog.json) · [Provider examples](https://developers.cloudflare.com/r2/pricing/#r2-billing-examples)
 
 Structured Wrangler declarations identified all seven R2 examples and excluded ten unsupported or irrelevant cases. JSON, JSONC, TOML, named environments and separate workspace projects preserved ordinary Workers discovery and source read counts. The local suite took 11 ms. Config discoveries establish possible resources, with the deployed environment and actual usage requiring separate evidence. [Binding evidence](../rsi/evidence/wrangler-r2-declaration-discovery.json)
@@ -774,6 +776,7 @@ python3 benchmarks/rsi_rounded_marginal_price.py --anchor e34b0ce --baseline b91
 python3 benchmarks/rsi_marginal_credit_bounds.py --anchor 4247151 --baseline 828dd77
 python3 benchmarks/rsi_record_lock_duration.py --anchor 00e33d1 --baseline 932a4d8
 python3 benchmarks/rsi_checked_worktree.py --anchor 8a51f88 --baseline 227f9e7
+python3 benchmarks/rsi_joint_marginal_credit.py --anchor 04fa211 --baseline c5b0413
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
