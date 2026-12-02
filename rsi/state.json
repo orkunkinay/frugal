@@ -185,6 +185,7 @@
       "suite": "route-change-bounds"
     },
     "bounded-multi-order-scheduling": {
+      "baseline_commit": "2e321ab31ad0787aff8560655613d52ac022dd20",
       "estimate": {
         "confidence": ".88",
         "effort_usd": 1,
@@ -198,9 +199,13 @@
         "seconds": 25,
         "tokens": 3500
       },
+      "evidence": "rsi/evidence/bounded-multi-order-scheduling.json",
+      "evidence_sha256": "68550e45ca0f8e5514bde5772526009f19d2edf41960f7f8d3074dbf82a62592",
+      "experiment_elapsed_ms": "201",
       "hypothesis": "Compare a bounded set of alternative ranking orders for larger feasible queues. Keep the current plan available, measure plan value against an integer-budget oracle on representative holdouts, and accept only gains that justify the search overhead.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "45f4eec8dd739ac3105ed4acb0b260934c08bc49",
+      "status": "accepted",
+      "suite": "bounded-multi-order-scheduling"
     },
     "bounded-sqlite-replay-hints": {
       "baseline_commit": "a900d3ab4d32d98db5645c756cb637c3fabf722f",
@@ -885,6 +890,24 @@
       "protocol_anchor": "433c5dedf009f2416c31f7e325c00a8f199924ff",
       "status": "accepted",
       "suite": "paired-sensitivity-interactions"
+    },
+    "partitioned-cache-scope-replay": {
+      "estimate": {
+        "confidence": ".87",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".91",
+        "impact_usd": 64,
+        "implementation_usd": 9,
+        "information_usd": 18,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 28,
+        "tokens": 3800
+      },
+      "hypothesis": "Replay independent cache scopes against the same ordered demand and compare them with one shared cache at equal total capacity. Test scope-local cleanup and invalidation, duplicate warmup and isolation from unrelated churn, and preserve deliberately unknown transfer.",
+      "status": "queued",
+      "suite": null
     },
     "prompt-shortening-under-cache-threshold": {
       "baseline_commit": "edf02b636f2bb989c517ed061c4a85f37e4cffad",

@@ -72,6 +72,18 @@
         "analysis"
       ]
     },
+    "bounded-rank-alternatives": {
+      "conditions": "Time, context and trial-count budgets remain hard limits. Larger queues still use heuristics and may miss optimal plans. Small feasible queues retain exact search. The synthetic changes are scheduling evidence without observed dollar savings.",
+      "evidence": "rsi/evidence/bounded-multi-order-scheduling.json",
+      "lesson": "Comparing three cheap ranking orders improved 31 of 40 held-out large queues, from 3,553 to 4,203 in total estimated value. The independent optimum was 4,286. Keeping the incumbent prevents choosing a lower synthetic value.",
+      "status": "validated",
+      "tags": [
+        "planning",
+        "budget",
+        "overhead",
+        "experiments"
+      ]
+    },
     "bounded-ranked-route-changes": {
       "conditions": "Keep numeric route aliases stable across equal-duration disjoint windows and match project, account, environment and filters. Bounds are marginal and share the unattributed remainder. Traffic and causation require independent evidence. A verified exact descending ranking can further bound absent routes by the lowest returned value.",
       "evidence": "rsi/evidence/route-change-bounds.json",
