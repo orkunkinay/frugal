@@ -18,4 +18,6 @@ A trace covering multiple routes supplies one combined set of topics and one sha
 
 For the first choice per route, use `retrieve --from-scan batch-trace.json --per-trace --limit 3`. Frugal applies the individual ranking, includes each selected lesson body once, and maps trace paths to lesson IDs under `trace_lessons`. When the cap binds, it gives priority to lessons that are the first choice for the most routes. A null assignment means a route had no matching lesson or its first choice was outside the limit. Keep the report local if its paths are private.
 
+Some lessons list `requires_trace_topics` when their advice depends on a specific signal. Individually scoped retrieval requires at least one of those topics from the route evidence or your explicit tags. A generic hosting signal alone cannot select trigger-specific advice. A plain tag search remains available when you are investigating evidence beyond the trace.
+
 Structured cron and static schedule entries select scheduling topics even when the target is unresolved. SDK signals provide a separate clue. A narrow scheduled route trace prioritizes the matching lesson. For a whole-repository report, add `scheduling` to focus on jobs when other signals are present. Results include evidence links and exclude source literals.
