@@ -21,6 +21,7 @@
 - **The agent did not activate Frugal.** Check the canonical link and start a new session. Use `$frugal` in Codex or `/frugal` in Claude Code. Call the scripts directly for deterministic checks.
 - **An install already exists.** Inspect the link and its origin. The installer refuses to replace an existing entry. The same checkout can remove its own link with `--remove`.
 - **The price is unknown.** Inspect missing meters, exceeded capped allowances, coverage and stale-price indicators. Supply reviewed rates or leave the total unknown and gate on resource units.
+- **Git evidence is unavailable in a partial clone.** A focused scan needs the base commit and its tree locally. Run a broad scan without `--base` for current-code discovery. A deep RSI audit also needs the locally pinned objects.
 - **A check fails with an unknown value.** Confirm units, coverage, baseline, scenario, and whether a denominator is zero. An unknown budget check intentionally fails closed.
 - **A Git diff is empty or errors.** Fetch the base commit through your normal workflow, run the scan inside the checkout and name the intended ref. The scanner compares the working tree to that commit and includes untracked nonignored paths.
 - **Admissions remain deferred.** Review the cycle clock, paced headroom, the external usage estimate and unresolved admissions. Keep the ledger while reconciling. A timeout can leave a successful reservation, so look up the same key before retrying.
