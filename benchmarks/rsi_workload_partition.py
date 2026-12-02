@@ -18,7 +18,7 @@ HARNESS = "benchmarks/rsi_workload_partition.py"
 
 
 def sample(origin, total=100, light=70, heavy=30, *, unit="count"):
-    usage = dict(requests=dict(unit="count", value=total), cached=dict(unit="count", value=light),
+    usage = dict(requests=dict(unit="count", value=total), browse=dict(unit="count", value=light),
                  filtered=dict(unit=unit, value=heavy), transfer=dict(unit="MB", value=origin))
     return measurement(dict(version=1, scope="storefront", workload="fixed-traffic",
                             source="frozen synthetic input", coverage="partial", usage=usage))
@@ -30,7 +30,7 @@ def fixture(name):
         dict(id="cap", metric="transfer", unit="MB", op="max", limit=150),
         dict(id="growth", metric="transfer", unit="MB", op="max_increase", limit=5)])
     if name != "ordinary":
-        policy["match_partition"] = dict(total="requests", unit="count", classes=["cached", "filtered"])
+        policy["match_partition"] = dict(total="requests", unit="count", classes=["browse", "filtered"])
     else:
         policy["match"] = {"requests": "count"}
     if name in {"shifted", "unapproved-mix"}:
@@ -61,7 +61,7 @@ def fixture(name):
         policy["exceptions"] = {"growth": dict(bound=40, approval="review", reason="reviewed transfer increase",
                                                expires="2026-12-02")}
     if name == "duplicate-names":
-        policy["match_partition"]["classes"] = ["cached", "cached"]
+        policy["match_partition"]["classes"] = ["browse", "browse"]
     if name == "projected":
         before["kind"] = after["kind"] = "projected"
     return policy, after, before
