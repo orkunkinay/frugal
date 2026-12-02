@@ -1,0 +1,178 @@
+{
+  "candidate_base": "b409a64d05764ca02b02af6932adab606f9892c8",
+  "candidate_dirty": false,
+  "elapsed_ms": 26,
+  "passed": null,
+  "protocol_anchor": "b409a64d05764ca02b02af6932adab606f9892c8",
+  "protocol_digest": "d48c6cbe23feb19c8d423b90bdbf84d8bd215fe84a0b366af5cb8bcd3b4692d2",
+  "rows": {
+    "changed-shared-meter": {
+      "conditional": null,
+      "ordinary": [
+        null,
+        null,
+        null
+      ],
+      "preserved": true
+    },
+    "credit-ambiguous": {
+      "conditional": null,
+      "ordinary": [
+        null,
+        null,
+        null
+      ],
+      "preserved": true
+    },
+    "credit-insensitive": {
+      "conditional": null,
+      "ordinary": [
+        null,
+        null,
+        null
+      ],
+      "preserved": true
+    },
+    "cross-account": {
+      "conditional": null,
+      "ordinary": [
+        null,
+        null,
+        null
+      ],
+      "preserved": true
+    },
+    "demand-mismatch": {
+      "conditional": null,
+      "ordinary": "demand differs or is unavailable in a matched scenario",
+      "preserved": true
+    },
+    "different-plan": {
+      "conditional": null,
+      "ordinary": [
+        "3",
+        null,
+        null
+      ],
+      "preserved": true
+    },
+    "fractional-charge": {
+      "conditional": null,
+      "ordinary": [
+        null,
+        null,
+        null
+      ],
+      "preserved": true
+    },
+    "generated": {
+      "baseline_unknown": 100,
+      "cases": 100,
+      "determinate": 0,
+      "digest": "0edc1eece4cf46e020e7b341726932509bac88a7198cf4f0edd728f8246391d9",
+      "matched": 0
+    },
+    "ineligible-common": {
+      "conditional": null,
+      "ordinary": [
+        null,
+        null,
+        null
+      ],
+      "preserved": true
+    },
+    "known-bill": {
+      "conditional": null,
+      "ordinary": [
+        "18",
+        "15",
+        "-3"
+      ],
+      "preserved": true
+    },
+    "no-credit": {
+      "conditional": null,
+      "ordinary": [
+        null,
+        null,
+        null
+      ],
+      "preserved": true
+    },
+    "partial": {
+      "conditional": null,
+      "ordinary": [
+        null,
+        null,
+        null
+      ],
+      "preserved": true
+    },
+    "stale": {
+      "conditional": null,
+      "ordinary": [
+        null,
+        null,
+        null
+      ],
+      "preserved": true
+    },
+    "strict-savings": {
+      "conditional": null,
+      "ordinary": [
+        null,
+        null,
+        null
+      ],
+      "preserved": true
+    },
+    "tie": {
+      "conditional": null,
+      "ordinary": [
+        null,
+        null,
+        null
+      ],
+      "preserved": true
+    },
+    "unknown-fixed": {
+      "conditional": null,
+      "ordinary": [
+        null,
+        null,
+        null
+      ],
+      "preserved": true
+    },
+    "unknown-local-meter": {
+      "conditional": null,
+      "ordinary": [
+        null,
+        null,
+        null
+      ],
+      "preserved": true
+    },
+    "unpriced-common": {
+      "conditional": null,
+      "ordinary": [
+        null,
+        null,
+        null
+      ],
+      "preserved": true
+    },
+    "unshared-unpriced": {
+      "conditional": null,
+      "ordinary": [
+        null,
+        null,
+        null
+      ],
+      "preserved": true
+    }
+  },
+  "suite": "conditional-shared-usage-delta",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
