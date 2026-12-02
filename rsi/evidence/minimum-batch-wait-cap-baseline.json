@@ -1,0 +1,109 @@
+{
+  "candidate_base": "00b5c5a63a210f200ec43ce25dcbfd504605c4c4",
+  "candidate_dirty": false,
+  "elapsed_ms": 32,
+  "passed": null,
+  "protocol_anchor": "00b5c5a63a210f200ec43ce25dcbfd504605c4c4",
+  "protocol_digest": "5235f2a0bc78873fd4a1749c91e8898f85f9c70d461ee280e713e75b09f8f23f",
+  "rows": {
+    "already-ready": {
+      "calls": 0,
+      "error": "batch replay requires batch size and ready job trace",
+      "ordinary": "362038843f625546ccfbaec7f5727b815836d08c3d49420f680ffd3c299693e5",
+      "unchanged": true,
+      "value": null
+    },
+    "boolean-target": {
+      "calls": 0,
+      "error": "batch replay requires batch size and ready job trace",
+      "ordinary": "0d4fd425a1a74380d32062a673a02108dbad542ea4788919240aaac481660b4c",
+      "unchanged": true,
+      "value": null
+    },
+    "bursty-two": {
+      "calls": 0,
+      "error": "batch replay requires batch size and ready job trace",
+      "ordinary": "4dd18958767688fcc5449b622452abc5f0b5215a102ef42b7da8544ebef71d7d",
+      "unchanged": true,
+      "value": null
+    },
+    "empty": {
+      "calls": 0,
+      "error": "batch replay requires batch size and ready job trace",
+      "ordinary": "1b503795a3c561be09b2a084b1dca8052282ac0c753bca83954bbbe989d5bb92",
+      "unchanged": true,
+      "value": null
+    },
+    "legacy": {
+      "calls": 2,
+      "error": null,
+      "legacy": true,
+      "ordinary": "0d4fd425a1a74380d32062a673a02108dbad542ea4788919240aaac481660b4c",
+      "unchanged": true,
+      "value": null
+    },
+    "max-jobs": {
+      "calls": 0,
+      "error": "batch replay requires batch size and ready job trace",
+      "ordinary": "d09e16b2ea067a195dda63a92fd778cbf61870a2633cfc9342cef7dd05ef4eb2",
+      "unchanged": true,
+      "value": null
+    },
+    "negative-target": {
+      "calls": 0,
+      "error": "batch replay requires batch size and ready job trace",
+      "ordinary": "0d4fd425a1a74380d32062a673a02108dbad542ea4788919240aaac481660b4c",
+      "unchanged": true,
+      "value": null
+    },
+    "nonempty-zero": {
+      "calls": 0,
+      "error": "batch replay requires batch size and ready job trace",
+      "ordinary": "0c3744dc3a34199aaa547417cb444ca6c5c7439ac132fd6a64114a4f009ab523",
+      "unchanged": true,
+      "value": null
+    },
+    "seeded": {
+      "correct": 0,
+      "seen": 0,
+      "trials": 90
+    },
+    "skipped-count": {
+      "calls": 0,
+      "error": "batch replay requires batch size and ready job trace",
+      "ordinary": "4dd18958767688fcc5449b622452abc5f0b5215a102ef42b7da8544ebef71d7d",
+      "unchanged": true,
+      "value": null
+    },
+    "sparse-unreachable": {
+      "calls": 0,
+      "error": "batch replay requires batch size and ready job trace",
+      "ordinary": "a25429b999691eeb0e14cc8c7da4d89aaec97417e99f99f6a5fef247831855c1",
+      "unchanged": true,
+      "value": null
+    },
+    "sparse-zero": {
+      "calls": 0,
+      "error": "batch replay requires batch size and ready job trace",
+      "ordinary": "a25429b999691eeb0e14cc8c7da4d89aaec97417e99f99f6a5fef247831855c1",
+      "unchanged": true,
+      "value": null
+    },
+    "urgent": {
+      "calls": 0,
+      "error": "batch replay requires batch size and ready job trace",
+      "ordinary": "0d4fd425a1a74380d32062a673a02108dbad542ea4788919240aaac481660b4c",
+      "unchanged": true,
+      "value": null
+    },
+    "wide-horizon": {
+      "calls": 0,
+      "error": "batch replay requires batch size and ready job trace",
+      "ordinary": "80ecbb3558ef6eb69316211184658a1aebb02f42bc424351e692b45437e59cf0",
+      "unchanged": true,
+      "value": null
+    }
+  },
+  "suite": "minimum-batch-wait-cap",
+  "version": 1
+}
