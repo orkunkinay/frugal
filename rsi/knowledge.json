@@ -135,17 +135,6 @@
         "quality"
       ]
     },
-    "combined-response-token-evidence": {
-      "conditions": "Use the combined total and one observed subtotal from the same record. Both missing subtotals remain unavailable. A recovered input total does not establish its billed subcategories.",
-      "evidence": "rsi/evidence/combined-response-token-residual.json",
-      "lesson": "Seventy-five paired cases recovered exactly one missing inclusive subtotal. Conflicting cache counts or reasoning totals failed validation. The normal import stayed identical.",
-      "status": "validated",
-      "tags": [
-        "inference",
-        "ai",
-        "measurement"
-      ]
-    },
     "compression-prefix-transfer": {
       "conditions": "The initial prefix can differ from the whole representation. These local gzip level-one results use synthetic public bodies and separate encoding compatibility, output equality, CPU proxies and encoded size.",
       "evidence": "rsi/evidence/prefix-only-compression-transfer.json",
@@ -313,19 +302,6 @@
         "caching"
       ]
     },
-    "measured-transaction-policy-calls": {
-      "conditions": "Use isolated, reviewed transaction function counts and a matching executed plan. Missing or untracked functions remain null. Require real output fingerprints and comparable workloads, and track price independently.",
-      "evidence": "rsi/evidence/postgres-transaction-helper-evidence.json",
-      "lesson": "Executed-plan exports now carry aliased function calls into the measured gate. The tested 20,001-to-one reduction passed with matching results, the reverse comparison failed, and a changed output stayed rejected.",
-      "status": "validated",
-      "tags": [
-        "postgresql",
-        "supabase",
-        "database",
-        "policy",
-        "measurement"
-      ]
-    },
     "messages-cache-meter-evidence": {
       "conditions": "Use the reviewed final usage object for one model, account and rate class. Ordinary input excludes cache reads and writes for this response schema. Confirm pricing and tool charges independently.",
       "evidence": "rsi/evidence/direct-messages-cache-meter-import.json",
@@ -399,18 +375,6 @@
         "runtime",
         "reliability",
         "overhead"
-      ]
-    },
-    "paired-net-savings": {
-      "conditions": "Use the same scope, period, currency, and evidence kind across declared scenarios. Match demand, functionality and metering within each pair. The envelope covers supplied scenarios with no frequency assumptions or bounds on omitted workloads.",
-      "evidence": "rsi/evidence/paired-net-value-scenarios.json",
-      "lesson": "Paired quiet and busy costs identified $20\u2013$210 of projected net benefit where crossing independent cost extremes gave \u2212$690 to $920. Mixed signs or an unknown required cost still call for more evidence.",
-      "status": "validated",
-      "tags": [
-        "cost-model",
-        "planning",
-        "overhead",
-        "traffic"
       ]
     },
     "postgres-index-maintenance-cost": {

@@ -368,29 +368,6 @@
       "status": "accepted",
       "suite": "coalescing-latency-constrained-selection"
     },
-    "combined-response-token-residual": {
-      "baseline_commit": "25b1b773a2d6c6655f00393b877e75e960d2abb2",
-      "estimate": {
-        "confidence": ".93",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".56",
-        "impact_usd": 39,
-        "implementation_usd": 5,
-        "information_usd": 15,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 24,
-        "tokens": 3400
-      },
-      "evidence": "rsi/evidence/combined-response-token-residual.json",
-      "evidence_sha256": "ddf11806695eacd860ee82c91b88dea51c0d47474973b6add8d035914bd09863",
-      "experiment_elapsed_ms": "3",
-      "hypothesis": "A reviewed combined Responses total and one observed subtotal can recover the other exactly. An opt-in derivation could supply useful quantities or identify contradictions in partial older exports without silently filling both missing counters.",
-      "protocol_anchor": "5b43b59e92de6f58aaa6606fdf877d6760ce9d5f",
-      "status": "accepted",
-      "suite": "combined-response-token-residual"
-    },
     "continuous-marginal-meter-bounds": {
       "baseline_commit": "9ad931419bdd51a8b76eec406c380870ce685b0f",
       "estimate": {
@@ -754,29 +731,6 @@
       "status": "accepted",
       "suite": "overlapping-meter-window-bounds"
     },
-    "paired-net-value-scenarios": {
-      "baseline_commit": "08202bf53eb7ef0ad6571cc1a9cc6732fd4255bc",
-      "estimate": {
-        "confidence": ".87",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".95",
-        "impact_usd": 64,
-        "implementation_usd": 8,
-        "information_usd": 17,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 25,
-        "tokens": 3600
-      },
-      "evidence": "rsi/evidence/paired-net-value-scenarios.json",
-      "evidence_sha256": "e885dae30977c9c0641b92f736e6d3be9add0fb606e02a010de5fcb2d53ef765",
-      "experiment_elapsed_ms": "1",
-      "hypothesis": "Evaluate net value within matched traffic and cost scenarios so growth does not create impossible combinations of baseline and candidate costs. Preserve the unknown result when costs are missing and require positive net value across all modeled scenarios before claiming a robust candidate.",
-      "protocol_anchor": "2c6a13d856f4d07d0e8281e1598b15687b8bcfe4",
-      "status": "accepted",
-      "suite": "paired-net-value-scenarios"
-    },
     "partial-token-quota-bounds": {
       "baseline_commit": "1ec6298019f831c34ab3141d65b5b3c23ae9f153",
       "estimate": {
@@ -914,29 +868,6 @@
       "protocol_anchor": "accf9b08f36455859294f8d271fe0c927c0b12d5",
       "status": "accepted",
       "suite": "postgres-self-time-meter-evidence"
-    },
-    "postgres-transaction-helper-evidence": {
-      "baseline_commit": "7c061876bf29bc44d6fbcffb63f513bee1cfcb8d",
-      "estimate": {
-        "confidence": ".87",
-        "effort_usd": 3,
-        "experiment_usd": 0,
-        "generalisability": ".89",
-        "impact_usd": 76,
-        "implementation_usd": 12,
-        "information_usd": 24,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 50,
-        "tokens": 6900
-      },
-      "evidence": "rsi/evidence/postgres-transaction-helper-evidence.json",
-      "evidence_sha256": "182ee6f5e1c9575d19a249dafe8cb900867cdb6ffb89ea65f0a5ebabc18b2130",
-      "experiment_elapsed_ms": "1316",
-      "hypothesis": "Attach reviewed transaction-scoped function calls to captured PostgreSQL plans so existing measured gates can block repeated helper work even when scan visits stay the same. Preserve workload and output matching and never treat absent tracking as zero.",
-      "protocol_anchor": "b619871c6d403e0c0332b6d9ed869c12269710ca",
-      "status": "accepted",
-      "suite": "postgres-transaction-helper-evidence"
     },
     "prefix-only-compression-transfer": {
       "baseline_commit": "ed41ad4fe4e21fa5c094bf734ce48379afc3571c",
