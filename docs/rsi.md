@@ -610,6 +610,8 @@ The scan now reports explicit Wrangler log and trace options separately for root
 
 A local logging prototype chose whether to build optional detail after each request finished. The mostly healthy fixture went from 19,437 to 5,353 uncompressed bytes and from 30 to five detail serializations. Gzip produced 504 and 283 bytes respectively. Mandatory diagnostics, audit records, selected samples and responses matched in all 90 generated workloads. Sampling entire requests before their outcomes lost required evidence in 79 workloads. The all-failure case produced identical bytes. The suite took 44 ms and made no provider calls. [Outcome-aware telemetry evidence](../rsi/evidence/outcome-aware-optional-telemetry.json) · [Sampling trade-offs](https://opentelemetry.io/docs/concepts/sampling/)
 
+Naively deferring reads of mutable state changed the historical diagnostic values in 42 generated workloads. A bounded immutable snapshot preserved the expected events and order in all 100, and avoided some serialization in 43. With seven stages and capacity for three snapshots, a healthy request still emitted the four oldest records as the buffer filled. The suite took 8 ms. It assumes successful synchronous emission and measures the per-request buffer. [Snapshot evidence](../rsi/evidence/bounded-telemetry-snapshot-buffer.json)
+
 Structured Wrangler declarations identified all seven R2 examples and excluded ten unsupported or irrelevant cases. JSON, JSONC, TOML, named environments and separate workspace projects preserved ordinary Workers discovery and source read counts. The local suite took 11 ms. Config discoveries establish possible resources, with the deployed environment and actual usage requiring separate evidence. [Binding evidence](../rsi/evidence/wrangler-r2-declaration-discovery.json)
 
 The offline R2 Analytics importer groups reviewed action counts as Class A, Class B, free actions, or unclassified attempts. It kept a genuine zero, disclosed possible truncation and suppressed private unknown labels. In the mixed fixture it reported 23 Class A attempts and 25.5 Class B attempts from the adaptive export. All four billed operation quantities stayed unknown. Seventeen controls preserved the ordinary Workers import. The local suite took 1 ms. [Analytics import evidence](../rsi/evidence/r2-action-analytics-import.json) · [Cloudflare operations dataset](https://developers.cloudflare.com/r2/platform/metrics-analytics/#operations-dataset)
@@ -845,6 +847,7 @@ python3 benchmarks/rsi_cloudflare_observability_pricing.py --anchor a0d0f9a --ba
 python3 benchmarks/rsi_observability_retention.py --anchor f78a944 --baseline 9bed235
 python3 benchmarks/rsi_wrangler_observability.py --anchor 7edd848 --baseline 1f9ee36
 python3 benchmarks/rsi_outcome_telemetry.py --anchor 7a29e3b --baseline 028b3f5
+python3 benchmarks/rsi_telemetry_snapshot.py --anchor 8fac84c --baseline 7912096
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
