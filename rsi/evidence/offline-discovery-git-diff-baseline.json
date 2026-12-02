@@ -1,0 +1,94 @@
+{
+  "candidate_base": "9546c74af3fe44a60917b5619241b9e816a3623f",
+  "candidate_dirty": false,
+  "elapsed_ms": 1039,
+  "passed": null,
+  "protocol_anchor": "9546c74af3fe44a60917b5619241b9e816a3623f",
+  "protocol_digest": "2391ece434ed1c8433a3a79dbb337517cd758ad6cd69b18fa75b67479975a3a6",
+  "rows": {
+    "blob-filter": {
+      "changes": [
+        "README.md",
+        "app/new.py",
+        "app/route.py"
+      ],
+      "error": null,
+      "git_started": true,
+      "pack_growth": 0,
+      "transports": 0
+    },
+    "broad": {
+      "changes": [
+        null,
+        3
+      ],
+      "error": null,
+      "git_started": false,
+      "pack_growth": 0,
+      "transports": 0
+    },
+    "complete": {
+      "changes": [
+        "README.md",
+        "app/new.py",
+        "app/route.py"
+      ],
+      "error": null,
+      "git_started": true,
+      "pack_growth": 0,
+      "transports": 0
+    },
+    "hydrated": {
+      "changes": [
+        "README.md",
+        "app/new.py",
+        "app/route.py"
+      ],
+      "error": null,
+      "git_started": true,
+      "pack_growth": 0,
+      "transports": 0
+    },
+    "legacy-no-lazy-variable": {
+      "changes": [
+        "README.md",
+        "app/new.py",
+        "app/route.py"
+      ],
+      "error": null,
+      "git_started": true,
+      "pack_growth": 1,
+      "transports": 1
+    },
+    "nested": {
+      "changes": [
+        "new.py",
+        "route.py"
+      ],
+      "error": null,
+      "git_started": true,
+      "pack_growth": 0,
+      "transports": 0
+    },
+    "tree-filter": {
+      "changes": [
+        "README.md",
+        "app/new.py",
+        "app/route.py"
+      ],
+      "error": null,
+      "git_started": true,
+      "pack_growth": 1,
+      "transports": 1
+    },
+    "unknown-ref": {
+      "changes": null,
+      "error": "expected a Git repository and a valid base commit",
+      "git_started": true,
+      "pack_growth": 0,
+      "transports": 0
+    }
+  },
+  "suite": "offline-discovery-git-diff",
+  "version": 1
+}
