@@ -50,6 +50,9 @@ def cli():
     storage = commands.add_parser("replay-r2-storage", help="estimate Standard R2 storage from daily peak footprints")
     storage.add_argument("trace")
 
+    lifetimes = commands.add_parser("replay-r2-lifetimes", help="compare lifetime storage commitments by R2 class")
+    lifetimes.add_argument("cohorts")
+
     cache = commands.add_parser("replay-cache", help="model origin work at different LRU cache sizes")
     cache.add_argument("trace")
 
@@ -255,6 +258,10 @@ def run(args):
         from engine.r2_storage import replay_storage
 
         return replay_storage(load(args.trace)), 0
+    if args.command == "replay-r2-lifetimes":
+        from engine.r2_lifetimes import lifetime_storage
+
+        return lifetime_storage(load(args.cohorts)), 0
     if args.command == "replay-cache":
         from engine.cache_replay import replay_cache
 

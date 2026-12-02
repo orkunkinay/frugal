@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "r2-infrequent-object-residency": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                      "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "r2-storage-daily-peak-accounting": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                          "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "monotonic-model-transport-deadline": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -213,6 +215,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "r2-infrequent-object-residency": ("rsi/r2-minimum-residency-protocol-v1.json",
+                                      "benchmarks/rsi_r2_minimum_residency.py"),
     "r2-storage-daily-peak-accounting": ("rsi/r2-daily-storage-protocol-v1.json",
                                          "benchmarks/rsi_r2_daily_storage_peak.py"),
     "monotonic-model-transport-deadline": ("rsi/transport-deadline-protocol-v1.json",
@@ -879,6 +883,16 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "r2-infrequent-object-residency":
+            row, old = rows["seeded"], reference["seeded"]
+            passed = (all(old_row["result"] is None and all(rows[name][key] == old_row[key]
+                          for key in ("calendar", "footprint_charge"))
+                          for name, old_row in reference.items() if name != "seeded")
+                      and all(rows[name]["result"] == value for name, value in contract["expected"].items())
+                      and all(rows[name]["commitment_charge"] == value for name, value in contract["charges"].items())
+                      and rows["steady"]["calendar"] == rows["rotation"]["calendar"]
+                      and rows["steady"]["footprint_charge"] == rows["rotation"]["footprint_charge"] == "1"
+                      and row["cases"] == row["matched"] == contract["trials"] and row["target"] == old["target"])
         elif suite == "r2-storage-daily-peak-accounting":
             row, old = rows["seeded"], reference["seeded"]
             passed = (all(rows[name]["result"] == expected and reference[name]["result"] is None
