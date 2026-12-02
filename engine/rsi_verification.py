@@ -13,6 +13,9 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "rls-statement-invariant-helper-work": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                          "benchmarks/rsi_supabase_exact_count.py",
+                                          "benchmarks/rsi_supabase_default_select.py"),
     "versioned-compression-verdict-reuse": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                            "benchmarks/rsi_prefix_compression.py"),
     "prefix-only-compression-transfer": ("benchmarks/frozen.py", "engine/git_evidence.py"),
@@ -209,6 +212,8 @@ SUITES = {
     "incomplete-candidate-evidence": ("rsi/evidence-completeness-protocol-v1.json",
                                       "benchmarks/rsi_evidence_completeness.py"),
     "paired-net-value-scenarios": ("rsi/paired-net-value-protocol-v1.json", "benchmarks/rsi_paired_net_value.py"),
+    "rls-statement-invariant-helper-work": ("rsi/policy-invocations-protocol-v1.json",
+                                          "benchmarks/rsi_policy_invocations.py"),
     "versioned-compression-verdict-reuse": ("rsi/compression-verdicts-protocol-v1.json",
                                            "benchmarks/rsi_compression_verdicts.py"),
     "prefix-only-compression-transfer": ("rsi/prefix-compression-protocol-v1.json",
@@ -1205,6 +1210,20 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                          and (key in contract["invalid"] or (row["equals"] is True
                               and [row["values"], row["diag"]] == contract["expected"][key]))
                          for key, row in rows.items())
+        elif suite == "rls-statement-invariant-helper-work":
+            passed = True
+            for name, row in rows.items():
+                direct, wrapped = row["direct"], row["wrapped"]
+                old = reference[name]["direct"]
+                minimum = number(contract["min_direct"][name])
+                passed &= (reference[name]["wrapped"] is None
+                           and all(value == old[field] for field, value in direct.items() if field != "execution_ms")
+                           and direct["exact"] is wrapped["exact"] is True and direct["result"] == wrapped["result"]
+                           and direct["server_version"] == wrapped["server_version"]
+                           and minimum <= number(direct["calls"]) <= minimum + number(contract["planning_allowance"][name])
+                           and wrapped["calls"] == contract["wrapped_calls"][name]
+                           and wrapped["loops"] == contract["wrapped_loops"].get(name)
+                           and direct["loops"] == contract["direct_loops"].get(name))
         elif suite == "versioned-compression-verdict-reuse":
             passed = True
             for name, row in rows.items():
