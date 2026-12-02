@@ -496,6 +496,10 @@ Opt-in token bounds matched 100 exhaustive assignments across four disjoint coun
 
 One exact combined Responses count recovered a missing input or output subtotal in all 75 seeded cases. Ten named controls rejected contradictions, retained missing counts when the combined total was unavailable, and preserved ordinary output. The local suite took 3 ms. [Subtotal evidence](../rsi/evidence/combined-response-token-residual.json)
 
+## Move response verification before expensive work
+
+In a 30-request local HTTP replay, conditional responses reduced body transfer from 73,530 to 2,451 bytes. Rendering before checking a digest still rendered 30 times. Preparing two language digests at publication reduced that warm workload to one serving render and two publication renders. The cold workload increased from 20 total renders to 60, and the workload with a change before every request increased from 15 to 45 without reducing transfer. Seven matched controls preserved the visible content, access denial, and response variants. The local suite took 279 ms. Counts exclude HTTP headers, transport, and hosting charges. The prerecording runner avoided the standard library’s automatic zero content length on an empty 304 response. [HTTP experiment](../rsi/evidence/conditional-payload-work-transfer.json) · [Conditional GET](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.2)
+
 New paired benchmarks can share a runner that reads an explicit baseline revision and verifies the checkout at both boundaries. A fixture with an extra input used four Git subprocesses instead of six. Reverting a tracked edit during measurement and advancing HEAD both made a report ineligible. The harness also ignored a modified baseline copy and rejected absent committed inputs. All ten controls passed. [Evidence](../rsi/evidence/shared-frozen-benchmark-runner.json) · [Runner](../benchmarks/frozen.py)
 
 The recorder now checks that a shared-runner baseline is an unpaired report from the exact protocol and a clean revision between the anchor and the artifact commit. Eleven previously accepted mismatches were rejected. The clean and legacy controls both retained one verifier Git call once recent history was available. [Evidence](../rsi/evidence/paired-baseline-provenance.json)
@@ -667,6 +671,7 @@ python3 benchmarks/rsi_messages_token_import.py --anchor 722edd4 --baseline 3b90
 python3 benchmarks/rsi_responses_token_import.py --anchor 0d208e1 --baseline eb633fb
 python3 benchmarks/rsi_partial_token_bounds.py --anchor 1e7762e --baseline 1ec6298
 python3 benchmarks/rsi_response_token_residual.py --anchor 5b43b59 --baseline 25b1b77
+python3 benchmarks/rsi_conditional_payload.py --anchor 8ad8db3 --baseline 03b1134
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.

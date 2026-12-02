@@ -74,6 +74,10 @@ To model explicit cache invalidation, add `"invalidations": [[3, 1], [6, null]]`
 
 A plain object-count LRU can retain the recent requests retained by a smaller one. With byte capacities and oversize bypass, a larger cache can admit a previously bypassed object and evict useful resident data. The byte-capacity replay compares each size directly. Larger object-count sweeps can use reuse-distance algorithms if the measured workload justifies the complexity. [Mattson et al., storage hierarchy evaluation](https://publications.gc.ca/collections/collection_2020/isde-ised/Co22/Co22-315-1972-2-eng.pdf#page=77) · [Bender et al., LRU hit-rate curves](https://doi.org/10.1145/3558481.3591085)
 
+### Count the work behind an unchanged response
+
+A conditional GET can save sending the response body when the client already has the current representation. Count requests reaching the handler, response body bytes, render work, and validator work separately. Computing a digest after rendering keeps that rendering cost. Computing and storing digests on update moves work to publication, including any variants that nobody requests. Check permissions first and test changed versions, language or encoding variants, and missing version evidence. [Matched local HTTP experiment](../rsi/evidence/conditional-payload-work-transfer.json) · [HTTP validator semantics](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.2)
+
 ### Test whether overlapping requests can share work
 
 Run `python3 scripts/frugal.py replay-coalescing examples/coalescing-trace.json`. The trace takes 1–20,000 rows of `[opaque_id, origin_bytes_or_null, arrival_ms, origin_duration_ms]` ordered by elapsed arrival time. Include work that would have gone to origin in both alternatives. A request joins an identical operation still in flight and receives its result at completion. A later request arriving at or after completion starts its own operation.
