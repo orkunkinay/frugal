@@ -96,6 +96,8 @@ Use `"aggregation": "intervals"` for finalized windows that may overlap and cont
 
 An interval requirement can specify `context_window`, a wider UTC window enclosing the target. Use it when enclosing, crossing or adjacent exports describe the same additive meter and scope. For example, a wider report of 80 requests and measured totals of 10 before the target and 20 after it imply 50 inside the target. Frugal retains source totals as given. Sources entirely outside the target can help interpret an enclosing report, and by themselves leave the target unavailable.
 
+For another reading, add a `candidate_windows` map to an interval requirement. Give each of 1–16 available windows a local ID, a UTC `window`, and reviewed nonnegative `effort` in one comparable unit. The report lists `identifying_windows` by effort and gives `coefficient` and `offset` for each. Multiply the new reading by its coefficient and add the offset to get the target total. For overlapping totals of 30 and 50, Frugal can identify the shared window and the calculation `80 − overlap`. Each suggestion follows directly from the reported equalities. A report can sometimes narrow the range even when it cannot determine the total. [Comparison evidence](../rsi/evidence/identifying-meter-export-window.json)
+
 Use `reconcile-usage manifest.json --measurement` to turn the resolved counts and ranges into input for `frugal check --kind measured`. The snapshot has partial billing coverage and retains null for unavailable or conflicting readings. An optional `workload` alias and `output_sha256` map follow the [measured policy format](policy.md). Keep the ordinary reconciliation report when you need source attribution and exclusions.
 
 ## Trace a particular route
