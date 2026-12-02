@@ -454,6 +454,8 @@ Origin invocations plus simulated cache hits account for every archived response
 
 The case study now describes equal request counts and complete response accounting. Local HTTP checks verified the `/frugal/` page, script, and benchmark data. Scripted checks covered the human and unmatched crawler summaries. The AgentLane bridge was unavailable for visual review.
 
+An opt-in workload fingerprint checks whether the supplied replay inputs agree before comparing measured growth. Equal request and category counts previously let both a reordered stream and a changed filter pass. The fingerprint blocks these cases and a numeric exception for mismatched inputs. Absolute limits still evaluate and the old policy output remains unchanged when the gate is disabled. All 20 synthetic controls took 1 ms. The archived Ambleout replays lack input fingerprints. [Evidence](../rsi/evidence/measured-workload-fingerprint-gate.json) · [Policy](../references/policy.md)
+
 ## Enforce exact policy boundaries
 
 Six synthetic per-operation, growth, reserve or exception decisions previously rounded past an exact boundary. The gate now rejects them while preserving display values. Ordinary limits, missing evidence, zero inputs and valid exceptions matched the earlier outputs. [Evidence](../rsi/evidence/exact-policy-boundary.json)

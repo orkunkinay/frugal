@@ -55,7 +55,7 @@ To reproduce the source check from a local Ambleout checkout with both commits, 
 
 ## What the improvement loop carries forward
 
-The same 561-request human replay is an appropriate first comparison for this serving change. The crawler flow that respected site rules followed fewer links after the change. Keep that effect separate from the reduction in bytes and work for a matched request stream. The improvement queue calls for a matched replay that records origin, database, cache and regeneration costs together. That experiment has yet to run. [Frugal’s improvement history](rsi.md)
+Both human replay variants received 561 requests. This makes the archived totals a first comparison for the serving change. The crawler that respected site rules followed fewer links after the change. The next replay should record a canonical workload fingerprint and measure origin, database, cache and regeneration costs together. That experiment has yet to run. [Frugal’s improvement history](rsi.md) · [Workload fingerprints](../references/policy.md)
 
 
 Frugal replayed the archived counters through the coverage check. It matched 586,959 observed invocations but could not establish billed origin transfer or database egress for that exact window. The replay did not query production or establish a complete bill. [Coverage evidence](../rsi/evidence/usage-coverage.json)
