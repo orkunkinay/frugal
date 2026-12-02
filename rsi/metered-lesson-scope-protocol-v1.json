@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "suites": {
+    "guided-metered-product-lesson-scope": {
+      "scenarios": ["plain-worker", "r2-config", "obs-brief", "batch", "supabase", "manual-drain", "queue-signal", "unknown-product", "legacy-trace", "invalid-prerequisite", "direct-manual", "manual-override", "rejected-r2"],
+      "quality": "Ground automatic product lessons in specific evidence, preserve explicit manual intent and previous schedule selection, and avoid loading unrelated product advice for a generic Cloudflare or Supabase signal. Measure returned JSON size separately from agent token use.",
+      "unchanged": ["direct-manual", "legacy-trace"],
+      "less_context": ["plain-worker", "supabase", "unknown-product"],
+      "better": ["plain-worker", "obs-brief", "batch", "supabase", "queue-signal", "unknown-product"],
+      "expected": {
+        "plain-worker": [["c-generic-worker"], ["cloudflare"], null],
+        "r2-config": [["a-r2"], ["cloudflare", "r2", "storage"], null],
+        "obs-brief": [["b-observability"], ["cloudflare", "observability"], null],
+        "batch": [["a-r2", "b-observability", "c-generic-worker"], ["cloudflare", "observability", "r2", "storage"], {"assets": "a-r2", "logs": "b-observability", "worker": "c-generic-worker"}],
+        "supabase": [["z-database"], ["database", "supabase"], null],
+        "manual-drain": [["a-supabase-drain"], ["database", "supabase", "supabase-log-drain"], null],
+        "queue-signal": [["d-queue"], ["cloudflare", "queues"], null],
+        "unknown-product": [["c-generic-worker"], ["cloudflare"], null],
+        "legacy-trace": [["v-cron"], ["legacy-cron", "scheduling", "vercel"], null],
+        "invalid-prerequisite": {"error": "guided lesson prerequisites require 1–8 topic tags"},
+        "direct-manual": [["a-r2"], ["cloudflare"], null],
+        "manual-override": [["b-observability"], ["cloudflare", "observability"], null],
+        "rejected-r2": [["r2-rejected"], ["cloudflare", "r2", "storage"], null]
+      }
+    }
+  }
+}
