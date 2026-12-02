@@ -116,8 +116,8 @@ def exact_offsets(graph, origin):
     return offsets
 
 
-def identifying_windows(raw, source_window, fragments, target, status):
-    """Identify single readings that connect known cumulative offsets."""
+def measurement_advice(raw, source_window, fragments, target, status, limit):
+    """Identify readings that connect exact cumulative offsets."""
     if not isinstance(raw, dict) or not 1 <= len(raw) <= 16:
         raise ValueError("choose 1–16 measurement candidate windows")
     candidates = []
@@ -132,7 +132,7 @@ def identifying_windows(raw, source_window, fragments, target, status):
             raise ValueError("measurement candidates require a nonnegative finite effort") from None
         candidates.append(dict(id=name, window=window, effort=effort))
     if status != "bounded" and not (status == "unavailable" and not fragments):
-        return []
+        return [], None
     graph = defaultdict(list)
     found = []
     with localcontext() as context:
@@ -148,7 +148,52 @@ def identifying_windows(raw, source_window, fragments, target, status):
                 found.append(dict(candidate, coefficient=1, offset=from_start[start] - from_end[end]))
             elif start in from_end and end in from_start:
                 found.append(dict(candidate, coefficient=-1, offset=from_start[end] - from_end[start]))
-    return sorted(found, key=lambda item: (item["effort"], item["id"]))
+        plan = least_effort_plan(graph, candidates, target, limit) if limit is not None else None
+    return sorted(found, key=lambda item: (item["effort"], item["id"])), plan
+
+
+def least_effort_plan(graph, candidates, target, limit):
+    from heapq import heappop, heappush
+
+    # Collapse exact observations into components. Keep each point's offset from its component origin.
+    points = set(graph) | {target["start"], target["end"]}
+    by_id = {item["id"]: item for item in candidates}
+    for candidate in candidates:
+        points.update(candidate["window"].values())
+    component = {}
+    for point in sorted(points):
+        if point not in component:
+            component.update({stamp: (point, offset) for stamp, offset in exact_offsets(graph, point).items()})
+    edges = defaultdict(list)
+    for candidate in candidates:
+        left, left_offset = component[candidate["window"]["start"]]
+        right, right_offset = component[candidate["window"]["end"]]
+        if left != right:
+            name, effort = candidate["id"], candidate["effort"]
+            difference = left_offset - right_offset
+            edges[left].append((right, name, 1, effort, difference))
+            edges[right].append((left, name, -1, effort, -difference))
+    start, start_offset = component[target["start"]]
+    end, end_offset = component[target["end"]]
+    # State includes the number of reads, so a cheaper longer path cannot hide a shorter feasible one.
+    frontier = [(ZERO, 0, (), start, end_offset - start_offset)]
+    best = {(start, 0): (ZERO, ())}
+    while frontier:
+        effort, count, path, current, offset = heappop(frontier)
+        if best[(current, count)] != (effort, path):
+            continue
+        if current == end:
+            terms = [dict(by_id[name], coefficient=coefficient) for name, coefficient in sorted(path)]
+            return dict(effort=effort, offset=offset, terms=terms)
+        if count == limit:
+            continue
+        for neighbor, name, sign, extra_effort, increment in edges[current]:
+            cost, next_path = effort + extra_effort, (*path, (name, sign))
+            state = neighbor, count + 1
+            if state not in best or (cost, next_path) < best[state]:
+                best[state] = cost, next_path
+                heappush(frontier, (cost, count + 1, next_path, neighbor, offset + increment))
+    return None
 
 
 def reconcile(document):
@@ -215,9 +260,18 @@ def reconcile(document):
             meters[key]["aggregation"] = aggregation
         if aggregation == "intervals":
             meters[key]["bounds"] = bounds
+            limit = requirement.get("max_new_windows")
+            if "max_new_windows" in requirement:
+                if type(limit) is not int or not 1 <= limit <= 16:
+                    raise ValueError("choose 1–16 additional measurement windows")
+                if "candidate_windows" not in requirement:
+                    raise ValueError("measurement plan requires candidate windows")
             if "candidate_windows" in requirement:
-                meters[key]["identifying_windows"] = identifying_windows(
-                    requirement["candidate_windows"], eligible_window, found.values(), target, status)
+                windows, plan = measurement_advice(
+                    requirement["candidate_windows"], eligible_window, found.values(), target, status, limit)
+                meters[key]["identifying_windows"] = windows
+                if limit is not None:
+                    meters[key]["measurement_plan"] = plan
         if context_window is not None:
             meters[key]["context_window"] = context_window
     complete = all(item["status"] == "matched" for item in meters.values())
