@@ -1,0 +1,160 @@
+{
+  "candidate_base": "0394e25412d6e3532d5d57e0ebc1c106f2f8776d",
+  "candidate_dirty": false,
+  "elapsed_ms": 1076,
+  "passed": null,
+  "protocol_anchor": "0394e25412d6e3532d5d57e0ebc1c106f2f8776d",
+  "protocol_digest": "402e558ae878c134b2676fa53d2af448da1ca2422738bd93ea0098c0bd7fa727",
+  "rows": {
+    "absent": {
+      "error": null,
+      "export_error": null,
+      "fields": null,
+      "gate": [
+        false,
+        "unknown",
+        null
+      ],
+      "legacy": [
+        "0",
+        null
+      ],
+      "mode": "executed",
+      "private": true,
+      "unchanged": true,
+      "usage": {}
+    },
+    "fractional": {
+      "error": null,
+      "export_error": null,
+      "fields": null,
+      "gate": null,
+      "legacy": [
+        "0",
+        null
+      ],
+      "mode": "executed",
+      "private": true,
+      "unchanged": true,
+      "usage": {}
+    },
+    "local-indexed": {
+      "error": null,
+      "export_error": null,
+      "fields": null,
+      "gate": [
+        false,
+        "unknown",
+        "matched"
+      ],
+      "legacy": [
+        "0",
+        null
+      ],
+      "mode": "executed",
+      "private": true,
+      "raw": [
+        "200",
+        "13100",
+        "0"
+      ],
+      "unchanged": true,
+      "usage": {}
+    },
+    "local-unindexed": {
+      "error": null,
+      "export_error": null,
+      "fields": null,
+      "gate": [
+        false,
+        "unknown",
+        "matched"
+      ],
+      "legacy": [
+        "0",
+        null
+      ],
+      "mode": "executed",
+      "private": true,
+      "raw": [
+        "100",
+        "6700",
+        "0"
+      ],
+      "unchanged": true,
+      "usage": {}
+    },
+    "negative": {
+      "error": null,
+      "export_error": null,
+      "fields": null,
+      "gate": null,
+      "legacy": [
+        "0",
+        null
+      ],
+      "mode": "executed",
+      "private": true,
+      "unchanged": true,
+      "usage": {}
+    },
+    "partial": {
+      "error": null,
+      "export_error": null,
+      "fields": null,
+      "gate": null,
+      "legacy": [
+        "0",
+        null
+      ],
+      "mode": "executed",
+      "private": true,
+      "unchanged": true,
+      "usage": {}
+    },
+    "planned": {
+      "error": null,
+      "export_error": "plan measurements require observed execution",
+      "fields": null,
+      "gate": null,
+      "legacy": [
+        null,
+        null
+      ],
+      "mode": "planned",
+      "private": true,
+      "unchanged": true,
+      "usage": null
+    },
+    "root": {
+      "error": null,
+      "export_error": null,
+      "fields": null,
+      "gate": null,
+      "legacy": [
+        "0",
+        null
+      ],
+      "mode": "executed",
+      "private": true,
+      "unchanged": true,
+      "usage": {}
+    },
+    "zero": {
+      "error": null,
+      "export_error": null,
+      "fields": null,
+      "gate": null,
+      "legacy": [
+        "0",
+        null
+      ],
+      "mode": "executed",
+      "private": true,
+      "unchanged": true,
+      "usage": {}
+    }
+  },
+  "suite": "postgres-plan-write-evidence",
+  "version": 1
+}
