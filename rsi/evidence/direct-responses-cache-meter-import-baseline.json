@@ -1,0 +1,76 @@
+{
+  "candidate_base": "0d208e1f2115b6f3ddaf008d8a5a8c72d15c3cad",
+  "candidate_dirty": false,
+  "elapsed_ms": 312,
+  "passed": null,
+  "protocol_anchor": "0d208e1f2115b6f3ddaf008d8a5a8c72d15c3cad",
+  "protocol_digest": "959d836d6f0bda767b9925bf44ef6b2aecfab5865c3d8e4462af8fd5d33a5d70",
+  "rows": {
+    "aggregate-only": {
+      "available": false,
+      "manual": "996e9b7d169b55da8113807de79a16cf2773611017e2c2701588c458d7d1d967"
+    },
+    "complete": {
+      "available": false,
+      "manual": "aa8ff8dfadc083dd2876604e9009abc0975186f1ce9d2ac1be1ce4344059dc48"
+    },
+    "derived-aggregate": {
+      "available": false,
+      "manual": "dc7408e4ab03794b6a10c736d40e3e128f4dbd3f64251651dc936b0b8dafce8c"
+    },
+    "explicit-zero": {
+      "available": false,
+      "manual": "a453e62c2618a442342d57cd4f4994ed2057e4e4dfe6861a32607b71793a5765"
+    },
+    "fractional-total": {
+      "available": false,
+      "manual": null
+    },
+    "legacy-no-write": {
+      "available": false,
+      "manual": "a7ca717188ec6a880ec647ba3fcc47fed37f3b5a98e7cfb527d34ad9145b9d05"
+    },
+    "missing-output": {
+      "available": false,
+      "manual": "65bd138d2e6fecb668d615d06d2dab61f85a7bc4bc13852029185f6db7e076db"
+    },
+    "missing-read": {
+      "available": false,
+      "manual": "c9ccd7fa7e6425952b2ba5b3ee1c8d82ee4a7f6890675adcbe3637d80238ed2c"
+    },
+    "null-breakdowns": {
+      "available": false,
+      "manual": "378e8a0d7ed98d7f14b2c9ff947ff9f55ea2b98338d8750a2d4c4e7c02b80cb0"
+    },
+    "one-lifetime": {
+      "available": false,
+      "manual": "a33eea9b1d1a52a3b343643c203cb3389522681d6d21bf25fec906df348adfe9"
+    },
+    "too-much-cache": {
+      "available": false,
+      "manual": null
+    },
+    "too-much-reasoning": {
+      "available": false,
+      "manual": null
+    },
+    "unknown-lifetime": {
+      "available": false,
+      "manual": null
+    },
+    "unreviewed-body": {
+      "available": false,
+      "manual": null
+    },
+    "unreviewed-output": {
+      "available": false,
+      "manual": null
+    },
+    "wrong-total": {
+      "available": false,
+      "manual": null
+    }
+  },
+  "suite": "direct-responses-cache-meter-import",
+  "version": 1
+}
