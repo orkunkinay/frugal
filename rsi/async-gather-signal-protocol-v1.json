@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "suites": {
+    "asyncio-eager-comprehension-signal": {
+      "scenarios": ["module", "alias", "named", "named-alias", "attribute-collection", "separate-parameters", "prebuilt",
+                    "fixed-small", "sliced", "nested", "async-comp", "not-made-here", "other-library", "shadow-parameter",
+                    "shadow-assignment", "shadow-import", "shadow-pattern", "shadow-comprehension", "wildcard", "monkeypatch",
+                    "unconfirmed-local", "ordinary"],
+      "lines": {"module": [3], "alias": [3], "named": [3], "named-alias": [3], "attribute-collection": [3]},
+      "quality": "Flag a directly imported standard asyncio.gather expanding one synchronous comprehension over a runtime collection, with a call for each item. Reject ambiguous bindings, dynamic replacement, fixed and sliced inputs, opaque tasks and unrelated libraries. Preserve all prior findings, concise report behavior and sanitized output. Make the selected asyncio lesson discoverable from the new rule."
+    }
+  }
+}
