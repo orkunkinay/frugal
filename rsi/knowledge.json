@@ -673,6 +673,18 @@
         "quality"
       ]
     },
+    "unchanged-external-checkpoints": {
+      "conditions": "All checkpoints remain serialized with admissions. Use finalized cumulative usage from disjoint workloads. This reduces ledger statements in local SQLite tests; wall time varied and the change does not reduce lock count.",
+      "evidence": "rsi/evidence/repeat-external-budget-checkpoint.json",
+      "lesson": "Eighty identical SQLite checkpoints took one external row update instead of eighty. Already-known repeats under concurrent admissions took zero updates while the same eighteen admissions fit the ceiling. Fresh reports and freeze behavior were unchanged.",
+      "status": "validated",
+      "tags": [
+        "runtime",
+        "ledger",
+        "overhead",
+        "database"
+      ]
+    },
     "unpriced-projected-usage-gates": {
       "conditions": "All rules must use usage counters or derived quantities on both sides of any ratio. Monetary rules and explicit price overrides still require tariff data. Reported quantities retain model assumptions.",
       "evidence": "rsi/evidence/meter-only-policy.json",

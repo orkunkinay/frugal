@@ -482,6 +482,24 @@
       "status": "accepted",
       "suite": "route-rank-tail"
     },
+    "external-checkpoint-read-hint": {
+      "estimate": {
+        "confidence": ".8",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".85",
+        "impact_usd": 58,
+        "implementation_usd": 8,
+        "information_usd": 22,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 28,
+        "tokens": 3900
+      },
+      "hypothesis": "Prototype authoritative reads only for previously acknowledged repeated external checkpoints. Verify no fresh-path probe, stale hint fallback, frozen and contended parity, and require recorded serial and mixed work to justify relaxing duplicate write lock acquisition.",
+      "status": "queued",
+      "suite": null
+    },
     "frontier-with-uncertainty": {
       "baseline_commit": "3c1ecc32cce313635ec66d98ba3ebbb8e88b1d58",
       "estimate": {
@@ -938,6 +956,7 @@
       "suite": "reconcile-ai-token-meters"
     },
     "repeat-external-budget-checkpoint": {
+      "baseline_commit": "e4bcc1ffade1d2b466ba3958aca1ad6d16d38668",
       "estimate": {
         "confidence": ".92",
         "effort_usd": 1,
@@ -951,9 +970,13 @@
         "seconds": 27,
         "tokens": 3600
       },
+      "evidence": "rsi/evidence/repeat-external-budget-checkpoint.json",
+      "evidence_sha256": "71fb26a420ec5e2aa9d63316e43d7ce52a6429473c9bec1527f501a849fd8475",
+      "experiment_elapsed_ms": "123",
       "hypothesis": "Skip physical ledger updates for duplicate external cumulative budget observations while retaining the transaction lock. Verify monotonicity, actual freeze decisions, concurrent admissions and restart with repeat-heavy and all-fresh observations.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "ba32f173c07b5ab0cea0cd3717c68053beafc570",
+      "status": "accepted",
+      "suite": "repeat-external-budget-checkpoint"
     },
     "responsive-forecast": {
       "estimate": {

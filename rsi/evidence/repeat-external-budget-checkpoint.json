@@ -1,0 +1,186 @@
+{
+  "baseline_commit": "e4bcc1ffade1d2b466ba3958aca1ad6d16d38668",
+  "candidate_base": "c91943c681d4af04fe874151fb28bb6c0a764cf6",
+  "candidate_dirty": false,
+  "elapsed_ms": 123,
+  "passed": true,
+  "protocol_anchor": "ba32f173c07b5ab0cea0cd3717c68053beafc570",
+  "protocol_digest": "67dc2ccb771a24b141a6b4f5caf10b1f1ed9680922840002ef11d31f8fd6c354",
+  "rows": {
+    "concurrent": {
+      "elapsed_ms": 85.93,
+      "quality": {
+        "decisions": {
+          "admitted": 18,
+          "deferred": 12,
+          "observation": 30
+        },
+        "ledger": [
+          {
+            "calls": 90,
+            "transfer": 36
+          },
+          {
+            "calls": 10,
+            "transfer": 0
+          },
+          false
+        ]
+      },
+      "transactions": 62,
+      "writes": 0
+    },
+    "freeze": {
+      "elapsed_ms": 2.11,
+      "quality": {
+        "decisions": [
+          "admitted",
+          "duplicate",
+          "frozen"
+        ],
+        "ledger": [
+          {
+            "calls": 5,
+            "transfer": 2
+          },
+          {
+            "calls": 96,
+            "transfer": 0
+          },
+          true
+        ]
+      },
+      "transactions": 8,
+      "writes": 1
+    },
+    "fresh": {
+      "elapsed_ms": 11.81,
+      "quality": {
+        "ledger": [
+          {
+            "calls": 0,
+            "transfer": 0
+          },
+          {
+            "calls": 32,
+            "transfer": 0
+          },
+          false
+        ],
+        "rejected": 0
+      },
+      "transactions": 34,
+      "writes": 32
+    },
+    "mixed": {
+      "elapsed_ms": 1.99,
+      "quality": {
+        "ledger": [
+          {
+            "calls": 0,
+            "transfer": 0
+          },
+          {
+            "calls": 6,
+            "transfer": 4
+          },
+          false
+        ],
+        "rejected": 1
+      },
+      "transactions": 8,
+      "writes": 3
+    },
+    "new-cycle": {
+      "elapsed_ms": 2.69,
+      "quality": {
+        "ledger": [
+          {
+            "calls": 0,
+            "transfer": 0
+          },
+          {
+            "calls": 10,
+            "transfer": 0
+          },
+          false
+        ],
+        "new_cycle": [
+          {
+            "calls": 0,
+            "transfer": 0
+          },
+          {
+            "calls": 0,
+            "transfer": 0
+          },
+          false
+        ]
+      },
+      "transactions": 7,
+      "writes": 1
+    },
+    "repeated": {
+      "elapsed_ms": 7.11,
+      "quality": {
+        "ledger": [
+          {
+            "calls": 0,
+            "transfer": 0
+          },
+          {
+            "calls": 1,
+            "transfer": 0
+          },
+          false
+        ],
+        "rejected": 0
+      },
+      "transactions": 82,
+      "writes": 1
+    },
+    "settled-overrun": {
+      "elapsed_ms": 1.89,
+      "quality": {
+        "decisions": [
+          "admitted",
+          "frozen"
+        ],
+        "ledger": [
+          {
+            "calls": 6,
+            "transfer": 2
+          },
+          {
+            "calls": 0,
+            "transfer": 0
+          },
+          true
+        ]
+      },
+      "transactions": 6,
+      "writes": 0
+    },
+    "zero-repeats": {
+      "elapsed_ms": 7.74,
+      "quality": {
+        "ledger": [
+          {
+            "calls": 0,
+            "transfer": 0
+          },
+          {
+            "calls": 0,
+            "transfer": 0
+          },
+          false
+        ],
+        "rejected": 0
+      },
+      "transactions": 42,
+      "writes": 0
+    }
+  },
+  "suite": "repeat-external-budget-checkpoint",
+  "version": 1
+}
