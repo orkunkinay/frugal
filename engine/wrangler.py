@@ -11,10 +11,11 @@ JSON_STRING = r'"(?:\\.|[^"\\])*"'
 COMMENTS = re.compile(f"({JSON_STRING})|//[^\n\r]*|/\\*[\\s\\S]*?\\*/")
 TRAILING_COMMAS = re.compile(rf"({JSON_STRING})|,(?=\s*[\]}}])")
 TELEMETRY_ORDER = ("enabled", "invocation_logs", "head_sampling_rate", "persist", "destinations")
+QUEUE_LIMITS = {"max_batch_size": (1, 100), "max_batch_timeout": (0, 60), "max_retries": (0, 100)}
 
 
 def wrangler_sections(filename, source):
-    if not any(marker in source for marker in ("r2_buckets", "observability", "\\")):
+    if not any(marker in source for marker in ("r2_buckets", "observability", "queues", "\\")):
         return
     try:
         if filename == "wrangler.toml":
@@ -100,15 +101,59 @@ def telemetry_declaration(raw):
     return result
 
 
-def wrangler_declarations(filename, source, limit):
+def present_name(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def consumer_limits(config):
+    result, unresolved = {}, []
+    for key, (minimum, maximum) in QUEUE_LIMITS.items():
+        if key not in config:
+            continue
+        value = config[key]
+        if isinstance(value, Decimal) and value.is_finite() and minimum <= value <= maximum and value == int(value):
+            value = int(value)
+        if type(value) is int and minimum <= value <= maximum:
+            result[key] = value
+        else:
+            unresolved.append(key)
+    if "dead_letter_queue" in config:
+        if present_name(config["dead_letter_queue"]):
+            result["dead_letter_configured"] = True
+        else:
+            unresolved.append("dead_letter_queue")
+    if unresolved:
+        result["unresolved_fields"] = unresolved
+    return result
+
+
+def queue_declaration(raw):
+    if not isinstance(raw, dict):
+        return {}
+    producers, consumers = (raw.get(key) for key in ("producers", "consumers"))
+    producer_count = sum(isinstance(item, dict) and present_name(item.get("queue"))
+                         and present_name(item.get("binding"))
+                         for item in producers) if isinstance(producers, list) else 0
+    consumers = ([item for item in consumers if isinstance(item, dict) and present_name(item.get("queue"))]
+                 if isinstance(consumers, list) else [])
+    if not (producer_count or consumers):
+        return {}
+    limits = [consumer_limits(item) for item in consumers[:8]]
+    result = dict(producer_declarations=producer_count, consumer_declarations=len(consumers), consumer_limits=limits)
+    if len(consumers) > len(limits):
+        result["consumer_limits_omitted"] = len(consumers) - len(limits)
+    return result
+
+
+def wrangler_declarations(filename, source, limits):
     has_r2 = False
-    rows = []
-    count = 0
+    counts, rows = dict.fromkeys(limits, 0), {name: [] for name in limits}
     for scope, section in wrangler_sections(filename, source):
         has_r2 = has_r2 or r2_binding(section)
-        detail = telemetry_declaration(section.get("observability"))
-        if detail:
-            count += 1
-            if len(rows) < limit:
-                rows.append(dict(scope=scope, **detail))
-    return has_r2, count, rows
+        for name, inspect in (("observability", telemetry_declaration), ("queues", queue_declaration)):
+            detail = inspect(section.get(name))
+            if detail:
+                counts[name] += 1
+                if len(rows[name]) < limits[name]:
+                    rows[name].append(dict(scope=scope, **detail))
+    return has_r2, counts, rows

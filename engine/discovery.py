@@ -12,7 +12,12 @@ import stat
 import subprocess
 import tempfile
 
-from .providers import CLOUDFLARE_OBSERVABILITY, CLOUDFLARE_R2, PROVIDERS, WRANGLER_CONFIGS, provider_for
+from .providers import (
+    CLOUDFLARE_OBSERVABILITY, CLOUDFLARE_QUEUES, CLOUDFLARE_R2, PROVIDERS, WRANGLER_CONFIGS, provider_for,
+)
+
+WRANGLER_PRODUCTS = {"observability": (CLOUDFLARE_OBSERVABILITY, "observability-settings"),
+                     "queues": (CLOUDFLARE_QUEUES, "queue-declaration")}
 
 CODE = {".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx", ".py"}
 JS_CODE = CODE - {".py"}
@@ -966,8 +971,8 @@ def scan(root, base=None, *, focus=False, brief=None):
     cron_configs = {}
     schedule_configs = {}
     custom_routing = set()
-    cloudflare_observability = []
-    observability_omitted = 0
+    wrangler_reports = {name: [] for name in WRANGLER_PRODUCTS}
+    wrangler_omitted = dict.fromkeys(WRANGLER_PRODUCTS, 0)
 
     def edge(source, target, relationship):
         edges.add((source, target, relationship))
@@ -1046,15 +1051,18 @@ def scan(root, base=None, *, focus=False, brief=None):
         if path.name in WRANGLER_CONFIGS:
             from .wrangler import wrangler_declarations
 
-            limit = 64 - len(cloudflare_observability) if build_graph else 0
-            r2, telemetry_count, telemetry = wrangler_declarations(path.name, source, limit)
+            limits = {kind: 64 - len(rows) if build_graph else 0 for kind, rows in wrangler_reports.items()}
+            r2, configured, settings = wrangler_declarations(path.name, source, limits)
             if r2:
                 signal(name, 1, CLOUDFLARE_R2, "r2-binding")
-            if telemetry_count:
-                signal(name, 1, CLOUDFLARE_OBSERVABILITY, "observability-settings")
-                if build_graph:
-                    cloudflare_observability.extend(dict(row, path=name) for row in telemetry)
-                    observability_omitted += telemetry_count - len(telemetry)
+            for product, count in configured.items():
+                if count:
+                    provider, evidence_kind = WRANGLER_PRODUCTS[product]
+                    signal(name, 1, provider, evidence_kind)
+                    if build_graph:
+                        rows = settings[product]
+                        wrangler_reports[product].extend(dict(row, path=name) for row in rows)
+                        wrangler_omitted[product] += count - len(rows)
         if path.name == "package.json":
             try:
                 data = json.loads(source)
@@ -1200,10 +1208,11 @@ def scan(root, base=None, *, focus=False, brief=None):
         report["cron_jobs"] = cron_jobs
     if beta_jobs:
         report["vercel_schedules"] = beta_jobs
-    if cloudflare_observability:
-        report["cloudflare_observability"] = cloudflare_observability
-    if observability_omitted:
-        report["cloudflare_observability_omitted"] = observability_omitted
+    for product, rows in wrangler_reports.items():
+        if rows:
+            report[f"cloudflare_{product}"] = rows
+        if wrangler_omitted[product]:
+            report[f"cloudflare_{product}_omitted"] = wrangler_omitted[product]
     return report if build_graph else brief_scan(report, brief)
 
 
