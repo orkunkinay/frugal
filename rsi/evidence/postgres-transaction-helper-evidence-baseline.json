@@ -1,0 +1,343 @@
+{
+  "candidate_base": "b619871c6d403e0c0332b6d9ed869c12269710ca",
+  "candidate_dirty": false,
+  "elapsed_ms": 2532,
+  "passed": null,
+  "protocol_anchor": "b619871c6d403e0c0332b6d9ed869c12269710ca",
+  "protocol_digest": "61bc95505166cac6311c44b026bbeeb78f744e0fb736f576ce16883c80618de3",
+  "rows": {
+    "changed-output": {
+      "counts": null,
+      "error": null,
+      "gate": [
+        false,
+        "unknown",
+        "different"
+      ],
+      "legacy": [
+        "executed",
+        {
+          "Seq Scan": {
+            "loops": "1",
+            "nodes": 1,
+            "row_visits_proxy": "20000"
+          }
+        },
+        "2000"
+      ],
+      "obtained": "1",
+      "private": true,
+      "unchanged": true,
+      "usage": {}
+    },
+    "cumulative": {
+      "counts": null,
+      "error": null,
+      "gate": null,
+      "legacy": [
+        "executed",
+        {
+          "Seq Scan": {
+            "loops": "1",
+            "nodes": 1,
+            "row_visits_proxy": "2"
+          }
+        },
+        "2"
+      ],
+      "private": true,
+      "unchanged": true,
+      "usage": {}
+    },
+    "extra": {
+      "counts": null,
+      "error": null,
+      "gate": null,
+      "legacy": [
+        "executed",
+        {
+          "Seq Scan": {
+            "loops": "1",
+            "nodes": 1,
+            "row_visits_proxy": "2"
+          }
+        },
+        "2"
+      ],
+      "private": true,
+      "unchanged": true,
+      "usage": {}
+    },
+    "fractional": {
+      "counts": null,
+      "error": null,
+      "gate": null,
+      "legacy": [
+        "executed",
+        {
+          "Seq Scan": {
+            "loops": "1",
+            "nodes": 1,
+            "row_visits_proxy": "2"
+          }
+        },
+        "2"
+      ],
+      "private": true,
+      "unchanged": true,
+      "usage": {}
+    },
+    "legacy": {
+      "counts": null,
+      "error": null,
+      "gate": [
+        false,
+        "unknown",
+        null
+      ],
+      "legacy": [
+        "executed",
+        {
+          "Seq Scan": {
+            "loops": "1",
+            "nodes": 1,
+            "row_visits_proxy": "2"
+          }
+        },
+        "2"
+      ],
+      "private": true,
+      "unchanged": true,
+      "usage": {}
+    },
+    "live-improved": {
+      "counts": null,
+      "error": null,
+      "gate": [
+        false,
+        "unknown",
+        "matched"
+      ],
+      "legacy": [
+        "executed",
+        {
+          "Seq Scan": {
+            "loops": "1",
+            "nodes": 1,
+            "row_visits_proxy": "20000"
+          }
+        },
+        "2000"
+      ],
+      "obtained": "1",
+      "private": true,
+      "unchanged": true,
+      "usage": {}
+    },
+    "live-reverse": {
+      "counts": null,
+      "error": null,
+      "gate": [
+        false,
+        "unknown",
+        "matched"
+      ],
+      "legacy": [
+        "executed",
+        {
+          "Seq Scan": {
+            "loops": "1",
+            "nodes": 1,
+            "row_visits_proxy": "20000"
+          }
+        },
+        "2000"
+      ],
+      "obtained": "20001",
+      "private": true,
+      "unchanged": true,
+      "usage": {}
+    },
+    "long-alias": {
+      "counts": null,
+      "error": null,
+      "gate": null,
+      "legacy": [
+        "executed",
+        {
+          "Seq Scan": {
+            "loops": "1",
+            "nodes": 1,
+            "row_visits_proxy": "2"
+          }
+        },
+        "2"
+      ],
+      "private": true,
+      "unchanged": true,
+      "usage": {}
+    },
+    "missing-table": {
+      "counts": null,
+      "error": null,
+      "gate": null,
+      "legacy": [
+        "executed",
+        {
+          "Seq Scan": {
+            "loops": "1",
+            "nodes": 1,
+            "row_visits_proxy": "2"
+          }
+        },
+        "2"
+      ],
+      "private": true,
+      "unchanged": true,
+      "usage": {}
+    },
+    "mixed": {
+      "counts": null,
+      "error": null,
+      "gate": null,
+      "legacy": [
+        "executed",
+        {
+          "Seq Scan": {
+            "loops": "1",
+            "nodes": 1,
+            "row_visits_proxy": "2"
+          }
+        },
+        "2"
+      ],
+      "private": true,
+      "unchanged": true,
+      "usage": {}
+    },
+    "negative": {
+      "counts": null,
+      "error": null,
+      "gate": null,
+      "legacy": [
+        "executed",
+        {
+          "Seq Scan": {
+            "loops": "1",
+            "nodes": 1,
+            "row_visits_proxy": "2"
+          }
+        },
+        "2"
+      ],
+      "private": true,
+      "unchanged": true,
+      "usage": {}
+    },
+    "planned": {
+      "counts": null,
+      "error": "plan measurements require observed execution",
+      "gate": null,
+      "legacy": [
+        "planned",
+        {
+          "Seq Scan": {
+            "loops": null,
+            "nodes": 1,
+            "row_visits_proxy": null
+          }
+        },
+        null
+      ],
+      "private": true,
+      "unchanged": true,
+      "usage": null
+    },
+    "too-many": {
+      "counts": null,
+      "error": null,
+      "gate": null,
+      "legacy": [
+        "executed",
+        {
+          "Seq Scan": {
+            "loops": "1",
+            "nodes": 1,
+            "row_visits_proxy": "2"
+          }
+        },
+        "2"
+      ],
+      "private": true,
+      "unchanged": true,
+      "usage": {}
+    },
+    "unavailable": {
+      "counts": null,
+      "error": null,
+      "gate": [
+        false,
+        "unknown",
+        null
+      ],
+      "legacy": [
+        "executed",
+        {
+          "Seq Scan": {
+            "loops": "1",
+            "nodes": 1,
+            "row_visits_proxy": "2"
+          }
+        },
+        "2"
+      ],
+      "private": true,
+      "unchanged": true,
+      "usage": {}
+    },
+    "unsafe-alias": {
+      "counts": null,
+      "error": null,
+      "gate": null,
+      "legacy": [
+        "executed",
+        {
+          "Seq Scan": {
+            "loops": "1",
+            "nodes": 1,
+            "row_visits_proxy": "2"
+          }
+        },
+        "2"
+      ],
+      "private": true,
+      "unchanged": true,
+      "usage": {}
+    },
+    "zero": {
+      "counts": null,
+      "error": null,
+      "gate": [
+        false,
+        "unknown",
+        null
+      ],
+      "legacy": [
+        "executed",
+        {
+          "Seq Scan": {
+            "loops": "1",
+            "nodes": 1,
+            "row_visits_proxy": "2"
+          }
+        },
+        "2"
+      ],
+      "private": true,
+      "unchanged": true,
+      "usage": {}
+    }
+  },
+  "suite": "postgres-transaction-helper-evidence",
+  "version": 1
+}
