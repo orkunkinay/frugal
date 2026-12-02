@@ -323,6 +323,7 @@
       "suite": "cache-invalidation"
     },
     "cache-retention-cost-inversion": {
+      "baseline_commit": "3c8dd446813afedb7b34981d05857b0b422aeef2",
       "estimate": {
         "confidence": ".89",
         "effort_usd": 1,
@@ -336,9 +337,13 @@
         "seconds": 25,
         "tokens": 3500
       },
+      "evidence": "rsi/evidence/cache-retention-cost-inversion.json",
+      "evidence_sha256": "13ce44f3be84529faaf0f8a3ae3dd4340c0659b7bea9859643b1708739332656",
+      "experiment_elapsed_ms": "2",
       "hypothesis": "Test whether fewer origin reads consistently imply a lower bill when identical request traces also incur cache storage. Quote both paths at matching demand and compare against independent arithmetic under eager and deferred cleanup, storage allowances, unknown transfer and stale rates.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "38cf3bdc59c4d15760d057c894e906e1306b836c",
+      "status": "rejected",
+      "suite": "cache-retention-cost-inversion"
     },
     "cloudflare-offline-analytics-evidence": {
       "baseline_commit": "96a37d7e53bab22ef8365b2575f7b9299e21d242",
@@ -770,6 +775,24 @@
       "protocol_anchor": "69209101bc02dcb752f583f3b52aaa4b03e9dff8",
       "status": "accepted",
       "suite": "paired-baseline-provenance"
+    },
+    "paired-net-value-scenarios": {
+      "estimate": {
+        "confidence": ".87",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".95",
+        "impact_usd": 64,
+        "implementation_usd": 8,
+        "information_usd": 17,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 25,
+        "tokens": 3600
+      },
+      "hypothesis": "Evaluate net value within matched traffic and cost scenarios so growth does not create impossible combinations of baseline and candidate costs. Preserve the unknown result when costs are missing and require positive net value across all modeled scenarios before claiming a robust candidate.",
+      "status": "queued",
+      "suite": null
     },
     "paired-scenario-frontier": {
       "baseline_commit": "5066051528cd09b13414b1002260c42d79767ffb",

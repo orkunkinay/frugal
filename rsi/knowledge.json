@@ -132,6 +132,18 @@
         "bandwidth"
       ]
     },
+    "cache-total-cost-inversion": {
+      "conditions": "These are synthetic tariffs and identical request traces, with complete meter coverage by construction. Include real cache storage, lookups, writes, cleanup, allowance sharing and related services before using the comparison to choose an implementation.",
+      "evidence": "rsi/evidence/cache-retention-cost-inversion.json",
+      "lesson": "Fewer origin reads did not reliably cut total cost. With two reads reduced to one, eager expiry priced at $3.50 and later cleanup at $5.00 versus $4.00 direct. Lookup and write charges or included storage changed the conclusion again.",
+      "status": "rejected",
+      "tags": [
+        "caching",
+        "storage",
+        "cost-model",
+        "architecture"
+      ]
+    },
     "calibrated-coalescing-transfer": {
       "conditions": "Treat a selected wait as trace-specific. Replay unseen workloads and worker placement. A fixed wait at the allowance caps added delay only in the fixed-duration model.",
       "evidence": "rsi/evidence/transferable-coalescing-wait.json",
