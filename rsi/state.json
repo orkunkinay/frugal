@@ -1031,6 +1031,7 @@
       "suite": "r2-action-analytics-import"
     },
     "r2-versioned-list-index-economics": {
+      "baseline_commit": "548a57c06bc656f81c24e1250bff899d76b73336",
       "estimate": {
         "confidence": ".89",
         "effort_usd": 3,
@@ -1044,9 +1045,13 @@
         "seconds": 55,
         "tokens": 7600
       },
+      "evidence": "rsi/evidence/r2-versioned-list-index-economics.json",
+      "evidence_sha256": "d2cb9c4e3cceddc5f47e3d1e6ade99bd56df9aba2d0b04304a471efe1d5b9d21",
+      "experiment_elapsed_ms": "2",
       "hypothesis": "Moving frequent multi-page R2 listings to a versioned index can shift Class A list calls to Class B reads. Test exact visibility and stale fallback, and price independent workload sizes including additional publication and storage costs.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "9e0d0b368a5e225c2b7bad5b7ef32cee4631a9d8",
+      "status": "accepted",
+      "suite": "r2-versioned-list-index-economics"
     },
     "reconcile-ai-token-meters": {
       "baseline_commit": "8c1b5f22b5a2b9d69ef01d55ea7d905ba0c6661e",

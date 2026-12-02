@@ -506,6 +506,19 @@
         "analysis"
       ]
     },
+    "r2-list-on-read-versus-versioned-index": {
+      "conditions": "The writer already has the source key set and the reader has a trusted current version after authorization. Publication writes and index storage are included in the example. Sequential local counts and monthly assumptions do not prove remote concurrency or bill savings.",
+      "evidence": "rsi/evidence/r2-versioned-list-index-economics.json",
+      "lesson": "In the read-heavy fixture, an index changed 60 list calls to 20 gets and one publication. The modeled month fell from $22.50 to $0.015. It doubled the expense in an update-heavy case and saved zero within the allowances. Stale access fell back to listing.",
+      "status": "validated",
+      "tags": [
+        "cloudflare",
+        "r2",
+        "storage",
+        "architecture",
+        "pricing"
+      ]
+    },
     "r2-operations-and-retrieval-evidence": {
       "conditions": "Use one alias per R2 billing account. Review storage quantities including applicable minimum retention, and provide retrieved bytes separately from operation counts. Workers and other attached services are separately metered.",
       "evidence": "rsi/evidence/cloudflare-r2-rounded-catalog.json",
