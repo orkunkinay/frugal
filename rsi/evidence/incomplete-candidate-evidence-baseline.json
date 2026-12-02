@@ -1,0 +1,106 @@
+{
+  "candidate_base": "2e3b12df3f63d3fc3ead5193e50cd0b830a3f537",
+  "candidate_dirty": false,
+  "elapsed_ms": 891,
+  "passed": null,
+  "protocol_anchor": "2e3b12df3f63d3fc3ead5193e50cd0b830a3f537",
+  "protocol_digest": "a9a041910af48b77a101893f3d0bba9aeb0a968dd9563222acbaac521f70dad0",
+  "rows": {
+    "absent-observation": {
+      "checked": 1,
+      "deep": true,
+      "shallow": true,
+      "status": "rejected"
+    },
+    "archive-inconclusive": {
+      "archived": true,
+      "checked": 1,
+      "deep": true,
+      "shallow": true,
+      "status": "rejected"
+    },
+    "audit-relabel": {
+      "checked": 1,
+      "deep": true,
+      "mismatch": null,
+      "shallow": true,
+      "status": "rejected"
+    },
+    "bad-control-quality": {
+      "checked": 1,
+      "deep": true,
+      "shallow": true,
+      "status": "rejected"
+    },
+    "bad-numeric": {
+      "checked": 1,
+      "deep": true,
+      "shallow": true,
+      "status": "rejected"
+    },
+    "dirty": {
+      "status": "invalid",
+      "unchanged": true
+    },
+    "dropped-scenario": {
+      "status": "invalid",
+      "unchanged": true
+    },
+    "positive": {
+      "checked": 1,
+      "deep": true,
+      "shallow": true,
+      "status": "accepted"
+    },
+    "quality-fail-with-missing": {
+      "checked": 1,
+      "deep": true,
+      "shallow": true,
+      "status": "rejected"
+    },
+    "quality-type": {
+      "checked": 1,
+      "deep": true,
+      "shallow": true,
+      "status": "rejected"
+    },
+    "rejected": {
+      "checked": 1,
+      "deep": true,
+      "shallow": true,
+      "status": "rejected"
+    },
+    "unavailable-baseline": {
+      "checked": 1,
+      "deep": true,
+      "shallow": true,
+      "status": "rejected"
+    },
+    "unavailable-candidate": {
+      "checked": 1,
+      "deep": true,
+      "shallow": true,
+      "status": "rejected"
+    },
+    "unavailable-claimed-pass": {
+      "checked": 1,
+      "deep": true,
+      "shallow": true,
+      "status": "accepted"
+    },
+    "unknown-quality": {
+      "checked": 1,
+      "deep": true,
+      "shallow": true,
+      "status": "rejected"
+    },
+    "unknown-requirement": {
+      "checked": 1,
+      "deep": true,
+      "shallow": true,
+      "status": "rejected"
+    }
+  },
+  "suite": "incomplete-candidate-evidence",
+  "version": 1
+}
