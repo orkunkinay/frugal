@@ -13,6 +13,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "cache-retention-cost-inversion": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "timed-cache-residency-accounting": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "reuse-full-footprint-cache-capacities": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "cache-absolute-age-cap": ("benchmarks/frozen.py", "engine/git_evidence.py"),
@@ -35,6 +36,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "cache-retention-cost-inversion": ("rsi/cache-retention-cost-protocol-v1.json",
+                                     "benchmarks/rsi_cache_retention_cost.py"),
     "timed-cache-residency-accounting": ("rsi/timed-cache-residency-protocol-v1.json",
                                         "benchmarks/rsi_cache_residency.py"),
     "reuse-full-footprint-cache-capacities": ("rsi/cache-fit-sharing-protocol-v1.json",
@@ -503,6 +506,13 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                          and (row["error"] == contract["errors"][key] if key in contract["errors"] else
                               row["correct"] is True and row["target"] == contract["targets"].get(key))
                          for key, row in rows.items())
+        elif suite == "cache-retention-cost-inversion":
+            matched = [rows[key] for key in contract["comparable_with_savings"]]
+            passed = (rows == reference and all(row["correct"] is True for row in rows.values())
+                      and all(row["observed"][1] < row["observed"][0]
+                              and row["direction"] in {"same", "lower"} for row in matched)
+                      and any(row["direction"] == "lower" for row in matched)
+                      and all(rows[key]["direction"] == "unknown" for key in ("missing-transfer", "stale-storage")))
         elif suite == "shared-static-route-traces":
             passed = all([row["source_reads"], row["edge_walks"]] == contract["effort"][key]
                          and (row["error"] == contract["invalid"][key] if key in contract["invalid"] else
