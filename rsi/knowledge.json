@@ -750,6 +750,18 @@
         "measurement",
         "traffic"
       ]
+    },
+    "wrangler-r2-binding-evidence": {
+      "conditions": "A structured Wrangler declaration is configuration evidence across supported syntaxes and named environments. Verify the selected environment, storage class and actual call path independently. Generic S3 client packages cannot establish R2 on their own.",
+      "evidence": "rsi/evidence/wrangler-r2-declaration-discovery.json",
+      "lesson": "Seven positive declarations produced scoped R2 evidence and ten negatives avoided attribution. Full and brief scans needed the same file reads and preserved generic Workers and storage output without copying bucket names.",
+      "status": "validated",
+      "tags": [
+        "cloudflare",
+        "r2",
+        "storage",
+        "analysis"
+      ]
     }
   },
   "version": 1
