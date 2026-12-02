@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "suites": {
+    "repeat-external-budget-checkpoint": {
+      "scenarios": ["zero-repeats", "repeated", "fresh", "mixed", "freeze", "settled-overrun", "concurrent", "new-cycle"],
+      "writes": {"zero-repeats": 0, "repeated": 1, "fresh": 32, "mixed": 3, "freeze": 1,
+                 "settled-overrun": 0, "concurrent": 0, "new-cycle": 1},
+      "baseline_writes": {"zero-repeats": 40, "repeated": 80, "fresh": 32, "mixed": 5, "freeze": 2,
+                          "settled-overrun": 1, "concurrent": 30, "new-cycle": 3},
+      "quality": "Suppress exactly the redundant external budget row updates in the frozen SQLite controls. Retain transaction locking and preserve freeze decisions, rejection of decreasing observations, idempotency, restart and cycle separation. Check 30 concurrent admissions and 30 repeated external observations against a fixed budget. Compare exact ledger values and decisions to the clean committed baseline. Timing is descriptive."
+    }
+  }
+}
