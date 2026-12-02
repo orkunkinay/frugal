@@ -206,14 +206,19 @@ class Governor:
                 existing = execute(
                     f"SELECT key, operation, action FROM frugal_admissions WHERE key IN ({placeholders})", keys)
                 history = {key: (operation, action) for key, operation, action in existing.fetchall()}
-            decisions = [self._admit_in_transaction(execute, budget_state, active, history, *item,
+            reservations = []
+            decisions = [self._admit_in_transaction(execute, budget_state, active, history, reservations, *item,
                                                     retry_hint=retry_hint) for item in requests]
-            if any(decision.status == "admitted" for decision in decisions):
+            if reservations:
+                placeholders = ", ".join("(?, ?, ?, ?, ?, ?, NULL)" for _ in reservations)
+                values = tuple(value for row in reservations for value in row)
+                execute(f"INSERT INTO frugal_admissions VALUES {placeholders}", values)
                 total, _, _ = budget_state()
                 execute("UPDATE frugal_cycles SET total = ? WHERE start = ?", (compact(total), self.start))
             return decisions
 
-    def _admit_in_transaction(self, execute, budget_state, active, history, operation, choices, key_hash, *, retry_hint):
+    def _admit_in_transaction(self, execute, budget_state, active, history, reservations,
+                              operation, choices, key_hash, *, retry_hint):
         retry_at = None
         previous = (history.get(key_hash) if history is not None else
                     execute("SELECT operation, action FROM frugal_admissions WHERE key = ?", (key_hash,)).fetchone())
@@ -252,8 +257,7 @@ class Governor:
                 if active[slot] >= max_in_flight:
                     continue
             receipt = secrets.token_hex(32)
-            execute("INSERT INTO frugal_admissions VALUES (?, ?, ?, ?, ?, ?, NULL)",
-                    (key_hash, self.start, operation, action, digest(receipt), compact(cost)))
+            reservations.append((key_hash, self.start, operation, action, digest(receipt), compact(cost)))
             if history is not None:
                 # Later requests in the same group must see this reservation.
                 history[key_hash] = (operation, action)
