@@ -231,6 +231,7 @@
       "suite": "bounded-async-task-footprint"
     },
     "bounded-first-read-http-validator": {
+      "baseline_commit": "8b3fe7987bb78893ff30e3ce77427d5c600a08ac",
       "estimate": {
         "confidence": ".85",
         "effort_usd": 3,
@@ -244,9 +245,13 @@
         "seconds": 48,
         "tokens": 6500
       },
+      "evidence": "rsi/evidence/bounded-first-read-http-validator.json",
+      "evidence_sha256": "ba42e098b686a477677fe1f84b85ee685df41d287dfee37956dfbbaed3b23d8f",
+      "experiment_elapsed_ms": "437",
       "hypothesis": "When authorization already supplies an authoritative representation version, remember a bounded set of verified digests on first read. Compare the new metadata cost with warm, cold, changing, and churned revalidation, without rendering unused publication variants.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "61a45df99e3076f6bdc490ee0fff3adadbced541",
+      "status": "accepted",
+      "suite": "bounded-first-read-http-validator"
     },
     "bounded-physical-usage-gates": {
       "baseline_commit": "9b860f7a3a2d79b7afc279832525dffa0b7ed017",

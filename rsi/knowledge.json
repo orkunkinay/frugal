@@ -226,6 +226,19 @@
         "quality"
       ]
     },
+    "first-read-http-validator-economics": {
+      "conditions": "One worker, authorized requests, complete non-reused representation versions, no remote lookup, and separate variants. Misses, eviction and missing versions fall back to rendering. A cache hit does not skip the handler, and metadata costs and load must be measured for real deployments.",
+      "evidence": "rsi/evidence/bounded-first-read-http-validator.json",
+      "lesson": "Remembering just the first digest cut 30 warm renders to one with no publication renders. Wide cold demand and two-slot cyclic churn added metadata operations without reducing renders. Eight matched HTTP variants retained client-visible results and identical transfer.",
+      "status": "validated",
+      "tags": [
+        "cache",
+        "bandwidth",
+        "rendering",
+        "architecture",
+        "overhead"
+      ]
+    },
     "grouped-durable-reservation-writes": {
       "conditions": "Track staged effects within the same locked group, count in-flight slots locally after each new reservation, and dispatch only after commit. Measure actual database clock, network, lock and storage overhead independently.",
       "evidence": "rsi/evidence/grouped-admission-reservation-writes.json",
