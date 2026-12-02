@@ -392,6 +392,7 @@
       "suite": "direct-messages-cache-meter-import"
     },
     "direct-responses-cache-meter-import": {
+      "baseline_commit": "eb633fbbe403040ec05926f5afd3c46d9b2d3360",
       "estimate": {
         "confidence": ".89",
         "effort_usd": 1,
@@ -405,9 +406,13 @@
         "seconds": 35,
         "tokens": 4300
       },
+      "evidence": "rsi/evidence/direct-responses-cache-meter-import.json",
+      "evidence_sha256": "839a5c6f8eea67aef90a4446a3df757086d36191ad014f33fcf6565bc0971208",
+      "experiment_elapsed_ms": "1180",
       "hypothesis": "Map a reviewed Responses usage record using its inclusive input, explicit cache writes and 30-minute and 12-hour write lifetimes. Verify token totals and reasoning subtotals without treating older missing write details as zero.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "0d208e1f2115b6f3ddaf008d8a5a8c72d15c3cad",
+      "status": "accepted",
+      "suite": "direct-responses-cache-meter-import"
     },
     "disjoint-window-solver-bypass": {
       "baseline_commit": "fe22f6a4f72ad6a75c4622e1e918341272398a76",
@@ -771,6 +776,24 @@
       "protocol_anchor": "2c6a13d856f4d07d0e8281e1598b15687b8bcfe4",
       "status": "accepted",
       "suite": "paired-net-value-scenarios"
+    },
+    "partial-token-quota-bounds": {
+      "estimate": {
+        "confidence": ".88",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".9",
+        "impact_usd": 71,
+        "implementation_usd": 11,
+        "information_usd": 24,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 35,
+        "tokens": 4450
+      },
+      "hypothesis": "Partial text token records can still prove exact zeros or finite per-meter bounds from reviewed inclusive totals and nonnegative disjoint classes. Feed those into existing usage gates without presenting correlated maxima as a bill.",
+      "status": "queued",
+      "suite": null
     },
     "partitioned-cache-scope-replay": {
       "baseline_commit": "6ef8c73427df2cd43829a7772d0791fea464c19e",

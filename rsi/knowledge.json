@@ -552,6 +552,18 @@
         "planning"
       ]
     },
+    "responses-inclusive-token-meters": {
+      "conditions": "Use a reviewed final text usage object and a comparable model and rate class. Include known write lifetimes where the provider returns them. The converter validates quantities and leaves other charges for separate evidence.",
+      "evidence": "rsi/evidence/direct-responses-cache-meter-import.json",
+      "lesson": "The reviewed Responses adapter matched manual counts for nine valid cases and refused seven invalid ones. Inclusive input subtracts the measured read and write classes. Reasoning stays within output. Older records with unavailable writes do not invent a write count.",
+      "status": "validated",
+      "tags": [
+        "ai",
+        "measurement",
+        "billing",
+        "caching"
+      ]
+    },
     "reverse-diff-entrypoint-trace": {
       "conditions": "Use the graph to prioritize which entrypoints to test. Changing or deleting files can leave unmapped source, and import links do not prove invocation paths.",
       "evidence": "rsi/evidence/diff-entrypoint-impact.json",

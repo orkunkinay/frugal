@@ -1,0 +1,259 @@
+{
+  "baseline_commit": "eb633fbbe403040ec05926f5afd3c46d9b2d3360",
+  "candidate_base": "95fca079498dbb97020c2d2fcdf752916722e1fb",
+  "candidate_dirty": false,
+  "elapsed_ms": 1180,
+  "passed": true,
+  "protocol_anchor": "0d208e1f2115b6f3ddaf008d8a5a8c72d15c3cad",
+  "protocol_digest": "959d836d6f0bda767b9925bf44ef6b2aecfab5865c3d8e4462af8fd5d33a5d70",
+  "rows": {
+    "aggregate-only": {
+      "available": true,
+      "code": 0,
+      "diag": [
+        100,
+        10,
+        null,
+        [],
+        false
+      ],
+      "equals": true,
+      "manual": "996e9b7d169b55da8113807de79a16cf2773611017e2c2701588c458d7d1d967",
+      "private": true,
+      "values": [
+        70,
+        20,
+        null,
+        null,
+        8
+      ]
+    },
+    "complete": {
+      "available": true,
+      "code": 0,
+      "diag": [
+        7000,
+        3000,
+        80,
+        [],
+        false
+      ],
+      "equals": true,
+      "manual": "aa8ff8dfadc083dd2876604e9009abc0975186f1ce9d2ac1be1ce4344059dc48",
+      "private": true,
+      "values": [
+        2000,
+        2000,
+        1000,
+        2000,
+        400
+      ]
+    },
+    "derived-aggregate": {
+      "available": true,
+      "code": 0,
+      "diag": [
+        70,
+        16,
+        1,
+        [],
+        true
+      ],
+      "equals": true,
+      "manual": "dc7408e4ab03794b6a10c736d40e3e128f4dbd3f64251651dc936b0b8dafce8c",
+      "private": true,
+      "values": [
+        49,
+        5,
+        7,
+        9,
+        4
+      ]
+    },
+    "explicit-zero": {
+      "available": true,
+      "code": 0,
+      "diag": [
+        30,
+        0,
+        0,
+        [
+          "ttl_12h",
+          "ttl_30m"
+        ],
+        false
+      ],
+      "equals": true,
+      "manual": "a453e62c2618a442342d57cd4f4994ed2057e4e4dfe6861a32607b71793a5765",
+      "private": true,
+      "values": [
+        30,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fractional-total": {
+      "available": true,
+      "code": 2,
+      "equals": null,
+      "manual": null,
+      "private": true
+    },
+    "legacy-no-write": {
+      "available": true,
+      "code": 0,
+      "diag": [
+        5000,
+        null,
+        200,
+        [],
+        false
+      ],
+      "equals": true,
+      "manual": "a7ca717188ec6a880ec647ba3fcc47fed37f3b5a98e7cfb527d34ad9145b9d05",
+      "private": true,
+      "values": [
+        null,
+        1500,
+        null,
+        null,
+        900
+      ]
+    },
+    "missing-output": {
+      "available": true,
+      "code": 0,
+      "diag": [
+        70,
+        0,
+        null,
+        [
+          "ttl_12h",
+          "ttl_30m"
+        ],
+        false
+      ],
+      "equals": true,
+      "manual": "65bd138d2e6fecb668d615d06d2dab61f85a7bc4bc13852029185f6db7e076db",
+      "private": true,
+      "values": [
+        69,
+        1,
+        0,
+        0,
+        null
+      ]
+    },
+    "missing-read": {
+      "available": true,
+      "code": 0,
+      "diag": [
+        70,
+        10,
+        2,
+        [],
+        false
+      ],
+      "equals": true,
+      "manual": "c9ccd7fa7e6425952b2ba5b3ee1c8d82ee4a7f6890675adcbe3637d80238ed2c",
+      "private": true,
+      "values": [
+        null,
+        null,
+        null,
+        null,
+        5
+      ]
+    },
+    "null-breakdowns": {
+      "available": true,
+      "code": 0,
+      "diag": [
+        70,
+        null,
+        null,
+        [],
+        false
+      ],
+      "equals": true,
+      "manual": "378e8a0d7ed98d7f14b2c9ff947ff9f55ea2b98338d8750a2d4c4e7c02b80cb0",
+      "private": true,
+      "values": [
+        null,
+        null,
+        null,
+        null,
+        4
+      ]
+    },
+    "one-lifetime": {
+      "available": true,
+      "code": 0,
+      "diag": [
+        70,
+        15,
+        null,
+        [
+          "ttl_30m"
+        ],
+        false
+      ],
+      "equals": true,
+      "manual": "a33eea9b1d1a52a3b343643c203cb3389522681d6d21bf25fec906df348adfe9",
+      "private": true,
+      "values": [
+        45,
+        10,
+        9,
+        6,
+        3
+      ]
+    },
+    "too-much-cache": {
+      "available": true,
+      "code": 2,
+      "equals": null,
+      "manual": null,
+      "private": true
+    },
+    "too-much-reasoning": {
+      "available": true,
+      "code": 2,
+      "equals": null,
+      "manual": null,
+      "private": true
+    },
+    "unknown-lifetime": {
+      "available": true,
+      "code": 2,
+      "equals": null,
+      "manual": null,
+      "private": true
+    },
+    "unreviewed-body": {
+      "available": true,
+      "code": 2,
+      "equals": null,
+      "manual": null,
+      "private": true
+    },
+    "unreviewed-output": {
+      "available": true,
+      "code": 2,
+      "equals": null,
+      "manual": null,
+      "private": true
+    },
+    "wrong-total": {
+      "available": true,
+      "code": 2,
+      "equals": null,
+      "manual": null,
+      "private": true
+    }
+  },
+  "suite": "direct-responses-cache-meter-import",
+  "version": 1
+}
