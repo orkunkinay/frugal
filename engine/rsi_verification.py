@@ -1246,8 +1246,9 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
             for name, row in rows.items():
                 old = reference[name]
                 paths = contract["positive"].get(name, [])
-                evidence = [dict(path=path, line=1, kind="r2-binding") for path in paths] if paths else None
-                passed &= (old["evidence"] is None and old["meter_count"] == 0 and row["evidence"] == evidence
+                expected_signals = [dict(path=path, line=1, kind="r2-binding") for path in paths] if paths else None
+                passed &= (old["evidence"] is None and old["meter_count"] == 0
+                           and row["evidence"] == expected_signals
                            and row["brief"] is bool(paths) and row["private"] is True and row["claims"] == paths
                            and row["legacy"] == old["legacy"] and row["reads"] == old["reads"]
                            and row["meter_count"] == (contract["meter_count"] if paths else 0))
