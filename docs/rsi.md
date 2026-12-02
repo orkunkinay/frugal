@@ -268,6 +268,8 @@ The file-level precheck kept all sixteen full and brief reports byte-identical. 
 
 Supabase reads and selected mutation chains can request every column with an empty `.select()`. The scanner now traces supported local SDK bindings and flags that default. Eight new findings appeared across nineteen controls. Narrow, DOM, shadowed and unrelated calls stayed quiet. A synthetic stub serialized the wide response to 4,137 bytes and the ID-only response to ten bytes. The recorded local suite took 39 ms. [Projection evidence](../rsi/evidence/supabase-implicit-column-projection.json) · [Supabase select API](https://supabase.com/docs/reference/javascript/select) · [Mutation projections](https://supabase.com/docs/reference/javascript/using-modifiers-select)
 
+Four confirmed Supabase HEAD reads no longer trigger wide-row transfer findings. Dynamic, overridden and mutation options kept their original findings, as did a real wide query sharing a source line with a HEAD request. Seventeen controls took 42 ms locally. The mock HEAD sent zero row bytes while the GET and mutation responses each sent 2,079 bytes. Count-only reads can still consume database resources. [Bodyless read evidence](../rsi/evidence/supabase-head-projection-parity.json) · [Supabase query builder](https://github.com/supabase/supabase-js/blob/master/packages/core/postgrest-js/src/PostgrestQueryBuilder.ts)
+
 ## Cache costs depend on the order of requests
 
 The warm estimate expected 40 origin reads across 1,000 requests after reuse. The cold replay needed all 1,000 at every tested capacity. At 20 cached objects, two traces with the same key frequencies needed 40 reads when grouped and 1,000 when cyclic. The capacity tool matched the independent replay in every valid case and rejected five invalid controls. Processing 20,000 requests at 16 sizes took 33.6 ms locally in the recorded run. These are modeled origin counters under a cold-start LRU policy. [Evidence](../rsi/evidence/cache-capacity-replay.json)
@@ -570,6 +572,7 @@ python3 benchmarks/rsi_reporting_gap_transfer.py --anchor 8c35f3b --baseline 58c
 python3 benchmarks/rsi_conditional_headroom.py --anchor d2bd259 --baseline 23eb001
 python3 benchmarks/rsi_reuse_forecast_quotes.py --anchor 8830a04 --baseline e348d99
 python3 benchmarks/rsi_supabase_default_select.py --anchor cd14ae6 --baseline 3eed9d7
+python3 benchmarks/rsi_supabase_head_projection.py --anchor 1e9a989 --baseline 363fb50
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
