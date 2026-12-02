@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "supabase-embedded-wildcard-projection": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                             "benchmarks/rsi_supabase_default_select.py"),
     "supabase-head-projection-parity": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                        "benchmarks/rsi_supabase_default_select.py"),
     "supabase-implicit-column-projection": ("benchmarks/frozen.py", "engine/git_evidence.py"),
@@ -63,6 +65,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "supabase-embedded-wildcard-projection": ("rsi/supabase-embedded-projection-protocol-v1.json",
+                                             "benchmarks/rsi_supabase_embedded_projection.py"),
     "supabase-head-projection-parity": ("rsi/supabase-head-projection-protocol-v1.json",
                                        "benchmarks/rsi_supabase_head_projection.py"),
     "supabase-implicit-column-projection": ("rsi/supabase-default-select-protocol-v1.json",
@@ -712,6 +716,14 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                 for field in ("other", "ordinary", "payload")) for key, row in rows.items())
                 and head == ["HEAD", 0] and get[0] == "GET" and mutation == ["PATCH", get[1]] and number(get[1]) > 2048
                 and sum(len(reference[key]["lines"]) > len(row["lines"]) for key, row in rows.items()) == 4)
+        elif suite == "supabase-embedded-wildcard-projection":
+            small, large = rows["basic"]["payload"]
+            difference = number(small[0]) - number(small[1])
+            passed = (all(row["lines"] == ([3] if key in contract["positive"] else []) and all(
+                row[field] == reference[key][field] for field in ("other", "ordinary", "payload"))
+                for key, row in rows.items()) and small[2] is True and large[2] is True
+                and number(large[0]) - number(large[1]) == 8 * difference and difference > 2048
+                and not any(row["lines"] for row in reference.values()))
         elif suite == "cache-retention-cost-inversion":
             matched = [rows[key] for key in contract["comparable_with_savings"]]
             passed = (rows == reference and all(row["correct"] is True for row in rows.values())

@@ -199,6 +199,7 @@ PROVIDER_TOPICS = {
 }
 FINDING_TOPICS = {
     "loop-query": ("analysis", "database"), "wildcard-select": ("database", "bandwidth"),
+    "embedded-wildcard-select": ("database", "bandwidth"),
     "network-timer": ("traffic", "overhead"), "dynamic-page": ("caching", "architecture"),
     "cache-bypass": ("caching", "freshness"), "unbounded-loop": ("reliability", "overhead"),
     "provider-call": ("ai",), "image-transform": ("caching", "bandwidth"),

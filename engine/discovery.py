@@ -42,6 +42,11 @@ RULES = {
                         "Select fields required by the consumer and paginate when needed.",
                         "A narrower projection needs an explicit consumer contract.",
                         "Compare serialized response size and output equivalence under the same dataset."),
+    "embedded-wildcard-select": ("medium", "medium", "low", "A Supabase selector requests every column of an embedded relation.",
+                                 "queries × parent rows × related rows per parent × serialized bytes per related row",
+                                 "Select the related fields needed by consumers and review child result limits.",
+                                 "A narrower response or smaller child result requires a consumer contract.",
+                                 "Compare parent and child counts, response bytes, and required output at the same access scope."),
     "dynamic-page": ("medium", "high", "medium", "A page awaits searchParams or explicitly forces dynamic rendering.",
                      "page requests × origin fraction × bytes and active CPU",
                      "Separate public stable data from request-specific rendering and check cache eligibility.",
@@ -130,6 +135,11 @@ JS_MEMBER_ACCESS = re.compile(r"\s*\.")
 JS_EMPTY_SELECT = re.compile(r"\.\s*select\s*\(\s*\)")
 SUPABASE_MUTATIONS = {"insert", "update", "upsert", "delete"}
 SUPABASE_MUTATION_FILTERS = {"eq", "neq", "gt", "gte", "lt", "lte", "is", "in", "match", "filter", "like", "ilike"}
+POSTGREST_NAME = r'(?:[A-Za-z_][\w$]*|"(?:[^"]|"")+")'
+POSTGREST_EMBED = re.compile(fr"(?:\.\.\.)?(?:{POSTGREST_NAME}\s*:\s*)?(?P<relation>{POSTGREST_NAME})"
+                            fr"(?:\s*!\s*{POSTGREST_NAME}){{0,2}}")
+POSTGREST_BOUNDARY = re.compile(r'"(?:[^"]|"")*"|[(),*"]')
+POSTGREST_AGGREGATES = {"avg", "count", "max", "min", "sum"}
 IMPORT = re.compile(r"""(?:\bfrom\s*|\bimport\s*\(?\s*|\brequire\(\s*)['"]([@A-Za-z0-9_./-]{1,160})['"]""")
 ROUTE = re.compile(r"(?:^|/)(?:app/(?:.*/)?route|pages/api/.+|workers/[^/]+|functions/.+)\.[^.]+$")
 PAGE = re.compile(r"(?:^|/)app/(?:.*/)?page\.[^.]+$")
@@ -461,6 +471,38 @@ def literal_head_projection(args):
     return "head" in seen
 
 
+def literal_embedded_projection(args):
+    args = args.strip()
+    if not args or args[0] not in "'\"`" or "*" not in args or "(" not in args or LEX.fullmatch(args) is None:
+        return False
+    body = args[1:-1]
+    if "\\" in body or (args[0] == "`" and "${" in body):
+        return False
+    fields = []
+    start = 0
+    found = False
+    for token in POSTGREST_BOUNDARY.finditer(body):
+        mark = token[0]
+        if mark == '"':
+            return False
+        if mark == "(":
+            relation = POSTGREST_EMBED.fullmatch(body[start:token.start()].strip())
+            embedded = relation is not None and relation["relation"].strip('"').lower() not in POSTGREST_AGGREGATES
+            fields.append(embedded and (not fields or fields[-1]))
+            start = token.end()
+        elif mark == ")":
+            if not fields:
+                return False
+            fields.pop()
+            start = token.end()
+        elif mark == ",":
+            start = token.end()
+        elif mark == "*" and fields and fields[-1] and not body[start:token.start()].strip():
+            end = JS_SPACE.match(body, token.end()).end()
+            found |= end < len(body) and body[end] in ",)"
+    return found and not fields
+
+
 def supabase_projection_at(code, source, end):
     limit = min(len(code), end + 1024)
     table = mutated = False
@@ -483,9 +525,11 @@ def supabase_projection_at(code, source, end):
             args = LEX.sub(lambda match: "" if match[0].startswith(("//", "/*")) else match[0],
                            source[call.end():close])
             if not args.strip():
-                return call.start("method"), False
+                return call.start("method"), "wildcard-select"
             if not mutated and literal_head_projection(args):
-                return call.start("dot"), True
+                return call.start("dot"), None
+            if literal_embedded_projection(args):
+                return call.start("method"), "embedded-wildcard-select"
             return None
         elif not mutated and method in SUPABASE_MUTATIONS:
             mutated = True
@@ -512,7 +556,7 @@ def supabase_projections(code, source):
         return [], set(), False
     created = (binding for binding in JS_FACTORY_BINDING.finditer(code) if binding["factory"] in factories)
     bindings = list(islice(top_level_bindings(code, created), 17))
-    implicit, bodyless, truncated = [], set(), len(bindings) > 16
+    signals, bodyless, truncated = [], set(), len(bindings) > 16
     for binding in bindings[:16]:
         if not direct_factory_initializer(code, binding):
             continue
@@ -533,12 +577,12 @@ def supabase_projections(code, source):
                 continue
             projection = supabase_projection_at(code, source, ref.end())
             if projection is not None:
-                position, excludes_body = projection
-                if excludes_body:
+                position, rule = projection
+                if rule is None:
                     bodyless.add(position)
                 else:
-                    implicit.append(position)
-    return implicit, bodyless, truncated
+                    signals.append((rule, position))
+    return signals, bodyless, truncated
 
 
 PYTHON_COMPREHENSIONS = (ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)
@@ -807,9 +851,9 @@ def scan(root, base=None, *, focus=False, brief=None):
                     truncated = True
                 observations.extend(("network-timer", bisect_right(starts, marker.start()))
                                     for marker in timers[:MAX_SIGNALS_PER_FILE] if js_timer_network(code, source, marker))
-            implicit, bodyless = (), ()
+            projections, bodyless = (), ()
             if "@supabase/" in source and "select" in code:
-                implicit, bodyless, limited = supabase_projections(code, source)
+                projections, bodyless, limited = supabase_projections(code, source)
                 truncated |= limited
             for rule, (markers, pattern) in JS_PATTERNS.items():
                 if rule == "dynamic-page" and not PAGE.search(name):
@@ -823,7 +867,7 @@ def scan(root, base=None, *, focus=False, brief=None):
                 observations.extend((rule, bisect_right(starts, match.start())) for match in
                                     islice(pattern.finditer(code), MAX_SIGNALS_PER_FILE + 1)
                                     if rule != "wildcard-select" or match.start() not in bodyless)
-            observations.extend(("wildcard-select", bisect_right(starts, position)) for position in implicit)
+            observations.extend((rule, bisect_right(starts, position)) for rule, position in projections)
         if path.suffix in JS_CODE and path.stem in {"middleware", "proxy"} and name.count("/") <= 1:
             observations.append(("broad-middleware", 1))
         if build_graph and (ROUTE.search(name) or PAGE.search(name)):
