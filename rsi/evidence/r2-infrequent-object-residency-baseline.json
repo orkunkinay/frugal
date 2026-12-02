@@ -1,0 +1,84 @@
+{
+  "candidate_base": "a5782b8e2d6c4cc6d1816295e775ee63e36e4de6",
+  "candidate_dirty": false,
+  "elapsed_ms": 9,
+  "passed": null,
+  "protocol_anchor": "a5782b8e2d6c4cc6d1816295e775ee63e36e4de6",
+  "protocol_digest": "fefefc257be74fcac31e9713977be7c6fedb3cceafc2c985df6d3841c0c48bb8",
+  "rows": {
+    "bad-closed": {
+      "calendar": null,
+      "commitment_charge": null,
+      "footprint_charge": null,
+      "result": null
+    },
+    "closed-zero-days": {
+      "calendar": null,
+      "commitment_charge": null,
+      "footprint_charge": null,
+      "result": null
+    },
+    "early": {
+      "calendar": null,
+      "commitment_charge": null,
+      "footprint_charge": "1.67",
+      "result": null
+    },
+    "empty": {
+      "calendar": null,
+      "commitment_charge": null,
+      "footprint_charge": null,
+      "result": null
+    },
+    "fractional": {
+      "calendar": null,
+      "commitment_charge": null,
+      "footprint_charge": null,
+      "result": null
+    },
+    "long": {
+      "calendar": null,
+      "commitment_charge": null,
+      "footprint_charge": null,
+      "result": null
+    },
+    "open": {
+      "calendar": null,
+      "commitment_charge": null,
+      "footprint_charge": null,
+      "result": null
+    },
+    "open-long": {
+      "calendar": null,
+      "commitment_charge": null,
+      "footprint_charge": null,
+      "result": null
+    },
+    "rotation": {
+      "calendar": "946734f0e8fb5e86c8536014cec02d913ae0ce1f8ce1297a51ce783243915084",
+      "commitment_charge": null,
+      "footprint_charge": "1",
+      "result": null
+    },
+    "seeded": {
+      "cases": 80,
+      "matched": 0,
+      "target": "88a7634b53fb267e15759e7a40110fc3348774dd94d75dbd5d22b2e5f39a454a"
+    },
+    "steady": {
+      "calendar": "946734f0e8fb5e86c8536014cec02d913ae0ce1f8ce1297a51ce783243915084",
+      "commitment_charge": null,
+      "footprint_charge": "1",
+      "result": null
+    },
+    "zero-bytes": {
+      "calendar": null,
+      "commitment_charge": null,
+      "footprint_charge": null,
+      "result": null
+    }
+  },
+  "suite": "r2-infrequent-object-residency",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
