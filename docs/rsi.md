@@ -56,6 +56,8 @@ The planner now maximizes the sum of estimated values for queues of up to 12 eli
 
 Experiments that individually exceed a session budget now count as deferrals before choosing the search method. Adding such experiments had moved the time and context controls to worse plans. The updated planner restored values of 18 and 16 and matched the exact oracle on all 60 seeded queues. The fully feasible 64-entry control kept its previous selection. The recorded local suite took 32 ms, including the independent oracle. [Feasibility evidence](../rsi/evidence/ignore-infeasible-scheduling-options.json)
 
+Larger feasible queues now compare the existing time-density plan with rankings by absolute value and by the larger share of either resource. Thirty-one of forty held-out queues improved, from 3,553 to 4,203 in summed estimated value against an independent optimum of 4,286. The median of per-case planning times was 227 versus 327 microseconds in the recorded local runs. Short queues kept their plans. The earlier feasible-scheduler and precision fixtures deliberately recorded the old large-queue and equal-density choices. Reproduce those from the respective evidence revisions. [Ranking evidence](../rsi/evidence/bounded-multi-order-scheduling.json)
+
 ## Concurrent reads through a local database
 
 The in-process prototype ran through a SQLite serving boundary with the same authorization and current-version query on every request. In five repeated runs, warm traffic went from 16 payload reads to one. When an update overlapped an earlier read, it went from 10 to two, and readers received the version authorized at entry. A tenant access check after revocation still returned denied. The cold case saved no reads, and retry after a simulated read failure succeeded. The longest tested cache and in-flight sets held eight entries each. These are local operation counts with no production latency or financial result. [Evidence](../rsi/evidence/concurrent-revision.json)
@@ -522,6 +524,7 @@ python3 benchmarks/rsi_cache_retention_cost.py --anchor 38cf3bd --baseline 3c8dd
 python3 benchmarks/rsi_paired_net_value.py --anchor 2c6a13d --baseline 08202bf
 python3 benchmarks/rsi_evidence_completeness.py --anchor 2e3b12d --baseline d93522d
 python3 benchmarks/rsi_feasible_scheduler.py --anchor dcadd23 --baseline c3d0ec1
+python3 benchmarks/rsi_multi_order_scheduler.py --anchor 45f4eec --baseline 2e321ab
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
