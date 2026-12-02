@@ -282,6 +282,10 @@ The same index also made some writes more expensive. In three alternating local 
 
 Frugal now imports root execution log counters when captured. In the local replay, a no-growth policy rejected the indexed write at 13,100 bytes against 6,700, with the same fingerprint of the stored rows. Missing and explicitly zero counters remained distinct. The suite covered nine scenarios in 978 ms, including PostgreSQL startup. [Measured write policy evidence](../rsi/evidence/postgres-plan-write-evidence.json)
 
+## Route studies can share their evidence
+
+Bundle retrieval reproduced first-choice lessons from individual route requests across 60 seeded mixes and ten named controls. Sixteen similar traces went from 8,224 to 1,307 JSON bytes and from 16 lesson rankings to one. A five-route scan fixture went from 2,584 to 1,273 bytes. Three unrelated routes grew from 1,457 to 1,555 bytes because of the assignment map. The suite took 23 ms locally. Agent token overhead still needs a separate measurement. The initial ranking gave one unscheduled route a schedule-specific lesson, which motivated a separate eligibility trial. [Route bundle evidence](../rsi/evidence/route-balanced-lesson-retrieval.json)
+
 ## Cache costs depend on the order of requests
 
 The warm estimate expected 40 origin reads across 1,000 requests after reuse. The cold replay needed all 1,000 at every tested capacity. At 20 cached objects, two traces with the same key frequencies needed 40 reads when grouped and 1,000 when cyclic. The capacity tool matched the independent replay in every valid case and rejected five invalid controls. Processing 20,000 requests at 16 sizes took 33.6 ms locally in the recorded run. These are modeled origin counters under a cold-start LRU policy. [Evidence](../rsi/evidence/cache-capacity-replay.json)
@@ -591,6 +595,7 @@ python3 benchmarks/rsi_postgres_plan.py --anchor 0a3c588 --baseline 0105e42
 python3 benchmarks/rsi_postgres_plan_policy.py --anchor 7ab8b52 --baseline 94c1be2
 python3 benchmarks/rsi_postgres_index_write_cost.py --anchor 05aae4f --baseline 6c38597
 python3 benchmarks/rsi_postgres_plan_wal.py --anchor 0394e25 --baseline cfd52e5
+python3 benchmarks/rsi_route_memory.py --anchor 686eeae --baseline 74c633f
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
