@@ -1,0 +1,118 @@
+{
+  "candidate_base": "2c6a13d856f4d07d0e8281e1598b15687b8bcfe4",
+  "candidate_dirty": false,
+  "elapsed_ms": 1,
+  "passed": null,
+  "protocol_anchor": "2c6a13d856f4d07d0e8281e1598b15687b8bcfe4",
+  "protocol_digest": "5140f517fe9817ceb6abbafdf972b8f5242baf0e3569fc159968ce6826de21d5",
+  "rows": {
+    "empty": {
+      "correct": false,
+      "error": "'overhead'",
+      "legacy": "84742b26da84fc025a5aed452c95e60df4c3f9cecb9bc62cf8c51b3af115d65e",
+      "target": null
+    },
+    "exceeds-limit": {
+      "correct": false,
+      "error": "'overhead'",
+      "legacy": "84742b26da84fc025a5aed452c95e60df4c3f9cecb9bc62cf8c51b3af115d65e",
+      "target": null
+    },
+    "growth": {
+      "correct": false,
+      "error": "'overhead'",
+      "legacy": "84742b26da84fc025a5aed452c95e60df4c3f9cecb9bc62cf8c51b3af115d65e",
+      "target": null
+    },
+    "invalid-name": {
+      "correct": false,
+      "error": "'overhead'",
+      "legacy": "84742b26da84fc025a5aed452c95e60df4c3f9cecb9bc62cf8c51b3af115d65e",
+      "target": null
+    },
+    "legacy": {
+      "correct": true,
+      "error": null,
+      "legacy": "84742b26da84fc025a5aed452c95e60df4c3f9cecb9bc62cf8c51b3af115d65e",
+      "target": [
+        "measure",
+        [
+          "-630",
+          "935"
+        ],
+        [
+          "15",
+          "60"
+        ],
+        [
+          "-690",
+          "920"
+        ]
+      ]
+    },
+    "measured": {
+      "correct": false,
+      "error": "'overhead'",
+      "legacy": "2209548ab8e5c93f6c6de8f0c438f58b0208554dc728c5d00b65fdff02c7ca68",
+      "target": null
+    },
+    "mixed": {
+      "correct": false,
+      "error": "'overhead'",
+      "legacy": "84742b26da84fc025a5aed452c95e60df4c3f9cecb9bc62cf8c51b3af115d65e",
+      "target": null
+    },
+    "mixed-mode": {
+      "correct": false,
+      "error": null,
+      "legacy": "84742b26da84fc025a5aed452c95e60df4c3f9cecb9bc62cf8c51b3af115d65e",
+      "target": [
+        "measure",
+        [
+          "-630",
+          "935"
+        ],
+        [
+          "15",
+          "60"
+        ],
+        [
+          "-690",
+          "920"
+        ]
+      ]
+    },
+    "near-zero": {
+      "correct": false,
+      "error": "'overhead'",
+      "legacy": "84742b26da84fc025a5aed452c95e60df4c3f9cecb9bc62cf8c51b3af115d65e",
+      "target": null
+    },
+    "no-upside": {
+      "correct": false,
+      "error": "'overhead'",
+      "legacy": "84742b26da84fc025a5aed452c95e60df4c3f9cecb9bc62cf8c51b3af115d65e",
+      "target": null
+    },
+    "ranges": {
+      "correct": false,
+      "error": "'overhead'",
+      "legacy": "84742b26da84fc025a5aed452c95e60df4c3f9cecb9bc62cf8c51b3af115d65e",
+      "target": null
+    },
+    "unknown-baseline": {
+      "correct": false,
+      "error": "'overhead'",
+      "legacy": "84742b26da84fc025a5aed452c95e60df4c3f9cecb9bc62cf8c51b3af115d65e",
+      "target": null
+    },
+    "unknown-overhead": {
+      "correct": false,
+      "error": "'overhead'",
+      "legacy": "84742b26da84fc025a5aed452c95e60df4c3f9cecb9bc62cf8c51b3af115d65e",
+      "target": null
+    }
+  },
+  "suite": "paired-net-value-scenarios",
+  "version": 1
+}
