@@ -1,0 +1,261 @@
+{
+  "candidate_base": "3bb0fd42a76101a02ca0941ab1d92ad1882438d0",
+  "candidate_dirty": false,
+  "elapsed_ms": 9,
+  "passed": null,
+  "protocol_anchor": "3bb0fd42a76101a02ca0941ab1d92ad1882438d0",
+  "protocol_digest": "6dc7bc093074ed17e5441c61cc6ac2b2e2c4444711f0b3e9086ff58090d827b8",
+  "rows": {
+    "bad-envelope": {
+      "bounds": [
+        "unavailable",
+        null,
+        null
+      ],
+      "context": null,
+      "coverage": "partial",
+      "digest": "d6beb4d22fee98ae4426db2ae7bc0d42eb79746a967c1b041e10adbcc76103cb",
+      "error": null,
+      "exact": null,
+      "excluded": {
+        "slice-00": "window",
+        "slice-01": "window",
+        "slice-02": "window"
+      },
+      "ordinary": "d6beb4d22fee98ae4426db2ae7bc0d42eb79746a967c1b041e10adbcc76103cb",
+      "status": "unavailable",
+      "unchanged": true
+    },
+    "crossing-exact": {
+      "bounds": [
+        "unavailable",
+        null,
+        null
+      ],
+      "context": null,
+      "coverage": "partial",
+      "digest": "12928841984b2a45bef8c1af9ed00480cfa4fcd800e81633e1f666992f74cfd2",
+      "error": null,
+      "exact": null,
+      "excluded": {
+        "slice-00": "window",
+        "slice-01": "window",
+        "slice-02": "window",
+        "slice-03": "window"
+      },
+      "ordinary": "12928841984b2a45bef8c1af9ed00480cfa4fcd800e81633e1f666992f74cfd2",
+      "status": "unavailable",
+      "unchanged": true
+    },
+    "enclosing-exact": {
+      "bounds": [
+        "unavailable",
+        null,
+        null
+      ],
+      "context": null,
+      "coverage": "partial",
+      "digest": "d6beb4d22fee98ae4426db2ae7bc0d42eb79746a967c1b041e10adbcc76103cb",
+      "error": null,
+      "exact": null,
+      "excluded": {
+        "slice-00": "window",
+        "slice-01": "window",
+        "slice-02": "window"
+      },
+      "ordinary": "d6beb4d22fee98ae4426db2ae7bc0d42eb79746a967c1b041e10adbcc76103cb",
+      "status": "unavailable",
+      "unchanged": true
+    },
+    "enclosing-upper": {
+      "bounds": [
+        "unavailable",
+        null,
+        null
+      ],
+      "context": null,
+      "coverage": "partial",
+      "digest": "6443aed0f315749a0daa92a9f2159f5984ea59e9b2928884909e11cdc6741054",
+      "error": null,
+      "exact": null,
+      "excluded": {
+        "slice-00": "window"
+      },
+      "ordinary": "6443aed0f315749a0daa92a9f2159f5984ea59e9b2928884909e11cdc6741054",
+      "status": "unavailable",
+      "unchanged": true
+    },
+    "inside-only": {
+      "bounds": [
+        "matched",
+        "50",
+        "50"
+      ],
+      "context": null,
+      "coverage": "complete",
+      "digest": "7be1a915890137197f506718058769ace6a4bf76f8392fa337d05e2eb156a41a",
+      "error": null,
+      "exact": "50",
+      "excluded": {},
+      "ordinary": "7be1a915890137197f506718058769ace6a4bf76f8392fa337d05e2eb156a41a",
+      "status": "matched",
+      "unchanged": true
+    },
+    "isolated-future-conflict": {
+      "bounds": [
+        "bounded",
+        "8",
+        null
+      ],
+      "context": null,
+      "coverage": "partial",
+      "digest": "88c49653079cf930e254159b036dc908f7151fe65dba85bfef4b4c04c2b98843",
+      "error": null,
+      "exact": null,
+      "excluded": {
+        "slice-00": "window",
+        "slice-01": "window"
+      },
+      "ordinary": "88c49653079cf930e254159b036dc908f7151fe65dba85bfef4b4c04c2b98843",
+      "status": "bounded",
+      "unchanged": true
+    },
+    "legacy-exact": {
+      "bounds": null,
+      "context": null,
+      "coverage": "complete",
+      "digest": "cb030d572e5e7135d75b302262d3394dcb02c7b88d97deb7a4fc315bf5dcc053",
+      "error": null,
+      "exact": "20",
+      "excluded": {
+        "slice-01": "window",
+        "slice-02": "window",
+        "slice-03": "window"
+      },
+      "ordinary": "cb030d572e5e7135d75b302262d3394dcb02c7b88d97deb7a4fc315bf5dcc053",
+      "status": "matched",
+      "unchanged": true
+    },
+    "legacy-sum": {
+      "bounds": null,
+      "context": null,
+      "coverage": "complete",
+      "digest": "c29d19cdbe483ccd787011b7726618abe47af4c01b53395b7f6f3c2a3a495f04",
+      "error": null,
+      "exact": "50",
+      "excluded": {
+        "slice-02": "window",
+        "slice-03": "window",
+        "slice-04": "window"
+      },
+      "ordinary": "c29d19cdbe483ccd787011b7726618abe47af4c01b53395b7f6f3c2a3a495f04",
+      "status": "matched",
+      "unchanged": true
+    },
+    "mixed-bounds": {
+      "bounds": [
+        "bounded",
+        "30",
+        null
+      ],
+      "context": null,
+      "coverage": "partial",
+      "digest": "e498a672bab09b5962d5705fd0375127b48ed0c960762fb995fe605cc7f39c82",
+      "error": null,
+      "exact": null,
+      "excluded": {
+        "slice-00": "window",
+        "slice-01": "window"
+      },
+      "ordinary": "e498a672bab09b5962d5705fd0375127b48ed0c960762fb995fe605cc7f39c82",
+      "status": "bounded",
+      "unchanged": true
+    },
+    "one-sided-zero": {
+      "bounds": [
+        "bounded",
+        "10",
+        null
+      ],
+      "context": null,
+      "coverage": "partial",
+      "digest": "c5c185e0cc898801e46eef8cd6854a62a50e6708f2dc448579242f3b8bae679b",
+      "error": null,
+      "exact": null,
+      "excluded": {
+        "slice-00": "window"
+      },
+      "ordinary": "c5c185e0cc898801e46eef8cd6854a62a50e6708f2dc448579242f3b8bae679b",
+      "status": "bounded",
+      "unchanged": true
+    },
+    "outside-another-scope": {
+      "bounds": [
+        "unavailable",
+        null,
+        null
+      ],
+      "context": null,
+      "coverage": "partial",
+      "digest": "6b8719b66981472d77911fb146ebe9788048aebe04a300f13d409f1ef140a1d6",
+      "error": null,
+      "exact": null,
+      "excluded": {
+        "slice-00": "window",
+        "slice-01": "window",
+        "slice-02": "window",
+        "slice-03": "window",
+        "slice-04": "scope",
+        "slice-05": "window"
+      },
+      "ordinary": "6b8719b66981472d77911fb146ebe9788048aebe04a300f13d409f1ef140a1d6",
+      "status": "unavailable",
+      "unchanged": true
+    },
+    "outside-conflict": {
+      "bounds": [
+        "matched",
+        "20",
+        "20"
+      ],
+      "context": null,
+      "coverage": "complete",
+      "digest": "e7db9ee86a28c9434d9c5ef010d6971176927f8a3759be88a51be6f16852b1d1",
+      "error": null,
+      "exact": "20",
+      "excluded": {
+        "slice-00": "window",
+        "slice-01": "window"
+      },
+      "ordinary": "e7db9ee86a28c9434d9c5ef010d6971176927f8a3759be88a51be6f16852b1d1",
+      "status": "matched",
+      "unchanged": true
+    },
+    "outside-only": {
+      "bounds": [
+        "unavailable",
+        null,
+        null
+      ],
+      "context": null,
+      "coverage": "partial",
+      "digest": "58128c64dde210f705568bd4b5416a259e303590abc980293ee1aacccd6daf50",
+      "error": null,
+      "exact": null,
+      "excluded": {
+        "slice-00": "window",
+        "slice-01": "window"
+      },
+      "ordinary": "58128c64dde210f705568bd4b5416a259e303590abc980293ee1aacccd6daf50",
+      "status": "unavailable",
+      "unchanged": true
+    },
+    "seeded": {
+      "correct": 33,
+      "supported": 0,
+      "trials": 80
+    }
+  },
+  "suite": "surrounding-window-meter-evidence",
+  "version": 1
+}
