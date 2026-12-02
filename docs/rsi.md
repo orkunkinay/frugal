@@ -366,6 +366,8 @@ For 96 completed jobs, settling groups of 16 reduced transactions and budget rea
 
 Settlement now shares one receipt read per group. A batch of 32 completed or already settled receipts needed one lookup, compared with 32 before. Four concurrent groups used four lookups instead of 32. SQLite and PostgreSQL matched persisted state across 20 controls, with rollback, old-cycle receipts and overrun freezes included. The local suite took 1.0 seconds, including PostgreSQL startup. [Receipt lookup evidence](../rsi/evidence/batched-settlement-receipt-lookup.json)
 
+Grouping verified receipt writes reduced 32 statements to one in SQLite and PostgreSQL. The mixed fixture kept six different actuals and the same two-dimensional cycle total. A forced failure between the receipt changes and the cycle update rolled back all six changes after reopening either store. All 24 controls passed in 1.2 seconds locally. The number of durable rows is separate from the statement count. The earlier lookup-only trial can be reproduced at its candidate revision to see the pre-grouping write counts. [Grouped settlement write evidence](../rsi/evidence/grouped-settlement-receipt-writes.json)
+
 In-flight limits also share their reads within a locked admission group. A backlog of 32 attempts used one count instead of 32 and admitted the same two jobs. A mixed-operation fixture used three counts instead of 22. Counts reset every transaction, so a settlement released capacity for the next group. The ten SQLite controls preserved decisions, and three local PostgreSQL workers admitted exactly seven while the budget allowed ten. [SQLite evidence](../rsi/evidence/batch-in-flight-counts.json) · [PostgreSQL evidence](../benchmarks/postgres-in-flight-results.json)
 
 A subsequent 32-item group used one budget-row read and one write, down from 32 of each. Nine controls preserved decisions, receipts, cycle boundaries, settlement and rollback. Duplicate-only and expired groups still make no budget-row query. [Budget query evidence](../rsi/evidence/batch-budget-state.json)
@@ -631,9 +633,10 @@ python3 benchmarks/rsi_least_effort_meter_plan.py --anchor 73b6974 --baseline e0
 python3 benchmarks/rsi_decision_first_collection.py --anchor 1c39e7c --baseline 38b92d9
 python3 benchmarks/rsi_batch_history.py --anchor ffb65a5 --baseline d82b9e1
 python3 benchmarks/rsi_batch_receipt_lookup.py --anchor 0585f60 --baseline 66f689d
+python3 benchmarks/rsi_grouped_receipt_writes.py --anchor 82b2e45 --baseline ec78c4b
 ```
 
-The two backend lookup suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
+The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
 2. Retrieve a few [lessons](../rsi/knowledge.json) by matching tags and read the attached evidence if it affects the decision. The shared state and memory each cap active entries at 64. Review stale lessons, consolidate overlap and move old detail into Git history. Keep confidential raw data outside the repository. Public evidence here contains local fixture summaries or previously sanitised counters.

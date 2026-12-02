@@ -31,6 +31,8 @@ For work that is already complete, use `settle_batch([(receipt, actual), ...])` 
 
 Settlement batches read the current cycle's receipts together under the ledger lock. Later repeats in a batch see the new actuals from earlier items. An individual overrun still freezes the ledger when another receipt refunds enough to lower the total. [Local settlement lookup evidence](../rsi/evidence/batched-settlement-receipt-lookup.json)
 
+After validation, one database statement records any changed receipts. The receipt changes and cycle total commit together. A failure during either write rolls the group back. [Local grouped write evidence](../rsi/evidence/grouped-settlement-receipt-writes.json)
+
 Separate production and test ledgers. Use `update_external` only for monotone usage demonstrably outside the local ledger, and leave headroom for late reports and outstanding work. An admitted action always charges its start window in the local ledger. Budget for any actual provider charges landing in another cycle, or drain near rollover. Register a non-overlapping next cycle while retaining the prior configuration to settle its receipts. A cycle config is immutable once registered. Keep old idempotency records at least as long as retries or replays are possible, and plan retention. The ledger grows with admissions.
 
 An identical external observation keeps the same usage and freeze state without rewriting the ledger row. The observation still takes the transaction lock, and a decreasing amount is still rejected. [Local evidence](../rsi/evidence/repeat-external-budget-checkpoint.json)
