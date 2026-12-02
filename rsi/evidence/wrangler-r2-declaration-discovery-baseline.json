@@ -1,0 +1,333 @@
+{
+  "candidate_base": "a3a988049521f4756c1ba8a842549ae45e2bf89a",
+  "candidate_dirty": false,
+  "elapsed_ms": 9,
+  "passed": null,
+  "protocol_anchor": "a3a988049521f4756c1ba8a842549ae45e2bf89a",
+  "protocol_digest": "ac5c9d6c684308d5bc560836260d18d4f4ca79b3d707b9d28a92d5ab86d0c8e1",
+  "rows": {
+    "comment-only": {
+      "brief": false,
+      "claims": [],
+      "evidence": null,
+      "legacy": [
+        "f512f002c60c9e417e07b9802069dcabefa024b640988d442ce78e00c48fa1c4",
+        "f835fa38c777f17f94ff57423a0b21cbbcbdd8ee7747c67477ddd377116502d5"
+      ],
+      "meter_count": 0,
+      "private": true,
+      "reads": [
+        [
+          "wrangler.jsonc"
+        ],
+        [
+          "wrangler.jsonc"
+        ]
+      ]
+    },
+    "different-workers": {
+      "brief": false,
+      "claims": [],
+      "evidence": null,
+      "legacy": [
+        "8d63b83bcd7c34f0f02c2feab41bafeddd015e59323d44cab7a6a0c4560be454",
+        "450272a3ba54843cb09a0f8564fe499cad0512866b9fafb3b86749050f335eb7"
+      ],
+      "meter_count": 0,
+      "private": true,
+      "reads": [
+        [
+          "jobs/wrangler.toml",
+          "media/wrangler.json"
+        ],
+        [
+          "jobs/wrangler.toml",
+          "media/wrangler.json"
+        ]
+      ]
+    },
+    "env-json": {
+      "brief": false,
+      "claims": [],
+      "evidence": null,
+      "legacy": [
+        "8ff9f9ae3641cc6ee0b011bb144dec053ec38beea7e90ebae48c0c143dc918da",
+        "f835fa38c777f17f94ff57423a0b21cbbcbdd8ee7747c67477ddd377116502d5"
+      ],
+      "meter_count": 0,
+      "private": true,
+      "reads": [
+        [
+          "subproject/wrangler.json"
+        ],
+        [
+          "subproject/wrangler.json"
+        ]
+      ]
+    },
+    "env-toml": {
+      "brief": false,
+      "claims": [],
+      "evidence": null,
+      "legacy": [
+        "0096b29cad29d61509cc5e10394637ffcc3532c4d4c2536bd877047eebf12edb",
+        "f835fa38c777f17f94ff57423a0b21cbbcbdd8ee7747c67477ddd377116502d5"
+      ],
+      "meter_count": 0,
+      "private": true,
+      "reads": [
+        [
+          "worker/wrangler.toml"
+        ],
+        [
+          "worker/wrangler.toml"
+        ]
+      ]
+    },
+    "escaped-key": {
+      "brief": false,
+      "claims": [],
+      "evidence": null,
+      "legacy": [
+        "928634f507c21ca45878ea7bcd68f552985b211bce75827943d5c74e574bf2dc",
+        "f835fa38c777f17f94ff57423a0b21cbbcbdd8ee7747c67477ddd377116502d5"
+      ],
+      "meter_count": 0,
+      "private": true,
+      "reads": [
+        [
+          "wrangler.json"
+        ],
+        [
+          "wrangler.json"
+        ]
+      ]
+    },
+    "json": {
+      "brief": false,
+      "claims": [],
+      "evidence": null,
+      "legacy": [
+        "928634f507c21ca45878ea7bcd68f552985b211bce75827943d5c74e574bf2dc",
+        "f835fa38c777f17f94ff57423a0b21cbbcbdd8ee7747c67477ddd377116502d5"
+      ],
+      "meter_count": 0,
+      "private": true,
+      "reads": [
+        [
+          "wrangler.json"
+        ],
+        [
+          "wrangler.json"
+        ]
+      ]
+    },
+    "jsonc": {
+      "brief": false,
+      "claims": [],
+      "evidence": null,
+      "legacy": [
+        "f512f002c60c9e417e07b9802069dcabefa024b640988d442ce78e00c48fa1c4",
+        "f835fa38c777f17f94ff57423a0b21cbbcbdd8ee7747c67477ddd377116502d5"
+      ],
+      "meter_count": 0,
+      "private": true,
+      "reads": [
+        [
+          "wrangler.jsonc"
+        ],
+        [
+          "wrangler.jsonc"
+        ]
+      ]
+    },
+    "ordinary": {
+      "brief": false,
+      "claims": [],
+      "evidence": null,
+      "legacy": [
+        "928634f507c21ca45878ea7bcd68f552985b211bce75827943d5c74e574bf2dc",
+        "f835fa38c777f17f94ff57423a0b21cbbcbdd8ee7747c67477ddd377116502d5"
+      ],
+      "meter_count": 0,
+      "private": true,
+      "reads": [
+        [
+          "wrangler.json"
+        ],
+        [
+          "wrangler.json"
+        ]
+      ]
+    },
+    "other-file": {
+      "brief": false,
+      "claims": [],
+      "evidence": null,
+      "legacy": [
+        "9595f772384741a8f9307309f65d754f698a277369ebf5d7176e830ce28eb2a9",
+        "73d770be9f718bd3f7a7739a2215b48d5a1e5fec9d68c1668cecb3b859d9ec1e"
+      ],
+      "meter_count": 0,
+      "private": true,
+      "reads": [
+        [],
+        []
+      ]
+    },
+    "sdk-only": {
+      "brief": false,
+      "claims": [],
+      "evidence": null,
+      "legacy": [
+        "18e4e9df969195d281799a2d4ac34707c06fd38bd5e7e71c3de6e70521527de2",
+        "8ebd5b3a25700ec7a2ab839cbb6ce1b0a08b75b50cabe63bdaed00a584a19904"
+      ],
+      "meter_count": 0,
+      "private": true,
+      "reads": [
+        [
+          "package.json"
+        ],
+        [
+          "package.json"
+        ]
+      ]
+    },
+    "toml": {
+      "brief": false,
+      "claims": [],
+      "evidence": null,
+      "legacy": [
+        "f352dcbb6572cb71e42c7c22e08f71ca0b3451a34458a224f5a47237e60e9ed9",
+        "f835fa38c777f17f94ff57423a0b21cbbcbdd8ee7747c67477ddd377116502d5"
+      ],
+      "meter_count": 0,
+      "private": true,
+      "reads": [
+        [
+          "wrangler.toml"
+        ],
+        [
+          "wrangler.toml"
+        ]
+      ]
+    },
+    "toml-comment": {
+      "brief": false,
+      "claims": [],
+      "evidence": null,
+      "legacy": [
+        "f352dcbb6572cb71e42c7c22e08f71ca0b3451a34458a224f5a47237e60e9ed9",
+        "f835fa38c777f17f94ff57423a0b21cbbcbdd8ee7747c67477ddd377116502d5"
+      ],
+      "meter_count": 0,
+      "private": true,
+      "reads": [
+        [
+          "wrangler.toml"
+        ],
+        [
+          "wrangler.toml"
+        ]
+      ]
+    },
+    "unbound": {
+      "brief": false,
+      "claims": [],
+      "evidence": null,
+      "legacy": [
+        "f512f002c60c9e417e07b9802069dcabefa024b640988d442ce78e00c48fa1c4",
+        "f835fa38c777f17f94ff57423a0b21cbbcbdd8ee7747c67477ddd377116502d5"
+      ],
+      "meter_count": 0,
+      "private": true,
+      "reads": [
+        [
+          "wrangler.jsonc"
+        ],
+        [
+          "wrangler.jsonc"
+        ]
+      ]
+    },
+    "unreadable-json": {
+      "brief": false,
+      "claims": [],
+      "evidence": null,
+      "legacy": [
+        "f512f002c60c9e417e07b9802069dcabefa024b640988d442ce78e00c48fa1c4",
+        "f835fa38c777f17f94ff57423a0b21cbbcbdd8ee7747c67477ddd377116502d5"
+      ],
+      "meter_count": 0,
+      "private": true,
+      "reads": [
+        [
+          "wrangler.jsonc"
+        ],
+        [
+          "wrangler.jsonc"
+        ]
+      ]
+    },
+    "unreadable-toml": {
+      "brief": false,
+      "claims": [],
+      "evidence": null,
+      "legacy": [
+        "f352dcbb6572cb71e42c7c22e08f71ca0b3451a34458a224f5a47237e60e9ed9",
+        "f835fa38c777f17f94ff57423a0b21cbbcbdd8ee7747c67477ddd377116502d5"
+      ],
+      "meter_count": 0,
+      "private": true,
+      "reads": [
+        [
+          "wrangler.toml"
+        ],
+        [
+          "wrangler.toml"
+        ]
+      ]
+    },
+    "wrong-nesting": {
+      "brief": false,
+      "claims": [],
+      "evidence": null,
+      "legacy": [
+        "928634f507c21ca45878ea7bcd68f552985b211bce75827943d5c74e574bf2dc",
+        "f835fa38c777f17f94ff57423a0b21cbbcbdd8ee7747c67477ddd377116502d5"
+      ],
+      "meter_count": 0,
+      "private": true,
+      "reads": [
+        [
+          "wrangler.json"
+        ],
+        [
+          "wrangler.json"
+        ]
+      ]
+    },
+    "wrong-shape": {
+      "brief": false,
+      "claims": [],
+      "evidence": null,
+      "legacy": [
+        "928634f507c21ca45878ea7bcd68f552985b211bce75827943d5c74e574bf2dc",
+        "f835fa38c777f17f94ff57423a0b21cbbcbdd8ee7747c67477ddd377116502d5"
+      ],
+      "meter_count": 0,
+      "private": true,
+      "reads": [
+        [
+          "wrangler.json"
+        ],
+        [
+          "wrangler.json"
+        ]
+      ]
+    }
+  },
+  "suite": "wrangler-r2-declaration-discovery",
+  "version": 1
+}
