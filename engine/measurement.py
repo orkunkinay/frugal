@@ -76,6 +76,11 @@ def _forecast(series, profiles, as_of):
                 history[key].append((through, item["unit"], item["value"]))
     if cutoff == start:
         raise ValueError("forecast needs at least one complete snapshot")
+    headroom_at = None
+    if "headroom_at" in series:
+        headroom_at = calendar_date(series["headroom_at"])
+        if not cutoff <= headroom_at <= end:
+            raise ValueError("headroom date must be within the unreported part of the cycle")
     meter_results = {}
     projected = {label: {} for label in ("low", "expected", "high")}
     limits = metrics(series.get("limits", {}))
@@ -155,6 +160,8 @@ def _forecast(series, profiles, as_of):
     if provisional_count:
         result["cycle"]["provisional_points"] = provisional_count
         result["cycle"]["latest_report_through"] = previous
+    if headroom_at is not None:
+        result["headroom"] = allowance_headroom(meter_results, limits, cutoff, headroom_at)
     if "events" in series:
         usage, windows = project_events(series["events"], meter_results, projected["expected"], cutoff, end)
         price = None
@@ -168,6 +175,27 @@ def _forecast(series, profiles, as_of):
 
         result["weekday"] = weekday_projection(history, meter_results, start, cutoff, end)
     return result
+
+
+def allowance_headroom(meters, limits, cutoff, through):
+    lag = (through - cutoff).days
+    rows = {}
+    for name, limit in sorted(limits.items()):
+        meter = meters[name]
+        current, cap = meter.get("current"), limit["value"]
+        cases = None
+        if current is not None:
+            cases = {}
+            for label, rate in meter["rate_per_day"].items():
+                estimated = current + rate * lag
+                remaining = None if cap is None else cap - estimated
+                cases[label] = dict(estimated_usage=estimated,
+                                    remaining=None if remaining is None else max(ZERO, remaining),
+                                    excess=None if remaining is None else max(ZERO, -remaining))
+        rows[name] = dict(unit=limit["unit"], limit=cap, reported_usage=current,
+                          reported_remaining=meter.get("remaining"), cases=cases)
+    return dict(kind="projected", through=through, complete_through=cutoff, lag_days=lag,
+                rate_model="ordinary", meters=rows)
 
 
 def missing_at_cutoff(observations, limit, cutoff):
