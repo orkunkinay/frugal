@@ -1,0 +1,335 @@
+{
+  "candidate_base": "f511dddae1ad770b5edcafb3121fe4437a195afd",
+  "candidate_dirty": false,
+  "elapsed_ms": 1,
+  "passed": null,
+  "protocol_anchor": "f511dddae1ad770b5edcafb3121fe4437a195afd",
+  "protocol_digest": "05be6769d924767c071fce96e7cabc8a89dc161ad68bac70bacc66dc69a1976c",
+  "rows": {
+    "approved": {
+      "cap": {
+        "approval": null,
+        "baseline": null,
+        "id": "cap",
+        "limit": "150",
+        "metric": "transfer",
+        "observed": "130",
+        "result": "130",
+        "status": "pass"
+      },
+      "digest": "8fae4bc2c48932fb27e8583fea1d49533d1ddea1b757604cff9245e462f69e7a",
+      "error": null,
+      "observed": [
+        "exception",
+        null,
+        true
+      ]
+    },
+    "different-total": {
+      "cap": {
+        "approval": null,
+        "baseline": null,
+        "id": "cap",
+        "limit": "150",
+        "metric": "transfer",
+        "observed": "80",
+        "result": "80",
+        "status": "pass"
+      },
+      "digest": "9ebb60f2b8ffec5dc5340c268b78dc77d82d65456d9163ff5c7f80380f7af53f",
+      "error": null,
+      "observed": [
+        "pass",
+        null,
+        true
+      ]
+    },
+    "duplicate-names": {
+      "cap": {
+        "approval": null,
+        "baseline": null,
+        "id": "cap",
+        "limit": "150",
+        "metric": "transfer",
+        "observed": "80",
+        "result": "80",
+        "status": "pass"
+      },
+      "digest": "9ebb60f2b8ffec5dc5340c268b78dc77d82d65456d9163ff5c7f80380f7af53f",
+      "error": null,
+      "observed": [
+        "pass",
+        null,
+        true
+      ]
+    },
+    "fractional": {
+      "cap": {
+        "approval": null,
+        "baseline": null,
+        "id": "cap",
+        "limit": "150",
+        "metric": "transfer",
+        "observed": "80",
+        "result": "80",
+        "status": "pass"
+      },
+      "digest": "9ebb60f2b8ffec5dc5340c268b78dc77d82d65456d9163ff5c7f80380f7af53f",
+      "error": null,
+      "observed": [
+        "pass",
+        null,
+        true
+      ]
+    },
+    "matched": {
+      "cap": {
+        "approval": null,
+        "baseline": null,
+        "id": "cap",
+        "limit": "150",
+        "metric": "transfer",
+        "observed": "80",
+        "result": "80",
+        "status": "pass"
+      },
+      "digest": "9ebb60f2b8ffec5dc5340c268b78dc77d82d65456d9163ff5c7f80380f7af53f",
+      "error": null,
+      "observed": [
+        "pass",
+        null,
+        true
+      ]
+    },
+    "missing-baseline": {
+      "cap": {
+        "approval": null,
+        "baseline": null,
+        "id": "cap",
+        "limit": "150",
+        "metric": "transfer",
+        "observed": "80",
+        "result": "80",
+        "status": "pass"
+      },
+      "digest": "7f5e8d9ac5275821ee3775ad3ad4e601ee136b44e3cbf7e58648eecb0daa522c",
+      "error": null,
+      "observed": [
+        "unknown",
+        null,
+        false
+      ]
+    },
+    "missing-class": {
+      "cap": {
+        "approval": null,
+        "baseline": null,
+        "id": "cap",
+        "limit": "150",
+        "metric": "transfer",
+        "observed": "80",
+        "result": "80",
+        "status": "pass"
+      },
+      "digest": "9ebb60f2b8ffec5dc5340c268b78dc77d82d65456d9163ff5c7f80380f7af53f",
+      "error": null,
+      "observed": [
+        "pass",
+        null,
+        true
+      ]
+    },
+    "ordinary": {
+      "cap": {
+        "approval": null,
+        "baseline": null,
+        "id": "cap",
+        "limit": "150",
+        "metric": "transfer",
+        "observed": "80",
+        "result": "80",
+        "status": "pass"
+      },
+      "digest": "038085cb310ccd7f8fb14a75a4280d446c7cc901b205cd838c46162f6a50cf19",
+      "error": null,
+      "observed": [
+        "pass",
+        null,
+        true
+      ]
+    },
+    "overlap": {
+      "cap": {
+        "approval": null,
+        "baseline": null,
+        "id": "cap",
+        "limit": "150",
+        "metric": "transfer",
+        "observed": "80",
+        "result": "80",
+        "status": "pass"
+      },
+      "digest": "9ebb60f2b8ffec5dc5340c268b78dc77d82d65456d9163ff5c7f80380f7af53f",
+      "error": null,
+      "observed": [
+        "pass",
+        null,
+        true
+      ]
+    },
+    "partial-sum": {
+      "cap": {
+        "approval": null,
+        "baseline": null,
+        "id": "cap",
+        "limit": "150",
+        "metric": "transfer",
+        "observed": "80",
+        "result": "80",
+        "status": "pass"
+      },
+      "digest": "9ebb60f2b8ffec5dc5340c268b78dc77d82d65456d9163ff5c7f80380f7af53f",
+      "error": null,
+      "observed": [
+        "pass",
+        null,
+        true
+      ]
+    },
+    "projected": {
+      "cap": {
+        "approval": null,
+        "baseline": null,
+        "id": "cap",
+        "limit": "150",
+        "metric": "transfer",
+        "observed": "80",
+        "result": "80",
+        "status": "pass"
+      },
+      "digest": "1cef6057ab654f7f36e249aadff1c36243b34fa80e7f5a001807db5eae66783a",
+      "error": null,
+      "observed": [
+        "pass",
+        null,
+        true
+      ]
+    },
+    "shifted": {
+      "cap": {
+        "approval": null,
+        "baseline": null,
+        "id": "cap",
+        "limit": "150",
+        "metric": "transfer",
+        "observed": "80",
+        "result": "80",
+        "status": "pass"
+      },
+      "digest": "9ebb60f2b8ffec5dc5340c268b78dc77d82d65456d9163ff5c7f80380f7af53f",
+      "error": null,
+      "observed": [
+        "pass",
+        null,
+        true
+      ]
+    },
+    "unapproved-mix": {
+      "cap": {
+        "approval": null,
+        "baseline": null,
+        "id": "cap",
+        "limit": "150",
+        "metric": "transfer",
+        "observed": "130",
+        "result": "130",
+        "status": "pass"
+      },
+      "digest": "8fae4bc2c48932fb27e8583fea1d49533d1ddea1b757604cff9245e462f69e7a",
+      "error": null,
+      "observed": [
+        "exception",
+        null,
+        true
+      ]
+    },
+    "window": {
+      "cap": {
+        "approval": null,
+        "baseline": null,
+        "id": "cap",
+        "limit": "150",
+        "metric": "transfer",
+        "observed": "80",
+        "result": "80",
+        "status": "pass"
+      },
+      "digest": "0a3329ff5870e3ff691e007d4871e697b1035bdfbd7d91bce3db36d2282050a5",
+      "error": null,
+      "observed": [
+        "unknown-window",
+        null,
+        false
+      ]
+    },
+    "wrong-unit": {
+      "cap": {
+        "approval": null,
+        "baseline": null,
+        "id": "cap",
+        "limit": "150",
+        "metric": "transfer",
+        "observed": "80",
+        "result": "80",
+        "status": "pass"
+      },
+      "digest": "9ebb60f2b8ffec5dc5340c268b78dc77d82d65456d9163ff5c7f80380f7af53f",
+      "error": null,
+      "observed": [
+        "pass",
+        null,
+        true
+      ]
+    },
+    "zero": {
+      "cap": {
+        "approval": null,
+        "baseline": null,
+        "id": "cap",
+        "limit": "150",
+        "metric": "transfer",
+        "observed": "80",
+        "result": "80",
+        "status": "pass"
+      },
+      "digest": "9ebb60f2b8ffec5dc5340c268b78dc77d82d65456d9163ff5c7f80380f7af53f",
+      "error": null,
+      "observed": [
+        "pass",
+        null,
+        true
+      ]
+    },
+    "zero-per": {
+      "cap": {
+        "approval": null,
+        "baseline": null,
+        "id": "cap",
+        "limit": "150",
+        "metric": "transfer",
+        "observed": "80",
+        "result": "80",
+        "status": "pass"
+      },
+      "digest": "e9c592815245ddea429da6ab6f11396eb96a56891659ed1a4984935b0f3695c3",
+      "error": null,
+      "observed": [
+        "unknown",
+        null,
+        false
+      ]
+    }
+  },
+  "suite": "measured-workload-partition-gate",
+  "version": 1
+}
