@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "suites": {
+    "r2-class-switch-shared-usage": {
+      "scenarios": ["fresh", "paid-a", "full-a-block", "full-standard-block", "more-standard-storage",
+                    "retrieval-tie", "retrieval-edge", "read-block", "unknown", "stale", "changed-demand", "seeded"],
+      "trials": 90,
+      "minimum_reversals": 20,
+      "expected": {
+        "fresh": ["14.85", "19", "4.15", "higher"],
+        "paid-a": ["23.85", "19", "-4.85", "lower"],
+        "full-a-block": ["23.85", "28", "4.15", "higher"],
+        "full-standard-block": ["23.85", "23.5", "-0.35", "lower"],
+        "more-standard-storage": ["24", "19", "-5", "lower"],
+        "retrieval-tie": ["24.75", "24.75", "0", "same"],
+        "retrieval-edge": ["24.75", "24.76", "0.01", "higher"],
+        "read-block": ["24.75", "25.65", "0.9", "higher"],
+        "unknown": [null, null, null, "unknown"],
+        "stale": [null, null, null, "unknown"],
+        "changed-demand": "demand differs or is unavailable in a matched scenario"
+      }
+    }
+  }
+}
