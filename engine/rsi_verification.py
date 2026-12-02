@@ -13,6 +13,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "bounded-cache-version-refresh": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "replay-fingerprint-export-continuity": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "measured-workload-fingerprint-gate": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "ambleout-classified-replay-coverage": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -169,6 +170,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "bounded-cache-version-refresh": ("rsi/cache-version-refresh-protocol-v1.json",
+                                      "benchmarks/rsi_cache_version_refresh.py"),
     "replay-fingerprint-export-continuity": ("rsi/workload-digest-exports-protocol-v1.json",
                                             "benchmarks/rsi_workload_digest_exports.py"),
     "measured-workload-fingerprint-gate": ("rsi/workload-digest-protocol-v1.json",
@@ -790,6 +793,22 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "bounded-cache-version-refresh":
+            def version_refresh_outcome(name, expected):
+                row, old = rows[name], reference[name]
+                before, after = row["baseline"], row["candidate"]
+                if (old["candidate"] is not None or row["workload"] != old["workload"]
+                        or before != old["baseline"] or after is None):
+                    return False
+                fields = ("full", "probes", "stale", "worst_stale_seconds", "modeled_cost")
+                return ([before["full"], *(after[key] for key in fields), before["output"] == after["output"]]
+                        == expected and all(after[key] == before[key] for key in
+                                            ("publishes", "notices", "invalidations", "requests", "denied", "missing")))
+            row, old = rows["seeded"], reference["seeded"]
+            passed = (all(version_refresh_outcome(name, expected)
+                          for name, expected in contract["scenarios_outcome"].items())
+                      and old["matched"] is None and row["cases"] == row["matched"] == contract["trials"]
+                      and row["baseline"] == old["baseline"] and row["improved"] >= contract["minimum_improvements"])
         elif suite == "replay-fingerprint-export-continuity":
             def exported_fingerprint_ok(name, row):
                 condition = name.split("/", 1)[1]
