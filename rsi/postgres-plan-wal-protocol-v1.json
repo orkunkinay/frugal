@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "suites": {
+    "postgres-plan-write-evidence": {
+      "scenarios": ["root", "zero", "partial", "absent", "planned", "negative", "fractional",
+                    "local-unindexed", "local-indexed"],
+      "errors": {"negative": "invalid plan counter", "fractional": "plan WAL counters require nonnegative whole counts"},
+      "database": ["local-unindexed", "local-indexed"],
+      "values": {
+        "root": ["8", "1024", "2"], "zero": ["0", "0", "0"], "partial": [null, "42", null]
+      },
+      "gates": {
+        "absent": [false, "unknown", null], "local-unindexed": [true, "pass", "matched"],
+        "local-indexed": [false, "violation", "matched"]
+      },
+      "quality": "Read only executed root WAL generation counters from a reviewed JSON plan. Preserve known zero and unknown values, exclude child and planning totals, reject malformed counters, and preserve existing decisions and scan readings. The index write replay must match actual durable output and fail a measured no-growth policy while the control passes."
+    }
+  }
+}
