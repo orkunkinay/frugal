@@ -1,0 +1,272 @@
+{
+  "baseline_commit": "0105e4257cbaabbd41023d7248d04bbdd8ae28b8",
+  "candidate_base": "2e415814370397f731d0d32538ac02a104f4f339",
+  "candidate_dirty": false,
+  "elapsed_ms": 1277,
+  "passed": true,
+  "protocol_anchor": "0a3c58870558d425afb34aa9cce995b0ca35d58a",
+  "protocol_digest": "6e6c13b3e1299305d5b191548255214f3586f34213374d97d665a1cce22bd754",
+  "rows": {
+    "bad-loops": {
+      "actual_database_time": true,
+      "available": true,
+      "error": "plan loops and blocks require nonnegative whole counts",
+      "private": true,
+      "unchanged": true,
+      "values": null
+    },
+    "database": {
+      "actual_database_time": true,
+      "available": true,
+      "error": null,
+      "private": true,
+      "unchanged": true,
+      "values": [
+        "executed",
+        "20000",
+        "20000",
+        0,
+        "1",
+        "1",
+        null,
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    "deep": {
+      "actual_database_time": true,
+      "available": true,
+      "error": "PostgreSQL plan exceeds the inspection limits",
+      "private": true,
+      "unchanged": true,
+      "values": null
+    },
+    "empty": {
+      "actual_database_time": true,
+      "available": true,
+      "error": null,
+      "private": true,
+      "unchanged": true,
+      "values": [
+        "executed",
+        null,
+        null,
+        0,
+        "1",
+        "1",
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    "fractional": {
+      "actual_database_time": true,
+      "available": true,
+      "error": null,
+      "private": true,
+      "unchanged": true,
+      "values": [
+        "executed",
+        "36/5",
+        "36/5",
+        0,
+        "36/5",
+        "2",
+        [
+          null,
+          null
+        ],
+        [
+          "4",
+          "36/5"
+        ]
+      ]
+    },
+    "incomplete": {
+      "actual_database_time": true,
+      "available": true,
+      "error": null,
+      "private": true,
+      "unchanged": true,
+      "values": [
+        "executed",
+        null,
+        "7",
+        0,
+        "11",
+        "20",
+        [
+          null,
+          null
+        ],
+        [
+          "2",
+          null
+        ]
+      ]
+    },
+    "loops": {
+      "actual_database_time": true,
+      "available": true,
+      "error": null,
+      "private": true,
+      "unchanged": true,
+      "values": [
+        "executed",
+        "17",
+        "17",
+        0,
+        "6",
+        "20",
+        [
+          "100",
+          "3"
+        ],
+        [
+          "3",
+          "9"
+        ]
+      ]
+    },
+    "multiple": {
+      "actual_database_time": true,
+      "available": true,
+      "error": "expected one PostgreSQL JSON statement plan",
+      "private": true,
+      "unchanged": true,
+      "values": null
+    },
+    "negative": {
+      "actual_database_time": true,
+      "available": true,
+      "error": "invalid plan counter",
+      "private": true,
+      "unchanged": true,
+      "values": null
+    },
+    "no-buffers": {
+      "actual_database_time": true,
+      "available": true,
+      "error": null,
+      "private": true,
+      "unchanged": true,
+      "values": [
+        "executed",
+        "3",
+        "3",
+        0,
+        "3",
+        "2",
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    "parallel": {
+      "actual_database_time": true,
+      "available": true,
+      "error": null,
+      "private": true,
+      "unchanged": true,
+      "values": [
+        "executed",
+        "18",
+        "18",
+        0,
+        "9",
+        "12",
+        [
+          "70",
+          "0"
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    "planned": {
+      "actual_database_time": true,
+      "available": true,
+      "error": null,
+      "private": true,
+      "unchanged": true,
+      "values": [
+        "planned",
+        null,
+        null,
+        0,
+        null,
+        "500",
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    "unsupported": {
+      "actual_database_time": true,
+      "available": true,
+      "error": null,
+      "private": true,
+      "unchanged": true,
+      "values": [
+        "executed",
+        null,
+        "7",
+        1,
+        "11",
+        "20",
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ]
+    },
+    "zero-loops": {
+      "actual_database_time": true,
+      "available": true,
+      "error": null,
+      "private": true,
+      "unchanged": true,
+      "values": [
+        "executed",
+        "0",
+        "0",
+        0,
+        "0",
+        "1",
+        [
+          null,
+          null
+        ],
+        [
+          "0",
+          "0"
+        ]
+      ]
+    }
+  },
+  "suite": "postgres-execution-plan-evidence",
+  "version": 1
+}

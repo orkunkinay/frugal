@@ -731,6 +731,7 @@
       "suite": "partitioned-cache-scope-replay"
     },
     "postgres-execution-plan-evidence": {
+      "baseline_commit": "0105e4257cbaabbd41023d7248d04bbdd8ae28b8",
       "estimate": {
         "confidence": ".89",
         "effort_usd": 1,
@@ -744,7 +745,29 @@
         "seconds": 29,
         "tokens": 3950
       },
+      "evidence": "rsi/evidence/postgres-execution-plan-evidence.json",
+      "evidence_sha256": "31bc538b0f54f290ebec477d0a2796080691c43cba585b2202256bd7401cd065",
+      "experiment_elapsed_ms": "1277",
       "hypothesis": "Import bounded offline PostgreSQL JSON plans into sanitized work evidence. Distinguish planned rows from observed scan visits, account for repeated nodes and inclusive buffers, and preserve unknown fields without leaking query or relation data.",
+      "protocol_anchor": "0a3c58870558d425afb34aa9cce995b0ca35d58a",
+      "status": "accepted",
+      "suite": "postgres-execution-plan-evidence"
+    },
+    "postgres-plan-policy-proxies": {
+      "estimate": {
+        "confidence": ".9",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".93",
+        "impact_usd": 68,
+        "implementation_usd": 9,
+        "information_usd": 22,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 28,
+        "tokens": 3400
+      },
+      "hypothesis": "Export observed plan work as partial measurement input to existing regression gates. A partial index should lower scan work for the same query output without turning plan estimates or absent costs into passing evidence.",
       "status": "queued",
       "suite": null
     },

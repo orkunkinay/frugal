@@ -546,6 +546,17 @@
         "caching"
       ]
     },
+    "sanitized-postgres-plan-work": {
+      "conditions": "Use a reviewed offline capture and retain no raw query or schema text in reports. Scan visits are approximate, may omit some work, and cannot be put on an invoice. Confirm query outputs, permissions and workload independently.",
+      "evidence": "rsi/evidence/postgres-execution-plan-evidence.json",
+      "lesson": "A local executed plan showed 20,000 scan visits and one aggregate result row. Loop-aware proxies captured repeated scans, and inclusive buffer counters were read once at the root. Planned and incomplete observations did not become zero.",
+      "status": "validated",
+      "tags": [
+        "database",
+        "measurement",
+        "experiments"
+      ]
+    },
     "scenario-relative-financial-tradeoffs": {
       "conditions": "This is a sensitivity to the modeled cases and feasible alternatives. Compare one objective in a common unit. Include realistic growth, shifts and costs, and inspect both the selected result and the per-case references. Avoid reading regret as a likelihood or a production savings estimate.",
       "evidence": "rsi/evidence/scenario-regret-frontier.json",
