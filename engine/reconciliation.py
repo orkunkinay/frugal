@@ -22,16 +22,21 @@ def readings(snapshots):
                    complete=snapshot.get("complete", False))
 
 
-def sum_window(fragments, target):
+def window_coverage(ordered, target):
     previous = target["start"]
     complete = True
-    for start, end, _ in sorted(fragments):
+    for start, end, _ in ordered:
         if start < previous:
-            return "conflict", None
+            return "conflict"
         complete = complete and start == previous
         previous = end
-    if not complete or previous != target["end"]:
-        return "incomplete-window", None
+    return "matched" if complete and previous == target["end"] else "incomplete-window"
+
+
+def sum_window(fragments, target):
+    coverage = window_coverage(sorted(fragments), target)
+    if coverage != "matched":
+        return coverage, None
     with localcontext() as context:
         context.prec = 64
         return "matched", sum((value for _, _, value in fragments), ZERO)
@@ -57,24 +62,37 @@ def shortest_constraints(edges, count, source):
 
 def interval_window(fragments, target):
     """Find compatible bounds on the difference between the two cumulative endpoints."""
+    ordered = sorted(fragments)
+    coverage = window_coverage(ordered, target)
+    with localcontext() as context:
+        context.prec = 96
+        if coverage != "conflict":
+            # At the lower bound, zero-use fragments add no precision to the graph's path.
+            low = sum((value for _, _, value in ordered if value), ZERO)
+            if coverage == "matched":
+                high = sum((value for _, _, value in ordered), ZERO)
+                return "matched", low, dict(low=low, high=high)
+            return "bounded", None, dict(low=low, high=None)
+        return overlapping_window(ordered, target)
+
+
+def overlapping_window(ordered, target):
     endpoints = {target["start"], target["end"]}
-    for start, end, _ in fragments:
+    for start, end, _ in ordered:
         endpoints.update((start, end))
     positions = {stamp: index for index, stamp in enumerate(sorted(endpoints))}
     last = len(positions) - 1
     # Cumulative use never decreases. An observed window constrains its difference in both directions.
     edges = [(index, index - 1, ZERO) for index in range(last, 0, -1)]
-    with localcontext() as context:
-        context.prec = 96
-        for start, end, value in sorted(fragments):
-            left, right = positions[start], positions[end]
-            edges.extend(((left, right, value), (right, left, -value)))
-        # Every position is reachable from the end, so this pass detects any contradiction.
-        backward = shortest_constraints(edges, len(positions), last)
-        if backward is None:
-            return "conflict", None, None
-        low = ZERO - backward[0]
-        high = shortest_constraints(edges, len(positions), 0)[last]
+    for start, end, value in ordered:
+        left, right = positions[start], positions[end]
+        edges.extend(((left, right, value), (right, left, -value)))
+    # Every position is reachable from the end, so this pass detects any contradiction.
+    backward = shortest_constraints(edges, len(positions), last)
+    if backward is None:
+        return "conflict", None, None
+    low = ZERO - backward[0]
+    high = shortest_constraints(edges, len(positions), 0)[last]
     bounds = dict(low=low, high=high)
     return ("matched", low, bounds) if low == high else ("bounded", None, bounds)
 

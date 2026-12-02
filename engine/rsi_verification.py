@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "disjoint-window-solver-bypass": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                     "benchmarks/rsi_meter_window_bounds.py"),
     "overlapping-meter-window-bounds": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "trace-specific-lesson-eligibility": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                            "benchmarks/rsi_route_memory.py", "benchmarks/rsi_batch_trace.py"),
@@ -80,6 +82,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "disjoint-window-solver-bypass": ("rsi/disjoint-window-speed-protocol-v1.json",
+                                     "benchmarks/rsi_disjoint_window_speed.py"),
     "overlapping-meter-window-bounds": ("rsi/meter-window-bounds-protocol-v1.json", "benchmarks/rsi_meter_window_bounds.py"),
     "trace-specific-lesson-eligibility": ("rsi/trace-lesson-topics-protocol-v1.json", "benchmarks/rsi_trace_lesson_topics.py"),
     "route-balanced-lesson-retrieval": ("rsi/route-memory-protocol-v1.json", "benchmarks/rsi_route_memory.py"),
@@ -852,6 +856,12 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                        and reference["seeded"]["trials"] == reference["seeded"]["passed"] == 0
                        and rows["max-meters"] == {"available": True, "count": 100, "correct": True}
                        and reference["max-meters"]["available"] is False)
+        elif suite == "disjoint-window-solver-bypass":
+            passed = all(row["digest"] == reference[key]["digest"] and row["meters"] == reference[key]["meters"]
+                         and row["status"] == reference[key]["status"] and row["sample_count"] == contract["repetitions"]
+                         and (row["graph_calls"] == 0 and reference[key]["graph_calls"] == 2 * row["meters"]
+                              if key in contract["disjoint"] else row["graph_calls"] == reference[key]["graph_calls"])
+                         and number(row["median_ns"]) > 0 for key, row in rows.items())
         elif suite == "cache-retention-cost-inversion":
             matched = [rows[key] for key in contract["comparable_with_savings"]]
             passed = (rows == reference and all(row["correct"] is True for row in rows.values())
