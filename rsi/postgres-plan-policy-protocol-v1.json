@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "suites": {
+    "postgres-plan-policy-proxies": {
+      "scenarios": ["indexed", "regression", "changed-output", "missing-output", "different-workload",
+                    "bad-digest", "planned-only", "cost-unavailable", "missing-scan"],
+      "invalid": ["bad-digest", "planned-only"],
+      "targets": {
+        "indexed": [0, ["pass"], "matched"],
+        "regression": [1, ["violation"], "matched"],
+        "changed-output": [1, ["pass"], "different"],
+        "missing-output": [1, ["pass"], "unknown"],
+        "different-workload": [2, [], null],
+        "cost-unavailable": [1, ["pass", "unknown"], "matched"],
+        "missing-scan": [1, ["unknown"], "matched"]
+      },
+      "scan_values": {"regression": "20000", "missing-scan": null},
+      "window": {"start": "2026-10-01T10:00:00Z", "end": "2026-10-01T10:00:01Z"},
+      "quality": "Use the real existing measured CLI check with an executed scan proxy. Preserve default output, workload comparability and independently hashed actual query results. Keep planner estimates and absent costs out of measured policy input. Refuse invalid fingerprints and planned exports. Omit raw plan data and unrelated input fields."
+    }
+  }
+}
