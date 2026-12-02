@@ -358,6 +358,10 @@ A wait chosen on one trace exceeded the additional latency allowance on three of
 
 A 90-request local replay at a 30-object cache size needed 32 origin reads and 1,235 bytes after targeted invalidation, compared with 90 reads and 3,483 bytes after full clears. Every response stayed fresh in both cases. The full-catalogue and all-cold workloads saved zero reads. Invalidating the wrong items produced the same origin totals as the correct targets and served three stale responses. Check returned content as well as resource use. [Evidence](../rsi/evidence/cache-invalidation.json)
 
+With the same three-second deadline, the version-check prototype reduced full reads from six to one and origin body bytes from 6,150 to 1,025 in the stable replay. It added five version checks. The synthetic tariff put it at $1.70 versus $6.20. On sustained changes it raised modeled cost from $7.20 to $7.70, and with expensive checks it raised cost from $6.20 to $7.45. The 60 seeded traces using a current version source matched the full reloads' responses and freshness. Eleven local controls took 13 ms. [Refresh evidence](../rsi/evidence/bounded-cache-version-refresh.json)
+
+When an invalidation was missing, the current version source matched the full-reload replay's two stale responses and one second of exposure. A source that returned one outdated version increased that to five responses and four seconds. Reload on an unavailable version and rely on equality only when the source provides the required consistency. The experiment ran serially and used synthetic rates. [Message order and duplicate delivery](https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-event-types-and-destinations.html) · [HTTP cache validation](https://www.rfc-editor.org/rfc/rfc9111.html#section-4.3)
+
 ## One date for quotes and policy exceptions
 
 A projected regression went unknown when identical tariffs were read on both sides of midnight. A separate check also denied an exception that was valid when the check began. The same local date now applies to both quotes and the exception. All six controls matched their stable-clock reports, including an already-stale price. [Evidence](../rsi/evidence/policy-clock.json)
@@ -751,6 +755,7 @@ python3 benchmarks/rsi_r2_publish_contention.py --anchor 8334dc1 --baseline 403d
 python3 benchmarks/rsi_ambleout_response_coverage.py --anchor 34acf5b --baseline 354e003
 python3 benchmarks/rsi_workload_digest.py --anchor bc20a0a --baseline 078454c
 python3 benchmarks/rsi_workload_digest_exports.py --anchor d198f56 --baseline 63da7e8
+python3 benchmarks/rsi_cache_version_refresh.py --anchor e750d4f --baseline e2cacb8
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
