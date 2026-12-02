@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "suites": {
+    "supabase-embedded-wildcard-projection": {
+      "scenarios": ["basic", "aliased", "after-column", "nested", "static-template", "quoted-relation", "spread",
+                    "mutation", "narrow", "empty", "aggregate", "quoted-field", "top-only", "dynamic", "computed",
+                    "head-only", "foreign", "shadow", "unbalanced", "escaped"],
+      "positive": ["basic", "aliased", "after-column", "nested", "static-template", "quoted-relation", "spread", "mutation"],
+      "quality": "Detect whole-column selection inside a nested relationship for bounded literal PostgREST projections with confirmed SDK provenance. Preserve sibling signals and ordinary scans. Keep empty, narrow, aggregate, quoted-field, uncertain and bodyless controls quiet. An independent local serialization must preserve requested child IDs and show output-size growth with parent and child counts."
+    }
+  }
+}
