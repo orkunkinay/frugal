@@ -13,11 +13,13 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "unused-loop-closure-signal": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/rsi_js_iteration.py"),
     "javascript-unbraced-loop-work": ("benchmarks/rsi_js_iteration.py",),
     "ambleout-archived-routes": ("benchmarks/fixtures/ambleout/vercel.json",
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "unused-loop-closure-signal": ("rsi/js-unused-closure-protocol-v1.json", "benchmarks/rsi_js_unused_closure.py"),
     "shared-frozen-benchmark-runner": ("rsi/frozen-runner-protocol-v1.json", "benchmarks/rsi_frozen_runner.py"),
     "javascript-unbraced-loop-work": ("rsi/js-unbraced-protocol-v1.json", "benchmarks/rsi_js_unbraced.py"),
     "coalescing-wait-budget": ("rsi/coalescing-wait-protocol-v1.json", "benchmarks/rsi_coalescing_wait.py"),
@@ -367,6 +369,14 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           and (key not in contract["parity"] or row["body"] == reference[key]["body"])
                           for key, row in rows.items())
                       and number(rows["clean"]["git_calls"]) < number(reference["clean"]["git_calls"]))
+        elif suite == "unused-loop-closure-signal":
+            passed = all(all(row[field] == reference[key][field] for field in ("calls", "files", "truncated"))
+                         and (0 < len(row["lines"]) <= len(reference[key]["lines"])
+                              if row["calls"][1] > row["calls"][0] or key in contract["conservative"]
+                              else not row["lines"])
+                         for key, row in rows.items())
+            passed &= sum(bool(reference[key]["lines"]) and not row["lines"] for key, row in rows.items()
+                          ) >= contract["minimum_removed"]
         elif suite == "shared-static-route-traces":
             passed = all([row["source_reads"], row["edge_walks"]] == contract["effort"][key]
                          and (row["error"] == contract["invalid"][key] if key in contract["invalid"] else

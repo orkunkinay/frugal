@@ -87,6 +87,8 @@ JS_INLINE_CALLBACK = re.compile(
     r"\s*(?:async\b\s*)?(?:(?P<function>function(?:\s+[\w$]+)?\s*)?(?P<params>\()|[A-Za-z_$][\w$]*\s*=>)"
 )
 JS_UNBRACED_PREFIX = re.compile(r"(?:(?:await|void)\b\s*){0,2}")
+JS_LOCAL_BINDING = re.compile(r"(?<![\w$])(?:const|let)\s+(?P<name>[A-Za-z_$][\w$]*)\s*=\s*")
+JS_EVAL = re.compile(r"\beval\b")
 JS_SPACE = re.compile(r"\s*")
 JS_BORDER = re.compile(r"[()\[\]{},;]")
 JS_OPENER = {"(": ")", "[": "]", "{": "}"}
@@ -254,7 +256,43 @@ def js_boundary(code, start, limit, stops):
     return limit
 
 
-def js_loop_query(code, marker):
+def js_unused_arrows(code, source, start, end):
+    """Yield local arrow spans when the complete block shows no reference."""
+    if source.find(r"\u", start, end) != -1 or JS_EVAL.search(code, start, end):
+        return
+    for binding in JS_LOCAL_BINDING.finditer(code, start, end):
+        callback = JS_INLINE_CALLBACK.match(code, binding.end(), end)
+        if callback is None or callback["function"] is not None:
+            continue
+        body = callback.end()
+        if callback["params"] is not None:
+            closing = js_boundary(code, body, end, ")")
+            if closing is None or closing == end:
+                continue
+            arrow = JS_SPACE.match(code, closing + 1, end).end()
+            if not code.startswith("=>", arrow, end):
+                continue
+            body = arrow + 2
+        body = JS_SPACE.match(code, body, end).end()
+        if body == end:
+            continue
+        if code[body] == "{":
+            stop = js_boundary(code, body + 1, end, "}")
+            if stop is None or stop == end:
+                continue
+            stop += 1
+        else:
+            stop = js_boundary(code, body, end, ",;")
+            if stop is None or any(ending in source[body:stop] for ending in ("\n", "\r", "\u2028", "\u2029")):
+                continue
+        name = re.compile(r"(?<![\w$])" + re.escape(binding["name"]) + r"(?![\w$])")
+        # Read the original window for references hidden by template masking.
+        if not (name.search(source, start, binding.start("name"))
+                or name.search(source, binding.end("name"), end)):
+            yield binding.start(), stop
+
+
+def js_loop_query(code, source, marker):
     start = marker.end()
     limit = min(len(code), start + 256)
     if marker["loop"] is not None:
@@ -289,8 +327,19 @@ def js_loop_query(code, marker):
         call = JS_UNBRACED_PREFIX.match(code, start, limit).end()
         return JS_LOOP_CALL.match(code, call, limit) is not None
     # A complete body can be larger than the scan window. Inspect only its bounded prefix.
-    end = js_boundary(code, start, min(len(code), start + 1024), stops)
-    return end is not None and JS_LOOP_CALL.search(code, start, end) is not None
+    limit = min(len(code), start + 1024)
+    end = js_boundary(code, start, limit, stops)
+    if end is None:
+        return False
+    call = JS_LOOP_CALL.search(code, start, end)
+    if call is None or stops != "}" or end == limit:
+        return call is not None
+    for left, right in js_unused_arrows(code, source, start, end):
+        if call is None or call.start() < left:
+            break
+        if call.start() < right:
+            call = JS_LOOP_CALL.search(code, right, end)
+    return call is not None
 
 
 PYTHON_COMPREHENSIONS = (ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)
@@ -549,7 +598,7 @@ def scan(root, base=None, *, focus=False, brief=None):
             if len(iterations) > MAX_SIGNALS_PER_FILE:
                 truncated = True
             observations.extend(("loop-query", bisect_right(starts, marker.start()))
-                                for marker in iterations[:MAX_SIGNALS_PER_FILE] if js_loop_query(code, marker))
+                                for marker in iterations[:MAX_SIGNALS_PER_FILE] if js_loop_query(code, source, marker))
             for rule, pattern in JS_PATTERNS.items():
                 if rule == "dynamic-page" and not PAGE.search(name):
                     continue
