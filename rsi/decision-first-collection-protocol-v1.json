@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "suites": {
+    "decision-first-usage-collection": {
+      "scenarios": ["max-provable-pass", "max-provable-violation", "min-provable-pass", "min-provable-violation",
+                    "ambiguous-violation", "ambiguous-pass", "existing-exact", "missing-upper", "exact-policy",
+                    "two-small-reports", "missing-output", "different-output", "money-blocks", "needs-source", "seeded"],
+      "trials": 100,
+      "minimum_avoided": 20,
+      "unresolved": ["missing-output", "different-output", "money-blocks", "needs-source"],
+      "blocked": ["missing-output", "different-output", "money-blocks"],
+      "reads": {
+        "max-provable-pass": [1, 1, 0], "max-provable-violation": [1, 1, 0],
+        "min-provable-pass": [1, 1, 0], "min-provable-violation": [1, 1, 0],
+        "ambiguous-violation": [1, 1, 1], "ambiguous-pass": [1, 1, 1],
+        "existing-exact": [0, 0, 0], "missing-upper": [1, 1, 1], "exact-policy": [1, 1, 1],
+        "two-small-reports": [1, 2, 2], "missing-output": [0, 0, 0], "different-output": [0, 0, 0],
+        "money-blocks": [0, 0, 0], "needs-source": [0, 0, 0]
+      },
+      "quality": "Compare whole-period, least-effort exact-first and decision-first sequences using the same trusted scope, observed reports, policy and quality checks. Simulate each suggested fetch from ground-truth counts. Accept the workflow only if decisions match exact evidence, evidence collection falls, and unresolved output, money or data conditions never authorize a release. Offer procedural guidance without adding automatic provider collection."
+    }
+  }
+}
