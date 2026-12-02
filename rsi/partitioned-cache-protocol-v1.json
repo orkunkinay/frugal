@@ -5,7 +5,7 @@
       "scenarios": ["duplicated-warmup", "isolated-churn", "cleanup", "selective", "clear", "unknown", "age", "single",
                     "untimed-objects", "scale", "seeded", "length", "bad-id", "too-many"],
       "targets": {"duplicated-warmup": [1, 2], "isolated-churn": [10, 6], "cleanup": [2, 2, 40, 60, 24, 24],
-                  "selective": [2, 3], "clear": [2, 3], "age": [5, 5]},
+                  "selective": [2, 3], "clear": [2, 3], "age": [6, 5]},
       "errors": {"length": "provide one cache scope ID per request", "bad-id": "cache scope IDs must be opaque nonnegative 32-bit integers",
                  "too-many": "cache replay accepts up to 64 cache scopes"},
       "quality": "Compare single and independent caches under the same ordered demand and equal configured total capacity. Verify local expiry and invalidation, footprint accounting, known and unknown transfer, and identical ordinary output. Check same-scope operation equivalence, 60 seeded compositions, and a bounded 64-scope fixture. Scope IDs stay out of reports."
