@@ -1,0 +1,404 @@
+{
+  "candidate_base": "6bf1f88d556cdc9a84533d47d0a3fbed54d34978",
+  "candidate_dirty": false,
+  "elapsed_ms": 1526,
+  "passed": null,
+  "protocol_anchor": "6bf1f88d556cdc9a84533d47d0a3fbed54d34978",
+  "protocol_digest": "8ca2e8c1784493590630b80b3c8115d6b39ef00afe0d4191f38aab6ad78a428f",
+  "rows": {
+    "concurrent": {
+      "control": {
+        "locks": 63,
+        "median_us": 76131,
+        "outcome": {
+          "decisions": {
+            "admitted": 18,
+            "deferred": 12,
+            "observation": 30
+          },
+          "ledger": [
+            {
+              "calls": 90,
+              "transfer": 36
+            },
+            {
+              "calls": 10,
+              "transfer": 0
+            },
+            false
+          ]
+        },
+        "probes": 0,
+        "shortcuts": 0,
+        "writes": 1
+      },
+      "prototype": {
+        "locks": 33,
+        "median_us": 50252,
+        "outcome": {
+          "decisions": {
+            "admitted": 18,
+            "deferred": 12,
+            "observation": 30
+          },
+          "ledger": [
+            {
+              "calls": 90,
+              "transfer": 36
+            },
+            {
+              "calls": 10,
+              "transfer": 0
+            },
+            false
+          ]
+        },
+        "probes": 30,
+        "shortcuts": 30,
+        "writes": 1
+      },
+      "stable": true
+    },
+    "freeze": {
+      "control": {
+        "locks": 6,
+        "median_us": 1851,
+        "outcome": {
+          "decisions": [
+            "admitted",
+            "frozen"
+          ],
+          "ledger": [
+            {
+              "calls": 5,
+              "transfer": 2
+            },
+            {
+              "calls": 96,
+              "transfer": 0
+            },
+            true
+          ]
+        },
+        "probes": 0,
+        "shortcuts": 0,
+        "writes": 1
+      },
+      "prototype": {
+        "locks": 5,
+        "median_us": 2222,
+        "outcome": {
+          "decisions": [
+            "admitted",
+            "frozen"
+          ],
+          "ledger": [
+            {
+              "calls": 5,
+              "transfer": 2
+            },
+            {
+              "calls": 96,
+              "transfer": 0
+            },
+            true
+          ]
+        },
+        "probes": 1,
+        "shortcuts": 1,
+        "writes": 1
+      },
+      "stable": true
+    },
+    "fresh": {
+      "control": {
+        "locks": 34,
+        "median_us": 11728,
+        "outcome": {
+          "ledger": [
+            {
+              "calls": 0,
+              "transfer": 0
+            },
+            {
+              "calls": 32,
+              "transfer": 0
+            },
+            false
+          ],
+          "rejected": 0
+        },
+        "probes": 0,
+        "shortcuts": 0,
+        "writes": 32
+      },
+      "prototype": {
+        "locks": 34,
+        "median_us": 12530,
+        "outcome": {
+          "ledger": [
+            {
+              "calls": 0,
+              "transfer": 0
+            },
+            {
+              "calls": 32,
+              "transfer": 0
+            },
+            false
+          ],
+          "rejected": 0
+        },
+        "probes": 0,
+        "shortcuts": 0,
+        "writes": 32
+      },
+      "stable": true
+    },
+    "mixed": {
+      "control": {
+        "locks": 62,
+        "median_us": 10727,
+        "outcome": {
+          "ledger": [
+            {
+              "calls": 0,
+              "transfer": 0
+            },
+            {
+              "calls": 15,
+              "transfer": 0
+            },
+            false
+          ],
+          "rejected": 0
+        },
+        "probes": 0,
+        "shortcuts": 0,
+        "writes": 15
+      },
+      "prototype": {
+        "locks": 17,
+        "median_us": 10801,
+        "outcome": {
+          "ledger": [
+            {
+              "calls": 0,
+              "transfer": 0
+            },
+            {
+              "calls": 15,
+              "transfer": 0
+            },
+            false
+          ],
+          "rejected": 0
+        },
+        "probes": 45,
+        "shortcuts": 45,
+        "writes": 15
+      },
+      "stable": true
+    },
+    "read-error": {
+      "control": {
+        "locks": 4,
+        "median_us": 1233,
+        "outcome": {
+          "ledger": [
+            {
+              "calls": 0,
+              "transfer": 0
+            },
+            {
+              "calls": 8,
+              "transfer": 0
+            },
+            false
+          ]
+        },
+        "probes": 0,
+        "shortcuts": 0,
+        "writes": 1
+      },
+      "prototype": {
+        "locks": 4,
+        "median_us": 1371,
+        "outcome": {
+          "ledger": [
+            {
+              "calls": 0,
+              "transfer": 0
+            },
+            {
+              "calls": 8,
+              "transfer": 0
+            },
+            false
+          ]
+        },
+        "probes": 1,
+        "shortcuts": 0,
+        "writes": 1
+      },
+      "stable": true
+    },
+    "repeated": {
+      "control": {
+        "locks": 82,
+        "median_us": 6927,
+        "outcome": {
+          "ledger": [
+            {
+              "calls": 0,
+              "transfer": 0
+            },
+            {
+              "calls": 8,
+              "transfer": 0
+            },
+            false
+          ],
+          "rejected": 0
+        },
+        "probes": 0,
+        "shortcuts": 0,
+        "writes": 1
+      },
+      "prototype": {
+        "locks": 3,
+        "median_us": 5550,
+        "outcome": {
+          "ledger": [
+            {
+              "calls": 0,
+              "transfer": 0
+            },
+            {
+              "calls": 8,
+              "transfer": 0
+            },
+            false
+          ],
+          "rejected": 0
+        },
+        "probes": 79,
+        "shortcuts": 79,
+        "writes": 1
+      },
+      "stable": true
+    },
+    "restart": {
+      "control": {
+        "locks": 6,
+        "median_us": 1225,
+        "outcome": {
+          "ledger": [
+            {
+              "calls": 0,
+              "transfer": 0
+            },
+            {
+              "calls": 8,
+              "transfer": 0
+            },
+            false
+          ],
+          "restart": [
+            {
+              "calls": 0,
+              "transfer": 0
+            },
+            {
+              "calls": 8,
+              "transfer": 0
+            },
+            false
+          ]
+        },
+        "probes": 0,
+        "shortcuts": 0,
+        "writes": 1
+      },
+      "prototype": {
+        "locks": 6,
+        "median_us": 1418,
+        "outcome": {
+          "ledger": [
+            {
+              "calls": 0,
+              "transfer": 0
+            },
+            {
+              "calls": 8,
+              "transfer": 0
+            },
+            false
+          ],
+          "restart": [
+            {
+              "calls": 0,
+              "transfer": 0
+            },
+            {
+              "calls": 8,
+              "transfer": 0
+            },
+            false
+          ]
+        },
+        "probes": 0,
+        "shortcuts": 0,
+        "writes": 1
+      },
+      "stable": true
+    },
+    "stale": {
+      "control": {
+        "locks": 6,
+        "median_us": 1514,
+        "outcome": {
+          "ledger": [
+            {
+              "calls": 0,
+              "transfer": 0
+            },
+            {
+              "calls": 2,
+              "transfer": 0
+            },
+            false
+          ],
+          "rejected": 1
+        },
+        "probes": 0,
+        "shortcuts": 0,
+        "writes": 2
+      },
+      "prototype": {
+        "locks": 6,
+        "median_us": 1590,
+        "outcome": {
+          "ledger": [
+            {
+              "calls": 0,
+              "transfer": 0
+            },
+            {
+              "calls": 2,
+              "transfer": 0
+            },
+            false
+          ],
+          "rejected": 1
+        },
+        "probes": 1,
+        "shortcuts": 0,
+        "writes": 2
+      },
+      "stable": true
+    }
+  },
+  "suite": "external-checkpoint-read-hint",
+  "version": 1
+}
