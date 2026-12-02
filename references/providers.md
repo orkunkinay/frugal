@@ -72,6 +72,8 @@ If a batch failure repeats already completed work, test individual acknowledgeme
 
 For large messages, compare inline payloads and object references across both the queue and object store. Count new writes, reads on each delivery, retained storage, and the existing billing position. Reusing an object that the application already keeps can make the same queue change cheaper than creating a new object. Verify content identity, permission, retention through retries and reader latency separately. [Matched queue and R2 comparison](../rsi/evidence/queue-payload-reference-total-cost.json)
 
+Use an immutable key and ensure the original payload stays available through the full delivery horizon. A local prototype kept the original body after overwrite, enforced the expected scope, and kept the payload inline when the lifetime could not be verified. Include that fallback in the cost model and keep missing or corrupt payloads visible as failures. [Local reference quality controls](../rsi/evidence/queue-pointer-lifetime-contract.json)
+
 ### Price Cloudflare R2 storage
 
 Repository scans report an R2 binding when a Wrangler JSON, JSONC, or TOML file has a structured bucket declaration. A binding can belong to a named environment. Confirm the environment and storage class in use before selecting meters. The report identifies the config path and keeps bucket names private. [Wrangler R2 configuration](https://developers.cloudflare.com/workers/wrangler/configuration/#r2-buckets) · [Environment bindings](https://developers.cloudflare.com/workers/wrangler/environments/#non-inheritable-keys-and-environments)
