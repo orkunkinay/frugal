@@ -1122,6 +1122,24 @@
       "status": "accepted",
       "suite": "replay-fingerprint-export-continuity"
     },
+    "reviewed-shared-meter-ranges": {
+      "estimate": {
+        "confidence": ".96",
+        "effort_usd": 5,
+        "experiment_usd": 0,
+        "generalisability": ".98",
+        "impact_usd": 190,
+        "implementation_usd": 10,
+        "information_usd": 39,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 53,
+        "tokens": 6500
+      },
+      "hypothesis": "Reviewed ranges from lagged or incomplete provider evidence may resolve a formerly ambiguous architectural decision without presenting an invoice total. Test tariff boundaries and incomplete tails against enumerated interval positions.",
+      "status": "queued",
+      "suite": "reviewed-shared-meter-ranges"
+    },
     "rls-statement-invariant-helper-work": {
       "baseline_commit": "37e5e0dbb15635a9022203dfdd25356a7ea6fb3b",
       "estimate": {

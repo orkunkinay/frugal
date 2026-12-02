@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "suites": {
+    "reviewed-shared-meter-ranges": {
+      "scenarios": ["covered", "known-crossing", "through-crossing", "closed-exact", "closed-just-above", "open-lower-floor", "finite-covered", "finite-too-wide", "finite-maximum", "explicit-credit", "stale", "partial", "reverse-range", "negative", "missing-meter", "known-meter", "bad-shape", "generated"],
+      "quality": "A reviewed range for the same shared meter must narrow conditional cost differences exactly, including open upper endpoints and exact rounding boundaries. Keep whole bills and ordinary deltas unchanged. Reject ranges on known or undeclared meters and invalid endpoints. Preserve stale, partial coverage and unsupported credit behavior.",
+      "trials": 100,
+      "minimum_narrowed": 35,
+      "minimum_new_decisions": 10,
+      "expected": {
+        "covered": {"bounds": [0, 0, "same"]},
+        "known-crossing": {"bounds": [4, 4, "higher"]},
+        "through-crossing": {"bounds": [0, 4, "undecided"]},
+        "closed-exact": {"bounds": [0, 0, "same"]},
+        "closed-just-above": {"bounds": [0, 0, "same"]},
+        "open-lower-floor": {"bounds": [2, 2, "higher"]},
+        "finite-covered": {"bounds": [0, 0, "same"]},
+        "finite-too-wide": {"bounds": null},
+        "finite-maximum": {"bounds": [4, 4, "higher"]},
+        "explicit-credit": {"bounds": null},
+        "stale": {"bounds": null},
+        "partial": {"bounds": null},
+        "reverse-range": {"error": "usage bounds must have an ordered lower and upper endpoint"},
+        "negative": {"error": "decimal must be finite and within the supported range and precision"},
+        "missing-meter": {"error": "usage bounds require a declared meter with an unavailable exact value"},
+        "known-meter": {"error": "usage bounds require a declared meter with an unavailable exact value"},
+        "bad-shape": {"error": "usage bounds must have an ordered lower and upper endpoint"}
+      }
+    }
+  }
+}
