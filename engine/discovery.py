@@ -115,6 +115,20 @@ JS_SOURCE_MARKERS = tuple(dict.fromkeys((
     "import", "from", "require", "process.env.", "for", ".map", "setInterval",
     *(marker for markers, _ in JS_PATTERNS.values() for marker in markers),
 )))
+JS_NAME = r"[A-Za-z_$][\w$]{0,63}"
+JS_IDENTIFIER = re.compile(JS_NAME)
+SUPABASE_FACTORIES = {"@supabase/supabase-js": {"createClient"}, "@supabase/ssr": {"createBrowserClient", "createServerClient"}}
+SUPABASE_IMPORT = re.compile(r"\bimport\s*\{(?P<names>[^}]{1,512})\}\s*from\s*"
+                             r"(?P<quote>['\"])(?P<package>@supabase/(?:supabase-js|ssr))(?P=quote)")
+JS_IMPORT_NAME = re.compile(fr"({JS_NAME})(?:\s+as\s+({JS_NAME}))?")
+JS_FACTORY_BINDING = re.compile(fr"(?<![\w$.])const\s+(?P<receiver>{JS_NAME})\s*=\s*(?P<factory>{JS_NAME})"
+                                r"\s*(?:<[\w.$]{1,80}>\s*)?\(")
+JS_SCOPE_TOKEN = re.compile(r"[(){}\[\]]")
+JS_MEMBER_CALL = re.compile(fr"\s*\.\s*(?P<method>{JS_NAME})\s*\(")
+JS_MEMBER_ACCESS = re.compile(r"\s*\.")
+JS_EMPTY_SELECT = re.compile(r"\.\s*select\s*\(\s*\)")
+SUPABASE_MUTATIONS = {"insert", "update", "upsert", "delete"}
+SUPABASE_MUTATION_FILTERS = {"eq", "neq", "gt", "gte", "lt", "lte", "is", "in", "match", "filter", "like", "ilike"}
 IMPORT = re.compile(r"""(?:\bfrom\s*|\bimport\s*\(?\s*|\brequire\(\s*)['"]([@A-Za-z0-9_./-]{1,160})['"]""")
 ROUTE = re.compile(r"(?:^|/)(?:app/(?:.*/)?route|pages/api/.+|workers/[^/]+|functions/.+)\.[^.]+$")
 PAGE = re.compile(r"(?:^|/)app/(?:.*/)?page\.[^.]+$")
@@ -394,6 +408,110 @@ def js_timer_network(code, source, marker):
     return after_delay < limit and code[after_delay] == ")"
 
 
+def top_level_bindings(code, bindings):
+    tokens = iter(JS_SCOPE_TOKEN.finditer(code))
+    current = next(tokens, None)
+    stack = []
+    for binding in bindings:
+        while current is not None and current.start() < binding.start():
+            symbol = current[0]
+            if symbol in JS_OPENER:
+                stack.append(JS_OPENER[symbol])
+            elif not stack or stack.pop() != symbol:
+                return
+            current = next(tokens, None)
+        if not stack:
+            yield binding
+
+
+def direct_factory_initializer(code, binding):
+    limit = min(len(code), binding.end() + 1024)
+    close = js_boundary(code, binding.end(), limit, ")")
+    if close is None or close == limit:
+        return False
+    following = JS_SPACE.match(code, close + 1, limit).end()
+    if following == len(code) or (following < limit and code[following] in ";,"):
+        return True
+    if not any(char in code[close + 1:following] for char in ("\n", "\r", "\u2028", "\u2029")):
+        return False
+    # A following statement can begin after a line break. Operators can continue the initializer.
+    word = JS_IDENTIFIER.match(code, following, limit)
+    return word is not None and word[0] not in {"in", "instanceof", "as", "satisfies"}
+
+
+def implicit_select_position(code, source, end):
+    limit = min(len(code), end + 1024)
+    table = mutated = False
+    for step in range(10):
+        call = JS_MEMBER_CALL.match(code, end, limit)
+        if call is None:
+            return None
+        close = js_boundary(code, call.end(), limit, ")")
+        if close is None or close == limit:
+            return None
+        end = close + 1
+        method = call["method"]
+        if not table:
+            if method == "from":
+                table = True
+            elif method != "schema" or step:
+                return None
+        elif method == "select":
+            if code[call.end():close].strip():
+                return None
+            # Masking also removes actual column strings. Only remove comments here.
+            args = LEX.sub(lambda match: "" if match[0].startswith(("//", "/*")) else match[0],
+                           source[call.end():close])
+            return call.start("method") if not args.strip() else None
+        elif not mutated and method in SUPABASE_MUTATIONS:
+            mutated = True
+        elif not mutated or method not in SUPABASE_MUTATION_FILTERS:
+            return None
+    return None
+
+
+def supabase_implicit_selects(code, source):
+    if r"\u" in source or JS_EMPTY_SELECT.search(code) is None:
+        return [], False
+    factories = set()
+    for declared in SUPABASE_IMPORT.finditer(source):
+        if code[declared.start()].isspace():
+            continue
+        permitted = SUPABASE_FACTORIES[declared["package"]]
+        start, end = declared.span("names")
+        for name in code[start:end].split(","):
+            imported = JS_IMPORT_NAME.fullmatch(name.strip())
+            if imported and imported[1] in permitted:
+                factories.add(imported[2] or imported[1])
+    if not factories:
+        return [], False
+    created = (binding for binding in JS_FACTORY_BINDING.finditer(code) if binding["factory"] in factories)
+    bindings = list(islice(top_level_bindings(code, created), 17))
+    positions, truncated = [], len(bindings) > 16
+    for binding in bindings[:16]:
+        if not direct_factory_initializer(code, binding):
+            continue
+        name = re.compile(r"(?<![\w$])" + re.escape(binding["receiver"]) + r"(?![\w$])")
+        refs = [ref for ref in islice(name.finditer(code), MAX_SIGNALS_PER_FILE + 2)
+                if ref.start() != binding.start("receiver")]
+        if len(refs) > MAX_SIGNALS_PER_FILE:
+            truncated = True
+            continue
+        # A use other than member access can be a new binding or an escaping alias.
+        if any(JS_MEMBER_ACCESS.match(code, ref.end()) is None for ref in refs):
+            continue
+        for ref in refs:
+            previous = ref.start() - 1
+            while previous >= 0 and code[previous].isspace():
+                previous -= 1
+            if previous >= 0 and code[previous] == ".":
+                continue
+            position = implicit_select_position(code, source, ref.end())
+            if position is not None:
+                positions.append(position)
+    return positions, truncated
+
+
 PYTHON_COMPREHENSIONS = (ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)
 PYTHON_CALL_BOUNDARIES = (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)
 
@@ -671,6 +789,10 @@ def scan(root, base=None, *, focus=False, brief=None):
                     continue
                 observations.extend((rule, bisect_right(starts, match.start())) for match in
                                     islice(pattern.finditer(code), MAX_SIGNALS_PER_FILE + 1))
+            if "@supabase/" in source and "select" in code:
+                implicit, limited = supabase_implicit_selects(code, source)
+                observations.extend(("wildcard-select", bisect_right(starts, position)) for position in implicit)
+                truncated |= limited
         if path.suffix in JS_CODE and path.stem in {"middleware", "proxy"} and name.count("/") <= 1:
             observations.append(("broad-middleware", 1))
         if build_graph and (ROUTE.search(name) or PAGE.search(name)):

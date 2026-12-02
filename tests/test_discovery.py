@@ -55,6 +55,23 @@ class DiscoveryTests(unittest.TestCase):
         self.assertTrue(data["truncated"])
         self.assertEqual(data["findings"], [])
 
+    def test_supabase_default_projection_requires_a_direct_factory_initializer(self):
+        cases = {
+            "direct": "const client = createClient('example', 'test');",
+            "semicolon-insertion": "const client = createClient('example', 'test')",
+            "fallback": "const client = createClient('example', 'test') || unrelated();",
+            "chained": "const client = createClient('example', 'test')\n .unrelated();",
+        }
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            path = root / "query.ts"
+            for name, initializer in cases.items():
+                with self.subTest(name=name):
+                    path.write_text("import { createClient } from '@supabase/supabase-js';\n" + initializer +
+                                    "\nclient.from('fixture').select();\n")
+                    flags = [row for row in scan(root)["findings"] if row["rule"] == "wildcard-select"]
+                    self.assertEqual(bool(flags), name in {"direct", "semicolon-insertion"})
+
     def test_scan_does_not_follow_symlinks_or_emit_literals(self):
         with TemporaryDirectory() as temp:
             root = Path(temp)
