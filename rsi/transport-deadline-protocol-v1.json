@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "suites": {
+    "monotonic-model-transport-deadline": {
+      "versions": {"openai": "3.61.0", "httpx2": "2.17.0"},
+      "scenarios": ["fast", "retry-sleep", "already-sent", "external-cancel", "fresh-operation", "detached",
+                    "swallowed-cancel", "past-before-callback", "shortened-before-callback", "extended", "unbounded"],
+      "unchanged": ["fast", "retry-sleep", "already-sent", "external-cancel", "fresh-operation", "detached", "extended", "unbounded"],
+      "changed": {
+        "swallowed-cancel": {"outcomes": {"primary": "timeout"}, "physical": {"primary": 1}},
+        "past-before-callback": "denied",
+        "shortened-before-callback": "denied"
+      }
+    }
+  }
+}
