@@ -102,7 +102,7 @@ def observe(folder, files):
 
 def measure(contract):
     with TemporaryDirectory() as path:
-        root = Path(path)
+        root = Path(path).resolve()
         return {name: observe(root / name, FIXTURES[name]) for name in contract["scenarios"]}
 
 
