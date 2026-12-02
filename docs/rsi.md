@@ -352,9 +352,11 @@ When several pairs touch the expected workload, Frugal reuses evaluations of the
 
 Four older decisions and four lessons moved out of active memory. Both saved files remain recoverable at `15a9402`. All 60 active decisions passed before archival and the retained 56 passed after it.
 
-## Latest checkpoint
+## Resume from the local checkpoint
 
-The active queue prioritises sharing repeated benchmark setup and checking a known false positive for a closure defined inside a loop. Both experiments remain queued. Five previously verified decisions are recoverable with `git show 3be6495:rsi/state.json`. The retained 57 decisions passed a deep audit after archival.
+Five previously verified decisions are recoverable with `git show 3be6495:rsi/state.json`. The retained 57 decisions passed a deep audit after archival. Consult the current queue in [RSI state](../rsi/state.json).
+
+New paired benchmarks can share a runner that reads an explicit baseline revision and verifies the checkout at both boundaries. A fixture with an extra input used four Git subprocesses instead of six. Reverting a tracked edit during measurement and advancing HEAD both made a report ineligible. The harness also ignored a modified baseline copy and rejected absent committed inputs. All ten controls passed. [Evidence](../rsi/evidence/shared-frozen-benchmark-runner.json) · [Runner](../benchmarks/frozen.py)
 
 ## Resume
 
@@ -455,6 +457,7 @@ python3 benchmarks/rsi_timed_cache.py --anchor 2dcb8a8
 python3 benchmarks/rsi_coalescing_replay.py --anchor b4470a8
 python3 benchmarks/rsi_coalescing_wait.py --anchor 761b4b2
 python3 benchmarks/rsi_js_unbraced.py --anchor af0b2b0
+python3 benchmarks/rsi_frozen_runner.py --anchor 2757ba3
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.

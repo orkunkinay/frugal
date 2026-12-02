@@ -45,3 +45,5 @@ Comparative agent outcomes, skill activation rates, invoice accuracy, hosted loa
 ## Improvement experiments
 
 The independent [scan and forecast runner](rsi.py) and [compact-report runner](rsi_context.py) compare a named candidate against a frozen evaluation. [The history](../docs/rsi.md) lists runnable commands, local overhead and rejected work.
+
+For new paired experiments, [the shared runner](frozen.py) takes the measurement and comparison functions. Freeze the protocol, harness and any supplemental fixtures before measuring. Use `--anchor <ref> --baseline-only` to collect baseline rows and commit them under `rsi/evidence/<suite>-baseline.json`. Candidate runs take `--anchor <ref> --baseline <ref>` and read that report from the specified Git revision. Register the runner and its two shared modules as frozen inputs in the verifier along with experiment-specific dependencies.
