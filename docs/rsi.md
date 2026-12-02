@@ -614,6 +614,8 @@ Naively deferring reads of mutable state changed the historical diagnostic value
 
 A measured release policy combined request and diagnostic fingerprints with a log-byte cap and regression rule. It passed the optional-detail fixture and blocked whole-request sampling, missing audit evidence, altered demand, and a mismatched time window. A valid exception on a 470-byte increase still failed when diagnostics differed. A deliberately incorrect 345-byte compressed counter passed even though uncompressed output was 35,317 bytes. The policy depends on the measurement boundary being correct. Ten controls took 8 ms. [Policy evidence](../rsi/evidence/measured-telemetry-quality-policy.json) · [Runnable example](../examples/telemetry-policy.json)
 
+The Cloudflare Queues tariff reproduced the published $35.60 and $239.60 operation examples. Separate controls established the shared operation allowance, the additional queue charge, and unknown totals when account queue counts are missing. The nine controls took 1 ms. Pricing uses provided operation counts and keeps compute and downstream charges separate. [Queues evidence](../rsi/evidence/cloudflare-queues-monthly-pricing.json) · [Official pricing](https://developers.cloudflare.com/queues/platform/pricing/)
+
 Structured Wrangler declarations identified all seven R2 examples and excluded ten unsupported or irrelevant cases. JSON, JSONC, TOML, named environments and separate workspace projects preserved ordinary Workers discovery and source read counts. The local suite took 11 ms. Config discoveries establish possible resources, with the deployed environment and actual usage requiring separate evidence. [Binding evidence](../rsi/evidence/wrangler-r2-declaration-discovery.json)
 
 The offline R2 Analytics importer groups reviewed action counts as Class A, Class B, free actions, or unclassified attempts. It kept a genuine zero, disclosed possible truncation and suppressed private unknown labels. In the mixed fixture it reported 23 Class A attempts and 25.5 Class B attempts from the adaptive export. All four billed operation quantities stayed unknown. Seventeen controls preserved the ordinary Workers import. The local suite took 1 ms. [Analytics import evidence](../rsi/evidence/r2-action-analytics-import.json) · [Cloudflare operations dataset](https://developers.cloudflare.com/r2/platform/metrics-analytics/#operations-dataset)
@@ -851,6 +853,7 @@ python3 benchmarks/rsi_wrangler_observability.py --anchor 7edd848 --baseline 1f9
 python3 benchmarks/rsi_outcome_telemetry.py --anchor 7a29e3b --baseline 028b3f5
 python3 benchmarks/rsi_telemetry_snapshot.py --anchor 8fac84c --baseline 7912096
 python3 benchmarks/rsi_telemetry_policy_gate.py --anchor c0dec63 --baseline 2ba0a9a
+python3 benchmarks/rsi_cloudflare_queues_pricing.py --anchor 952fe33 --baseline 7165cca
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.

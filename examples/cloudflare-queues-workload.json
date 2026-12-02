@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "scope": "one-queues-account-cycle",
+  "workload": "illustrative-cloudflare-queue-traffic",
+  "coverage": "complete",
+  "currency": "USD",
+  "accounts": {"queues": "cloudflare-queues-paid"},
+  "required_meters": {
+    "queues/standard_operations": "count",
+    "queues/queues": "count"
+  },
+  "variables": {
+    "billable_operations": {"value": 90000000, "evidence": "assumed", "source": "Cloudflare's published 30-day example"},
+    "queue_count": {"value": 1, "evidence": "assumed", "source": "One included queue for the example"}
+  },
+  "terms": [
+    {"meter": "queues/standard_operations", "unit": "count", "expression": "billable_operations", "source": "Account operation total"},
+    {"meter": "queues/queues", "unit": "count", "expression": "queue_count", "source": "Account queue count"}
+  ]
+}
