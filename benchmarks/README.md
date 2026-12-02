@@ -21,6 +21,8 @@ Add `--batch` to test groups of five on the same PostgreSQL scenario. The record
 
 Add `--settle-batch` to check concurrent settlements, identical receipt retries, a conflicting group's rollback and freeze on a recorded overrun. This also runs entirely on the throwaway PostgreSQL cluster. [Settlement result](postgres-settlement-results.json)
 
+Run `python3 benchmarks/rsi_ledger_lifecycle.py --anchor 2f5403e --baseline 6687a82` to compare complete admission and settlement work for 48 jobs. The paired test uses both SQLite and PostgreSQL, with fresh and repeated work, single requests and groups of 16. It counts actual statements inside each ledger transaction and reports local medians separately. Psycopg 3 and PostgreSQL's `psql` are needed for the PostgreSQL part. [Lifecycle result](../rsi/evidence/batched-ledger-lifecycle-overhead.json)
+
 Run with `--batch --in-flight` to exercise an in-flight cap across three workers. The recorded run admitted seven before settlement from 50 attempts against a budget that could cover ten. [In-flight result](postgres-in-flight-results.json)
 
 ## Matched coding-agent trials

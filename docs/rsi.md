@@ -370,6 +370,8 @@ Settlement now shares one receipt read per group. A batch of 32 completed or alr
 
 Grouping verified receipt writes reduced 32 statements to one in SQLite and PostgreSQL. The mixed fixture kept six different actuals and the same two-dimensional cycle total. A forced failure between the receipt changes and the cycle update rolled back all six changes after reopening either store. All 24 controls passed in 1.2 seconds locally. The number of durable rows is separate from the statement count. The earlier lookup-only trial can be reproduced at its candidate revision to see the pre-grouping write counts. [Grouped settlement write evidence](../rsi/evidence/grouped-settlement-receipt-writes.json)
 
+A full lifecycle comparison of 48 jobs in groups of 16 included five alternating runs per runtime and workload. Fresh PostgreSQL work fell from 252 to 72 ledger statements, including all 48 database clock reads, and the local median fell from 20.5 to 16.4 ms. Fresh SQLite work fell from 204 to 24 statements at nearly the same wall time, 2.9 and 2.8 ms. Replayed groups used six statements instead of 96 on either backend. Single-request statements, outputs, and all settled rows matched. The suite took 10.1 seconds including all local comparisons. Counts cover statements under the ledger lock. [Full lifecycle evidence](../rsi/evidence/batched-ledger-lifecycle-overhead.json)
+
 In-flight limits also share their reads within a locked admission group. A backlog of 32 attempts used one count instead of 32 and admitted the same two jobs. A mixed-operation fixture used three counts instead of 22. Counts reset every transaction, so a settlement released capacity for the next group. The ten SQLite controls preserved decisions, and three local PostgreSQL workers admitted exactly seven while the budget allowed ten. [SQLite evidence](../rsi/evidence/batch-in-flight-counts.json) · [PostgreSQL evidence](../benchmarks/postgres-in-flight-results.json)
 
 A subsequent 32-item group used one budget-row read and one write, down from 32 of each. Nine controls preserved decisions, receipts, cycle boundaries, settlement and rollback. Duplicate-only and expired groups still make no budget-row query. [Budget query evidence](../rsi/evidence/batch-budget-state.json)
@@ -637,6 +639,7 @@ python3 benchmarks/rsi_batch_history.py --anchor ffb65a5 --baseline d82b9e1
 python3 benchmarks/rsi_batch_receipt_lookup.py --anchor 0585f60 --baseline 66f689d
 python3 benchmarks/rsi_grouped_receipt_writes.py --anchor 82b2e45 --baseline ec78c4b
 python3 benchmarks/rsi_grouped_admission_writes.py --anchor f04db02 --baseline bece490
+python3 benchmarks/rsi_ledger_lifecycle.py --anchor 2f5403e --baseline 6687a82
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
