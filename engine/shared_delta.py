@@ -5,15 +5,20 @@ from math import ceil
 
 from .cost import billing_increment
 from .data import decimal_bound, number
-from .marginal import charge_curve
+from .marginal import charge_curve, price_bounds
 
 
-def common_unknown(key, before, after, background, local_meters):
-    if key not in background:
-        return False
-    values = [side["usage"][key]["value"] if key in meters else 0
-              for side, meters in zip((before, after), local_meters, strict=True)]
-    return values[0] is not None and values[0] == values[1]
+def local_quantities(key, before, after, local_meters):
+    return tuple(side["usage"][key]["value"] if key in meters else 0
+                 for side, meters in zip((before, after), local_meters, strict=True))
+
+
+def changed_meter_delta(rate, original, candidate):
+    start, stop = sorted(map(Fraction, (original, candidate)))
+    gross, _, _ = price_bounds(rate, start, None, stop - start, 0, 0)
+    if gross is None or original < candidate:
+        return gross
+    return -gross[1], -gross[0]
 
 
 def exact_charge(rate, quantity):
@@ -31,20 +36,33 @@ def exact_charge(rate, quantity):
 def account_delta(account, before, after, profile, background, local_meters):
     left = before["pricing"]["accounts"][account]["meters"]
     right = after["pricing"]["accounts"][account]["meters"]
-    known_delta = before_eligible = after_eligible = Fraction(0)
+    known_delta = before_eligible = after_eligible = low = high = Fraction(0)
     credit = Fraction(number(profile.get("credit", 0)))
     shared_eligible = False
     for meter in left.keys() | right.keys():
         a, b = left.get(meter), right.get(meter)
         rate = profile["meters"].get(meter)
+        eligible = bool(credit and rate is not None and rate.get("credit_eligible", False))
         if any(line is not None and line["cost"] is None for line in (a, b)):
-            if a is None or b is None or not common_unknown(
-                    f"{account}/{meter}", before, after, background, local_meters):
+            key = f"{account}/{meter}"
+            if a is None or b is None or key not in background:
                 return None
-            shared_eligible |= rate is None or bool(rate.get("credit_eligible", False))
+            original, candidate = local_quantities(key, before, after, local_meters)
+            if original is None or candidate is None:
+                return None
+            if original == candidate:
+                shared_eligible |= rate is None or eligible
+                continue
+            if (rate is None or eligible or background[key]["value"] is not None
+                    or len(rate.get("tiers", ())) > 256):
+                return None
+            bounds = changed_meter_delta(rate, original, candidate)
+            if bounds is None:
+                return None
+            low += bounds[0]
+            high += bounds[1]
             continue
         # Equal known ineligible charges cancel without needing a second quote.
-        eligible = bool(credit and rate is not None and rate.get("credit_eligible", False))
         if not eligible and a is not None and b is not None and a["value"] == b["value"]:
             continue
         if len(rate.get("tiers", ())) > 256:
@@ -60,8 +78,8 @@ def account_delta(account, before, after, profile, background, local_meters):
     # charges the correction moves monotonically from this value to zero.
     delta_without_shared_credit = known_delta + min(credit, before_eligible) - min(credit, after_eligible)
     if not shared_eligible:
-        return delta_without_shared_credit, delta_without_shared_credit
-    return min(known_delta, delta_without_shared_credit), max(known_delta, delta_without_shared_credit)
+        return low + delta_without_shared_credit, high + delta_without_shared_credit
+    return low + min(known_delta, delta_without_shared_credit), high + max(known_delta, delta_without_shared_credit)
 
 
 def conditional_bill_delta(before, after, profiles, background, local_meters):

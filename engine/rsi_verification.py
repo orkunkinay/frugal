@@ -13,6 +13,9 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "unknown-shared-meter-position": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                      "benchmarks/frozen_checked.py", "engine/git_access.py",
+                                      "benchmarks/rsi_shared_unknown_delta.py"),
     "conditional-shared-usage-delta": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                        "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "r2-class-switch-shared-usage": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -219,6 +222,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "unknown-shared-meter-position": ("rsi/unknown-meter-position-protocol-v1.json",
+                                      "benchmarks/rsi_unknown_meter_position.py"),
     "conditional-shared-usage-delta": ("rsi/shared-unknown-delta-protocol-v1.json",
                                        "benchmarks/rsi_shared_unknown_delta.py"),
     "r2-class-switch-shared-usage": ("rsi/r2-class-switch-protocol-v1.json",
@@ -891,7 +896,7 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
-        elif suite == "conditional-shared-usage-delta":
+        elif suite in {"conditional-shared-usage-delta", "unknown-shared-meter-position"}:
             def limits(value):
                 if value is None:
                     return None
@@ -899,14 +904,24 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                 return number(low, signed=True), number(high, signed=True), direction
 
             row, old = rows["generated"], reference["generated"]
-            passed = (all(limits(rows[name]["conditional"]) == limits(expected)
-                          and reference[name]["conditional"] is None
-                          and rows[name]["ordinary"] == reference[name]["ordinary"]
-                          and rows[name]["preserved"] is True
-                          for name, expected in contract["expected"].items())
-                      and row["cases"] == row["matched"] == row["baseline_unknown"] == old["baseline_unknown"]
-                      == contract["trials"] and old["matched"] == 0 and row["digest"] == old["digest"]
+            seeded = (row["cases"] == row["matched"] == contract["trials"] and old["matched"] == 0
                       and contract["minimum_determinate"] <= row["determinate"] <= row["cases"])
+            if suite == "conditional-shared-usage-delta":
+                passed = (seeded and row["baseline_unknown"] == old["baseline_unknown"] == row["cases"]
+                          and row["digest"] == old["digest"]
+                          and all(limits(rows[name]["conditional"]) == limits(expected)
+                                  and reference[name]["conditional"] is None
+                                  and rows[name]["ordinary"] == reference[name]["ordinary"]
+                                  and rows[name]["preserved"] is True
+                                  for name, expected in contract["expected"].items()))
+            else:
+                passed = (seeded and row["unknown"] == old["unknown"] == row["cases"]
+                          and row["targets"] == old["targets"]
+                          and all(limits(rows[name]["bounds"]) == limits(expected)
+                                  and reference[name]["bounds"] ==
+                                  (None if name in contract["new_bounds"] else rows[name]["bounds"])
+                                  and all(rows[name][key] == reference[name][key] for key in ("totals", "delta"))
+                                  for name, expected in contract["expected"].items()))
         elif suite == "r2-class-switch-shared-usage":
             row, old = rows["seeded"], reference["seeded"]
             passed = (all(rows[name]["combined"] == target and reference[name]["combined"] is None
