@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "suites": {
+    "bounded-serialized-lesson-context": {
+      "scenarios": ["ordinary", "skip-large", "too-small-for-two", "empty-budget", "invalid", "unicode-exact", "unicode-short", "batch", "guided", "seeded"],
+      "quality": "Apply an exact serialized lesson-list byte cap while preserving ranked priority among fit candidates. Avoid truncating content; preserve direct, guided and per-route selection without dangling mappings. Uncapped reports must stay unchanged with zero additional serialization.",
+      "trials": 100,
+      "minimum_fewer": 30,
+      "expected": {
+        "ordinary": [["a-large", "b-short"], null],
+        "skip-large": [["b-short", "c-next"], null],
+        "too-small-for-two": [["b-short"], null],
+        "empty-budget": [[], null],
+        "invalid": "lesson byte budget must be a whole number of at least 2",
+        "unicode-exact": [["unicode"], null],
+        "unicode-short": [[], null],
+        "batch": [["b-r2-compact", "c-logs"], {"objects": "b-r2-compact", "logs": "c-logs", "worker": null}],
+        "guided": [["c-logs"], null]
+      }
+    }
+  }
+}

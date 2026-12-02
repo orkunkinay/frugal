@@ -207,6 +207,24 @@
       "status": "accepted",
       "suite": "bounded-joint-credit-frontier"
     },
+    "bounded-serialized-lesson-context": {
+      "estimate": {
+        "confidence": ".97",
+        "effort_usd": 4,
+        "experiment_usd": 0,
+        "generalisability": ".99",
+        "impact_usd": 180,
+        "implementation_usd": 11,
+        "information_usd": 55,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 59,
+        "tokens": 7800
+      },
+      "hypothesis": "A ranked lesson count does not prevent large context use. Test a local serialized-byte cap that skips oversized lessons, uses lower-ranked short alternatives, and preserves the default path without extra serialization.",
+      "status": "queued",
+      "suite": "bounded-serialized-lesson-context"
+    },
     "bounded-telemetry-snapshot-buffer": {
       "baseline_commit": "791209662a4b02b853144599770da041419bb28b",
       "estimate": {
