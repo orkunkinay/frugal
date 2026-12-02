@@ -1030,6 +1030,24 @@
       "status": "accepted",
       "suite": "r2-action-analytics-import"
     },
+    "r2-list-index-demand-warmup": {
+      "estimate": {
+        "confidence": ".87",
+        "effort_usd": 3,
+        "experiment_usd": 0,
+        "generalisability": ".9",
+        "impact_usd": 81,
+        "implementation_usd": 13,
+        "information_usd": 29,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 54,
+        "tokens": 7200
+      },
+      "hypothesis": "Delay a versioned bucket listing index until the same current version receives two authorized reads. This might keep steady-read savings while avoiding eager publication under churn. Test memory eviction and short-lived warm traces separately.",
+      "status": "queued",
+      "suite": null
+    },
     "r2-versioned-list-index-economics": {
       "baseline_commit": "548a57c06bc656f81c24e1250bff899d76b73336",
       "estimate": {

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "suites": {
+    "r2-list-index-demand-warmup": {
+      "scenarios": ["read-heavy", "update-heavy", "stale-refresh", "changed-and-current", "denied",
+                    "only-one", "only-two", "scope-eviction"],
+      "page": 3,
+      "threshold": 2,
+      "capacity": {"scope-eviction": 1},
+      "price_revision": "6a19f96e09dff6fa7dbff89ee5609d0cb1a72a6c",
+      "projection": {
+        "read-heavy": {"scale": 100000, "base_gb_month": "10"},
+        "update-heavy": {"scale": 100000, "base_gb_month": "0"},
+        "stale-refresh": {"scale": 1, "base_gb_month": "0"},
+        "changed-and-current": {"scale": 1, "base_gb_month": "0"},
+        "denied": {"scale": 1, "base_gb_month": "0"},
+        "only-one": {"scale": 100000, "base_gb_month": "10"},
+        "only-two": {"scale": 100000, "base_gb_month": "10"},
+        "scope-eviction": {"scale": 1, "base_gb_month": "0"}
+      },
+      "work": {
+        "read-heavy": [6, 1, 18], "update-heavy": [4, 0, 0], "stale-refresh": [6, 0, 0],
+        "changed-and-current": [6, 0, 0], "denied": [0, 0, 0], "only-one": [3, 0, 0],
+        "only-two": [6, 1, 0], "scope-eviction": [10, 1, 0]
+      },
+      "metadata": {
+        "read-heavy": [1, 0], "update-heavy": [1, 0], "stale-refresh": [1, 0],
+        "changed-and-current": [1, 0], "denied": [0, 0], "only-one": [1, 0],
+        "only-two": [1, 0], "scope-eviction": [1, 2]
+      },
+      "price": {
+        "read-heavy": ["22.5", "0.015", "0.015"], "update-heavy": ["4.5", "9", "4.5"],
+        "stale-refresh": ["0", "0", "0"], "changed-and-current": ["0", "0", "0"],
+        "denied": ["0", "0", "0"], "only-one": ["0", "0.015", "0"],
+        "only-two": ["0", "0.015", "0.015"], "scope-eviction": ["0", "0", "0"]
+      },
+      "quality": "Keep matched source writes and exact authorized results. Bound version warmup metadata, publish only after two authorized reads of the same current version, and record both avoided update work and cold-start cost. Compare direct, eager and delayed plans under a pinned R2 price revision."
+    }
+  }
+}
