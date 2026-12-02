@@ -1,0 +1,66 @@
+{
+  "candidate_base": "c7cd86b14c0cff69e28423cb507d22499e06f027",
+  "candidate_dirty": false,
+  "elapsed_ms": 12,
+  "passed": null,
+  "protocol_anchor": "c7cd86b14c0cff69e28423cb507d22499e06f027",
+  "protocol_digest": "ad12ce61e3df143e54d838bf9f2bf9487f2a28eca381cc711be8b3494875f6e7",
+  "rows": {
+    "boundary": {
+      "resident_cost": null,
+      "result": null
+    },
+    "burst": {
+      "resident_cost": "0",
+      "result": null
+    },
+    "duplicate": {
+      "resident_cost": null,
+      "result": null
+    },
+    "fractional-bytes": {
+      "resident_cost": null,
+      "result": null
+    },
+    "infrequent": {
+      "resident_cost": null,
+      "result": null
+    },
+    "missing-opening": {
+      "resident_cost": null,
+      "result": null
+    },
+    "outside": {
+      "resident_cost": null,
+      "result": null
+    },
+    "sampled": {
+      "resident_cost": null,
+      "result": null
+    },
+    "seeded": {
+      "cases": 90,
+      "digest": "db4be6467c60d170c211b5126dfdb0aa7089a4a29a8210e95f82a2e81f3d9685",
+      "matched": 0
+    },
+    "steady": {
+      "resident_cost": "0.06",
+      "result": null
+    },
+    "straddle": {
+      "resident_cost": "0",
+      "result": null
+    },
+    "too-many": {
+      "resident_cost": null,
+      "result": null
+    },
+    "zero": {
+      "resident_cost": null,
+      "result": null
+    }
+  },
+  "suite": "r2-storage-daily-peak-accounting",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
