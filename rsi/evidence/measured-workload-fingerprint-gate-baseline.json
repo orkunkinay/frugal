@@ -1,0 +1,225 @@
+{
+  "candidate_base": "bc20a0a066f1e247bfe28b6be381bab160be1eb4",
+  "candidate_dirty": false,
+  "elapsed_ms": 1,
+  "passed": null,
+  "protocol_anchor": "bc20a0a066f1e247bfe28b6be381bab160be1eb4",
+  "protocol_digest": "d27bc2c1badb36be602bc7f7e8336640775d0719295dec3bba33826ba7cb12f6",
+  "rows": {
+    "approved-increase": {
+      "digest_kept": false,
+      "error": null,
+      "match": null,
+      "pass_": true,
+      "report_private": true,
+      "report_sha256": "df08ebeb18b31c793b9a463a6e60e6d7c59d4e80c770ec158c776e5510776c94",
+      "statuses": [
+        "pass",
+        "exception"
+      ]
+    },
+    "cap-breach": {
+      "digest_kept": false,
+      "error": null,
+      "match": null,
+      "pass_": false,
+      "report_private": true,
+      "report_sha256": "3a220dabbb5a100bd19e92236c5b475bd8ffa248e3f0dd5b3495b9f54accba96",
+      "statuses": [
+        "violation",
+        "violation"
+      ]
+    },
+    "changed-parameter": {
+      "digest_kept": false,
+      "error": null,
+      "match": null,
+      "pass_": true,
+      "report_private": true,
+      "report_sha256": "bf66e72f518cad5ae95df37e6a4e6099fa485d4a969a2cc9dc7e4933f88deaf4",
+      "statuses": [
+        "pass",
+        "pass"
+      ]
+    },
+    "changed-partition": {
+      "digest_kept": false,
+      "error": null,
+      "match": null,
+      "pass_": false,
+      "report_private": true,
+      "report_sha256": "05324f208e0244b04e64bdb1bb7b5eb15341711beaa766347f96c94601e09fb1",
+      "statuses": [
+        "pass",
+        "unmatched-workload-partition"
+      ]
+    },
+    "different-unapproved": {
+      "digest_kept": false,
+      "error": null,
+      "match": null,
+      "pass_": true,
+      "report_private": true,
+      "report_sha256": "df08ebeb18b31c793b9a463a6e60e6d7c59d4e80c770ec158c776e5510776c94",
+      "statuses": [
+        "pass",
+        "exception"
+      ]
+    },
+    "disabled": {
+      "digest_kept": false,
+      "error": null,
+      "match": null,
+      "pass_": true,
+      "report_private": true,
+      "report_sha256": "bf66e72f518cad5ae95df37e6a4e6099fa485d4a969a2cc9dc7e4933f88deaf4",
+      "statuses": [
+        "pass",
+        "pass"
+      ]
+    },
+    "identical": {
+      "digest_kept": false,
+      "error": null,
+      "match": null,
+      "pass_": true,
+      "report_private": true,
+      "report_sha256": "bf66e72f518cad5ae95df37e6a4e6099fa485d4a969a2cc9dc7e4933f88deaf4",
+      "statuses": [
+        "pass",
+        "pass"
+      ]
+    },
+    "increase": {
+      "digest_kept": false,
+      "error": null,
+      "match": null,
+      "pass_": false,
+      "report_private": true,
+      "report_sha256": "6c0cdc05a28e78de21c72be0a42b38749dd8ef8dc672a83751798bf17473a663",
+      "statuses": [
+        "pass",
+        "violation"
+      ]
+    },
+    "missing": {
+      "digest_kept": false,
+      "error": null,
+      "match": null,
+      "pass_": true,
+      "report_private": true,
+      "report_sha256": "bf66e72f518cad5ae95df37e6a4e6099fa485d4a969a2cc9dc7e4933f88deaf4",
+      "statuses": [
+        "pass",
+        "pass"
+      ]
+    },
+    "no-baseline": {
+      "digest_kept": false,
+      "error": null,
+      "match": null,
+      "pass_": false,
+      "report_private": true,
+      "report_sha256": "c0feeae186967cf2f330a752063cea914fc4e5183317759b86a5e37f81413bda",
+      "statuses": [
+        "pass",
+        "unknown-workload"
+      ]
+    },
+    "no-regression": {
+      "error": "matching evidence requires a regression constraint"
+    },
+    "no-workload": {
+      "error": "regression checks require a comparable workload id"
+    },
+    "null-unapproved": {
+      "digest_kept": false,
+      "error": null,
+      "match": null,
+      "pass_": true,
+      "report_private": true,
+      "report_sha256": "df08ebeb18b31c793b9a463a6e60e6d7c59d4e80c770ec158c776e5510776c94",
+      "statuses": [
+        "pass",
+        "exception"
+      ]
+    },
+    "numeric": {
+      "digest_kept": false,
+      "error": null,
+      "match": null,
+      "pass_": true,
+      "report_private": true,
+      "report_sha256": "bf66e72f518cad5ae95df37e6a4e6099fa485d4a969a2cc9dc7e4933f88deaf4",
+      "statuses": [
+        "pass",
+        "pass"
+      ]
+    },
+    "option-type": {
+      "digest_kept": false,
+      "error": null,
+      "match": null,
+      "pass_": true,
+      "report_private": true,
+      "report_sha256": "bf66e72f518cad5ae95df37e6a4e6099fa485d4a969a2cc9dc7e4933f88deaf4",
+      "statuses": [
+        "pass",
+        "pass"
+      ]
+    },
+    "ordinary": {
+      "digest_kept": false,
+      "error": null,
+      "match": null,
+      "pass_": true,
+      "report_private": true,
+      "report_sha256": "bf66e72f518cad5ae95df37e6a4e6099fa485d4a969a2cc9dc7e4933f88deaf4",
+      "statuses": [
+        "pass",
+        "pass"
+      ]
+    },
+    "projected": {
+      "error": "partition matching requires measured regression checks"
+    },
+    "raw-malformed": {
+      "digest_kept": true,
+      "error": null,
+      "match": null,
+      "pass_": true,
+      "report_private": true,
+      "report_sha256": "bf66e72f518cad5ae95df37e6a4e6099fa485d4a969a2cc9dc7e4933f88deaf4",
+      "statuses": [
+        "pass",
+        "pass"
+      ]
+    },
+    "reordered": {
+      "digest_kept": false,
+      "error": null,
+      "match": null,
+      "pass_": true,
+      "report_private": true,
+      "report_sha256": "bf66e72f518cad5ae95df37e6a4e6099fa485d4a969a2cc9dc7e4933f88deaf4",
+      "statuses": [
+        "pass",
+        "pass"
+      ]
+    },
+    "uppercase": {
+      "digest_kept": false,
+      "error": null,
+      "match": null,
+      "pass_": true,
+      "report_private": true,
+      "report_sha256": "bf66e72f518cad5ae95df37e6a4e6099fa485d4a969a2cc9dc7e4933f88deaf4",
+      "statuses": [
+        "pass",
+        "pass"
+      ]
+    }
+  },
+  "suite": "measured-workload-fingerprint-gate",
+  "version": 1
+}
