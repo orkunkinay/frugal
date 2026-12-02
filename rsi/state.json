@@ -115,6 +115,24 @@
       "status": "accepted",
       "suite": "batch-budget-settlement"
     },
+    "batched-admission-history-lookup": {
+      "estimate": {
+        "confidence": ".86",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".89",
+        "impact_usd": 72,
+        "implementation_usd": 12,
+        "information_usd": 21,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 39,
+        "tokens": 4700
+      },
+      "hypothesis": "One bounded idempotency lookup per locked admission batch can reduce ledger round trips. Preserve duplicate semantics, rollover, deferred retries, same-group insert visibility, cross-operation conflicts and atomic rollback in SQLite and the existing PostgreSQL adapter.",
+      "status": "queued",
+      "suite": null
+    },
     "batched-admission-reservations": {
       "baseline_commit": "cd63006845f45754017f72850b99f0006b3c6eba",
       "estimate": {
@@ -345,6 +363,7 @@
       "suite": "regime-confirmation"
     },
     "decision-first-usage-collection": {
+      "baseline_commit": "38b92d921c3515aac946f8be30cfec4f4e3e3e3a",
       "estimate": {
         "confidence": ".88",
         "effort_usd": 1,
@@ -358,9 +377,13 @@
         "seconds": 33,
         "tokens": 4020
       },
+      "evidence": "rsi/evidence/decision-first-usage-collection.json",
+      "evidence_sha256": "9f46269650f04b64c479df00c7f3764b06efa940c079a5412262dbf6dd79b8b7",
+      "experiment_elapsed_ms": "37",
       "hypothesis": "Checking policy against saved bounds before planning new usage reports avoids unnecessary data gathering while preserving release decisions. Compare whole-export, least-effort exact-first, and decision-first sequences under equal quality requirements.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "1c39e7ce81c6999f7534b9df74f07920a5534b59",
+      "status": "rejected",
+      "suite": "decision-first-usage-collection"
     },
     "disjoint-window-solver-bypass": {
       "baseline_commit": "fe22f6a4f72ad6a75c4622e1e918341272398a76",

@@ -168,6 +168,18 @@
         "concurrency"
       ]
     },
+    "decision-first-collection-threshold": {
+      "conditions": "Check existing bounds directly when the decision allows it or when collection has material cost. The sequential workflow did not show the required broad benefit on this holdout. Intermediate bounds, missing fingerprints and invoice costs have independent evidence needs.",
+      "evidence": "rsi/evidence/decision-first-usage-collection.json",
+      "lesson": "Bound-first checks agreed with all 100 exact decisions and saved 12 follow-up cases, below the frozen 20-case threshold for broad use. Simulated effort fell from 339 to 283 versus least-effort exact-first collection.",
+      "status": "rejected",
+      "tags": [
+        "measurement",
+        "policy",
+        "billing",
+        "overhead"
+      ]
+    },
     "disjoint-additive-fast-path": {
       "conditions": "Use the simple sum and coverage logic for disjoint windows. Keep the constraint solver when any eligible window overlaps another. Preserve missing uppers and the report's decimal formatting.",
       "evidence": "rsi/evidence/disjoint-window-solver-bypass.json",

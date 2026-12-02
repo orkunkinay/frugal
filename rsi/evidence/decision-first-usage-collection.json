@@ -1,0 +1,305 @@
+{
+  "baseline_commit": "38b92d921c3515aac946f8be30cfec4f4e3e3e3a",
+  "candidate_base": "4964258d5ec020fac3c6874087cdb287f2c2d99f",
+  "candidate_dirty": false,
+  "elapsed_ms": 37,
+  "passed": false,
+  "protocol_anchor": "1c39e7ce81c6999f7534b9df74f07920a5534b59",
+  "protocol_digest": "e4c40c78287555f185af871bc4e41bfd15f47706c859c309e81e41a8997c5b43",
+  "rows": {
+    "ambiguous-pass": {
+      "blocked": false,
+      "closed": true,
+      "formula_valid": true,
+      "outcome": [
+        true,
+        "pass",
+        "matched"
+      ],
+      "reads": [
+        1,
+        1,
+        1
+      ],
+      "truth": [
+        true,
+        "pass",
+        "matched"
+      ]
+    },
+    "ambiguous-violation": {
+      "blocked": false,
+      "closed": true,
+      "formula_valid": true,
+      "outcome": [
+        false,
+        "violation",
+        "matched"
+      ],
+      "reads": [
+        1,
+        1,
+        1
+      ],
+      "truth": [
+        false,
+        "violation",
+        "matched"
+      ]
+    },
+    "different-output": {
+      "blocked": true,
+      "closed": true,
+      "formula_valid": true,
+      "outcome": [
+        false,
+        "unknown",
+        "different"
+      ],
+      "reads": [
+        0,
+        0,
+        0
+      ],
+      "truth": [
+        false,
+        "pass",
+        "different"
+      ]
+    },
+    "exact-policy": {
+      "blocked": false,
+      "closed": true,
+      "formula_valid": true,
+      "outcome": [
+        true,
+        "pass",
+        "matched"
+      ],
+      "reads": [
+        1,
+        1,
+        1
+      ],
+      "truth": [
+        true,
+        "pass",
+        "matched"
+      ]
+    },
+    "existing-exact": {
+      "blocked": false,
+      "closed": true,
+      "formula_valid": true,
+      "outcome": [
+        true,
+        "pass",
+        "matched"
+      ],
+      "reads": [
+        0,
+        0,
+        0
+      ],
+      "truth": [
+        true,
+        "pass",
+        "matched"
+      ]
+    },
+    "max-provable-pass": {
+      "blocked": false,
+      "closed": true,
+      "formula_valid": true,
+      "outcome": [
+        true,
+        "pass",
+        "matched"
+      ],
+      "reads": [
+        1,
+        1,
+        0
+      ],
+      "truth": [
+        true,
+        "pass",
+        "matched"
+      ]
+    },
+    "max-provable-violation": {
+      "blocked": false,
+      "closed": true,
+      "formula_valid": true,
+      "outcome": [
+        false,
+        "violation",
+        "matched"
+      ],
+      "reads": [
+        1,
+        1,
+        0
+      ],
+      "truth": [
+        false,
+        "violation",
+        "matched"
+      ]
+    },
+    "min-provable-pass": {
+      "blocked": false,
+      "closed": true,
+      "formula_valid": true,
+      "outcome": [
+        true,
+        "pass",
+        "matched"
+      ],
+      "reads": [
+        1,
+        1,
+        0
+      ],
+      "truth": [
+        true,
+        "pass",
+        "matched"
+      ]
+    },
+    "min-provable-violation": {
+      "blocked": false,
+      "closed": true,
+      "formula_valid": true,
+      "outcome": [
+        false,
+        "violation",
+        "matched"
+      ],
+      "reads": [
+        1,
+        1,
+        0
+      ],
+      "truth": [
+        false,
+        "violation",
+        "matched"
+      ]
+    },
+    "missing-output": {
+      "blocked": true,
+      "closed": true,
+      "formula_valid": true,
+      "outcome": [
+        false,
+        "unknown",
+        "unknown"
+      ],
+      "reads": [
+        0,
+        0,
+        0
+      ],
+      "truth": [
+        false,
+        "pass",
+        "unknown"
+      ]
+    },
+    "missing-upper": {
+      "blocked": false,
+      "closed": true,
+      "formula_valid": true,
+      "outcome": [
+        false,
+        "violation",
+        "matched"
+      ],
+      "reads": [
+        1,
+        1,
+        1
+      ],
+      "truth": [
+        false,
+        "violation",
+        "matched"
+      ]
+    },
+    "money-blocks": {
+      "blocked": true,
+      "closed": true,
+      "formula_valid": true,
+      "outcome": [
+        false,
+        "unknown",
+        "matched"
+      ],
+      "reads": [
+        0,
+        0,
+        0
+      ],
+      "truth": [
+        false,
+        "pass",
+        "matched"
+      ]
+    },
+    "needs-source": {
+      "blocked": false,
+      "closed": false,
+      "formula_valid": true,
+      "outcome": [
+        false,
+        "unknown",
+        "matched"
+      ],
+      "reads": [
+        0,
+        0,
+        0
+      ],
+      "truth": [
+        true,
+        "pass",
+        "matched"
+      ]
+    },
+    "seeded": {
+      "avoided": 12,
+      "cases": 100,
+      "decision_effort": "283",
+      "decision_reads": 51,
+      "exact_effort": "339",
+      "exact_reads": 63,
+      "intact": 100,
+      "matches": 100,
+      "whole_effort": "531",
+      "whole_reads": 59
+    },
+    "two-small-reports": {
+      "blocked": false,
+      "closed": true,
+      "formula_valid": true,
+      "outcome": [
+        true,
+        "pass",
+        "matched"
+      ],
+      "reads": [
+        1,
+        2,
+        2
+      ],
+      "truth": [
+        true,
+        "pass",
+        "matched"
+      ]
+    }
+  },
+  "suite": "decision-first-usage-collection",
+  "version": 1
+}
