@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "suites": {
+    "partial-token-quota-bounds": {
+      "scenarios": ["shared-remainder", "exhausted-read", "empty-input", "exhausted-lower-writes", "known-write-split",
+                    "write-split-only", "state-unknown", "all-complete", "lower-exceeds-total", "seeded"],
+      "trials": 100,
+      "targets": {
+        "shared-remainder": [[null, 60], [40, null], [null, 60]],
+        "exhausted-read": [[0, null], [100, null], [0, null]],
+        "empty-input": [[0, null], [0, null], [0, null], [0, null]],
+        "exhausted-lower-writes": [[0, null], [3, null], [7, null], [0, null]],
+        "known-write-split": [[0, null], [0, null], [null, 10], [null, 10]],
+        "write-split-only": [[3, null], [null, null], [null, 10], [null, 10]],
+        "state-unknown": [[null, null], [0, null], [null, null], [null, null]],
+        "all-complete": [[4, null], [2, null], [2, null], [2, null]]
+      },
+      "zeros": {
+        "exhausted-read": ["cache_write_tokens", "uncached_input_tokens"],
+        "empty-input": ["cache_read_tokens", "cache_write_long_tokens", "cache_write_short_tokens", "uncached_input_tokens"],
+        "exhausted-lower-writes": ["cache_write_long_tokens", "uncached_input_tokens"],
+        "known-write-split": ["cache_read_tokens", "uncached_input_tokens"]
+      },
+      "writes": {"exhausted-read": 0, "empty-input": 0, "exhausted-lower-writes": 7,
+                 "known-write-split": 10, "write-split-only": 10, "all-complete": 4},
+      "errors": {"lower-exceeds-total": "cache input exceeds the reported input total"},
+      "decisions": {"shared-remainder": [[true, "pass"], [false, "unknown"]]},
+      "quality": "Opt in to exact zero inference and tight individual bounds only when disjoint nonnegative classes and reported totals support them. Preserve ordinary output, missing counts and an independently known write aggregate. Match every finite small case against exhaustive assignments and demonstrate the existing absolute usage gate without creating billed estimates."
+    }
+  }
+}
