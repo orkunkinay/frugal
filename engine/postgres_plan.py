@@ -9,19 +9,20 @@ SCAN_TYPES = frozenset({"Seq Scan", "Sample Scan", "Index Scan", "Index Only Sca
 BUFFERS = {"shared_hits": "Shared Hit Blocks", "shared_reads": "Shared Read Blocks",
            "local_hits": "Local Hit Blocks", "local_reads": "Local Read Blocks",
            "temp_reads": "Temp Read Blocks", "temp_writes": "Temp Written Blocks"}
+WAL = {"wal_records": "WAL Records", "wal_bytes": "WAL Bytes", "wal_full_page_images": "WAL FPI"}
 MAX_NODES = 512
 MAX_DEPTH = 32
 
 
-def counter(value, *, whole=False):
+def counter(value, *, count_of=None):
     if value is None:
         return None
     try:
         amount = number(value)
     except ValueError:
         raise ValueError("invalid plan counter") from None
-    if whole and amount != amount.to_integral_value():
-        raise ValueError("plan loops and blocks require nonnegative whole counts")
+    if count_of and amount != amount.to_integral_value():
+        raise ValueError(f"plan {count_of} require nonnegative whole counts")
     return amount
 
 
@@ -80,6 +81,8 @@ def postgres_plan_measurement(document):
         "execution_ms": ("ms", summary["execution_ms"]),
         "shared_block_reads": ("count", buffers.get("shared_reads")),
     }
+    for name, value in summary.get("execution_wal", {}).items():
+        values[name] = ("bytes" if name == "wal_bytes" else "count", value)
     usage = {f"postgres/{name}": dict(unit=unit, value=None if value is None else number(value))
              for name, (unit, value) in values.items()}
     workload = identifier(document["workload"]) if document.get("workload") is not None else None
@@ -104,7 +107,7 @@ def summarize_statement(root, statement, scope, source):
         if kind not in SCAN_TYPES:
             unmodeled_nodes += kind.endswith(" Scan") and kind != "Bitmap Index Scan"
             continue
-        loops = counter(node.get("Actual Loops"), whole=True)
+        loops = counter(node.get("Actual Loops"), count_of="loops and blocks")
         visits = observed_scan_rows(node, loops)
         if visits is not None:
             known_visits = (known_visits or ZERO) + visits
@@ -114,17 +117,21 @@ def summarize_statement(root, statement, scope, source):
         prior = grouped["row_visits_proxy"]
         grouped["row_visits_proxy"] = None if prior is None or visits is None else prior + visits
 
-    root_loops = counter(root.get("Actual Loops"), whole=True)
+    root_loops = counter(root.get("Actual Loops"), count_of="loops and blocks")
     root_rows = counter(root.get("Actual Rows"))
     output_rows = None if root_loops is None or root_rows is None else root_rows * root_loops
     estimated_output = counter(root.get("Plan Rows"))
     buffers = None
     if executed and any(key in root for key in BUFFERS.values()):
         # Root buffers already include their children, so summing nodes double-counts them.
-        buffers = {name: counter(root.get(key), whole=True) for name, key in BUFFERS.items()}
+        buffers = {name: counter(root.get(key), count_of="loops and blocks") for name, key in BUFFERS.items()}
     complete = not unmodeled_nodes and all(row["row_visits_proxy"] is not None for row in scans.values())
-    return dict(version=1, kind="observability", scope=scope, source=source,
-                mode="executed" if executed else "planned", nodes=count, scans=scans,
-                row_visits_proxy=known_visits if complete else None, known_row_visits_proxy=known_visits,
-                unmodeled_scan_nodes=unmodeled_nodes, output_rows_proxy=output_rows, planned_output_rows=estimated_output,
-                execution_ms=counter(statement.get("Execution Time")), execution_buffers=buffers)
+    summary = dict(version=1, kind="observability", scope=scope, source=source,
+                   mode="executed" if executed else "planned", nodes=count, scans=scans,
+                   row_visits_proxy=known_visits if complete else None, known_row_visits_proxy=known_visits,
+                   unmodeled_scan_nodes=unmodeled_nodes, output_rows_proxy=output_rows, planned_output_rows=estimated_output,
+                   execution_ms=counter(statement.get("Execution Time")), execution_buffers=buffers)
+    if executed and any(key in root for key in WAL.values()):
+        # Node instrumentation includes its children. Planning and later work are separate.
+        summary["execution_wal"] = {name: counter(root.get(key), count_of="WAL counters") for name, key in WAL.items()}
+    return summary

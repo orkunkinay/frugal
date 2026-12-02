@@ -13,6 +13,9 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "postgres-plan-write-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                    "benchmarks/rsi_postgres_index_write_cost.py",
+                                    "benchmarks/rsi_supabase_exact_count.py", "benchmarks/rsi_supabase_default_select.py"),
     "postgres-read-only-index-benefit": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                          "benchmarks/rsi_supabase_exact_count.py", "benchmarks/rsi_supabase_default_select.py"),
     "postgres-plan-policy-proxies": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -73,6 +76,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "postgres-plan-write-evidence": ("rsi/postgres-plan-wal-protocol-v1.json", "benchmarks/rsi_postgres_plan_wal.py"),
     "postgres-read-only-index-benefit": ("rsi/postgres-index-write-cost-protocol-v1.json",
                                          "benchmarks/rsi_postgres_index_write_cost.py"),
     "postgres-plan-policy-proxies": ("rsi/postgres-plan-policy-protocol-v1.json", "benchmarks/rsi_postgres_plan_policy.py"),
@@ -781,6 +785,24 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                         passed &= number(trial[field]) <= number(original[field])
                     if key == "selective-read":
                         passed &= number(trial["visits"]) * contract["required_scan_reduction"] <= number(original["visits"])
+        elif suite == "postgres-plan-write-evidence":
+            names = ("wal_records", "wal_bytes", "wal_full_page_images")
+            before, after = (rows[key]["raw"] for key in contract["database"])
+            passed = all(number(new) > number(old) > 0 for old, new in zip(before[:2], after[:2], strict=True))
+            for key, row in rows.items():
+                prior = reference[key]
+                passed &= (row["unchanged"] is True and row["private"] is True and prior["fields"] is None
+                           and not prior["usage"] and row["error"] == contract["errors"].get(key))
+                if key in contract["errors"]:
+                    continue
+                raw = row["raw"] if key in contract["database"] else contract["values"].get(key)
+                fields = None if raw is None else dict(zip(names, raw, strict=True))
+                usage = None if key == "planned" else {
+                    name: dict(unit="bytes" if name == "wal_bytes" else "count", value=value)
+                    for name, value in (fields or {}).items()}
+                passed &= (row["legacy"] == prior["legacy"] and row["mode"] == prior["mode"]
+                           and row["export_error"] == prior["export_error"] and row["gate"] == contract["gates"].get(key)
+                           and row["fields"] == fields and row["usage"] == usage)
         elif suite == "cache-retention-cost-inversion":
             matched = [rows[key] for key in contract["comparable_with_savings"]]
             passed = (rows == reference and all(row["correct"] is True for row in rows.values())
