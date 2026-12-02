@@ -252,6 +252,8 @@ Sharing a twelve-request burst reduced modeled origin starts from twelve to one.
 
 A fixed 20 ms wait brought the slow example's largest additional delay down from 185 ms to 20 ms, at the cost of both saved starts. A separate bounded burst kept eleven savings and needed no fallback. An origin call that finished after the shared response was still counted. Eleven frozen controls and 120 seeded cases checked the result against an independent scheduler. The bounded replay at 20,000 requests took 93 ms in one local run. [Wait budget evidence](../rsi/evidence/coalescing-wait-budget.json)
 
+Given a modeled extra-latency limit, Frugal now selects the shortest wait that achieves the minimum origin starts. It chose no sharing for the slow example at 20 ms and a 10 ms wait for the fixture whose work savings plateaued at 10–12 ms. Sixty seeded cases matched an exhaustive search. In a separate local trace at 20,000 requests, median runtime was 26.5 ms with selection and 14.6 ms without it. Both measurements use fixed replay durations. [Selection evidence](../rsi/evidence/coalescing-latency-constrained-selection.json)
+
 ## Target the changed entries and verify freshness
 
 A 90-request local replay at a 30-object cache size needed 32 origin reads and 1,235 bytes after targeted invalidation, compared with 90 reads and 3,483 bytes after full clears. Every response stayed fresh in both cases. The full-catalogue and all-cold workloads saved zero reads. Invalidating the wrong items produced the same origin totals as the correct targets and served three stale responses. Check returned content as well as resource use. [Evidence](../rsi/evidence/cache-invalidation.json)
@@ -464,6 +466,7 @@ python3 benchmarks/rsi_js_unbraced.py --anchor af0b2b0
 python3 benchmarks/rsi_frozen_runner.py --anchor 2757ba3
 python3 benchmarks/rsi_js_unused_closure.py --anchor 042ca16 --baseline 6f21294
 python3 benchmarks/rsi_paired_baseline.py --anchor 6920910 --baseline 60a8781
+python3 benchmarks/rsi_coalescing_selection.py --anchor 1ab1599 --baseline 7dbc88c
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
