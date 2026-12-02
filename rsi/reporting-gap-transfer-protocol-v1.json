@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "suites": {
+    "reporting-gap-high-band-transfer": {
+      "scenarios": ["stable-crossing", "slowdown", "unannounced-promotion", "variable", "unknown-price",
+                    "steady-holdouts", "growth-holdouts", "slowdown-holdouts", "burst-holdouts"],
+      "controls": {
+        "stable-crossing": ["9", "5", "9", "9"],
+        "slowdown": ["67/5", "13", "21", "25"],
+        "unannounced-promotion": ["17", "5", "9", "9"],
+        "variable": ["99/5", "11", "17", "21"],
+        "unknown-price": ["9", null, null, null]
+      },
+      "holdouts_per_regime": 15,
+      "quality": "Predict budget risk before releasing withheld request counts, independently price the eventual usage, and report missed crossings separately from unnecessary alerts. Include steady, sudden growth, slowdown and burst holdouts. Accept the historical high band as a safe decision rule only if it never misses a known crossing, catches at least one the reported usage misses, and handles stale rates as unknown. These are synthetic tariffs and traffic."
+    }
+  }
+}
