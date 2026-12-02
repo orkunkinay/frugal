@@ -132,6 +132,17 @@
         "r2"
       ]
     },
+    "cap-context-by-serialized-lesson-size": {
+      "conditions": "The cap applies to the standalone JSON lessons list without the trailing newline, separate from reports, route labels or agent token costs. Use explicit topics and a suitable count cap to prioritize relevant evidence.",
+      "evidence": "rsi/evidence/bounded-serialized-lesson-context.json",
+      "lesson": "Only eight uncapped ranked results fit 100 supplied byte budgets. All 100 opt-in selections matched an independent exact encoding, and 92 sent fewer bytes. The uncapped path performed no additional serialization.",
+      "status": "validated",
+      "tags": [
+        "rsi",
+        "overhead",
+        "analysis"
+      ]
+    },
     "check-deadline-at-transport": {
       "conditions": "Read the current monotonic deadline at the same boundary that reserves physical attempts. Work sent earlier can still finish or be billed. The prototype covers a specific in-process SDK and local event loop.",
       "evidence": "rsi/evidence/monotonic-model-transport-deadline.json",

@@ -1,0 +1,107 @@
+{
+  "baseline_commit": "688767603210fc3a90b3670b1afad7cbfa8829c2",
+  "candidate_base": "ec23a507cd57148a3f1a0fef7459c7a3251cf011",
+  "candidate_dirty": false,
+  "elapsed_ms": 8,
+  "passed": true,
+  "protocol_anchor": "b6b64d6f5e522f447532a968a4d151b06eb5cdf2",
+  "protocol_digest": "294dca915efa3a75345075caeecc9311cd4f68289e2e52704ae075f88e8b714a",
+  "rows": {
+    "batch": {
+      "budget": 276,
+      "bytes": 276,
+      "digest": "855d8c7c5969e88437b3cb15dac7149c97ec7c34e87cede48acaf7038096e880",
+      "ids": [
+        "b-r2-compact",
+        "c-logs"
+      ],
+      "routes": {
+        "logs": "c-logs",
+        "objects": "b-r2-compact",
+        "worker": null
+      },
+      "serializations": 6
+    },
+    "empty-budget": {
+      "budget": 2,
+      "bytes": 2,
+      "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "ids": [],
+      "routes": null,
+      "serializations": 0
+    },
+    "guided": {
+      "budget": 145,
+      "bytes": 145,
+      "digest": "263ddeddaed1401d75e1a4d3ed8abc17ebfce954bd89d48cf3c2467c34dd9a1f",
+      "ids": [
+        "c-logs"
+      ],
+      "routes": null,
+      "serializations": 1
+    },
+    "invalid": {
+      "error": "lesson byte budget must be a whole number of at least 2"
+    },
+    "ordinary": {
+      "budget": null,
+      "bytes": 2487,
+      "digest": "4004e2df02da5734ba53f9c6cd5be923ccc665477ce40ed3b60a221e3ac4470a",
+      "ids": [
+        "a-large",
+        "b-short"
+      ],
+      "routes": null,
+      "serializations": 0
+    },
+    "seeded": {
+      "bounded": 100,
+      "cases": 100,
+      "exact": 100,
+      "fewer": 92,
+      "targets": "ba4b52c6dd7940f6b335a15a706aa028a493ae79a7adf845b79e12910d33550c"
+    },
+    "skip-large": {
+      "budget": 250,
+      "bytes": 250,
+      "digest": "94575882a7c36eb75d3bb418302eba1d77a15a15a83660adb61a7b11e281a65a",
+      "ids": [
+        "b-short",
+        "c-next"
+      ],
+      "routes": null,
+      "serializations": 3
+    },
+    "too-small-for-two": {
+      "budget": 249,
+      "bytes": 127,
+      "digest": "3c5326581840ed36a749f461505be7d9533f201d2e8cec8200cc750532eb1761",
+      "ids": [
+        "b-short"
+      ],
+      "routes": null,
+      "serializations": 3
+    },
+    "unicode-exact": {
+      "budget": 171,
+      "bytes": 171,
+      "digest": "b89fbca1154db9dd4af911fbc6724feded53545883c16c53498ecde71eaad04e",
+      "ids": [
+        "unicode"
+      ],
+      "routes": null,
+      "serializations": 1
+    },
+    "unicode-short": {
+      "budget": 170,
+      "bytes": 2,
+      "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "ids": [],
+      "routes": null,
+      "serializations": 1
+    }
+  },
+  "suite": "bounded-serialized-lesson-context",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
