@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "supabase-head-projection-parity": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                       "benchmarks/rsi_supabase_default_select.py"),
     "supabase-implicit-column-projection": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "reuse-identical-forecast-quotes": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "conditional-reporting-gap-headroom": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -61,6 +63,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "supabase-head-projection-parity": ("rsi/supabase-head-projection-protocol-v1.json",
+                                       "benchmarks/rsi_supabase_head_projection.py"),
     "supabase-implicit-column-projection": ("rsi/supabase-default-select-protocol-v1.json",
                                            "benchmarks/rsi_supabase_default_select.py"),
     "reuse-identical-forecast-quotes": ("rsi/reuse-forecast-quotes-protocol-v1.json",
@@ -702,6 +706,12 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                 for key, row in rows.items())
                 and number(rows["direct"]["payload"][0]) > 100 * number(rows["direct"]["payload"][1])
                 and sum(bool(row["lines"]) and not reference[key]["lines"] for key, row in rows.items()) >= 7)
+        elif suite == "supabase-head-projection-parity":
+            head, get, mutation = rows["head-only"]["payload"]
+            passed = (all(row["lines"] == contract["lines"][key] and all(row[field] == reference[key][field]
+                for field in ("other", "ordinary", "payload")) for key, row in rows.items())
+                and head == ["HEAD", 0] and get[0] == "GET" and mutation == ["PATCH", get[1]] and number(get[1]) > 2048
+                and sum(len(reference[key]["lines"]) > len(row["lines"]) for key, row in rows.items()) == 4)
         elif suite == "cache-retention-cost-inversion":
             matched = [rows[key] for key in contract["comparable_with_savings"]]
             passed = (rows == reference and all(row["correct"] is True for row in rows.values())

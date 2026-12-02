@@ -97,9 +97,10 @@ JS_OPENER = {"(": ")", "[": "]", "{": "}"}
 JS_LOOP_CALL = re.compile(NETWORK + "|" + QUERY)
 JS_NETWORK_CALL = re.compile(NETWORK)
 JS_DEFAULT_NETWORK = re.compile(r"\s*[A-Za-z_$][\w$]*\s*=\s*" + NETWORK)
+JS_WILDCARD_SELECT = re.compile(r"\.select\s*\(\s*['\"]\*['\"]")
 # At least one listed literal is necessary for each matcher to succeed.
 JS_PATTERNS = {
-    "wildcard-select": ((".select",), re.compile(r"\.select\s*\(\s*['\"]\*['\"]")),
+    "wildcard-select": ((".select",), JS_WILDCARD_SELECT),
     "dynamic-page": (("searchParams", "force-dynamic"),
                      re.compile(r"\bawait\s+(?:props\.)?searchParams\b|\bdynamic\s*=\s*['\"]force-dynamic['\"]")),
     "cache-bypass": (("no-store",), re.compile(r"\bfetch\s*\([^;]{0,260}?\bcache\s*:\s*['\"]no-store['\"]")),
@@ -124,7 +125,7 @@ JS_IMPORT_NAME = re.compile(fr"({JS_NAME})(?:\s+as\s+({JS_NAME}))?")
 JS_FACTORY_BINDING = re.compile(fr"(?<![\w$.])const\s+(?P<receiver>{JS_NAME})\s*=\s*(?P<factory>{JS_NAME})"
                                 r"\s*(?:<[\w.$]{1,80}>\s*)?\(")
 JS_SCOPE_TOKEN = re.compile(r"[(){}\[\]]")
-JS_MEMBER_CALL = re.compile(fr"\s*\.\s*(?P<method>{JS_NAME})\s*\(")
+JS_MEMBER_CALL = re.compile(fr"\s*(?P<dot>\.)\s*(?P<method>{JS_NAME})\s*\(")
 JS_MEMBER_ACCESS = re.compile(r"\s*\.")
 JS_EMPTY_SELECT = re.compile(r"\.\s*select\s*\(\s*\)")
 SUPABASE_MUTATIONS = {"insert", "update", "upsert", "delete"}
@@ -439,7 +440,28 @@ def direct_factory_initializer(code, binding):
     return word is not None and word[0] not in {"in", "instanceof", "as", "satisfies"}
 
 
-def implicit_select_position(code, source, end):
+def literal_head_projection(args):
+    columns, comma, options = args.partition(",")
+    options = options.strip()
+    if not comma or columns.strip() not in {"'*'", '"*"'} or not options.startswith("{") or not options.endswith("}"):
+        return False
+    fields = options[1:-1].strip().removesuffix(",").split(",")
+    seen = set()
+    for field in fields:
+        key, colon, value = (part.strip() for part in field.partition(":"))
+        if not colon:
+            return False
+        if key in {"head", "'head'", '"head"'} and value == "true" and "head" not in seen:
+            seen.add("head")
+        elif (key in {"count", "'count'", '"count"'} and "count" not in seen and len(value) >= 2
+              and value[0] == value[-1] and value[0] in "'\"" and value[1:-1] in {"exact", "planned", "estimated"}):
+            seen.add("count")
+        else:
+            return False
+    return "head" in seen
+
+
+def supabase_projection_at(code, source, end):
     limit = min(len(code), end + 1024)
     table = mutated = False
     for step in range(10):
@@ -457,12 +479,14 @@ def implicit_select_position(code, source, end):
             elif method != "schema" or step:
                 return None
         elif method == "select":
-            if code[call.end():close].strip():
-                return None
             # Masking also removes actual column strings. Only remove comments here.
             args = LEX.sub(lambda match: "" if match[0].startswith(("//", "/*")) else match[0],
                            source[call.end():close])
-            return call.start("method") if not args.strip() else None
+            if not args.strip():
+                return call.start("method"), False
+            if not mutated and literal_head_projection(args):
+                return call.start("dot"), True
+            return None
         elif not mutated and method in SUPABASE_MUTATIONS:
             mutated = True
         elif not mutated or method not in SUPABASE_MUTATION_FILTERS:
@@ -470,9 +494,10 @@ def implicit_select_position(code, source, end):
     return None
 
 
-def supabase_implicit_selects(code, source):
-    if r"\u" in source or JS_EMPTY_SELECT.search(code) is None:
-        return [], False
+def supabase_projections(code, source):
+    if r"\u" in source or (JS_EMPTY_SELECT.search(code) is None and (
+            "head" not in source or JS_WILDCARD_SELECT.search(code) is None)):
+        return [], set(), False
     factories = set()
     for declared in SUPABASE_IMPORT.finditer(source):
         if code[declared.start()].isspace():
@@ -484,10 +509,10 @@ def supabase_implicit_selects(code, source):
             if imported and imported[1] in permitted:
                 factories.add(imported[2] or imported[1])
     if not factories:
-        return [], False
+        return [], set(), False
     created = (binding for binding in JS_FACTORY_BINDING.finditer(code) if binding["factory"] in factories)
     bindings = list(islice(top_level_bindings(code, created), 17))
-    positions, truncated = [], len(bindings) > 16
+    implicit, bodyless, truncated = [], set(), len(bindings) > 16
     for binding in bindings[:16]:
         if not direct_factory_initializer(code, binding):
             continue
@@ -506,10 +531,14 @@ def supabase_implicit_selects(code, source):
                 previous -= 1
             if previous >= 0 and code[previous] == ".":
                 continue
-            position = implicit_select_position(code, source, ref.end())
-            if position is not None:
-                positions.append(position)
-    return positions, truncated
+            projection = supabase_projection_at(code, source, ref.end())
+            if projection is not None:
+                position, excludes_body = projection
+                if excludes_body:
+                    bodyless.add(position)
+                else:
+                    implicit.append(position)
+    return implicit, bodyless, truncated
 
 
 PYTHON_COMPREHENSIONS = (ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)
@@ -778,6 +807,10 @@ def scan(root, base=None, *, focus=False, brief=None):
                     truncated = True
                 observations.extend(("network-timer", bisect_right(starts, marker.start()))
                                     for marker in timers[:MAX_SIGNALS_PER_FILE] if js_timer_network(code, source, marker))
+            implicit, bodyless = (), ()
+            if "@supabase/" in source and "select" in code:
+                implicit, bodyless, limited = supabase_projections(code, source)
+                truncated |= limited
             for rule, (markers, pattern) in JS_PATTERNS.items():
                 if rule == "dynamic-page" and not PAGE.search(name):
                     continue
@@ -788,11 +821,9 @@ def scan(root, base=None, *, focus=False, brief=None):
                 if not any(marker in code for marker in markers):
                     continue
                 observations.extend((rule, bisect_right(starts, match.start())) for match in
-                                    islice(pattern.finditer(code), MAX_SIGNALS_PER_FILE + 1))
-            if "@supabase/" in source and "select" in code:
-                implicit, limited = supabase_implicit_selects(code, source)
-                observations.extend(("wildcard-select", bisect_right(starts, position)) for position in implicit)
-                truncated |= limited
+                                    islice(pattern.finditer(code), MAX_SIGNALS_PER_FILE + 1)
+                                    if rule != "wildcard-select" or match.start() not in bodyless)
+            observations.extend(("wildcard-select", bisect_right(starts, position)) for position in implicit)
         if path.suffix in JS_CODE and path.stem in {"middleware", "proxy"} and name.count("/") <= 1:
             observations.append(("broad-middleware", 1))
         if build_graph and (ROUTE.search(name) or PAGE.search(name)):
