@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "scope": "illustrative-observability-account",
+  "window": {"start": "2026-12-01T00:00:00Z", "end": "2026-12-31T00:00:00Z"},
+  "coverage": "complete",
+  "cohorts": [
+    [2419200, 2419200, 3024000, 120000000000, 120000000000]
+  ]
+}
