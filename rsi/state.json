@@ -436,29 +436,6 @@
       "status": "rejected",
       "suite": "regime-confirmation"
     },
-    "context-free-decimal-input-bounds": {
-      "baseline_commit": "8e0ad340b3fcc968536dbfc5047b422fe0402a67",
-      "estimate": {
-        "confidence": ".95",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".95",
-        "impact_usd": 27,
-        "implementation_usd": 3,
-        "information_usd": 8,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 20,
-        "tokens": 2100
-      },
-      "evidence": "rsi/evidence/decimal-input-bounds.json",
-      "evidence_sha256": "512a734a9d6bfcd8eae820852982e8fdb441313595eb429d8b4af4f4235b58ef",
-      "experiment_elapsed_ms": "11",
-      "hypothesis": "Make the shared decimal range check exact before billing or policy arithmetic. Test both signs, restricted Decimal contexts, unsupported exponents, and preservation of ordinary inputs.",
-      "protocol_anchor": "933835a88c9611446e22479dc654b785bc6bcc7d",
-      "status": "accepted",
-      "suite": "decimal-input-bounds"
-    },
     "diff-entrypoint-impact": {
       "baseline_commit": "1d0458498b5f4971e5613afc231d637ebada7c2d",
       "estimate": {
@@ -642,29 +619,6 @@
       "protocol_anchor": "af0b2b0420a42627780af7314c3358f37ac1688a",
       "status": "accepted",
       "suite": "javascript-unbraced-loop-work"
-    },
-    "lazy-rsi-write-backends": {
-      "baseline_commit": "d46efade308f444bddb73d1248db3635907a2130",
-      "estimate": {
-        "confidence": ".91",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".9",
-        "impact_usd": 23,
-        "implementation_usd": 4,
-        "information_usd": 9,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 24,
-        "tokens": 2400
-      },
-      "evidence": "rsi/evidence/lazy-rsi-write-backends.json",
-      "evidence_sha256": "8b9a544bdd3cdfdb9569e589b055b237f67f268d673bb3213301bbd5a97ed535",
-      "experiment_elapsed_ms": "769",
-      "hypothesis": "Keep SQLite and checkpoint-replacement libraries out of read-only RSI commands. Validate exact output and error handling, and test whether read-only commands can run without SQLite.",
-      "protocol_anchor": "02c4419bcfda5ac9c066d6eb437d4eadce1f231d",
-      "status": "accepted",
-      "suite": "lazy-rsi-write-backends"
     },
     "long-lived-index": {
       "estimate": {
@@ -1118,29 +1072,6 @@
       "protocol_anchor": "1a4a54a43385a042edb6e005a31af3b11bf288cf",
       "status": "accepted",
       "suite": "policy-clock"
-    },
-    "specific-schedule-memory-ranking": {
-      "baseline_commit": "0828f772ae1b73337f0cfc84f908cfd142e65ca0",
-      "estimate": {
-        "confidence": ".94",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".95",
-        "impact_usd": 31,
-        "implementation_usd": 4,
-        "information_usd": 9,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 23,
-        "tokens": 2600
-      },
-      "evidence": "rsi/evidence/specific-memory-priority.json",
-      "evidence_sha256": "1200476785cb9c6ae37e77e3fc318d1b1946d726ba6110d4934ce2039551cee7",
-      "experiment_elapsed_ms": "14",
-      "hypothesis": "A broad repository's unrelated signals can outrank schedule guidance. Give explicit topics and narrow scheduled route traces priority while preserving ordinary whole-repository rankings.",
-      "protocol_anchor": "093726619ea1d7a1f924204b9499f3f4c03380a6",
-      "status": "accepted",
-      "suite": "specific-memory-priority"
     },
     "sqlite-probe-wall-time": {
       "estimate": {

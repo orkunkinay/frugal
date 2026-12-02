@@ -245,18 +245,6 @@
         "quality"
       ]
     },
-    "focused-coverage-signals": {
-      "conditions": "Filename signals are hints for widening scope. Full scans are also bounded. This finds a subset of dependency, routing and deployment changes and does not parse configuration values.",
-      "evidence": "rsi/evidence/focused-coverage.json",
-      "lesson": "Focused scans flagged five kinds of representative config changes, including a deleted provider config and a hidden workflow, with unchanged reads and findings on all seven fixtures.",
-      "status": "validated",
-      "tags": [
-        "analysis",
-        "git",
-        "deployment",
-        "context"
-      ]
-    },
     "irregular-duration-weighting": {
       "conditions": "Report uncertainty for uneven cumulative readings. A gap averages over unobserved demand, and neither weighting scheme can locate a change inside it.",
       "evidence": "rsi/evidence/irregular-forecast-duration.json",
@@ -575,17 +563,6 @@
         "bandwidth"
       ]
     },
-    "serialize-local-experiment-writes": {
-      "conditions": "Recorder invocations share a local per-file lock. Keep administrative edits serialized too. File replacement remains atomic inside the lock. Close the temporary checkpoint before atomic replacement. Failed replacements preserve the previous file.",
-      "evidence": "rsi/evidence/concurrent-recording.json",
-      "lesson": "Two different reports previously received successful returns while one stored decision disappeared. A repeated report could also be accepted twice. All three controls passed after locking, including a failing writer.",
-      "status": "validated",
-      "tags": [
-        "concurrency",
-        "benchmark",
-        "reliability"
-      ]
-    },
     "shared-account-quota-context": {
       "conditions": "Supply unchanged context for a matching billing scope and profile. Keep app demand separate from invoice usage, and do not treat missing input as zero.",
       "evidence": "rsi/evidence/shared-allowance.json",
@@ -619,18 +596,6 @@
         "bandwidth",
         "caching",
         "growth"
-      ]
-    },
-    "single-pricing-date": {
-      "conditions": "Use one local valuation date for projections and both sides of a projected policy. A supplied date needs no clock. This does not resolve delayed provider reports.",
-      "evidence": "rsi/evidence/policy-clock.json",
-      "lesson": "A simulated rollover split quote freshness, hid forecast budget dates and made a still-valid rule exception expire during a check. A shared date preserved the stable-day results.",
-      "status": "validated",
-      "tags": [
-        "pricing",
-        "forecasts",
-        "billing",
-        "budget"
       ]
     },
     "supabase-egress-inclusive-totals": {
