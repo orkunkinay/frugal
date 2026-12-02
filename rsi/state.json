@@ -846,6 +846,7 @@
       "suite": "partitioned-cache-scope-replay"
     },
     "priced-reporting-gap-headroom": {
+      "baseline_commit": "6dfc50c935e802b4e926f6008b92c0523ec615b4",
       "estimate": {
         "confidence": ".89",
         "effort_usd": 1,
@@ -859,9 +860,13 @@
         "seconds": 28,
         "tokens": 3800
       },
+      "evidence": "rsi/evidence/priced-reporting-gap-headroom.json",
+      "evidence_sha256": "71ab26c996de497918dfe498f2b657445d755a6c1c3ccd3ba7c63be5ac4cbaca",
+      "experiment_elapsed_ms": "7",
       "hypothesis": "Compare the same billing cycle at reported and projected current usage, preserving fixed fees and allowance tiers. Keep missing or stale data unknown, share identical price calculations and quantify how reporting lag may hide a nearby budget crossing.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "bf891f2e821ae81dfc2b4c30c8798f5b93e51215",
+      "status": "accepted",
+      "suite": "priced-reporting-gap-headroom"
     },
     "prompt-shortening-under-cache-threshold": {
       "baseline_commit": "edf02b636f2bb989c517ed061c4a85f37e4cffad",
@@ -954,6 +959,24 @@
       "protocol_anchor": "ba32f173c07b5ab0cea0cd3717c68053beafc570",
       "status": "accepted",
       "suite": "repeat-external-budget-checkpoint"
+    },
+    "reporting-gap-high-band-transfer": {
+      "estimate": {
+        "confidence": ".9",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".94",
+        "impact_usd": 74,
+        "implementation_usd": 7,
+        "information_usd": 19,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 27,
+        "tokens": 3600
+      },
+      "hypothesis": "Test whether the historical high usage band is a reliable basis for a budget decision before a delayed provider report arrives. Use locked held-out rates with steady, falling and abruptly growing demand, and measure unsafe headroom and unnecessary alerts separately.",
+      "status": "queued",
+      "suite": null
     },
     "responsive-forecast": {
       "estimate": {

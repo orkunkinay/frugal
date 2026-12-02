@@ -415,6 +415,18 @@
         "measurement"
       ]
     },
+    "priced-lagged-budget-headroom": {
+      "conditions": "The modeled price applies the whole-cycle fixed fee and allowances to reported or estimated cumulative usage. It does not represent a current invoice. Budget headroom remains conditional on the supplied rate bands and complete billing scope.",
+      "evidence": "rsi/evidence/priced-reporting-gap-headroom.json",
+      "lesson": "In the synthetic tiered tariff, finalized usage priced at $5 and the expected current level at $7. The high case would price at $15, or $5 past budget. Current quotes reuse identical cycle inputs and withhold prices under incomplete or stale evidence.",
+      "status": "validated",
+      "tags": [
+        "forecast",
+        "budget",
+        "pricing",
+        "evidence"
+      ]
+    },
     "probe-before-every-admission": {
       "conditions": "Do not apply this read-first mechanism globally. An experiment must include fresh and contended traffic alongside retries and must use the persistent ledger as authority.",
       "evidence": "rsi/evidence/sqlite-replay-fast-path.json",
