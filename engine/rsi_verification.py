@@ -13,6 +13,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "javascript-marker-free-files": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/rsi_js_scan_anchors.py"),
     "javascript-negative-source-fast-path": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "javascript-timer-callback-scope": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "scenario-regret-dependence": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -49,6 +50,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "javascript-marker-free-files": ("rsi/js-file-precheck-protocol-v1.json", "benchmarks/rsi_js_file_precheck.py"),
     "javascript-negative-source-fast-path": ("rsi/js-scan-anchors-protocol-v1.json", "benchmarks/rsi_js_scan_anchors.py"),
     "javascript-timer-callback-scope": ("rsi/js-timer-scope-protocol-v1.json", "benchmarks/rsi_js_timer_scope.py"),
     "scenario-regret-dependence": ("rsi/regret-dependence-protocol-v1.json", "benchmarks/rsi_regret_dependence.py"),
@@ -611,6 +613,12 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                 and 100 * number(report["regex_passes"]) <= number(reference[key][scope]["regex_passes"]) * (
                     contract["max_ratio_percent"] if key in contract["reduced"] else 100)
                 for scope, report in row.items()) for key, row in rows.items())
+        elif suite == "javascript-marker-free-files":
+            passed = (all(set(row) == {"full", "brief"} and all(
+                side["digest"] == reference[key][mode]["digest"] and side["mask_calls"] == contract["mask_calls"][key]
+                and number(side["mask_bytes"]) <= number(reference[key][mode]["mask_bytes"]) for mode, side in row.items())
+                for key, row in rows.items()) and number(rows["mixed"]["full"]["mask_bytes"]) <
+                number(reference["mixed"]["full"]["mask_bytes"]))
         elif suite == "cache-retention-cost-inversion":
             matched = [rows[key] for key in contract["comparable_with_savings"]]
             passed = (rows == reference and all(row["correct"] is True for row in rows.values())

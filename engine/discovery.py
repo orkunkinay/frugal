@@ -15,6 +15,7 @@ import tempfile
 from .providers import PROVIDERS, provider_for
 
 CODE = {".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx", ".py"}
+JS_CODE = CODE - {".py"}
 # Omit hidden directories, generated content, and common dependency trees.
 SKIP = {"node_modules", "vendor", "dist", "build", "coverage", "venv", "var", "__pycache__"}
 MAX_BYTES = 256 * 1024
@@ -106,9 +107,14 @@ JS_PATTERNS = {
     "unbounded-loop": (("while",), re.compile(r"\bwhile\s*\(\s*true\s*\)\s*\{[^}]{0,340}?" + NETWORK)),
     "image-transform": (("sharp", "transformImage", "proxyImage"),
                         re.compile(r"\b(?:sharp|transformImage|proxyImage)\s*\(")),
-    "loop-logging": (("console.",),
+    "loop-logging": (("for",),
                      re.compile(r"\bfor\s*\([^\n]{1,200}\)\s*\{[^}]{0,320}?\bconsole\.(?:log|info|debug)\s*\(")),
 }
+# Masking erases source text with spaces, so it cannot create these literals.
+JS_SOURCE_MARKERS = tuple(dict.fromkeys((
+    "import", "from", "require", "process.env.", "for", ".map", "setInterval",
+    *(marker for markers, _ in JS_PATTERNS.values() for marker in markers),
+)))
 IMPORT = re.compile(r"""(?:\bfrom\s*|\bimport\s*\(?\s*|\brequire\(\s*)['"]([@A-Za-z0-9_./-]{1,160})['"]""")
 ROUTE = re.compile(r"(?:^|/)(?:app/(?:.*/)?route|pages/api/.+|workers/[^/]+|functions/.+)\.[^.]+$")
 PAGE = re.compile(r"(?:^|/)app/(?:.*/)?page\.[^.]+$")
@@ -627,7 +633,7 @@ def scan(root, base=None, *, focus=False, brief=None):
                 imports, observations = python_signals(source)
             except (SyntaxError, ValueError, RecursionError):
                 skipped += 1
-        elif path.suffix in CODE:
+        elif path.suffix in JS_CODE and any(marker in source for marker in JS_SOURCE_MARKERS):
             code = masked_js(source)
             starts = [0] + [match.end() for match in re.finditer("\n", code)]
             if "from" in source or "import" in source or "require" in source:
@@ -659,12 +665,14 @@ def scan(root, base=None, *, focus=False, brief=None):
                     continue
                 if rule == "image-transform" and not ROUTE.search(name):
                     continue
+                if rule == "loop-logging" and "console." not in code:
+                    continue
                 if not any(marker in code for marker in markers):
                     continue
                 observations.extend((rule, bisect_right(starts, match.start())) for match in
                                     islice(pattern.finditer(code), MAX_SIGNALS_PER_FILE + 1))
-            if path.stem in {"middleware", "proxy"} and name.count("/") <= 1:
-                observations.append(("broad-middleware", 1))
+        if path.suffix in JS_CODE and path.stem in {"middleware", "proxy"} and name.count("/") <= 1:
+            observations.append(("broad-middleware", 1))
         if build_graph and (ROUTE.search(name) or PAGE.search(name)):
             nodes[file_id] = "file"
             nodes["entry:" + name] = "entrypoint"
