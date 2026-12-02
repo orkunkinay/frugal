@@ -359,6 +359,18 @@
         "quality"
       ]
     },
+    "messages-cache-meter-evidence": {
+      "conditions": "Use the reviewed final usage object for one model, account and rate class. Ordinary input excludes cache reads and writes for this response schema. Confirm pricing and tool charges independently.",
+      "evidence": "rsi/evidence/direct-messages-cache-meter-import.json",
+      "lesson": "The optional Messages converter matched manual token normalization for all eight valid cases. An explicit zero writes total resolved both known lifetimes to zero. A positive aggregate without a lifetime split stayed unknown in both billed buckets.",
+      "status": "validated",
+      "tags": [
+        "ai",
+        "measurement",
+        "billing",
+        "caching"
+      ]
+    },
     "minimum-observed-batch-wait": {
       "conditions": "Set a target group count and explicit per-job wait limits. Use the smallest feasible allowance on the observed arrival trace and reserve time for actual ledger, queue and application work separately.",
       "evidence": "rsi/evidence/minimum-batch-wait-cap.json",

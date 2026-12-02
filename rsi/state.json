@@ -369,6 +369,7 @@
       "suite": "decision-first-usage-collection"
     },
     "direct-messages-cache-meter-import": {
+      "baseline_commit": "3b90b8e001a7d1cd9a08a31b1bf77bf1f6528489",
       "estimate": {
         "confidence": ".89",
         "effort_usd": 1,
@@ -382,7 +383,29 @@
         "seconds": 32,
         "tokens": 3750
       },
+      "evidence": "rsi/evidence/direct-messages-cache-meter-import.json",
+      "evidence_sha256": "06a19effe7dc3ef08ba1e47160ca6a668027ceb202230e7ccd53d5fff8a71c05",
+      "experiment_elapsed_ms": "1076",
       "hypothesis": "Import a reviewed Anthropic Messages usage record into the existing disjoint token meters. Match manual normalization for uncached input, cached reads, cache writes by lifetime and output, leaving unavailable values and unrelated billing out of the result.",
+      "protocol_anchor": "722edd497a3011bffd41a79a952f23cb9a4d0d1b",
+      "status": "accepted",
+      "suite": "direct-messages-cache-meter-import"
+    },
+    "direct-responses-cache-meter-import": {
+      "estimate": {
+        "confidence": ".89",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".89",
+        "impact_usd": 68,
+        "implementation_usd": 9,
+        "information_usd": 22,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 35,
+        "tokens": 4300
+      },
+      "hypothesis": "Map a reviewed Responses usage record using its inclusive input, explicit cache writes and 30-minute and 12-hour write lifetimes. Verify token totals and reasoning subtotals without treating older missing write details as zero.",
       "status": "queued",
       "suite": null
     },

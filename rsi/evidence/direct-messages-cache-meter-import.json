@@ -1,0 +1,235 @@
+{
+  "baseline_commit": "3b90b8e001a7d1cd9a08a31b1bf77bf1f6528489",
+  "candidate_base": "0030ead6770a20f45d433b0fc91ec8593eeb072d",
+  "candidate_dirty": false,
+  "elapsed_ms": 1076,
+  "passed": true,
+  "protocol_anchor": "722edd497a3011bffd41a79a952f23cb9a4d0d1b",
+  "protocol_digest": "ba8490939fc5971279be4ad02ca4d923935dfc2900ae58fa022acd681f88b048",
+  "rows": {
+    "derived-total": {
+      "available": true,
+      "code": 0,
+      "counters": [
+        30,
+        1,
+        9,
+        6,
+        4
+      ],
+      "diagnostics": [
+        46,
+        15,
+        [],
+        true
+      ],
+      "manual": "b639f08fd019cffdb6c06ebb0fa6485890f5cfb1c312b0a756c20f08530ddf1c",
+      "match": true,
+      "private": true,
+      "scoped": true
+    },
+    "empty": {
+      "available": true,
+      "code": 2,
+      "manual": null,
+      "match": null,
+      "private": true
+    },
+    "fractional": {
+      "available": true,
+      "code": 2,
+      "manual": null,
+      "match": null,
+      "private": true
+    },
+    "inconsistent-write": {
+      "available": true,
+      "code": 2,
+      "manual": null,
+      "match": null,
+      "private": true
+    },
+    "invalid-breakdown": {
+      "available": true,
+      "code": 2,
+      "manual": null,
+      "match": null,
+      "private": true
+    },
+    "missing-details": {
+      "available": true,
+      "code": 0,
+      "counters": [
+        30,
+        0,
+        null,
+        null,
+        4
+      ],
+      "diagnostics": [
+        40,
+        10,
+        [],
+        false
+      ],
+      "manual": "7704592604ee2a102040594763dc43209dab5918dbff99a5aad04dceb29035db",
+      "match": true,
+      "private": true,
+      "scoped": true
+    },
+    "missing-lifetime": {
+      "available": true,
+      "code": 0,
+      "counters": [
+        30,
+        10,
+        9,
+        6,
+        4
+      ],
+      "diagnostics": [
+        55,
+        15,
+        [
+          "ephemeral_5m"
+        ],
+        false
+      ],
+      "manual": "a33af5c5cec3538218d596159a9a3c8ac7d42b100bebc0311ce2ec236b985cdc",
+      "match": true,
+      "private": true,
+      "scoped": true
+    },
+    "null-details": {
+      "available": true,
+      "code": 0,
+      "counters": [
+        20,
+        5,
+        null,
+        null,
+        2
+      ],
+      "diagnostics": [
+        34,
+        9,
+        [],
+        false
+      ],
+      "manual": "54550d43906d7cec633282c2c78b3fcd7cd0859173322e4ff4d9a868535317c0",
+      "match": true,
+      "private": true,
+      "scoped": true
+    },
+    "only-input": {
+      "available": true,
+      "code": 0,
+      "counters": [
+        4,
+        null,
+        null,
+        null,
+        null
+      ],
+      "diagnostics": [
+        null,
+        null,
+        [],
+        false
+      ],
+      "manual": "d58b185f9cd2f40cf2f636ef857b5f62ab2e4fb7b1d099441f800d5b75eff7d7",
+      "match": true,
+      "private": true,
+      "scoped": true
+    },
+    "only-output": {
+      "available": true,
+      "code": 0,
+      "counters": [
+        null,
+        null,
+        null,
+        null,
+        7
+      ],
+      "diagnostics": [
+        null,
+        null,
+        [],
+        false
+      ],
+      "manual": "561e0ddc86b2f21cc1da7df4848a1d295b3bbaa9d73d4a37fa5e6985b8c53a2d",
+      "match": true,
+      "private": true,
+      "scoped": true
+    },
+    "provider-example": {
+      "available": true,
+      "code": 0,
+      "counters": [
+        2048,
+        1800,
+        148,
+        100,
+        503
+      ],
+      "diagnostics": [
+        4096,
+        248,
+        [],
+        false
+      ],
+      "manual": "5668bb5682d8dc403fdd411822747b2d6540129ed86f99e5d2e779a2dd29c890",
+      "match": true,
+      "private": true,
+      "scoped": true
+    },
+    "unreviewed-body": {
+      "available": true,
+      "code": 2,
+      "manual": null,
+      "match": null,
+      "private": true
+    },
+    "unreviewed-envelope": {
+      "available": true,
+      "code": 2,
+      "manual": null,
+      "match": null,
+      "private": true
+    },
+    "unsupported-lifetime": {
+      "available": true,
+      "code": 2,
+      "manual": null,
+      "match": null,
+      "private": true
+    },
+    "zero-without-details": {
+      "available": true,
+      "code": 0,
+      "counters": [
+        10,
+        0,
+        0,
+        0,
+        0
+      ],
+      "diagnostics": [
+        10,
+        0,
+        [
+          "ephemeral_1h",
+          "ephemeral_5m"
+        ],
+        false
+      ],
+      "manual": "03e66694006658d8c39469d8c67c4997cb4c0e9df44aae733ab1e3c4ed4f287e",
+      "match": true,
+      "private": true,
+      "scoped": true
+    }
+  },
+  "suite": "direct-messages-cache-meter-import",
+  "version": 1
+}
