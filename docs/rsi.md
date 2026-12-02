@@ -230,6 +230,8 @@ Giving longer reporting intervals more weight removed 600 MB of five-day error a
 
 Guided retrieval now checks specialized lesson prerequisites against saved product signals or explicitly requested topics. A generic Cloudflare fixture returned 208 JSON bytes instead of 1,001, and the generic Supabase fixture returned 234 instead of 1,002. The new results contained applicable lessons. A mixed trace returned three relevant choices instead of one shared recommendation, with a larger response. Explicit topic and older schedule-selection controls passed. The 13-case suite took 6 ms. Returned bytes measure context size for the fixtures. [Product selection evidence](../rsi/evidence/guided-metered-product-lesson-scope.json)
 
+The optional lesson byte cap matched all 100 independent exact JSON selections. The uncapped list fit eight of the same budgets, and 92 capped results were smaller. The controls covered non-ASCII characters and route mappings after an omission. Ordinary uncapped retrieval added zero serialization calls. The suite took 8 ms. The cap covers the standalone list and does not measure token use. [Byte budgeting evidence](../rsi/evidence/bounded-serialized-lesson-context.json)
+
 Wrangler discovery now reports queue producers, consumers, and explicit batch and retry controls across JSON, JSONC and TOML. Queue-only reports selected relevant guidance. The mixed fixture retained its existing R2 and telemetry evidence, and declared names stayed private. Thirteen controls took 15 ms and read the same source files as the baseline. Counts describe declarations and cannot establish deployed settings or billed activity. [Queue discovery evidence](../rsi/evidence/wrangler-queue-declaration-evidence.json)
 
 An offline Cloudflare Queues importer preserved 1.25 million estimated operations and 16 million operation bytes from a synthetic ungrouped export. Billed account usage stayed unknown. Sixteen controls took 1 ms and covered explicit zero, fractions, a generic row count, partial errors and redaction. Use the billed dashboard to establish charges independently. [Queue analytics evidence](../rsi/evidence/cloudflare-queue-analytics-evidence.json)
@@ -887,6 +889,7 @@ python3 benchmarks/rsi_wrangler_queue_discovery.py --anchor 6eada95 --baseline b
 python3 benchmarks/rsi_queue_analytics_import.py --anchor 1b59a43 --baseline 59e5916
 python3 benchmarks/rsi_queue_action_attribution.py --anchor 4951aca --baseline dd153b5
 python3 benchmarks/rsi_site_price_provenance.py --anchor e5a6631 --baseline 3ffdba4
+python3 benchmarks/rsi_lesson_byte_budget.py --anchor b6b64d6 --baseline 6887676
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
