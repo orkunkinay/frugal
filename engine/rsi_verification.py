@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "r2-class-switch-shared-usage": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                     "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "r2-infrequent-object-residency": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                       "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "r2-storage-daily-peak-accounting": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -215,6 +217,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "r2-class-switch-shared-usage": ("rsi/r2-class-switch-protocol-v1.json",
+                                     "benchmarks/rsi_r2_storage_class_switch.py"),
     "r2-infrequent-object-residency": ("rsi/r2-minimum-residency-protocol-v1.json",
                                       "benchmarks/rsi_r2_minimum_residency.py"),
     "r2-storage-daily-peak-accounting": ("rsi/r2-daily-storage-protocol-v1.json",
@@ -883,6 +887,13 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "r2-class-switch-shared-usage":
+            row, old = rows["seeded"], reference["seeded"]
+            passed = (all(rows[name]["combined"] == target and reference[name]["combined"] is None
+                          and rows[name]["storage_only"] == reference[name]["storage_only"]
+                          for name, target in contract["expected"].items())
+                      and row["cases"] == row["exact"] == contract["trials"] and row["targets"] == old["targets"]
+                      and row["naive_misses"] == old["naive_misses"] >= contract["minimum_reversals"])
         elif suite == "r2-infrequent-object-residency":
             row, old = rows["seeded"], reference["seeded"]
             passed = (all(old_row["result"] is None and all(rows[name][key] == old_row[key]
