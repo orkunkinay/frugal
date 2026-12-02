@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "queue-payload-reference-total-cost": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                           "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "queue-durable-per-message-ack": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                      "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "queue-per-message-chunk-accounting": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -250,6 +252,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "queue-payload-reference-total-cost": ("rsi/queue-pointer-economics-protocol-v1.json",
+                                           "benchmarks/rsi_queue_pointer_economics.py"),
     "queue-durable-per-message-ack": ("rsi/queue-ack-isolation-protocol-v1.json",
                                      "benchmarks/rsi_queue_ack_isolation.py"),
     "queue-per-message-chunk-accounting": ("rsi/queue-message-chunks-protocol-v1.json",
@@ -948,6 +952,14 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "queue-payload-reference-total-cost":
+            row, old = rows["seeded"], reference["seeded"]
+            passed = (all(rows[name]["combined"] == expected and reference[name]["combined"] is None
+                          and rows[name]["queue_only"] == reference[name]["queue_only"]
+                          for name, expected in contract["expected"].items())
+                      and rows["fresh"]["queue_only"] == rows["existing"]["queue_only"] == "-2.4"
+                      and row["cases"] == row["matched"] == contract["trials"] and row["targets"] == old["targets"]
+                      and row["misleading"] == old["misleading"] >= contract["minimum_misleading"])
         elif suite == "queue-durable-per-message-ack":
             passed = True
             for name, expected in contract["expected"].items():
