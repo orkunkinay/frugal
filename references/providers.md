@@ -64,6 +64,8 @@ Use `coverage: "sampled"` for verified point readings. The largest sample each d
 
 Lifetime commitments can span invoices. Use the provider's reviewed allocation and the account's full usage to price an individual billing cycle. A daily storage footprint alone leaves object turnover unknown. [Object lifetime evidence](../rsi/evidence/r2-infrequent-object-residency.json) · [R2 minimum duration](https://developers.cloudflare.com/r2/pricing/#minimum-storage-duration)
 
+To compare storage classes, model the same logical reads, writes and returned bytes in both workloads. Keep the class-specific storage, operation and retrieval quantities separate. Use `compare-workloads --shared-usage` for unchanged account usage so included quantities and rounding apply once to each alternative. Include migration operations and remaining minimum-storage commitments if applicable. [Shared usage workflow](model.md) · [Storage class study](../rsi/evidence/r2-class-switch-shared-usage.json)
+
 ### Import R2 operation analytics
 
 Run `python3 scripts/frugal.py import-r2-operations examples/r2-actions.json` on one reviewed account or bucket export from `r2OperationsAdaptiveGroups`. Request only `sum { requests }` and `dimensions { actionType }`. Supply the query's actual `group_limit`, a UTC window of up to 31 days, and local account and scope aliases. Keep credentials, provider account IDs, bucket names and object keys out of the file. [Cloudflare operation query](https://developers.cloudflare.com/r2/platform/metrics-analytics/#operations) · [Synthetic export](../examples/r2-actions.json)
