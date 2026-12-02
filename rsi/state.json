@@ -207,6 +207,24 @@
       "status": "accepted",
       "suite": "bounded-cache-version-refresh"
     },
+    "bounded-historical-rsi-lookup": {
+      "estimate": {
+        "confidence": ".94",
+        "effort_usd": 4,
+        "experiment_usd": 0,
+        "generalisability": ".97",
+        "impact_usd": 105,
+        "implementation_usd": 14,
+        "information_usd": 50,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 60,
+        "tokens": 7600
+      },
+      "hypothesis": "Archiving keeps active context bounded but makes old outcomes harder to recover when the archive receipt is forgotten. Test exact-ID lookup over bounded local history without repeated per-snapshot Git processes or an expanding second database.",
+      "status": "queued",
+      "suite": "bounded-historical-rsi-lookup"
+    },
     "bounded-joint-credit-frontier": {
       "baseline_commit": "d7b8d9a57efbf6c4dd08af9394b36beb861b9424",
       "estimate": {

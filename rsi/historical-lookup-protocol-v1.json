@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "suites": {
+    "bounded-historical-rsi-lookup": {
+      "scenarios": ["active", "queued", "recent", "older", "limit", "absent", "previously-queued", "lesson", "byte-limit"],
+      "quality": "Recover the latest observed completed record or lesson from first-parent local history without knowing the receipt commit. Respect active uncommitted state, compact JSON, a local revision and byte bound, and incomplete history. Do not surface a historically queued record as a decision. Compare actual Git child-process counts against one show per revision.",
+      "fewer_git_processes": ["recent", "older", "absent", "previously-queued", "byte-limit"],
+      "expected": {
+        "active": ["active", "accepted", "active edits", false, 0, null],
+        "queued": ["active", "queued", "future trial", false, 0, null],
+        "recent": ["historical", "rejected", "latest outcome", true, 3, null],
+        "older": ["historical", "accepted", "older research", true, 3, null],
+        "limit": ["unavailable", null, null, false, 3, "revision-limit"],
+        "absent": ["unavailable", null, null, false, 3, "not-seen-in-local-history"],
+        "previously-queued": ["unavailable", null, null, false, 3, "not-seen-in-local-history"],
+        "lesson": ["historical", "conditional", "old lesson", true, 3, null],
+        "byte-limit": ["unavailable", null, null, false, 3, "byte-limit"]
+      }
+    }
+  }
+}
