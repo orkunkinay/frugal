@@ -13,6 +13,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "offline-audit-git-object-access": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "audit-shared-pinned-blobs": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "worker-local-http-validator": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                      "benchmarks/rsi_http_validator_replay.py"),
@@ -202,6 +203,7 @@ SUITES = {
     "incomplete-candidate-evidence": ("rsi/evidence-completeness-protocol-v1.json",
                                       "benchmarks/rsi_evidence_completeness.py"),
     "paired-net-value-scenarios": ("rsi/paired-net-value-protocol-v1.json", "benchmarks/rsi_paired_net_value.py"),
+    "offline-audit-git-object-access": ("rsi/local-audit-git-protocol-v1.json", "benchmarks/rsi_local_audit_git.py"),
     "audit-shared-pinned-blobs": ("rsi/audit-blob-batch-protocol-v1.json", "benchmarks/rsi_audit_blob_batch.py"),
     "worker-local-http-validator": ("rsi/scoped-http-validator-protocol-v1.json",
                                      "benchmarks/rsi_scoped_http_validator.py"),
@@ -1173,6 +1175,20 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                          and (key in contract["invalid"] or (row["equals"] is True
                               and [row["values"], row["diag"]] == contract["expected"][key]))
                          for key, row in rows.items())
+        elif suite == "offline-audit-git-object-access":
+            passed = True
+            for name, row in rows.items():
+                old = reference[name]
+                checked = old["result"]["checked"]
+                passed &= (old["result"]["pass_"] is True and row["result"]["checked"] == checked
+                           and row["git_started"] is (name != "quick")
+                           and row["pack_growth"] == row["transports"] == 0)
+                if name in contract["cold"]:
+                    expected = {f"fixture-{index}": "frozen-check-failed" for index in range(checked)}
+                    passed &= (row["result"]["pass_"] is False and row["result"]["issues"] == expected
+                               and old["transports"] > 0 and old["pack_growth"] > 0)
+                else:
+                    passed &= row == old and row["result"]["pass_"] is True
         elif suite == "audit-shared-pinned-blobs":
             passed = True
             for name, row in rows.items():
