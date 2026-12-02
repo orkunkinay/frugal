@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "close-inherited-model-attempt-scope": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                           "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "async-model-transport-attempt-boundary": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                               "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "model-retry-outer-provider-signals": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -201,6 +203,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "close-inherited-model-attempt-scope": ("rsi/attempt-scope-exit-protocol-v1.json",
+                                           "benchmarks/rsi_async_attempt_scope_exit.py"),
     "async-model-transport-attempt-boundary": ("rsi/model-attempt-boundary-protocol-v1.json",
                                               "benchmarks/rsi_model_attempt_boundary.py"),
     "model-retry-outer-provider-signals": ("rsi/retry-outer-policy-protocol-v1.json",
@@ -859,6 +863,8 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "close-inherited-model-attempt-scope":
+            passed = rows == contract["expected"] and reference == contract["baseline"]
         elif suite == "async-model-transport-attempt-boundary":
             passed = (reference["scope"] is None and rows["scope"] == "protected"
                       and all(old["guarded"] is None and rows[name]["ordinary"] == old["ordinary"]

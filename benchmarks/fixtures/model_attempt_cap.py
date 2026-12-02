@@ -12,6 +12,7 @@ class AttemptDenied(RuntimeError):
 @dataclass
 class Allowance:
     remaining: int
+    closed: bool = False
 
 
 class AttemptBoundary:
@@ -26,15 +27,18 @@ class AttemptBoundary:
             raise ValueError("attempt allowance must be a nonnegative integer")
         if self._allowance.get() is not None:
             raise ValueError("an active operation already owns its attempt allowance")
-        token = self._allowance.set(Allowance(attempts))
+        allowance = Allowance(attempts)
+        token = self._allowance.set(allowance)
         try:
             yield
         finally:
+            # Existing tasks keep the object even after this context resets.
+            allowance.closed = True
             self._allowance.reset(token)
 
     async def authorize(self, _request):
         allowance = self._allowance.get()
-        if allowance is None or not allowance.remaining:
+        if allowance is None or allowance.closed or not allowance.remaining:
             raise AttemptDenied("transport attempt is outside the local allowance")
         # No suspension between the allowance check and reservation on this event loop.
         allowance.remaining -= 1
