@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "suites": {
+    "offline-http-validator-replay": {
+      "scenarios": ["warm", "turnover", "missing-version", "known-delta", "unknown-delta", "zero-body",
+                    "no-authority", "invalid", "seeded", "stress"],
+      "http": ["warm", "turnover", "missing-version"],
+      "trials": 120,
+      "invalid": 9,
+      "examples": {
+        "warm": [73530, 2451, 71079, 71079],
+        "turnover": [24012, 6003, 18009, 18009],
+        "missing-version": [1200, 240, 960, 960],
+        "known-delta": [null, null, 100, 100],
+        "unknown-delta": [null, 25, null, 0],
+        "zero-body": [0, 0, 0, 0],
+        "no-authority": [null, null, 3, 3]
+      },
+      "stress": {"requests": 20000, "count": 16, "serves": [20000, 997, 997], "avoids": 19003},
+      "quality": "Preserve identical projected demand and distinguish known bytes saved from unknown totals. Bound metadata size, report the cost of each simulated strategy and preserve exact zero. Agree with an independent eviction oracle and the work observed at the local HTTP boundary. No provider price or caching behavior is implied."
+    }
+  }
+}
