@@ -606,6 +606,8 @@ Cloudflare's new Paid Observability tariff priced two fixtures with the same eve
 
 The same 120 GB of accepted data contributed 28 GB-months of storage when received early and eight when received late. The late trace carried 20 GB-months into the next cycle with zero new ingestion. The replay matched 90 independent fixtures and handled exact expiry, preexisting storage and known partial coverage. The 15 controls and seeded trials took 16 ms. A separate synthetic replay of 20,000 cohorts took 46 ms locally. The results are projections from supplied timings and sizes. [Retention evidence](../rsi/evidence/observability-retention-peak-replay.json)
 
+The scan now reports explicit Wrangler log and trace options separately for root and environment declarations. Fourteen cases covered JSON, JSONC, TOML, invalid rates, private destination names and a 64-row report cap. Existing reads and graph evidence matched the baseline after removing the new fields. The suite took 11 ms. Declarations provide a starting point for reviewing a deployment's settings and telemetry quantities. [Discovery evidence](../rsi/evidence/wrangler-observability-declaration-evidence.json)
+
 Structured Wrangler declarations identified all seven R2 examples and excluded ten unsupported or irrelevant cases. JSON, JSONC, TOML, named environments and separate workspace projects preserved ordinary Workers discovery and source read counts. The local suite took 11 ms. Config discoveries establish possible resources, with the deployed environment and actual usage requiring separate evidence. [Binding evidence](../rsi/evidence/wrangler-r2-declaration-discovery.json)
 
 The offline R2 Analytics importer groups reviewed action counts as Class A, Class B, free actions, or unclassified attempts. It kept a genuine zero, disclosed possible truncation and suppressed private unknown labels. In the mixed fixture it reported 23 Class A attempts and 25.5 Class B attempts from the adaptive export. All four billed operation quantities stayed unknown. Seventeen controls preserved the ordinary Workers import. The local suite took 1 ms. [Analytics import evidence](../rsi/evidence/r2-action-analytics-import.json) · [Cloudflare operations dataset](https://developers.cloudflare.com/r2/platform/metrics-analytics/#operations-dataset)
@@ -839,6 +841,7 @@ python3 benchmarks/rsi_block_decision_question.py --anchor 458a5b7 --baseline 62
 python3 benchmarks/rsi_historical_lookup.py --anchor 007a27c --baseline 28d839a
 python3 benchmarks/rsi_cloudflare_observability_pricing.py --anchor a0d0f9a --baseline 506a224
 python3 benchmarks/rsi_observability_retention.py --anchor f78a944 --baseline 9bed235
+python3 benchmarks/rsi_wrangler_observability.py --anchor 7edd848 --baseline 1f9ee36
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
