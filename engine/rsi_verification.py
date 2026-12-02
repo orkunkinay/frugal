@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "offline-discovery-git-diff": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                  "benchmarks/rsi_local_audit_git.py"),
     "offline-audit-git-object-access": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "audit-shared-pinned-blobs": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "worker-local-http-validator": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -203,6 +205,7 @@ SUITES = {
     "incomplete-candidate-evidence": ("rsi/evidence-completeness-protocol-v1.json",
                                       "benchmarks/rsi_evidence_completeness.py"),
     "paired-net-value-scenarios": ("rsi/paired-net-value-protocol-v1.json", "benchmarks/rsi_paired_net_value.py"),
+    "offline-discovery-git-diff": ("rsi/local-diff-git-protocol-v1.json", "benchmarks/rsi_local_diff_git.py"),
     "offline-audit-git-object-access": ("rsi/local-audit-git-protocol-v1.json", "benchmarks/rsi_local_audit_git.py"),
     "audit-shared-pinned-blobs": ("rsi/audit-blob-batch-protocol-v1.json", "benchmarks/rsi_audit_blob_batch.py"),
     "worker-local-http-validator": ("rsi/scoped-http-validator-protocol-v1.json",
@@ -1175,6 +1178,18 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                          and (key in contract["invalid"] or (row["equals"] is True
                               and [row["values"], row["diag"]] == contract["expected"][key]))
                          for key, row in rows.items())
+        elif suite == "offline-discovery-git-diff":
+            passed = True
+            for name, row in rows.items():
+                old = reference[name]
+                passed &= row["transports"] == row["pack_growth"] == 0
+                if name in contract["cold"]:
+                    passed &= (row["git_started"] is True and row["changes"] is None
+                               and row["error"] == contract["local_error"]
+                               and old["changes"] == contract["complete_changes"] and old["error"] is None
+                               and old["transports"] > 0 and old["pack_growth"] > 0)
+                else:
+                    passed &= row == old and row["changes"] == contract["preserved"].get(name)
         elif suite == "offline-audit-git-object-access":
             passed = True
             for name, row in rows.items():

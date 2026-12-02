@@ -260,11 +260,15 @@ def candidates(root):
 
 
 def changed_paths(root, base):
+    from .git_access import local_git_environment
+
+    environment = local_git_environment()
+
     def git(*args):
         # Keep large Git inventories out of memory and never surface Git's diagnostics.
         with tempfile.TemporaryFile() as output:
             subprocess.run(["git", "-C", str(root), *args], check=True, timeout=15,
-                           stdout=output, stderr=subprocess.DEVNULL)
+                           stdout=output, stderr=subprocess.DEVNULL, env=environment)
             output.seek(0)
             data = output.read(2 * 1024 * 1024 + 1)
             if len(data) > 2 * 1024 * 1024:
@@ -273,11 +277,14 @@ def changed_paths(root, base):
 
     try:
         commit = git("rev-parse", "--verify", "--end-of-options", base + "^{commit}").strip().decode("ascii")
+    except (OSError, ValueError, subprocess.SubprocessError):
+        raise ValueError("expected a Git repository and a valid base commit") from None
+    try:
         tracked = git("diff", "--relative", "--no-ext-diff", "--no-textconv", "--name-only", "-z",
                       "--no-renames", commit, "--", ".")
         untracked = git("ls-files", "--others", "--exclude-standard", "-z", "--", ".")
     except (OSError, ValueError, subprocess.SubprocessError):
-        raise ValueError("expected a Git repository and a valid base commit") from None
+        raise ValueError("could not read the Git diff locally; make the base tree available locally") from None
     return {os.fsdecode(value) for listing in (tracked, untracked) for value in listing.split(b"\0") if value}
 
 

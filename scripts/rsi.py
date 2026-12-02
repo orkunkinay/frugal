@@ -396,10 +396,10 @@ def value_bounds(document):
 
 
 def git(*args, input=None):
-    # Read-only evidence commands also run against partial clones.
-    local_env = dict(os.environ, GIT_NO_LAZY_FETCH="1", GIT_ALLOW_PROTOCOL="")
+    from engine.git_access import local_git_environment
+
     return subprocess.check_output(["git", "--no-replace-objects", "-C", str(ROOT), *args],
-                                   stderr=subprocess.DEVNULL, timeout=15, input=input, env=local_env)
+                                   stderr=subprocess.DEVNULL, timeout=15, input=input, env=local_git_environment())
 
 
 def frozen_blobs(revisions):
