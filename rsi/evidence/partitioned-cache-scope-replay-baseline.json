@@ -1,10 +1,10 @@
 {
-  "candidate_base": "8761789a6b3330b7ad77b57377c3950886c51414",
+  "candidate_base": "2585b128256e19459c399aa497bf5f04b591d599",
   "candidate_dirty": false,
-  "elapsed_ms": 21,
+  "elapsed_ms": 17,
   "passed": null,
-  "protocol_anchor": "8761789a6b3330b7ad77b57377c3950886c51414",
-  "protocol_digest": "d47814ed4ae5f2926108393b64d0eb1b41426fbc1cdce9ff0e4f087f751c9069",
+  "protocol_anchor": "2585b128256e19459c399aa497bf5f04b591d599",
+  "protocol_digest": "5ee4934c46e2a067a38135b4e679e0ab181464172408b279d1ff46972b6342b9",
   "rows": {
     "age": {
       "correct": false,
