@@ -799,6 +799,24 @@
       "status": "accepted",
       "suite": "partitioned-cache-scope-replay"
     },
+    "postgres-execution-plan-evidence": {
+      "estimate": {
+        "confidence": ".89",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".94",
+        "impact_usd": 80,
+        "implementation_usd": 12,
+        "information_usd": 22,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 29,
+        "tokens": 3950
+      },
+      "hypothesis": "Import bounded offline PostgreSQL JSON plans into sanitized work evidence. Distinguish planned rows from observed scan visits, account for repeated nodes and inclusive buffers, and preserve unknown fields without leaking query or relation data.",
+      "status": "queued",
+      "suite": null
+    },
     "priced-reporting-gap-headroom": {
       "baseline_commit": "6dfc50c935e802b4e926f6008b92c0523ec615b4",
       "estimate": {
@@ -1161,6 +1179,7 @@
       "suite": "supabase-embedded-wildcard-projection"
     },
     "supabase-exact-count-cost-signal": {
+      "baseline_commit": "4cc4e2487edae126695b2813e49e77358a7e54e7",
       "estimate": {
         "confidence": ".9",
         "effort_usd": 1,
@@ -1174,9 +1193,13 @@
         "seconds": 28,
         "tokens": 3900
       },
+      "evidence": "rsi/evidence/supabase-exact-count-cost-signal.json",
+      "evidence_sha256": "b4269cb6b35f44229141d20137426f48dff3006cadfa36a9d8e7937d52ca63aa",
+      "experiment_elapsed_ms": "2109",
       "hypothesis": "Distinguish exact Supabase count work from row-body transfer when options are a confirmed literal. Preserve projection findings and test real local PostgreSQL scan work, precise indexed counts and planner error before suggesting that approximation can help.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "2d1f1b2286b9a18365c9b186aa264fc15d07877e",
+      "status": "accepted",
+      "suite": "supabase-exact-count-cost-signal"
     },
     "supabase-head-projection-parity": {
       "baseline_commit": "363fb501dc087dfb310d7db4434a8c92745ce985",

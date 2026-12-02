@@ -213,6 +213,18 @@
         "traffic"
       ]
     },
+    "exact-postgrest-count-work": {
+      "conditions": "This is local PostgreSQL 14.20 execution evidence and static Supabase syntax. Profile real filters, indexes and output requirements. Use planned or cached values only when consumers tolerate estimation or staleness.",
+      "evidence": "rsi/evidence/supabase-exact-count-cost-signal.json",
+      "lesson": "An exact count on a nonindexed 20,000-row fixture examined the whole relation, while an indexed exact lookup examined one. After a simulated change the planner estimated 300 matches and the exact query returned 10,100. Six supported literal options now produce a separate count signal.",
+      "status": "validated",
+      "tags": [
+        "supabase",
+        "database",
+        "overhead",
+        "analysis"
+      ]
+    },
     "explicit-recoverable-archival": {
       "conditions": "Archive only reviewed selections already held in Git history. The receipt identifies where to recover an entry. Summaries describe active state.",
       "evidence": "rsi/evidence/bounded-archive.json",

@@ -1,0 +1,120 @@
+{
+  "baseline_commit": "4cc4e2487edae126695b2813e49e77358a7e54e7",
+  "candidate_base": "0a4bf3f14699f8983e282c921cd0218bf696c29f",
+  "candidate_dirty": false,
+  "elapsed_ms": 2109,
+  "passed": true,
+  "protocol_anchor": "2d1f1b2286b9a18365c9b186aa264fc15d07877e",
+  "protocol_digest": "69ec83d81ddd51f37b0f6cbb60b538382e232fd717f76ecc6e7ccb77fe843cb4",
+  "rows": {
+    "database": {
+      "drift": {
+        "actual": 10100,
+        "buffers": 370,
+        "estimated": 300,
+        "execution_ms": 1.208,
+        "plan": "Seq Scan",
+        "planned_executed": false,
+        "visits": 20000
+      },
+      "indexed": {
+        "actual": 1,
+        "buffers": 3,
+        "estimated": 1,
+        "execution_ms": 0.054,
+        "plan": "Index Only Scan",
+        "planned_executed": false,
+        "visits": 1
+      },
+      "initial": {
+        "actual": 200,
+        "buffers": 247,
+        "estimated": 200,
+        "execution_ms": 0.831,
+        "plan": "Seq Scan",
+        "planned_executed": false,
+        "visits": 20000
+      },
+      "version": 140020
+    },
+    "dynamic-columns": {
+      "lines": [
+        3
+      ],
+      "ordinary": "6e6a1e970b1b1fe75c0fd11056534831417df9f881b9fd89c100e6675da70664",
+      "other": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "estimated": {
+      "lines": [],
+      "ordinary": "6e6a1e970b1b1fe75c0fd11056534831417df9f881b9fd89c100e6675da70664",
+      "other": "d7d91754a301d29dedab3af6ffee89113f46804a3d8883f7b5ec7e48072d03e3"
+    },
+    "head-exact": {
+      "lines": [
+        3
+      ],
+      "ordinary": "6e6a1e970b1b1fe75c0fd11056534831417df9f881b9fd89c100e6675da70664",
+      "other": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "mutation": {
+      "lines": [],
+      "ordinary": "6e6a1e970b1b1fe75c0fd11056534831417df9f881b9fd89c100e6675da70664",
+      "other": "d7d91754a301d29dedab3af6ffee89113f46804a3d8883f7b5ec7e48072d03e3"
+    },
+    "narrow-filtered": {
+      "lines": [
+        3
+      ],
+      "ordinary": "6e6a1e970b1b1fe75c0fd11056534831417df9f881b9fd89c100e6675da70664",
+      "other": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "override": {
+      "lines": [],
+      "ordinary": "6e6a1e970b1b1fe75c0fd11056534831417df9f881b9fd89c100e6675da70664",
+      "other": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "planned": {
+      "lines": [],
+      "ordinary": "6e6a1e970b1b1fe75c0fd11056534831417df9f881b9fd89c100e6675da70664",
+      "other": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "quoted": {
+      "lines": [
+        3
+      ],
+      "ordinary": "6e6a1e970b1b1fe75c0fd11056534831417df9f881b9fd89c100e6675da70664",
+      "other": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "rows-exact": {
+      "lines": [
+        3
+      ],
+      "ordinary": "6e6a1e970b1b1fe75c0fd11056534831417df9f881b9fd89c100e6675da70664",
+      "other": "d7d91754a301d29dedab3af6ffee89113f46804a3d8883f7b5ec7e48072d03e3"
+    },
+    "spread": {
+      "lines": [],
+      "ordinary": "6e6a1e970b1b1fe75c0fd11056534831417df9f881b9fd89c100e6675da70664",
+      "other": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "string-hint": {
+      "lines": [],
+      "ordinary": "6e6a1e970b1b1fe75c0fd11056534831417df9f881b9fd89c100e6675da70664",
+      "other": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "undefined-columns": {
+      "lines": [
+        3
+      ],
+      "ordinary": "6e6a1e970b1b1fe75c0fd11056534831417df9f881b9fd89c100e6675da70664",
+      "other": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "unknown-options": {
+      "lines": [],
+      "ordinary": "6e6a1e970b1b1fe75c0fd11056534831417df9f881b9fd89c100e6675da70664",
+      "other": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  },
+  "suite": "supabase-exact-count-cost-signal",
+  "version": 1
+}
