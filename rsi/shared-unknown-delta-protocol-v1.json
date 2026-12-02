@@ -3,6 +3,7 @@
   "suites": {
     "conditional-shared-usage-delta": {
       "quality": "Keep total bills unknown. Bound a signed delta only when unknown fees or usage charges are demonstrably common within the same billing account and modeled demand. Bound shared credit saturation, preserve normal outputs, and withhold a conditional result for unmatched usage or stale or incomplete models.",
+      "scenarios": ["no-credit", "credit-ambiguous", "credit-insensitive", "strict-savings", "tie", "ineligible-common", "unpriced-common", "changed-shared-meter", "unknown-local-meter", "unshared-unpriced", "different-plan", "unknown-fixed", "known-bill", "partial", "stale", "cross-account", "fractional-charge", "demand-mismatch", "generated"],
       "trials": 100,
       "minimum_determinate": 30,
       "expected": {
