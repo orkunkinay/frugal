@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "suites": {
+    "reuse-identical-forecast-quotes": {
+      "scenarios": ["steady", "wide-steady", "wide-distinct", "same-rate-event", "changed-event", "missing-meter",
+                    "budget-crossing", "headroom", "unit-mismatch", "unpriced", "stale"],
+      "saved": {"steady": 2, "wide-steady": 2, "wide-distinct": 0, "same-rate-event": 3, "changed-event": 2,
+                "missing-meter": 2, "budget-crossing": 2, "headroom": 2, "unit-mismatch": 0, "unpriced": 0, "stale": 2},
+      "quality": "Reuse quotes only for identical priced quantities and units. Preserve serialized reports and independent mutable meter and diagnostics containers. Include numerous accounts and tiers, unknown meters, all distinct usage, budget crossing and unchanged events. Validate local performance with repeated timing and record losses separately. Quote call counts, exact output and isolation set the frozen acceptance criteria."
+    }
+  }
+}
