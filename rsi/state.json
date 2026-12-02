@@ -1099,6 +1099,24 @@
       "status": "accepted",
       "suite": "python-iteration-fanout"
     },
+    "r2-action-analytics-import": {
+      "estimate": {
+        "confidence": ".93",
+        "effort_usd": 3,
+        "experiment_usd": 0,
+        "generalisability": ".9",
+        "impact_usd": 87,
+        "implementation_usd": 15,
+        "information_usd": 24,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 57,
+        "tokens": 7750
+      },
+      "hypothesis": "A reviewed R2 actionType Analytics export can identify attempted operation classes without inventing a bill. Verify class mapping, source limits, known partial totals and redaction, and leave storage classes, auth exemptions and invoiced counts unresolved.",
+      "status": "queued",
+      "suite": null
+    },
     "reconcile-ai-token-meters": {
       "baseline_commit": "8c1b5f22b5a2b9d69ef01d55ea7d905ba0c6661e",
       "estimate": {

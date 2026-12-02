@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "suites": {
+    "r2-action-analytics-import": {
+      "scenarios": ["mixed", "unclassified", "unknown-count", "empty", "actual-zero", "at-limit", "missing-action",
+                    "duplicate", "bad-limit", "over-limit", "bad-count", "wide-window", "max-window",
+                    "extra-dimension", "graphql-errors", "another-account", "workers"],
+      "expected": {
+        "mixed": [[["23", "23"], ["25.5", "25.5"], ["7", "7"], [null, null]], false, 0, 0,
+                  {"ListObjects":"20", "PutObject":"3", "HeadObject":"5", "GetObject":"20.5", "DeleteObject":"7"}],
+        "unclassified": [[[null, "9"], [null, "4"], [null, null], ["8", "8"]], false, 1, 0,
+                         {"PutObject":"9", "GetObject":"4"}],
+        "unknown-count": [[[null, "10"], ["5", "5"], [null, null], [null, null]], false, 0, 1,
+                          {"ListObjects":"10", "PutObject":null, "GetObject":"5"}],
+        "empty": [[[null, null], [null, null], [null, null], [null, null]], false, 0, 0, {}],
+        "actual-zero": [[[null, null], ["0", "0"], [null, null], [null, null]], false, 0, 0, {"GetObject":"0"}],
+        "at-limit": [[[null, "2"], [null, "7"], [null, null], [null, null]], true, 0, 0, {"PutObject":"2", "GetObject":"7"}],
+        "missing-action": [[[null, null], [null, "4"], [null, null], ["9", "9"]], false, 1, 0, {"GetObject":"4"}],
+        "max-window": [[[null, null], ["9", "9"], [null, null], [null, null]], false, 0, 0, {"HeadObject":"9"}]
+      },
+      "errors": {
+        "duplicate": "R2 operations require one group per action",
+        "bad-limit": "R2 operation group limit must be between 1 and 10000",
+        "over-limit": "R2 operation groups exceed the recorded limit",
+        "bad-count": "decimal must be finite and within the supported range and precision",
+        "wide-window": "R2 operation analytics windows cannot exceed 31 days",
+        "extra-dimension": "R2 operation groups must use only actionType and sum.requests",
+        "graphql-errors": "Cloudflare Analytics response contains errors",
+        "another-account": "expected an export scoped to one Cloudflare account"
+      },
+      "quality": "Import the published actionType and sum.requests shape from one account. Keep adaptive attempts separate from billed counts, preserve explicit zero, and disclose missing classification and possible truncation. Redact other source labels and preserve ordinary Workers summary behavior."
+    }
+  }
+}
