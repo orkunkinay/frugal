@@ -686,6 +686,7 @@
       "suite": "model-retry-outer-provider-signals"
     },
     "monotonic-model-transport-deadline": {
+      "baseline_commit": "0fd7654d2a542a1b0558ac910ce2cd98d919e045",
       "estimate": {
         "confidence": ".95",
         "effort_usd": 5,
@@ -699,8 +700,12 @@
         "seconds": 56,
         "tokens": 7800
       },
+      "evidence": "rsi/evidence/monotonic-model-transport-deadline.json",
+      "evidence_sha256": "55bffe2decaaaed21ef087006089b1683f5a6d02de65090aa891eae4994fbb2b",
+      "experiment_elapsed_ms": "452",
       "hypothesis": "A timeout can be suppressed, and its scheduled callback may run after a request hook. Check the current monotonic deadline before each physical attempt and preserve valid rescheduling.",
-      "status": "queued",
+      "protocol_anchor": "10eccb0fb7e570eff6ff7375d3d77d845838a432",
+      "status": "accepted",
       "suite": "monotonic-model-transport-deadline"
     },
     "nested-model-retry-clamp": {

@@ -111,6 +111,18 @@
         "ai"
       ]
     },
+    "check-deadline-at-transport": {
+      "conditions": "Read the current monotonic deadline at the same boundary that reserves physical attempts. Work sent earlier can still finish or be billed. The prototype covers a specific in-process SDK and local event loop.",
+      "evidence": "rsi/evidence/monotonic-model-transport-deadline.json",
+      "lesson": "A transport request hook refused an attempt even when its timeout callback had yet to run or an adapter swallowed cancellation. The latter returned the same timeout with one physical request instead of two. An extended deadline and all eight unaffected controls retained their behavior.",
+      "status": "validated",
+      "tags": [
+        "ai",
+        "runtime",
+        "reliability",
+        "budget"
+      ]
+    },
     "checked-offline-benchmark-worktrees": {
       "conditions": "Use the checked runner for new protocols that require ordinary untracked checks. Keep ignored experiment data and unrelated artifacts outside the checkout when their influence is material. Boundary snapshots supplement reviewed inputs and isolation.",
       "evidence": "rsi/evidence/checked-frozen-worktrees.json",

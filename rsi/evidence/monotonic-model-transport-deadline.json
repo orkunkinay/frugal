@@ -1,0 +1,162 @@
+{
+  "baseline_commit": "0fd7654d2a542a1b0558ac910ce2cd98d919e045",
+  "candidate_base": "ee3622118e4e9bde28a92d8cf0b0d3ac4ce139d5",
+  "candidate_dirty": false,
+  "elapsed_ms": 452,
+  "passed": true,
+  "protocol_anchor": "10eccb0fb7e570eff6ff7375d3d77d845838a432",
+  "protocol_digest": "2a8ca3fe495a785a225180073d6dde471450461657c85d9628b573e72fa5e47f",
+  "rows": {
+    "already-sent": {
+      "baseline": {
+        "outcomes": {
+          "primary": "timeout"
+        },
+        "physical": {
+          "primary": 1
+        }
+      },
+      "guarded": {
+        "outcomes": {
+          "primary": "timeout"
+        },
+        "physical": {
+          "primary": 1
+        }
+      }
+    },
+    "detached": {
+      "baseline": {
+        "outcomes": {
+          "child": "denied",
+          "primary": "timeout"
+        },
+        "physical": {
+          "primary": 1
+        }
+      },
+      "guarded": {
+        "outcomes": {
+          "child": "denied",
+          "primary": "timeout"
+        },
+        "physical": {
+          "primary": 1
+        }
+      }
+    },
+    "extended": {
+      "baseline": "authorized",
+      "guarded": "authorized"
+    },
+    "external-cancel": {
+      "baseline": {
+        "outcomes": {
+          "primary": "cancelled"
+        },
+        "physical": {
+          "primary": 1
+        }
+      },
+      "guarded": {
+        "outcomes": {
+          "primary": "cancelled"
+        },
+        "physical": {
+          "primary": 1
+        }
+      }
+    },
+    "fast": {
+      "baseline": {
+        "outcomes": {
+          "primary": "ok"
+        },
+        "physical": {
+          "primary": 1
+        }
+      },
+      "guarded": {
+        "outcomes": {
+          "primary": "ok"
+        },
+        "physical": {
+          "primary": 1
+        }
+      }
+    },
+    "fresh-operation": {
+      "baseline": {
+        "outcomes": {
+          "fresh": "ok",
+          "primary": "timeout"
+        },
+        "physical": {
+          "fresh": 1,
+          "primary": 1
+        }
+      },
+      "guarded": {
+        "outcomes": {
+          "fresh": "ok",
+          "primary": "timeout"
+        },
+        "physical": {
+          "fresh": 1,
+          "primary": 1
+        }
+      }
+    },
+    "past-before-callback": {
+      "baseline": "authorized",
+      "guarded": "denied"
+    },
+    "retry-sleep": {
+      "baseline": {
+        "outcomes": {
+          "primary": "timeout"
+        },
+        "physical": {
+          "primary": 1
+        }
+      },
+      "guarded": {
+        "outcomes": {
+          "primary": "timeout"
+        },
+        "physical": {
+          "primary": 1
+        }
+      }
+    },
+    "shortened-before-callback": {
+      "baseline": "authorized",
+      "guarded": "denied"
+    },
+    "swallowed-cancel": {
+      "baseline": {
+        "outcomes": {
+          "primary": "timeout"
+        },
+        "physical": {
+          "primary": 2
+        }
+      },
+      "guarded": {
+        "outcomes": {
+          "primary": "timeout"
+        },
+        "physical": {
+          "primary": 1
+        }
+      }
+    },
+    "unbounded": {
+      "baseline": "authorized",
+      "guarded": "authorized"
+    }
+  },
+  "suite": "monotonic-model-transport-deadline",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
