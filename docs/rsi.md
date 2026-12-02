@@ -248,6 +248,8 @@ The warm estimate expected 40 origin reads across 1,000 requests after reuse. Th
 
 With a five-second expiry in a timed fixture, the two-slot cache needed six origin reads instead of two because demand arrived in ten-second waves. An early expiry saved one origin read in a separate eviction case by retaining a fresh entry. Seven valid timed fixtures and 120 seeded traces matched a separate reference implementation. A local input at the 20,000-request and 16-capacity limits took 57 ms. The untimed report retained its earlier format and result. [Expiry evidence](../rsi/evidence/timed-cache-replay.json)
 
+A cache limited by stored bytes can now replay footprints independently of transfer. In one fixture, a 6-byte cache bypassed a 10-byte object and needed four origin reads. The 10-byte cache admitted it, evicted both hot objects, and needed eight reads. All twelve controls and 120 seeded comparisons passed. A local run with 20,000 requests and 16 byte capacities took 103 ms. [Byte-capacity evidence](../rsi/evidence/byte-capacity-cache-replay.json)
+
 ## Measure overlapping work and its latency cost
 
 Sharing a twelve-request burst reduced modeled origin starts from twelve to one. The disjoint trace avoided none. Sharing a slow first response saved two origin starts, but two users waited longer and the largest delay was 185 ms. The seven valid cases and 120 seeded cases matched the independent scheduler. A 20,000-request local input took 14 ms. Use this to compare only work the application has verified can share a result. [Overlap evidence](../rsi/evidence/coalescing-overlap-replay.json)
@@ -480,6 +482,7 @@ python3 benchmarks/rsi_coalescing_selection.py --anchor 1ab1599 --baseline 7dbc8
 python3 benchmarks/rsi_coalescing_workers.py --anchor 6368c8b --baseline de5bb07
 python3 benchmarks/rsi_coalescing_transfer.py --anchor 2067236 --baseline 809bb38
 python3 benchmarks/rsi_workload_partition.py --anchor a18536f --baseline 4646bb7
+python3 benchmarks/rsi_byte_cache.py --anchor c35e0b4 --baseline 0095a24
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
