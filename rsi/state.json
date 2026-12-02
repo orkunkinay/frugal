@@ -276,29 +276,6 @@
       "status": "accepted",
       "suite": "bounded-first-read-http-validator"
     },
-    "bounded-physical-usage-gates": {
-      "baseline_commit": "9b860f7a3a2d79b7afc279832525dffa0b7ed017",
-      "estimate": {
-        "confidence": ".9",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".94",
-        "impact_usd": 64,
-        "implementation_usd": 12,
-        "information_usd": 21,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 34,
-        "tokens": 4450
-      },
-      "evidence": "rsi/evidence/bounded-physical-usage-gates.json",
-      "evidence_sha256": "8e57bc852dbaabe2896fcaf9c3321de3a66a5a7d96d57730d1a60a9d851cbec1",
-      "experiment_elapsed_ms": "19",
-      "hypothesis": "An opt-in absolute measured usage policy can prove pass or violation from tight bounds without waiting for an exact export. Test against all feasible values, including reserves, bounds without a ceiling, expired approvals, incompatible units and separate output gates.",
-      "protocol_anchor": "5a7b2ff43b271b9ee28f77f65ed619b56cfc3538",
-      "status": "accepted",
-      "suite": "bounded-physical-usage-gates"
-    },
     "cache-absolute-age-cap": {
       "baseline_commit": "9dedaa4ae510aeffdc0efafe61a57918c15dcb4d",
       "estimate": {
@@ -593,29 +570,6 @@
       "status": "accepted",
       "suite": "measured-workload-partition-gate"
     },
-    "minimum-batch-wait-cap": {
-      "baseline_commit": "b07141465c42c393a1abc86aacaa8c48b9b76dee",
-      "estimate": {
-        "confidence": ".89",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".9",
-        "impact_usd": 62,
-        "implementation_usd": 9,
-        "information_usd": 18,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 29,
-        "tokens": 3600
-      },
-      "evidence": "rsi/evidence/minimum-batch-wait-cap.json",
-      "evidence_sha256": "9f2af18c258774070b12a55644e985f6d960ca7a03b6a4ca5cf270252d9610db",
-      "experiment_elapsed_ms": "61",
-      "hypothesis": "A monotone search can recover the smallest global wait allowance that reaches a target number of FIFO batches within every job\u2019s original cap. Verify attainable and unattainable goals, exact thresholds and bounded local analysis work.",
-      "protocol_anchor": "00b5c5a63a210f200ec43ce25dcbfd504605c4c4",
-      "status": "accepted",
-      "suite": "minimum-batch-wait-cap"
-    },
     "offline-audit-git-object-access": {
       "baseline_commit": "beabded81a046e79b2604f608c8062a7702a8a44",
       "estimate": {
@@ -753,29 +707,6 @@
       "protocol_anchor": "1e7762ec736a2b8a7fd00905c5d11fc2b76e14aa",
       "status": "accepted",
       "suite": "partial-token-quota-bounds"
-    },
-    "postgres-execution-plan-evidence": {
-      "baseline_commit": "0105e4257cbaabbd41023d7248d04bbdd8ae28b8",
-      "estimate": {
-        "confidence": ".89",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".94",
-        "impact_usd": 80,
-        "implementation_usd": 12,
-        "information_usd": 22,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 29,
-        "tokens": 3950
-      },
-      "evidence": "rsi/evidence/postgres-execution-plan-evidence.json",
-      "evidence_sha256": "31bc538b0f54f290ebec477d0a2796080691c43cba585b2202256bd7401cd065",
-      "experiment_elapsed_ms": "1277",
-      "hypothesis": "Import bounded offline PostgreSQL JSON plans into sanitized work evidence. Distinguish planned rows from observed scan visits, account for repeated nodes and inclusive buffers, and preserve unknown fields without leaking query or relation data.",
-      "protocol_anchor": "0a3c58870558d425afb34aa9cce995b0ca35d58a",
-      "status": "accepted",
-      "suite": "postgres-execution-plan-evidence"
     },
     "postgres-inclusive-function-time-additivity": {
       "baseline_commit": "66d586df3668bbd91e36c946aa78d06673cff37d",
@@ -1121,29 +1052,6 @@
       "protocol_anchor": "396628d174341a9a248a2bb7307cc78ab8d66578",
       "status": "accepted",
       "suite": "reconcile-ai-token-meters"
-    },
-    "reconciled-usage-policy-export": {
-      "baseline_commit": "76f195cf70643636bc5db291b86cea332271e093",
-      "estimate": {
-        "confidence": ".91",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".92",
-        "impact_usd": 55,
-        "implementation_usd": 8,
-        "information_usd": 18,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 29,
-        "tokens": 3650
-      },
-      "evidence": "rsi/evidence/reconciled-usage-policy-export.json",
-      "evidence_sha256": "3d5abba754ab37491c1ac41d48d9ca214e3603a34dd0c1b28c4fd3319d6dfc18",
-      "experiment_elapsed_ms": "1314",
-      "hypothesis": "Reconciliation can produce measured policy input directly, avoiding manual copying that can lose unknowns or turn a range into a point. Preserve the ordinary evidence audit and verify release checks on exact, bounded, conflicting and unavailable inputs.",
-      "protocol_anchor": "c303d16b9254628296ad0cdee2a45357146554e5",
-      "status": "accepted",
-      "suite": "reconciled-usage-policy-export"
     },
     "repeat-external-budget-checkpoint": {
       "baseline_commit": "e4bcc1ffade1d2b466ba3958aca1ad6d16d38668",

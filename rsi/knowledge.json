@@ -326,18 +326,6 @@
         "measurement"
       ]
     },
-    "measured-usage-bound-proofs": {
-      "conditions": "Use trusted measured bounds on the same meter and scope with absolute resource limits. Keep unavailable endpoints distinct from observed zero, and keep money, ratios and before/after growth on their existing evidence requirements.",
-      "evidence": "rsi/evidence/bounded-physical-usage-gates.json",
-      "lesson": "Opt-in absolute usage rules matched all 100 independently enumerated outcomes. A range across a financial limit stays unknown. Sound endpoint checks preserve approved exceptions and separately required output fingerprints.",
-      "status": "validated",
-      "tags": [
-        "measurement",
-        "policy",
-        "billing",
-        "quality"
-      ]
-    },
     "messages-cache-meter-evidence": {
       "conditions": "Use the reviewed final usage object for one model, account and rate class. Ordinary input excludes cache reads and writes for this response schema. Confirm pricing and tool charges independently.",
       "evidence": "rsi/evidence/direct-messages-cache-meter-import.json",
@@ -348,18 +336,6 @@
         "measurement",
         "billing",
         "caching"
-      ]
-    },
-    "minimum-observed-batch-wait": {
-      "conditions": "Set a target group count and explicit per-job wait limits. Use the smallest feasible allowance on the observed arrival trace and reserve time for actual ledger, queue and application work separately.",
-      "evidence": "rsi/evidence/minimum-batch-wait-cap.json",
-      "lesson": "Three milliseconds was enough to achieve two groups on the eight-job burst trace. Empty or already-ready targets used zero wait, impossible sparse targets stayed unreachable, and all 90 seeded cases matched exhaustive search.",
-      "status": "validated",
-      "tags": [
-        "runtime",
-        "scheduling",
-        "performance",
-        "overhead"
       ]
     },
     "nested-postgres-timing-overlap": {
@@ -559,18 +535,6 @@
         "bandwidth"
       ]
     },
-    "reconciled-measured-policy-input": {
-      "conditions": "Use the offline audit report for source provenance and its measurement export for resource rules. Confirm scope and output independently and compare available bounds against an explicitly selected policy. Treat invoice data separately.",
-      "evidence": "rsi/evidence/reconciled-usage-policy-export.json",
-      "lesson": "All 14 CLI controls preserved exact usage, ranges and unavailable readings in the same standard measured input. A 30\u201370 range passed a cap of 70, failed as unknown against 60, and proved a violation against 29. Complete meter matching did not satisfy a monetary cap.",
-      "status": "validated",
-      "tags": [
-        "measurement",
-        "policy",
-        "billing",
-        "overhead"
-      ]
-    },
     "required-observation-availability": {
       "conditions": "A frozen paired protocol must name its required observation and quality fields. Declare unavailable data explicitly. Qualified historical decisions continue to use their prior rules. To repeat an inconclusive trial, plan a separately recorded follow-up with evidence for the missing observation.",
       "evidence": "rsi/evidence/incomplete-candidate-evidence.json",
@@ -629,17 +593,6 @@
         "storage",
         "allowance",
         "analysis"
-      ]
-    },
-    "sanitized-postgres-plan-work": {
-      "conditions": "Use a reviewed offline capture and retain no raw query or schema text in reports. Scan visits are approximate, may omit some work, and cannot be put on an invoice. Confirm query outputs, permissions and workload independently.",
-      "evidence": "rsi/evidence/postgres-execution-plan-evidence.json",
-      "lesson": "A local executed plan showed 20,000 scan visits and one aggregate result row. Loop-aware proxies captured repeated scans, and inclusive buffer counters were read once at the root. Planned and incomplete observations did not become zero.",
-      "status": "validated",
-      "tags": [
-        "database",
-        "measurement",
-        "experiments"
       ]
     },
     "scoped-topic-prerequisites": {
