@@ -407,6 +407,18 @@
         "overhead"
       ]
     },
+    "offline-git-evidence-boundaries": {
+      "conditions": "Deep audit needs the pinned Git objects locally. Git versions without lazy-fetch suppression may still attempt a child fetch, but the transport allowlist blocks access. Complete local and previously hydrated evidence retain their verdicts.",
+      "evidence": "rsi/evidence/offline-audit-git-object-access.json",
+      "lesson": "Cold partial clones fetched two objects in the old audit. Offline verification left them unverified without starting a transport or retaining a pack. The quick checksum and complete local evidence cases stayed the same.",
+      "status": "validated",
+      "tags": [
+        "benchmark",
+        "overhead",
+        "git",
+        "measurement"
+      ]
+    },
     "offline-revalidation-work-evidence": {
       "conditions": "Use ordered authorized requests and independently established matches for exact representations. Digests are initially cold, filled promptly and kept per scope. The replay uses modeled work counts and response body bytes, excluding calls to obtain versions or infrastructure fees.",
       "evidence": "rsi/evidence/offline-http-validator-replay.json",

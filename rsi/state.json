@@ -778,6 +778,7 @@
       "suite": "minimum-batch-wait-cap"
     },
     "offline-audit-git-object-access": {
+      "baseline_commit": "beabded81a046e79b2604f608c8062a7702a8a44",
       "estimate": {
         "confidence": ".94",
         "effort_usd": 2,
@@ -791,9 +792,13 @@
         "seconds": 47,
         "tokens": 6200
       },
+      "evidence": "rsi/evidence/offline-audit-git-object-access.json",
+      "evidence_sha256": "e4f40fcb9795edd472fa8ca313810ea62a1e4a372cf0356532dcd22cf59324dd",
+      "experiment_elapsed_ms": "357",
       "hypothesis": "Audit commands can trigger implicit lazy fetches on partial Git clones. Prevent transport in read-only verification, preserve complete local evidence, and report missing pins without downloading them.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "b72f789222a76e1a2eb7c24f8bd7d1142765bf50",
+      "status": "accepted",
+      "suite": "offline-audit-git-object-access"
     },
     "offline-http-validator-replay": {
       "baseline_commit": "20458e72cc8c9a13f2a7c9c7c441f195c430d089",

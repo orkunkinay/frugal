@@ -1,0 +1,98 @@
+{
+  "baseline_commit": "beabded81a046e79b2604f608c8062a7702a8a44",
+  "candidate_base": "282b7730ae79e27b470e6d6365be2915891201e3",
+  "candidate_dirty": false,
+  "elapsed_ms": 357,
+  "passed": true,
+  "protocol_anchor": "b72f789222a76e1a2eb7c24f8bd7d1142765bf50",
+  "protocol_digest": "588c3fbe715b36c166c10174fff90b362a64aef3bce3a9464f2a2546034da19a",
+  "rows": {
+    "batch-missing": {
+      "fetches": 0,
+      "git_started": true,
+      "pack_growth": 0,
+      "result": {
+        "checked": 8,
+        "issues": {
+          "fixture-0": "frozen-check-failed",
+          "fixture-1": "frozen-check-failed",
+          "fixture-2": "frozen-check-failed",
+          "fixture-3": "frozen-check-failed",
+          "fixture-4": "frozen-check-failed",
+          "fixture-5": "frozen-check-failed",
+          "fixture-6": "frozen-check-failed",
+          "fixture-7": "frozen-check-failed"
+        },
+        "pass_": false,
+        "version": 1
+      },
+      "transports": 0
+    },
+    "complete": {
+      "fetches": 0,
+      "git_started": true,
+      "pack_growth": 0,
+      "result": {
+        "checked": 1,
+        "issues": {},
+        "pass_": true,
+        "version": 1
+      },
+      "transports": 0
+    },
+    "legacy-no-lazy-variable": {
+      "fetches": 1,
+      "git_started": true,
+      "pack_growth": 0,
+      "result": {
+        "checked": 1,
+        "issues": {
+          "fixture-0": "frozen-check-failed"
+        },
+        "pass_": false,
+        "version": 1
+      },
+      "transports": 0
+    },
+    "local-pins": {
+      "fetches": 0,
+      "git_started": true,
+      "pack_growth": 0,
+      "result": {
+        "checked": 1,
+        "issues": {},
+        "pass_": true,
+        "version": 1
+      },
+      "transports": 0
+    },
+    "missing-pins": {
+      "fetches": 0,
+      "git_started": true,
+      "pack_growth": 0,
+      "result": {
+        "checked": 1,
+        "issues": {
+          "fixture-0": "frozen-check-failed"
+        },
+        "pass_": false,
+        "version": 1
+      },
+      "transports": 0
+    },
+    "quick": {
+      "fetches": 0,
+      "git_started": false,
+      "pack_growth": 0,
+      "result": {
+        "checked": 1,
+        "issues": {},
+        "pass_": true,
+        "version": 1
+      },
+      "transports": 0
+    }
+  },
+  "suite": "offline-audit-git-object-access",
+  "version": 1
+}
