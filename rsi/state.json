@@ -184,6 +184,24 @@
       "status": "accepted",
       "suite": "route-change-bounds"
     },
+    "bounded-multi-order-scheduling": {
+      "estimate": {
+        "confidence": ".88",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".92",
+        "impact_usd": 50,
+        "implementation_usd": 7,
+        "information_usd": 14,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 25,
+        "tokens": 3500
+      },
+      "hypothesis": "Compare a bounded set of alternative ranking orders for larger feasible queues. Keep the current plan available, measure plan value against an integer-budget oracle on representative holdouts, and accept only gains that justify the search overhead.",
+      "status": "queued",
+      "suite": null
+    },
     "bounded-sqlite-replay-hints": {
       "baseline_commit": "a900d3ab4d32d98db5645c756cb637c3fabf722f",
       "estimate": {
@@ -552,6 +570,7 @@
       "suite": "interval-frontier"
     },
     "ignore-infeasible-scheduling-options": {
+      "baseline_commit": "c3d0ec147563df3563e3ddf95c1b6c6dfb9e9c1b",
       "estimate": {
         "confidence": ".92",
         "effort_usd": 1,
@@ -565,9 +584,13 @@
         "seconds": 24,
         "tokens": 3400
       },
+      "evidence": "rsi/evidence/ignore-infeasible-scheduling-options.json",
+      "evidence_sha256": "6f77a9b5d767cdd0fc30b8300858c572030f2e58e88f8a127bfe6583dcb7b5ed",
+      "experiment_elapsed_ms": "32",
       "hypothesis": "Decide whether exact scheduling is affordable based on the experiments that can individually fit the current time and context budgets. Test whether over-budget options can accidentally switch a small feasible subset to greedy selection while keeping large feasible queues bounded.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "dcadd23015081c266d1aae2ef291710e0403699d",
+      "status": "accepted",
+      "suite": "ignore-infeasible-scheduling-options"
     },
     "incomplete-candidate-evidence": {
       "baseline_commit": "d93522d215acd11e91fac0574b46dfa926ec15bf",

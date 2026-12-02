@@ -577,6 +577,18 @@
         "bandwidth"
       ]
     },
+    "session-feasible-queue": {
+      "conditions": "The search change applies when at most twelve eligible trials can individually fit the current budgets. Larger feasible queues still use the existing fallback, and high-risk and paid trials remain subject to authorization. All scores are synthetic planning inputs.",
+      "evidence": "rsi/evidence/ignore-infeasible-scheduling-options.json",
+      "lesson": "Removing individually unfit choices before selecting the algorithm restored exact plans for sixty seeded queues. The time and context controls raised estimated values from 12 to 18 and 6 to 16 while preserving deferrals.",
+      "status": "validated",
+      "tags": [
+        "planning",
+        "overhead",
+        "experiments",
+        "budget"
+      ]
+    },
     "shared-account-quota-context": {
       "conditions": "Supply unchanged context for a matching billing scope and profile. Keep app demand separate from invoice usage, and do not treat missing input as zero.",
       "evidence": "rsi/evidence/shared-allowance.json",

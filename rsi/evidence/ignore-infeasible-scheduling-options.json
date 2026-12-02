@@ -1,0 +1,97 @@
+{
+  "baseline_commit": "c3d0ec147563df3563e3ddf95c1b6c6dfb9e9c1b",
+  "candidate_base": "02cb77229456ef553ab085060a7c75fb99e62ee8",
+  "candidate_dirty": false,
+  "elapsed_ms": 32,
+  "passed": true,
+  "protocol_anchor": "dcadd23015081c266d1aae2ef291710e0403699d",
+  "protocol_digest": "78b519d517e7d12b71884a92788ba35499b5e158812ff52ba039d2bb8417698b",
+  "rows": {
+    "authorized-only": {
+      "correct": true,
+      "groups": 7,
+      "ids": [
+        "h01",
+        "h02"
+      ],
+      "mode": "bounded-exact",
+      "value": 18
+    },
+    "boundary": {
+      "correct": true,
+      "groups": 298,
+      "ids": [
+        "h01",
+        "h02"
+      ],
+      "mode": "bounded-exact",
+      "value": 18
+    },
+    "context-trap": {
+      "correct": true,
+      "groups": 7,
+      "ids": [
+        "h01",
+        "h02"
+      ],
+      "mode": "bounded-exact",
+      "value": 16
+    },
+    "empty": {
+      "correct": true,
+      "groups": 0,
+      "ids": [],
+      "mode": "bounded-exact",
+      "value": 0
+    },
+    "large": {
+      "correct": true,
+      "groups": 0,
+      "ids": [
+        "h60",
+        "h50",
+        "h30"
+      ],
+      "mode": "greedy",
+      "value": 143
+    },
+    "seeded": {
+      "correct": 60,
+      "count": 60,
+      "groups": 2509,
+      "value": 1996
+    },
+    "short": {
+      "correct": true,
+      "groups": 7,
+      "ids": [
+        "h01",
+        "h02"
+      ],
+      "mode": "bounded-exact",
+      "value": 18
+    },
+    "time-trap": {
+      "correct": true,
+      "groups": 7,
+      "ids": [
+        "h01",
+        "h02"
+      ],
+      "mode": "bounded-exact",
+      "value": 18
+    },
+    "zero-token": {
+      "correct": true,
+      "groups": 7,
+      "ids": [
+        "h01",
+        "h02"
+      ],
+      "mode": "bounded-exact",
+      "value": 18
+    }
+  },
+  "suite": "ignore-infeasible-scheduling-options",
+  "version": 1
+}
