@@ -322,6 +322,24 @@
       "status": "accepted",
       "suite": "cloudflare-r2-rounded-catalog"
     },
+    "conditional-shared-usage-delta": {
+      "estimate": {
+        "confidence": ".94",
+        "effort_usd": 5,
+        "experiment_usd": 0,
+        "generalisability": ".98",
+        "impact_usd": 180,
+        "implementation_usd": 15,
+        "information_usd": 55,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 59,
+        "tokens": 7900
+      },
+      "hypothesis": "A demonstrably unchanged but unmeasured bill line need not hide the difference between two architectures. Check whether shared credit can change its sign, and leave unrelated unknowns or mismatched usage unresolved.",
+      "status": "queued",
+      "suite": "conditional-shared-usage-delta"
+    },
     "continuous-marginal-meter-bounds": {
       "baseline_commit": "9ad931419bdd51a8b76eec406c380870ce685b0f",
       "estimate": {
