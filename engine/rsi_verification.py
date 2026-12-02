@@ -13,6 +13,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "scenario-regret-frontier": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "transferable-cache-scope-allocation": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "partitioned-cache-scope-replay": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "bounded-multi-order-scheduling": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -44,6 +45,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "scenario-regret-frontier": ("rsi/scenario-regret-protocol-v1.json", "benchmarks/rsi_scenario_regret.py"),
     "transferable-cache-scope-allocation": ("rsi/cache-allocation-transfer-protocol-v1.json",
                                            "benchmarks/rsi_cache_allocation_transfer.py"),
     "partitioned-cache-scope-replay": ("rsi/partitioned-cache-protocol-v1.json", "benchmarks/rsi_partitioned_cache.py"),
@@ -574,6 +576,11 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                               for key, row in rows.items() if key != "unpriced-storage")
                       and any(row["direction"] == "lower" for row in rows.values())
                       and rows["unpriced-storage"]["direction"] == "unknown")
+        elif suite == "scenario-regret-frontier":
+            passed = all(row["raw"] == reference[key]["raw"] and row["fixtures"] == (50 if key == "seeded" else 1)
+                         and (row["error"] == contract["errors"][key] if key in contract["errors"] else
+                              row["correct"] is True and row["winners"] == contract["winners"].get(key))
+                         for key, row in rows.items())
         elif suite == "cache-retention-cost-inversion":
             matched = [rows[key] for key in contract["comparable_with_savings"]]
             passed = (rows == reference and all(row["correct"] is True for row in rows.values())

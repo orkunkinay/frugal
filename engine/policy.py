@@ -241,6 +241,13 @@ def frontier(document):
     objectives = document["objectives"]
     if not objectives or any(direction not in {"min", "max"} for direction in objectives.values()):
         raise ValueError("objectives require min/max directions")
+    regret_metric = document.get("regret_metric")
+    if "regret_metric" in document:
+        if mode != "paired-scenarios":
+            raise ValueError("regret requires paired scenarios")
+        if not isinstance(regret_metric, str) or regret_metric not in objectives:
+            raise ValueError("regret metric must name a declared objective")
+        regret_direction = objectives[regret_metric]
     alternatives = document["alternatives"]
     use_intervals = mode == "intervals"
     report_uncertainty = mode != "points"
@@ -285,7 +292,32 @@ def frontier(document):
     result = dict(version=1, efficient=efficient, excluded=excluded, feasible=sorted(eligible))
     if report_uncertainty:
         result["uncertain"] = uncertain
+    if regret_metric is not None:
+        positions = {key: index for index, key in enumerate(objectives)}
+        columns = {case: positions[f"{case}/{regret_metric}"] for case in document["scenarios"]}
+        result["regret"] = scenario_regret(regret_metric, regret_direction, columns, eligible, efficient)
     return result
+
+
+def scenario_regret(metric, direction, columns, eligible, efficient):
+    report = dict(metric=metric, direction=direction, reference={}, alternatives={}, winners=[])
+    if not eligible:
+        return report
+    by_option = {name: {} for name in eligible}
+    with localcontext(Context(prec=64)):
+        for case, position in columns.items():
+            # Paired objective vectors are already oriented toward smaller values.
+            values = {name: vector[position][0] for name, vector in eligible.items()}
+            best = min(values.values())
+            report["reference"][case] = dict(value=best if direction == "min" else best.copy_negate(),
+                                              alternatives=sorted(name for name, value in values.items() if value == best))
+            for name, value in values.items():
+                by_option[name][case] = value - best
+    report["alternatives"] = {name: dict(worst=max(cases.values()), by_scenario=cases)
+                              for name, cases in by_option.items()}
+    minimum = min(report["alternatives"][name]["worst"] for name in efficient)
+    report["winners"] = [name for name in efficient if report["alternatives"][name]["worst"] == minimum]
+    return report
 
 
 def pair_scenarios(document, objectives, limits, alternatives):
