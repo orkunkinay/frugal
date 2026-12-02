@@ -329,6 +329,7 @@ class Governor:
             total, previous, frozen = self.state(execute)
             if any(usage[key] < previous[key] for key in self.dims):
                 raise ValueError("external usage cannot decrease during a cycle")
-            frozen = frozen or any(total[key] + usage[key] > self.dims[key] for key in self.dims)
-            execute("UPDATE frugal_cycles SET external = ?, frozen = ? WHERE start = ?",
-                        (compact(usage), int(frozen), self.start))
+            should_freeze = frozen or any(total[key] + usage[key] > self.dims[key] for key in self.dims)
+            if usage != previous or should_freeze != frozen:
+                execute("UPDATE frugal_cycles SET external = ?, frozen = ? WHERE start = ?",
+                        (compact(usage), int(should_freeze), self.start))
