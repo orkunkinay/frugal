@@ -570,6 +570,18 @@
         "analysis"
       ]
     },
+    "select-optional-details-after-outcome": {
+      "conditions": "Only defer optional application payload materialization. Preserve required request summaries, audit events, and detailed timelines for verified critical outcomes. The controlled fixture made no provider calls and does not measure provider-added bytes, ingestion charges or timing overhead.",
+      "evidence": "rsi/evidence/outcome-aware-optional-telemetry.json",
+      "lesson": "Sending optional details after the outcome cut uncompressed fixture bytes from 19,437 to 5,353 and serializer calls from 30 to five. Required diagnostic and audit bytes matched in all 90 seeded workloads. Whole-request head sampling lost required evidence in 79.",
+      "status": "validated",
+      "tags": [
+        "observability",
+        "sampling",
+        "quality",
+        "overhead"
+      ]
+    },
     "shared-async-transport-attempt-boundary": {
       "conditions": "Select limits against successful recovery and product requirements. The prototype counts reservations before one SDK's in-process transport, and its shared state applies only within a single event loop. It does not measure provider billing.",
       "evidence": "rsi/evidence/async-model-transport-attempt-boundary.json",
