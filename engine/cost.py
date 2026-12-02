@@ -18,11 +18,36 @@ def prices(book, overrides=None):
 
 
 def meter_charge(rate, usage):
+    return charge_meter(rate, usage)[:3]
+
+
+def charge_meter(rate, usage):
+    if "billing_increment" not in rate:
+        return calculate_meter(rate, usage)
+    # Preserve a small amount above an allowance even when the amount and
+    # allowance occupy the full supported decimal range.
+    with localcontext() as context:
+        context.prec = 96
+        return calculate_meter(rate, usage)
+
+
+def calculate_meter(rate, usage):
     allowance = number(rate.get("included", 0))
     remaining = max(ZERO, allowance - usage) if "included" in rate else None
-    excess = max(ZERO, usage - allowance)
+    actual_excess = excess = max(ZERO, usage - allowance)
+    billable = None
+    if "billing_increment" in rate:
+        if "tiers" not in rate:
+            raise ValueError("billing increment requires explicit price tiers")
+        increment = number(rate["billing_increment"])
+        if not increment:
+            raise ValueError("billing increment must be positive")
+        used, fraction = excess.as_integer_ratio()
+        block, scale = increment.as_integer_ratio()
+        blocks, tail = divmod(used * scale, fraction * block)
+        billable = excess = increment * (blocks + (tail != 0))
     if "tiers" not in rate:
-        return (None if excess or "included" not in rate else ZERO), remaining, excess
+        return (None if excess or "included" not in rate else ZERO), remaining, actual_excess, billable
 
     tiers = rate["tiers"]
     if not isinstance(tiers, list) or not tiers:
@@ -48,7 +73,7 @@ def meter_charge(rate, usage):
         cost += units * price / per
         excess -= units
         previous = boundary
-    return (cost if not excess else None), remaining, max(ZERO, usage - allowance)
+    return (cost if not excess else None), remaining, actual_excess, billable
 
 
 def pricing_date(as_of):
@@ -112,11 +137,11 @@ def _quote(profiles, accounts, usage, currency, as_of):
                 amount = number(amount)
             if rate is not None and item["unit"] != rate["unit"]:
                 raise ValueError("usage unit does not match price book unit")
-            cost = remaining = excess = None
+            cost = remaining = excess = billable = None
             if rate is not None and amount is not None:
-                cost, remaining, excess = meter_charge(rate, amount)
-            elif rate is not None and "tiers" in rate:
-                meter_charge(rate, ZERO)
+                cost, remaining, excess, billable = charge_meter(rate, amount)
+            elif rate is not None and ("tiers" in rate or "billing_increment" in rate):
+                charge_meter(rate, ZERO)
             if cost is None:
                 unknown.append(scope + "/" + meter)
             else:
@@ -125,6 +150,8 @@ def _quote(profiles, accounts, usage, currency, as_of):
                     eligible += cost
             lines[meter] = dict(value=amount, unit=item["unit"], cost=cost,
                                 allowance_remaining=remaining, beyond_included=excess)
+            if rate is not None and "billing_increment" in rate:
+                lines[meter]["billable_quantity"] = billable
         credit = min(eligible, number(profile.get("credit", 0)))
         subtotal = (fee if fee is not None else ZERO) + gross - credit
         known += subtotal

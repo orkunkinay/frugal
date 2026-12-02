@@ -13,6 +13,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "rounded-monthly-billable-quantities": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "postgres-self-time-meter-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                           "benchmarks/rsi_postgres_function_evidence.py",
                                           "benchmarks/rsi_postgres_inclusive_time.py",
@@ -227,6 +228,8 @@ SUITES = {
     "incomplete-candidate-evidence": ("rsi/evidence-completeness-protocol-v1.json",
                                       "benchmarks/rsi_evidence_completeness.py"),
     "paired-net-value-scenarios": ("rsi/paired-net-value-protocol-v1.json", "benchmarks/rsi_paired_net_value.py"),
+    "rounded-monthly-billable-quantities": ("rsi/billing-increments-protocol-v1.json",
+                                           "benchmarks/rsi_billing_increments.py"),
     "postgres-self-time-meter-evidence": ("rsi/postgres-self-time-protocol-v1.json",
                                           "benchmarks/rsi_postgres_self_time.py"),
     "postgres-inclusive-function-time-additivity": ("rsi/postgres-inclusive-time-protocol-v1.json",
@@ -1231,6 +1234,14 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                          and (key in contract["invalid"] or (row["equals"] is True
                               and [row["values"], row["diag"]] == contract["expected"][key]))
                          for key, row in rows.items())
+        elif suite == "rounded-monthly-billable-quantities":
+            seeded = rows["seeded"]
+            passed = (reference["seeded"]["tested"] == 0
+                      and seeded["tested"] == seeded["correct"] == seeded["trials"] == contract["trials"]
+                      and all(row["error"] == contract["errors"].get(name) and row["legacy"] == reference[name]["legacy"]
+                              and (name in contract["errors"]
+                                   or (row["line"] == contract["targets"][name] and row["direct"] is True))
+                              for name, row in rows.items() if name != "seeded"))
         elif suite == "postgres-self-time-meter-evidence":
             expected_calls = {"parent": 64, "leaf": 128}
             passed = rows["live"]["obtained"]["counts"] == reference["live"]["obtained"]["counts"] == expected_calls
