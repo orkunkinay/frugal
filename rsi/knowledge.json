@@ -389,6 +389,18 @@
         "architecture"
       ]
     },
+    "outer-retry-provider-signal-boundary": {
+      "conditions": "Review SDK-specific directives and standard delay headers at the application boundary. Apply an independent deadline if lower-layer waits must be bounded. Transport attempts and virtual times do not prove billed usage or production latency.",
+      "evidence": "rsi/evidence/model-retry-outer-provider-signals.json",
+      "lesson": "The outer guard cut provider-stop and long-delay replays from three attempts to one. Moving every retry into the SDK instead stretched a late recovery from 3 to 15.5 virtual seconds. The SDK still waited 10 simulated seconds inside a single call despite the outer guard.",
+      "status": "validated",
+      "tags": [
+        "ai",
+        "runtime",
+        "reliability",
+        "overhead"
+      ]
+    },
     "paired-net-savings": {
       "conditions": "Use the same scope, period, currency, and evidence kind across declared scenarios. Match demand, functionality and metering within each pair. The envelope covers supplied scenarios with no frequency assumptions or bounds on omitted workloads.",
       "evidence": "rsi/evidence/paired-net-value-scenarios.json",

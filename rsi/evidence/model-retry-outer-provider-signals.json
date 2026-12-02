@@ -1,0 +1,201 @@
+{
+  "baseline_commit": "568ca04731657111d274e0bee241737e09e99aa3",
+  "candidate_base": "44910f38ece0aedc0b92eada7324311b932df7aa",
+  "candidate_dirty": false,
+  "elapsed_ms": 571,
+  "passed": true,
+  "protocol_anchor": "6b151ecee580a41bcd0b099cc5ae26c1b44a6ab4",
+  "protocol_digest": "c7f77dc561c6eda48e43314c21aa4bf8598df5787e07ab0bf99a85d34a302a5a",
+  "rows": {
+    "connection": {
+      "guarded": [
+        5,
+        2000,
+        "resp_fixture"
+      ],
+      "single": [
+        5,
+        7500,
+        "resp_fixture"
+      ],
+      "stacked": [
+        5,
+        2000,
+        "resp_fixture"
+      ]
+    },
+    "dated-delay": {
+      "guarded": [
+        4,
+        4000,
+        "resp_fixture"
+      ],
+      "single": [
+        4,
+        4000,
+        "resp_fixture"
+      ],
+      "stacked": [
+        4,
+        1500,
+        "resp_fixture"
+      ]
+    },
+    "inner-deadline": {
+      "guarded": [
+        2,
+        10000,
+        "resp_fixture"
+      ],
+      "single": [
+        2,
+        10000,
+        "resp_fixture"
+      ],
+      "stacked": [
+        2,
+        10000,
+        "resp_fixture"
+      ]
+    },
+    "invalid-delay": {
+      "guarded": [
+        4,
+        1500,
+        "resp_fixture"
+      ],
+      "single": [
+        4,
+        3500,
+        "resp_fixture"
+      ],
+      "stacked": [
+        4,
+        1500,
+        "resp_fixture"
+      ]
+    },
+    "long-delay": {
+      "guarded": [
+        1,
+        0,
+        "http-500"
+      ],
+      "single": [
+        1,
+        0,
+        "http-500"
+      ],
+      "stacked": [
+        3,
+        0,
+        "http-500"
+      ]
+    },
+    "past-deadline": {
+      "guarded": [
+        3,
+        1500,
+        "http-500"
+      ],
+      "single": [
+        4,
+        5500,
+        "resp_fixture"
+      ],
+      "stacked": [
+        4,
+        1500,
+        "resp_fixture"
+      ]
+    },
+    "provider-stop": {
+      "guarded": [
+        1,
+        0,
+        "http-500"
+      ],
+      "single": [
+        1,
+        0,
+        "http-500"
+      ],
+      "stacked": [
+        3,
+        0,
+        "http-500"
+      ]
+    },
+    "recovery": {
+      "guarded": [
+        6,
+        3000,
+        "resp_fixture"
+      ],
+      "single": [
+        6,
+        15500,
+        "resp_fixture"
+      ],
+      "stacked": [
+        6,
+        3000,
+        "resp_fixture"
+      ]
+    },
+    "regular": {
+      "guarded": [
+        3,
+        1500,
+        "resp_fixture"
+      ],
+      "single": [
+        3,
+        1500,
+        "resp_fixture"
+      ],
+      "stacked": [
+        3,
+        1500,
+        "resp_fixture"
+      ]
+    },
+    "short-delay": {
+      "guarded": [
+        4,
+        3500,
+        "resp_fixture"
+      ],
+      "single": [
+        4,
+        3500,
+        "resp_fixture"
+      ],
+      "stacked": [
+        4,
+        1500,
+        "resp_fixture"
+      ]
+    },
+    "sustained": {
+      "guarded": [
+        9,
+        4500,
+        "http-500"
+      ],
+      "single": [
+        9,
+        39500,
+        "http-500"
+      ],
+      "stacked": [
+        9,
+        4500,
+        "http-500"
+      ]
+    }
+  },
+  "suite": "model-retry-outer-provider-signals",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
