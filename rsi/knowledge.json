@@ -132,6 +132,18 @@
         "measurement"
       ]
     },
+    "compression-prefix-transfer": {
+      "conditions": "The initial prefix can differ from the whole representation. These local gzip level-one results use synthetic public bodies and separate encoding compatibility, output equality, CPU proxies and encoded size.",
+      "evidence": "rsi/evidence/prefix-only-compression-transfer.json",
+      "lesson": "One prefix probe cut compressor input from 403,219 to 138,072 bytes on calibration and preserved most savings there. Two held-out bodies with compressible middle or tail lost all 52\u201374 KB of savings. The rule stayed a benchmark prototype.",
+      "status": "rejected",
+      "tags": [
+        "bandwidth",
+        "compression",
+        "rendering",
+        "architecture"
+      ]
+    },
     "concurrent-immutable-reuse": {
       "conditions": "Here each authorization and latest-version lookup still runs before reuse. The prototype assumes authorization at request entry, immutable reads and a process-local cache. Treat it as unverified for production costs, durable revocation guarantees and multiple workers.",
       "evidence": "rsi/evidence/concurrent-revision.json",
