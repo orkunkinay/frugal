@@ -1,0 +1,286 @@
+{
+  "baseline_commit": "dd153b536517e0e1794061c296e97aab8c74cb3b",
+  "candidate_base": "6e5dd7958bc9e7c77ecfa4004d7024d81b715c71",
+  "candidate_dirty": false,
+  "elapsed_ms": 1,
+  "passed": true,
+  "protocol_anchor": "4951aca8f0d617310e4cba88d68d7669dd0afee9",
+  "protocol_digest": "b4da06f130653d69d9a41e8427127915a12aa808d201e1b894e2f77231b3e673",
+  "rows": {
+    "aligned": {
+      "private": true,
+      "result": {
+        "labels": [
+          "deletes",
+          "reads",
+          "writes"
+        ],
+        "statuses": [
+          [
+            "aligned",
+            "1250000",
+            "0"
+          ],
+          [
+            "aligned",
+            "16000000",
+            "0"
+          ]
+        ],
+        "truncated": false,
+        "unclassified": 0
+      },
+      "unchanged": true
+    },
+    "category-shape": {
+      "error": "invalid queue action type",
+      "private": true
+    },
+    "descriptive-null": {
+      "private": true,
+      "result": {
+        "labels": [
+          "reads",
+          "writes"
+        ],
+        "statuses": [
+          [
+            "partial",
+            "1050000",
+            null
+          ],
+          [
+            "partial",
+            "14000000",
+            null
+          ]
+        ],
+        "truncated": false,
+        "unclassified": 1
+      },
+      "unchanged": true
+    },
+    "dimensions": {
+      "error": "queue action groups require only actionType and a sum",
+      "private": true
+    },
+    "duplicate": {
+      "error": "queue actions require one row per action type",
+      "private": true
+    },
+    "empty": {
+      "private": true,
+      "result": {
+        "labels": [],
+        "statuses": [
+          [
+            "partial",
+            null,
+            null
+          ],
+          [
+            "partial",
+            null,
+            null
+          ]
+        ],
+        "truncated": false,
+        "unclassified": 0
+      },
+      "unchanged": true
+    },
+    "missing-limit": {
+      "error": "expected a reviewed Cloudflare queue analytics envelope",
+      "private": true
+    },
+    "ordinary": {
+      "private": true,
+      "result": null,
+      "unchanged": true
+    },
+    "over": {
+      "private": true,
+      "result": {
+        "labels": [
+          "deletes",
+          "reads",
+          "writes"
+        ],
+        "statuses": [
+          [
+            "groups-above-estimate",
+            "1350000",
+            "-100000"
+          ],
+          [
+            "aligned",
+            "16000000",
+            "0"
+          ]
+        ],
+        "truncated": false,
+        "unclassified": 0
+      },
+      "unchanged": true
+    },
+    "partial-error": {
+      "error": "Cloudflare Analytics response contains errors",
+      "private": true
+    },
+    "partial-values": {
+      "private": true,
+      "result": {
+        "labels": [
+          "deletes",
+          "reads",
+          "writes"
+        ],
+        "statuses": [
+          [
+            "aligned",
+            "1250000",
+            "0"
+          ],
+          [
+            "partial",
+            "5000000",
+            null
+          ]
+        ],
+        "truncated": false,
+        "unclassified": 0
+      },
+      "unchanged": true
+    },
+    "too-many": {
+      "error": "Cloudflare queue action groups exceed their recorded limit",
+      "private": true
+    },
+    "truncated": {
+      "private": true,
+      "result": {
+        "labels": [
+          "reads",
+          "writes"
+        ],
+        "statuses": [
+          [
+            "partial",
+            "1050000",
+            null
+          ],
+          [
+            "partial",
+            "14000000",
+            null
+          ]
+        ],
+        "truncated": true,
+        "unclassified": 0
+      },
+      "unchanged": true
+    },
+    "under": {
+      "private": true,
+      "result": {
+        "labels": [
+          "deletes",
+          "reads",
+          "writes"
+        ],
+        "statuses": [
+          [
+            "groups-below-estimate",
+            "1100000",
+            "150000"
+          ],
+          [
+            "aligned",
+            "16000000",
+            "0"
+          ]
+        ],
+        "truncated": false,
+        "unclassified": 0
+      },
+      "unchanged": true
+    },
+    "unknown-action": {
+      "private": true,
+      "result": {
+        "labels": [
+          "reads",
+          "writes"
+        ],
+        "statuses": [
+          [
+            "partial",
+            "1050000",
+            null
+          ],
+          [
+            "partial",
+            "14000000",
+            null
+          ]
+        ],
+        "truncated": false,
+        "unclassified": 1
+      },
+      "unchanged": true
+    },
+    "unknown-total": {
+      "private": true,
+      "result": {
+        "labels": [
+          "deletes",
+          "reads",
+          "writes"
+        ],
+        "statuses": [
+          [
+            "unavailable-total",
+            "1250000",
+            null
+          ],
+          [
+            "aligned",
+            "16000000",
+            "0"
+          ]
+        ],
+        "truncated": false,
+        "unclassified": 0
+      },
+      "unchanged": true
+    },
+    "zero": {
+      "private": true,
+      "result": {
+        "labels": [
+          "deletes",
+          "reads",
+          "writes"
+        ],
+        "statuses": [
+          [
+            "aligned",
+            "0",
+            "0"
+          ],
+          [
+            "aligned",
+            "0",
+            "0"
+          ]
+        ],
+        "truncated": false,
+        "unclassified": 0
+      },
+      "unchanged": true
+    }
+  },
+  "suite": "cloudflare-queue-action-attribution",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

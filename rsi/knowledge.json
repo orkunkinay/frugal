@@ -63,6 +63,21 @@
         "architecture"
       ]
     },
+    "attribute-queue-actions-as-sampled-estimates": {
+      "conditions": "Use the same reviewed account, filtering and window for the independent total and the ActionType query. A difference between adaptive estimates can reflect sampling, incompatible filters or incomplete data. Use actual Billable Usage for invoices.",
+      "evidence": "rsi/evidence/cloudflare-queue-action-attribution.json",
+      "lesson": "Action estimates showed reads, writes and deletes separately. One fixture had 150,000 fewer grouped operations and one 100,000 more than the independent estimate; partial or truncated inputs withheld a residual.",
+      "requires_evidence_topics": [
+        "queues"
+      ],
+      "status": "validated",
+      "tags": [
+        "queues",
+        "cloudflare",
+        "measurement",
+        "billing"
+      ]
+    },
     "authoritative-version-refresh": {
       "conditions": "Use only when the version source covers the exact authorized representation and reflects writes under the required consistency contract. On unavailable evidence, reload from the authoritative origin. Include metadata reads and writes, invalidation delivery, concurrency and shifted storage charges.",
       "evidence": "rsi/evidence/bounded-cache-version-refresh.json",
