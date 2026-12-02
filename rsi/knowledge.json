@@ -379,18 +379,6 @@
         "overhead"
       ]
     },
-    "pair-matched-architecture-scenarios": {
-      "conditions": "Pair scenarios with the same traffic, scope and quality metrics. Use a demand match where counters are available. Test stressful conditions alongside normal traffic.",
-      "evidence": "rsi/evidence/paired-scenario-frontier.json",
-      "lesson": "A common-growth fixture had overlapping independent ranges, but one alternative was better in each paired scenario. An option that broke peak latency was excluded and unmatched scenarios remained invalid.",
-      "status": "validated",
-      "tags": [
-        "architecture",
-        "forecast",
-        "quality",
-        "traffic"
-      ]
-    },
     "paired-net-savings": {
       "conditions": "Use the same scope, period, currency, and evidence kind across declared scenarios. Match demand, functionality and metering within each pair. The envelope covers supplied scenarios with no frequency assumptions or bounds on omitted workloads.",
       "evidence": "rsi/evidence/paired-net-value-scenarios.json",
@@ -578,18 +566,6 @@
         "workload"
       ]
     },
-    "separate-workload-regimes": {
-      "conditions": "Model repeat demand and newly seen keys separately. Replay both workloads and track freshness.",
-      "evidence": "benchmarks/results.json",
-      "lesson": "A fitted warm-cache model underestimated cold-key transfer by about 96% in a synthetic workload.",
-      "status": "validated",
-      "tags": [
-        "caching",
-        "traffic",
-        "forecast",
-        "bandwidth"
-      ]
-    },
     "session-feasible-queue": {
       "conditions": "The search change applies when at most twelve eligible trials can individually fit the current budgets. Larger feasible queues still use the existing fallback, and high-risk and paid trials remain subject to authorization. All scores are synthetic planning inputs.",
       "evidence": "rsi/evidence/ignore-infeasible-scheduling-options.json",
@@ -600,18 +576,6 @@
         "overhead",
         "experiments",
         "budget"
-      ]
-    },
-    "shared-account-quota-context": {
-      "conditions": "Supply unchanged context for a matching billing scope and profile. Keep app demand separate from invoice usage, and do not treat missing input as zero.",
-      "evidence": "rsi/evidence/shared-allowance.json",
-      "lesson": "An application-only improvement had a zero projected delta. Adding unchanged usage that consumed the shared allowance exposed a synthetic $3.60 reduction. Ten controls covered demand, scopes, units, unknown usage and sweeps.",
-      "status": "validated",
-      "tags": [
-        "billing",
-        "pricing",
-        "simulation",
-        "architecture"
       ]
     },
     "shared-frozen-benchmark-setup": {

@@ -115,29 +115,6 @@
       "status": "accepted",
       "suite": "batch-budget-settlement"
     },
-    "batch-in-flight-counts": {
-      "baseline_commit": "ba23c8b654098a13bfde6a450169d3fa358098f2",
-      "estimate": {
-        "confidence": ".9",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".81",
-        "impact_usd": 36,
-        "implementation_usd": 8,
-        "information_usd": 11,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 20,
-        "tokens": 2500
-      },
-      "evidence": "rsi/evidence/batch-in-flight-counts.json",
-      "evidence_sha256": "e1bf8b80aa0f2232228424d9084f2f033a78d3adf7b608a8fb2f3269581a35bb",
-      "experiment_elapsed_ms": "47",
-      "hypothesis": "Share in-flight counts for the same capped operation and fallback during a locked admission batch. Verify queue limits during mixed routing, replays, concurrent settlement and after process restart.",
-      "protocol_anchor": "3b1742e60cfce60a72e856b29a87d97b1823be72",
-      "status": "accepted",
-      "suite": "batch-in-flight-counts"
-    },
     "batched-admission-reservations": {
       "baseline_commit": "cd63006845f45754017f72850b99f0006b3c6eba",
       "estimate": {
@@ -844,52 +821,6 @@
       "protocol_anchor": "2c6a13d856f4d07d0e8281e1598b15687b8bcfe4",
       "status": "accepted",
       "suite": "paired-net-value-scenarios"
-    },
-    "paired-scenario-frontier": {
-      "baseline_commit": "5066051528cd09b13414b1002260c42d79767ffb",
-      "estimate": {
-        "confidence": ".77",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".87",
-        "impact_usd": 36,
-        "implementation_usd": 7,
-        "information_usd": 9,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 25,
-        "tokens": 2700
-      },
-      "evidence": "rsi/evidence/paired-scenario-frontier.json",
-      "evidence_sha256": "d126579a582d9adbb33132abf8eebbc934472f25a8738dce7c6f0b239087c462",
-      "experiment_elapsed_ms": "18",
-      "hypothesis": "Compare alternatives within labelled common scenarios so correlated load does not turn clear decisions into artificial overlap or let average savings hide stressed constraints.",
-      "protocol_anchor": "0a77bac290cab8318bc13e905a5ddc5ec3296f07",
-      "status": "accepted",
-      "suite": "paired-scenario-frontier"
-    },
-    "paired-sensitivity-interactions": {
-      "baseline_commit": "fd813465e5ce856b0a17dc0762aee40e966fe85d",
-      "estimate": {
-        "confidence": ".84",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".89",
-        "impact_usd": 67,
-        "implementation_usd": 10,
-        "information_usd": 13,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 26,
-        "tokens": 3300
-      },
-      "evidence": "rsi/evidence/paired-sensitivity-interactions.json",
-      "evidence_sha256": "0183b944e0109800e56fdf56bdc6d763ebb9158129256cff3f2de4571a4ed29d",
-      "experiment_elapsed_ms": "17",
-      "hypothesis": "Evaluate a requested pair of workload assumptions at four independently chosen corners. Surface departures from an additive usage or price forecast while preserving unknown values and the ordinary analysis budget.",
-      "protocol_anchor": "433c5dedf009f2416c31f7e325c00a8f199924ff",
-      "status": "accepted",
-      "suite": "paired-sensitivity-interactions"
     },
     "partitioned-cache-scope-replay": {
       "baseline_commit": "6ef8c73427df2cd43829a7772d0791fea464c19e",
