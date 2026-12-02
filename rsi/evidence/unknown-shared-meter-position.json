@@ -1,0 +1,173 @@
+{
+  "baseline_commit": "fe04ae515c6813f6f232b6c80b60ebf299e4acca",
+  "candidate_base": "c5dab32159c41b40974634ae8f7a308c09497d79",
+  "candidate_dirty": false,
+  "elapsed_ms": 74,
+  "passed": true,
+  "protocol_anchor": "c1e9446df54ea3d87bfc89f5ec66e39619b11aa9",
+  "protocol_digest": "e16d5d37b20450647259341531b322d6677a6c676fde7e9d40b5125d04e8d315",
+  "rows": {
+    "already-paid": {
+      "bounds": null,
+      "delta": "0",
+      "totals": [
+        "6",
+        "6"
+      ]
+    },
+    "always-increase": {
+      "bounds": [
+        "4",
+        "4",
+        "higher"
+      ],
+      "delta": null,
+      "totals": [
+        null,
+        null
+      ]
+    },
+    "generated": {
+      "cases": 90,
+      "determinate": 62,
+      "matched": 90,
+      "targets": "a97f90ba596849470989a59393479d07a6b3f8029046d4f21a035c5ff8b15d14",
+      "unknown": 90
+    },
+    "increase": {
+      "bounds": [
+        "0",
+        "4",
+        "undecided"
+      ],
+      "delta": null,
+      "totals": [
+        null,
+        null
+      ]
+    },
+    "ineligible-with-credit": {
+      "bounds": [
+        "-2",
+        "2",
+        "undecided"
+      ],
+      "delta": null,
+      "totals": [
+        null,
+        null
+      ]
+    },
+    "no-common-position": {
+      "bounds": null,
+      "delta": null,
+      "totals": [
+        "2",
+        null
+      ]
+    },
+    "reduce-weight": {
+      "bounds": [
+        "-4",
+        "0",
+        "undecided"
+      ],
+      "delta": null,
+      "totals": [
+        null,
+        null
+      ]
+    },
+    "same-local": {
+      "bounds": [
+        "-2",
+        "-2",
+        "lower"
+      ],
+      "delta": null,
+      "totals": [
+        null,
+        null
+      ]
+    },
+    "savings-overhang": {
+      "bounds": [
+        "-5",
+        "-1",
+        "lower"
+      ],
+      "delta": null,
+      "totals": [
+        null,
+        null
+      ]
+    },
+    "stale": {
+      "bounds": null,
+      "delta": null,
+      "totals": [
+        null,
+        null
+      ]
+    },
+    "tie-or-savings": {
+      "bounds": [
+        "-4",
+        "0",
+        "undecided"
+      ],
+      "delta": null,
+      "totals": [
+        null,
+        null
+      ]
+    },
+    "two-meters": {
+      "bounds": [
+        "-4",
+        "4",
+        "undecided"
+      ],
+      "delta": null,
+      "totals": [
+        null,
+        null
+      ]
+    },
+    "unmatched-local": {
+      "bounds": null,
+      "delta": null,
+      "totals": [
+        null,
+        null
+      ]
+    },
+    "unpriced-unknown": {
+      "bounds": null,
+      "delta": null,
+      "totals": [
+        null,
+        null
+      ]
+    },
+    "unsupported-credit": {
+      "bounds": null,
+      "delta": null,
+      "totals": [
+        null,
+        null
+      ]
+    },
+    "unsupported-finite-rate": {
+      "bounds": null,
+      "delta": null,
+      "totals": [
+        null,
+        null
+      ]
+    }
+  },
+  "suite": "unknown-shared-meter-position",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

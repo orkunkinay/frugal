@@ -74,6 +74,18 @@
         "analysis"
       ]
     },
+    "bound-unknown-billing-position": {
+      "conditions": "Use one common nonnegative account quantity, known local quantities, and fresh additive meter rates. A priced tail is required when current usage has no upper bound. Changed credit-eligible meters with active credits remain unresolved. Distinct meter bounds can be conservative when positions are linked.",
+      "evidence": "rsi/evidence/unknown-shared-meter-position.json",
+      "lesson": "A missing shared meter position no longer hid all architectural differences. Signed marginal bounds matched 90 synthetic cases and resolved 62 directions or ties. The R2 Class A example remained undecided at a possible $4.85 saving or $4.15 increase.",
+      "status": "validated",
+      "tags": [
+        "billing",
+        "cloudflare",
+        "uncertainty",
+        "architecture"
+      ]
+    },
     "bounded-input-token-counts": {
       "conditions": "All terms must be disjoint nonnegative whole token counts from the same reviewed scope. Upper bounds apply individually. Missing tariffs and complete billing evidence remain unresolved.",
       "evidence": "rsi/evidence/partial-token-quota-bounds.json",
