@@ -406,6 +406,18 @@
         "sensitivity"
       ]
     },
+    "postgres-index-maintenance-cost": {
+      "conditions": "Use durable logged tables. Match read and write mix, data, checkpoint state and output. Partial index maintenance depends on its predicate, write mix and page splits. WAL generation is local resource evidence, separate from invoices.",
+      "evidence": "rsi/evidence/postgres-read-only-index-benefit.json",
+      "lesson": "The same partial index reduced the read's scan work and increased write-ahead log bytes for qualifying inserts. Excluded inserts kept their WAL bytes but touched more shared blocks. Full table contents and query counts matched.",
+      "status": "validated",
+      "tags": [
+        "database",
+        "measurement",
+        "storage",
+        "tradeoffs"
+      ]
+    },
     "postgres-matched-scan-gates": {
       "conditions": "Use executed plans in the same fixture and fingerprint the independent actual response. Keep environment, data, demand and permissions fixed. Measure write maintenance, storage and latency separately before recommending an index.",
       "evidence": "rsi/evidence/postgres-plan-policy-proxies.json",

@@ -776,7 +776,26 @@
       "status": "accepted",
       "suite": "postgres-plan-policy-proxies"
     },
+    "postgres-plan-write-evidence": {
+      "estimate": {
+        "confidence": ".91",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".86",
+        "impact_usd": 61,
+        "implementation_usd": 8,
+        "information_usd": 24,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 26,
+        "tokens": 3450
+      },
+      "hypothesis": "Expose optional root PostgreSQL WAL counters in sanitized imports and measured checks. Preserve usage and behavior for plans without WAL evidence, and prove a same-result write regression can block release without running either statement from Frugal.",
+      "status": "queued",
+      "suite": null
+    },
     "postgres-read-only-index-benefit": {
+      "baseline_commit": "6c385979b542d5b2b7b52ac113cc64b5647a622f",
       "estimate": {
         "confidence": ".83",
         "effort_usd": 1,
@@ -790,9 +809,13 @@
         "seconds": 22,
         "tokens": 3500
       },
+      "evidence": "rsi/evidence/postgres-read-only-index-benefit.json",
+      "evidence_sha256": "19abaec8eb3f516880ec363983e410fc450c00835a8020e5a608727738d2aa8b",
+      "experiment_elapsed_ms": "1549",
       "hypothesis": "A partial index with a 100-fold reduction in observed scan visits is an unqualified improvement when the same table serves reads and writes. Test a matched read and write fixture with predicate-eligible and ineligible inserts and compare WAL and durable size.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "05aae4ff3d15a42f2c8c6aa7f0880d4820803d92",
+      "status": "rejected",
+      "suite": "postgres-read-only-index-benefit"
     },
     "priced-reporting-gap-headroom": {
       "baseline_commit": "6dfc50c935e802b4e926f6008b92c0523ec615b4",
