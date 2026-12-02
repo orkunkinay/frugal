@@ -1,0 +1,186 @@
+{
+  "candidate_base": "3fd2bd73ead78dbb40d5e5f9bc9274f99f566f49",
+  "candidate_dirty": false,
+  "elapsed_ms": 2350,
+  "passed": null,
+  "protocol_anchor": "3fd2bd73ead78dbb40d5e5f9bc9274f99f566f49",
+  "protocol_digest": "3b401838d1c141aabf30328e1e01f8ca8eaefd9c0577a8180da8886fcebfe790",
+  "rows": {
+    "correlated-key": {
+      "direct": {
+        "calls": 1,
+        "exact": true,
+        "execution_ms": null,
+        "loops": null,
+        "result": [
+          [
+            1,
+            "4a44dc15364204a80fe80e9039455cc1608281820fe2b24f1e5233ade6af1dd5"
+          ]
+        ],
+        "server_version": 140020
+      },
+      "wrapped": null
+    },
+    "correlated-wide": {
+      "direct": {
+        "calls": 20000,
+        "exact": true,
+        "execution_ms": "6.794",
+        "loops": {
+          "InitPlan": [],
+          "SubPlan": []
+        },
+        "result": [
+          [
+            2000,
+            "e718cfef61a864ee44dea6f363be88af129d7b25945fd53764f3d113b5751f9e"
+          ]
+        ],
+        "server_version": 140020
+      },
+      "wrapped": null
+    },
+    "guest": {
+      "direct": {
+        "calls": 0,
+        "exact": true,
+        "execution_ms": null,
+        "loops": null,
+        "result": [
+          [
+            0,
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ]
+        ],
+        "server_version": 140020
+      },
+      "wrapped": null
+    },
+    "key-denied": {
+      "direct": {
+        "calls": 2,
+        "exact": true,
+        "execution_ms": null,
+        "loops": null,
+        "result": [
+          [
+            0,
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ]
+        ],
+        "server_version": 140020
+      },
+      "wrapped": null
+    },
+    "key-match": {
+      "direct": {
+        "calls": 2,
+        "exact": true,
+        "execution_ms": null,
+        "loops": null,
+        "result": [
+          [
+            1,
+            "4a44dc15364204a80fe80e9039455cc1608281820fe2b24f1e5233ade6af1dd5"
+          ]
+        ],
+        "server_version": 140020
+      },
+      "wrapped": null
+    },
+    "no-identity": {
+      "direct": {
+        "calls": 20001,
+        "exact": true,
+        "execution_ms": null,
+        "loops": null,
+        "result": [
+          [
+            0,
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ]
+        ],
+        "server_version": 140020
+      },
+      "wrapped": null
+    },
+    "prepared-identity-switch": {
+      "direct": {
+        "calls": 40001,
+        "exact": true,
+        "execution_ms": null,
+        "loops": null,
+        "result": [
+          [
+            2000,
+            "e718cfef61a864ee44dea6f363be88af129d7b25945fd53764f3d113b5751f9e"
+          ],
+          [
+            2000,
+            "28b0e8c08026d1f38b68bb2d286374f528a6e343a10435b032cf12dae0f8b789"
+          ]
+        ],
+        "server_version": 140020
+      },
+      "wrapped": null
+    },
+    "prepared-role-switch": {
+      "direct": {
+        "calls": 20001,
+        "exact": true,
+        "execution_ms": null,
+        "loops": null,
+        "result": [
+          [
+            2000,
+            "e718cfef61a864ee44dea6f363be88af129d7b25945fd53764f3d113b5751f9e"
+          ],
+          [
+            0,
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          ]
+        ],
+        "server_version": 140020
+      },
+      "wrapped": null
+    },
+    "second-owner": {
+      "direct": {
+        "calls": 20001,
+        "exact": true,
+        "execution_ms": null,
+        "loops": null,
+        "result": [
+          [
+            2000,
+            "28b0e8c08026d1f38b68bb2d286374f528a6e343a10435b032cf12dae0f8b789"
+          ]
+        ],
+        "server_version": 140020
+      },
+      "wrapped": null
+    },
+    "wide": {
+      "direct": {
+        "calls": 20001,
+        "exact": true,
+        "execution_ms": "5.487",
+        "loops": {
+          "InitPlan": [],
+          "SubPlan": []
+        },
+        "result": [
+          [
+            2000,
+            "e718cfef61a864ee44dea6f363be88af129d7b25945fd53764f3d113b5751f9e"
+          ]
+        ],
+        "server_version": 140020
+      },
+      "wrapped": null
+    }
+  },
+  "suite": "rls-statement-invariant-helper-work",
+  "version": 1
+}
