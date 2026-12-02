@@ -13,6 +13,12 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "decision-led-joint-credit-refinement": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                             "benchmarks/frozen_checked.py", "engine/git_access.py",
+                                             "benchmarks/fixtures/joint_credit_envelope.py",
+                                             "benchmarks/fixtures/joint_credit_frontier.py",
+                                             "benchmarks/rsi_joint_credit_frontier.py",
+                                             "benchmarks/rsi_joint_marginal_credit.py"),
     "bounded-joint-credit-frontier": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
                                      "engine/git_access.py", "benchmarks/fixtures/joint_credit_envelope.py",
                                      "benchmarks/rsi_joint_marginal_credit.py"),
@@ -185,6 +191,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "decision-led-joint-credit-refinement": ("rsi/contested-credit-protocol-v1.json",
+                                             "benchmarks/rsi_contested_credit_decision.py"),
     "bounded-joint-credit-frontier": ("rsi/joint-credit-frontier-protocol-v1.json",
                                      "benchmarks/rsi_joint_credit_frontier.py"),
     "joint-increment-shared-credit": ("rsi/joint-credit-protocol-v1.json",
@@ -832,6 +840,23 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "decision-led-joint-credit-refinement":
+            def refined_credit_decision(name, expected):
+                row, old = rows[name], reference[name]
+                result = row["result"]
+                if (old["result"] is not None or result is None
+                        or any(row[key] != old[key] for key in ("actual", "limit", "extra", "baseline", "before"))):
+                    return False
+                low, high, limit = result["witness"], result["upper"], row["limit"]
+                decision = "within" if high <= limit else "exceeds" if low > limit else "unknown"
+                return (low <= row["actual"] <= high and 0 <= result["work"] <= row["extra"]
+                        and [low, high, decision, result["work"] == 0] == expected)
+            row, old = rows["seeded"], reference["seeded"]
+            passed = (all(refined_credit_decision(name, expected) for name, expected in contract["expected"].items())
+                      and row["cases"] == row["feasible"] == contract["trials"] and row["checksum"] == old["checksum"]
+                      and row["baseline_unknown"] == old["baseline_unknown"]
+                      and row["skip_work"] == row["cases"] - row["baseline_unknown"]
+                      and row["resolved"] >= contract["minimum_resolved"] and row["still_unknown"] >= 1)
         elif suite == "bounded-joint-credit-frontier":
             def bounded_maximum(name, upper, exact):
                 row, old = rows[name], reference[name]
