@@ -86,22 +86,28 @@ def replay_cache(document):
     invalidations = document.get("invalidations", [])
     events = invalidation_schedule(invalidations, len(trace))
     report = dict(version=1, kind="projected", strategy="lru", requests=len(trace), distinct_keys=len(keys))
+    fit = None
+    if len(capacities) > 1:
+        fit = byte_fit_bound(footprint_rows, max_object, capacities[-2]) if weighted else len(keys)
     if footprint_rows is not None:
         if weighted:
             report["capacity_unit"] = unit
-        report["capacities"] = [replay_weighted_capacity(footprint_rows, events, size, ttl, max_object,
-                                                        idle=idle, report_footprint=weighted,
-                                                        max_write_age=max_write_age) for size in capacities]
+        report["capacities"] = replay_capacities(
+            capacities, fit, lambda size: replay_weighted_capacity(
+                footprint_rows, events, size, ttl, max_object, idle=idle, report_footprint=weighted,
+                max_write_age=max_write_age))
         if max_object is not None:
             report["max_object_bytes"] = max_object
         if ttl is not None:
             report["ttl_seconds"] = ttl
     elif ttl is None:
         batches = replay_batches(trace, events)
-        report["capacities"] = [replay_capacity(batches, capacity, bool(events)) for capacity in capacities]
+        report["capacities"] = replay_capacities(capacities, fit,
+                                                lambda size: replay_capacity(batches, size, bool(events)))
     else:
         report["ttl_seconds"] = ttl
-        report["capacities"] = [replay_timed_capacity(trace, events, capacity, ttl) for capacity in capacities]
+        report["capacities"] = replay_capacities(capacities, fit,
+                                                lambda size: replay_timed_capacity(trace, events, size, ttl))
     if events:
         report["invalidations"] = len(invalidations)
     if "ttl_basis" in document:
@@ -109,6 +115,38 @@ def replay_cache(document):
     if max_write_age is not None:
         report["max_write_age_seconds"] = max_write_age
     return report
+
+
+def byte_fit_bound(trace, max_object, penultimate):
+    """Bound simultaneous occupancy and ensure physical bypass never changes."""
+    maxima = {}
+    total = largest = 0
+    cutoff = MAX_RESPONSE_BYTES if max_object is None else max_object
+    for key, _, _, footprint in trace:
+        if footprint > penultimate:
+            return None
+        largest = max(largest, footprint)
+        prior = maxima.get(key, 0)
+        if footprint <= cutoff and footprint > prior:
+            total += footprint - prior
+            if total > penultimate:
+                return None
+            maxima[key] = footprint
+    return max(total, largest)
+
+
+def replay_capacities(capacities, fit, simulate):
+    shared = None
+    rows = []
+    for capacity in capacities:
+        if shared is not None:
+            row = dict(shared, capacity=capacity)
+        else:
+            row = simulate(capacity)
+            if fit is not None and capacity >= fit:
+                shared = row
+        rows.append(row)
+    return rows
 
 
 def invalidation_schedule(invalidations, count):

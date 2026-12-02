@@ -13,6 +13,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "reuse-full-footprint-cache-capacities": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "cache-absolute-age-cap": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "cache-idle-expiry-replay": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "prompt-shortening-under-cache-threshold": ("benchmarks/frozen.py", "engine/git_evidence.py"),
@@ -33,6 +34,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "reuse-full-footprint-cache-capacities": ("rsi/cache-fit-sharing-protocol-v1.json",
+                                             "benchmarks/rsi_cache_fit_sharing.py"),
     "cache-absolute-age-cap": ("rsi/cache-age-cap-protocol-v1.json", "benchmarks/rsi_cache_age_cap.py"),
     "cache-idle-expiry-replay": ("rsi/cache-idle-expiry-protocol-v1.json", "benchmarks/rsi_cache_idle_expiry.py"),
     "prompt-shortening-under-cache-threshold": ("rsi/prompt-shortening-protocol-v1.json",
@@ -488,6 +491,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                          and (row["error"] == contract["errors"][key] if key in contract["errors"] else
                               row["correct"] is True and row["target"] == contract["targets"].get(key))
                          for key, row in rows.items())
+        elif suite == "reuse-full-footprint-cache-capacities":
+            passed = (all(row["independent"] is True and row["digest"] == reference[key]["digest"]
+                          and row["replays"] == contract["replays"][key] for key, row in rows.items())
+                      and number(rows["limit-sized"]["replays"]) < number(reference["limit-sized"]["replays"]))
         elif suite == "shared-static-route-traces":
             passed = all([row["source_reads"], row["edge_walks"]] == contract["effort"][key]
                          and (row["error"] == contract["invalid"][key] if key in contract["invalid"] else
