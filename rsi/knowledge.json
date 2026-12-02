@@ -425,6 +425,18 @@
         "overhead"
       ]
     },
+    "prompt-cache-threshold-shortening": {
+      "conditions": "Model current cache eligibility, identical demand and output assumptions, write frequency and reuse. Verify response quality separately before changing a prompt.",
+      "evidence": "rsi/evidence/prompt-shortening-under-cache-threshold.json",
+      "lesson": "A shorter prefix cost $29.04 more in the shared warm fixture and $25.44 less in the fully fragmented fixture at identical synthetic rates.",
+      "status": "rejected",
+      "tags": [
+        "ai",
+        "caching",
+        "pricing",
+        "experiment"
+      ]
+    },
     "provisional-measurement": {
       "conditions": "The producer must supply the completeness flag. Previously unflagged observations remain treated as complete.",
       "evidence": "rsi/evidence/measurement-latency.json",

@@ -253,6 +253,24 @@
       "status": "accepted",
       "suite": "cache-capacity-replay"
     },
+    "cache-idle-expiry-replay": {
+      "estimate": {
+        "confidence": ".9",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".89",
+        "impact_usd": 65,
+        "implementation_usd": 9,
+        "information_usd": 14,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 26,
+        "tokens": 3500
+      },
+      "hypothesis": "Compare write-based and idle expiry on the same cache trace. Track the age since the cached object was written and show when fewer refreshes raise the maximum age delivered.",
+      "status": "queued",
+      "suite": null
+    },
     "cache-invalidation-replay": {
       "baseline_commit": "4e542c99845e27f49de9f07fdb4d7f4a68defac5",
       "estimate": {
@@ -800,6 +818,7 @@
       "suite": "paired-sensitivity-interactions"
     },
     "prompt-shortening-under-cache-threshold": {
+      "baseline_commit": "edf02b636f2bb989c517ed061c4a85f37e4cffad",
       "estimate": {
         "confidence": ".43",
         "effort_usd": 1,
@@ -813,9 +832,13 @@
         "seconds": 25,
         "tokens": 3250
       },
+      "evidence": "rsi/evidence/prompt-shortening-under-cache-threshold.json",
+      "evidence_sha256": "4e72cbf7519568b9bf042c91230a4e0898f03064eb211613739c9c1c52b12fcc",
+      "experiment_elapsed_ms": "3",
       "hypothesis": "Test the assumption that a shorter reusable prompt prefix always costs less. Use identical demand and output assumptions across warm, fragmented, and one-off workloads when shortening crosses a cacheability threshold.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "a3044bd4d13729c6610bb00a83b9998538e37dcb",
+      "status": "rejected",
+      "suite": "prompt-shortening-under-cache-threshold"
     },
     "python-comprehension-fanout": {
       "baseline_commit": "a2039de2034f5488cdd0d436e8f2ab0d150267aa",
