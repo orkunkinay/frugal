@@ -54,6 +54,8 @@ Supply separate `cache_write_buckets` when write rates differ. With that option,
 
 ## Supabase dashboard egress
 
+For a static projection review, Frugal can detect empty `.select()` calls on read and common mutation chains when it can follow a direct SDK client in the same file. Module-level `const` bindings from supported named SDK imports or aliases provide the evidence. Dynamic clients, wrappers and complex syntax need separate review. Match columns to consumers and measure response bytes under the same rows and permissions. [Select API](https://supabase.com/docs/reference/javascript/select) · [Mutation response API](https://supabase.com/docs/reference/javascript/using-modifiers-select)
+
 The Usage dashboard's total egress includes cached traffic. Its separate cached value must be subtracted when estimating uncached usage. Use the same organization, project or branch and the same time range for both readings. Dashboard totals may lag, and invoice quantities should be checked separately. [Supabase usage definitions](https://supabase.com/docs/guides/platform/manage-your-usage/egress) · [Billing scope](https://supabase.com/kb/troubleshooting/understanding-the-usage-summary-on-the-dashboard-D7Gnle)
 
 Run `python3 scripts/frugal.py import-supabase envelope.json` on a reviewed transcription. Use the reconciliation format below with an extra `account` alias and no `required` field. Record `account/total_egress_gb` and `account/cached_egress_gb` in `GB` as `observability`. The command keeps the original readings under `reported` and puts the split under `estimates`. If the cached value is missing or incompatible, uncached usage stays unknown. Keep a separate billing source for gating actual cost.
