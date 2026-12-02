@@ -1191,6 +1191,24 @@
       "status": "rejected",
       "suite": "reporting-gap-high-band-transfer"
     },
+    "rls-statement-invariant-helper-work": {
+      "estimate": {
+        "confidence": ".91",
+        "effort_usd": 3,
+        "experiment_usd": 0,
+        "generalisability": ".9",
+        "impact_usd": 88,
+        "implementation_usd": 14,
+        "information_usd": 31,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 57,
+        "tokens": 7800
+      },
+      "hypothesis": "An invariant RLS helper may be evaluated once per statement where the plan currently evaluates it per row. Measure actual guarded calls and test whether authenticated access, missing claims, role changes, and correlated predicates retain their intended behavior.",
+      "status": "queued",
+      "suite": null
+    },
     "route-balanced-lesson-retrieval": {
       "baseline_commit": "74c633f4ab0fb33ca75dbd9b61c19b9d545ef9b5",
       "estimate": {

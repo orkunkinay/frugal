@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "suites": {
+    "rls-statement-invariant-helper-work": {
+      "scenarios": ["wide", "second-owner", "key-match", "key-denied", "no-identity", "guest",
+                    "prepared-identity-switch", "prepared-role-switch", "correlated-wide", "correlated-key"],
+      "rows": 20000,
+      "min_direct": {"wide": 20000, "second-owner": 20000, "key-match": 1, "key-denied": 1, "no-identity": 20000,
+                     "guest": 0, "prepared-identity-switch": 40000, "prepared-role-switch": 20000,
+                     "correlated-wide": 20000, "correlated-key": 1},
+      "planning_allowance": {"wide": 1, "second-owner": 1, "key-match": 1, "key-denied": 1, "no-identity": 1,
+                             "guest": 0, "prepared-identity-switch": 1, "prepared-role-switch": 1,
+                             "correlated-wide": 0, "correlated-key": 0},
+      "wrapped_calls": {"wide": 1, "second-owner": 1, "key-match": 1, "key-denied": 1, "no-identity": 1, "guest": 0,
+                        "prepared-identity-switch": 2, "prepared-role-switch": 1, "correlated-wide": 20000, "correlated-key": 1},
+      "wrapped_loops": {"wide": {"InitPlan": [1], "SubPlan": []}, "correlated-wide": {"InitPlan": [], "SubPlan": [20000]}},
+      "direct_loops": {"wide": {"InitPlan": [], "SubPlan": []}, "correlated-wide": {"InitPlan": [], "SubPlan": []}},
+      "quality": "Use true row-level security under separate read roles and verify exact authorized row sets against an independent oracle. Count same-transaction SQL function calls and separate execution plans. Reusing a prepared statement must pick up caller and role changes. Correlated helpers must never be treated as once per statement."
+    }
+  }
+}
