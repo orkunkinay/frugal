@@ -1,0 +1,124 @@
+{
+  "candidate_base": "38cf3bdc59c4d15760d057c894e906e1306b836c",
+  "candidate_dirty": false,
+  "elapsed_ms": 10,
+  "passed": null,
+  "protocol_anchor": "38cf3bdc59c4d15760d057c894e906e1306b836c",
+  "protocol_digest": "ed0d1687a5af3c20d092127310342d409f15b8888b2b04a7e42189f407e7075c",
+  "rows": {
+    "cold": {
+      "correct": true,
+      "delta": "9/4",
+      "direction": "higher",
+      "observed": [
+        2,
+        2,
+        3,
+        "4",
+        "25/4"
+      ]
+    },
+    "deferred": {
+      "correct": true,
+      "delta": "1",
+      "direction": "higher",
+      "observed": [
+        2,
+        1,
+        4,
+        "4",
+        "5"
+      ]
+    },
+    "eager": {
+      "correct": true,
+      "delta": "-1/2",
+      "direction": "lower",
+      "observed": [
+        2,
+        1,
+        2,
+        "4",
+        "7/2"
+      ]
+    },
+    "included": {
+      "correct": true,
+      "delta": "-5/4",
+      "direction": "lower",
+      "observed": [
+        2,
+        1,
+        4,
+        "4",
+        "11/4"
+      ]
+    },
+    "mismatched-demand": {
+      "correct": true,
+      "error": "demand differs or is unavailable in a matched scenario"
+    },
+    "missing-transfer": {
+      "correct": true,
+      "delta": null,
+      "direction": "unknown",
+      "observed": [
+        2,
+        1,
+        2,
+        null,
+        null
+      ]
+    },
+    "mixed": {
+      "correct": true,
+      "delta": "2",
+      "direction": "higher",
+      "observed": [
+        4,
+        2,
+        8,
+        "8",
+        "10"
+      ]
+    },
+    "read-and-write-fees": {
+      "correct": true,
+      "delta": "1/2",
+      "direction": "higher",
+      "observed": [
+        2,
+        1,
+        2,
+        "4",
+        "9/2"
+      ]
+    },
+    "stale-storage": {
+      "correct": true,
+      "delta": null,
+      "direction": "unknown",
+      "observed": [
+        2,
+        1,
+        2,
+        null,
+        null
+      ]
+    },
+    "tie": {
+      "correct": true,
+      "delta": "0",
+      "direction": "same",
+      "observed": [
+        2,
+        1,
+        2,
+        "4",
+        "4"
+      ]
+    }
+  },
+  "suite": "cache-retention-cost-inversion",
+  "version": 1
+}
