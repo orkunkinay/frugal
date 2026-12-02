@@ -778,6 +778,7 @@
       "suite": "minimum-batch-wait-cap"
     },
     "offline-http-validator-replay": {
+      "baseline_commit": "20458e72cc8c9a13f2a7c9c7c441f195c430d089",
       "estimate": {
         "confidence": ".9",
         "effort_usd": 3,
@@ -791,9 +792,13 @@
         "seconds": 50,
         "tokens": 7000
       },
+      "evidence": "rsi/evidence/offline-http-validator-replay.json",
+      "evidence_sha256": "5efde5db200aa4275c4dbc0719fa0d1efdb81d44117142341ee960a5c1288f69",
+      "experiment_elapsed_ms": "53",
       "hypothesis": "A small sanitized trace can identify when digest-only retention avoids renders and when churn undoes the benefit. Count matched bytes saved directly even if unrelated response sizes are missing, and validate projected render counts against the HTTP experiments.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "af9298ccfedf4e74c39e24635837133648acf060",
+      "status": "accepted",
+      "suite": "offline-http-validator-replay"
     },
     "overlapping-meter-window-bounds": {
       "baseline_commit": "9d2d16ece37df6f14f4164bb283ed3f212f9aceb",

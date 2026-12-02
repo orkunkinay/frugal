@@ -419,6 +419,19 @@
         "architecture"
       ]
     },
+    "offline-revalidation-work-evidence": {
+      "conditions": "Use ordered authorized requests and independently established matches for exact representations. Digests are initially cold, filled promptly and kept per scope. The replay uses modeled work counts and response body bytes, excluding calls to obtain versions or infrastructure fees.",
+      "evidence": "rsi/evidence/offline-http-validator-replay.json",
+      "lesson": "Three replays matched local HTTP render, hash, response and transfer counters. All 120 seeded controls matched an independent oracle. An exact avoided transfer of 100 bytes remained known even when a response sent by both strategies had unknown size.",
+      "status": "validated",
+      "tags": [
+        "cache",
+        "bandwidth",
+        "rendering",
+        "architecture",
+        "measurement"
+      ]
+    },
     "origin-reuse": {
       "conditions": "Validate regeneration cost, filters, search indexing, and Supabase transfer separately. Production savings remain unmeasured.",
       "evidence": "docs/ambleout.md",

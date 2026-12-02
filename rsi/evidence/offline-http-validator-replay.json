@@ -1,0 +1,105 @@
+{
+  "baseline_commit": "20458e72cc8c9a13f2a7c9c7c441f195c430d089",
+  "candidate_base": "fa9da1a78134890ca234b80b90b71297f6a8fc95",
+  "candidate_dirty": false,
+  "elapsed_ms": 53,
+  "passed": true,
+  "protocol_anchor": "af9298ccfedf4e74c39e24635837133648acf060",
+  "protocol_digest": "9511f85aa6a559a1164ea28e54b95112d1f6382a445ffc4e633581a7c218ad87",
+  "rows": {
+    "invalid": 9,
+    "known-delta": {
+      "http": null,
+      "oracle": true,
+      "same": true,
+      "summary": [
+        null,
+        null,
+        100,
+        100
+      ]
+    },
+    "missing-version": {
+      "http": true,
+      "oracle": true,
+      "same": true,
+      "summary": [
+        12255,
+        2451,
+        9804,
+        9804
+      ]
+    },
+    "no-authority": {
+      "http": null,
+      "oracle": true,
+      "same": true,
+      "summary": [
+        null,
+        null,
+        3,
+        3
+      ]
+    },
+    "seeded": {
+      "matches": 120,
+      "trials": 120
+    },
+    "stress": {
+      "avoids": 19003,
+      "count": 16,
+      "requests": 20000,
+      "serves": [
+        20000,
+        997,
+        997
+      ]
+    },
+    "turnover": {
+      "http": true,
+      "oracle": true,
+      "same": true,
+      "summary": [
+        22932,
+        5733,
+        17199,
+        17199
+      ]
+    },
+    "unknown-delta": {
+      "http": null,
+      "oracle": true,
+      "same": true,
+      "summary": [
+        null,
+        25,
+        null,
+        0
+      ]
+    },
+    "warm": {
+      "http": true,
+      "oracle": true,
+      "same": true,
+      "summary": [
+        73530,
+        2451,
+        71079,
+        71079
+      ]
+    },
+    "zero-body": {
+      "http": null,
+      "oracle": true,
+      "same": true,
+      "summary": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "suite": "offline-http-validator-replay",
+  "version": 1
+}
