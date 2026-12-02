@@ -1,0 +1,353 @@
+{
+  "baseline_commit": "750dd9b56fa10a3579a1c383136dc74f19598ad5",
+  "candidate_base": "26db834a7a705dde82418fd78c911e712078a1e4",
+  "candidate_dirty": false,
+  "elapsed_ms": 93,
+  "passed": true,
+  "protocol_anchor": "91a872d9b2edca3369968fadf7244cdab8d92829",
+  "protocol_digest": "1d77318b50f00c667f87a287b7c956e334161d2f23af548396e244afe2d48a79",
+  "rows": {
+    "byte-churn": {
+      "fresh": {
+        "compression_calls": 8,
+        "compressor_input_bytes": 1091928,
+        "elapsed_ns": 1013792,
+        "encoded_count": 8,
+        "exact": 8,
+        "fingerprint": "eee43828a0a465c53bda198b563e0de116bf8d58456819fde13aa00fe51e847a",
+        "permitted": 8,
+        "requests": 8,
+        "retention": null,
+        "transferred_bytes": 37784
+      },
+      "memo": {
+        "compression_calls": 8,
+        "compressor_input_bytes": 1091928,
+        "elapsed_ns": 1022333,
+        "encoded_count": 8,
+        "exact": 8,
+        "fingerprint": "eee43828a0a465c53bda198b563e0de116bf8d58456819fde13aa00fe51e847a",
+        "permitted": 8,
+        "requests": 8,
+        "retention": {
+          "bytes": 4723,
+          "entries": 1,
+          "evictions": 7,
+          "hits": 0,
+          "oversize": 0,
+          "probes": 8,
+          "writes": 8
+        },
+        "transferred_bytes": 37784
+      }
+    },
+    "encoded-oversize": {
+      "fresh": {
+        "compression_calls": 6,
+        "compressor_input_bytes": 818946,
+        "elapsed_ns": 848083,
+        "encoded_count": 6,
+        "exact": 6,
+        "fingerprint": "abb80b914987f29ad994b3be64bb578edb2459b3d9cc4c75986d4651c2436238",
+        "permitted": 6,
+        "requests": 6,
+        "retention": null,
+        "transferred_bytes": 28338
+      },
+      "memo": {
+        "compression_calls": 6,
+        "compressor_input_bytes": 818946,
+        "elapsed_ns": 775291,
+        "encoded_count": 6,
+        "exact": 6,
+        "fingerprint": "abb80b914987f29ad994b3be64bb578edb2459b3d9cc4c75986d4651c2436238",
+        "permitted": 6,
+        "requests": 6,
+        "retention": {
+          "bytes": 0,
+          "entries": 0,
+          "evictions": 0,
+          "hits": 0,
+          "oversize": 6,
+          "probes": 6,
+          "writes": 0
+        },
+        "transferred_bytes": 28338
+      }
+    },
+    "entry-churn": {
+      "fresh": {
+        "compression_calls": 9,
+        "compressor_input_bytes": 1228419,
+        "elapsed_ns": 1320333,
+        "encoded_count": 9,
+        "exact": 9,
+        "fingerprint": "4c8c9956db0efe1a8c11c0e585707060f4860e197f68a01db81ac2779ca5117e",
+        "permitted": 9,
+        "requests": 9,
+        "retention": null,
+        "transferred_bytes": 42507
+      },
+      "memo": {
+        "compression_calls": 9,
+        "compressor_input_bytes": 1228419,
+        "elapsed_ns": 1385708,
+        "encoded_count": 9,
+        "exact": 9,
+        "fingerprint": "4c8c9956db0efe1a8c11c0e585707060f4860e197f68a01db81ac2779ca5117e",
+        "permitted": 9,
+        "requests": 9,
+        "retention": {
+          "bytes": 9446,
+          "entries": 2,
+          "evictions": 7,
+          "hits": 0,
+          "oversize": 0,
+          "probes": 9,
+          "writes": 9
+        },
+        "transferred_bytes": 42507
+      }
+    },
+    "identity-only": {
+      "fresh": {
+        "compression_calls": 0,
+        "compressor_input_bytes": 0,
+        "elapsed_ns": 361208,
+        "encoded_count": 0,
+        "exact": 8,
+        "fingerprint": "18850339957d71604f1f67d781577197ea74840d25d6f8d139aa1190965e4795",
+        "permitted": 8,
+        "requests": 8,
+        "retention": null,
+        "transferred_bytes": 1091928
+      },
+      "memo": {
+        "compression_calls": 0,
+        "compressor_input_bytes": 0,
+        "elapsed_ns": 355083,
+        "encoded_count": 0,
+        "exact": 8,
+        "fingerprint": "18850339957d71604f1f67d781577197ea74840d25d6f8d139aa1190965e4795",
+        "permitted": 8,
+        "requests": 8,
+        "retention": {
+          "bytes": 0,
+          "entries": 0,
+          "evictions": 0,
+          "hits": 0,
+          "oversize": 0,
+          "probes": 0,
+          "writes": 0
+        },
+        "transferred_bytes": 1091928
+      }
+    },
+    "identity-verdict": {
+      "fresh": {
+        "compression_calls": 12,
+        "compressor_input_bytes": 3145728,
+        "elapsed_ns": 45104458,
+        "encoded_count": 0,
+        "exact": 12,
+        "fingerprint": "beaee4d688639995ee78a87b17be5c5b2dc5e844fa3b8a2483a8709c4a7acd21",
+        "permitted": 12,
+        "requests": 12,
+        "retention": null,
+        "transferred_bytes": 3145728
+      },
+      "memo": {
+        "compression_calls": 1,
+        "compressor_input_bytes": 262144,
+        "elapsed_ns": 4922000,
+        "encoded_count": 0,
+        "exact": 12,
+        "fingerprint": "beaee4d688639995ee78a87b17be5c5b2dc5e844fa3b8a2483a8709c4a7acd21",
+        "permitted": 12,
+        "requests": 12,
+        "retention": {
+          "bytes": 0,
+          "entries": 1,
+          "evictions": 0,
+          "hits": 11,
+          "oversize": 0,
+          "probes": 12,
+          "writes": 1
+        },
+        "transferred_bytes": 3145728
+      }
+    },
+    "missing-version": {
+      "fresh": {
+        "compression_calls": 6,
+        "compressor_input_bytes": 818946,
+        "elapsed_ns": 964125,
+        "encoded_count": 6,
+        "exact": 6,
+        "fingerprint": "abb80b914987f29ad994b3be64bb578edb2459b3d9cc4c75986d4651c2436238",
+        "permitted": 6,
+        "requests": 6,
+        "retention": null,
+        "transferred_bytes": 28338
+      },
+      "memo": {
+        "compression_calls": 6,
+        "compressor_input_bytes": 818946,
+        "elapsed_ns": 997500,
+        "encoded_count": 6,
+        "exact": 6,
+        "fingerprint": "abb80b914987f29ad994b3be64bb578edb2459b3d9cc4c75986d4651c2436238",
+        "permitted": 6,
+        "requests": 6,
+        "retention": {
+          "bytes": 0,
+          "entries": 0,
+          "evictions": 0,
+          "hits": 0,
+          "oversize": 0,
+          "probes": 0,
+          "writes": 0
+        },
+        "transferred_bytes": 28338
+      }
+    },
+    "mixed-verdicts": {
+      "fresh": {
+        "compression_calls": 5,
+        "compressor_input_bytes": 980543,
+        "elapsed_ns": 11269042,
+        "encoded_count": 2,
+        "exact": 5,
+        "fingerprint": "c9016f119b6f9be058d9661c4f80587d6413bc0cf1f77fe1cc7623b4f2b5c572",
+        "permitted": 5,
+        "requests": 5,
+        "retention": null,
+        "transferred_bytes": 796774
+      },
+      "memo": {
+        "compression_calls": 3,
+        "compressor_input_bytes": 456255,
+        "elapsed_ns": 3845250,
+        "encoded_count": 2,
+        "exact": 5,
+        "fingerprint": "c9016f119b6f9be058d9661c4f80587d6413bc0cf1f77fe1cc7623b4f2b5c572",
+        "permitted": 5,
+        "requests": 5,
+        "retention": {
+          "bytes": 5619,
+          "entries": 2,
+          "evictions": 1,
+          "hits": 2,
+          "oversize": 0,
+          "probes": 5,
+          "writes": 3
+        },
+        "transferred_bytes": 796774
+      }
+    },
+    "two-versions": {
+      "fresh": {
+        "compression_calls": 4,
+        "compressor_input_bytes": 388222,
+        "elapsed_ns": 570291,
+        "encoded_count": 4,
+        "exact": 6,
+        "fingerprint": "9dddfb235a7db791481b3608a7ebb854f7a451c4889b5f594c25e59472a872b1",
+        "permitted": 6,
+        "requests": 6,
+        "retention": null,
+        "transferred_bytes": 214795
+      },
+      "memo": {
+        "compression_calls": 2,
+        "compressor_input_bytes": 194111,
+        "elapsed_ns": 376917,
+        "encoded_count": 4,
+        "exact": 6,
+        "fingerprint": "9dddfb235a7db791481b3608a7ebb854f7a451c4889b5f594c25e59472a872b1",
+        "permitted": 6,
+        "requests": 6,
+        "retention": {
+          "bytes": 10342,
+          "entries": 2,
+          "evictions": 0,
+          "hits": 2,
+          "oversize": 0,
+          "probes": 4,
+          "writes": 2
+        },
+        "transferred_bytes": 214795
+      }
+    },
+    "warm": {
+      "fresh": {
+        "compression_calls": 20,
+        "compressor_input_bytes": 2729820,
+        "elapsed_ns": 3123166,
+        "encoded_count": 20,
+        "exact": 20,
+        "fingerprint": "90f89ed76942d2732ca4a66b49bdfe9287602bb996f9ebfbaf71fb099f36eaed",
+        "permitted": 20,
+        "requests": 20,
+        "retention": null,
+        "transferred_bytes": 94460
+      },
+      "memo": {
+        "compression_calls": 1,
+        "compressor_input_bytes": 136491,
+        "elapsed_ns": 586333,
+        "encoded_count": 20,
+        "exact": 20,
+        "fingerprint": "90f89ed76942d2732ca4a66b49bdfe9287602bb996f9ebfbaf71fb099f36eaed",
+        "permitted": 20,
+        "requests": 20,
+        "retention": {
+          "bytes": 4723,
+          "entries": 1,
+          "evictions": 0,
+          "hits": 19,
+          "oversize": 0,
+          "probes": 20,
+          "writes": 1
+        },
+        "transferred_bytes": 94460
+      }
+    },
+    "zero-byte-budget": {
+      "fresh": {
+        "compression_calls": 4,
+        "compressor_input_bytes": 797270,
+        "elapsed_ns": 7673625,
+        "encoded_count": 2,
+        "exact": 4,
+        "fingerprint": "f51657e9d698cbdfa8a663a9090d80e0597da3ad50a7a170d8b16f119a6fee60",
+        "permitted": 4,
+        "requests": 4,
+        "retention": null,
+        "transferred_bytes": 533734
+      },
+      "memo": {
+        "compression_calls": 3,
+        "compressor_input_bytes": 535126,
+        "elapsed_ns": 3789041,
+        "encoded_count": 2,
+        "exact": 4,
+        "fingerprint": "f51657e9d698cbdfa8a663a9090d80e0597da3ad50a7a170d8b16f119a6fee60",
+        "permitted": 4,
+        "requests": 4,
+        "retention": {
+          "bytes": 0,
+          "entries": 1,
+          "evictions": 0,
+          "hits": 1,
+          "oversize": 2,
+          "probes": 4,
+          "writes": 1
+        },
+        "transferred_bytes": 533734
+      }
+    }
+  },
+  "suite": "versioned-compression-verdict-reuse",
+  "version": 1
+}

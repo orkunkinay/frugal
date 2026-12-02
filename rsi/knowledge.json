@@ -239,6 +239,18 @@
         "analysis"
       ]
     },
+    "exact-versioned-compression-reuse": {
+      "conditions": "Use a complete authoritative representation and encoding key and check client eligibility first. Bound both metadata entries and retained encoded bytes. Missing identity or a variant that cannot fit needs ordinary compression. Only fixture-level execution and memory counters were measured.",
+      "evidence": "rsi/evidence/versioned-compression-verdict-reuse.json",
+      "lesson": "First-read reuse cut one warm workload from 20 to one compression and an incompressible workload from 12 to one, with byte-identical output. The incompressible decision retained no body. Byte churn and oversized variants saved no compression calls.",
+      "status": "validated",
+      "tags": [
+        "bandwidth",
+        "compression",
+        "rendering",
+        "architecture"
+      ]
+    },
     "explicit-recoverable-archival": {
       "conditions": "Archive only reviewed selections already held in Git history. The receipt identifies where to recover an entry. Summaries describe active state.",
       "evidence": "rsi/evidence/bounded-archive.json",

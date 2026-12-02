@@ -1348,6 +1348,7 @@
       "suite": "vercel-beta-schedules"
     },
     "versioned-compression-verdict-reuse": {
+      "baseline_commit": "750dd9b56fa10a3579a1c383136dc74f19598ad5",
       "estimate": {
         "confidence": ".87",
         "effort_usd": 3,
@@ -1361,9 +1362,13 @@
         "seconds": 56,
         "tokens": 7600
       },
+      "evidence": "rsi/evidence/versioned-compression-verdict-reuse.json",
+      "evidence_sha256": "57e3463183ccf1d8cd4084c4ff2154d52b928b971d681c1c29dc6060aa3c231a",
+      "experiment_elapsed_ms": "93",
       "hypothesis": "An exact first-read compression result can be reused for a verified representation version. Store identity decisions without keeping original bodies, and test whether content work falls at matched transfer and strict memory budgets.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "91a872d9b2edca3369968fadf7244cdab8d92829",
+      "status": "accepted",
+      "suite": "versioned-compression-verdict-reuse"
     },
     "weighted-cache-object-admission": {
       "baseline_commit": "c4ef18b8a9e45bedf00d2ca6d337b90081b6a40c",
