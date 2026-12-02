@@ -1192,6 +1192,7 @@
       "suite": "short-recording-critical-section"
     },
     "site-relevant-price-provenance": {
+      "baseline_commit": "3ffdba438873e0cfebaa999a6baf94effaf78583",
       "estimate": {
         "confidence": ".98",
         "effort_usd": 4,
@@ -1205,8 +1206,12 @@
         "seconds": 47,
         "tokens": 6000
       },
+      "evidence": "rsi/evidence/site-relevant-price-provenance.json",
+      "evidence_sha256": "9d94359510cb2996acc53d468e5a23ca40b52928394f15458fa5c45fa1f82398",
+      "experiment_elapsed_ms": "16",
       "hypothesis": "Unrelated catalog updates repeatedly forced changes to the website's JavaScript comment. Check the exact displayed price profile and retrieval date instead, preserving the actual simulation while catching relevant drift.",
-      "status": "queued",
+      "protocol_anchor": "e5a66316b50a2218eac788d1f7b44b1d55af20ab",
+      "status": "accepted",
       "suite": "site-relevant-price-provenance"
     },
     "sqlite-probe-wall-time": {

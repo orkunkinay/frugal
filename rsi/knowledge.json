@@ -761,6 +761,18 @@
         "overhead"
       ]
     },
+    "validate-displayed-profile-not-full-catalog": {
+      "conditions": "Check the exact relevant numbers and published retrieval date, separately from the catalog revision. Update displayed wording and default results when that profile changes.",
+      "evidence": "rsi/evidence/site-relevant-price-provenance.json",
+      "lesson": "Three unrelated catalog mutations no longer required website changes. The check now also caught a subtle rate mismatch, an updated profile date, and drift in the publicly shown date. Simulator code and local asset delivery were preserved.",
+      "status": "validated",
+      "tags": [
+        "pricing",
+        "website",
+        "overhead",
+        "regression"
+      ]
+    },
     "vercel-schedule-types": {
       "conditions": "Provider Schedules beta and legacy Cron Jobs have different configuration. A private source link requires an unambiguous source convention and explicit sole trigger. Actual deployment output, queue consumers and runtime configuration remain unverified.",
       "evidence": "rsi/evidence/vercel-beta-schedules.json",
