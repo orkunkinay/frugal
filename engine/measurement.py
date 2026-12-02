@@ -135,11 +135,23 @@ def _forecast(series, profiles, as_of):
         keys = series["billable_meters"]
         if not isinstance(keys, dict) or not keys:
             raise ValueError("expected billable meters mapped to units")
-        for label, usage in projected.items():
+        price_cache = {}
+
+        def forecast_quote(usage):
             meters = {key: usage.get(key, {"value": None, "unit": unit}) for key, unit in keys.items()}
             if any(meters[key]["unit"] != unit for key, unit in keys.items()):
                 raise ValueError("forecast meter unit differs from billing scope")
-            bills[label] = quote(profiles, series["accounts"], meters, series["currency"], priced_on)
+            # Units are already fixed by the declared billing scope.
+            signature = tuple(item["value"].as_tuple() if item["value"] is not None else None for item in meters.values())
+            if signature in price_cache:
+                from copy import deepcopy
+
+                return deepcopy(price_cache[signature])
+            result = quote(profiles, series["accounts"], meters, series["currency"], priced_on)
+            price_cache[signature] = result
+            return result
+
+        bills = {label: forecast_quote(usage) for label, usage in projected.items()}
         if "budget" in series:
             cap = number(series["budget"])
             budget = {"limit": cap, "days_to_limit": {}, "status": {}}
@@ -169,9 +181,7 @@ def _forecast(series, profiles, as_of):
         usage, windows = project_events(series["events"], meter_results, projected["expected"], cutoff, end)
         price = None
         if bills:
-            conditional_meters = {key: usage.get(key, {"value": None, "unit": unit})
-                                  for key, unit in series["billable_meters"].items()}
-            price = quote(profiles, series["accounts"], conditional_meters, series["currency"], priced_on)
+            price = forecast_quote(usage)
         result["conditional"] = dict(kind="projected", events=windows, usage=usage, pricing=price)
     if headroom_at is not None:
         headroom = allowance_headroom(meter_results, limits, cutoff, headroom_at)

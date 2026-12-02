@@ -13,6 +13,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "reuse-identical-forecast-quotes": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "conditional-reporting-gap-headroom": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                            "benchmarks/rsi_priced_headroom.py", "benchmarks/rsi_unreported_headroom.py"),
     "reporting-gap-high-band-transfer": ("benchmarks/frozen.py", "engine/git_evidence.py"),
@@ -59,6 +60,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "reuse-identical-forecast-quotes": ("rsi/reuse-forecast-quotes-protocol-v1.json",
+                                        "benchmarks/rsi_reuse_forecast_quotes.py"),
     "conditional-reporting-gap-headroom": ("rsi/conditional-headroom-protocol-v1.json",
                                            "benchmarks/rsi_conditional_headroom.py"),
     "reporting-gap-high-band-transfer": ("rsi/reporting-gap-transfer-protocol-v1.json",
@@ -685,6 +688,11 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
             passed = all(row["correct"] is True and row["raw"] == reference[key]["raw"]
                          and row["observed"] == contract["targets"].get(key)
                          and row["extra"] == contract["extra_quotes"][key] for key, row in rows.items())
+        elif suite == "reuse-identical-forecast-quotes":
+            passed = all(row["digest"] == reference[key]["digest"] and row["independent"] is True
+                         and row["error"] == reference[key]["error"] and
+                         number(reference[key]["calls"]) - number(row["calls"]) == contract["saved"][key]
+                         for key, row in rows.items())
         elif suite == "cache-retention-cost-inversion":
             matched = [rows[key] for key in contract["comparable_with_savings"]]
             passed = (rows == reference and all(row["correct"] is True for row in rows.values())
