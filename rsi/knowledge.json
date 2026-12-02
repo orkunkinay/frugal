@@ -97,6 +97,18 @@
         "ai"
       ]
     },
+    "classified-replay-response-coverage": {
+      "conditions": "The recorded runner used disjoint cached and origin counts and skipped HTTP errors other than 404. The remainder does not establish every response status, request identity, or application correctness. Keep those controls separately.",
+      "evidence": "rsi/evidence/ambleout-classified-replay-coverage.json",
+      "lesson": "All eight before and after replays accounted for every request. A synthetic candidate with 61 skipped responses previously passed the resource comparison. The revised policy blocked it while retaining the archived results.",
+      "status": "validated",
+      "tags": [
+        "ambleout",
+        "measurement",
+        "policy",
+        "quality"
+      ]
+    },
     "combined-response-token-evidence": {
       "conditions": "Use the combined total and one observed subtotal from the same record. Both missing subtotals remain unavailable. A recovered input total does not establish its billed subcategories.",
       "evidence": "rsi/evidence/combined-response-token-residual.json",

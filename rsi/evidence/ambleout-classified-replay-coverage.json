@@ -1,0 +1,102 @@
+{
+  "baseline_commit": "354e0035722dfc90db18e890a2c463781694f8dd",
+  "candidate_base": "20135db87741154102bb952815b615be08ec9a15",
+  "candidate_dirty": false,
+  "elapsed_ms": 2,
+  "passed": true,
+  "protocol_anchor": "34acf5b4071a82b94b475b1695807091402db154",
+  "protocol_digest": "8e8ee7154d68c38e9235f03c8ebfc8f0d0725934237e68fda6914cdfe65e0b33",
+  "rows": {
+    "crawler that ignores robots.txt": {
+      "absolute": true,
+      "error": null,
+      "legacy": "f25e2e81948c36b9c66f0c578e7613b0493c7e8ec058f53840491c5e75a87bc9",
+      "origin": "pass",
+      "pipeline": {
+        "baseline_skipped": "0",
+        "candidate_skipped": "0"
+      },
+      "skipped": [
+        "0",
+        "0"
+      ]
+    },
+    "crawler that ignores robots.txt, repeat visit": {
+      "absolute": true,
+      "error": null,
+      "legacy": "d73187fdc7275b5a97219c2432e72ed8f4358f8e52ea8be3c4540a117dda2382",
+      "origin": "pass",
+      "pipeline": {
+        "baseline_skipped": "0",
+        "candidate_skipped": "0"
+      },
+      "skipped": [
+        "0",
+        "0"
+      ]
+    },
+    "crawler that obeys robots.txt": {
+      "absolute": true,
+      "error": null,
+      "legacy": "46745ef38cd64d40fbd6031e71ca6f8c65a86b50757fc2584b41a0d4fe03a1e0",
+      "origin": "unmatched-workload",
+      "pipeline": {
+        "baseline_skipped": "0",
+        "candidate_skipped": "0"
+      },
+      "skipped": [
+        "0",
+        "0"
+      ]
+    },
+    "empty-demand": {
+      "absolute": true,
+      "error": null,
+      "origin": "unmatched-workload",
+      "skipped": [
+        "0",
+        "0"
+      ]
+    },
+    "equal-hidden-errors": {
+      "absolute": false,
+      "error": null,
+      "origin": "pass",
+      "skipped": [
+        "1",
+        "1"
+      ]
+    },
+    "fractional-count": {
+      "error": "replay counts must be whole nonnegative numbers"
+    },
+    "hidden-errors": {
+      "absolute": false,
+      "error": null,
+      "origin": "unmatched-workload",
+      "skipped": [
+        "0",
+        "61"
+      ]
+    },
+    "human visitors (40 sessions)": {
+      "absolute": true,
+      "error": null,
+      "legacy": "78dcc4df118d367d014283bcc9380d4ce9aa14693071dd54614d555ae8e1d5c1",
+      "origin": "pass",
+      "pipeline": {
+        "baseline_skipped": "0",
+        "candidate_skipped": "0"
+      },
+      "skipped": [
+        "0",
+        "0"
+      ]
+    },
+    "impossible-total": {
+      "error": "classified replay responses exceed requests"
+    }
+  },
+  "suite": "ambleout-classified-replay-coverage",
+  "version": 1
+}
