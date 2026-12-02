@@ -138,29 +138,6 @@
       "status": "accepted",
       "suite": "audit-shared-pinned-blobs"
     },
-    "batched-admission-history-lookup": {
-      "baseline_commit": "d82b9e1d763be0fb24936de756ed96cd8f9bc9b7",
-      "estimate": {
-        "confidence": ".86",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".89",
-        "impact_usd": 72,
-        "implementation_usd": 12,
-        "information_usd": 21,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 39,
-        "tokens": 4700
-      },
-      "evidence": "rsi/evidence/batched-admission-history-lookup.json",
-      "evidence_sha256": "05e3ea9cb912457cb07de546074f0b481a456131fcd5179f414415099313603f",
-      "experiment_elapsed_ms": "1170",
-      "hypothesis": "One bounded idempotency lookup per locked admission batch can reduce ledger round trips. Preserve duplicate semantics, rollover, deferred retries, same-group insert visibility, cross-operation conflicts and atomic rollback in SQLite and the existing PostgreSQL adapter.",
-      "protocol_anchor": "ffb65a5b207fe3df867125ed2722ac76eba1da1f",
-      "status": "accepted",
-      "suite": "batched-admission-history-lookup"
-    },
     "batched-ledger-lifecycle-overhead": {
       "baseline_commit": "6687a8200c19eba02f997042e345478afd4b5d4d",
       "estimate": {
@@ -183,29 +160,6 @@
       "protocol_anchor": "2f5403ef8e3384611a6af9e9172333fad4cbc556",
       "status": "accepted",
       "suite": "batched-ledger-lifecycle-overhead"
-    },
-    "batched-settlement-receipt-lookup": {
-      "baseline_commit": "66f689d3c53833de353f78ba823fd43319d44032",
-      "estimate": {
-        "confidence": ".87",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".84",
-        "impact_usd": 69,
-        "implementation_usd": 10,
-        "information_usd": 19,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 36,
-        "tokens": 4400
-      },
-      "evidence": "rsi/evidence/batched-settlement-receipt-lookup.json",
-      "evidence_sha256": "4656220f4c824a50a6fc265394b57ff31144d456d62f9ba104f58ec34b295b2b",
-      "experiment_elapsed_ms": "1046",
-      "hypothesis": "One bounded settlement receipt lookup per locked transaction can remove repeated ledger reads. Preserve per-cycle scope, replay conflicts, overdue outliers, state freezing, new receipts and rollbacks in SQLite and the existing PostgreSQL adapter.",
-      "protocol_anchor": "0585f6087164617be1c64db44c597588160e1ff5",
-      "status": "accepted",
-      "suite": "batched-settlement-receipt-lookup"
     },
     "bounded-async-task-footprint": {
       "baseline_commit": "d1d83def686776bd5785bba4371deab34c83ce1c",
@@ -505,52 +459,6 @@
       "protocol_anchor": "6013d19dae1db72c64345760c711f7bbae5bd94c",
       "status": "accepted",
       "suite": "disjoint-window-solver-bypass"
-    },
-    "grouped-admission-reservation-writes": {
-      "baseline_commit": "bece4906118f705d62468840a7bdf877efc2058a",
-      "estimate": {
-        "confidence": ".83",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".87",
-        "impact_usd": 74,
-        "implementation_usd": 12,
-        "information_usd": 20,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 38,
-        "tokens": 4700
-      },
-      "evidence": "rsi/evidence/grouped-admission-reservation-writes.json",
-      "evidence_sha256": "b3c9a57aa36ce5db69b1885542afe0c52664a2a3af8ad6c62c3f3396756bea82",
-      "experiment_elapsed_ms": "1437",
-      "hypothesis": "Persist validated reservation rows in one bounded insert before updating the cycle. Preserve fresh and repeated decisions, each operation\u2019s concurrent slots, fallback order, the same ledger cap and whole-group rollback after a write failure.",
-      "protocol_anchor": "f04db0208c108d811aeb39ed765ca4386bb83e2d",
-      "status": "accepted",
-      "suite": "grouped-admission-reservation-writes"
-    },
-    "grouped-settlement-receipt-writes": {
-      "baseline_commit": "ec78c4b04d9b5f398352c62773fb9092500f9fb9",
-      "estimate": {
-        "confidence": ".85",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".85",
-        "impact_usd": 67,
-        "implementation_usd": 11,
-        "information_usd": 21,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 39,
-        "tokens": 4850
-      },
-      "evidence": "rsi/evidence/grouped-settlement-receipt-writes.json",
-      "evidence_sha256": "744886fbf65f956a6786e72e76d7f93ecef7c7ee65b91fadec3e212c7a34d2fb",
-      "experiment_elapsed_ms": "1218",
-      "hypothesis": "Stage validated settlement changes and write distinct updated receipts in one bounded statement while holding the same ledger lock. Preserve individual usage values, cycle totals, freezing, rollback and write failure recovery, and measure actual SQL work on both adapters.",
-      "protocol_anchor": "82b2e45d08efa77aa2b69cd9feb64207f558655b",
-      "status": "accepted",
-      "suite": "grouped-settlement-receipt-writes"
     },
     "identifying-meter-export-window": {
       "baseline_commit": "3f60c18d78e5087b8cbe6fd9d077321494baad6e",

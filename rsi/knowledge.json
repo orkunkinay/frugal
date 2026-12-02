@@ -251,42 +251,6 @@
         "overhead"
       ]
     },
-    "grouped-durable-reservation-writes": {
-      "conditions": "Track staged effects within the same locked group, count in-flight slots locally after each new reservation, and dispatch only after commit. Measure actual database clock, network, lock and storage overhead independently.",
-      "evidence": "rsi/evidence/grouped-admission-reservation-writes.json",
-      "lesson": "Thirty-two durable reservations were inserted with one statement instead of 32. SQLite and PostgreSQL kept ordered fallback and concurrency decisions. A forced cycle write failure left zero durable reservations and admitted the same four keys after reopening.",
-      "status": "validated",
-      "tags": [
-        "runtime",
-        "database",
-        "overhead",
-        "reliability"
-      ]
-    },
-    "grouped-durable-settlement-writes": {
-      "conditions": "Keep staged usage visible to same-batch replay checks, hold the dedicated ledger lock, and commit the receipt update and shared total together. Query count savings do not imply fewer durable row updates.",
-      "evidence": "rsi/evidence/grouped-settlement-receipt-writes.json",
-      "lesson": "Staging verified settlement changes reduced 32 receipt update statements to one in SQLite and PostgreSQL. The recorded heterogeneous receipts and cycle totals matched, and an injected cycle write failure rolled every receipt update back.",
-      "status": "validated",
-      "tags": [
-        "runtime",
-        "database",
-        "overhead",
-        "reliability"
-      ]
-    },
-    "grouped-settlement-receipt-reads": {
-      "conditions": "Load only current-cycle receipts under the same lock. Make each in-transaction settlement visible to later repeats and preserve freezes even if another receipt refunds more than an overrun.",
-      "evidence": "rsi/evidence/batched-settlement-receipt-lookup.json",
-      "lesson": "Thirty-two completed or already settled receipts used one lookup in a batch. Four concurrent groups used four reads instead of 32 while preserving persistent usage and recovery. SQLite and PostgreSQL matched across every checked case.",
-      "status": "validated",
-      "tags": [
-        "runtime",
-        "database",
-        "overhead",
-        "reliability"
-      ]
-    },
     "identifying-usage-exports": {
       "conditions": "List only available windows with comparable reviewed effort and matching usage definitions. The suggestion is a sufficient equality relationship for one additional reading. Missing suggestions may still leave other ways to collect or narrow evidence.",
       "evidence": "rsi/evidence/identifying-meter-export-window.json",
@@ -321,18 +285,6 @@
         "overhead",
         "billing",
         "analysis"
-      ]
-    },
-    "locked-admission-history-batches": {
-      "conditions": "Load the keys after the existing transaction lock and update the local map only after a reservation insert. Keep caller order, clock decisions, same-key work identity and receipt visibility after commit.",
-      "evidence": "rsi/evidence/batched-admission-history-lookup.json",
-      "lesson": "Thirty-two fresh or repeated admissions used one history lookup per batch in both SQLite and PostgreSQL. Four replaying groups used four lookups instead of 32 and kept eight admissions plus 24 deduplicated requests.",
-      "status": "validated",
-      "tags": [
-        "runtime",
-        "database",
-        "overhead",
-        "reliability"
       ]
     },
     "measured-replay-output-match": {
