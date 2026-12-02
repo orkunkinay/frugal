@@ -230,29 +230,6 @@
       "status": "rejected",
       "suite": "cache-retention-cost-inversion"
     },
-    "cloudflare-offline-analytics-evidence": {
-      "baseline_commit": "96a37d7e53bab22ef8365b2575f7b9299e21d242",
-      "estimate": {
-        "confidence": ".84",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".78",
-        "impact_usd": 32,
-        "implementation_usd": 6,
-        "information_usd": 8,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 20,
-        "tokens": 2100
-      },
-      "evidence": "rsi/evidence/cloudflare-offline-import.json",
-      "evidence_sha256": "7d4adecc9850ac594f97909a8776c964ff7933459e4b44a1aef4dd9380269d57",
-      "experiment_elapsed_ms": "111",
-      "hypothesis": "Import ungrouped Cloudflare Workers analytics offline as sampled estimates while keeping invoice totals and billed request/CPU counts unverified.",
-      "protocol_anchor": "8b3d923707a8d190146f41f40c1227e2a5e212c8",
-      "status": "accepted",
-      "suite": "cloudflare-offline-import"
-    },
     "coalescing-latency-constrained-selection": {
       "baseline_commit": "7dbc88c15cf534ffc6b70b2b8cb32a924633bf41",
       "estimate": {
@@ -528,29 +505,6 @@
       "status": "accepted",
       "suite": "instance-local-coalescing"
     },
-    "javascript-iteration-scope": {
-      "baseline_commit": "2be6dfbe0c5e4a451793d5d74ee2c95a961a41ac",
-      "estimate": {
-        "confidence": ".86",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".88",
-        "impact_usd": 35,
-        "implementation_usd": 7,
-        "information_usd": 9,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 25,
-        "tokens": 2900
-      },
-      "evidence": "rsi/evidence/javascript-iteration.json",
-      "evidence_sha256": "94bbfa497a8e622b90dd28503c9d9996c809129781e9fbe8ee88f843335519bf",
-      "experiment_elapsed_ms": "41",
-      "hypothesis": "Bound JavaScript query findings to the repeated body and test nested guards, one-time setup, and callback boundaries against actual local call counts.",
-      "protocol_anchor": "c36574d10f8054fedcc97e62bc3e2954342b2715",
-      "status": "accepted",
-      "suite": "javascript-iteration"
-    },
     "javascript-marker-free-files": {
       "baseline_commit": "b28a5c0ae3cdeaf8658d359351d82aafb2660eb1",
       "estimate": {
@@ -619,29 +573,6 @@
       "protocol_anchor": "2a71b89f9ae96a0572452d38cebb22e34860b4d0",
       "status": "accepted",
       "suite": "javascript-timer-callback-scope"
-    },
-    "javascript-unbraced-loop-work": {
-      "baseline_commit": "40d45bdcd853aa9783b16d8ab8bdc16178f23142",
-      "estimate": {
-        "confidence": ".85",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".86",
-        "impact_usd": 42,
-        "implementation_usd": 7,
-        "information_usd": 11,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 24,
-        "tokens": 2950
-      },
-      "evidence": "rsi/evidence/javascript-unbraced-loop-work.json",
-      "evidence_sha256": "cd881c614294a67420aca36236bfe4bc8fc669fec89cc977769f34d28e7f6909",
-      "experiment_elapsed_ms": "418",
-      "hypothesis": "Detect direct network and database expression statements in unbraced JavaScript loops without treating a later one-time request or deferred callback as repeated work.",
-      "protocol_anchor": "af0b2b0420a42627780af7314c3358f37ac1688a",
-      "status": "accepted",
-      "suite": "javascript-unbraced-loop-work"
     },
     "long-lived-index": {
       "estimate": {

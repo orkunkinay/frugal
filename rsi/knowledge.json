@@ -144,17 +144,6 @@
         "experiment"
       ]
     },
-    "cloudflare-analytics-estimates": {
-      "conditions": "Use a reviewed single-account ungrouped GraphQL summary. Adaptive sampling can change counts, and CPU quantiles cannot establish total billable CPU.",
-      "evidence": "rsi/evidence/cloudflare-offline-import.json",
-      "lesson": "Nine offline controls preserved estimate values and actual zero while withholding billed quantities and rejecting grouped, partial-error and wrong-scope inputs.",
-      "status": "validated",
-      "tags": [
-        "billing",
-        "measurement",
-        "cloudflare"
-      ]
-    },
     "coalesced-version-authority": {
       "conditions": "Keep explicit batch scope and immutable snapshot semantics. Any remote implementation needs measured latency, a trusted authority and safe freshness policy.",
       "evidence": "rsi/evidence/bounded-authority.json",
@@ -417,17 +406,6 @@
         "sensitivity"
       ]
     },
-    "periodic-anomaly-context": {
-      "conditions": "Only use the comparison when the held-out weekday model qualifies. It uses past occurrences of the same weekday and keeps the ordinary alert available.",
-      "evidence": "rsi/evidence/weekday-anomaly.json",
-      "lesson": "A normal weekend peak became expected, while both real spikes were detected. Partial and sparse observations did not create new assurance.",
-      "status": "validated",
-      "tags": [
-        "forecast",
-        "traffic",
-        "measurement"
-      ]
-    },
     "priced-lagged-budget-headroom": {
       "conditions": "The modeled price applies the whole-cycle fixed fee and allowances to reported or estimated cumulative usage. It does not represent a current invoice. Budget headroom remains conditional on the supplied rate bands and complete billing scope.",
       "evidence": "rsi/evidence/priced-reporting-gap-headroom.json",
@@ -673,18 +651,6 @@
         "database",
         "supabase",
         "measurement"
-      ]
-    },
-    "traffic-adjusted-route-observations": {
-      "conditions": "Compare resource usage per thousand observed project requests using independent counts with identical window, project, account, environment and filters. Check route and traffic composition separately before drawing a deployment conclusion.",
-      "evidence": "rsi/evidence/traffic-adjusted-attribution.json",
-      "lesson": "In a local fixture, origin transfer rose by 300 bytes for one route while its transfer per thousand project requests fell by 50 bytes. Missing and mismatched exposure left rate comparisons unknown and omitted route groups stayed bounded.",
-      "status": "validated",
-      "tags": [
-        "vercel",
-        "traffic",
-        "measurement",
-        "growth"
       ]
     },
     "uncertainty-aware-architecture-frontier": {
