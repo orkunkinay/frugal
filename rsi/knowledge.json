@@ -680,6 +680,18 @@
         "analysis"
       ]
     },
+    "unqualified-model-retry-clamp": {
+      "conditions": "Count transport attempts across layers and check permanent, transient, provider-stop and ambiguous cases. Preserve success and deadlines. Failed attempts and simulated work counts cannot establish billed model usage.",
+      "evidence": "rsi/evidence/nested-model-retry-clamp.json",
+      "lesson": "Disabling SDK retries under a three-attempt application loop cut sustained failure from nine physical calls to three. Both a late HTTP recovery and a response timeout recovery lost the successful reply. A provider stop directive still triggered three calls through the outer loop.",
+      "status": "rejected",
+      "tags": [
+        "ai",
+        "runtime",
+        "reliability",
+        "overhead"
+      ]
+    },
     "vercel-schedule-types": {
       "conditions": "Provider Schedules beta and legacy Cron Jobs have different configuration. A private source link requires an unambiguous source convention and explicit sole trigger. Actual deployment output, queue consumers and runtime configuration remain unverified.",
       "evidence": "rsi/evidence/vercel-beta-schedules.json",

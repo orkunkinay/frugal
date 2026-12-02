@@ -640,6 +640,7 @@
       "suite": "measured-workload-partition-gate"
     },
     "nested-model-retry-clamp": {
+      "baseline_commit": "9670b30689d5e4724b081cc02123f019e0811d9f",
       "estimate": {
         "confidence": ".74",
         "effort_usd": 4,
@@ -653,8 +654,12 @@
         "seconds": 57,
         "tokens": 7700
       },
+      "evidence": "rsi/evidence/nested-model-retry-clamp.json",
+      "evidence_sha256": "04c00e50def5def6031e062bdce9365119b84aa3019bbd9a78fe217b12f99ad5",
+      "experiment_elapsed_ms": "2030",
       "hypothesis": "Remove SDK retries when an application already retries. Measure physical attempts with the installed SDK and a private in-process transport, then reject the lower attempt cap if any original recovery or response is lost.",
-      "status": "queued",
+      "protocol_anchor": "9a0db02eeb0ae94c6bbf7f2301c53b1fe7532df9",
+      "status": "rejected",
       "suite": "nested-model-retry-clamp"
     },
     "offline-audit-git-object-access": {
