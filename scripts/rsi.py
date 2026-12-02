@@ -100,6 +100,8 @@ def _plan(state, seconds, tokens, limit):
             deferred[key] = "estimated-value-does-not-cover-cost"
         elif experiment_seconds == ZERO:
             raise ValueError("experiments require a positive time budget")
+        elif experiment_seconds > seconds or experiment_tokens > tokens:
+            deferred[key] = "session-cap"
         else:
             density = Fraction(score) / Fraction(experiment_seconds)
             ranked.append((density, key, score, experiment_seconds, experiment_tokens))
@@ -133,9 +135,8 @@ def select_experiments(ranked, seconds, tokens, limit, short_queue):
         return selected
 
     best = sum(item[2] for item in selected)
-    feasible_items = [item for item in ranked if item[3] <= seconds and item[4] <= tokens]
-    for size in range(1, min(limit, len(feasible_items)) + 1):
-        for group in combinations(feasible_items, size):
+    for size in range(1, min(limit, len(ranked)) + 1):
+        for group in combinations(ranked, size):
             value = sum(item[2] for item in group)
             if (value > best and sum(item[3] for item in group) <= seconds
                     and sum(item[4] for item in group) <= tokens):

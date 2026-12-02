@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "ignore-infeasible-scheduling-options": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                            "benchmarks/rsi_scheduler.py"),
     "incomplete-candidate-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "paired-net-value-scenarios": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "cache-retention-cost-inversion": ("benchmarks/frozen.py", "engine/git_evidence.py"),
@@ -38,6 +40,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "ignore-infeasible-scheduling-options": ("rsi/feasible-scheduler-protocol-v1.json",
+                                            "benchmarks/rsi_feasible_scheduler.py"),
     "incomplete-candidate-evidence": ("rsi/evidence-completeness-protocol-v1.json",
                                       "benchmarks/rsi_evidence_completeness.py"),
     "paired-net-value-scenarios": ("rsi/paired-net-value-protocol-v1.json", "benchmarks/rsi_paired_net_value.py"),
@@ -568,6 +572,14 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                 and rows["archive-inconclusive"]["archived"] is True
                 and all(reference[key]["status"] == rows[key]["status"] for key in ("positive", "rejected"))
                 and reference["unavailable-candidate"]["status"] == "rejected")
+        elif suite == "ignore-infeasible-scheduling-options":
+            passed = (all(number(row["groups"]) <= 4095 and number(row["value"]) >= number(reference[key]["value"])
+                          and (row["correct"] == row["count"] == 60 if key == "seeded" else row["correct"] is True)
+                          for key, row in rows.items())
+                      and all(rows[key]["value"] == value for key, value in contract["expected"].items())
+                      and all(rows[key] == reference[key] for key in contract["unchanged"])
+                      and rows["large"]["groups"] == 0
+                      and number(rows["time-trap"]["value"]) > number(reference["time-trap"]["value"]))
         elif suite == "shared-static-route-traces":
             passed = all([row["source_reads"], row["edge_walks"]] == contract["effort"][key]
                          and (row["error"] == contract["invalid"][key] if key in contract["invalid"] else
