@@ -202,6 +202,18 @@
         "quality"
       ]
     },
+    "grouped-durable-settlement-writes": {
+      "conditions": "Keep staged usage visible to same-batch replay checks, hold the dedicated ledger lock, and commit the receipt update and shared total together. Query count savings do not imply fewer durable row updates.",
+      "evidence": "rsi/evidence/grouped-settlement-receipt-writes.json",
+      "lesson": "Staging verified settlement changes reduced 32 receipt update statements to one in SQLite and PostgreSQL. The recorded heterogeneous receipts and cycle totals matched, and an injected cycle write failure rolled every receipt update back.",
+      "status": "validated",
+      "tags": [
+        "runtime",
+        "database",
+        "overhead",
+        "reliability"
+      ]
+    },
     "grouped-settlement-receipt-reads": {
       "conditions": "Load only current-cycle receipts under the same lock. Make each in-transaction settlement visible to later repeats and preserve freezes even if another receipt refunds more than an overrun.",
       "evidence": "rsi/evidence/batched-settlement-receipt-lookup.json",
