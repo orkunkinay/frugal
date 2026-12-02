@@ -608,6 +608,18 @@
         "analysis"
       ]
     },
+    "shared-credit-multi-meter-increase": {
+      "conditions": "Quote the whole account together for concrete alternatives. The range prototype assumes separate feasible meter ranges and a known credit. Preserve explicit joint demand scenarios to avoid overly wide estimates where meter changes are linked.",
+      "evidence": "rsi/evidence/joint-increment-shared-credit.json",
+      "lesson": "Independent net quotes reused the same $10 credit and showed zero for two $8 charges. The combined bill increased by $6. The prototype's bounds covered all 100 independent trials. Its upper bound was sometimes loose, including $10 for a $3 maximum.",
+      "status": "validated",
+      "tags": [
+        "billing",
+        "budget",
+        "pricing",
+        "analysis"
+      ]
+    },
     "statement-invariant-rls-measurement": {
       "conditions": "Only consider a trusted stable helper whose value is independent of each row. Use real restricted roles and test missing identity, prepared plan reuse, and row-dependent rules. Counts were measured in a controlled PostgreSQL fixture.",
       "evidence": "rsi/evidence/rls-statement-invariant-helper-work.json",

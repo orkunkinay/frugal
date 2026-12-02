@@ -1,0 +1,148 @@
+{
+  "baseline_commit": "c5b0413b5fae23b300d2f00bfc2279ac79ad2a53",
+  "candidate_base": "4408ede15ede5715c2b359fb38e1e842e9a95060",
+  "candidate_dirty": false,
+  "elapsed_ms": 4,
+  "passed": true,
+  "protocol_anchor": "04fa211f0c3e465b0b34ffd4960ef54d5b7bc8b6",
+  "protocol_digest": "b13b9b424814b28e91c0852d72276a36e7f9c4e210c10172b95dd6b41726bd2f",
+  "rows": {
+    "correlated": {
+      "actual": [
+        1,
+        1
+      ],
+      "bounds": [
+        0,
+        8
+      ],
+      "naive": [
+        0,
+        0
+      ]
+    },
+    "covered": {
+      "actual": [
+        0,
+        0
+      ],
+      "bounds": [
+        0,
+        0
+      ],
+      "naive": [
+        0,
+        0
+      ]
+    },
+    "finite-other": {
+      "actual": [
+        3,
+        5
+      ],
+      "bounds": [
+        3,
+        5
+      ],
+      "naive": [
+        0,
+        1
+      ]
+    },
+    "loose-upper": {
+      "actual": [
+        0,
+        3
+      ],
+      "bounds": [
+        0,
+        10
+      ],
+      "naive": [
+        0,
+        2
+      ]
+    },
+    "mixed": {
+      "actual": [
+        6,
+        6
+      ],
+      "bounds": [
+        6,
+        6
+      ],
+      "naive": [
+        6,
+        6
+      ]
+    },
+    "no-addition": {
+      "actual": [
+        4,
+        4
+      ],
+      "bounds": [
+        4,
+        4
+      ],
+      "naive": [
+        4,
+        4
+      ]
+    },
+    "no-credit": {
+      "actual": [
+        3,
+        7
+      ],
+      "bounds": [
+        3,
+        7
+      ],
+      "naive": [
+        3,
+        7
+      ]
+    },
+    "seeded": {
+      "cases": 100,
+      "exact_max": 92,
+      "exact_min": 100,
+      "naive_misses": 16,
+      "oracle": "53d76532642022f67fdc78895dfdec892f2e8e1a8361726882efabc2491fd4e8",
+      "safe": 100
+    },
+    "shared": {
+      "actual": [
+        6,
+        6
+      ],
+      "bounds": [
+        6,
+        6
+      ],
+      "naive": [
+        0,
+        0
+      ]
+    },
+    "unbounded-other": {
+      "actual": [
+        1,
+        6
+      ],
+      "bounds": [
+        1,
+        6
+      ],
+      "naive": [
+        0,
+        6
+      ]
+    }
+  },
+  "suite": "joint-increment-shared-credit",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

@@ -553,6 +553,7 @@
       "suite": "instance-local-coalescing"
     },
     "joint-increment-shared-credit": {
+      "baseline_commit": "c5b0413b5fae23b300d2f00bfc2279ac79ad2a53",
       "estimate": {
         "confidence": ".93",
         "effort_usd": 4,
@@ -566,8 +567,12 @@
         "seconds": 57,
         "tokens": 7600
       },
+      "evidence": "rsi/evidence/joint-increment-shared-credit.json",
+      "evidence_sha256": "55016db2d2302f7fdf55ac60fc99464c485422ed482b9b318fcbd5186a0d35ac",
+      "experiment_elapsed_ms": "4",
       "hypothesis": "Summing incremental net prices can spend the same credit more than once. Compare whole-account bounds derived from gross increments and cumulative eligible charges, using independent and correlated workload controls.",
-      "status": "queued",
+      "protocol_anchor": "04fa211f0c3e465b0b34ffd4960ef54d5b7bc8b6",
+      "status": "accepted",
       "suite": "joint-increment-shared-credit"
     },
     "long-lived-index": {
