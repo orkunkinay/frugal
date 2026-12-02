@@ -248,29 +248,6 @@
       "status": "accepted",
       "suite": "cache-absolute-age-cap"
     },
-    "cache-retention-cost-inversion": {
-      "baseline_commit": "3c8dd446813afedb7b34981d05857b0b422aeef2",
-      "estimate": {
-        "confidence": ".89",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".88",
-        "impact_usd": 77,
-        "implementation_usd": 7,
-        "information_usd": 14,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 25,
-        "tokens": 3500
-      },
-      "evidence": "rsi/evidence/cache-retention-cost-inversion.json",
-      "evidence_sha256": "13ce44f3be84529faaf0f8a3ae3dd4340c0659b7bea9859643b1708739332656",
-      "experiment_elapsed_ms": "2",
-      "hypothesis": "Test whether fewer origin reads consistently imply a lower bill when identical request traces also incur cache storage. Quote both paths at matching demand and compare against independent arithmetic under eager and deferred cleanup, storage allowances, unknown transfer and stale rates.",
-      "protocol_anchor": "38cf3bdc59c4d15760d057c894e906e1306b836c",
-      "status": "rejected",
-      "suite": "cache-retention-cost-inversion"
-    },
     "coalescing-latency-constrained-selection": {
       "baseline_commit": "7dbc88c15cf534ffc6b70b2b8cb32a924633bf41",
       "estimate": {
@@ -1045,29 +1022,6 @@
       "status": "rejected",
       "suite": "forecast"
     },
-    "reuse-full-footprint-cache-capacities": {
-      "baseline_commit": "514be0c16339ba1373855943d0a2db4febcfa0f4",
-      "estimate": {
-        "confidence": ".89",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".84",
-        "impact_usd": 38,
-        "implementation_usd": 7,
-        "information_usd": 10,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 24,
-        "tokens": 3150
-      },
-      "evidence": "rsi/evidence/reuse-full-footprint-cache-capacities.json",
-      "evidence_sha256": "bad613607372f1e1e562b9c32f4f3cee5f10e1c7277e4cc47991ff665bc9fcea",
-      "experiment_elapsed_ms": "13",
-      "hypothesis": "Reuse a cache replay for capacities that can hold every admissible object without eviction. Preserve all totals, TTL and age diagnostics, byte admission distinctions and the default effort on a single capacity.",
-      "protocol_anchor": "c0abc35a562a4558762130155ab6934a767803ec",
-      "status": "accepted",
-      "suite": "reuse-full-footprint-cache-capacities"
-    },
     "reuse-identical-forecast-quotes": {
       "baseline_commit": "e348d995245e3444e06fb99b86c279417af5fdd5",
       "estimate": {
@@ -1246,29 +1200,6 @@
       "protocol_anchor": "3bb0fd42a76101a02ca0941ab1d92ad1882438d0",
       "status": "accepted",
       "suite": "surrounding-window-meter-evidence"
-    },
-    "timed-cache-residency-accounting": {
-      "baseline_commit": "ec4c748bab8a80a4b7f9872f82bccedad68f3837",
-      "estimate": {
-        "confidence": ".88",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".85",
-        "impact_usd": 69,
-        "implementation_usd": 11,
-        "information_usd": 15,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 28,
-        "tokens": 3800
-      },
-      "evidence": "rsi/evidence/timed-cache-residency-accounting.json",
-      "evidence_sha256": "57c71d570b4eef9728fc3b5e92e4f34fa65e6ceef9845112bb7a53826900d5a7",
-      "experiment_elapsed_ms": "10",
-      "hypothesis": "Measure cache byte-seconds across a timed trace and compare eager expiry with request-triggered cleanup. Preserve origin work, avoid implying provider charges, and validate storage costs shifted by reuse.",
-      "protocol_anchor": "ab7d2e1e17758bb3f4ceed7616c045de5fe36dce",
-      "status": "accepted",
-      "suite": "timed-cache-residency-accounting"
     },
     "trace-specific-lesson-eligibility": {
       "baseline_commit": "2a85ee487d955024f3ab9868960dedd336f54762",

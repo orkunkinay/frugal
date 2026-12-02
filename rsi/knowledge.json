@@ -96,30 +96,6 @@
         "overhead"
       ]
     },
-    "cache-cleanup-residency": {
-      "conditions": "Start with an empty cache and specify the actual retention horizon. Include eviction and invalidation. Byte-seconds describe modeled occupancy. Verify what the provider measures and any added cleanup work before using them in a bill.",
-      "evidence": "rsi/evidence/timed-cache-residency-accounting.json",
-      "lesson": "On a sparse replay, eager cleanup used 40 byte-seconds versus 110 when entries were removed with the next request, with the same origin work. Timed data and an explicit idle horizon separate stored capacity from cumulative retention.",
-      "status": "validated",
-      "tags": [
-        "caching",
-        "storage",
-        "cost-model",
-        "architecture"
-      ]
-    },
-    "cache-total-cost-inversion": {
-      "conditions": "These are synthetic tariffs and identical request traces, with complete meter coverage by construction. Include real cache storage, lookups, writes, cleanup, allowance sharing and related services before using the comparison to choose an implementation.",
-      "evidence": "rsi/evidence/cache-retention-cost-inversion.json",
-      "lesson": "Fewer origin reads did not reliably cut total cost. With two reads reduced to one, eager expiry priced at $3.50 and later cleanup at $5.00 versus $4.00 direct. Lookup and write charges or included storage changed the conclusion again.",
-      "status": "rejected",
-      "tags": [
-        "caching",
-        "storage",
-        "cost-model",
-        "architecture"
-      ]
-    },
     "calibrated-cache-capacity-transfer": {
       "conditions": "Use disjoint holdouts with explicit routing and storage prices. The synthetic tariff covers modeled origin and storage only. No allocation was deployed. Compare candidate splits at equal configured capacity and leave economics unknown when relevant prices are missing.",
       "evidence": "rsi/evidence/transferable-cache-scope-allocation.json",
@@ -559,17 +535,6 @@
         "experiments",
         "correctness",
         "planning"
-      ]
-    },
-    "reuse-equivalent-cache-sizes": {
-      "conditions": "Reuse outputs only when both eviction and varying physical oversize outcomes are impossible across the capacities.",
-      "evidence": "rsi/evidence/reuse-full-footprint-cache-capacities.json",
-      "lesson": "The 20,000-request fixture used one replay instead of sixteen with exactly the same output. The no-proof case kept each original run.",
-      "status": "validated",
-      "tags": [
-        "caching",
-        "simulation",
-        "overhead"
       ]
     },
     "reverse-diff-entrypoint-trace": {
