@@ -96,18 +96,6 @@
         "overhead"
       ]
     },
-    "bounded-rank-alternatives": {
-      "conditions": "Time, context and trial-count budgets remain hard limits. Larger queues still use heuristics and may miss optimal plans. Small feasible queues retain exact search. The synthetic changes are scheduling evidence without observed dollar savings.",
-      "evidence": "rsi/evidence/bounded-multi-order-scheduling.json",
-      "lesson": "Comparing three cheap ranking orders improved 31 of 40 held-out large queues, from 3,553 to 4,203 in total estimated value. The independent optimum was 4,286. Keeping the incumbent prevents choosing a lower synthetic value.",
-      "status": "validated",
-      "tags": [
-        "planning",
-        "budget",
-        "overhead",
-        "experiments"
-      ]
-    },
     "cache-cleanup-residency": {
       "conditions": "Start with an empty cache and specify the actual retention horizon. Include eviction and invalidation. Byte-seconds describe modeled occupancy. Verify what the provider measures and any added cleanup work before using them in a bill.",
       "evidence": "rsi/evidence/timed-cache-residency-accounting.json",
@@ -178,17 +166,6 @@
         "freshness",
         "database",
         "concurrency"
-      ]
-    },
-    "deep-review-rechecks-frozen-criteria": {
-      "conditions": "Use the quick audit for ordinary recovery and deep verification when changing or reviewing evidence rules. Verification reapplies the frozen criteria but does not rerun workloads.",
-      "evidence": "rsi/evidence/deep-log-audit.json",
-      "lesson": "Deep review validated all 39 historical verdicts and caught three edited reports that recomputed their checksums. The quick check still used zero Git calls.",
-      "status": "validated",
-      "tags": [
-        "benchmark",
-        "git",
-        "quality"
       ]
     },
     "disjoint-additive-fast-path": {
@@ -616,18 +593,6 @@
         "routing",
         "scheduling",
         "analysis"
-      ]
-    },
-    "session-feasible-queue": {
-      "conditions": "The search change applies when at most twelve eligible trials can individually fit the current budgets. Larger feasible queues still use the existing fallback, and high-risk and paid trials remain subject to authorization. All scores are synthetic planning inputs.",
-      "evidence": "rsi/evidence/ignore-infeasible-scheduling-options.json",
-      "lesson": "Removing individually unfit choices before selecting the algorithm restored exact plans for sixty seeded queues. The time and context controls raised estimated values from 12 to 18 and 6 to 16 while preserving deferrals.",
-      "status": "validated",
-      "tags": [
-        "planning",
-        "overhead",
-        "experiments",
-        "budget"
       ]
     },
     "share-identical-forecast-quotes": {

@@ -138,29 +138,6 @@
       "status": "accepted",
       "suite": "batched-admissions"
     },
-    "bounded-multi-order-scheduling": {
-      "baseline_commit": "2e321ab31ad0787aff8560655613d52ac022dd20",
-      "estimate": {
-        "confidence": ".88",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".92",
-        "impact_usd": 50,
-        "implementation_usd": 7,
-        "information_usd": 14,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 25,
-        "tokens": 3500
-      },
-      "evidence": "rsi/evidence/bounded-multi-order-scheduling.json",
-      "evidence_sha256": "68550e45ca0f8e5514bde5772526009f19d2edf41960f7f8d3074dbf82a62592",
-      "experiment_elapsed_ms": "201",
-      "hypothesis": "Compare a bounded set of alternative ranking orders for larger feasible queues. Keep the current plan available, measure plan value against an integer-budget oracle on representative holdouts, and accept only gains that justify the search overhead.",
-      "protocol_anchor": "45f4eec8dd739ac3105ed4acb0b260934c08bc49",
-      "status": "accepted",
-      "suite": "bounded-multi-order-scheduling"
-    },
     "bounded-physical-usage-gates": {
       "baseline_commit": "9b860f7a3a2d79b7afc279832525dffa0b7ed017",
       "estimate": {
@@ -505,29 +482,6 @@
       "status": "accepted",
       "suite": "identifying-meter-export-window"
     },
-    "ignore-infeasible-scheduling-options": {
-      "baseline_commit": "c3d0ec147563df3563e3ddf95c1b6c6dfb9e9c1b",
-      "estimate": {
-        "confidence": ".92",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".93",
-        "impact_usd": 47,
-        "implementation_usd": 5,
-        "information_usd": 14,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 24,
-        "tokens": 3400
-      },
-      "evidence": "rsi/evidence/ignore-infeasible-scheduling-options.json",
-      "evidence_sha256": "6f77a9b5d767cdd0fc30b8300858c572030f2e58e88f8a127bfe6583dcb7b5ed",
-      "experiment_elapsed_ms": "32",
-      "hypothesis": "Decide whether exact scheduling is affordable based on the experiments that can individually fit the current time and context budgets. Test whether over-budget options can accidentally switch a small feasible subset to greedy selection while keeping large feasible queues bounded.",
-      "protocol_anchor": "dcadd23015081c266d1aae2ef291710e0403699d",
-      "status": "accepted",
-      "suite": "ignore-infeasible-scheduling-options"
-    },
     "incomplete-candidate-evidence": {
       "baseline_commit": "d93522d215acd11e91fac0574b46dfa926ec15bf",
       "estimate": {
@@ -701,29 +655,6 @@
       "protocol_anchor": "ef57fc335aa34f4b10f6355ad7dae1b00d4252df",
       "status": "accepted",
       "suite": "paced-retry"
-    },
-    "paired-baseline-provenance": {
-      "baseline_commit": "60a8781e331bb9cc30483cca50a872aafbe1266f",
-      "estimate": {
-        "confidence": ".89",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".91",
-        "impact_usd": 49,
-        "implementation_usd": 8,
-        "information_usd": 10,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 25,
-        "tokens": 3100
-      },
-      "evidence": "rsi/evidence/paired-baseline-provenance.json",
-      "evidence_sha256": "ef5274102fc2e9e4420c4636e270054c120354ac3e5b399c7df4a9e05871807e",
-      "experiment_elapsed_ms": "390",
-      "hypothesis": "Require a new paired benchmark to prove that its committed baseline came from the same protocol and a clean earlier candidate. Preserve historical evidence and reject mismatched envelopes without adding Git calls on the recent-ancestry path.",
-      "protocol_anchor": "69209101bc02dcb752f583f3b52aaa4b03e9dff8",
-      "status": "accepted",
-      "suite": "paired-baseline-provenance"
     },
     "paired-net-value-scenarios": {
       "baseline_commit": "08202bf53eb7ef0ad6571cc1a9cc6732fd4255bc",
