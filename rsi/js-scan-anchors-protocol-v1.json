@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "suites": {
+    "javascript-negative-source-fast-path": {
+      "scenarios": ["small", "idle-files", "mixed", "dense", "route-anchors", "types-and-spaces", "truncation"],
+      "reduced": ["idle-files", "mixed"],
+      "max_ratio_percent": 40,
+      "quality": "Skip regex passes only for missing necessary literals. Preserve serialized reports across full and brief scans, authentic marker shapes, cap behavior, and dense files. On mostly irrelevant workloads, both scans must use at most 40 percent of the prior matcher passes. The timer tests, ordinary benchmark and prior static controls are separate checks. Record elapsed time without using noisy timing as acceptance."
+    }
+  }
+}
