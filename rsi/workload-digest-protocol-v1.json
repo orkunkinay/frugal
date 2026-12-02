@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "suites": {
+    "measured-workload-fingerprint-gate": {
+      "scenarios": [
+        "ordinary", "disabled", "identical", "reordered", "changed-parameter", "missing",
+        "null-unapproved", "no-baseline", "increase", "approved-increase", "different-unapproved",
+        "changed-partition", "cap-breach", "no-regression", "option-type", "no-workload",
+        "uppercase", "numeric", "projected", "raw-malformed"
+      ],
+      "false_savings_controls": ["reordered", "changed-parameter", "missing", "null-unapproved", "different-unapproved"],
+      "expected": {
+        "ordinary": [["pass", "pass"], true, null, false],
+        "disabled": [["pass", "pass"], true, null, false],
+        "identical": [["pass", "pass"], true, "matched", true],
+        "reordered": [["pass", "unmatched-workload-digest"], false, "different", true],
+        "changed-parameter": [["pass", "unmatched-workload-digest"], false, "different", true],
+        "missing": [["pass", "unknown-workload-digest"], false, "unknown", false],
+        "null-unapproved": [["pass", "unknown-workload-digest"], false, "unknown", true],
+        "no-baseline": [["pass", "unknown-workload"], false, "unknown", true],
+        "increase": [["pass", "violation"], false, "matched", true],
+        "approved-increase": [["pass", "exception"], true, "matched", true],
+        "different-unapproved": [["pass", "unmatched-workload-digest"], false, "different", true],
+        "changed-partition": [["pass", "unmatched-workload-partition"], false, "different", true],
+        "cap-breach": [["violation", "unmatched-workload-digest"], false, "different", true]
+      },
+      "errors": {
+        "no-regression": "matching evidence requires a regression constraint",
+        "option-type": "match_workload_digest must be a boolean",
+        "no-workload": "workload digest matching requires measured samples and a comparable workload id",
+        "projected": "workload digest matching requires measured samples and a comparable workload id",
+        "uppercase": "workload fingerprint requires a lowercase SHA-256 digest or null",
+        "numeric": "workload fingerprint requires a lowercase SHA-256 digest or null",
+        "raw-malformed": "workload fingerprint requires a lowercase SHA-256 digest or null"
+      }
+    }
+  }
+}
