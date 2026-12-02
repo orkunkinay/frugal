@@ -132,6 +132,8 @@ On a local asyncio workload, a fixed worker pool and a semaphore inside a full g
 
 The scanner now flags supported direct `asyncio.gather` expansions over runtime collections. It found five in 22 controls and preserved existing findings. The rule recognizes direct module imports, named aliases and one synchronous comprehension. Shadowed imports, explicit small call lists, opaque task lists and nested or async comprehensions remained outside the signal. The 8 ms suite also checked short reports and lesson selection. Use the finding to inspect the actual workload size and failure contract. [Static signal evidence](../rsi/evidence/asyncio-eager-comprehension-signal.json)
 
+An uncaught failure ruled out an automatic worker-pool replacement. In both failure scenarios, default gather raised the original exception and seven sibling jobs completed. The TaskGroup raised an exception group and stopped the remaining work. It preserved the one effect that had already completed in the later-failure scenario. Success and explicit cancellation still matched, and no tasks leaked. The same results reproduced on Python 3.11 and 3.13. [Failure contract evidence](../rsi/evidence/async-worker-failure-contract-transfer.json)
+
 ## Retrieving failed experiments
 
 Filtering lessons by outcome surfaced both failed forecasts and the rejected SQLite probe within the existing result caps. A deployment query with no failure returned an empty list, and the default output stayed byte-for-byte identical. [Evidence](../rsi/evidence/memory-outcomes.json)
@@ -652,6 +654,7 @@ python3 benchmarks/rsi_deadline_batches.py --anchor c5351b7 --baseline b34a1a8
 python3 benchmarks/rsi_batch_wait_cap.py --anchor 00b5c5a --baseline b071414
 python3 benchmarks/rsi_bounded_async_tasks.py --anchor 712d499 --baseline d1d83de
 python3 benchmarks/rsi_async_gather_signal.py --anchor 6ffbdb2 --baseline b0697c7
+python3 benchmarks/rsi_async_failure_contract.py --anchor cf2ee89 --baseline f561b41
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.

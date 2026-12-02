@@ -11,6 +11,8 @@ Express billable resource demand as a product of activity, multiplicity, and uni
 
 For a Python `asyncio.gather` that expands a runtime collection, measure scheduled tasks and active work separately. A semaphore can cap active operations while pending tasks still grow with the collection. Measure memory and preserve ordering, failure, and cancellation behavior before adopting a fixed worker pool. [Local task and memory comparison](../rsi/evidence/bounded-async-task-footprint.json)
 
+Check whether sibling work continues after an uncaught failure. Default gather returns the first error while remaining work can continue. A TaskGroup cancels remaining tasks on ordinary unhandled failures and reports an exception group. Test both the caller's response and effects after it returns. [Local failure comparison](../rsi/evidence/async-worker-failure-contract-transfer.json) · [Python task contracts](https://docs.python.org/3.11/library/asyncio-task.html)
+
 Use [the workload example](../examples/workload.json) as a template. Version 1 fields:
 
 | Field | Meaning |
