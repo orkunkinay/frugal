@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "worker-local-http-validator": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                     "benchmarks/rsi_http_validator_replay.py"),
     "offline-http-validator-replay": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                       "rsi/evidence/bounded-first-read-http-validator.json"),
     "bounded-first-read-http-validator": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -199,6 +201,8 @@ SUITES = {
     "incomplete-candidate-evidence": ("rsi/evidence-completeness-protocol-v1.json",
                                       "benchmarks/rsi_evidence_completeness.py"),
     "paired-net-value-scenarios": ("rsi/paired-net-value-protocol-v1.json", "benchmarks/rsi_paired_net_value.py"),
+    "worker-local-http-validator": ("rsi/scoped-http-validator-protocol-v1.json",
+                                     "benchmarks/rsi_scoped_http_validator.py"),
     "offline-http-validator-replay": ("rsi/http-validator-replay-protocol-v1.json",
                                       "benchmarks/rsi_http_validator_replay.py"),
     "bounded-first-read-http-validator": ("rsi/lazy-http-validator-protocol-v1.json",
@@ -1148,6 +1152,16 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                          and (key in contract["invalid"] or (row["equals"] is True
                               and [row["values"], row["diag"]] == contract["expected"][key]))
                          for key, row in rows.items())
+        elif suite == "worker-local-http-validator":
+            seeded = rows["seeded"]
+            passed = (reference["seeded"]["seen"] == 0 and reference["stress"] is None
+                      and rows["invalid"] == reference["invalid"] == contract["invalid"]
+                      and seeded["seen"] == seeded["matches"] == seeded["trials"] == contract["trials"]
+                      and rows["stress"] == contract["stress"]
+                      and all(rows[key] == dict(ordinary=reference[key]["ordinary"], error=None,
+                                               example=expected, oracle=True, unchanged=True)
+                              and reference[key]["error"] == contract["legacy_error"]
+                              for key, expected in contract["examples"].items()))
         elif suite == "offline-http-validator-replay":
             passed = (all(item is None for item in reference.values())
                       and rows["seeded"]["trials"] == rows["seeded"]["matches"] == contract["trials"]

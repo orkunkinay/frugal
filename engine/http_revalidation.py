@@ -2,7 +2,7 @@
 
 from collections import OrderedDict
 
-from .cache_replay import MAX_CAPACITIES, MAX_KEY, MAX_REQUESTS, MAX_RESPONSE_BYTES, replay_capacities
+from .cache_replay import MAX_CAPACITIES, MAX_KEY, MAX_REQUESTS, MAX_RESPONSE_BYTES, replay_capacities, split_cache_scopes
 from .data import versioned
 
 
@@ -32,10 +32,30 @@ def retained_work(rows, capacity):
                 lookups=lookups, hits=hits, writes=writes, evictions=evictions, peak_entries=len(recent))
 
 
+def scope_work(scopes, capacities, shared):
+    count = len(scopes)
+    if count == 1:
+        local = [shared]
+    else:
+        local = []
+        for rows, _ in scopes.values():
+            fit = len({identity for identity, _, _ in rows if identity is not None})
+            local.append(replay_capacities(capacities, fit, lambda size: retained_work(rows, size)))
+    result = []
+    for rows in zip(*local, strict=True):
+        capacity = rows[0]["capacity"]
+        totals = {field: sum(row[field] for row in rows)
+                  for field in ("renders", "hashes", "lookups", "hits", "writes", "evictions")}
+        result.append(dict(capacity_per_scope=capacity, sum_of_scope_capacities=capacity * count,
+                           sum_of_scope_peak_entries=sum(row["peak_entries"] for row in rows), **totals))
+    return dict(scopes=count, retained=result)
+
+
 def replay_revalidation(document):
     """Compare request handling, transfer, and bounded first-read retention."""
     versioned(document)
-    if set(document) != {"version", "requests", "capacities"}:
+    required = {"version", "requests", "capacities"}
+    if not required <= document.keys() <= required | {"scope_ids"}:
         raise ValueError("HTTP validation replay requires a versioned trace and capacities")
     capacities, rows = document["capacities"], document["requests"]
     if (not isinstance(capacities, list) or not 1 <= len(capacities) <= MAX_CAPACITIES
@@ -66,10 +86,14 @@ def replay_revalidation(document):
             raise ValueError("response body bytes must be a nonnegative integer within range or null")
         matching += current
     requests = len(rows)
-    return dict(version=1, kind="projected", requests=requests,
-                full=dict(renders=requests, hashes=0, not_modified=0,
-                          body=body_transfer(sum(known_bytes), sum(unknown_sizes))),
-                conditional_after_render=dict(renders=requests, hashes=requests, not_modified=matching,
-                                              body=body_transfer(known_bytes[0], unknown_sizes[0])),
-                avoided_body=body_transfer(known_bytes[1], unknown_sizes[1]),
-                retained=replay_capacities(capacities, len(identities), lambda size: retained_work(rows, size)))
+    scopes = split_cache_scopes(rows, {}, document["scope_ids"]) if "scope_ids" in document else None
+    retained = replay_capacities(capacities, len(identities), lambda size: retained_work(rows, size))
+    report = dict(version=1, kind="projected", requests=requests,
+                  full=dict(renders=requests, hashes=0, not_modified=0,
+                            body=body_transfer(sum(known_bytes), sum(unknown_sizes))),
+                  conditional_after_render=dict(renders=requests, hashes=requests, not_modified=matching,
+                                                body=body_transfer(known_bytes[0], unknown_sizes[0])),
+                  avoided_body=body_transfer(known_bytes[1], unknown_sizes[1]), retained=retained)
+    if scopes is not None:
+        report["scope_local"] = scope_work(scopes, capacities, retained)
+    return report
