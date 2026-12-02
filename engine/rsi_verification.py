@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "model-retry-outer-provider-signals": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                          "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "python-nested-model-retry-signal": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                         "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "nested-model-retry-clamp": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -197,6 +199,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "model-retry-outer-provider-signals": ("rsi/retry-outer-policy-protocol-v1.json",
+                                          "benchmarks/rsi_retry_outer_policy.py"),
     "python-nested-model-retry-signal": ("rsi/nested-retry-signal-protocol-v1.json",
                                         "benchmarks/rsi_nested_retry_signal.py"),
     "nested-model-retry-clamp": ("rsi/model-retry-clamp-protocol-v1.json", "benchmarks/rsi_model_retry_clamp.py"),
@@ -851,6 +855,14 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "model-retry-outer-provider-signals":
+            passed = (all(rows[name][label] == old[label] for name, old in reference.items()
+                          for label in ("stacked", "single"))
+                      and all(old["guarded"] is None and rows[name]["guarded"] == contract["guarded"][name]
+                              for name, old in reference.items())
+                      and rows["recovery"]["single"][1] > 5000 >= rows["recovery"]["guarded"][1]
+                      and rows["provider-stop"]["guarded"][0] < rows["provider-stop"]["stacked"][0]
+                      and rows["long-delay"]["guarded"][0] < rows["long-delay"]["stacked"][0])
         elif suite == "python-nested-model-retry-signal":
             summary = rows["summary"]
             passed = (summary == reference["summary"] and summary["private"] is True and summary["truncated"] is False
