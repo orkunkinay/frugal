@@ -299,6 +299,24 @@
       "status": "accepted",
       "suite": "cloudflare-observability-byte-pricing"
     },
+    "cloudflare-queue-analytics-evidence": {
+      "estimate": {
+        "confidence": ".97",
+        "effort_usd": 4,
+        "experiment_usd": 0,
+        "generalisability": ".95",
+        "impact_usd": 170,
+        "implementation_usd": 9,
+        "information_usd": 47,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 55,
+        "tokens": 6600
+      },
+      "hypothesis": "Cloudflare queue analytics exposes estimated operation counts under a billable-sounding field. Import reviewed summaries safely while keeping invoiced counts separate and guiding investigators to the dashboard billing boundary.",
+      "status": "queued",
+      "suite": "cloudflare-queue-analytics-evidence"
+    },
     "cloudflare-queues-monthly-pricing": {
       "baseline_commit": "7165cca24da3f5dd44a96f0b2d67672bbcc94a65",
       "estimate": {

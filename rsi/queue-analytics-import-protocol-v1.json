@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "suites": {
+    "cloudflare-queue-analytics-evidence": {
+      "scenarios": [
+        "ordinary",
+        "zero",
+        "fractional",
+        "missing-bytes",
+        "missing-operations",
+        "dimensions-empty",
+        "count-only",
+        "bytes-and-count",
+        "nil-row",
+        "empty",
+        "grouped",
+        "multiple",
+        "partial-error",
+        "long-window",
+        "negative",
+        "wrong-envelope"
+      ],
+      "expected": {
+        "ordinary": [
+          "1250000",
+          "16000000"
+        ],
+        "zero": [
+          "0",
+          "0"
+        ],
+        "fractional": [
+          "4.5",
+          "10.25"
+        ],
+        "missing-bytes": [
+          "1250000",
+          null
+        ],
+        "missing-operations": [
+          null,
+          "16000000"
+        ],
+        "dimensions-empty": [
+          "1250000",
+          "16000000"
+        ],
+        "count-only": "expected one ungrouped Cloudflare queue summary with sum",
+        "bytes-and-count": [
+          null,
+          "16000000"
+        ],
+        "nil-row": "expected one ungrouped Cloudflare queue summary with sum",
+        "empty": [
+          null,
+          null
+        ],
+        "grouped": "expected one ungrouped Cloudflare queue summary with sum",
+        "multiple": "expected an export scoped to one Cloudflare account",
+        "partial-error": "Cloudflare Analytics response contains errors",
+        "long-window": [
+          "1250000",
+          "16000000"
+        ],
+        "negative": "decimal must be finite and within the supported range and precision",
+        "wrong-envelope": "expected a reviewed Cloudflare queue analytics envelope"
+      },
+      "invoice": {
+        "account-alias/standard_operations": {
+          "unit": "count",
+          "value": null
+        },
+        "account-alias/queues": {
+          "unit": "count",
+          "value": null
+        }
+      },
+      "quality": "Recover documented ungrouped queue operation and byte estimates without promoting adaptive Analytics to billable account evidence. Preserve zero, fractional estimates and unavailable counters. Reject grouped, multi-account and errored inputs without leaking identifiers."
+    }
+  }
+}
