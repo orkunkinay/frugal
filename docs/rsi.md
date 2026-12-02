@@ -504,6 +504,8 @@ Keeping a versioned digest after its first render reduced the same warm trace to
 
 The offline replay matched three local HTTP cases and 120 seeded comparisons with an independent list model. In one fixture, both total transfers were unknown, while the avoided body was known to be 100 bytes because both strategies sent the same unknown-sized body. The local suite took 53 ms including a 20,000-request, 16-capacity replay. [Replay evidence](../rsi/evidence/offline-http-validator-replay.json) · [Trace workflow](../references/model.md#count-the-work-behind-an-unchanged-response)
 
+With one hot representation and 64 worker lifetimes, projected renders rose from one to 64 while transferred bytes remained identical. When worker isolation protected a hot key from other traffic, renders fell from 12 to nine at equal total capacity. The model matched 120 independently partitioned traces, and the 20,000-request control included all 64 scopes. The local suite took 26 ms. These are modeled effects of supplied routing, with no assumption about a provider's actual routing or concurrency. [Worker evidence](../rsi/evidence/worker-local-http-validator.json)
+
 New paired benchmarks can share a runner that reads an explicit baseline revision and verifies the checkout at both boundaries. A fixture with an extra input used four Git subprocesses instead of six. Reverting a tracked edit during measurement and advancing HEAD both made a report ineligible. The harness also ignored a modified baseline copy and rejected absent committed inputs. All ten controls passed. [Evidence](../rsi/evidence/shared-frozen-benchmark-runner.json) · [Runner](../benchmarks/frozen.py)
 
 The recorder now checks that a shared-runner baseline is an unpaired report from the exact protocol and a clean revision between the anchor and the artifact commit. Eleven previously accepted mismatches were rejected. The clean and legacy controls both retained one verifier Git call once recent history was available. [Evidence](../rsi/evidence/paired-baseline-provenance.json)
@@ -678,6 +680,7 @@ python3 benchmarks/rsi_response_token_residual.py --anchor 5b43b59 --baseline 25
 python3 benchmarks/rsi_conditional_payload.py --anchor 8ad8db3 --baseline 03b1134
 python3 benchmarks/rsi_lazy_http_validator.py --anchor 61a45df --baseline 8b3fe79
 python3 benchmarks/rsi_http_validator_replay.py --anchor af9298c --baseline 20458e7
+python3 benchmarks/rsi_scoped_http_validator.py --anchor 05e075a --baseline a92b34a
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
