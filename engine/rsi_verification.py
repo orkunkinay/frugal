@@ -13,6 +13,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "short-recording-critical-section": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "position-aware-marginal-credit-bounds": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                               "benchmarks/rsi_marginal_meter_price.py"),
     "rounded-marginal-meter-bounds": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -178,6 +179,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "short-recording-critical-section": ("rsi/record-lock-duration-protocol-v1.json",
+                                         "benchmarks/rsi_record_lock_duration.py"),
     "position-aware-marginal-credit-bounds": ("rsi/marginal-credit-protocol-v1.json",
                                               "benchmarks/rsi_marginal_credit_bounds.py"),
     "rounded-marginal-meter-bounds": ("rsi/rounded-marginal-protocol-v1.json",
@@ -809,6 +812,8 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "short-recording-critical-section":
+            passed = rows == contract["improved"] and reference == contract["old"]
         elif suite == "position-aware-marginal-credit-bounds":
             row, old = rows["seeded"], reference["seeded"]
             passed = (all([rows[name]["net"], rows[name]["error"]] == expected

@@ -523,13 +523,10 @@ def replace_document(path, document):
 
 
 def record(path, key, artifact):
-    with writable_state(path) as target:
-        return record_locked(target, key, artifact)
-
-
-def record_locked(path, key, artifact):
+    path = path.resolve()
+    key = identifier(key)
     state = load_state(path)
-    entry = state["hypotheses"][identifier(key)]
+    entry = state["hypotheses"][key]
     if entry["status"] != "queued":
         raise ValueError("this experiment already has a decision")
     artifact = report_path(artifact)
@@ -537,12 +534,23 @@ def record_locked(path, key, artifact):
     evidence = decode_json(content)
     if entry["suite"] != evidence["suite"]:
         raise ValueError("report does not match the hypothesis suite")
-    entry["status"] = DECISION_STATUSES[verdict(state, evidence, entry)]
-    entry["evidence"] = artifact.relative_to(ROOT).as_posix()
-    entry["evidence_sha256"] = hashlib.sha256(content).hexdigest()
-    entry["experiment_elapsed_ms"] = number(evidence["elapsed_ms"])
-    replace_document(path, state)
-    return dict(id=key, status=entry["status"], evidence=entry["evidence"])
+    decision = dict(status=DECISION_STATUSES[verdict(state, evidence, entry)],
+                    evidence=artifact.relative_to(ROOT).as_posix(),
+                    evidence_sha256=hashlib.sha256(content).hexdigest(),
+                    experiment_elapsed_ms=number(evidence["elapsed_ms"]))
+    with writable_state(path) as target:
+        latest = load_state(target)
+        current = latest["hypotheses"].get(key)
+        if current is not None and current["status"] != "queued":
+            raise ValueError("this experiment already has a decision")
+        if (current != entry or ("protocol_anchor" not in entry
+                                 and state["protocol_anchor"] != latest["protocol_anchor"])):
+            raise ValueError("experiment changed during verification")
+        if report_bytes(artifact) != content:
+            raise ValueError("report changed during verification")
+        current.update(decision)
+        replace_document(target, latest)
+    return dict(id=key, status=decision["status"], evidence=decision["evidence"])
 
 
 def archive(path, kind, keys):
