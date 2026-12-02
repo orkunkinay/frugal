@@ -58,6 +58,8 @@ For OpenAI Responses, run `python3 scripts/frugal.py import-token-usage examples
 
 Add `--bounds` to use known totals to constrain missing input counts. Given 100 total input tokens and 40 cache reads, the ordinary-input and cache-write counts each lie between 0 and 60 and share the same 60 tokens. A measured usage rule with `allow_bounded: true` can pass a cap of 60. A cap of 59 still needs more evidence. A zero remainder resolves the affected count to zero. The export still covers only the reviewed token meters. [Measured policy rules](policy.md)
 
+With that option, a Responses record with a combined total and one known subtotal also recovers the other subtotal. A combined total of 100 and input of 70 establish output of 30. Conflicting reasoning or cache counts fail validation. If both subtotals are missing, they remain unknown.
+
 ## Supabase dashboard egress
 
 For a static projection review, Frugal can detect empty `.select()` calls on read and common mutation chains when it can follow a direct SDK client in the same file. Module-level `const` bindings from supported named SDK imports or aliases provide the evidence. Dynamic clients, wrappers and complex syntax need separate review. Match columns to consumers and measure response bytes under the same rows and permissions. [Select API](https://supabase.com/docs/reference/javascript/select) · [Mutation response API](https://supabase.com/docs/reference/javascript/using-modifiers-select)

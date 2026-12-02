@@ -494,6 +494,8 @@ A Responses import matched nine manually reconciled cases and rejected seven inv
 
 Opt-in token bounds matched 100 exhaustive assignments across four disjoint counters. Nine named controls kept ordinary output byte-identical and covered a known write aggregate with an unknown lifetime split. A 0–60 range passed a measured usage cap of 60 and left 59 undecided. The local suite took 3 ms. [Token bounds evidence](../rsi/evidence/partial-token-quota-bounds.json) · [Importer workflow](../references/providers.md#review-text-inference-token-usage)
 
+One exact combined Responses count recovered a missing input or output subtotal in all 75 seeded cases. Ten named controls rejected contradictions, retained missing counts when the combined total was unavailable, and preserved ordinary output. The local suite took 3 ms. [Subtotal evidence](../rsi/evidence/combined-response-token-residual.json)
+
 New paired benchmarks can share a runner that reads an explicit baseline revision and verifies the checkout at both boundaries. A fixture with an extra input used four Git subprocesses instead of six. Reverting a tracked edit during measurement and advancing HEAD both made a report ineligible. The harness also ignored a modified baseline copy and rejected absent committed inputs. All ten controls passed. [Evidence](../rsi/evidence/shared-frozen-benchmark-runner.json) · [Runner](../benchmarks/frozen.py)
 
 The recorder now checks that a shared-runner baseline is an unpaired report from the exact protocol and a clean revision between the anchor and the artifact commit. Eleven previously accepted mismatches were rejected. The clean and legacy controls both retained one verifier Git call once recent history was available. [Evidence](../rsi/evidence/paired-baseline-provenance.json)
@@ -663,6 +665,8 @@ python3 benchmarks/rsi_async_gather_signal.py --anchor 6ffbdb2 --baseline b0697c
 python3 benchmarks/rsi_async_failure_contract.py --anchor cf2ee89 --baseline f561b41
 python3 benchmarks/rsi_messages_token_import.py --anchor 722edd4 --baseline 3b90b8e
 python3 benchmarks/rsi_responses_token_import.py --anchor 0d208e1 --baseline eb633fb
+python3 benchmarks/rsi_partial_token_bounds.py --anchor 1e7762e --baseline 1ec6298
+python3 benchmarks/rsi_response_token_residual.py --anchor 5b43b59 --baseline 25b1b77
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
