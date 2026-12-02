@@ -1030,6 +1030,24 @@
       "status": "accepted",
       "suite": "r2-action-analytics-import"
     },
+    "r2-conditional-publish-attempt-cost": {
+      "estimate": {
+        "confidence": ".9",
+        "effort_usd": 3,
+        "experiment_usd": 0,
+        "generalisability": ".92",
+        "impact_usd": 86,
+        "implementation_usd": 14,
+        "information_usd": 29,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 58,
+        "tokens": 7800
+      },
+      "hypothesis": "An atomic conditional publish guards effects, while duplicate attempts and verification reads can still cost money. Test coalescing before the bucket at matched authorized outputs across one and multiple worker instances.",
+      "status": "queued",
+      "suite": null
+    },
     "r2-list-index-demand-warmup": {
       "baseline_commit": "023f82c423cd136986052dd19dbfe289bda451f2",
       "estimate": {

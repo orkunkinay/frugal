@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "suites": {
+    "r2-conditional-publish-attempt-cost": {
+      "scenarios": ["same", "partitioned", "within-allowance", "unique", "two-scopes", "preexisting",
+                    "payload-conflict", "denied"],
+      "price_revision": "6a19f96e09dff6fa7dbff89ee5609d0cb1a72a6c",
+      "projection": {
+        "same": {"scale": 100000, "existing_class_b": 0},
+        "partitioned": {"scale": 100000, "existing_class_b": 0},
+        "unique": {"scale": 100000, "existing_class_b": 0},
+        "two-scopes": {"scale": 100000, "existing_class_b": 0},
+        "preexisting": {"scale": 100000, "existing_class_b": 10000000}
+      },
+      "parity": ["responses", "objects", "count", "denied", "divergent"],
+      "metrics": ["puts", "heads", "committed", "conflicts"],
+      "work": {
+        "same": [[16,15,1,15],[1,0,1,0]], "partitioned": [[16,15,1,15],[4,3,1,3]],
+        "within-allowance": [[16,15,1,15],[1,0,1,0]], "unique": [[16,0,16,0],[16,0,16,0]],
+        "two-scopes": [[16,14,2,14],[2,0,2,0]], "preexisting": [[16,16,0,16],[1,1,0,1]],
+        "payload-conflict": [[16,16,0,16],[2,2,0,2]], "denied": [[8,7,1,7],[1,0,1,0]]
+      },
+      "usd": {
+        "same": ["4.500","0.000"], "partitioned": ["4.500","0.000"],
+        "within-allowance": ["0.000","0.000"], "unique": ["4.500","4.500"],
+        "two-scopes": ["4.500","0.000"], "preexisting": ["5.220","0.360"],
+        "payload-conflict": ["0.000","0.000"], "denied": ["0.000","0.000"]
+      },
+      "quality": "Use concurrent callers with a fixture enforcing one conditional write effect per immutable key. Count every permitted attempted write including conflicts, and count verification metadata reads. Preserve exact results, permission denials, and content conflicts. Price only the declared operations in the synthetic monthly comparison."
+    }
+  }
+}
