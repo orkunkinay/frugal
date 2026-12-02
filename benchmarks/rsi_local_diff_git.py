@@ -72,7 +72,7 @@ def observe(name, work, source, ref):
         try:
             if name == "broad":
                 discovery = scan(root)
-                result = [discovery["changed_paths"], discovery["files_scanned"]]
+                result = [discovery["changed_paths"], discovery["files"]]
             else:
                 result = sorted(changed_paths(root, base))
         except ValueError as error:
