@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "suites": {
+    "rounded-forecast-billing-precision": {
+      "scenarios": ["terminal", "reported", "future", "recurring-rate", "below-boundary", "past-boundary", "event", "replacement", "unrounded", "seeded"],
+      "trials": 90,
+      "minimum_fixes": 20,
+      "expected": {
+        "terminal": ["2", "reaches_limit", 0, "2", "2", null, null],
+        "reported": ["22", "reaches_limit", 0, "2", "2", null, null],
+        "future": ["2", "reaches_limit", 3, "0", "0", null, null],
+        "recurring-rate": ["0", "beyond_cycle", null, "0", "0", null, null],
+        "below-boundary": ["0", "beyond_cycle", null, "0", "0", null, null],
+        "past-boundary": ["2", "reaches_limit", 4, "0", "0", null, null],
+        "event": ["0", "beyond_cycle", null, "0", "0", "2", "2"],
+        "replacement": ["2", "reaches_limit", 3, "0", "2", "0", "0"]
+      }
+    }
+  }
+}

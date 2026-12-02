@@ -1168,6 +1168,24 @@
       "status": "accepted",
       "suite": "rls-statement-invariant-helper-work"
     },
+    "rounded-forecast-billing-precision": {
+      "estimate": {
+        "confidence": ".95",
+        "effort_usd": 5,
+        "experiment_usd": 0,
+        "generalisability": ".86",
+        "impact_usd": 117,
+        "implementation_usd": 18,
+        "information_usd": 50,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 58,
+        "tokens": 7900
+      },
+      "hypothesis": "Forecast displays quantize usage before pricing and can hide a real billed block or delay a budget crossing. Preserve exact rational forecast amounts for rounded tariffs across observed, projected and conditional usage paths.",
+      "status": "queued",
+      "suite": "rounded-forecast-billing-precision"
+    },
     "rounded-marginal-meter-bounds": {
       "baseline_commit": "b91b60af9c4e250a315436685e8dcd603496f217",
       "estimate": {
