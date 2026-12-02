@@ -17,6 +17,7 @@ from engine.data import as_json, decode_json
 SUITE = "r2-conditional-publish-attempt-cost"
 PROTOCOL = "rsi/r2-publish-contention-protocol-v1.json"
 HARNESS = "benchmarks/rsi_r2_publish_contention.py"
+INPUTS = ("benchmarks/fixtures/concurrent_revision.py",)
 BODY = b"Current authorized index"
 
 
@@ -133,4 +134,4 @@ def compare(rows, baseline, contract):
 
 
 if __name__ == "__main__":
-    run(ROOT, SUITE, PROTOCOL, HARNESS, measure, compare, description=__doc__)
+    run(ROOT, SUITE, PROTOCOL, HARNESS, measure, compare, description=__doc__, inputs=INPUTS)

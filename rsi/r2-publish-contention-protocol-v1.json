@@ -21,10 +21,10 @@
         "payload-conflict": [[16,16,0,16],[2,2,0,2]], "denied": [[8,7,1,7],[1,0,1,0]]
       },
       "usd": {
-        "same": ["4.500","0.000"], "partitioned": ["4.500","0.000"],
-        "within-allowance": ["0.000","0.000"], "unique": ["4.500","4.500"],
-        "two-scopes": ["4.500","0.000"], "preexisting": ["5.220","0.360"],
-        "payload-conflict": ["0.000","0.000"], "denied": ["0.000","0.000"]
+        "same": ["4.50","0.00"], "partitioned": ["4.50","0.00"],
+        "within-allowance": ["0.00","0.00"], "unique": ["4.50","4.50"],
+        "two-scopes": ["4.50","0.00"], "preexisting": ["5.22","0.36"],
+        "payload-conflict": ["0.00","0.00"], "denied": ["0.00","0.00"]
       },
       "quality": "Use concurrent callers with a fixture enforcing one conditional write effect per immutable key. Count every permitted attempted write including conflicts, and count verification metadata reads. Preserve exact results, permission denials, and content conflicts. Price only the declared operations in the synthetic monthly comparison."
     }
