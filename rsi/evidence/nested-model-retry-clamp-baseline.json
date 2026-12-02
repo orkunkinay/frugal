@@ -1,0 +1,107 @@
+{
+  "candidate_base": "9a0db02eeb0ae94c6bbf7f2301c53b1fe7532df9",
+  "candidate_dirty": false,
+  "elapsed_ms": 589,
+  "passed": null,
+  "protocol_anchor": "9a0db02eeb0ae94c6bbf7f2301c53b1fe7532df9",
+  "protocol_digest": "63e9000071e35aee24d4f4651be10cb504e765ea3bc2796be2c51c8126bc95e7",
+  "rows": {
+    "ambiguous": {
+      "nested": [
+        5,
+        3,
+        "resp_fixture",
+        15,
+        4
+      ],
+      "reduced": null
+    },
+    "bad-request": {
+      "nested": [
+        1,
+        0,
+        "http-400",
+        null,
+        0
+      ],
+      "reduced": null
+    },
+    "connection": {
+      "nested": [
+        3,
+        2,
+        "resp_fixture",
+        15,
+        0
+      ],
+      "reduced": null
+    },
+    "early": {
+      "nested": [
+        3,
+        2,
+        "resp_fixture",
+        15,
+        0
+      ],
+      "reduced": null
+    },
+    "provider-no-retry": {
+      "nested": [
+        3,
+        0,
+        "http-500",
+        null,
+        0
+      ],
+      "reduced": null
+    },
+    "ready": {
+      "nested": [
+        1,
+        0,
+        "resp_fixture",
+        15,
+        0
+      ],
+      "reduced": null
+    },
+    "recovery": {
+      "nested": [
+        6,
+        4,
+        "resp_fixture",
+        15,
+        0
+      ],
+      "reduced": null
+    },
+    "retry-after": {
+      "nested": [
+        3,
+        0,
+        "http-500",
+        null,
+        0
+      ],
+      "reduced": null
+    },
+    "sdk-versions": {
+      "httpx2": "2.17.0",
+      "openai": "3.61.0"
+    },
+    "sustained": {
+      "nested": [
+        9,
+        6,
+        "http-500",
+        null,
+        0
+      ],
+      "reduced": null
+    }
+  },
+  "suite": "nested-model-retry-clamp",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
