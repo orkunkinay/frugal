@@ -1,0 +1,323 @@
+{
+  "baseline_commit": "a37083de9ae987026a695bdcd0e52cc416998044",
+  "candidate_base": "cdcc899f7acfc98d464cb916a271e28cc3dcf2b9",
+  "candidate_dirty": false,
+  "elapsed_ms": 29,
+  "passed": true,
+  "protocol_anchor": "3872b7b7e9e5a582352a6f183d879dcb68a8ec02",
+  "protocol_digest": "a8ec0fb688eb36bf5c8f93aba0c546e26f8f4fb30e5d8c18ea45dfb5212aa4d3",
+  "rows": {
+    "above-edge": {
+      "aggregate_average": 3,
+      "operations": [
+        6,
+        6,
+        6,
+        [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      ]
+    },
+    "average-of-distribution": {
+      "aggregate_average": 6,
+      "operations": [
+        6,
+        6,
+        6,
+        [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      ]
+    },
+    "batch-retry-and-poll": {
+      "aggregate_average": 83,
+      "operations": [
+        83,
+        83,
+        83,
+        [
+          [
+            20,
+            20
+          ],
+          [
+            43,
+            43
+          ],
+          [
+            20,
+            20
+          ]
+        ]
+      ]
+    },
+    "clipped-to-limit": {
+      "aggregate_average": 6,
+      "operations": [
+        6,
+        6,
+        6,
+        [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      ]
+    },
+    "covered-edge": {
+      "aggregate_average": 3,
+      "operations": [
+        3,
+        3,
+        3,
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ]
+    },
+    "expired-unread": {
+      "aggregate_average": 40,
+      "operations": [
+        40,
+        40,
+        40,
+        [
+          [
+            20,
+            20
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            20,
+            20
+          ]
+        ]
+      ]
+    },
+    "fractional": {
+      "aggregate_average": null,
+      "operations": {
+        "error": "queue quantities require whole values"
+      }
+    },
+    "missing-empty": {
+      "aggregate_average": 3,
+      "operations": [
+        null,
+        3,
+        null,
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            null
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ]
+    },
+    "partial": {
+      "aggregate_average": 3,
+      "operations": [
+        null,
+        3,
+        null,
+        [
+          [
+            1,
+            null
+          ],
+          [
+            1,
+            null
+          ],
+          [
+            1,
+            null
+          ]
+        ]
+      ]
+    },
+    "reversed": {
+      "aggregate_average": 30,
+      "operations": {
+        "error": "metadata byte bounds must be ordered"
+      }
+    },
+    "seeded": {
+      "cases": 100,
+      "matched": 100,
+      "targets": "c15147ac5e97b689e2b4850d0beeb990788a34b6a310362c114eae4f8f428373"
+    },
+    "strict-distribution": {
+      "aggregate_average": 6,
+      "operations": [
+        9,
+        9,
+        9,
+        [
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      ]
+    },
+    "too-large": {
+      "aggregate_average": 6,
+      "operations": {
+        "error": "accepted message minimum exceeds 128000 bytes"
+      }
+    },
+    "uncertain-edge": {
+      "aggregate_average": 3,
+      "operations": [
+        null,
+        3,
+        6,
+        [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      ]
+    },
+    "unknown-metadata": {
+      "aggregate_average": 3,
+      "operations": [
+        null,
+        3,
+        6,
+        [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      ]
+    },
+    "unknown-zero-actions": {
+      "aggregate_average": 0,
+      "operations": [
+        0,
+        0,
+        0,
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      ]
+    },
+    "zero-size": {
+      "aggregate_average": 3,
+      "operations": [
+        3,
+        3,
+        3,
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ]
+    }
+  },
+  "suite": "queue-per-message-chunk-accounting",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

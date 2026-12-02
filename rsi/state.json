@@ -939,6 +939,7 @@
       "suite": "python-nested-model-retry-signal"
     },
     "queue-per-message-chunk-accounting": {
+      "baseline_commit": "a37083de9ae987026a695bdcd0e52cc416998044",
       "estimate": {
         "confidence": ".95",
         "effort_usd": 4,
@@ -952,8 +953,12 @@
         "seconds": 56,
         "tokens": 7500
       },
+      "evidence": "rsi/evidence/queue-per-message-chunk-accounting.json",
+      "evidence_sha256": "5ac32d1791d45551074b1a70373546b347f793d4823f6b04541e697612f16860",
+      "experiment_elapsed_ms": "29",
       "hypothesis": "Averages and batch counts hide charged message chunks, especially around decimal 64 KB boundaries and retries. Verify exact and bounded operation counts with reviewed per-message metadata and lifecycle operation assumptions.",
-      "status": "queued",
+      "protocol_anchor": "3872b7b7e9e5a582352a6f183d879dcb68a8ec02",
+      "status": "accepted",
       "suite": "queue-per-message-chunk-accounting"
     },
     "r2-action-analytics-import": {
