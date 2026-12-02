@@ -1,0 +1,146 @@
+{
+  "candidate_base": "5b43b59e92de6f58aaa6606fdf877d6760ce9d5f",
+  "candidate_dirty": false,
+  "elapsed_ms": 3,
+  "passed": null,
+  "protocol_anchor": "5b43b59e92de6f58aaa6606fdf877d6760ce9d5f",
+  "protocol_digest": "7afc38706194000303522fef88ca3da64cf1cab235c6491991e57504ca3b6048",
+  "rows": {
+    "both-missing": {
+      "bounded": null,
+      "counts": [
+        null,
+        null,
+        null
+      ],
+      "derived": null,
+      "error": null,
+      "ordinary": "30114d9c819813a63db58ce534e925884bc76c178a3f675e83e173414e7294a6",
+      "partial": true,
+      "unchanged": true
+    },
+    "inconsistent-derived-input": {
+      "bounded": null,
+      "counts": [
+        null,
+        90,
+        null
+      ],
+      "derived": null,
+      "error": null,
+      "ordinary": "529788d9fbe752e5036f9e730bd78c0cc4e7197f5909edb642534bd9fb514614",
+      "partial": true,
+      "unchanged": true
+    },
+    "no-combined": {
+      "bounded": null,
+      "counts": [
+        70,
+        null,
+        40
+      ],
+      "derived": null,
+      "error": null,
+      "ordinary": "87b64000782f998ae7c43d435255a81391db0904282b64dceb13970b9a453cec",
+      "partial": true,
+      "unchanged": true
+    },
+    "none-missing": {
+      "bounded": null,
+      "counts": [
+        70,
+        30,
+        40
+      ],
+      "derived": null,
+      "error": null,
+      "ordinary": "73ecff75528f554a5e295f0085f7f934470fb1213fd9a8585dcf3ee4b0ee6774",
+      "partial": true,
+      "unchanged": true
+    },
+    "reasoning-exceeds-both": {
+      "bounded": null,
+      "counts": [
+        null,
+        null,
+        null
+      ],
+      "derived": null,
+      "error": null,
+      "ordinary": "4b80d994fd2725f05eca35ccfa71bfb17f6228bee6ca31f36132b1995a8e8858",
+      "partial": true,
+      "unchanged": true
+    },
+    "reasoning-exceeds-output": {
+      "bounded": null,
+      "counts": [
+        70,
+        null,
+        40
+      ],
+      "derived": null,
+      "error": null,
+      "ordinary": "cbb25bf9db967a13825f081c11aa60e81b57239ce5ef23a6eb6b20856fec5331",
+      "partial": true,
+      "unchanged": true
+    },
+    "recover-hidden-writes": {
+      "bounded": null,
+      "counts": [
+        null,
+        30,
+        null
+      ],
+      "derived": null,
+      "error": null,
+      "ordinary": "9b51b0f70454342c93098592c804dc72b64e8d4b9b8c3dce211e42998aa1b2fd",
+      "partial": true,
+      "unchanged": true
+    },
+    "recover-input": {
+      "bounded": null,
+      "counts": [
+        null,
+        30,
+        null
+      ],
+      "derived": null,
+      "error": null,
+      "ordinary": "f35b1f417ff751d50a88dbcc865daf309993e82abba6e77369176eb5ef4b97d9",
+      "partial": true,
+      "unchanged": true
+    },
+    "recover-output": {
+      "bounded": null,
+      "counts": [
+        70,
+        null,
+        40
+      ],
+      "derived": null,
+      "error": null,
+      "ordinary": "87b64000782f998ae7c43d435255a81391db0904282b64dceb13970b9a453cec",
+      "partial": true,
+      "unchanged": true
+    },
+    "recover-zero": {
+      "bounded": null,
+      "counts": [
+        100,
+        null,
+        70
+      ],
+      "derived": null,
+      "error": null,
+      "ordinary": "ca7e5911dfe3140313d35aedd45785ee7ef59ce7579404e8c881cbd60366de03",
+      "partial": true,
+      "unchanged": true
+    },
+    "seeded": {
+      "matches": 0,
+      "trials": 75
+    }
+  },
+  "suite": "combined-response-token-residual",
+  "version": 1
+}
