@@ -30,6 +30,8 @@ python3 scripts/frugal.py check frugal.json candidate.json --kind measured --bas
 python3 scripts/frugal.py check frugal.json model.json --kind projected --scenario worst
 ```
 
+For saved usage exports, create the candidate directly with `python3 scripts/frugal.py reconcile-usage manifest.json --measurement > candidate.json`. Rules can check exact observations or opt in to bounded usage. Keep a separate invoice snapshot for monetary checks.
+
 Exit codes are 0 for pass, 1 for policy failure or required unknown data, and 2 for invalid input. Scan findings do not fail builds. Use static diff analysis to focus measurements and inspect changes excluded by scope. Increase coverage with a k6, Playwright or application integration replay that emits bounded counters to a snapshot. Keep policy results in CI logs or a restricted artifact. Reconcile observed charges with provider billing separately. [k6 thresholds](https://grafana.com/docs/k6/latest/using-k6/thresholds/)
 
 For an optional deployment gate, add the measured and projected commands in a job before the deploy job. Make deployment depend on that job or require its status check. Pin the trusted Frugal version, protect the runner, baseline and policy with review, and keep production credentials away from untrusted pull requests. [Frugal CI example](../.github/workflows/test.yml)

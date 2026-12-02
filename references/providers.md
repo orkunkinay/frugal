@@ -96,6 +96,8 @@ Use `"aggregation": "intervals"` for finalized windows that may overlap and cont
 
 An interval requirement can specify `context_window`, a wider UTC window enclosing the target. Use it when enclosing, crossing or adjacent exports describe the same additive meter and scope. For example, a wider report of 80 requests and measured totals of 10 before the target and 20 after it imply 50 inside the target. Frugal retains source totals as given. Sources entirely outside the target can help interpret an enclosing report, and by themselves leave the target unavailable.
 
+Use `reconcile-usage manifest.json --measurement` to turn the resolved counts and ranges into input for `frugal check --kind measured`. The snapshot has partial billing coverage and retains null for unavailable or conflicting readings. An optional `workload` alias and `output_sha256` map follow the [measured policy format](policy.md). Keep the ordinary reconciliation report when you need source attribution and exclusions.
+
 ## Trace a particular route
 
 A full inventory can connect legacy Vercel `crons` in `vercel.json` to direct Next.js route handlers or API files in the same deployment root. The report counts configured, linked and unresolved declarations. A linked trace lists the file under `scheduled_by`. Confirm deployed routing and the HTTP handler, especially if the project changes routing, uses dynamic paths or has an incomplete scan. [Vercel cron configuration](https://vercel.com/docs/project-configuration/vercel-json#crons) · [Next.js route handlers](https://nextjs.org/docs/app/getting-started/route-handlers)

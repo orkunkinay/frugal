@@ -292,6 +292,8 @@ An explicit surrounding window can recover a smaller period from an enclosing re
 
 An opt-in measured resource cap can now use bounded evidence. Every feasible value must satisfy the same rule for a pass. When the range crosses a limit, Frugal leaves the decision unknown. The 19 ms local suite matched 100 enumerated exact-value comparisons and 28 focused controls, including reserves, expiring exceptions, tiny decimal differences and a missing required output digest. [Bounded policy evidence](../rsi/evidence/bounded-physical-usage-gates.json)
 
+The same gate can consume a reconciliation export directly. A 30–70 request range passed a cap of 70, was unknown against 60, and violated a cap of 29. Complete coverage of the requested meters still left a monetary rule unresolved without an invoice. Fourteen CLI controls took 1.3 seconds in the recorded local run. [Export-to-policy evidence](../rsi/evidence/reconciled-usage-policy-export.json)
+
 ## Route studies can share their evidence
 
 Bundle retrieval reproduced first-choice lessons from individual route requests across 60 seeded mixes and ten named controls. Sixteen similar traces went from 8,224 to 1,307 JSON bytes and from 16 lesson rankings to one. A five-route scan fixture went from 2,584 to 1,273 bytes. Three unrelated routes grew from 1,457 to 1,555 bytes because of the assignment map. The suite took 23 ms locally. Agent token overhead still needs a separate measurement. The initial ranking gave one unscheduled route a schedule-specific lesson, which motivated a separate eligibility trial. [Route bundle evidence](../rsi/evidence/route-balanced-lesson-retrieval.json)
@@ -613,6 +615,7 @@ python3 benchmarks/rsi_meter_window_bounds.py --anchor bc6afa2 --baseline 9d2d16
 python3 benchmarks/rsi_disjoint_window_speed.py --anchor 6013d19 --baseline fe22f6a
 python3 benchmarks/rsi_surrounding_meter_windows.py --anchor 3bb0fd4 --baseline d66aa1b
 python3 benchmarks/rsi_bounded_usage_policies.py --anchor 5a7b2ff --baseline 9b860f7
+python3 benchmarks/rsi_reconciled_policy_export.py --anchor c303d16 --baseline 76f195c
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
