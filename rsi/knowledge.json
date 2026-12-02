@@ -461,6 +461,18 @@
         "analysis"
       ]
     },
+    "r2-class-switch-shared-usage": {
+      "conditions": "Review same-period account quantities, retrieval bytes and storage commitments. This comparison holds demand constant. Unknown or stale charges leave the choice unresolved.",
+      "evidence": "rsi/evidence/r2-class-switch-shared-usage.json",
+      "lesson": "A 1,000 GB R2 cohort cost $4.15 more to switch when it needed a new write block and $4.85 less when it fit an already billed block. Storage rates alone missed 67 of 90 seeded comparisons; combined account quotes matched all 90.",
+      "status": "validated",
+      "tags": [
+        "cloudflare",
+        "storage",
+        "billing",
+        "optimization"
+      ]
+    },
     "r2-index-demand-trigger": {
       "conditions": "Use a bounded per-worker record with verified scope and revision. Tests used a sequential authoritative fixture. Two observations do not prove future reuse. Distributed publication, coordination, and worker resets need separate costs and quality controls.",
       "evidence": "rsi/evidence/r2-list-index-demand-warmup.json",

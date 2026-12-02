@@ -1,0 +1,114 @@
+{
+  "baseline_commit": "503ee03067a397cb1fa78b270593c6df9600c83b",
+  "candidate_base": "9df9da96aa1b41763cb0c4aa4b8cc13c5c4fe08a",
+  "candidate_dirty": false,
+  "elapsed_ms": 349,
+  "passed": true,
+  "protocol_anchor": "21793504825d8632be20f3b1fb514588ed2e41aa",
+  "protocol_digest": "22f27ea602b7020cb9fd1f0e91258d471044c7a0a4a769503c39dbb04c1c62fc",
+  "rows": {
+    "changed-demand": {
+      "combined": "demand differs or is unavailable in a matched scenario",
+      "storage_only": "-5"
+    },
+    "fresh": {
+      "combined": [
+        "14.85",
+        "19",
+        "4.15",
+        "higher"
+      ],
+      "storage_only": "-5"
+    },
+    "full-a-block": {
+      "combined": [
+        "23.85",
+        "28",
+        "4.15",
+        "higher"
+      ],
+      "storage_only": "-5"
+    },
+    "full-standard-block": {
+      "combined": [
+        "23.85",
+        "23.5",
+        "-0.35",
+        "lower"
+      ],
+      "storage_only": "-5"
+    },
+    "more-standard-storage": {
+      "combined": [
+        "24",
+        "19",
+        "-5",
+        "lower"
+      ],
+      "storage_only": "-5"
+    },
+    "paid-a": {
+      "combined": [
+        "23.85",
+        "19",
+        "-4.85",
+        "lower"
+      ],
+      "storage_only": "-5"
+    },
+    "read-block": {
+      "combined": [
+        "24.75",
+        "25.65",
+        "0.9",
+        "higher"
+      ],
+      "storage_only": "-5"
+    },
+    "retrieval-edge": {
+      "combined": [
+        "24.75",
+        "24.76",
+        "0.01",
+        "higher"
+      ],
+      "storage_only": "-5"
+    },
+    "retrieval-tie": {
+      "combined": [
+        "24.75",
+        "24.75",
+        "0",
+        "same"
+      ],
+      "storage_only": "-5"
+    },
+    "seeded": {
+      "cases": 90,
+      "exact": 90,
+      "naive_misses": 67,
+      "targets": "e5da102f9d7a2a89fbae68d2d3307650e6fe5806559fa58be087b1ff9d61b7b6"
+    },
+    "stale": {
+      "combined": [
+        null,
+        null,
+        null,
+        "unknown"
+      ],
+      "storage_only": "-5"
+    },
+    "unknown": {
+      "combined": [
+        null,
+        null,
+        null,
+        "unknown"
+      ],
+      "storage_only": "-5"
+    }
+  },
+  "suite": "r2-class-switch-shared-usage",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
