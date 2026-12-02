@@ -110,6 +110,8 @@ A SQLite prototype checked for a duplicate before opening the normal write trans
 
 A 32-entry hint moved 81 of 100 retry-heavy admissions from write transactions to authoritative reads. Fresh requests still used exactly 100 write transactions and zero probes. Restart, stale hint, operation mismatch, and the contended budget cap all preserved their decisions. The pinned run's serial replay took 51.0 ms versus 15.1 ms despite fewer write locks. The hint remains a local prototype while its latency cost is unresolved. [Evidence](../rsi/evidence/bounded-sqlite-hints.json)
 
+Eighty identical external budget observations used one SQLite ledger row update. Thirty repeated observations concurrent with admissions used zero updates and preserved all 18 admissions, twelve deferrals and final usage. Transactions, decreasing-observation rejection, restart and frozen behavior matched the baseline. The recorded suite took 123 ms versus 85 ms before the change, and another candidate run took 70 ms. The repeatable change is in executed SQL updates. [Checkpoint evidence](../rsi/evidence/repeat-external-budget-checkpoint.json)
+
 ## Python iteration analysis
 
 The scanner now considers repeated calls in Python comprehensions and generators. It skips one-time iterable setup and loop completion blocks unless an outer loop repeats them. Across ten snippets with counted calls, the old scan found three of eight repeated locations and added two false positives. The updated scan found all eight with no false positives in this fixture. These are method-name signals. Confirm that calls reach a metered service in the application. [Evidence](../rsi/evidence/python-iteration-fanout.json)
@@ -546,6 +548,7 @@ python3 benchmarks/rsi_regret_dependence.py --anchor bd53c79 --baseline da75af6
 python3 benchmarks/rsi_js_timer_scope.py --anchor 2a71b89 --baseline feb2fdb
 python3 benchmarks/rsi_js_scan_anchors.py --anchor ef171da --baseline aabbfa6
 python3 benchmarks/rsi_js_file_precheck.py --anchor c89d7e2 --baseline b28a5c0
+python3 benchmarks/rsi_external_checkpoint.py --anchor ba32f17 --baseline e4bcc1f
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.

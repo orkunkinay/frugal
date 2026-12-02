@@ -29,6 +29,8 @@ For work that is already complete, use `settle_batch([(receipt, actual), ...])` 
 
 Separate production and test ledgers. Use `update_external` only for monotone usage demonstrably outside the local ledger, and leave headroom for late reports and outstanding work. An admitted action always charges its start window in the local ledger. Budget for any actual provider charges landing in another cycle, or drain near rollover. Register a non-overlapping next cycle while retaining the prior configuration to settle its receipts. A cycle config is immutable once registered. Keep old idempotency records at least as long as retries or replays are possible, and plan retention. The ledger grows with admissions.
 
+An identical external observation keeps the same usage and freeze state without rewriting the ledger row. The observation still takes the transaction lock, and a decreasing amount is still rejected. [Local evidence](../rsi/evidence/repeat-external-budget-checkpoint.json)
+
 ## Validate, operate, and roll back
 
 Measure the real operation's worst credible usage, measure lock contention and extra provider charges, and test stale cache bounds, recovery, cycle crossover, and provider-report delay before enabling. Deploy and modify production only with authorization. During rollout, stage the fallback path first and compare degradation and resource use under replay. Roll back by routing guarded work to the previously reviewed safe fallback or pausing optional queues. Preserve the ledger and reconcile in-flight operations before changing accounting or re-enabling work.
