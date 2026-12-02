@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "suites": {
+    "close-inherited-model-attempt-scope": {
+      "versions": {"openai": "3.61.0", "httpx2": "2.17.0"},
+      "scenarios": ["normal", "owner-exit", "owner-cancel", "in-flight", "fresh-operation"],
+      "baseline": {
+        "normal": {"outcomes": {"normal": "ok"}, "physical": {"normal": 1}, "hook_entries": 1},
+        "owner-exit": {"outcomes": {"inherited": "ok"}, "physical": {"inherited": 1}, "hook_entries": 1},
+        "owner-cancel": {"outcomes": {"owner": "cancelled", "inherited": "ok"}, "physical": {"inherited": 1}, "hook_entries": 1},
+        "in-flight": {"outcomes": {"inherited": "ok"}, "physical": {"inherited": 2}, "hook_entries": 2},
+        "fresh-operation": {"outcomes": {"fresh": "ok", "inherited": "ok"}, "physical": {"fresh": 1, "inherited": 1}, "hook_entries": 2}
+      },
+      "expected": {
+        "normal": {"outcomes": {"normal": "ok"}, "physical": {"normal": 1}, "hook_entries": 1},
+        "owner-exit": {"outcomes": {"inherited": "denied"}, "physical": {}, "hook_entries": 1},
+        "owner-cancel": {"outcomes": {"owner": "cancelled", "inherited": "denied"}, "physical": {}, "hook_entries": 1},
+        "in-flight": {"outcomes": {"inherited": "denied"}, "physical": {"inherited": 1}, "hook_entries": 2},
+        "fresh-operation": {"outcomes": {"fresh": "ok", "inherited": "denied"}, "physical": {"fresh": 1}, "hook_entries": 2}
+      }
+    }
+  }
+}

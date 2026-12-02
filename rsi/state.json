@@ -322,6 +322,24 @@
       "status": "accepted",
       "suite": "checked-frozen-worktrees"
     },
+    "close-inherited-model-attempt-scope": {
+      "estimate": {
+        "confidence": ".97",
+        "effort_usd": 4,
+        "experiment_usd": 0,
+        "generalisability": ".81",
+        "impact_usd": 173,
+        "implementation_usd": 12,
+        "information_usd": 58,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 55,
+        "tokens": 7350
+      },
+      "hypothesis": "An async child retains the attempt allowance even after its owner's context resets. Revoke inherited future attempts on owner exit or cancellation while preserving already-started work and separately funded operations.",
+      "status": "queued",
+      "suite": "close-inherited-model-attempt-scope"
+    },
     "cloudflare-r2-rounded-catalog": {
       "baseline_commit": "8ef26f0e58f7997183af4646ad716bff89d93478",
       "estimate": {
