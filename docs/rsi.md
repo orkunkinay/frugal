@@ -428,6 +428,8 @@ The 61-decision audit cut Git subprocesses from 242 to 62. Shallow, malformed an
 
 For 58 reviewed decisions, deep audit now reads immutable inputs in one content batch after one size-check batch. Total Git commands fell from 80 to 24. The recorded full audit took 895 ms before and 443 ms after. Eleven controls preserved all decisions across changed evidence, missing and oversized objects, unavailable batch reads, a lower prefetch budget and small audits. The prefetch limits total blob contents to 4 MiB. Full verification still checks each working file against its pinned version. [Audit batching evidence](../rsi/evidence/audit-shared-pinned-blobs.json) · [Git batch output](https://git-scm.com/docs/git-cat-file#_batch_output)
 
+The audit stays local in a partial clone. The old audit fetched two missing objects in the file-transport fixtures. The new audit reported incomplete pins with zero transports and zero new pack files. An older Git behavior simulated by omitting the no-lazy-fetch variable spawned one fetch attempt, which the transport restriction stopped locally. Complete, hydrated, and checksum-only results stayed the same across all six controls. The local suite took 357 ms. [Partial-clone evidence](../rsi/evidence/offline-audit-git-object-access.json) · [Git lazy fetching](https://git-scm.com/docs/git#Documentation/git.txt---no-lazy-fetch)
+
 Five older decisions and five overlapping notes moved out of the active checkpoint after 62 records passed deep verification. All 57 retained records passed afterward. Recover the older entries with `git show 983365f:rsi/state.json` or `git show 983365f:rsi/knowledge.json`.
 
 ## Preserve exact net value at break-even
@@ -684,6 +686,7 @@ python3 benchmarks/rsi_lazy_http_validator.py --anchor 61a45df --baseline 8b3fe7
 python3 benchmarks/rsi_http_validator_replay.py --anchor af9298c --baseline 20458e7
 python3 benchmarks/rsi_scoped_http_validator.py --anchor 05e075a --baseline a92b34a
 python3 benchmarks/rsi_audit_blob_batch.py --anchor e0477c5 --baseline 66509c8
+python3 benchmarks/rsi_local_audit_git.py --anchor b72f789 --baseline beabded
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
