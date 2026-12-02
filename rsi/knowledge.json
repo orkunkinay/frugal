@@ -156,18 +156,6 @@
         "overhead"
       ]
     },
-    "decision-first-collection-threshold": {
-      "conditions": "Check existing bounds directly when the decision allows it or when collection has material cost. The sequential workflow did not show the required broad benefit on this holdout. Intermediate bounds, missing fingerprints and invoice costs have independent evidence needs.",
-      "evidence": "rsi/evidence/decision-first-usage-collection.json",
-      "lesson": "Bound-first checks agreed with all 100 exact decisions and saved 12 follow-up cases, below the frozen 20-case threshold for broad use. Simulated effort fell from 339 to 283 versus least-effort exact-first collection.",
-      "status": "rejected",
-      "tags": [
-        "measurement",
-        "policy",
-        "billing",
-        "overhead"
-      ]
-    },
     "disjoint-additive-fast-path": {
       "conditions": "Use the simple sum and coverage logic for disjoint windows. Keep the constraint solver when any eligible window overlaps another. Preserve missing uppers and the report's decimal formatting.",
       "evidence": "rsi/evidence/disjoint-window-solver-bypass.json",
@@ -321,18 +309,6 @@
         "overhead",
         "git",
         "measurement"
-      ]
-    },
-    "last-known-meter-reading": {
-      "conditions": "When a meter is missing at the complete cutoff, use its historical reading to investigate reporting delays. Do not carry it into billing calculations.",
-      "evidence": "rsi/evidence/stale-meter-observation.json",
-      "lesson": "A stale meter can show its last complete date, amount and age even if the reading was zero. Provisional or inconsistent history stays out of the current forecast and budget.",
-      "status": "validated",
-      "tags": [
-        "billing",
-        "forecast",
-        "measurement",
-        "delay"
       ]
     },
     "least-effort-additive-evidence": {
@@ -552,18 +528,6 @@
         "caching",
         "pricing",
         "experiment"
-      ]
-    },
-    "provisional-measurement": {
-      "conditions": "The producer must supply the completeness flag. Previously unflagged observations remain treated as complete.",
-      "evidence": "rsi/evidence/measurement-latency.json",
-      "lesson": "A feed marked incomplete cannot advance the measured cutoff, even if its cumulative placeholders look like zero new usage.",
-      "status": "validated",
-      "tags": [
-        "forecast",
-        "billing",
-        "measurement",
-        "delay"
       ]
     },
     "python-iteration-fanout": {

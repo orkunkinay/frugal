@@ -391,29 +391,6 @@
       "status": "accepted",
       "suite": "conditional-payload-work-transfer"
     },
-    "conditional-reporting-gap-headroom": {
-      "baseline_commit": "23eb001342e9a0035d5aa2fa71c5062128608af4",
-      "estimate": {
-        "confidence": ".9",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".94",
-        "impact_usd": 77,
-        "implementation_usd": 10,
-        "information_usd": 17,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 28,
-        "tokens": 3800
-      },
-      "evidence": "rsi/evidence/conditional-reporting-gap-headroom.json",
-      "evidence_sha256": "d74b1079f90af9710be43cc54deed998a66342055338fa9f07852147522e139f",
-      "experiment_elapsed_ms": "10",
-      "hypothesis": "Project known event effects into the current reporting gap separately from ordinary rates. Clip event windows at the requested date, preserve all existing forecasts, and reuse identical cycle quotes when events do not change billable usage.",
-      "protocol_anchor": "d2bd259a441620cd3c0fb0f49f2b60599b9f3008",
-      "status": "accepted",
-      "suite": "conditional-reporting-gap-headroom"
-    },
     "deadline-aware-ledger-batch-replay": {
       "baseline_commit": "b34a1a8cf01d60ec0ec23c3f06d13f6a47f57cbb",
       "estimate": {
@@ -436,29 +413,6 @@
       "protocol_anchor": "c5351b7c11a2ab80ea8144eb4e22f9d4d336922b",
       "status": "accepted",
       "suite": "deadline-aware-ledger-batch-replay"
-    },
-    "decision-first-usage-collection": {
-      "baseline_commit": "38b92d921c3515aac946f8be30cfec4f4e3e3e3a",
-      "estimate": {
-        "confidence": ".88",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".92",
-        "impact_usd": 62,
-        "implementation_usd": 7,
-        "information_usd": 19,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 33,
-        "tokens": 4020
-      },
-      "evidence": "rsi/evidence/decision-first-usage-collection.json",
-      "evidence_sha256": "9f46269650f04b64c479df00c7f3764b06efa940c079a5412262dbf6dd79b8b7",
-      "experiment_elapsed_ms": "37",
-      "hypothesis": "Checking policy against saved bounds before planning new usage reports avoids unnecessary data gathering while preserving release decisions. Compare whole-export, least-effort exact-first, and decision-first sequences under equal quality requirements.",
-      "protocol_anchor": "1c39e7ce81c6999f7534b9df74f07920a5534b59",
-      "status": "rejected",
-      "suite": "decision-first-usage-collection"
     },
     "direct-messages-cache-meter-import": {
       "baseline_commit": "3b90b8e001a7d1cd9a08a31b1bf77bf1f6528489",
@@ -1190,29 +1144,6 @@
       "protocol_anchor": "ba32f173c07b5ab0cea0cd3717c68053beafc570",
       "status": "accepted",
       "suite": "repeat-external-budget-checkpoint"
-    },
-    "reporting-gap-high-band-transfer": {
-      "baseline_commit": "58cca4415c27131d7de745bc7fc98c0c2c158358",
-      "estimate": {
-        "confidence": ".9",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".94",
-        "impact_usd": 74,
-        "implementation_usd": 7,
-        "information_usd": 19,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 27,
-        "tokens": 3600
-      },
-      "evidence": "rsi/evidence/reporting-gap-high-band-transfer.json",
-      "evidence_sha256": "408febafb61389f873683ed88a1846745ada815c63996110032f634b17ccf5e6",
-      "experiment_elapsed_ms": "16",
-      "hypothesis": "Test whether the historical high usage band is a reliable basis for a budget decision before a delayed provider report arrives. Use locked held-out rates with steady, falling and abruptly growing demand, and measure unsafe headroom and unnecessary alerts separately.",
-      "protocol_anchor": "8c35f3bb6785bf0d36b12e7003acc60a5bdf6549",
-      "status": "rejected",
-      "suite": "reporting-gap-high-band-transfer"
     },
     "rls-statement-invariant-helper-work": {
       "baseline_commit": "37e5e0dbb15635a9022203dfdd25356a7ea6fb3b",
