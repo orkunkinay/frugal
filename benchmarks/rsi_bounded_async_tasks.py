@@ -76,22 +76,22 @@ async def replay(strategy, jobs, limit, *, fail_every, cancel, sample_tasks):
             return ["failed", index]
 
     task = asyncio.create_task(strategy(jobs, limit, apply))
-    with asyncio.timeout(10):
+    async with asyncio.timeout(10):
         await ready.wait()
         if sample_tasks:
             supervisor = asyncio.current_task()
-            pending = sum(item not in {task, supervisor} for item in asyncio.all_tasks())
+            pending = sum(item is not task and item is not supervisor for item in asyncio.all_tasks())
         else:
             pending = None
         if cancel:
             task.cancel()
+        else:
+            release.set()
         cancelled = False
         try:
             output = await task
         except asyncio.CancelledError:
             output, cancelled = None, True
-        finally:
-            release.set()
         await asyncio.sleep(0)
     remaining = len(asyncio.all_tasks()) - 1 if sample_tasks else None
     return dict(pending=pending, active_peak=peak, started=entered, completed=completed, failed=failed,
