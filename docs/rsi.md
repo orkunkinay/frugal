@@ -522,6 +522,10 @@ Opt-in token bounds matched 100 exhaustive assignments across four disjoint coun
 
 One exact combined Responses count recovered a missing input or output subtotal in all 75 seeded cases. Ten named controls rejected contradictions, retained missing counts when the combined total was unavailable, and preserved ordinary output. The local suite took 3 ms. [Subtotal evidence](../rsi/evidence/combined-response-token-residual.json)
 
+### Rejected a blanket SDK retry reduction
+
+With three application attempts, the installed OpenAI Python SDK made nine transport attempts in the sustained failure replay. Turning off its retries cut this to three and lost two successful recoveries. An unrelated flaw persisted in both configurations. The outer loop issued three calls after a provider stop directive. The in-process transport produced synthetic responses and counted actual attempts by the SDK. It skipped waits and made no external requests, so it establishes neither service latency nor billed token counts. The optional suite used OpenAI Python 3.61.0 and HTTPX2 2.17.0 and took 2.03 s. [Rejected retry comparison](../rsi/evidence/nested-model-retry-clamp.json) · [SDK retry handling](https://github.com/openai/openai-python#retries) · [Retry placement](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)
+
 ## Move response verification before expensive work
 
 In a 30-request local HTTP replay, conditional responses reduced body transfer from 73,530 to 2,451 bytes. Rendering before checking a digest still rendered 30 times. Preparing two language digests at publication reduced that warm workload to one serving render and two publication renders. The cold workload increased from 20 total renders to 60, and the workload with a change before every request increased from 15 to 45 without reducing transfer. Seven matched controls preserved the visible content, access denial, and response variants. The local suite took 279 ms. Counts exclude HTTP headers, transport, and hosting charges. The prerecording runner avoided the standard library’s automatic zero content length on an empty 304 response. [HTTP experiment](../rsi/evidence/conditional-payload-work-transfer.json) · [Conditional GET](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.2)
@@ -786,6 +790,7 @@ python3 benchmarks/rsi_joint_marginal_credit.py --anchor 04fa211 --baseline c5b0
 python3 benchmarks/rsi_joint_credit_frontier.py --anchor 629f6d3 --baseline d7b8d9a
 python3 benchmarks/rsi_contested_credit_decision.py --anchor 31d8f79 --baseline 0870c19
 python3 benchmarks/rsi_rounded_forecast_precision.py --anchor 02db5e6 --baseline b9e886b
+python3 benchmarks/rsi_model_retry_clamp.py --anchor 9a0db02 --baseline 9670b30
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.

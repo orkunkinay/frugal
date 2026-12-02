@@ -80,6 +80,8 @@ Add `--bounds` to use known totals to constrain missing input counts. Given 100 
 
 With that option, a Responses record with a combined total and one known subtotal also recovers the other subtotal. A combined total of 100 and input of 70 establish output of 30. Conflicting reasoning or cache counts fail validation. If both subtotals are missing, they remain unknown.
 
+When an application retries model calls, review the installed SDK's retry policy too. The documented Python defaults retry some errors twice, so three application attempts can start as many as nine HTTP attempts. Count physical attempts and provider-reported token usage separately. Test late recovery, cancellation, provider retry signals, and ambiguous timeouts before reducing an attempt limit. [OpenAI Python SDK](https://github.com/openai/openai-python#retries) · [Anthropic Python SDK](https://platform.claude.com/docs/en/api/sdks/python#retries) · [Local retry experiment](../rsi/evidence/nested-model-retry-clamp.json)
+
 ## Supabase dashboard egress
 
 For a static projection review, Frugal can detect empty `.select()` calls on read and common mutation chains when it can follow a direct SDK client in the same file. Module-level `const` bindings from supported named SDK imports or aliases provide the evidence. Dynamic clients, wrappers and complex syntax need separate review. Match columns to consumers and measure response bytes under the same rows and permissions. [Select API](https://supabase.com/docs/reference/javascript/select) · [Mutation response API](https://supabase.com/docs/reference/javascript/using-modifiers-select)
