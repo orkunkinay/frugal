@@ -287,18 +287,6 @@
         "reliability"
       ]
     },
-    "historical-bands-during-usage-lag": {
-      "conditions": "The fixtures use one synthetic tariff. Keep the high band as a historical scenario. Ground enforcement in observable work and explicit limits. Model known event rates independently and keep stale pricing unknown.",
-      "evidence": "rsi/evidence/reporting-gap-high-band-transfer.json",
-      "lesson": "In sixty withheld cases the historical high band caught 19 of 27 synthetic crossings, missed eight, and raised five false alerts. A sharp promotion crossed at $17 after both expected and high projected $9.",
-      "status": "rejected",
-      "tags": [
-        "forecast",
-        "budget",
-        "traffic",
-        "risk"
-      ]
-    },
     "identifying-usage-exports": {
       "conditions": "List only available windows with comparable reviewed effort and matching usage definitions. The suggestion is a sufficient equality relationship for one additional reading. Missing suggestions may still leave other ways to collect or narrow evidence.",
       "evidence": "rsi/evidence/identifying-meter-export-window.json",
@@ -576,18 +564,6 @@
         "overhead"
       ]
     },
-    "reporting-lag-allowance-headroom": {
-      "conditions": "These figures use the ordinary rate scenarios and a caller-selected boundary. Historical rates can miss spikes. A meter missing from the latest complete snapshot remains unavailable, and conditional events remain separate. This step adds no quote calls.",
-      "evidence": "rsi/evidence/unreported-allowance-headroom.json",
-      "lesson": "A finalized snapshot showed 350 units remaining. Projecting the same meter two days into the reporting gap gave 50 remaining in the expected case and 50 beyond the allowance in the high case.",
-      "status": "validated",
-      "tags": [
-        "forecast",
-        "budget",
-        "evidence",
-        "overhead"
-      ]
-    },
     "required-observation-availability": {
       "conditions": "A frozen paired protocol must name its required observation and quality fields. Declare unavailable data explicitly. Qualified historical decisions continue to use their prior rules. To repeat an inconclusive trial, plan a separately recorded follow-up with evidence for the missing observation.",
       "evidence": "rsi/evidence/incomplete-candidate-evidence.json",
@@ -695,17 +671,6 @@
         "forecast"
       ]
     },
-    "uncertainty-aware-architecture-frontier": {
-      "conditions": "Use conservative low/high ranges from matched scope and units. Cross-scenario correlation is not represented by independent intervals.",
-      "evidence": "rsi/evidence/interval-frontier.json",
-      "lesson": "The interval comparison retained overlapping and touching alternatives, established dominance for disjoint ranges, and surfaced uncertain and missing quality limits without changing point results.",
-      "status": "validated",
-      "tags": [
-        "architecture",
-        "forecast",
-        "quality"
-      ]
-    },
     "unchanged-external-checkpoints": {
       "conditions": "All checkpoints remain serialized with admissions. Use finalized cumulative usage from disjoint workloads. This reduces ledger statements in local SQLite tests; wall time varied and the change does not reduce lock count.",
       "evidence": "rsi/evidence/repeat-external-budget-checkpoint.json",
@@ -745,17 +710,6 @@
         "analysis",
         "runtime",
         "vercel-schedules"
-      ]
-    },
-    "weekday-forecast-after-holdout": {
-      "conditions": "Opt in only when weekly usage is plausible. A held-out week qualifies the method for a separate scenario, and a future schedule change can reverse the benefit.",
-      "evidence": "rsi/evidence/weekday-validation.json",
-      "lesson": "Weekly fixtures improved from 180 MB error to zero. When the pattern disappeared after cutoff, forecast error rose from zero to 180 MB. The ordinary forecast stayed identical.",
-      "status": "validated",
-      "tags": [
-        "forecast",
-        "traffic",
-        "measurement"
       ]
     },
     "worker-local-digest-capacity": {

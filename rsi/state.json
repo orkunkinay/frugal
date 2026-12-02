@@ -529,29 +529,6 @@
       "status": "accepted",
       "suite": "disjoint-window-solver-bypass"
     },
-    "exact-rank-tail-bound": {
-      "baseline_commit": "dd05133d7584d0e7fd8399046ff904de5e0965bd",
-      "estimate": {
-        "confidence": ".89",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".81",
-        "impact_usd": 36,
-        "implementation_usd": 7,
-        "information_usd": 11,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 28,
-        "tokens": 3300
-      },
-      "evidence": "rsi/evidence/route-rank-tail.json",
-      "evidence_sha256": "d966ec73cbb36da9a88961c364478320fab8ecfbe221a2342b9991e3cf0db9ab",
-      "experiment_elapsed_ms": "12",
-      "hypothesis": "Check whether the smallest value in an independently verified exact descending top-N export can safely tighten bounds on omitted routes. Compare against the default remainder-only method and reject any inference from null or misordered groups.",
-      "protocol_anchor": "627a0dc7bd5b679532708ab86e4e97760a1e233d",
-      "status": "accepted",
-      "suite": "route-rank-tail"
-    },
     "external-checkpoint-read-hint": {
       "baseline_commit": "3fcea87998e8746c7a73f398f310ce80c621dc1f",
       "estimate": {
@@ -574,29 +551,6 @@
       "protocol_anchor": "6bf1f88d556cdc9a84533d47d0a3fbed54d34978",
       "status": "accepted",
       "suite": "external-checkpoint-read-hint"
-    },
-    "frontier-with-uncertainty": {
-      "baseline_commit": "3c1ecc32cce313635ec66d98ba3ebbb8e88b1d58",
-      "estimate": {
-        "confidence": ".79",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".88",
-        "impact_usd": 35,
-        "implementation_usd": 5,
-        "information_usd": 8,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 24,
-        "tokens": 2550
-      },
-      "evidence": "rsi/evidence/interval-frontier.json",
-      "evidence_sha256": "f54d7ec391b60b359d41d12983a03d6013a33a33399a84320174b040d1451227",
-      "experiment_elapsed_ms": "14",
-      "hypothesis": "Test an interval-aware Pareto comparison that preserves point results, reports uncertain quality constraints, and avoids treating overlapping estimates as decisive.",
-      "protocol_anchor": "a87e795bc08e751604b4495640a281d6a1728119",
-      "status": "accepted",
-      "suite": "interval-frontier"
     },
     "grouped-admission-reservation-writes": {
       "baseline_commit": "bece4906118f705d62468840a7bdf877efc2058a",
@@ -1346,52 +1300,6 @@
       "protocol_anchor": "3826886f89a17a3b32d14f47468d4a9862a6ca66",
       "status": "rejected",
       "suite": "transferable-cache-scope-allocation"
-    },
-    "unreported-allowance-headroom": {
-      "baseline_commit": "e94d7bf4ee972e9892723513cc4eba2c537dc4bf",
-      "estimate": {
-        "confidence": ".9",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".94",
-        "impact_usd": 72,
-        "implementation_usd": 9,
-        "information_usd": 17,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 27,
-        "tokens": 3750
-      },
-      "evidence": "rsi/evidence/unreported-allowance-headroom.json",
-      "evidence_sha256": "7b580daf9982e02884947090093e2e3f67e98cab1057f34c036c27e0785d3e58",
-      "experiment_elapsed_ms": "4",
-      "hypothesis": "Show estimated allowance headroom at an explicit date beyond the latest finalized snapshot using qualified rate bands. Preserve measured remaining usage, leave missing meters unknown and quantify the misleading extra availability from delayed reports.",
-      "protocol_anchor": "1868ec46e99326b9bf2342b7ef3c66c0d3a2599c",
-      "status": "accepted",
-      "suite": "unreported-allowance-headroom"
-    },
-    "validated-weekday-forecast": {
-      "baseline_commit": "1f03baacb6b8f06cc61b4cb2e307cfb7f42d6797",
-      "estimate": {
-        "confidence": ".58",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".8",
-        "impact_usd": 42,
-        "implementation_usd": 8,
-        "information_usd": 12,
-        "risk": "medium",
-        "risk_usd": 2,
-        "seconds": 26,
-        "tokens": 2800
-      },
-      "evidence": "rsi/evidence/weekday-validation.json",
-      "evidence_sha256": "816519c19aeeb62cc218c97778d35a44c61ab801ce2990728aa8696929538625",
-      "experiment_elapsed_ms": "14",
-      "hypothesis": "Use an optional weekday projection only when a held-out week improves recent resource predictions, leaving the ordinary forecast alone and withholding the option for sparse or reverting traffic.",
-      "protocol_anchor": "df288e1c5295bb4bc8afcc6b87c9aa5b1e4f3dca",
-      "status": "accepted",
-      "suite": "weekday-validation"
     },
     "vercel-beta-schedule-attribution": {
       "baseline_commit": "16065e8941c57d473c795e8b5252f9842cc5374f",
