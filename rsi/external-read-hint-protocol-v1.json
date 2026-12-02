@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "suites": {
+    "external-checkpoint-read-hint": {
+      "scenarios": ["fresh", "repeated", "mixed", "stale", "freeze", "restart", "read-error", "concurrent"],
+      "shortcuts": {"fresh": 0, "repeated": 79, "mixed": 45, "stale": 0, "freeze": 1, "restart": 0,
+                    "read-error": 0, "concurrent": 30},
+      "probes": {"fresh": 0, "repeated": 79, "mixed": 45, "stale": 1, "freeze": 1, "restart": 0,
+                 "read-error": 1, "concurrent": 30},
+      "timed": ["fresh", "repeated", "mixed"],
+      "median_ratio_percent": 125,
+      "quality": "Test a SQLite-only prototype against the optimized locked implementation. Require identical observation results, totals, concurrency caps and persistence. Use an acknowledged repeat only to select an authoritative read. Fresh observations must perform no read probes. Use seven alternating paired measurements per fixture. Accept the prototype only if fresh, repeated and mixed serial median times remain within 125 percent of baseline. Preserve the experiment locally and never activate it in production."
+    }
+  }
+}
