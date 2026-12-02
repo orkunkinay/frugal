@@ -247,6 +247,18 @@
         "quality"
       ]
     },
+    "historical-bands-during-usage-lag": {
+      "conditions": "The fixtures use one synthetic tariff. Keep the high band as a historical scenario. Ground enforcement in observable work and explicit limits. Model known event rates independently and keep stale pricing unknown.",
+      "evidence": "rsi/evidence/reporting-gap-high-band-transfer.json",
+      "lesson": "In sixty withheld cases the historical high band caught 19 of 27 synthetic crossings, missed eight, and raised five false alerts. A sharp promotion crossed at $17 after both expected and high projected $9.",
+      "status": "rejected",
+      "tags": [
+        "forecast",
+        "budget",
+        "traffic",
+        "risk"
+      ]
+    },
     "independent-cache-scope-economics": {
       "conditions": "Use actual routing to opaque cache scopes and preserve the same offered requests. Configure local invalidations when observed. Total cache capacity is capacity per scope times observed scopes. The sum of individual peaks is an upper bound on simultaneous usage. These traces model no coordination bill or production outcome.",
       "evidence": "rsi/evidence/partitioned-cache-scope-replay.json",

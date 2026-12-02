@@ -391,6 +391,24 @@
       "status": "accepted",
       "suite": "coalescing-wait-budget"
     },
+    "conditional-reporting-gap-headroom": {
+      "estimate": {
+        "confidence": ".9",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".94",
+        "impact_usd": 77,
+        "implementation_usd": 10,
+        "information_usd": 17,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 28,
+        "tokens": 3800
+      },
+      "hypothesis": "Project known event effects into the current reporting gap separately from ordinary rates. Clip event windows at the requested date, preserve all existing forecasts, and reuse identical cycle quotes when events do not change billable usage.",
+      "status": "queued",
+      "suite": null
+    },
     "confirmed-regime-switch": {
       "estimate": {
         "confidence": ".55",
@@ -961,6 +979,7 @@
       "suite": "repeat-external-budget-checkpoint"
     },
     "reporting-gap-high-band-transfer": {
+      "baseline_commit": "58cca4415c27131d7de745bc7fc98c0c2c158358",
       "estimate": {
         "confidence": ".9",
         "effort_usd": 1,
@@ -974,9 +993,13 @@
         "seconds": 27,
         "tokens": 3600
       },
+      "evidence": "rsi/evidence/reporting-gap-high-band-transfer.json",
+      "evidence_sha256": "408febafb61389f873683ed88a1846745ada815c63996110032f634b17ccf5e6",
+      "experiment_elapsed_ms": "16",
       "hypothesis": "Test whether the historical high usage band is a reliable basis for a budget decision before a delayed provider report arrives. Use locked held-out rates with steady, falling and abruptly growing demand, and measure unsafe headroom and unnecessary alerts separately.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "8c35f3bb6785bf0d36b12e7003acc60a5bdf6549",
+      "status": "rejected",
+      "suite": "reporting-gap-high-band-transfer"
     },
     "responsive-forecast": {
       "estimate": {
