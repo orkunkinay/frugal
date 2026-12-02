@@ -1,0 +1,109 @@
+{
+  "candidate_base": "10eccb0fb7e570eff6ff7375d3d77d845838a432",
+  "candidate_dirty": false,
+  "elapsed_ms": 3018,
+  "passed": null,
+  "protocol_anchor": "10eccb0fb7e570eff6ff7375d3d77d845838a432",
+  "protocol_digest": "2a8ca3fe495a785a225180073d6dde471450461657c85d9628b573e72fa5e47f",
+  "rows": {
+    "already-sent": {
+      "baseline": {
+        "outcomes": {
+          "primary": "timeout"
+        },
+        "physical": {
+          "primary": 1
+        }
+      },
+      "guarded": null
+    },
+    "detached": {
+      "baseline": {
+        "outcomes": {
+          "child": "denied",
+          "primary": "timeout"
+        },
+        "physical": {
+          "primary": 1
+        }
+      },
+      "guarded": null
+    },
+    "extended": {
+      "baseline": "authorized",
+      "guarded": null
+    },
+    "external-cancel": {
+      "baseline": {
+        "outcomes": {
+          "primary": "cancelled"
+        },
+        "physical": {
+          "primary": 1
+        }
+      },
+      "guarded": null
+    },
+    "fast": {
+      "baseline": {
+        "outcomes": {
+          "primary": "ok"
+        },
+        "physical": {
+          "primary": 1
+        }
+      },
+      "guarded": null
+    },
+    "fresh-operation": {
+      "baseline": {
+        "outcomes": {
+          "fresh": "ok",
+          "primary": "timeout"
+        },
+        "physical": {
+          "fresh": 1,
+          "primary": 1
+        }
+      },
+      "guarded": null
+    },
+    "past-before-callback": {
+      "baseline": "authorized",
+      "guarded": null
+    },
+    "retry-sleep": {
+      "baseline": {
+        "outcomes": {
+          "primary": "timeout"
+        },
+        "physical": {
+          "primary": 1
+        }
+      },
+      "guarded": null
+    },
+    "shortened-before-callback": {
+      "baseline": "authorized",
+      "guarded": null
+    },
+    "swallowed-cancel": {
+      "baseline": {
+        "outcomes": {
+          "primary": "timeout"
+        },
+        "physical": {
+          "primary": 2
+        }
+      },
+      "guarded": null
+    },
+    "unbounded": {
+      "baseline": "authorized",
+      "guarded": null
+    }
+  },
+  "suite": "monotonic-model-transport-deadline",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
