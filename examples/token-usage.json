@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "scope": "helpdesk-text",
+  "source": "reviewed-export",
+  "account": "chat-standard",
+  "workload": "reference-replay",
+  "window": {
+    "start": "2026-12-01T00:00:00Z",
+    "end": "2026-12-02T00:00:00Z"
+  },
+  "input_accounting": "total",
+  "input_tokens": 12000,
+  "cache_read_tokens": 4000,
+  "cache_write_tokens": 7000,
+  "cache_write_buckets": {"short": 3000, "long": 4000},
+  "output_tokens": 2000,
+  "reasoning_tokens": 500
+}

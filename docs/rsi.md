@@ -374,6 +374,12 @@ Five previously verified decisions are recoverable with `git show 3be6495:rsi/st
 
 A later five-decision archive is recoverable with `git show 79aed92:rsi/state.json`. The retained 56 decisions passed a deep audit after that archive.
 
+Five more decisions and four overlapping lessons are recoverable at `2a2082e`. The retained 56 decisions passed after archival.
+
+## Reconcile ordinary input, cache reads and cache writes
+
+Two reviewed input conventions produced the same synthetic $40 quote for the same work. The importer excludes reasoning subcounts and aggregate writes when their billed components are present. It can infer a uniquely missing write bucket and leaves prices unknown when the required counts cannot be resolved. Fifteen local controls passed. A measured token gate also ran end to end with the imported output. [Accounting evidence](../rsi/evidence/reconcile-ai-token-meters.json) · [Workflow](../references/providers.md#review-text-inference-token-usage)
+
 New paired benchmarks can share a runner that reads an explicit baseline revision and verifies the checkout at both boundaries. A fixture with an extra input used four Git subprocesses instead of six. Reverting a tracked edit during measurement and advancing HEAD both made a report ineligible. The harness also ignored a modified baseline copy and rejected absent committed inputs. All ten controls passed. [Evidence](../rsi/evidence/shared-frozen-benchmark-runner.json) · [Runner](../benchmarks/frozen.py)
 
 The recorder now checks that a shared-runner baseline is an unpaired report from the exact protocol and a clean revision between the anchor and the artifact commit. Eleven previously accepted mismatches were rejected. The clean and legacy controls both retained one verifier Git call once recent history was available. [Evidence](../rsi/evidence/paired-baseline-provenance.json)
@@ -486,6 +492,7 @@ python3 benchmarks/rsi_coalescing_transfer.py --anchor 2067236 --baseline 809bb3
 python3 benchmarks/rsi_workload_partition.py --anchor a18536f --baseline 4646bb7
 python3 benchmarks/rsi_byte_cache.py --anchor c35e0b4 --baseline 0095a24
 python3 benchmarks/rsi_cache_admission.py --anchor e1c16dc --baseline c4ef18b
+python3 benchmarks/rsi_token_usage.py --anchor 396628d --baseline 8c1b5f2
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
