@@ -1,0 +1,76 @@
+{
+  "candidate_base": "8fac84cb113650f1462fee2655b67daddbedefbc",
+  "candidate_dirty": false,
+  "elapsed_ms": 3,
+  "passed": null,
+  "protocol_anchor": "8fac84cb113650f1462fee2655b67daddbedefbc",
+  "protocol_digest": "718a0eab3d2b18895b738dedf0edc2479bb450e177afe33009ef3cfa441fd7e6",
+  "rows": {
+    "at-cap": {
+      "late": null,
+      "limit": 3,
+      "required": false,
+      "result": null,
+      "stages": 3
+    },
+    "empty": {
+      "late": null,
+      "limit": 3,
+      "required": false,
+      "result": null,
+      "stages": 0
+    },
+    "healthy": {
+      "late": null,
+      "limit": 8,
+      "required": false,
+      "result": null,
+      "stages": 4
+    },
+    "isolation": null,
+    "mutated-critical": {
+      "late": false,
+      "limit": 8,
+      "required": true,
+      "result": null,
+      "stages": 4
+    },
+    "over-cap-critical": {
+      "late": false,
+      "limit": 3,
+      "required": true,
+      "result": null,
+      "stages": 7
+    },
+    "over-cap-healthy": {
+      "late": null,
+      "limit": 3,
+      "required": false,
+      "result": null,
+      "stages": 7
+    },
+    "seeded": {
+      "avoided": 0,
+      "cases": 100,
+      "incorrect_late": 42,
+      "matches": 0
+    },
+    "static-critical": {
+      "late": true,
+      "limit": 3,
+      "required": true,
+      "result": null,
+      "stages": 3
+    },
+    "zero-cap": {
+      "late": null,
+      "limit": 0,
+      "required": false,
+      "result": null,
+      "stages": 3
+    }
+  },
+  "suite": "bounded-telemetry-snapshot-buffer",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
