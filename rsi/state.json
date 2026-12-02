@@ -414,6 +414,24 @@
       "status": "accepted",
       "suite": "conditional-payload-work-transfer"
     },
+    "continuous-marginal-meter-bounds": {
+      "estimate": {
+        "confidence": ".96",
+        "effort_usd": 4,
+        "experiment_usd": 0,
+        "generalisability": ".94",
+        "impact_usd": 175,
+        "implementation_usd": 16,
+        "information_usd": 48,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 58,
+        "tokens": 7900
+      },
+      "hypothesis": "A pricing interval computed from usage endpoints alone can miss a higher or lower marginal price within the interval. Evaluate all relevant tier crossings and retain explicit unknowns for incomplete, stale or unbounded rounded pricing.",
+      "status": "queued",
+      "suite": "continuous-marginal-meter-bounds"
+    },
     "deadline-aware-ledger-batch-replay": {
       "baseline_commit": "b34a1a8cf01d60ec0ec23c3f06d13f6a47f57cbb",
       "estimate": {
