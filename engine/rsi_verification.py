@@ -13,6 +13,9 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "r2-list-index-demand-warmup": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                    "benchmarks/rsi_r2_listing_economics.py",
+                                    "benchmarks/fixtures/r2_listing_index.py"),
     "r2-versioned-list-index-economics": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "r2-action-analytics-import": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "wrangler-r2-declaration-discovery": ("benchmarks/frozen.py", "engine/git_evidence.py"),
@@ -233,6 +236,8 @@ SUITES = {
     "incomplete-candidate-evidence": ("rsi/evidence-completeness-protocol-v1.json",
                                       "benchmarks/rsi_evidence_completeness.py"),
     "paired-net-value-scenarios": ("rsi/paired-net-value-protocol-v1.json", "benchmarks/rsi_paired_net_value.py"),
+    "r2-list-index-demand-warmup": ("rsi/r2-index-warmup-protocol-v1.json",
+                                    "benchmarks/rsi_r2_index_warmup.py"),
     "r2-versioned-list-index-economics": ("rsi/r2-listing-economics-protocol-v1.json",
                                          "benchmarks/rsi_r2_listing_economics.py"),
     "r2-action-analytics-import": ("rsi/r2-operation-analytics-protocol-v1.json",
@@ -1247,6 +1252,19 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                          and (key in contract["invalid"] or (row["equals"] is True
                               and [row["values"], row["diag"]] == contract["expected"][key]))
                          for key, row in rows.items())
+        elif suite == "r2-list-index-demand-warmup":
+            passed = True
+            for name, row in rows.items():
+                direct, eager, delayed = (row[key] for key in ("direct", "eager", "delayed"))
+                passed &= (reference[name] == dict(direct=direct, eager=eager, delayed=None, metadata=None)
+                           and delayed["exact"] is eager["exact"] is direct["exact"] is True
+                           and all(delayed[field] == eager[field] == direct[field]
+                                   for field in ("read_requests", "denied", "fingerprint"))
+                           and delayed["counts"]["write"] == eager["counts"]["write"] == direct["counts"]["write"]
+                           and [delayed["counts"][key] for key in ("list", "index_put", "index_get")] == contract["work"][name]
+                           and row["metadata"] == contract["metadata"][name]
+                           and [number(branch["projected"]["usd"]) for branch in (direct, eager, delayed)]
+                           == list(map(number, contract["price"][name])))
         elif suite == "r2-versioned-list-index-economics":
             passed = True
             for name, pair in rows.items():
