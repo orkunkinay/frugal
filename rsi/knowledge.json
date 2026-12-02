@@ -132,6 +132,18 @@
         "concurrency"
       ]
     },
+    "conditional-http-work-transfer": {
+      "conditions": "A 304 still reaches this handler. The publication variant needs authoritative per-representation digests and permission checks before reuse. Count all publication variants, cache metadata, and provider charges separately.",
+      "evidence": "rsi/evidence/conditional-payload-work-transfer.json",
+      "lesson": "Serving-time and publish-time digest checks both cut a warm local HTTP replay from 73,530 body bytes to 2,451 with 30 requests. The warm replay needed 30 total renders late and 3 early, while the cold replay needed 20 versus 60. All client-visible content and denials matched.",
+      "status": "validated",
+      "tags": [
+        "cache",
+        "bandwidth",
+        "rendering",
+        "architecture"
+      ]
+    },
     "deadline-aware-batch-formation": {
       "conditions": "Use FIFO jobs compatible with one worker group and caller-provided handoff wait limits. Treat the result as group formation only. Measure database service, queue backpressure and job execution separately.",
       "evidence": "rsi/evidence/deadline-aware-ledger-batch-replay.json",
