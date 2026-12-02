@@ -426,6 +426,8 @@ Help, planning, summaries and both audits ran without loading SQLite or temporar
 
 The 61-decision audit cut Git subprocesses from 242 to 62. Shallow, malformed and unavailable history retained native checks. Rehashed tree, reversed and missing candidates still failed. One standalone candidate run was slower. Five subsequent alternating runs per version with the same pinned checkpoint returned medians of 1,131 ms and 367 ms. [Evidence](../rsi/evidence/bounded-audit-ancestry.json)
 
+For 58 reviewed decisions, deep audit now reads immutable inputs in one content batch after one size-check batch. Total Git commands fell from 80 to 24. The recorded full audit took 895 ms before and 443 ms after. Eleven controls preserved all decisions across changed evidence, missing and oversized objects, unavailable batch reads, a lower prefetch budget and small audits. The prefetch limits total blob contents to 4 MiB. Full verification still checks each working file against its pinned version. [Audit batching evidence](../rsi/evidence/audit-shared-pinned-blobs.json) · [Git batch output](https://git-scm.com/docs/git-cat-file#_batch_output)
+
 Five older decisions and five overlapping notes moved out of the active checkpoint after 62 records passed deep verification. All 57 retained records passed afterward. Recover the older entries with `git show 983365f:rsi/state.json` or `git show 983365f:rsi/knowledge.json`.
 
 ## Preserve exact net value at break-even
@@ -681,6 +683,7 @@ python3 benchmarks/rsi_conditional_payload.py --anchor 8ad8db3 --baseline 03b113
 python3 benchmarks/rsi_lazy_http_validator.py --anchor 61a45df --baseline 8b3fe79
 python3 benchmarks/rsi_http_validator_replay.py --anchor af9298c --baseline 20458e7
 python3 benchmarks/rsi_scoped_http_validator.py --anchor 05e075a --baseline a92b34a
+python3 benchmarks/rsi_audit_blob_batch.py --anchor e0477c5 --baseline 66509c8
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
