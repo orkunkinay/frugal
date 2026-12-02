@@ -115,29 +115,6 @@
       "status": "rejected",
       "suite": "async-worker-failure-contract-transfer"
     },
-    "asyncio-eager-comprehension-signal": {
-      "baseline_commit": "b0697c70fd7f3786c3ffc429a6920a55d9846041",
-      "estimate": {
-        "confidence": ".85",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".87",
-        "impact_usd": 68,
-        "implementation_usd": 11,
-        "information_usd": 22,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 36,
-        "tokens": 4650
-      },
-      "evidence": "rsi/evidence/asyncio-eager-comprehension-signal.json",
-      "evidence_sha256": "0c5d935a1fb35fdb76b39e9ad74074436acd5e32a448d5aafae7059093391f30",
-      "experiment_elapsed_ms": "8",
-      "hypothesis": "Recognize clear eager asyncio.gather expansion over runtime-sized input without treating import shadows, fixed short call lists, other libraries or prebuilt task collections as the same evidence. Preserve existing repeated-work findings.",
-      "protocol_anchor": "6ffbdb2ba54d6af005eaf82d0228257fe7305c75",
-      "status": "accepted",
-      "suite": "asyncio-eager-comprehension-signal"
-    },
     "audit-shared-pinned-blobs": {
       "baseline_commit": "66509c8e6baac8e989e6931e3fc3a543c5122754",
       "estimate": {
@@ -800,29 +777,6 @@
       "status": "rejected",
       "suite": "postgres-inclusive-function-time-additivity"
     },
-    "postgres-plan-policy-proxies": {
-      "baseline_commit": "94c1be294efa38935f9997df836e68228cce454d",
-      "estimate": {
-        "confidence": ".9",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".93",
-        "impact_usd": 68,
-        "implementation_usd": 9,
-        "information_usd": 22,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 28,
-        "tokens": 3400
-      },
-      "evidence": "rsi/evidence/postgres-plan-policy-proxies.json",
-      "evidence_sha256": "91cf395edc24d6e81c6e7ba2db8a70f17e36196adb2e2173eb8ae9c94164bf0d",
-      "experiment_elapsed_ms": "1589",
-      "hypothesis": "Export observed plan work as partial measurement input to existing regression gates. A partial index should lower scan work for the same query output without turning plan estimates or absent costs into passing evidence.",
-      "protocol_anchor": "7ab8b52a469191b0c58acf4f8a4151bf6598f554",
-      "status": "accepted",
-      "suite": "postgres-plan-policy-proxies"
-    },
     "postgres-plan-write-evidence": {
       "baseline_commit": "cfd52e50fa522ba22e1c4744ce8061c4e7c3f424",
       "estimate": {
@@ -1099,29 +1053,6 @@
       "status": "accepted",
       "suite": "r2-versioned-list-index-economics"
     },
-    "reconcile-ai-token-meters": {
-      "baseline_commit": "8c1b5f22b5a2b9d69ef01d55ea7d905ba0c6661e",
-      "estimate": {
-        "confidence": ".88",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".91",
-        "impact_usd": 70,
-        "implementation_usd": 12,
-        "information_usd": 14,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 28,
-        "tokens": 3700
-      },
-      "evidence": "rsi/evidence/reconcile-ai-token-meters.json",
-      "evidence_sha256": "31b09df9e9391790b868793f15bef4cd5a518edf5c111eef553e2a37e8408ece",
-      "experiment_elapsed_ms": "1",
-      "hypothesis": "Normalize reviewed AI token counts for one billing rate class. Separate regular input, cache reads and cache writes without double counting reported totals or output subcategories. Preserve unknown evidence and validate the bill with local override profiles.",
-      "protocol_anchor": "396628d174341a9a248a2bb7307cc78ab8d66578",
-      "status": "accepted",
-      "suite": "reconcile-ai-token-meters"
-    },
     "repeat-external-budget-checkpoint": {
       "baseline_commit": "e4bcc1ffade1d2b466ba3958aca1ad6d16d38668",
       "estimate": {
@@ -1392,29 +1323,6 @@
       "protocol_anchor": "e1c16dc198a1ab63c243c26e8b4317ea8d19d70e",
       "status": "accepted",
       "suite": "weighted-cache-object-admission"
-    },
-    "worker-local-http-validator": {
-      "baseline_commit": "a92b34a7ddfb71128e528cf200e8cf419a9647d2",
-      "estimate": {
-        "confidence": ".88",
-        "effort_usd": 2,
-        "experiment_usd": 0,
-        "generalisability": ".91",
-        "impact_usd": 79,
-        "implementation_usd": 9,
-        "information_usd": 29,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 46,
-        "tokens": 6200
-      },
-      "evidence": "rsi/evidence/worker-local-http-validator.json",
-      "evidence_sha256": "32ffbf856a0f9b2f7ac612ea592a58433865fb7784717fc36ff6008227667dd6",
-      "experiment_elapsed_ms": "26",
-      "hypothesis": "A shared digest replay can hide repeated warmup when a deployment routes traffic across independent workers. Explicit worker lifetimes can expose duplicated work, and a partitioned trace can also show when isolation protects hot representations.",
-      "protocol_anchor": "05e075ae6b24fddd51e5f463ec28f8556e339eef",
-      "status": "accepted",
-      "suite": "worker-local-http-validator"
     },
     "wrangler-r2-declaration-discovery": {
       "baseline_commit": "9013b4173b1f2395213388cd27cbe13a5154b037",
