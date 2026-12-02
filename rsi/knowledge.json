@@ -473,6 +473,18 @@
         "traffic"
       ]
     },
+    "reporting-lag-allowance-headroom": {
+      "conditions": "These figures use the ordinary rate scenarios and a caller-selected boundary. Historical rates can miss spikes. A meter missing from the latest complete snapshot remains unavailable, and conditional events remain separate. This step adds no quote calls.",
+      "evidence": "rsi/evidence/unreported-allowance-headroom.json",
+      "lesson": "A finalized snapshot showed 350 units remaining. Projecting the same meter two days into the reporting gap gave 50 remaining in the expected case and 50 beyond the allowance in the high case.",
+      "status": "validated",
+      "tags": [
+        "forecast",
+        "budget",
+        "evidence",
+        "overhead"
+      ]
+    },
     "required-observation-availability": {
       "conditions": "A frozen paired protocol must name its required observation and quality fields. Declare unavailable data explicitly. Qualified historical decisions continue to use their prior rules. To repeat an inconclusive trial, plan a separately recorded follow-up with evidence for the missing observation.",
       "evidence": "rsi/evidence/incomplete-candidate-evidence.json",

@@ -845,6 +845,24 @@
       "status": "accepted",
       "suite": "partitioned-cache-scope-replay"
     },
+    "priced-reporting-gap-headroom": {
+      "estimate": {
+        "confidence": ".89",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".94",
+        "impact_usd": 79,
+        "implementation_usd": 10,
+        "information_usd": 16,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 28,
+        "tokens": 3800
+      },
+      "hypothesis": "Compare the same billing cycle at reported and projected current usage, preserving fixed fees and allowance tiers. Keep missing or stale data unknown, share identical price calculations and quantify how reporting lag may hide a nearby budget crossing.",
+      "status": "queued",
+      "suite": null
+    },
     "prompt-shortening-under-cache-threshold": {
       "baseline_commit": "edf02b636f2bb989c517ed061c4a85f37e4cffad",
       "estimate": {
@@ -1253,6 +1271,7 @@
       "suite": "transferable-coalescing-wait"
     },
     "unreported-allowance-headroom": {
+      "baseline_commit": "e94d7bf4ee972e9892723513cc4eba2c537dc4bf",
       "estimate": {
         "confidence": ".9",
         "effort_usd": 1,
@@ -1266,9 +1285,13 @@
         "seconds": 27,
         "tokens": 3750
       },
+      "evidence": "rsi/evidence/unreported-allowance-headroom.json",
+      "evidence_sha256": "7b580daf9982e02884947090093e2e3f67e98cab1057f34c036c27e0785d3e58",
+      "experiment_elapsed_ms": "4",
       "hypothesis": "Show estimated allowance headroom at an explicit date beyond the latest finalized snapshot using qualified rate bands. Preserve measured remaining usage, leave missing meters unknown and quantify the misleading extra availability from delayed reports.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "1868ec46e99326b9bf2342b7ef3c66c0d3a2599c",
+      "status": "accepted",
+      "suite": "unreported-allowance-headroom"
     },
     "unused-loop-closure-signal": {
       "baseline_commit": "6f2129495f651574d796c901897bc9a52c7e9239",

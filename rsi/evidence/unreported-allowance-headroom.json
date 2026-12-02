@@ -1,0 +1,304 @@
+{
+  "baseline_commit": "e94d7bf4ee972e9892723513cc4eba2c537dc4bf",
+  "candidate_base": "d9ecc86b5a7ba6d37017d90dceab1f5431a1579d",
+  "candidate_dirty": false,
+  "elapsed_ms": 4,
+  "passed": true,
+  "protocol_anchor": "1868ec46e99326b9bf2342b7ef3c66c0d3a2599c",
+  "protocol_digest": "99b78e123dbed8a7ebf9740f9dca6e2a4692d39a1b13b1598b28e9a29560ea79",
+  "rows": {
+    "after": {
+      "correct": false,
+      "error": "headroom date must be within the unreported part of the cycle",
+      "observed": null,
+      "quotes": [
+        9,
+        0
+      ],
+      "raw": "f465bd00544432ac36bde6b2a538d8896e9e67b42d58deb48a287c36c5fc5b91"
+    },
+    "before": {
+      "correct": false,
+      "error": "headroom date must be within the unreported part of the cycle",
+      "observed": null,
+      "quotes": [
+        9,
+        0
+      ],
+      "raw": "f465bd00544432ac36bde6b2a538d8896e9e67b42d58deb48a287c36c5fc5b91"
+    },
+    "events": {
+      "correct": true,
+      "error": null,
+      "observed": [
+        2,
+        "300",
+        "350",
+        [
+          "500",
+          "600",
+          "700"
+        ],
+        [
+          "150",
+          "50",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "50"
+        ]
+      ],
+      "quotes": [
+        10,
+        10
+      ],
+      "raw": "c8657d954293bbe90828cd7ed04adbd53f823bd87725428842a1841c7339ae1b"
+    },
+    "legacy": {
+      "correct": true,
+      "error": null,
+      "observed": null,
+      "quotes": [
+        0,
+        0
+      ],
+      "raw": "775cf6e8a603fd19034d1492015a3363ee6ccb19741ec2864cbaced5a0efb0e8"
+    },
+    "no-limit": {
+      "correct": true,
+      "error": null,
+      "observed": [
+        2
+      ],
+      "quotes": [
+        0,
+        0
+      ],
+      "raw": "6b4f89ba8e99b434c30bd323dbaf57626486e074055ea9d373585c49541571f9"
+    },
+    "priced": {
+      "correct": true,
+      "error": null,
+      "observed": [
+        2,
+        "300",
+        "350",
+        [
+          "500",
+          "600",
+          "700"
+        ],
+        [
+          "150",
+          "50",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "50"
+        ]
+      ],
+      "quotes": [
+        9,
+        9
+      ],
+      "raw": "f465bd00544432ac36bde6b2a538d8896e9e67b42d58deb48a287c36c5fc5b91"
+    },
+    "provisional": {
+      "correct": true,
+      "error": null,
+      "observed": [
+        2,
+        "300",
+        "350",
+        [
+          "500",
+          "600",
+          "700"
+        ],
+        [
+          "150",
+          "50",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "50"
+        ]
+      ],
+      "quotes": [
+        0,
+        0
+      ],
+      "raw": "39cdfb2bdf6269510aca0927e568d750692a2a3f7a34bf7562ab4275a08ddde9"
+    },
+    "rising": {
+      "correct": true,
+      "error": null,
+      "observed": [
+        2,
+        "300",
+        "350",
+        [
+          "500",
+          "600",
+          "700"
+        ],
+        [
+          "150",
+          "50",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "50"
+        ]
+      ],
+      "quotes": [
+        0,
+        0
+      ],
+      "raw": "775cf6e8a603fd19034d1492015a3363ee6ccb19741ec2864cbaced5a0efb0e8"
+    },
+    "same-cutoff": {
+      "correct": true,
+      "error": null,
+      "observed": [
+        0,
+        "300",
+        "350",
+        [
+          "300",
+          "300",
+          "300"
+        ],
+        [
+          "350",
+          "350",
+          "350"
+        ],
+        [
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "quotes": [
+        0,
+        0
+      ],
+      "raw": "775cf6e8a603fd19034d1492015a3363ee6ccb19741ec2864cbaced5a0efb0e8"
+    },
+    "stale-meter": {
+      "correct": true,
+      "error": null,
+      "observed": [
+        3,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "quotes": [
+        0,
+        0
+      ],
+      "raw": "d1ea389f2ba94b6e7475a63ebc03de39a557de61621af4ed130c73715a3aebaf"
+    },
+    "tiny": {
+      "correct": true,
+      "error": null,
+      "observed": [
+        1,
+        "1/1000000000000000000000000000000",
+        "1/1000000000000000000000000000000",
+        [
+          "1/500000000000000000000000000000",
+          "1/500000000000000000000000000000",
+          "1/500000000000000000000000000000"
+        ],
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "quotes": [
+        0,
+        0
+      ],
+      "raw": "a5002eeeb067f2abb4f6fdf2c7315162e3bc7ae4e8819a49f6523d1158deb042"
+    },
+    "unknown-limit": {
+      "correct": true,
+      "error": null,
+      "observed": [
+        2,
+        "300",
+        null,
+        [
+          "500",
+          "600",
+          "700"
+        ],
+        [
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null
+        ]
+      ],
+      "quotes": [
+        0,
+        0
+      ],
+      "raw": "6b4f89ba8e99b434c30bd323dbaf57626486e074055ea9d373585c49541571f9"
+    },
+    "zero": {
+      "correct": true,
+      "error": null,
+      "observed": [
+        2,
+        "0",
+        "650",
+        [
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "650",
+          "650",
+          "650"
+        ],
+        [
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "quotes": [
+        0,
+        0
+      ],
+      "raw": "21af5d65517cfbc11152aef73c0564bba619ba5770d719a1daa64cfea077c50c"
+    }
+  },
+  "suite": "unreported-allowance-headroom",
+  "version": 1
+}
