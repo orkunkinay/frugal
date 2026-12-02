@@ -1,0 +1,129 @@
+{
+  "candidate_base": "accf9b08f36455859294f8d271fe0c927c0b12d5",
+  "candidate_dirty": false,
+  "elapsed_ms": 2775,
+  "passed": null,
+  "protocol_anchor": "accf9b08f36455859294f8d271fe0c927c0b12d5",
+  "protocol_digest": "3edbe1a3ec7ec594bfa3e3a2f5f0cfb92c5e279ef9338c54ed7a30f6d56d9c65",
+  "rows": {
+    "alias-separation": {
+      "error": "expected transaction-scoped PostgreSQL function stats",
+      "legacy": "8232eaee9a6bebc2755263c82e8075108e5c4b830245f7c70f73aed50f9d6eb3",
+      "private": true,
+      "unchanged": true
+    },
+    "both": {
+      "error": "expected transaction-scoped PostgreSQL function stats",
+      "legacy": "ed61aafc658d6daa91e2c9c1898b61dc196f17caa18a2e47c6712c0301d7f44b",
+      "private": true,
+      "unchanged": true
+    },
+    "count-unknown": {
+      "error": "expected transaction-scoped PostgreSQL function stats",
+      "legacy": "5513fce48048c29e3a93597903b6178d871a5ea65efa75ac0799f7be73059af4",
+      "private": true,
+      "unchanged": true
+    },
+    "counts-only": {
+      "coverage": "partial",
+      "error": null,
+      "gates": [
+        [
+          false,
+          "unknown"
+        ],
+        [
+          false,
+          "unknown"
+        ]
+      ],
+      "inclusive_ms": null,
+      "legacy": "ed61aafc658d6daa91e2c9c1898b61dc196f17caa18a2e47c6712c0301d7f44b",
+      "private": true,
+      "self_ms": null,
+      "unchanged": true,
+      "usage": {
+        "function.policy-helper": {
+          "unit": "count",
+          "value": "12"
+        }
+      }
+    },
+    "inclusive-only": {
+      "error": "expected transaction-scoped PostgreSQL function stats",
+      "legacy": "ed61aafc658d6daa91e2c9c1898b61dc196f17caa18a2e47c6712c0301d7f44b",
+      "private": true,
+      "unchanged": true
+    },
+    "inconsistent": {
+      "error": "expected transaction-scoped PostgreSQL function stats",
+      "legacy": "ed61aafc658d6daa91e2c9c1898b61dc196f17caa18a2e47c6712c0301d7f44b",
+      "private": true,
+      "unchanged": true
+    },
+    "invalid-shape": {
+      "error": "expected transaction-scoped PostgreSQL function stats",
+      "legacy": "ed61aafc658d6daa91e2c9c1898b61dc196f17caa18a2e47c6712c0301d7f44b",
+      "private": true,
+      "unchanged": true
+    },
+    "live": {
+      "error": "expected transaction-scoped PostgreSQL function stats",
+      "legacy": "387f6b16663fa459679278eac4e2c144a5d907d7b4a5c9072f0d53fb9fb1a1c8",
+      "obtained": {
+        "counts": {
+          "leaf": 128,
+          "parent": 64
+        },
+        "inclusive_ms": {
+          "leaf": "126.969329",
+          "parent": "127.595668"
+        },
+        "self_ms": {
+          "leaf": "126.969329",
+          "parent": "0.626339"
+        }
+      },
+      "private": true,
+      "unchanged": true
+    },
+    "negative": {
+      "error": "expected transaction-scoped PostgreSQL function stats",
+      "legacy": "ed61aafc658d6daa91e2c9c1898b61dc196f17caa18a2e47c6712c0301d7f44b",
+      "private": true,
+      "unchanged": true
+    },
+    "time-alias-length": {
+      "error": "expected transaction-scoped PostgreSQL function stats",
+      "legacy": "4851bc5fee5a1523819916883a52d3177a0ecf7beb20775a603e0298168a95b2",
+      "private": true,
+      "unchanged": true
+    },
+    "time-on-zero": {
+      "error": "expected transaction-scoped PostgreSQL function stats",
+      "legacy": "b7e1a32f91f13f36453b7d57fbefb4b1c093077ee775ae07f62f109619fe324f",
+      "private": true,
+      "unchanged": true
+    },
+    "unavailable": {
+      "error": "expected transaction-scoped PostgreSQL function stats",
+      "legacy": "ed61aafc658d6daa91e2c9c1898b61dc196f17caa18a2e47c6712c0301d7f44b",
+      "private": true,
+      "unchanged": true
+    },
+    "unexpected-alias": {
+      "error": "expected transaction-scoped PostgreSQL function stats",
+      "legacy": "ed61aafc658d6daa91e2c9c1898b61dc196f17caa18a2e47c6712c0301d7f44b",
+      "private": true,
+      "unchanged": true
+    },
+    "zero": {
+      "error": "expected transaction-scoped PostgreSQL function stats",
+      "legacy": "b7e1a32f91f13f36453b7d57fbefb4b1c093077ee775ae07f62f109619fe324f",
+      "private": true,
+      "unchanged": true
+    }
+  },
+  "suite": "postgres-self-time-meter-evidence",
+  "version": 1
+}
