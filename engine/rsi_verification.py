@@ -13,6 +13,9 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "async-model-operation-deadline": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                       "benchmarks/frozen_checked.py", "engine/git_access.py",
+                                       "benchmarks/fixtures/model_attempt_cap.py"),
     "close-inherited-model-attempt-scope": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                            "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "async-model-transport-attempt-boundary": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -203,6 +206,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "async-model-operation-deadline": ("rsi/model-deadline-protocol-v1.json",
+                                       "benchmarks/rsi_model_operation_deadline.py"),
     "close-inherited-model-attempt-scope": ("rsi/attempt-scope-exit-protocol-v1.json",
                                            "benchmarks/rsi_async_attempt_scope_exit.py"),
     "async-model-transport-attempt-boundary": ("rsi/model-attempt-boundary-protocol-v1.json",
@@ -863,6 +868,12 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "async-model-operation-deadline":
+            passed = (all(row["count_only"] == reference[name]["count_only"]
+                          and reference[name]["with_deadline"] is None
+                          and row["with_deadline"] == contract["expected"][name] for name, row in rows.items())
+                      and rows["retry-sleep"]["with_deadline"]["physical"]["primary"] <
+                      rows["retry-sleep"]["count_only"]["physical"]["primary"])
         elif suite == "close-inherited-model-attempt-scope":
             passed = rows == contract["expected"] and reference == contract["baseline"]
         elif suite == "async-model-transport-attempt-boundary":
