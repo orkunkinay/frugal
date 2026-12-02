@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "suites": {
+    "cache-retention-cost-inversion": {
+      "scenarios": ["eager", "deferred", "included", "tie", "read-and-write-fees", "mixed",
+                    "cold", "missing-transfer", "stale-storage", "mismatched-demand"],
+      "targets": {
+        "eager": [2, 1, 2, "4", "7/2"],
+        "deferred": [2, 1, 4, "4", "5"],
+        "included": [2, 1, 4, "4", "11/4"],
+        "tie": [2, 1, 2, "4", "4"],
+        "read-and-write-fees": [2, 1, 2, "4", "9/2"],
+        "mixed": [4, 2, 8, "8", "10"],
+        "cold": [2, 2, 3, "4", "25/4"],
+        "missing-transfer": [2, 1, 2, null, null],
+        "stale-storage": [2, 1, 2, null, null]
+      },
+      "comparable_with_savings": ["eager", "deferred", "included", "tie", "read-and-write-fees", "mixed"],
+      "quality": "Accept a rule that fewer origin reads imply no higher combined cost only if at least one known matched workload saves money and all comparable workloads with fewer reads produce a lower or matching bill. Check exact planned operation counts, storage hours and totals against independent frozen values. Unknown transfer, stale storage prices and mismatched demand must not produce a direction. Use synthetic prices only."
+    }
+  }
+}
