@@ -1,0 +1,282 @@
+{
+  "baseline_commit": "b34a1a8cf01d60ec0ec23c3f06d13f6a47f57cbb",
+  "candidate_base": "fce06b2a50c295b085ce744c90c2517c13ce2626",
+  "candidate_dirty": false,
+  "elapsed_ms": 43,
+  "passed": true,
+  "protocol_anchor": "c5351b7c11a2ab80ea8144eb4e22f9d4d336922b",
+  "protocol_digest": "c427bd39613885300307abd7bdf980b7076e5692bc9ecfa31ea7ec5dd37d7f7d",
+  "rows": {
+    "bad-cap": {
+      "available": true,
+      "error": "batch size must be a whole number from 1 to 32",
+      "meaning": null,
+      "unchanged": true
+    },
+    "bad-order": {
+      "available": true,
+      "error": "job ready times must be nondecreasing elapsed milliseconds",
+      "meaning": null,
+      "unchanged": true
+    },
+    "boolean-time": {
+      "available": true,
+      "error": "job ready times must be nondecreasing elapsed milliseconds",
+      "meaning": null,
+      "unchanged": true
+    },
+    "bursty": {
+      "available": true,
+      "avoided": 6,
+      "checks": true,
+      "compact": true,
+      "error": null,
+      "jobs": 8,
+      "kind": "simulation",
+      "meaning": [
+        [
+          8,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          2,
+          3,
+          3,
+          12,
+          4
+        ]
+      ],
+      "unchanged": true
+    },
+    "empty": {
+      "available": true,
+      "avoided": 0,
+      "checks": true,
+      "compact": true,
+      "error": null,
+      "jobs": 0,
+      "kind": "simulation",
+      "meaning": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "unchanged": true
+    },
+    "included-at-deadline": {
+      "available": true,
+      "avoided": 1,
+      "checks": true,
+      "compact": true,
+      "error": null,
+      "jobs": 4,
+      "kind": "simulation",
+      "meaning": [
+        [
+          3,
+          0,
+          0,
+          0,
+          2
+        ],
+        [
+          2,
+          2,
+          2,
+          2,
+          3
+        ]
+      ],
+      "unchanged": true
+    },
+    "large-gap": {
+      "available": true,
+      "avoided": 0,
+      "checks": true,
+      "compact": true,
+      "error": null,
+      "jobs": 2,
+      "kind": "simulation",
+      "meaning": [
+        [
+          2,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          2,
+          2,
+          2,
+          3,
+          1
+        ]
+      ],
+      "unchanged": true
+    },
+    "max-jobs": {
+      "available": true,
+      "avoided": 19375,
+      "checks": true,
+      "compact": true,
+      "error": null,
+      "jobs": 20000,
+      "kind": "simulation",
+      "meaning": [
+        [
+          20000,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          625,
+          31,
+          30,
+          310000,
+          32
+        ]
+      ],
+      "unchanged": true
+    },
+    "negative-delay": {
+      "available": true,
+      "error": "job wait must be a bounded whole number of milliseconds",
+      "meaning": null,
+      "unchanged": true
+    },
+    "one-item": {
+      "available": true,
+      "avoided": 0,
+      "checks": true,
+      "compact": true,
+      "error": null,
+      "jobs": 3,
+      "kind": "simulation",
+      "meaning": [
+        [
+          3,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          3,
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "unchanged": true
+    },
+    "oversize": {
+      "available": true,
+      "error": "replay at most 20,000 ready jobs",
+      "meaning": null,
+      "unchanged": true
+    },
+    "ready-burst": {
+      "available": true,
+      "avoided": 0,
+      "checks": true,
+      "compact": true,
+      "error": null,
+      "jobs": 7,
+      "kind": "simulation",
+      "meaning": [
+        [
+          3,
+          0,
+          0,
+          0,
+          3
+        ],
+        [
+          3,
+          20,
+          20,
+          20,
+          3
+        ]
+      ],
+      "unchanged": true
+    },
+    "seeded": {
+      "available": true,
+      "successes": 100,
+      "trials": 100
+    },
+    "sparse": {
+      "available": true,
+      "avoided": 0,
+      "checks": true,
+      "compact": true,
+      "error": null,
+      "jobs": 3,
+      "kind": "simulation",
+      "meaning": [
+        [
+          3,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          3,
+          5,
+          5,
+          15,
+          1
+        ]
+      ],
+      "unchanged": true
+    },
+    "urgent": {
+      "available": true,
+      "avoided": 3,
+      "checks": true,
+      "compact": true,
+      "error": null,
+      "jobs": 5,
+      "kind": "simulation",
+      "meaning": [
+        [
+          5,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          2,
+          3,
+          3,
+          5,
+          3
+        ]
+      ],
+      "unchanged": true
+    }
+  },
+  "suite": "deadline-aware-ledger-batch-replay",
+  "version": 1
+}

@@ -369,6 +369,7 @@
       "suite": "conditional-reporting-gap-headroom"
     },
     "deadline-aware-ledger-batch-replay": {
+      "baseline_commit": "b34a1a8cf01d60ec0ec23c3f06d13f6a47f57cbb",
       "estimate": {
         "confidence": ".86",
         "effort_usd": 1,
@@ -382,9 +383,13 @@
         "seconds": 38,
         "tokens": 4750
       },
+      "evidence": "rsi/evidence/deadline-aware-ledger-batch-replay.json",
+      "evidence_sha256": "12152f6f1776a1cf15b85cf18f3d0b2ed8be25eb9873dd0ded4bada209c4501e",
+      "experiment_elapsed_ms": "43",
       "hypothesis": "An offline replay can show the fewest FIFO batch handoffs under individual job delay limits. Validate a greedy maximal-prefix rule against exhaustive small cases and show where extra wait cannot save transactions.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "c5351b7c11a2ab80ea8144eb4e22f9d4d336922b",
+      "status": "accepted",
+      "suite": "deadline-aware-ledger-batch-replay"
     },
     "decision-first-usage-collection": {
       "baseline_commit": "38b92d921c3515aac946f8be30cfec4f4e3e3e3a",
@@ -702,6 +707,24 @@
       "protocol_anchor": "a18536f3702d2356b3e9c640177aec89da433838",
       "status": "accepted",
       "suite": "measured-workload-partition-gate"
+    },
+    "minimum-batch-wait-cap": {
+      "estimate": {
+        "confidence": ".89",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".9",
+        "impact_usd": 62,
+        "implementation_usd": 9,
+        "information_usd": 18,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 29,
+        "tokens": 3600
+      },
+      "hypothesis": "A monotone search can recover the smallest global wait allowance that reaches a target number of FIFO batches within every job\u2019s original cap. Verify attainable and unattainable goals, exact thresholds and bounded local analysis work.",
+      "status": "queued",
+      "suite": null
     },
     "overlapping-meter-window-bounds": {
       "baseline_commit": "9d2d16ece37df6f14f4164bb283ed3f212f9aceb",

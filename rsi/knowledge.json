@@ -156,6 +156,18 @@
         "concurrency"
       ]
     },
+    "deadline-aware-batch-formation": {
+      "conditions": "Use FIFO jobs compatible with one worker group and caller-provided handoff wait limits. Treat the result as group formation only. Measure database service, queue backpressure and job execution separately.",
+      "evidence": "rsi/evidence/deadline-aware-ledger-batch-replay.json",
+      "lesson": "The bursty synthetic trace went from eight groups to two with at most three milliseconds of grouping delay. Sparse and already-ready groups showed no group reduction and extra waiting. All 100 small cases matched an independent optimum.",
+      "status": "validated",
+      "tags": [
+        "runtime",
+        "scheduling",
+        "performance",
+        "overhead"
+      ]
+    },
     "decision-first-collection-threshold": {
       "conditions": "Check existing bounds directly when the decision allows it or when collection has material cost. The sequential workflow did not show the required broad benefit on this holdout. Intermediate bounds, missing fingerprints and invoice costs have independent evidence needs.",
       "evidence": "rsi/evidence/decision-first-usage-collection.json",
