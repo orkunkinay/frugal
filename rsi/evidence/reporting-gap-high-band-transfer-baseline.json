@@ -1,0 +1,199 @@
+{
+  "candidate_base": "8c35f3bb6785bf0d36b12e7003acc60a5bdf6549",
+  "candidate_dirty": false,
+  "elapsed_ms": 21,
+  "passed": null,
+  "protocol_anchor": "8c35f3bb6785bf0d36b12e7003acc60a5bdf6549",
+  "protocol_digest": "b97c11b6472191a7284f4580012cb161244571eac49603c58d53fd5a54e4164f",
+  "rows": {
+    "burst-holdouts": {
+      "correct": true,
+      "count": 15,
+      "observed": null,
+      "results": {
+        "expected": {
+          "caught-crossing": 6,
+          "correctly-clear": 3,
+          "missed-crossing": 6
+        },
+        "high": {
+          "caught-crossing": 7,
+          "correctly-clear": 3,
+          "missed-crossing": 5
+        },
+        "reported": {
+          "correctly-clear": 3,
+          "missed-crossing": 12
+        }
+      }
+    },
+    "growth-holdouts": {
+      "correct": true,
+      "count": 15,
+      "observed": null,
+      "results": {
+        "expected": {
+          "caught-crossing": 4,
+          "correctly-clear": 7,
+          "missed-crossing": 4
+        },
+        "high": {
+          "caught-crossing": 5,
+          "correctly-clear": 7,
+          "missed-crossing": 3
+        },
+        "reported": {
+          "correctly-clear": 7,
+          "missed-crossing": 8
+        }
+      }
+    },
+    "slowdown": {
+      "correct": true,
+      "count": 1,
+      "observed": [
+        "67/5",
+        "13",
+        "21",
+        "25"
+      ],
+      "results": {
+        "expected": {
+          "false-alert": 1
+        },
+        "high": {
+          "false-alert": 1
+        },
+        "reported": {
+          "correctly-clear": 1
+        }
+      }
+    },
+    "slowdown-holdouts": {
+      "correct": true,
+      "count": 15,
+      "observed": null,
+      "results": {
+        "expected": {
+          "caught-crossing": 1,
+          "correctly-clear": 10,
+          "false-alert": 4
+        },
+        "high": {
+          "caught-crossing": 1,
+          "correctly-clear": 9,
+          "false-alert": 5
+        },
+        "reported": {
+          "correctly-clear": 14,
+          "missed-crossing": 1
+        }
+      }
+    },
+    "stable-crossing": {
+      "correct": true,
+      "count": 1,
+      "observed": [
+        "9",
+        "5",
+        "9",
+        "9"
+      ],
+      "results": {
+        "expected": {
+          "caught-crossing": 1
+        },
+        "high": {
+          "caught-crossing": 1
+        },
+        "reported": {
+          "missed-crossing": 1
+        }
+      }
+    },
+    "steady-holdouts": {
+      "correct": true,
+      "count": 15,
+      "observed": null,
+      "results": {
+        "expected": {
+          "caught-crossing": 6,
+          "correctly-clear": 9
+        },
+        "high": {
+          "caught-crossing": 6,
+          "correctly-clear": 9
+        },
+        "reported": {
+          "correctly-clear": 9,
+          "missed-crossing": 6
+        }
+      }
+    },
+    "unannounced-promotion": {
+      "correct": true,
+      "count": 1,
+      "observed": [
+        "17",
+        "5",
+        "9",
+        "9"
+      ],
+      "results": {
+        "expected": {
+          "missed-crossing": 1
+        },
+        "high": {
+          "missed-crossing": 1
+        },
+        "reported": {
+          "missed-crossing": 1
+        }
+      }
+    },
+    "unknown-price": {
+      "correct": true,
+      "count": 1,
+      "observed": [
+        "9",
+        null,
+        null,
+        null
+      ],
+      "results": {
+        "expected": {
+          "unknown": 1
+        },
+        "high": {
+          "unknown": 1
+        },
+        "reported": {
+          "unknown": 1
+        }
+      }
+    },
+    "variable": {
+      "correct": true,
+      "count": 1,
+      "observed": [
+        "99/5",
+        "11",
+        "17",
+        "21"
+      ],
+      "results": {
+        "expected": {
+          "missed-crossing": 1
+        },
+        "high": {
+          "caught-crossing": 1
+        },
+        "reported": {
+          "missed-crossing": 1
+        }
+      }
+    }
+  },
+  "suite": "reporting-gap-high-band-transfer",
+  "version": 1
+}
