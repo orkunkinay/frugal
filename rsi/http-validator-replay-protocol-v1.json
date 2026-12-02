@@ -9,8 +9,8 @@
       "invalid": 9,
       "examples": {
         "warm": [73530, 2451, 71079, 71079],
-        "turnover": [24012, 6003, 18009, 18009],
-        "missing-version": [1200, 240, 960, 960],
+        "turnover": [22932, 5733, 17199, 17199],
+        "missing-version": [12255, 2451, 9804, 9804],
         "known-delta": [null, null, 100, 100],
         "unknown-delta": [null, 25, null, 0],
         "zero-body": [0, 0, 0, 0],

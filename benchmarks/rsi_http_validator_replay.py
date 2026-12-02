@@ -23,8 +23,9 @@ def trace(rows, capacities=(0, 1, 2, 8)):
 
 FIXTURES = {
     "warm": trace([[0, 2451, False]] + [[0, 2451, True]] * 29),
-    "turnover": trace([[key, 2001, index >= 3] for index, key in enumerate([0, 1, 2] * 4)], (0, 2, 3)),
-    "missing-version": trace([[7, 240, False], [7, 240, True], [None, 240, True], [None, 240, True], [7, 240, True]]),
+    "turnover": trace([[key, 1911, index >= 3] for index, key in enumerate([0, 1, 2] * 4)], (0, 2, 3)),
+    "missing-version": trace([[7, 2451, False], [7, 2451, True], [None, 2451, True],
+                              [None, 2451, True], [7, 2451, True]]),
     "known-delta": trace([[3, None, False], [3, 100, True], [None, 0, True]]),
     "unknown-delta": trace([[1, 25, False], [1, None, True], [None, 0, False]]),
     "zero-body": trace([[3, 0, False], [3, 0, True]]),
@@ -93,7 +94,8 @@ def controls(replay):
             evidence = report[http_case]
             http_match = (row["renders"] == evidence["retained"]["renders"]
                           and row["hashes"] == evidence["retained"]["hashes"]
-                          and result["conditional_after_render"]["not_modified"] == evidence["late"]["unchanged"])
+                          and result["conditional_after_render"]["not_modified"] == evidence["late"]["unchanged"]
+                          and result["conditional_after_render"]["body"]["bytes"] == evidence["late"]["received_bytes"])
         output[name] = dict(same=raw == before, oracle=result == oracle(raw), http=http_match,
                             summary=[result["full"]["body"]["bytes"], result["conditional_after_render"]["body"]["bytes"],
                                      result["avoided_body"]["bytes"], result["avoided_body"]["known_bytes"]])
