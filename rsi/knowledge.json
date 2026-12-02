@@ -620,6 +620,18 @@
         "analysis"
       ]
     },
+    "shared-credit-marginal-spend": {
+      "conditions": "Use the same account, billing period and currency. Supply only gross costs from other credit-eligible meters and keep the selected meter out. The calculation adds usage to just one meter. Price a joint change as a whole when meters compete for the same credit.",
+      "evidence": "rsi/evidence/position-aware-marginal-credit-bounds.json",
+      "lesson": "Accounting for earlier gross charges and an optional range for other eligible meters tightened 48 of 90 modeled net intervals. All 90 matched independent enumeration and kept the same gross charges. A $2 increase already above its credit changed from $0\u2013$2 to exactly $2.",
+      "status": "validated",
+      "tags": [
+        "billing",
+        "pricing",
+        "budget",
+        "analysis"
+      ]
+    },
     "statement-invariant-rls-measurement": {
       "conditions": "Only consider a trusted stable helper whose value is independent of each row. Use real restricted roles and test missing identity, prepared plan reuse, and row-dependent rules. Counts were measured in a controlled PostgreSQL fixture.",
       "evidence": "rsi/evidence/rls-statement-invariant-helper-work.json",

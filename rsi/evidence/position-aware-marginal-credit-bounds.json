@@ -1,0 +1,118 @@
+{
+  "baseline_commit": "828dd77c73328f05a34de182e8d7e2040343fccb",
+  "candidate_base": "25d773b9c69efaa114d7be4adbb2d5c4421847db",
+  "candidate_dirty": false,
+  "elapsed_ms": 144,
+  "passed": true,
+  "protocol_anchor": "4247151cbfbb458650dcc99d198c00c4b17326da",
+  "protocol_digest": "264e0ceb920740f0149d21088879813506df80fde5da7283770a937364a2c2de",
+  "rows": {
+    "after-credit": {
+      "error": null,
+      "gross": [
+        "2",
+        "2"
+      ],
+      "net": [
+        "2",
+        "2"
+      ]
+    },
+    "bad-keys": {
+      "error": "marginal pricing requires a lower and upper other eligible charge bound",
+      "gross": null,
+      "net": null
+    },
+    "covered": {
+      "error": null,
+      "gross": [
+        "2",
+        "2"
+      ],
+      "net": [
+        "0",
+        "0"
+      ]
+    },
+    "ineligible": {
+      "error": null,
+      "gross": [
+        "4",
+        "4"
+      ],
+      "net": [
+        "4",
+        "4"
+      ]
+    },
+    "other-exact": {
+      "error": null,
+      "gross": [
+        "4",
+        "4"
+      ],
+      "net": [
+        "2",
+        "2"
+      ]
+    },
+    "other-funds-used": {
+      "error": null,
+      "gross": [
+        "4",
+        "4"
+      ],
+      "net": [
+        "4",
+        "4"
+      ]
+    },
+    "other-range": {
+      "error": null,
+      "gross": [
+        "4",
+        "4"
+      ],
+      "net": [
+        "2",
+        "4"
+      ]
+    },
+    "reverse": {
+      "error": "marginal pricing requires ordered other eligible charge bounds",
+      "gross": null,
+      "net": null
+    },
+    "rounded": {
+      "error": null,
+      "gross": [
+        "0",
+        "20"
+      ],
+      "net": [
+        "0",
+        "8"
+      ]
+    },
+    "seeded": {
+      "cases": 90,
+      "gross_matches": 90,
+      "net_matches": 90,
+      "targets": "63874e40890b0cbd1d23992eeebf8b57f4cccb319f6a828702460ed715645978",
+      "tightens": 48
+    },
+    "spike": {
+      "error": null,
+      "gross": [
+        "2",
+        "6"
+      ],
+      "net": [
+        "0",
+        "4.666666666666666666666666666667"
+      ]
+    }
+  },
+  "suite": "position-aware-marginal-credit-bounds",
+  "version": 1
+}
