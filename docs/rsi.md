@@ -530,6 +530,8 @@ The Python scan now flags seven confirmed shapes of layered retries in its fixtu
 
 An outer-loop prototype reduced the provider-stop and long-delay scenarios from three transport attempts to one. It honored a valid delay that fit the caller's remaining time and withheld a retry whose requested wait would exceed that time. Moving all nine possible attempts into the SDK kept a recovery but stretched it from 3 to 15.5 virtual seconds. The outer guard still allowed a single SDK call to wait 10 seconds. Eleven controls took 571 ms of local time. The transport and clock were simulated, with no live calls or token charges. [Timing evidence](../rsi/evidence/model-retry-outer-provider-signals.json)
 
+A separate async prototype stopped before the transport when a logical operation exhausted its local attempt budget. A sustained failure reached the mock four times under its cap, down from nine. A six-attempt budget preserved a recovery that occurred on the sixth request and withheld one that needed a seventh. Two concurrent tasks used a shared cap of three, and independent tasks used distinct caps. Ten controls took 3.14 s in the recorded run. This counts requests through one SDK in a single event loop. [Attempt boundary evidence](../rsi/evidence/async-model-transport-attempt-boundary.json)
+
 ## Move response verification before expensive work
 
 In a 30-request local HTTP replay, conditional responses reduced body transfer from 73,530 to 2,451 bytes. Rendering before checking a digest still rendered 30 times. Preparing two language digests at publication reduced that warm workload to one serving render and two publication renders. The cold workload increased from 20 total renders to 60, and the workload with a change before every request increased from 15 to 45 without reducing transfer. Seven matched controls preserved the visible content, access denial, and response variants. The local suite took 279 ms. Counts exclude HTTP headers, transport, and hosting charges. The prerecording runner avoided the standard library’s automatic zero content length on an empty 304 response. [HTTP experiment](../rsi/evidence/conditional-payload-work-transfer.json) · [Conditional GET](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.2)
@@ -797,6 +799,7 @@ python3 benchmarks/rsi_rounded_forecast_precision.py --anchor 02db5e6 --baseline
 python3 benchmarks/rsi_model_retry_clamp.py --anchor 9a0db02 --baseline 9670b30
 python3 benchmarks/rsi_nested_retry_signal.py --anchor b89dc3b --baseline 91a49c8
 python3 benchmarks/rsi_retry_outer_policy.py --anchor 6b151ec --baseline 568ca04
+python3 benchmarks/rsi_model_attempt_boundary.py --anchor 0f7e3e6 --baseline d8ddeea
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.

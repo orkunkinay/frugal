@@ -86,6 +86,8 @@ The Python scan can flag `nested-model-retry` when a directly initialized SDK cl
 
 Check what the application does after the SDK returns its final error. The local replay found that the outer loop could restart a request despite a provider stop or a suggested wait. A prototype checked those signals before restarting and retained successful recovery in the conforming controls. Timeouts that must bound the entire operation also need to cover waits inside the SDK. [Provider signals replay](../rsi/evidence/model-retry-outer-provider-signals.json) · [Retry-After](https://www.rfc-editor.org/rfc/rfc9110.html#section-10.2.3)
 
+A local prototype reserved an attempt before the SDK reached transport. It counted physical attempts from SDK and application retry layers against the same operation limit. Review recovery, task lifetime and other transports before using that pattern. A lower cap can withhold a legitimate late recovery. [Async boundary experiment](../rsi/evidence/async-model-transport-attempt-boundary.json)
+
 ## Supabase dashboard egress
 
 For a static projection review, Frugal can detect empty `.select()` calls on read and common mutation chains when it can follow a direct SDK client in the same file. Module-level `const` bindings from supported named SDK imports or aliases provide the evidence. Dynamic clients, wrappers and complex syntax need separate review. Match columns to consumers and measure response bytes under the same rows and permissions. [Select API](https://supabase.com/docs/reference/javascript/select) · [Mutation response API](https://supabase.com/docs/reference/javascript/using-modifiers-select)
