@@ -638,6 +638,24 @@
       "status": "accepted",
       "suite": "meter-coupling"
     },
+    "overlapping-meter-window-bounds": {
+      "estimate": {
+        "confidence": ".87",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".94",
+        "impact_usd": 67,
+        "implementation_usd": 10,
+        "information_usd": 23,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 30,
+        "tokens": 3950
+      },
+      "hypothesis": "Consistent overlapping observations for the same nonnegative additive meter sometimes determine exact usage, or tight bounds, without a new provider export. Recover only what the windows imply and independently test contradictions, scope, completeness and no-double-counting.",
+      "status": "queued",
+      "suite": null
+    },
     "paced-workload-retry-hint": {
       "baseline_commit": "5ff41fbbcf0eaf2b4efddb2fda3d2910614e46bd",
       "estimate": {
@@ -1230,6 +1248,7 @@
       "suite": "timed-cache-residency-accounting"
     },
     "trace-specific-lesson-eligibility": {
+      "baseline_commit": "2a85ee487d955024f3ab9868960dedd336f54762",
       "estimate": {
         "confidence": ".86",
         "effort_usd": 1,
@@ -1243,9 +1262,13 @@
         "seconds": 27,
         "tokens": 3410
       },
+      "evidence": "rsi/evidence/trace-specific-lesson-eligibility.json",
+      "evidence_sha256": "37780d4ab3f02c062256917e52cf63054c7b39c1ba80c167e8bfbf883858998e",
+      "experiment_elapsed_ms": "6",
       "hypothesis": "Require narrow topic evidence for lessons that assume a particular trigger or provider path during scoped route retrieval. A generic Vercel hosting tag should not select Beta Schedules or Cron advice for a route without a matching trace signal.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "fcd72bb099d8aaee99594308f46f495c211c45b7",
+      "status": "accepted",
+      "suite": "trace-specific-lesson-eligibility"
     },
     "traffic-mix-standardization": {
       "baseline_commit": "5a09fd033ac1f5c8b276060c0e034537a3ba74eb",

@@ -593,6 +593,18 @@
         "workload"
       ]
     },
+    "scoped-topic-prerequisites": {
+      "conditions": "A scoped trace cannot prove a trigger is absent. Apply prerequisite tags only to lessons that need scoped evidence, and use an explicit narrow topic when separate evidence supports it.",
+      "evidence": "rsi/evidence/trace-specific-lesson-eligibility.json",
+      "lesson": "The unscheduled Vercel fixture stopped receiving Beta Schedules advice after requiring the narrow matching topic. Legacy, Beta and plain routes selected separate relevant lessons, and the general catalogue and manual search stayed unchanged.",
+      "status": "validated",
+      "tags": [
+        "knowledge",
+        "routing",
+        "scheduling",
+        "analysis"
+      ]
+    },
     "session-feasible-queue": {
       "conditions": "The search change applies when at most twelve eligible trials can individually fit the current budgets. Larger feasible queues still use the existing fallback, and high-risk and paid trials remain subject to authorization. All scores are synthetic planning inputs.",
       "evidence": "rsi/evidence/ignore-infeasible-scheduling-options.json",
