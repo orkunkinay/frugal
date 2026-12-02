@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "profile": "cloudflare-r2",
+  "meter": "standard_class_a",
+  "unit": "count",
+  "current": {"low": 1000000, "high": 1000000},
+  "quantity": 1
+}

@@ -36,6 +36,12 @@ Set `billing_increment` on a priced meter when its monthly excess is rounded up.
 
 Each profile records `currency`, `fixed`, `retrieved`, `sources`, and optional `valid_days`. `credit` offsets only charges on meters flagged `credit_eligible`. Supabase compute credit and Vercel multi-seat or flat-rate agreements may need custom profiles. Regional variants must reflect where each meter is billed. For mixed-region shared credits, define distinct regional meter names in one profile instead of cloning the account. Where usage or pricing is absent, Frugal emits the priced subtotal and unknown charge names. A modeled total covers the declared meters and is still partial if the declared inventory is partial. It can differ from invoice totals due to tax, rounding, discounts, region, billing boundaries, and omitted products.
 
+### Price the next operation
+
+`python3 scripts/frugal.py marginal-price examples/marginal-price.json --as-of 2026-12-02` bounds the modeled change in a bill when an operation adds one quantity to one meter. Provide a reviewed `profile`, `meter`, `unit`, `quantity`, and `current` usage with `low` and `high` for the whole account in the billing cycle. Equal bounds mean exact current usage. A null `high` means no known maximum. Include current usage from other applications that share the allowance. An override file can provide negotiated rates through `--pricing`.
+
+The report separates gross meter charges from conservative net bounds after eligible credits. It checks interior tier crossings, where costs may exceed a calculation based only on the endpoints. Nonterminating decimal bounds round outwards. Stale or incomplete rates leave the price unknown. A rounded meter currently needs exact usage. The R2 example prices one request at the allowance boundary, where it triggers a $4.50 billing block. One more request inside that same block adds zero under the dated tariff. Price combined usage separately when operations share tiers or credits. [Marginal pricing evidence](../rsi/evidence/continuous-marginal-meter-bounds.json) · [R2 tariff](https://developers.cloudflare.com/r2/pricing/)
+
 ## Billing-cycle forecast
 
 Use [the series example](../examples/series.json). Version 1 has `scope`, reviewed `source`, start and exclusive end dates, and increasing `points` with exclusive `through` dates and cumulative `usage` maps. Include only fully reported counters. Isolate one billing cycle and one consistent scope. The cut-off is the latest complete snapshot. A meter absent at that point remains unknown.
