@@ -231,6 +231,7 @@
       "suite": "byte-capacity-cache-replay"
     },
     "cache-absolute-age-cap": {
+      "baseline_commit": "9dedaa4ae510aeffdc0efafe61a57918c15dcb4d",
       "estimate": {
         "confidence": ".9",
         "effort_usd": 1,
@@ -244,9 +245,13 @@
         "seconds": 27,
         "tokens": 3500
       },
+      "evidence": "rsi/evidence/cache-absolute-age-cap.json",
+      "evidence_sha256": "f847efbfb9f6c74925cba6baac0a9d3709554d50cc732641b2fb9921b7937e04",
+      "experiment_elapsed_ms": "11",
       "hypothesis": "Combine idle expiry with an absolute maximum write age. Preserve freshness boundaries, compare origin work, and test that an expired old object is removed even when access renewed its idle deadline.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "735269403f19fc62b7246bb16f0f20b01b4f1cde",
+      "status": "accepted",
+      "suite": "cache-absolute-age-cap"
     },
     "cache-capacity-replay": {
       "baseline_commit": "72e15c3579dfb17a0ef6c5b0208d04fa8c157e9d",
@@ -952,6 +957,24 @@
       "protocol_anchor": "a2aec3e6a82da6b7fda2ba9e81ed24b126f1dab8",
       "status": "accepted",
       "suite": "batch-budget-state"
+    },
+    "reuse-full-footprint-cache-capacities": {
+      "estimate": {
+        "confidence": ".89",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".84",
+        "impact_usd": 38,
+        "implementation_usd": 7,
+        "information_usd": 10,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 24,
+        "tokens": 3150
+      },
+      "hypothesis": "Reuse a cache replay for capacities that can hold every admissible object without eviction. Preserve all totals, TTL and age diagnostics, byte admission distinctions and the default effort on a single capacity.",
+      "status": "queued",
+      "suite": null
     },
     "reuse-paired-evaluation-points": {
       "baseline_commit": "d3bf69a6db82063a1765799779946706e3550d5d",

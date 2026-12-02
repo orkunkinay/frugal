@@ -1,0 +1,127 @@
+{
+  "baseline_commit": "9dedaa4ae510aeffdc0efafe61a57918c15dcb4d",
+  "candidate_base": "386697582bc013597cac2f15cc3ab397135a21d3",
+  "candidate_dirty": false,
+  "elapsed_ms": 11,
+  "passed": true,
+  "protocol_anchor": "735269403f19fc62b7246bb16f0f20b01b4f1cde",
+  "protocol_digest": "d06be74aaaf5776e05afe95c67ae3b680ce3dd1bbd6a7de30be1a9f7c821e026",
+  "rows": {
+    "absolute-boundary": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "1718547855bcd4b4ce2ebc1c547dd339c3dbd47b75f771b0ed5d0b194689d62e",
+      "target": [
+        1,
+        2,
+        9,
+        1
+      ]
+    },
+    "both-elapsed": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "a8b13d18285e1c23c5e4e407cc13f00bfc2a416d44fda38922a8c4b1b2e30a3e",
+      "target": [
+        2,
+        2,
+        null,
+        0
+      ]
+    },
+    "coincidence": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "e296ee32310097dae8116b679034718aefd6ed7d6d15664ddf28a0ae9ba89881",
+      "target": [
+        2,
+        2,
+        null,
+        1
+      ]
+    },
+    "hot": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "3d2ca8e9817327497075d9387e3cc0a272285bb3b18b0c71930a97a96a6e88d5",
+      "target": [
+        1,
+        2,
+        9,
+        1
+      ]
+    },
+    "idle-first": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "e296ee32310097dae8116b679034718aefd6ed7d6d15664ddf28a0ae9ba89881",
+      "target": [
+        2,
+        2,
+        null,
+        0
+      ]
+    },
+    "invalid-age": {
+      "correct": false,
+      "error": "maximum write age must be a positive whole number of seconds within range",
+      "fixtures": 1,
+      "raw": "3d2ca8e9817327497075d9387e3cc0a272285bb3b18b0c71930a97a96a6e88d5",
+      "target": null
+    },
+    "order-matters": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "a39085e9552ffabc631ef80bcc688270fda9d9d2f11bbd39b795bccdb5ab60f8",
+      "target": [
+        4,
+        3,
+        7,
+        1
+      ]
+    },
+    "ordinary": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "3d2ca8e9817327497075d9387e3cc0a272285bb3b18b0c71930a97a96a6e88d5",
+      "target": null
+    },
+    "reset-by-invalidation": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "e3810fded65944f30945b1dce4b87df4c9b76c709c805a6f5181ab77779ba8a5",
+      "target": null
+    },
+    "seeded": {
+      "correct": true,
+      "error": null,
+      "fixtures": 80,
+      "raw": "5672208e53638c2a3e2a9c7e90809db47f94b48b3554c354a1d6e667f5bc8914",
+      "target": null
+    },
+    "weighted": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "42553f7eb7b08acc99a94840f6c7823a2d55f3b1cc92fc6aaed6ada4445805f6",
+      "target": null
+    },
+    "wrong-basis": {
+      "correct": false,
+      "error": "maximum write age requires access-based expiry",
+      "fixtures": 1,
+      "raw": "fbf8020ae2a5d97bdc68e33558f05a0a8b7f7ada94e4c958075c41a50a6e352f",
+      "target": null
+    }
+  },
+  "suite": "cache-absolute-age-cap",
+  "version": 1
+}

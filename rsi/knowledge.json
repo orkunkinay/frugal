@@ -97,9 +97,9 @@
       ]
     },
     "cache-idle-age-separation": {
-      "conditions": "Separate idle deadlines from the age since writing. Hold arrivals, invalidations and capacity fixed. Verify content correctness for the actual application.",
-      "evidence": "rsi/evidence/cache-idle-expiry-replay.json",
-      "lesson": "Idle expiry cut three origin reads to one on the hot trace and served a hit 12 seconds after its write. A deliberate invalidation reset its age.",
+      "conditions": "Separate idle deadlines from the age since writing. Hold arrivals, invalidations and capacity fixed. Verify content correctness for the actual application. Enforce any absolute age separately from idle deadline.",
+      "evidence": "rsi/evidence/cache-absolute-age-cap.json",
+      "lesson": "Idle expiry cut three origin reads to one on the hot trace and served a hit 12 seconds after its write. A deliberate invalidation reset its age. A 10-second age cap brought the oldest modeled hit to nine seconds at a cost of one more origin read. In an eviction case it instead saved a read by freeing room for an active object.",
       "status": "validated",
       "tags": [
         "caching",
