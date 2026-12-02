@@ -33,6 +33,7 @@ FIXTURES = {
     "unused-arrow": "setInterval(() => { const later = () => fetch('/never'); }, 1000);",
     "named-callback": "function tick() { fetch('/repeated'); }\nsetInterval(tick, 1000);",
     "default-parameter": "setInterval((value = fetch('/repeated')) => value, 1000);",
+    "forwarded-parameter": "setInterval((value = fetch('/never')) => value, 1000, 3);",
     "long-callback": "setInterval(() => {" + " " * 1100 + " fetch('/repeated'); }, 1000);",
     "limit": "setInterval(() => 3, 1000);\n" * 257,
 }

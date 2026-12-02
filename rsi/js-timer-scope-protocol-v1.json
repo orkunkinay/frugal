@@ -4,12 +4,14 @@
     "javascript-timer-callback-scope": {
       "scenarios": ["inline", "async-block", "function", "destructured", "nested-control", "global-property",
                     "no-semicolon-followup", "setup-argument", "callback-factory", "invoked-function", "two-timers",
-                    "masked-source", "unused-arrow", "named-callback", "default-parameter", "long-callback", "limit"],
+                    "masked-source", "unused-arrow", "named-callback", "default-parameter", "forwarded-parameter",
+                    "long-callback", "limit"],
       "expected_lines": {"inline": [1], "async-block": [1], "function": [1], "destructured": [1],
                          "nested-control": [1], "global-property": [1], "no-semicolon-followup": [], "setup-argument": [],
                          "callback-factory": [], "invoked-function": [], "two-timers": [2], "masked-source": [],
-                         "unused-arrow": [], "named-callback": [], "default-parameter": [], "long-callback": [], "limit": []},
-      "limitations": ["named-callback", "default-parameter", "long-callback"],
+                         "unused-arrow": [], "named-callback": [], "default-parameter": [1], "forwarded-parameter": [],
+                         "long-callback": [], "limit": []},
+      "limitations": ["named-callback", "long-callback"],
       "minimum_fixed_followups": 4,
       "quality": "Count synthetic network operations under two and five scheduled invocations without executing external code. Separate one-time setup and adjacent work from supported inline callbacks. Preserve the existing reference report and non-timer signals. Bound the count of scanned markers and record explicitly omitted shapes. Require at least four controls to lose false positives."
     }
