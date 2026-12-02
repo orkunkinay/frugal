@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "suites": {
+    "surrounding-window-meter-evidence": {
+      "scenarios": ["enclosing-exact", "enclosing-upper", "mixed-bounds", "crossing-exact", "outside-only",
+                    "outside-conflict", "isolated-future-conflict", "outside-another-scope", "inside-only",
+                    "one-sided-zero", "bad-envelope", "legacy-exact", "legacy-sum", "seeded"],
+      "targets": {
+        "enclosing-exact": ["matched", "50", "50"], "enclosing-upper": ["bounded", "0", "80"],
+        "mixed-bounds": ["bounded", "30", "70"], "crossing-exact": ["matched", "50", "50"],
+        "outside-only": ["unavailable", null, null], "outside-conflict": ["conflict", null, null],
+        "isolated-future-conflict": ["conflict", null, null], "outside-another-scope": ["matched", "50", "50"],
+        "inside-only": ["matched", "50", "50"], "one-sided-zero": ["matched", "10", "10"]
+      },
+      "errors": {"bad-envelope": "meter context window must contain the requested window"},
+      "context": {"start": "2026-10-01T00:00:00Z", "end": "2026-10-01T04:00:00Z"},
+      "excluded": {"slice-03": "window", "slice-04": "scope", "slice-05": "unfinalized"},
+      "unchanged": ["legacy-exact", "legacy-sum"],
+      "seeded_trials": 80,
+      "quality": "Use enclosing totals, crossing intervals and exterior fragments only within an explicit context window. Preserve exact and sum reports. Solve for the target endpoints without clipping or prorating source usage, reject global contradictions and incompatible sources, and keep outside-only evidence unavailable for the target. Check independently by enumerating feasible nonnegative traffic increments."
+    }
+  }
+}
