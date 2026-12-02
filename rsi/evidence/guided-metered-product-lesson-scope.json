@@ -1,0 +1,158 @@
+{
+  "baseline_commit": "1929cab67b47577079a17effaa60246ef5f1b02a",
+  "candidate_base": "9bdaa8d4c26ecbaf03326d342c8fe146d0cab78f",
+  "candidate_dirty": false,
+  "elapsed_ms": 6,
+  "passed": true,
+  "protocol_anchor": "de5f5a905467b35b48a7b3907edf2e7889ee7453",
+  "protocol_digest": "d2d15911da16195291de1fd7edb38c22513de26291895cf791fcdae4dde854bd",
+  "rows": {
+    "batch": {
+      "bytes": 1852,
+      "ids": [
+        "a-r2",
+        "b-observability",
+        "c-generic-worker"
+      ],
+      "topics": [
+        "cloudflare",
+        "observability",
+        "r2",
+        "storage"
+      ],
+      "trace": {
+        "assets": "a-r2",
+        "logs": "b-observability",
+        "worker": "c-generic-worker"
+      }
+    },
+    "direct-manual": {
+      "bytes": 1001,
+      "ids": [
+        "a-r2"
+      ],
+      "topics": [
+        "cloudflare"
+      ],
+      "trace": null
+    },
+    "invalid-prerequisite": {
+      "error": "guided lesson prerequisites require 1\u20138 topic tags"
+    },
+    "legacy-trace": {
+      "bytes": 314,
+      "ids": [
+        "v-cron"
+      ],
+      "topics": [
+        "legacy-cron",
+        "scheduling",
+        "vercel"
+      ],
+      "trace": null
+    },
+    "manual-drain": {
+      "bytes": 1028,
+      "ids": [
+        "a-supabase-drain"
+      ],
+      "topics": [
+        "database",
+        "supabase",
+        "supabase-log-drain"
+      ],
+      "trace": null
+    },
+    "manual-override": {
+      "bytes": 616,
+      "ids": [
+        "b-observability"
+      ],
+      "topics": [
+        "cloudflare",
+        "observability"
+      ],
+      "trace": null
+    },
+    "obs-brief": {
+      "bytes": 616,
+      "ids": [
+        "b-observability"
+      ],
+      "topics": [
+        "cloudflare",
+        "observability"
+      ],
+      "trace": null
+    },
+    "plain-worker": {
+      "bytes": 208,
+      "ids": [
+        "c-generic-worker"
+      ],
+      "topics": [
+        "cloudflare"
+      ],
+      "trace": null
+    },
+    "queue-signal": {
+      "bytes": 475,
+      "ids": [
+        "d-queue"
+      ],
+      "topics": [
+        "cloudflare",
+        "queues"
+      ],
+      "trace": null
+    },
+    "r2-config": {
+      "bytes": 1026,
+      "ids": [
+        "a-r2"
+      ],
+      "topics": [
+        "cloudflare",
+        "r2",
+        "storage"
+      ],
+      "trace": null
+    },
+    "rejected-r2": {
+      "bytes": 299,
+      "ids": [
+        "r2-rejected"
+      ],
+      "topics": [
+        "cloudflare",
+        "r2",
+        "storage"
+      ],
+      "trace": null
+    },
+    "supabase": {
+      "bytes": 234,
+      "ids": [
+        "z-database"
+      ],
+      "topics": [
+        "database",
+        "supabase"
+      ],
+      "trace": null
+    },
+    "unknown-product": {
+      "bytes": 208,
+      "ids": [
+        "c-generic-worker"
+      ],
+      "topics": [
+        "cloudflare"
+      ],
+      "trace": null
+    }
+  },
+  "suite": "guided-metered-product-lesson-scope",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

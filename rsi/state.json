@@ -507,6 +507,7 @@
       "suite": "direct-responses-cache-meter-import"
     },
     "guided-metered-product-lesson-scope": {
+      "baseline_commit": "1929cab67b47577079a17effaa60246ef5f1b02a",
       "estimate": {
         "confidence": ".96",
         "effort_usd": 4,
@@ -520,8 +521,12 @@
         "seconds": 60,
         "tokens": 8000
       },
+      "evidence": "rsi/evidence/guided-metered-product-lesson-scope.json",
+      "evidence_sha256": "9cf61576e488fbb8778740a29b3d4fd138f9c87d03aab0288d320d5d5fdf55ce",
+      "experiment_elapsed_ms": "6",
       "hypothesis": "More provider coverage can make a generic cloud signal return irrelevant advice. Add product evidence prerequisites and rank observed product topics first, then test short scan outputs, explicit user choices, and old retrieval behavior.",
-      "status": "queued",
+      "protocol_anchor": "de5f5a905467b35b48a7b3907edf2e7889ee7453",
+      "status": "accepted",
       "suite": "guided-metered-product-lesson-scope"
     },
     "incomplete-candidate-evidence": {

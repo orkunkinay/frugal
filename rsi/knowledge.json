@@ -625,6 +625,18 @@
         "budget"
       ]
     },
+    "scope-guidance-to-product-evidence": {
+      "conditions": "Provider names in a static report only establish local evidence. Explicit requested topics remain available. Measure returned bytes as a proxy for context, and account for the number of relevant routes or lessons selected.",
+      "evidence": "rsi/evidence/guided-metered-product-lesson-scope.json",
+      "lesson": "A generic Cloudflare fixture received an applicable short lesson instead of R2 guidance, shrinking returned JSON from 1,001 to 208 bytes. A Supabase fixture went from 1,002 to 234. Product-specific and manually requested guidance remained available.",
+      "status": "validated",
+      "tags": [
+        "rsi",
+        "discovery",
+        "overhead",
+        "evidence"
+      ]
+    },
     "select-optional-details-after-outcome": {
       "conditions": "Only defer optional application payload materialization. Preserve required request summaries, audit events, and detailed timelines for verified critical outcomes. The controlled fixture made no provider calls and does not measure provider-added bytes, ingestion charges or timing overhead.",
       "evidence": "rsi/evidence/outcome-aware-optional-telemetry.json",
