@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "ambleout-classified-replay-coverage": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                           "benchmarks/fixtures/ambleout/replay.json"),
     "r2-conditional-publish-attempt-cost": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                            "benchmarks/fixtures/concurrent_revision.py"),
     "r2-list-index-demand-warmup": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -238,6 +240,8 @@ SUITES = {
     "incomplete-candidate-evidence": ("rsi/evidence-completeness-protocol-v1.json",
                                       "benchmarks/rsi_evidence_completeness.py"),
     "paired-net-value-scenarios": ("rsi/paired-net-value-protocol-v1.json", "benchmarks/rsi_paired_net_value.py"),
+    "ambleout-classified-replay-coverage": ("rsi/ambleout-response-coverage-protocol-v1.json",
+                                           "benchmarks/rsi_ambleout_response_coverage.py"),
     "r2-conditional-publish-attempt-cost": ("rsi/r2-publish-contention-protocol-v1.json",
                                            "benchmarks/rsi_r2_publish_contention.py"),
     "r2-list-index-demand-warmup": ("rsi/r2-index-warmup-protocol-v1.json",
@@ -1256,6 +1260,14 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                          and (key in contract["invalid"] or (row["equals"] is True
                               and [row["values"], row["diag"]] == contract["expected"][key]))
                          for key, row in rows.items())
+        elif suite == "ambleout-classified-replay-coverage":
+            passed = all(rows[name] == expected and reference[name] == contract["baseline"][name]
+                         for name, expected in contract["synthetic"].items())
+            for name in contract["archived"]:
+                row, old = rows[name], reference[name]
+                passed &= (row["legacy"] == old["legacy"] and row["origin"] == old["origin"]
+                           and row["absolute"] is old["absolute"] is True and row["skipped"] == ["0", "0"]
+                           and row["pipeline"] == {"baseline_skipped": "0", "candidate_skipped": "0"})
         elif suite == "r2-conditional-publish-attempt-cost":
             passed = True
             for name, pair in rows.items():

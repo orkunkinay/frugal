@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from engine.cost import prices
-from engine.data import as_json, load
+from engine.data import as_json, load, number
 from engine.discovery import scan
 from engine.imports import vercel_snapshot
 from engine.measurement import measurement
@@ -109,21 +109,31 @@ def guard_bench():
 
 
 def replay_snapshot(workload, row):
+    try:
+        requests, invocations, hits = (number(row[key]) for key in ("requests", "invocations", "cdnHits"))
+    except (TypeError, ValueError):
+        raise ValueError("replay counts must be whole nonnegative numbers") from None
+    if any(value != value.to_integral_value() for value in (requests, invocations, hits)):
+        raise ValueError("replay counts must be whole nonnegative numbers")
+    skipped = int(requests) - int(invocations) - int(hits)
+    if skipped < 0:
+        raise ValueError("classified replay responses exceed requests")
+    cache_share = (hits / requests).quantize(Decimal("1e-12")) if requests else None
     return measurement({
         "version": 1, "scope": "local-serving-replay", "workload": workload,
         "source": "Ambleout archived local HTTP replay with simulated CDN",
         "usage": {"origin": {"value": row["fotBytes"], "unit": "bytes"},
-                  "invocations": {"value": row["invocations"], "unit": "count"},
-                  "requests": {"value": row["requests"], "unit": "count"},
-                  "cache": {"value": (Decimal(row["cdnHits"]) / row["requests"]).quantize(Decimal("1e-12")),
-                            "unit": "ratio"}},
+                  "invocations": {"value": invocations, "unit": "count"},
+                  "requests": {"value": requests, "unit": "count"},
+                  "responses_skipped": {"value": skipped, "unit": "count"},
+                  "cache": {"value": cache_share, "unit": "ratio"}},
     })
 
 
 def ambleout(profiles):
     artifact = load(FIXTURES / "ambleout" / "replay.json")
     policy = load(FIXTURES / "ambleout" / "frugal.json")
-    comparison = dict(version=1, scope=policy["scope"], match={"requests": "count"}, constraints=[
+    comparison = dict(version=1, scope=policy["scope"], match={"requests": "count", "responses_skipped": "count"}, constraints=[
         dict(id="origin-growth", metric="origin", unit="bytes", op="max_increase", limit=0),
     ])
     results = {}
@@ -139,6 +149,8 @@ def ambleout(profiles):
             "before_policy": failure["pass_"],
             "after_policy": pass_result["pass_"],
             "equal_request_count": before["usage"]["requests"] == after["usage"]["requests"],
+            "response_accounting": {"baseline_skipped": before["usage"]["responses_skipped"]["value"],
+                                    "candidate_skipped": after["usage"]["responses_skipped"]["value"]},
             "origin_regression": check(comparison, after, before, as_of=AS_OF)["checks"][0],
         }
     model = simulate(load(FIXTURES / "ambleout" / "workload.json"), profiles, AS_OF)
