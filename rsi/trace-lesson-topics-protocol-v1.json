@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "suites": {
+    "trace-specific-lesson-eligibility": {
+      "scenarios": ["actual-legacy", "actual-beta", "actual-plain", "actual-batch", "explicit-provider",
+                    "explicit-exact", "malformed-signal", "reject-beta", "reject-plain", "confirmed-supabase",
+                    "ordinary-postgres", "any-prerequisite", "unknown", "broad", "broad-batch",
+                    "manual", "invalid-annotation"],
+      "errors": {"invalid-annotation": "trace lesson prerequisites require 1–8 topic tags"},
+      "unchanged": ["actual-legacy", "actual-beta", "explicit-exact", "reject-beta", "confirmed-supabase",
+                    "any-prerequisite", "unknown", "broad", "broad-batch", "manual"],
+      "targets": {
+        "actual-legacy": ["legacy-trigger"], "actual-beta": ["beta-trigger"], "actual-plain": ["database-scan"],
+        "actual-batch": ["beta-trigger", "database-scan", "legacy-trigger"],
+        "explicit-provider": ["legacy-trigger", "host-configuration"], "explicit-exact": ["beta-trigger"],
+        "malformed-signal": ["host-configuration"], "reject-beta": ["beta-rejected"], "reject-plain": [],
+        "confirmed-supabase": ["database-projection"], "ordinary-postgres": ["database-scan"],
+        "any-prerequisite": ["stale-cache"], "unknown": [],
+        "broad": ["beta-rejected", "beta-trigger", "host-configuration"],
+        "broad-batch": ["beta-trigger", "legacy-trigger", "beta-rejected"], "manual": ["beta-rejected", "beta-trigger"]
+      },
+      "assignments": {
+        "actual-batch": {
+          "app/api/route-0/route.ts": "legacy-trigger",
+          "app/api/route-1/route.ts": "database-scan",
+          "api/private.ts": "beta-trigger"
+        }
+      },
+      "quality": "In individually guided retrieval, include lessons with narrow prerequisites only if a matching typed route topic or explicit tag is available. A hosted route without a schedule cannot inherit a neighboring trace's subtype. Preserve broad and manual discovery, exact explicit intent, validated trigger ranking and outcome filters. Reject malformed prerequisite metadata and never surface raw source evidence."
+    }
+  }
+}
