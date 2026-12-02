@@ -1,5 +1,23 @@
 {
   "hypotheses": {
+    "ambleout-classified-replay-coverage": {
+      "estimate": {
+        "confidence": ".94",
+        "effort_usd": 2,
+        "experiment_usd": 0,
+        "generalisability": ".9",
+        "impact_usd": 77,
+        "implementation_usd": 9,
+        "information_usd": 26,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 48,
+        "tokens": 6500
+      },
+      "hypothesis": "The archived Ambleout replay's CDN model skips some HTTP failures, so equal request totals alone can permit false origin savings. Reconcile classified counts and fail an explicit replay quality cap without pretending to prove full response correctness.",
+      "status": "queued",
+      "suite": null
+    },
     "ambleout-matched-replays": {
       "baseline_commit": "75ee0cb122dbd860794ed0d3a41994d2a42f162e",
       "estimate": {

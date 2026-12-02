@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "suites": {
+    "ambleout-classified-replay-coverage": {
+      "scenarios": ["human visitors (40 sessions)", "crawler that obeys robots.txt", "crawler that ignores robots.txt",
+                    "crawler that ignores robots.txt, repeat visit", "hidden-errors", "equal-hidden-errors",
+                    "impossible-total", "fractional-count", "empty-demand"],
+      "archived": ["human visitors (40 sessions)", "crawler that obeys robots.txt", "crawler that ignores robots.txt",
+                   "crawler that ignores robots.txt, repeat visit"],
+      "baseline": {
+        "hidden-errors": {"error": null, "skipped": [null, null], "origin": "pass", "absolute": true},
+        "equal-hidden-errors": {"error": null, "skipped": [null, null], "origin": "pass", "absolute": true},
+        "impossible-total": {"error": null, "skipped": [null, null], "origin": "pass", "absolute": true},
+        "fractional-count": {"error": null, "skipped": [null, null], "origin": "pass", "absolute": true},
+        "empty-demand": {"error": "legacy-division"}
+      },
+      "synthetic": {
+        "hidden-errors": {"error": null, "skipped": ["0", "61"], "origin": "unmatched-workload", "absolute": false},
+        "equal-hidden-errors": {"error": null, "skipped": ["1", "1"], "origin": "pass", "absolute": false},
+        "impossible-total": {"error": "classified replay responses exceed requests"},
+        "fractional-count": {"error": "replay counts must be whole nonnegative numbers"},
+        "empty-demand": {"error": null, "skipped": ["0", "0"], "origin": "unmatched-workload", "absolute": true}
+      },
+      "quality": "Derive the unclassified response count from archived application requests, modeled origin invocations and simulated cache hits. Preserve the four recorded outcomes, and prevent an artificial drop in classified responses from presenting as comparable origin savings. Keep this proxy separate from HTTP status equality and response correctness."
+    }
+  }
+}
