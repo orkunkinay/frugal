@@ -108,9 +108,9 @@
       ]
     },
     "cache-capacity-trace-order": {
-      "conditions": "Bounded cold-start LRU replay assumes caller-reviewed cache eligibility and ordered requests. No TTL, invalidations, cache sharing or provider-specific accounting was tested. Privacy requires mapping actual keys to opaque IDs locally. Use a timed replay when gaps can exceed the freshness window.",
-      "evidence": "rsi/evidence/timed-cache-replay.json",
-      "lesson": "Cold traffic required 1,000 origin reads at every tested size versus 40 under the recycled warm estimate. Two traces with the same key frequencies and capacities differed from 40 to 1,000 origin reads just because request order changed. A two-slot timed cache needed six reads instead of two when requests were separated by expiry. Timely removal also preserved a fresh entry in another fixture.",
+      "conditions": "Bounded cold-start LRU replay assumes caller-reviewed cache eligibility and ordered requests. No TTL, invalidations, cache sharing or provider-specific accounting was tested. Privacy requires mapping actual keys to opaque IDs locally. Use a timed replay when gaps can exceed the freshness window. Capacity in bytes needs the stored footprint separately from origin transfer. Bypass for large objects can make hit rates nonmonotone.",
+      "evidence": "rsi/evidence/byte-capacity-cache-replay.json",
+      "lesson": "Cold traffic required 1,000 origin reads at every tested size versus 40 under the recycled warm estimate. Two traces with the same key frequencies and capacities differed from 40 to 1,000 origin reads just because request order changed. A two-slot timed cache needed six reads instead of two when requests were separated by expiry. Timely removal also preserved a fresh entry in another fixture. On one trace, permitting an oversized object at the larger byte capacity raised origin reads from four to eight.",
       "status": "validated",
       "tags": [
         "caching",

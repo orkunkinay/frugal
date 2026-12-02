@@ -254,6 +254,7 @@
       "suite": "bounded-sqlite-hints"
     },
     "byte-capacity-cache-replay": {
+      "baseline_commit": "0095a24a09e1972591b57ced3caa801aafde7eee",
       "estimate": {
         "confidence": ".86",
         "effort_usd": 1,
@@ -267,9 +268,13 @@
         "seconds": 27,
         "tokens": 3750
       },
+      "evidence": "rsi/evidence/byte-capacity-cache-replay.json",
+      "evidence_sha256": "9eaf6c1e955ef5cd496b8e3b148af81184cbc939141b5286dafccd47c948d4af",
+      "experiment_elapsed_ms": "154",
       "hypothesis": "Replay an LRU cache limited by stored bytes rather than object count. Hold the request trace fixed, model storage footprint separately from origin transfer, and test range limits, oversize bypass, expiry and unequal object sizes.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "c35e0b403f91ce3f1c1fc7d31c512613553c898d",
+      "status": "accepted",
+      "suite": "byte-capacity-cache-replay"
     },
     "cache-capacity-replay": {
       "baseline_commit": "72e15c3579dfb17a0ef6c5b0208d04fa8c157e9d",
@@ -1407,6 +1412,24 @@
       "protocol_anchor": "f92cb60daa86ca1338b4b0dac3f586a181bd6b4b",
       "status": "accepted",
       "suite": "vercel-group-attribution"
+    },
+    "weighted-cache-object-admission": {
+      "estimate": {
+        "confidence": ".86",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".91",
+        "impact_usd": 62,
+        "implementation_usd": 7,
+        "information_usd": 14,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 26,
+        "tokens": 3450
+      },
+      "hypothesis": "Separate the cache budget from a maximum admitted object footprint. Verify when bypassing large objects saves origin work, when it increases it, and when origin reads and transfer tell different stories.",
+      "status": "queued",
+      "suite": null
     }
   },
   "protocol_anchor": "6f9b9a5f0063cd519d3cbb89ae9b0370d0e06e36",

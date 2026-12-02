@@ -1,0 +1,111 @@
+{
+  "baseline_commit": "0095a24a09e1972591b57ced3caa801aafde7eee",
+  "candidate_base": "fecaf73c40977bc84548453127e2083614115208",
+  "candidate_dirty": false,
+  "elapsed_ms": 154,
+  "passed": true,
+  "protocol_anchor": "c35e0b403f91ce3f1c1fc7d31c512613553c898d",
+  "protocol_digest": "5261eb3f9b74993549ca1bfb968fcaf7870c1e310154167e9cd5e13615654060",
+  "rows": {
+    "bad-capacity": {
+      "correct": false,
+      "digest": null,
+      "error": "select 1\u201316 strictly increasing byte capacities within range",
+      "origins": null
+    },
+    "bad-unit": {
+      "correct": false,
+      "digest": null,
+      "error": "cache capacities must use objects or bytes",
+      "origins": null
+    },
+    "bounded": {
+      "correct": true,
+      "digest": "79b8024d09edcf86909e9d78ac7700a4f1cd4c080b7d6433b8dd4d29d0d6fb3a",
+      "error": null,
+      "origins": [
+        20000,
+        20000,
+        20000
+      ]
+    },
+    "bypass-reversal": {
+      "correct": true,
+      "digest": "2509dfd88cffdbfb2c01226144b1dc022e1a50323c355d28ccd21d4dd7982362",
+      "error": null,
+      "origins": [
+        4,
+        8
+      ]
+    },
+    "cleanup-events": {
+      "correct": true,
+      "digest": "f88fe0bf33809fbfb6d4cb6be98248ae67ae2aa35b3d978da2ce03a582a9e0f4",
+      "error": null,
+      "origins": [
+        8,
+        7
+      ]
+    },
+    "expiry-frees": {
+      "correct": true,
+      "digest": "0eaf3ccbdf93cc683a44f7b26f7545d04b44a2471f2f1e2d0c76b7890d35b470",
+      "error": null,
+      "origins": [
+        3
+      ]
+    },
+    "footprint-change": {
+      "correct": true,
+      "digest": "025165f81c7a152fd0b64b2f405ba70273c7fd8fd46558b0a0eda3cf19711bcf",
+      "error": null,
+      "origins": [
+        2
+      ]
+    },
+    "missing-weight": {
+      "correct": false,
+      "digest": null,
+      "error": "byte-capacity requests need a known stored footprint",
+      "origins": null
+    },
+    "ordinary": {
+      "correct": true,
+      "digest": "f5af0af5a9dc8023a6454c1262ae1355453e25e7ad8fba7d35df37b999731d3f",
+      "error": null,
+      "origins": [
+        3,
+        2,
+        2
+      ]
+    },
+    "unknown-origin": {
+      "correct": true,
+      "digest": "be90be4772422cbff3de73e616668d806f3f41118c926351f38f4c882c9e096b",
+      "error": null,
+      "origins": [
+        4,
+        2,
+        2
+      ]
+    },
+    "unknown-weight": {
+      "correct": false,
+      "digest": null,
+      "error": "stored footprint must be a positive integer within range",
+      "origins": null
+    },
+    "weighted": {
+      "correct": true,
+      "digest": "7c703e41682b8ff43a5015c9f2594992fa560a52fdd75b5ede633a42c278bec4",
+      "error": null,
+      "origins": [
+        3,
+        3,
+        2
+      ]
+    }
+  },
+  "suite": "byte-capacity-cache-replay",
+  "version": 1
+}
