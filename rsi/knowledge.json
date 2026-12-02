@@ -36,31 +36,6 @@
         "architecture"
       ]
     },
-    "async-default-failure-contract": {
-      "conditions": "Check whether sibling tasks should continue, which effects may already commit, and which errors callers catch. An allocation improvement is usable only after preserving those requirements. Keep the test event loop alive to observe post-return effects.",
-      "evidence": "rsi/evidence/async-worker-failure-contract-transfer.json",
-      "lesson": "After one uncaught task failed, default gather returned the original exception and the seven other items completed. The bounded TaskGroup returned an exception group and stopped the remaining work. Success and explicit cancellation matched.",
-      "status": "rejected",
-      "tags": [
-        "analysis",
-        "asyncio",
-        "overhead",
-        "reliability"
-      ]
-    },
-    "async-pending-task-memory": {
-      "conditions": "Use only when pending tasks matter and the app can preserve error, cancellation and ordering semantics. The fixture keeps every result. Confirm actual memory, workload size, peak concurrency and billed operations separately.",
-      "evidence": "rsi/evidence/bounded-async-task-footprint.json",
-      "lesson": "With 16 active slots and the same 12,000 operations, the local worker pool held 16 live work tasks versus 12,000 for a semaphore inside full gather. Median traced Python allocations fell from 17.1 MB to 0.73 MB. Ordered results, per-item errors and cancellation cleanup matched the fixtures.",
-      "status": "validated",
-      "tags": [
-        "analysis",
-        "asyncio",
-        "overhead",
-        "runtime",
-        "performance"
-      ]
-    },
     "authoritative-version-refresh": {
       "conditions": "Use only when the version source covers the exact authorized representation and reflects writes under the required consistency contract. On unavailable evidence, reload from the authoritative origin. Include metadata reads and writes, invalidation delivery, concurrency and shifted storage charges.",
       "evidence": "rsi/evidence/bounded-cache-version-refresh.json",
@@ -288,18 +263,6 @@
         "pricing",
         "budget",
         "forecast"
-      ]
-    },
-    "immutable-audit-blob-reuse": {
-      "conditions": "Only immutable blobs are shared during a deep audit. Working files and ancestry still undergo individual validation. Size checks and a four-mebibyte prefetch cap limit bulk reads, with individual reads for cache misses or unavailable Git batch commands.",
-      "evidence": "rsi/evidence/audit-shared-pinned-blobs.json",
-      "lesson": "A 58-decision audit needed one content batch and one size-check batch instead of 58 content batches. Total Git calls dropped from 80 to 24. All checksums, corrupted evidence, missing objects, and fallback outcomes matched across eleven controls.",
-      "status": "validated",
-      "tags": [
-        "benchmark",
-        "overhead",
-        "git",
-        "measurement"
       ]
     },
     "lagging-cache-refresh-authority": {
@@ -545,18 +508,6 @@
         "measurement",
         "billing",
         "caching"
-      ]
-    },
-    "reverse-diff-entrypoint-trace": {
-      "conditions": "Use the graph to prioritize which entrypoints to test. Changing or deleting files can leave unmapped source, and import links do not prove invocation paths.",
-      "evidence": "rsi/evidence/diff-entrypoint-impact.json",
-      "lesson": "Seven fixtures linked direct changes, a shared cyclic TypeScript helper and a Python library to their expected entrypoints without extra source reads. Deleted source was surfaced as unmapped.",
-      "status": "validated",
-      "tags": [
-        "analysis",
-        "git",
-        "architecture",
-        "regression"
       ]
     },
     "revoke-inherited-async-reservations": {
