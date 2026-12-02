@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "suites": {
+    "outcome-aware-optional-telemetry": {
+      "scenarios": ["mostly-healthy", "all-failed", "protected-success", "unknown-status", "same-output", "tiny-details", "empty", "seeded"],
+      "quality": "Compare complete logging, sampling entire requests before outcome is known, and dropping only optional application details after outcome. Keep critical diagnostics, audit events, request summaries, and responses. Freeze sampled membership across arms. Count actual encoded uncompressed bytes and serializer calls; report compressed output independently.",
+      "trials": 90,
+      "minimum_head_losses": 45,
+      "minimum_reductions": 30,
+      "encoded_calls": {"mostly-healthy": 5, "all-failed": 20, "protected-success": 4, "unknown-status": 2, "same-output": 2, "tiny-details": 4, "empty": 0},
+      "identical": ["all-failed", "same-output", "empty"]
+    }
+  }
+}

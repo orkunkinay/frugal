@@ -708,6 +708,24 @@
       "status": "accepted",
       "suite": "offline-http-validator-replay"
     },
+    "outcome-aware-optional-telemetry": {
+      "estimate": {
+        "confidence": ".95",
+        "effort_usd": 4,
+        "experiment_usd": 0,
+        "generalisability": ".97",
+        "impact_usd": 155,
+        "implementation_usd": 10,
+        "information_usd": 50,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 56,
+        "tokens": 7400
+      },
+      "hypothesis": "For applications that pay by telemetry bytes, defer approved optional detail serialization until request outcome is known. Compare against whole-request head sampling while safeguarding all explicit audit and critical diagnostic events and keeping responses unchanged.",
+      "status": "queued",
+      "suite": "outcome-aware-optional-telemetry"
+    },
     "overlapping-meter-window-bounds": {
       "baseline_commit": "9d2d16ece37df6f14f4164bb283ed3f212f9aceb",
       "estimate": {
