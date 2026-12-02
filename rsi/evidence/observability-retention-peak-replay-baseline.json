@@ -1,0 +1,78 @@
+{
+  "candidate_base": "f78a94420c3ce48020573d890198136a18837e09",
+  "candidate_dirty": false,
+  "elapsed_ms": 9,
+  "passed": null,
+  "protocol_anchor": "f78a94420c3ce48020573d890198136a18837e09",
+  "protocol_digest": "8417c376e908f093d55fcae6b9bbb6a2b9bef870e882e65b08d23890c9a91eb0",
+  "rows": {
+    "delayed": {
+      "result": null,
+      "steady_approximation": null
+    },
+    "early": {
+      "result": null,
+      "steady_approximation": "28"
+    },
+    "early-visibility": {
+      "result": null,
+      "steady_approximation": null
+    },
+    "empty": {
+      "result": null,
+      "steady_approximation": null
+    },
+    "exit-boundary": {
+      "result": null,
+      "steady_approximation": null
+    },
+    "fractional-bytes": {
+      "result": null,
+      "steady_approximation": null
+    },
+    "inverted": {
+      "result": null,
+      "steady_approximation": null
+    },
+    "late": {
+      "result": null,
+      "steady_approximation": "28"
+    },
+    "next": {
+      "result": null,
+      "steady_approximation": "0"
+    },
+    "non-aligned": {
+      "result": null,
+      "steady_approximation": null
+    },
+    "seeded": {
+      "cases": 90,
+      "matched": 0,
+      "targets": "9d731569844c12ebbe7d31d38e2361ac3c184c78a15de9abe5bcb0067bb03efe"
+    },
+    "simultaneous": {
+      "result": null,
+      "steady_approximation": null
+    },
+    "thirty-one": {
+      "result": null,
+      "steady_approximation": null
+    },
+    "too-many": {
+      "result": null,
+      "steady_approximation": null
+    },
+    "transition": {
+      "result": null,
+      "steady_approximation": "0"
+    },
+    "uncovered": {
+      "result": null,
+      "steady_approximation": null
+    }
+  },
+  "suite": "observability-retention-peak-replay",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
