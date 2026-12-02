@@ -1,0 +1,137 @@
+{
+  "candidate_base": "0f7e3e6c7f033996e3ac42fa11a4a723b1c1820c",
+  "candidate_dirty": false,
+  "elapsed_ms": 406,
+  "passed": null,
+  "protocol_anchor": "0f7e3e6c7f033996e3ac42fa11a4a723b1c1820c",
+  "protocol_digest": "80f8644b3eb3344f9941572e934f0e7f5695a15cc05eb808b16e5c341572830f",
+  "rows": {
+    "after-reset": {
+      "guarded": null,
+      "ordinary": [
+        2,
+        2,
+        [
+          "ok",
+          "ok"
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "independent": {
+      "guarded": null,
+      "ordinary": [
+        5,
+        5,
+        [
+          "ok",
+          "ok"
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    "late": {
+      "guarded": null,
+      "ordinary": [
+        6,
+        6,
+        [
+          "ok"
+        ],
+        [
+          6
+        ]
+      ]
+    },
+    "missing-scope": {
+      "guarded": null,
+      "ordinary": [
+        1,
+        1,
+        [
+          "ok"
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    "over-limit": {
+      "guarded": null,
+      "ordinary": [
+        7,
+        7,
+        [
+          "ok"
+        ],
+        [
+          7
+        ]
+      ]
+    },
+    "persistent": {
+      "guarded": null,
+      "ordinary": [
+        9,
+        9,
+        [
+          "failed"
+        ],
+        [
+          9
+        ]
+      ]
+    },
+    "ready": {
+      "guarded": null,
+      "ordinary": [
+        1,
+        1,
+        [
+          "ok"
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    "scope": null,
+    "shared": {
+      "guarded": null,
+      "ordinary": [
+        4,
+        4,
+        [
+          "ok",
+          "ok"
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    "zero": {
+      "guarded": null,
+      "ordinary": [
+        1,
+        1,
+        [
+          "ok"
+        ],
+        [
+          1
+        ]
+      ]
+    }
+  },
+  "suite": "async-model-transport-attempt-boundary",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
