@@ -1,0 +1,162 @@
+{
+  "candidate_base": "bf891f2e821ae81dfc2b4c30c8798f5b93e51215",
+  "candidate_dirty": false,
+  "elapsed_ms": 5,
+  "passed": null,
+  "protocol_anchor": "bf891f2e821ae81dfc2b4c30c8798f5b93e51215",
+  "protocol_digest": "d8d439b2e6bde4ece81e6bb104639150005397d1e62c50c45cf4b54626438ff1",
+  "rows": {
+    "bad-flag": {
+      "correct": false,
+      "error": null,
+      "observed": null,
+      "quotes": [
+        12,
+        12
+      ],
+      "raw": "2e751eede94c793adcb984adb7a4bb4874efca910747bde03d9ad66b7d37beda"
+    },
+    "credit": {
+      "correct": false,
+      "error": null,
+      "observed": null,
+      "quotes": [
+        12,
+        12
+      ],
+      "raw": "d7b563ca9b6885fb92f64c912c14bc695e59beca0c7378f2eb65452429b8be20"
+    },
+    "cutoff": {
+      "correct": false,
+      "error": null,
+      "observed": null,
+      "quotes": [
+        12,
+        12
+      ],
+      "raw": "0530cea706629d0cd3f987922f6afc748d25dfb0cd5e40fe850fc7d39e66a774"
+    },
+    "cycle-end": {
+      "correct": false,
+      "error": null,
+      "observed": null,
+      "quotes": [
+        12,
+        12
+      ],
+      "raw": "78a6d5a8522008c97786fb8acfb66ee0cf30ba703866535285627a7714cd83b7"
+    },
+    "legacy": {
+      "correct": true,
+      "error": null,
+      "observed": null,
+      "quotes": [
+        12,
+        12
+      ],
+      "raw": "2e751eede94c793adcb984adb7a4bb4874efca910747bde03d9ad66b7d37beda"
+    },
+    "missing": {
+      "correct": false,
+      "error": null,
+      "observed": null,
+      "quotes": [
+        3,
+        3
+      ],
+      "raw": "7e2b9595dfcc499a50bdfefafc1e794e462b2f2386593461aa8c2c0192887f06"
+    },
+    "missing-date": {
+      "correct": false,
+      "error": null,
+      "observed": null,
+      "quotes": [
+        12,
+        12
+      ],
+      "raw": "57fb6e97a938e765ea5a36d4db3af612ed21a31afe899b3e3d3bdbc7523e3789"
+    },
+    "no-budget": {
+      "correct": false,
+      "error": null,
+      "observed": null,
+      "quotes": [
+        3,
+        3
+      ],
+      "raw": "cdda74de24a5a1bae1736dc952ee5100f82e9f44b82463dc5fd61344c9bcbd64"
+    },
+    "no-pricing": {
+      "correct": false,
+      "error": null,
+      "observed": null,
+      "quotes": [
+        0,
+        0
+      ],
+      "raw": "334ea4c2f70f7907fad3dac5a97017bea80dac3145c3b88bae7418f955fe7e05"
+    },
+    "partial": {
+      "correct": false,
+      "error": null,
+      "observed": null,
+      "quotes": [
+        3,
+        3
+      ],
+      "raw": "cd06e3e6ccdb069833d4b749aa1897df45654f7c88e5c83efb9c6c11d5634ad4"
+    },
+    "quiet": {
+      "correct": false,
+      "error": null,
+      "observed": null,
+      "quotes": [
+        3,
+        3
+      ],
+      "raw": "7b0201288e9778d04027b3626d9bfb5b62b68393b8ad93376f49c4ea5f0b21cf"
+    },
+    "rising": {
+      "correct": false,
+      "error": null,
+      "observed": null,
+      "quotes": [
+        12,
+        12
+      ],
+      "raw": "2e751eede94c793adcb984adb7a4bb4874efca910747bde03d9ad66b7d37beda"
+    },
+    "stale": {
+      "correct": false,
+      "error": null,
+      "observed": null,
+      "quotes": [
+        3,
+        3
+      ],
+      "raw": "44d3ec994a07559e5b6decf182102c47143bd0e4b6153996bf396c636281e508"
+    },
+    "tier-unavailable": {
+      "correct": false,
+      "error": null,
+      "observed": null,
+      "quotes": [
+        3,
+        3
+      ],
+      "raw": "d4b230e2aef22b3147d0a05a3db01c500a9349b483581c0f25bfc50bac3aad07"
+    },
+    "zero-price": {
+      "correct": false,
+      "error": null,
+      "observed": null,
+      "quotes": [
+        3,
+        3
+      ],
+      "raw": "1f6841adaf3a96cfdfa2d3459c33c141df8ff1797b6a7b4fd1e0ae646f9f6bcf"
+    }
+  },
+  "suite": "priced-reporting-gap-headroom",
+  "version": 1
+}
