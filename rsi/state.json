@@ -300,6 +300,7 @@
       "suite": "coalescing-latency-constrained-selection"
     },
     "combined-response-token-residual": {
+      "baseline_commit": "25b1b773a2d6c6655f00393b877e75e960d2abb2",
       "estimate": {
         "confidence": ".93",
         "effort_usd": 1,
@@ -313,9 +314,13 @@
         "seconds": 24,
         "tokens": 3400
       },
+      "evidence": "rsi/evidence/combined-response-token-residual.json",
+      "evidence_sha256": "ddf11806695eacd860ee82c91b88dea51c0d47474973b6add8d035914bd09863",
+      "experiment_elapsed_ms": "3",
       "hypothesis": "A reviewed combined Responses total and one observed subtotal can recover the other exactly. An opt-in derivation could supply useful quantities or identify contradictions in partial older exports without silently filling both missing counters.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "5b43b59e92de6f58aaa6606fdf877d6760ce9d5f",
+      "status": "accepted",
+      "suite": "combined-response-token-residual"
     },
     "conditional-reporting-gap-headroom": {
       "baseline_commit": "23eb001342e9a0035d5aa2fa71c5062128608af4",

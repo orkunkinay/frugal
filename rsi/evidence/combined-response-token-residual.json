@@ -1,0 +1,135 @@
+{
+  "baseline_commit": "25b1b773a2d6c6655f00393b877e75e960d2abb2",
+  "candidate_base": "c9610f2db915c5f713fe377d3349ac76760ef023",
+  "candidate_dirty": false,
+  "elapsed_ms": 3,
+  "passed": true,
+  "protocol_anchor": "5b43b59e92de6f58aaa6606fdf877d6760ce9d5f",
+  "protocol_digest": "7afc38706194000303522fef88ca3da64cf1cab235c6491991e57504ca3b6048",
+  "rows": {
+    "both-missing": {
+      "bounded": null,
+      "counts": [
+        null,
+        null,
+        null
+      ],
+      "derived": null,
+      "error": null,
+      "ordinary": "30114d9c819813a63db58ce534e925884bc76c178a3f675e83e173414e7294a6",
+      "partial": true,
+      "unchanged": true
+    },
+    "inconsistent-derived-input": {
+      "bounded": null,
+      "counts": null,
+      "derived": null,
+      "error": "cache input exceeds the reported input total",
+      "ordinary": "529788d9fbe752e5036f9e730bd78c0cc4e7197f5909edb642534bd9fb514614",
+      "partial": null,
+      "unchanged": true
+    },
+    "no-combined": {
+      "bounded": null,
+      "counts": [
+        70,
+        null,
+        40
+      ],
+      "derived": null,
+      "error": null,
+      "ordinary": "87b64000782f998ae7c43d435255a81391db0904282b64dceb13970b9a453cec",
+      "partial": true,
+      "unchanged": true
+    },
+    "none-missing": {
+      "bounded": null,
+      "counts": [
+        70,
+        30,
+        40
+      ],
+      "derived": null,
+      "error": null,
+      "ordinary": "73ecff75528f554a5e295f0085f7f934470fb1213fd9a8585dcf3ee4b0ee6774",
+      "partial": true,
+      "unchanged": true
+    },
+    "reasoning-exceeds-both": {
+      "bounded": null,
+      "counts": null,
+      "derived": null,
+      "error": "reasoning tokens exceed the combined response total",
+      "ordinary": "4b80d994fd2725f05eca35ccfa71bfb17f6228bee6ca31f36132b1995a8e8858",
+      "partial": null,
+      "unchanged": true
+    },
+    "reasoning-exceeds-output": {
+      "bounded": null,
+      "counts": null,
+      "derived": null,
+      "error": "reasoning tokens exceed the reported output total",
+      "ordinary": "cbb25bf9db967a13825f081c11aa60e81b57239ce5ef23a6eb6b20856fec5331",
+      "partial": null,
+      "unchanged": true
+    },
+    "recover-hidden-writes": {
+      "bounded": 50,
+      "counts": [
+        70,
+        30,
+        null
+      ],
+      "derived": "input_tokens",
+      "error": null,
+      "ordinary": "9b51b0f70454342c93098592c804dc72b64e8d4b9b8c3dce211e42998aa1b2fd",
+      "partial": true,
+      "unchanged": true
+    },
+    "recover-input": {
+      "bounded": null,
+      "counts": [
+        70,
+        30,
+        40
+      ],
+      "derived": "input_tokens",
+      "error": null,
+      "ordinary": "f35b1f417ff751d50a88dbcc865daf309993e82abba6e77369176eb5ef4b97d9",
+      "partial": true,
+      "unchanged": true
+    },
+    "recover-output": {
+      "bounded": null,
+      "counts": [
+        70,
+        30,
+        40
+      ],
+      "derived": "output_tokens",
+      "error": null,
+      "ordinary": "87b64000782f998ae7c43d435255a81391db0904282b64dceb13970b9a453cec",
+      "partial": true,
+      "unchanged": true
+    },
+    "recover-zero": {
+      "bounded": null,
+      "counts": [
+        100,
+        0,
+        70
+      ],
+      "derived": "output_tokens",
+      "error": null,
+      "ordinary": "ca7e5911dfe3140313d35aedd45785ee7ef59ce7579404e8c881cbd60366de03",
+      "partial": true,
+      "unchanged": true
+    },
+    "seeded": {
+      "matches": 75,
+      "trials": 75
+    }
+  },
+  "suite": "combined-response-token-residual",
+  "version": 1
+}

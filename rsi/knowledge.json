@@ -109,6 +109,17 @@
         "workload"
       ]
     },
+    "combined-response-token-evidence": {
+      "conditions": "Use the combined total and one observed subtotal from the same record. Both missing subtotals remain unavailable. A recovered input total does not establish its billed subcategories.",
+      "evidence": "rsi/evidence/combined-response-token-residual.json",
+      "lesson": "Seventy-five paired cases recovered exactly one missing inclusive subtotal. Conflicting cache counts or reasoning totals failed validation. The normal import stayed identical.",
+      "status": "validated",
+      "tags": [
+        "inference",
+        "ai",
+        "measurement"
+      ]
+    },
     "concurrent-immutable-reuse": {
       "conditions": "Here each authorization and latest-version lookup still runs before reuse. The prototype assumes authorization at request entry, immutable reads and a process-local cache. Treat it as unverified for production costs, durable revocation guarantees and multiple workers.",
       "evidence": "rsi/evidence/concurrent-revision.json",
