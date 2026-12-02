@@ -1,0 +1,136 @@
+{
+  "candidate_base": "7462abf5ba632360b76f92cff0ededc44dca9c8e",
+  "candidate_dirty": false,
+  "elapsed_ms": 9,
+  "passed": null,
+  "protocol_anchor": "7462abf5ba632360b76f92cff0ededc44dca9c8e",
+  "protocol_digest": "d27fee792c58b631d5cf8e6adff88b0d27a37ff121a96ae3f1054698651fe1fd",
+  "rows": {
+    "conflict": {
+      "before": "1fb9da88fdf748cb707cc9fe91b39c32b74ff5c8f9a1444a784875c9cc55791a",
+      "error": null,
+      "status": "conflict",
+      "stripped_equal": true,
+      "unchanged": true,
+      "values": null,
+      "windows_unchanged": true
+    },
+    "exact": {
+      "before": "f5923dd6ab31873250616c251a075b2d9b8752b9585e5fd1158c72c06b17920b",
+      "error": null,
+      "status": "matched",
+      "stripped_equal": true,
+      "unchanged": true,
+      "values": null,
+      "windows_unchanged": true
+    },
+    "gap": {
+      "before": "df6ccc6e1bcaf156491406307aef109cc3a40861b57f538f33af9f764e5fa3ff",
+      "error": null,
+      "status": "bounded",
+      "stripped_equal": true,
+      "unchanged": true,
+      "values": null,
+      "windows_unchanged": true
+    },
+    "invalid-option": {
+      "before": "bc3bbad28d041de5e894019ba7c6583c058aa2ec929691d8e9360537e6fde4c1",
+      "error": null,
+      "status": "bounded",
+      "stripped_equal": true,
+      "unchanged": true,
+      "values": null,
+      "windows_unchanged": true
+    },
+    "legacy-sum": {
+      "before": "b85dc2abff8c0f31db459b71ba5d36c8fef8cd9fa9d466053e7f8159c778c52c",
+      "error": null,
+      "status": "conflict",
+      "stripped_equal": true,
+      "unchanged": true,
+      "values": null,
+      "windows_unchanged": true
+    },
+    "no-bridge": {
+      "before": "bc3bbad28d041de5e894019ba7c6583c058aa2ec929691d8e9360537e6fde4c1",
+      "error": null,
+      "status": "bounded",
+      "stripped_equal": true,
+      "unchanged": true,
+      "values": null,
+      "windows_unchanged": true
+    },
+    "no-options": {
+      "before": "bc3bbad28d041de5e894019ba7c6583c058aa2ec929691d8e9360537e6fde4c1",
+      "error": null,
+      "status": "bounded",
+      "stripped_equal": true,
+      "unchanged": true,
+      "values": null,
+      "windows_unchanged": true
+    },
+    "outside-only": {
+      "before": "98b8bc6bd8a5b76a487a3e08416f9b4e682c8515e4ca7547d78bb5acf665e821",
+      "error": null,
+      "status": "unavailable",
+      "stripped_equal": true,
+      "unchanged": true,
+      "values": null,
+      "windows_unchanged": true
+    },
+    "outside-window": {
+      "before": "bc3bbad28d041de5e894019ba7c6583c058aa2ec929691d8e9360537e6fde4c1",
+      "error": null,
+      "status": "bounded",
+      "stripped_equal": true,
+      "unchanged": true,
+      "values": null,
+      "windows_unchanged": true
+    },
+    "overlap": {
+      "before": "bc3bbad28d041de5e894019ba7c6583c058aa2ec929691d8e9360537e6fde4c1",
+      "error": null,
+      "status": "bounded",
+      "stripped_equal": true,
+      "unchanged": true,
+      "values": null,
+      "windows_unchanged": true
+    },
+    "seeded": {
+      "assignments": 0,
+      "failures": 0,
+      "hits": 0,
+      "informative": 0,
+      "proofs": 0
+    },
+    "surrounding": {
+      "before": "8a8d280cdec803654b8996d816ccdcfef0f9e26661f32a9d095ed938ee0360ef",
+      "error": null,
+      "status": "bounded",
+      "stripped_equal": true,
+      "unchanged": true,
+      "values": null,
+      "windows_unchanged": true
+    },
+    "without-evidence": {
+      "before": "5078512f9ce7eaf4ff5b9553deb03db851c35c6113754fd09ab52fbfdecb2403",
+      "error": null,
+      "status": "unavailable",
+      "stripped_equal": true,
+      "unchanged": true,
+      "values": null,
+      "windows_unchanged": true
+    },
+    "zero-collapse": {
+      "before": "b94bef73103cfa8da06c0f2872ce2e268d8f915ea8e05834f6be3bbeb97f6e53",
+      "error": null,
+      "status": "matched",
+      "stripped_equal": true,
+      "unchanged": true,
+      "values": null,
+      "windows_unchanged": true
+    }
+  },
+  "suite": "identifying-meter-export-window",
+  "version": 1
+}
