@@ -6,6 +6,7 @@ from .data import versioned
 
 MAX_REQUESTS = 20_000
 MAX_CAPACITIES = 16
+MAX_SCOPES = 64
 MAX_KEY = 2**31 - 1
 MAX_RESPONSE_BYTES = 10**12
 MAX_CACHE_BYTES = 10**15
@@ -17,7 +18,7 @@ def replay_cache(document):
     versioned(document)
     required = {"version", "strategy", "capacities", "requests"}
     optional = {"invalidations", "ttl_seconds", "ttl_basis", "capacity_unit", "max_object_bytes",
-                "max_write_age_seconds", "residency_end_seconds"}
+                "max_write_age_seconds", "residency_end_seconds", "scope_ids"}
     if not required <= document.keys() <= required | optional or document["strategy"] != "lru":
         raise ValueError("cache replay requires a versioned LRU trace and capacities")
     unit = document.get("capacity_unit", "objects")
@@ -92,6 +93,7 @@ def replay_cache(document):
         raise ValueError("cache residency horizon must end at or after the final request within range")
     invalidations = document.get("invalidations", [])
     events = invalidation_schedule(invalidations, len(trace))
+    scopes = split_cache_scopes(trace, events, document["scope_ids"]) if "scope_ids" in document else None
     report = dict(version=1, kind="projected", strategy="lru", requests=len(trace), distinct_keys=len(keys))
     fit = None
     if len(capacities) > 1:
@@ -123,7 +125,54 @@ def replay_cache(document):
         report["max_write_age_seconds"] = max_write_age
     if residency_end is not None:
         report["residency_end_seconds"] = residency_end
+    if scopes is not None:
+        report["scope_local"] = replay_cache_scopes(document, scopes, report["capacities"])
     return report
+
+
+def split_cache_scopes(trace, events, ids):
+    if not isinstance(ids, list) or len(ids) != len(trace):
+        raise ValueError("provide one cache scope ID per request")
+    scopes = {}
+    for index, (request, scope) in enumerate(zip(trace, ids, strict=True)):
+        if type(scope) is not int or not 0 <= scope <= MAX_KEY:
+            raise ValueError("cache scope IDs must be opaque nonnegative 32-bit integers")
+        requests, invalidations = scopes.setdefault(scope, ([], []))
+        if len(scopes) > MAX_SCOPES:
+            raise ValueError("cache replay accepts up to 64 cache scopes")
+        invalidations.extend([len(requests), target] for target in events.get(index, ()))
+        requests.append(request)
+    return scopes
+
+
+def replay_cache_scopes(document, scopes, shared):
+    count = len(scopes)
+    if count == 1:
+        separate = [shared]
+    else:
+        options = {key: value for key, value in document.items() if key not in ("scope_ids", "requests", "invalidations")}
+        separate = [replay_cache(dict(options, requests=trace, invalidations=events))["capacities"]
+                    for trace, events in scopes.values()]
+    additive = ("origin_requests", "known_origin_bytes", "unknown_origin_responses", "expired_cached_entries",
+                "discarded_cached_entries", "oversize_origin_responses", "admission_bypasses", "expired_by_write_age")
+    capacities = []
+    for rows in zip(*separate, strict=True):
+        capacity = rows[0]["capacity"]
+        result = dict(capacity_per_scope=capacity, total_capacity=capacity * count)
+        for field in additive:
+            amounts = [row[field] for row in rows if field in row]
+            if amounts:
+                result[field] = sum(amounts)
+        result["origin_bytes"] = None if result["unknown_origin_responses"] else result["known_origin_bytes"]
+        if "peak_cached_bytes" in rows[0]:
+            result["sum_of_scope_peaks_bytes"] = sum(row["peak_cached_bytes"] for row in rows)
+        if "max_hit_age_seconds" in rows[0]:
+            ages = (row["max_hit_age_seconds"] for row in rows if row["max_hit_age_seconds"] is not None)
+            result["max_hit_age_seconds"] = max(ages, default=None)
+        if "residency" in rows[0]:
+            result["residency"] = {field: sum(row["residency"][field] for row in rows) for field in rows[0]["residency"]}
+        capacities.append(result)
+    return dict(scopes=count, capacities=capacities)
 
 
 def byte_fit_bound(trace, max_object, penultimate):

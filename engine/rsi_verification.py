@@ -13,6 +13,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "partitioned-cache-scope-replay": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "bounded-multi-order-scheduling": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                        "benchmarks/rsi_scheduler.py"),
     "ignore-infeasible-scheduling-options": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -42,6 +43,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "partitioned-cache-scope-replay": ("rsi/partitioned-cache-protocol-v1.json", "benchmarks/rsi_partitioned_cache.py"),
     "bounded-multi-order-scheduling": ("rsi/multi-order-scheduler-protocol-v1.json",
                                        "benchmarks/rsi_multi_order_scheduler.py"),
     "ignore-infeasible-scheduling-options": ("rsi/feasible-scheduler-protocol-v1.json",
@@ -553,6 +555,11 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           and row["replays"] == contract["replays"][key] for key, row in rows.items())
                       and number(rows["limit-sized"]["replays"]) < number(reference["limit-sized"]["replays"]))
         elif suite == "timed-cache-residency-accounting":
+            passed = all(row["raw"] == reference[key]["raw"] and row["fixtures"] == (60 if key == "seeded" else 1)
+                         and (row["error"] == contract["errors"][key] if key in contract["errors"] else
+                              row["correct"] is True and row["target"] == contract["targets"].get(key))
+                         for key, row in rows.items())
+        elif suite == "partitioned-cache-scope-replay":
             passed = all(row["raw"] == reference[key]["raw"] and row["fixtures"] == (60 if key == "seeded" else 1)
                          and (row["error"] == contract["errors"][key] if key in contract["errors"] else
                               row["correct"] is True and row["target"] == contract["targets"].get(key))
