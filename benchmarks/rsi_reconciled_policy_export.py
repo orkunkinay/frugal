@@ -54,7 +54,7 @@ def fixture(name):
     elif name == "match-output":
         data["output_sha256"] = {"rows": FINGERPRINT}
     if name == "cost":
-        data["required"]["cost"] = dict(kind="observability", unit="USD", aggregation="intervals")
+        data["required"]["cost"] = dict(kind="observability", unit="USD", aggregation="intervals", context_window=CONTEXT)
         for snapshot in data["snapshots"]:
             snapshot["usage"]["cost"] = dict(unit="USD", value=0)
     return data
@@ -114,7 +114,8 @@ def measure(contract):
 
 
 def compare(rows, baseline, contract):
-    return all(row["available"] is True and not baseline[key]["available"] and row["private"] is True
+    return rows["cost"]["ordinary_coverage"] == baseline["cost"]["ordinary_coverage"] == "complete" and all(
+               row["available"] is True and not baseline[key]["available"] and row["private"] is True
                and row["ordinary"] == baseline[key]["ordinary"]
                and row["export_status"] == (2 if key in contract["invalid"] else 0)
                and (key in contract["invalid"] or (row["shape"] is True and row["gate"] == contract["gates"][key]
