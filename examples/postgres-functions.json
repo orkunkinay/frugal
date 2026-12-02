@@ -21,6 +21,12 @@
     "counts": {
       "policy-identity": 1,
       "untracked-helper": null
+    },
+    "self_ms": {
+      "policy-identity": "0.01"
+    },
+    "inclusive_ms": {
+      "policy-identity": "0.02"
     }
   }
 }

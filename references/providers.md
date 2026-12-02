@@ -88,6 +88,8 @@ For slow Supabase row-access policies, inspect the provider advisor and compare 
 
 Add `"function_stats": {"basis": "transaction", "counts": {"policy-identity": 1}}` to an executed plan envelope. Review counts from `pg_stat_xact_user_functions` for the same isolated transaction after the matched operation. Use aliases up to 55 characters and `null` for untracked work. These counts can include planning and other function work in the transaction, so keep setup and measurement boundaries comparable. The measured export adds `postgres/function.policy-identity` in `count` to the existing plan metrics. Pair it with actual output fingerprints for policy regression tests. [Example](../examples/postgres-functions.json) · [PostgreSQL transaction statistics](https://www.postgresql.org/docs/14/monitoring-stats.html)
 
+Supply `self_ms` for observed self time and optional `inclusive_ms` for total time per declared alias. Use aliases up to 50 characters for self-time meters. The measured export includes `postgres/function_self.policy-identity` in milliseconds. Inclusive time includes called helpers, so the summary preserves it as a diagnostic. Tracked elapsed time covers the supplied functions and transaction. [Timing definitions](https://www.postgresql.org/docs/14/monitoring-stats.html#MONITORING-PG-STAT-USER-FUNCTIONS-VIEW) · [Export evidence](../rsi/evidence/postgres-self-time-meter-evidence.json)
+
 ## Add or update a provider
 
 1. Add config or SDK signals in `engine/providers.py` and a positive and negative fixture. Keep the detector evidentiary.
