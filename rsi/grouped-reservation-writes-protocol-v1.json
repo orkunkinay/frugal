@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "suites": {
+    "grouped-admission-reservation-writes": {
+      "scenarios": ["sqlite-fresh", "sqlite-existing", "sqlite-same-batch", "sqlite-conflict", "sqlite-stored-conflict",
+                    "sqlite-outside", "sqlite-retry-within", "sqlite-single", "sqlite-concurrent", "sqlite-fallback-limits",
+                    "sqlite-write-failure", "postgres-fresh", "postgres-existing", "postgres-same-batch",
+                    "postgres-conflict", "postgres-stored-conflict", "postgres-outside", "postgres-retry-within", "postgres-single",
+                    "postgres-concurrent", "postgres-fallback-limits", "postgres-write-failure"],
+      "cases": {
+        "fresh": {"before": 32, "after": 1}, "existing": {"before": 0, "after": 0},
+        "same-batch": {"before": 5, "after": 1}, "conflict": {"before": 1, "after": 0},
+        "stored-conflict": {"before": 1, "after": 0}, "outside": {"before": 0, "after": 0},
+        "retry-within": {"before": 1, "after": 1}, "single": {"before": 1, "after": 1},
+        "concurrent": {"before": 8, "after": 1}, "fallback-limits": {"before": 6, "after": 1},
+        "write-failure": {"before": 4, "after": 1}
+      },
+      "errors": {"conflict": "idempotency key belongs to a different operation",
+                 "stored-conflict": "idempotency key belongs to a different operation",
+                 "write-failure": "fixture cycle update failure"},
+      "targeted": {
+        "fallback-limits": {
+          "contents": [{"units": 39, "bytes": 48}, {"units": 0, "bytes": 0}, false, 6],
+          "order": [["admitted", "render"], ["admitted", "render"], ["admitted", "reuse"], ["admitted", "reuse"],
+                    ["admitted", "reuse"], ["deferred", null], ["admitted", "publish"], ["deferred", null],
+                    ["duplicate", "reuse"]]
+        },
+        "write-failure": {
+          "contents": [{"units": 0, "bytes": 0}, {"units": 0, "bytes": 0}, false, 0],
+          "order": [],
+          "retry": {
+            "statuses": ["admitted", "admitted", "admitted", "admitted"],
+            "contents": [{"units": 30, "bytes": 42}, {"units": 0, "bytes": 0}, false, 4]
+          }
+        }
+      },
+      "quality": "Stage reservations under the same ledger lock and persist distinct rows in one bounded insert. Preserve ordered decisions, budgets, concurrency slots, fallback actions, same-batch key visibility, retry times, and all committed output and database records. Inject a cycle write failure after insertion and retry the same keys after reopening. Measure SQL statements on SQLite and PostgreSQL."
+    }
+  }
+}
