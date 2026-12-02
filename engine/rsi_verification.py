@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "cloudflare-observability-byte-pricing": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                              "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "bounded-historical-rsi-lookup": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                     "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "decision-aware-billing-block-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -230,6 +232,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "cloudflare-observability-byte-pricing": ("rsi/cloudflare-observability-pricing-protocol-v1.json",
+                                              "benchmarks/rsi_cloudflare_observability_pricing.py"),
     "bounded-historical-rsi-lookup": ("rsi/historical-lookup-protocol-v1.json",
                                     "benchmarks/rsi_historical_lookup.py"),
     "decision-aware-billing-block-evidence": ("rsi/block-decision-question-protocol-v1.json",
@@ -910,6 +914,15 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "cloudflare-observability-byte-pricing":
+            row, old = rows["catalog"], reference["catalog"]
+            passed = (old["profile"] is None and row["others"] == old["others"]
+                      and row["revision"] != old["revision"] and row["profile"]["retrieved"] == "2026-12-02"
+                      and row["profile"]["sources"] == contract["sources"]
+                      and all(rows[name]["catalog"] == expected
+                              and rows[name]["events"] == reference[name]["events"]
+                              and reference[name]["catalog"] is None
+                              for name, expected in contract["expected"].items()))
         elif suite == "bounded-historical-rsi-lookup":
             fields = ("status", "record_status", "message", "revision_valid", "calls", "reason")
             passed = (all(reference[name]["lookup"] is None and rows[name]["manual"] == reference[name]["manual"]

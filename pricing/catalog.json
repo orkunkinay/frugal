@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": "2026-12-02.1",
+  "revision": "2026-12-02.2",
   "profiles": {
     "vercel-hobby": {
       "currency": "USD",
@@ -198,6 +198,37 @@
               "up_to": null,
               "price": "1",
               "per": 1000000
+            }
+          ]
+        }
+      }
+    },
+    "cloudflare-observability-paid": {
+      "currency": "USD",
+      "retrieved": "2026-12-02",
+      "valid_days": 60,
+      "fixed": 0,
+      "sources": [
+        "https://developers.cloudflare.com/observability/pricing/"
+      ],
+      "meters": {
+        "ingestion_gb": {
+          "unit": "GB",
+          "included": 50,
+          "tiers": [
+            {
+              "up_to": null,
+              "price": "0.25"
+            }
+          ]
+        },
+        "storage_gb_month": {
+          "unit": "GB-month",
+          "included": 10,
+          "tiers": [
+            {
+              "up_to": null,
+              "price": "0.10"
             }
           ]
         }
