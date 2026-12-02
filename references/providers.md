@@ -58,6 +58,8 @@ Run `python3 scripts/frugal.py import-r2-operations examples/r2-actions.json` on
 
 The report uses documented actions such as `ListObjects` for Class A, `HeadObject` and `GetObject` for Class B, and free actions such as `DeleteObject`. An unreadable, unknown or potentially truncated class can still have a known subtotal among returned groups. Adaptive attempts do not establish invoiced operations, storage classes or exemptions for failed requests. Use separate billing evidence for the four priced operation meters. [R2 operation classes and failed requests](https://developers.cloudflare.com/r2/pricing/)
 
+Count list pages separately from successful application reads. A versioned index may shift repeatedly scanned pages from Class A to Class B, while each new index also costs a write and storage. Compare matched permissions, fresh results, relaxed custom-domain caching, and update-heavy traffic. A current direct R2 listing is strongly consistent. A separate index needs its own freshness contract. [Local listing comparison](../rsi/evidence/r2-versioned-list-index-economics.json) · [R2 consistency](https://developers.cloudflare.com/r2/reference/consistency/)
+
 ## Review text inference token usage
 
 Run `python3 scripts/frugal.py import-token-usage examples/token-usage.json` with a reviewed summary for one model, billing rate class, and time window. Use local aliases in `account`, `scope`, `source`, and optional `workload`. Keep prompts, credentials and identifiers from individual requests out of the envelope.
