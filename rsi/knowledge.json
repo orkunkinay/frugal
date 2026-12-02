@@ -337,6 +337,18 @@
         "cloudflare"
       ]
     },
+    "observability-carryover-and-daily-peaks": {
+      "conditions": "Replay reviewed account-wide accepted and queryable bytes over UTC days aligned to the billing evidence. Do not assume provider delay, enrichment or retention. A verified subset gives floors only, and adjacent billing cycles need separate shared coverage.",
+      "evidence": "rsi/evidence/observability-retention-peak-replay.json",
+      "lesson": "Equal 120 GB ingestion gave 28 or 8 GB-month of current storage depending on timing. The later trace carried 20 GB-month into the next cycle without new ingestion. The replay matched 90 independent timelines and preserved equal-time expiry semantics.",
+      "status": "validated",
+      "tags": [
+        "billing",
+        "cloudflare",
+        "observability",
+        "storage"
+      ]
+    },
     "offline-revalidation-work-evidence": {
       "conditions": "Use ordered authorized requests and independently established matches for exact representations. Digests are initially cold, filled promptly and kept per scope. The replay uses modeled work counts and response body bytes, excluding calls to obtain versions or infrastructure fees.",
       "evidence": "rsi/evidence/offline-http-validator-replay.json",

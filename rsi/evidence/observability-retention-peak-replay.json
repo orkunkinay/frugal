@@ -1,0 +1,169 @@
+{
+  "baseline_commit": "9bed23525c6478b4c4a95ce603fd34f801f67b09",
+  "candidate_base": "6eae1242653283d307bd5d2412d26411c6b765fd",
+  "candidate_dirty": false,
+  "elapsed_ms": 16,
+  "passed": true,
+  "protocol_anchor": "f78a94420c3ce48020573d890198136a18837e09",
+  "protocol_digest": "8417c376e908f093d55fcae6b9bbb6a2b9bef870e882e65b08d23890c9a91eb0",
+  "rows": {
+    "delayed": {
+      "result": {
+        "accepted": "30000000000",
+        "cost": "0",
+        "floor": null,
+        "ingested_floor": null,
+        "ingestion": "30",
+        "storage": "3",
+        "stored_peak_sum": "90000000000"
+      },
+      "steady_approximation": null
+    },
+    "early": {
+      "result": {
+        "accepted": "120000000000",
+        "cost": "19.3",
+        "floor": null,
+        "ingested_floor": null,
+        "ingestion": "120",
+        "storage": "28",
+        "stored_peak_sum": "840000000000"
+      },
+      "steady_approximation": "28"
+    },
+    "early-visibility": {
+      "result": {
+        "error": "cohorts require ordered ingestion and queryable times"
+      },
+      "steady_approximation": null
+    },
+    "empty": {
+      "result": {
+        "accepted": "0",
+        "cost": "0",
+        "floor": null,
+        "ingested_floor": null,
+        "ingestion": "0",
+        "storage": "0",
+        "stored_peak_sum": "0"
+      },
+      "steady_approximation": null
+    },
+    "exit-boundary": {
+      "result": {
+        "accepted": "0",
+        "cost": "0",
+        "floor": null,
+        "ingested_floor": null,
+        "ingestion": "0",
+        "storage": "0",
+        "stored_peak_sum": "0"
+      },
+      "steady_approximation": null
+    },
+    "fractional-bytes": {
+      "result": {
+        "error": "observability sizes require whole bytes"
+      },
+      "steady_approximation": null
+    },
+    "inverted": {
+      "result": {
+        "error": "cohorts require ordered ingestion and queryable times"
+      },
+      "steady_approximation": null
+    },
+    "late": {
+      "result": {
+        "accepted": "120000000000",
+        "cost": "17.5",
+        "floor": null,
+        "ingested_floor": null,
+        "ingestion": "120",
+        "storage": "8",
+        "stored_peak_sum": "240000000000"
+      },
+      "steady_approximation": "28"
+    },
+    "next": {
+      "result": {
+        "accepted": "0",
+        "cost": "1",
+        "floor": null,
+        "ingested_floor": null,
+        "ingestion": "0",
+        "storage": "20",
+        "stored_peak_sum": "600000000000"
+      },
+      "steady_approximation": "0"
+    },
+    "non-aligned": {
+      "result": {
+        "error": "replay requires 1\u201331 whole aligned UTC days"
+      },
+      "steady_approximation": null
+    },
+    "seeded": {
+      "cases": 90,
+      "matched": 90,
+      "targets": "9d731569844c12ebbe7d31d38e2361ac3c184c78a15de9abe5bcb0067bb03efe"
+    },
+    "simultaneous": {
+      "result": {
+        "accepted": "130000000000",
+        "cost": "20",
+        "floor": null,
+        "ingested_floor": null,
+        "ingestion": "130",
+        "storage": "4.333333333333333333333333333334",
+        "stored_peak_sum": "130000000000"
+      },
+      "steady_approximation": null
+    },
+    "thirty-one": {
+      "result": {
+        "accepted": "0",
+        "cost": "5.2",
+        "floor": null,
+        "ingested_floor": null,
+        "ingestion": "0",
+        "storage": "62",
+        "stored_peak_sum": "1860000000000"
+      },
+      "steady_approximation": null
+    },
+    "too-many": {
+      "result": {
+        "error": "provide at most 20,000 observability cohorts"
+      },
+      "steady_approximation": null
+    },
+    "transition": {
+      "result": {
+        "accepted": "0",
+        "cost": "0.2",
+        "floor": null,
+        "ingested_floor": null,
+        "ingestion": "0",
+        "storage": "12",
+        "stored_peak_sum": "360000000000"
+      },
+      "steady_approximation": "0"
+    },
+    "uncovered": {
+      "result": {
+        "accepted": "120000000000",
+        "cost": null,
+        "floor": "28",
+        "ingested_floor": "120",
+        "ingestion": null,
+        "storage": null,
+        "stored_peak_sum": "840000000000"
+      },
+      "steady_approximation": null
+    }
+  },
+  "suite": "observability-retention-peak-replay",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
