@@ -1,0 +1,55 @@
+{
+  "candidate_base": "b648092709d89b0226090af2a2968874c469d91a",
+  "candidate_dirty": false,
+  "elapsed_ms": 9,
+  "passed": null,
+  "protocol_anchor": "b648092709d89b0226090af2a2968874c469d91a",
+  "protocol_digest": "14cb7ef19d9e44759f13e2e003aa195147427a959868566dfa18be8d912bce40",
+  "rows": {
+    "break-even": {
+      "combined": null,
+      "drain_only": "-60.206"
+    },
+    "changed-destinations": {
+      "combined": null,
+      "drain_only": "-60.206"
+    },
+    "cheap": {
+      "combined": null,
+      "drain_only": "-60.206"
+    },
+    "expensive": {
+      "combined": null,
+      "drain_only": "-60.206"
+    },
+    "one-hour": {
+      "combined": null,
+      "drain_only": "-0.2822"
+    },
+    "seeded": {
+      "cases": 90,
+      "matched": 0,
+      "reversals": 52,
+      "targets": "ba57e26682ec3b303523a85de2660149e74af576516f1e62af228def09065a66"
+    },
+    "stale": {
+      "combined": null,
+      "drain_only": "-60.206"
+    },
+    "unknown-egress-position": {
+      "combined": null,
+      "drain_only": "-60.206"
+    },
+    "unknown-relay": {
+      "combined": null,
+      "drain_only": "-60.206"
+    },
+    "within-egress-inclusion": {
+      "combined": null,
+      "drain_only": "-60.206"
+    }
+  },
+  "suite": "supabase-drain-fanout-total-cost",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
