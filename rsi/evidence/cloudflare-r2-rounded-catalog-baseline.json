@@ -1,0 +1,49 @@
+{
+  "candidate_base": "b78d377442e2c88a80b354f20671a4400750d1e8",
+  "candidate_dirty": false,
+  "elapsed_ms": 0,
+  "passed": null,
+  "protocol_anchor": "b78d377442e2c88a80b354f20671a4400750d1e8",
+  "protocol_digest": "24a8c131db3d70dd55891e054b48ffdf2faa180a0e0357ca19f6a5f107b9ce8e",
+  "rows": {
+    "cross-allowances": {
+      "present": false
+    },
+    "published-assets": {
+      "present": false
+    },
+    "published-infrequent": {
+      "present": false
+    },
+    "published-standard": {
+      "present": false
+    },
+    "retrieval-and-buckets": {
+      "present": false
+    },
+    "separate-worker-cost": {
+      "present": false
+    },
+    "shared-buckets": {
+      "present": false
+    },
+    "stale-prices": {
+      "present": false
+    },
+    "unit-mismatch": {
+      "present": false
+    },
+    "unknown-retrieval": {
+      "present": false
+    },
+    "whole-object-holdout": {
+      "present": false
+    },
+    "workers": {
+      "digest": "e25c6bdd359c3e51e8da2507042a67f37b1c7182de6ed691cb0c2cdcc7ec98ac",
+      "total": "6.5"
+    }
+  },
+  "suite": "cloudflare-r2-rounded-catalog",
+  "version": 1
+}
