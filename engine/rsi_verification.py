@@ -13,6 +13,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "bounded-async-task-footprint": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "minimum-batch-wait-cap": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/rsi_deadline_batches.py"),
     "deadline-aware-ledger-batch-replay": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "batched-ledger-lifecycle-overhead": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -111,6 +112,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "bounded-async-task-footprint": ("rsi/async-task-footprint-protocol-v1.json", "benchmarks/rsi_bounded_async_tasks.py"),
     "minimum-batch-wait-cap": ("rsi/batch-wait-cap-protocol-v1.json", "benchmarks/rsi_batch_wait_cap.py"),
     "deadline-aware-ledger-batch-replay": ("rsi/deadline-batch-protocol-v1.json", "benchmarks/rsi_deadline_batches.py"),
     "batched-ledger-lifecycle-overhead": ("rsi/ledger-lifecycle-protocol-v1.json", "benchmarks/rsi_ledger_lifecycle.py"),
@@ -1071,6 +1073,22 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                                    and row["value"] == contract["targets"].get(key)))
                               and row["calls"] <= contract["calls"].get(key, 10)
                               for key, row in rows.items() if key != "seeded"))
+        elif suite == "bounded-async-task-footprint":
+            stress = rows["stress"]
+            passed = 100 * number(stress["workers"]["median_bytes"]) <= contract["memory_percent"] * number(stress["gather"]["median_bytes"])
+            for key, variants in rows.items():
+                fixture = contract["fixtures"][key]
+                baseline_tasks = variants["gather"]["counts"]
+                bounded_tasks = variants["workers"]["counts"]
+                passed &= (baseline_tasks["pending"] == fixture["jobs"]
+                           and bounded_tasks["pending"] == min(fixture["jobs"], fixture["limit"])
+                           and all(baseline_tasks[field] == bounded_tasks[field] == limit
+                                   for field, limit in fixture["expected"].items())
+                           and baseline_tasks["output"] == bounded_tasks["output"]
+                           and all(row["counts"] == reference[key][label]["counts"]
+                                   and number(row["median_ns"]) > 0 and number(row["median_bytes"]) > 0
+                                   and row["time_samples"] == row["memory_samples"] == contract["repetitions"]
+                                   for label, row in variants.items()))
         elif suite == "cache-retention-cost-inversion":
             matched = [rows[key] for key in contract["comparable_with_savings"]]
             passed = (rows == reference and all(row["correct"] is True for row in rows.values())
