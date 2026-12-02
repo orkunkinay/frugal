@@ -1096,7 +1096,26 @@
       "status": "accepted",
       "suite": "guided-memory"
     },
+    "scenario-regret-dependence": {
+      "estimate": {
+        "confidence": ".87",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".92",
+        "impact_usd": 59,
+        "implementation_usd": 9,
+        "information_usd": 21,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 28,
+        "tokens": 3800
+      },
+      "hypothesis": "Measure which individual workload scenarios or reference alternatives change a worst-regret choice. Keep all original quality constraints and make influence visible without changing the official recommendation or suggesting that a scenario should be omitted.",
+      "status": "queued",
+      "suite": null
+    },
     "scenario-regret-frontier": {
+      "baseline_commit": "2fa603074cfbef438c3147fec379befc364d05df",
       "estimate": {
         "confidence": ".89",
         "effort_usd": 1,
@@ -1110,9 +1129,13 @@
         "seconds": 28,
         "tokens": 3900
       },
+      "evidence": "rsi/evidence/scenario-regret-frontier.json",
+      "evidence_sha256": "b59577ade5fac46e7688013069b356b76601720e32470460a41212a8eaf5fad7",
+      "experiment_elapsed_ms": "6",
       "hypothesis": "Annotate the paired frontier with worst-case opportunity loss on a declared objective across matched scenarios. Enforce quality constraints first, preserve Pareto evidence and verify exact comparisons under missing values, ties and rare costly regimes.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "8eb3229a4d349ea4a41f4358e725315f4b385ede",
+      "status": "accepted",
+      "suite": "scenario-regret-frontier"
     },
     "shared-frozen-benchmark-runner": {
       "baseline_commit": "112bf7b00b4549fb4924928db5aa89c48fa9cd8d",

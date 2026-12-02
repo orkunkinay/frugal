@@ -1,0 +1,130 @@
+{
+  "baseline_commit": "2fa603074cfbef438c3147fec379befc364d05df",
+  "candidate_base": "7fc648c876f6ad505dc500b7d84d298bf699d976",
+  "candidate_dirty": false,
+  "elapsed_ms": 6,
+  "passed": true,
+  "protocol_anchor": "8eb3229a4d349ea4a41f4358e725315f4b385ede",
+  "protocol_digest": "b84a0a1e73a35788123706a98eee1b465da969b3ebbbcd6f77324c57396273fd",
+  "rows": {
+    "balanced": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "574db2e91c00a479fad8cb3b24295477af31a4f32d832efadfdf10d9df030f10",
+      "winners": [
+        "hybrid"
+      ]
+    },
+    "constraints": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "90c2c2cdb99abc9e203962d018141c353896cc4b1d43a365c845ee55fd761304",
+      "winners": [
+        "hybrid"
+      ]
+    },
+    "dominated-tie": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "b46e1349ad01f98c7c3f4f34d0241a4b6f53d40a50e9104c355a234c7ad5a994",
+      "winners": [
+        "hybrid"
+      ]
+    },
+    "legacy": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "574db2e91c00a479fad8cb3b24295477af31a4f32d832efadfdf10d9df030f10",
+      "winners": null
+    },
+    "maximize": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "574db2e91c00a479fad8cb3b24295477af31a4f32d832efadfdf10d9df030f10",
+      "winners": [
+        "hybrid"
+      ]
+    },
+    "missing": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "ebfbfb3d8dd0b05ae7cdff251b58ca6a777c933451ef59ba2d8814e7d78dc119",
+      "winners": [
+        "hybrid"
+      ]
+    },
+    "new-reference": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "6c305a3973229b1768aadebb970ad1058aac2a377eb159ae9a887ff9a0b9cf29",
+      "winners": [
+        "cache"
+      ]
+    },
+    "none-feasible": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "d59dfe4f3c9de16fd279e702ebd60ea8b8521a89b0664ba8e6e735247e7a44c4",
+      "winners": []
+    },
+    "precision": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "edf3ee81993ec2a0126e53e720dd5039898a3f686e7fbc2da7919b5959edb8aa",
+      "winners": [
+        "direct"
+      ]
+    },
+    "seeded": {
+      "correct": true,
+      "error": null,
+      "fixtures": 50,
+      "raw": "e53746ab022ec417538672b45958d0103e6090d9adcc357c3f25dfdd1e30d271",
+      "winners": null
+    },
+    "single-feasible": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "07d80b146c479cbe4382841d9ff5f5c6eb448db3ea6523bbc7025e70c270eeb4",
+      "winners": [
+        "hybrid"
+      ]
+    },
+    "tie": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "2d269d9232c0fb3a8201665276fac4bd25a2a8df30abed5e5642c500447ccaa7",
+      "winners": [
+        "cache",
+        "direct"
+      ]
+    },
+    "unknown-objective": {
+      "correct": false,
+      "error": "regret metric must name a declared objective",
+      "fixtures": 1,
+      "raw": "574db2e91c00a479fad8cb3b24295477af31a4f32d832efadfdf10d9df030f10",
+      "winners": null
+    },
+    "unpaired": {
+      "correct": false,
+      "error": "regret requires paired scenarios",
+      "fixtures": 1,
+      "raw": "50061f1a1bbf4ebc61380b9c5bd8f4203a441342b1c81352b4b9e48e9a3bc693",
+      "winners": null
+    }
+  },
+  "suite": "scenario-regret-frontier",
+  "version": 1
+}

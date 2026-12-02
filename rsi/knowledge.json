@@ -566,6 +566,18 @@
         "freshness"
       ]
     },
+    "scenario-relative-financial-tradeoffs": {
+      "conditions": "This is a sensitivity to the modeled cases and feasible alternatives. Compare one objective in a common unit. Include realistic growth, shifts and costs, and inspect both the selected result and the per-case references. Avoid reading regret as a likelihood or a production savings estimate.",
+      "evidence": "rsi/evidence/scenario-regret-frontier.json",
+      "lesson": "A balanced design minimized the worst gap from the best viable scenario budget. Adding a low-cost peak alternative changed the recommendation even though the new alternative never won. Hard quality constraints and unknown metrics excluded misleading references.",
+      "status": "validated",
+      "tags": [
+        "architecture",
+        "cost-model",
+        "planning",
+        "workload"
+      ]
+    },
     "separate-workload-regimes": {
       "conditions": "Model repeat demand and newly seen keys separately. Replay both workloads and track freshness.",
       "evidence": "benchmarks/results.json",
