@@ -598,6 +598,7 @@
       "suite": "javascript-iteration"
     },
     "javascript-marker-free-files": {
+      "baseline_commit": "b28a5c0ae3cdeaf8658d359351d82aafb2660eb1",
       "estimate": {
         "confidence": ".91",
         "effort_usd": 1,
@@ -611,9 +612,13 @@
         "seconds": 26,
         "tokens": 3500
       },
+      "evidence": "rsi/evidence/javascript-marker-free-files.json",
+      "evidence_sha256": "6dd6d9879ba2581d46eaefa3ad648a4e4b75bbbafdd694fe70cf98b7cbd59669",
+      "experiment_elapsed_ms": "782",
       "hypothesis": "Avoid lexing and masking JavaScript files with no literal needed by any supported analysis. Preserve path-only middleware and graph signals, all source and truncation coverage, and demonstrate that any further time saving exceeds the cost of the file-level check.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "c89d7e2229e03efaff559249e4af3d75af0748c3",
+      "status": "accepted",
+      "suite": "javascript-marker-free-files"
     },
     "javascript-negative-source-fast-path": {
       "baseline_commit": "aabbfa65b974c3b20b86919e1488390fd8c9f06f",
@@ -931,6 +936,24 @@
       "protocol_anchor": "396628d174341a9a248a2bb7307cc78ab8d66578",
       "status": "accepted",
       "suite": "reconcile-ai-token-meters"
+    },
+    "repeat-external-budget-checkpoint": {
+      "estimate": {
+        "confidence": ".92",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".9",
+        "impact_usd": 66,
+        "implementation_usd": 6,
+        "information_usd": 16,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 27,
+        "tokens": 3600
+      },
+      "hypothesis": "Skip physical ledger updates for duplicate external cumulative budget observations while retaining the transaction lock. Verify monotonicity, actual freeze decisions, concurrent admissions and restart with repeat-heavy and all-fresh observations.",
+      "status": "queued",
+      "suite": null
     },
     "responsive-forecast": {
       "estimate": {

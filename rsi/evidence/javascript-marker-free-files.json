@@ -1,0 +1,125 @@
+{
+  "baseline_commit": "b28a5c0ae3cdeaf8658d359351d82aafb2660eb1",
+  "candidate_base": "8285d1f139140e843a0feab28f8afd5a100d94d8",
+  "candidate_dirty": false,
+  "elapsed_ms": 782,
+  "passed": true,
+  "protocol_anchor": "c89d7e2229e03efaff559249e4af3d75af0748c3",
+  "protocol_digest": "a52f7e20d5beec91bfce576fd1514459dd19ad4d9d3caf4e6b2e13819c8f1f16",
+  "rows": {
+    "dense": {
+      "brief": {
+        "digest": "c376c79e68ba5252553e8a6b83a84a7ba9b550f47899124ead79cea7a67103d8",
+        "mask_bytes": 237120,
+        "mask_calls": 16,
+        "median_ms": 29.757
+      },
+      "full": {
+        "digest": "6b7af195cb8fb6d1a756059ec9d534783b2294a903361f6532dfa2e1bb8d1148",
+        "mask_bytes": 237120,
+        "mask_calls": 16,
+        "median_ms": 48.968
+      }
+    },
+    "idle-files": {
+      "brief": {
+        "digest": "34221a623065f38973ca8999a961ae197823b8638c39eee477f761bb21aed640",
+        "mask_bytes": 0,
+        "mask_calls": 0,
+        "median_ms": 7.784
+      },
+      "full": {
+        "digest": "ce5173505e31eb4028035bfb766493d932161f46f8ed9a47082665779ee30807",
+        "mask_bytes": 0,
+        "mask_calls": 0,
+        "median_ms": 8.008
+      }
+    },
+    "large": {
+      "brief": {
+        "digest": "d2901fbfd9baa81161380ab738687b3e516cd9974cc1604224ec41185eb7ff16",
+        "mask_bytes": 0,
+        "mask_calls": 0,
+        "median_ms": 1.973
+      },
+      "full": {
+        "digest": "1aa008e2a597afc4bbf8da8fa33ed882ceeef21a5b4b23da321eed0592e64584",
+        "mask_bytes": 0,
+        "mask_calls": 0,
+        "median_ms": 2.036
+      }
+    },
+    "mixed": {
+      "brief": {
+        "digest": "006dd56dcf7394a8229ac0d0fc407b566570746b7207844d76ac802ec57cf141",
+        "mask_bytes": 1092,
+        "mask_calls": 2,
+        "median_ms": 7.738
+      },
+      "full": {
+        "digest": "ab074b8af4e67d63b39bf7d5d4eabecf4c1667acfe9c7a6928e8c3acaa1fc284",
+        "mask_bytes": 1092,
+        "mask_calls": 2,
+        "median_ms": 9.236
+      }
+    },
+    "path-only": {
+      "brief": {
+        "digest": "81ab7d08bd5f4a46197d1a571102e502ab9f5f494cabc2e912a9592b806c69e7",
+        "mask_bytes": 0,
+        "mask_calls": 0,
+        "median_ms": 0.327
+      },
+      "full": {
+        "digest": "c1427f615fb2a1c788b0c0e95456b2fcb6df08a5f9f2d8aafd68615c345e50be",
+        "mask_bytes": 0,
+        "mask_calls": 0,
+        "median_ms": 0.396
+      }
+    },
+    "quoted": {
+      "brief": {
+        "digest": "2eb47b82b116b2db6c13b7fc141e1d5804679f707485c50fa56cc6d21047027f",
+        "mask_bytes": 139,
+        "mask_calls": 4,
+        "median_ms": 0.232
+      },
+      "full": {
+        "digest": "239523b402f66fce1daf34cba9af5c3c19ce321272cf60a16caa38980a0681ab",
+        "mask_bytes": 139,
+        "mask_calls": 4,
+        "median_ms": 0.231
+      }
+    },
+    "small": {
+      "brief": {
+        "digest": "96a3171166d6afefaacd168a095f0dd101aafdf6ac85b8fe4dbdc7ab54f4476d",
+        "mask_bytes": 0,
+        "mask_calls": 0,
+        "median_ms": 0.064
+      },
+      "full": {
+        "digest": "cb5723e3fc919f4e71b30e51a76c406030e9fd400339422b41a5c4fa0dd911cd",
+        "mask_bytes": 0,
+        "mask_calls": 0,
+        "median_ms": 0.072
+      }
+    },
+    "truncation": {
+      "brief": {
+        "digest": "7c40ca8bb20601d2c62501369e88f3849f0120dc19b91c8cb4e12c3bb8c3bee1",
+        "mask_bytes": 7547,
+        "mask_calls": 1,
+        "median_ms": 0.748
+      },
+      "full": {
+        "digest": "ed5bb66ed6731f10fcbf141967358cc9314888c1b0d33ba586ce6cda0c0fcd89",
+        "mask_bytes": 7547,
+        "mask_calls": 1,
+        "median_ms": 0.76
+      }
+    }
+  },
+  "suite": "javascript-marker-free-files",
+  "version": 1
+}

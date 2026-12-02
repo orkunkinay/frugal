@@ -602,6 +602,18 @@
         "growth"
       ]
     },
+    "skip-marker-free-source-lexing": {
+      "conditions": "The scanner still inventories and reads candidate files. Its current ASCII prerequisites cannot be created by masking. A marker appearing in a comment or string may still trigger lexing, and dense files retain the full analysis.",
+      "evidence": "rsi/evidence/javascript-marker-free-files.json",
+      "lesson": "The file-level precheck skipped 80 of 82 lexical passes on mixed JavaScript. Eight large irrelevant modules kept the same graph and fell from 26.4 ms to 2.0 ms in the local run. Path-only middleware and schedule signals stayed visible.",
+      "status": "validated",
+      "tags": [
+        "analysis",
+        "overhead",
+        "experiments",
+        "javascript"
+      ]
+    },
     "supabase-egress-inclusive-totals": {
       "conditions": "Split only matched totals and cached values in GB. The Usage dashboard includes cached egress in its combined total. Keep tariff and invoice coverage separate.",
       "evidence": "rsi/evidence/supabase-egress-split.json",
