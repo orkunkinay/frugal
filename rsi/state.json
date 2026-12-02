@@ -184,52 +184,6 @@
       "status": "accepted",
       "suite": "route-change-bounds"
     },
-    "bounded-audit-ancestry-reuse": {
-      "baseline_commit": "44fb12d31c05c2ba0c5bc0464f85130f4f2b3a72",
-      "estimate": {
-        "confidence": ".87",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".86",
-        "impact_usd": 31,
-        "implementation_usd": 8,
-        "information_usd": 10,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 30,
-        "tokens": 3400
-      },
-      "evidence": "rsi/evidence/bounded-audit-ancestry.json",
-      "evidence_sha256": "11fae339c6cba186cdaf508d80c56a18261a3d68a546d7d41d7bef0530d8968b",
-      "experiment_elapsed_ms": "7647",
-      "hypothesis": "Reuse a small read-only Git parent graph across a deep audit. Prove only known positive ancestry and use native checks for absent, shallow or unrelated objects. Preserve all decision results and measure subprocess effort.",
-      "protocol_anchor": "8be70c97963fe9cc583e63066a1361e4e8529b65",
-      "status": "accepted",
-      "suite": "bounded-audit-ancestry"
-    },
-    "bounded-history-archival": {
-      "baseline_commit": "7865adbc5283e96b5763f0a22e1541bbd34295a1",
-      "estimate": {
-        "confidence": ".86",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".84",
-        "impact_usd": 24,
-        "implementation_usd": 5,
-        "information_usd": 8,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 24,
-        "tokens": 2450
-      },
-      "evidence": "rsi/evidence/bounded-archive.json",
-      "evidence_sha256": "5c94f2e6a4ffa829c5e6a8ecbddf60a8f433d7728be7b206d686b61c9b60b5de",
-      "experiment_elapsed_ms": "347",
-      "hypothesis": "Archive selected committed decisions or lessons into reachable Git history using reversible, verified local operations before the active state exceeds its bounds.",
-      "protocol_anchor": "eba1f3eddd71af27af27470665bad8a8d41437fb",
-      "status": "accepted",
-      "suite": "bounded-archive"
-    },
     "bounded-sqlite-replay-hints": {
       "baseline_commit": "a900d3ab4d32d98db5645c756cb637c3fabf722f",
       "estimate": {
@@ -551,29 +505,6 @@
       "status": "accepted",
       "suite": "route-rank-tail"
     },
-    "exact-scheduler-estimate-order": {
-      "baseline_commit": "1a18977293442ab4c6034c84a1c5a08d4b4bd84e",
-      "estimate": {
-        "confidence": ".92",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".89",
-        "impact_usd": 29,
-        "implementation_usd": 6,
-        "information_usd": 9,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 27,
-        "tokens": 2900
-      },
-      "evidence": "rsi/evidence/exact-planning-order.json",
-      "evidence_sha256": "ad1795241bb9abfebbf0d9218915a02a0831a31732a84940157fa77efa1c985a",
-      "experiment_elapsed_ms": "11",
-      "hypothesis": "Check whether large cost offsets, restricted Decimal contexts or near-tied value-per-time ratios change the experiment planner's choices. Keep exact budget fit, outputs and deterministic tie order.",
-      "protocol_anchor": "7cb13e4a3d2aa4b4b42711cd4e2de3fde427ec50",
-      "status": "accepted",
-      "suite": "exact-planning-order"
-    },
     "frontier-with-uncertainty": {
       "baseline_commit": "3c1ecc32cce313635ec66d98ba3ebbb8e88b1d58",
       "estimate": {
@@ -776,29 +707,6 @@
       "status": "accepted",
       "suite": "meter-coupling"
     },
-    "meter-only-projected-policy": {
-      "baseline_commit": "6f991a29898c731e69eb31650fa2b9391b1e3eb2",
-      "estimate": {
-        "confidence": ".9",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".88",
-        "impact_usd": 30,
-        "implementation_usd": 5,
-        "information_usd": 9,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 25,
-        "tokens": 3000
-      },
-      "evidence": "rsi/evidence/meter-only-policy.json",
-      "evidence_sha256": "6da93514dbadf62af115b0081e3804a723561a226699a377d4fc1e6333530c2a",
-      "experiment_elapsed_ms": "238",
-      "hypothesis": "Evaluate projected usage-only policies without loading or applying tariffs. Check that cost-dependent policies still price every applicable sample and that malformed meter references still fail.",
-      "protocol_anchor": "514477b3bb08d79c36da47c5770a6314bbbd8bd8",
-      "status": "accepted",
-      "suite": "meter-only-policy"
-    },
     "paced-workload-retry-hint": {
       "baseline_commit": "5ff41fbbcf0eaf2b4efddb2fda3d2910614e46bd",
       "estimate": {
@@ -890,29 +798,6 @@
       "protocol_anchor": "433c5dedf009f2416c31f7e325c00a8f199924ff",
       "status": "accepted",
       "suite": "paired-sensitivity-interactions"
-    },
-    "precision-independent-net-value": {
-      "baseline_commit": "d2ab9cc92b5d93cf17d4a41b8f6972ef837fe46b",
-      "estimate": {
-        "confidence": ".95",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".9",
-        "impact_usd": 27,
-        "implementation_usd": 4,
-        "information_usd": 9,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 20,
-        "tokens": 2200
-      },
-      "evidence": "rsi/evidence/net-value-precision.json",
-      "evidence_sha256": "13b31be55fa5ad1d528204e130f208ce9c79ae5de99b09b932c8891993e6783a",
-      "experiment_elapsed_ms": "13",
-      "hypothesis": "Keep net-value decisions invariant to the caller's decimal context, including small savings near break-even and large valid inputs. Check the exact sign before accepting or stopping an experiment.",
-      "protocol_anchor": "9a254ec48bc44124762892d91e1aa5ea8a5e3864",
-      "status": "accepted",
-      "suite": "net-value-precision"
     },
     "python-comprehension-fanout": {
       "baseline_commit": "a2039de2034f5488cdd0d436e8f2ab0d150267aa",

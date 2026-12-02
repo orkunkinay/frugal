@@ -24,18 +24,6 @@
         "architecture"
       ]
     },
-    "archive-meter-scope": {
-      "conditions": "Require an exact window, scope, meter unit and evidence kind. Reconciliation does not authenticate a source or establish full invoice coverage.",
-      "evidence": "rsi/evidence/usage-coverage.json",
-      "lesson": "The Ambleout archive resolves 586,959 observed invocations but cannot resolve billed origin transfer or database egress for that window.",
-      "status": "validated",
-      "tags": [
-        "billing",
-        "measurement",
-        "vercel",
-        "database"
-      ]
-    },
     "batch-completed-reservation-settlements": {
       "conditions": "Use small groups of already-completed work with known actual usage. Keep receipts private and bound delay before recording an overrun. After an uncertain commit, retry with the same receipts and actual values.",
       "evidence": "rsi/evidence/batch-budget-settlement.json",
@@ -70,17 +58,6 @@
         "governor",
         "reliability",
         "overhead"
-      ]
-    },
-    "bounded-experiment-selection": {
-      "conditions": "The scores are planning estimates. Search at most 12 eligible experiments and preserve greedy ordering for longer queues and exact ties. Exact value and rational density keep near-tied ordering and decimal resource budgets independent of caller rounding.",
-      "evidence": "rsi/evidence/bounded-planning.json",
-      "lesson": "Exact planning improved the combined score in three synthetic constrained queues and retained the prior result in two controls. Local per-plan median overhead was 3.6\u20138.3 microseconds.",
-      "status": "validated",
-      "tags": [
-        "planning",
-        "overhead",
-        "context"
       ]
     },
     "bounded-git-ancestry-audit": {
@@ -166,17 +143,6 @@
         "storage"
       ]
     },
-    "compact-scan-skips-graph": {
-      "conditions": "This applies to the brief CLI and retains the normal static analysis and finding coverage. Focused scans can still be dominated by Git discovery.",
-      "evidence": "rsi/evidence/brief-graph-effort.json",
-      "lesson": "All five compact results matched exactly. On the TypeScript fixture resolver calls fell from 70 to zero and median local scan time from 4.33 to 2.64 ms. The docs-only timing was slightly slower.",
-      "status": "validated",
-      "tags": [
-        "analysis",
-        "overhead",
-        "context"
-      ]
-    },
     "compare-measured-windows": {
       "conditions": "Use exact windows for paired measurements and equal duration for sequential replays. Demand, workload mix and coverage still need comparable evidence.",
       "evidence": "rsi/evidence/measured-window-match.json",
@@ -242,18 +208,6 @@
         "git",
         "benchmark",
         "quality"
-      ]
-    },
-    "exact-local-net-value": {
-      "conditions": "This guarantees arithmetic for supported decimal inputs in the tested contexts. Input uncertainty and missing overhead still govern whether a real intervention can be attributed. Shared input validation also checks signed magnitude without rounding the value.",
-      "evidence": "rsi/evidence/net-value-precision.json",
-      "lesson": "The net-value fixture lost one cent under tight precision and a 30-decimal margin under standard precision. A fixed context preserved both signs, uncertainty and valid bounds.",
-      "status": "validated",
-      "tags": [
-        "pricing",
-        "analysis",
-        "overhead",
-        "regression"
       ]
     },
     "exact-policy-boundaries": {
