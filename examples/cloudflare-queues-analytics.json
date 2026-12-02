@@ -3,11 +3,27 @@
   "scope": "one-queue-observation-window",
   "account": "account-alias",
   "window": {"start": "2026-12-01T00:00:00Z", "end": "2026-12-02T00:00:00Z"},
+  "group_limit": 10,
   "response": {
     "data": {
       "viewer": {
         "accounts": [
           {"queueMessageOperationsAdaptiveGroups": [{"sum": {"billableOperations": 1250000, "bytes": 16000000}}]}
+        ]
+      }
+    }
+  },
+  "action_response": {
+    "data": {
+      "viewer": {
+        "accounts": [
+          {
+            "queueMessageOperationsAdaptiveGroups": [
+              {"dimensions": {"actionType": "ReadMessage"}, "sum": {"billableOperations": 650000, "bytes": 11000000}},
+              {"dimensions": {"actionType": "WriteMessage"}, "sum": {"billableOperations": 400000, "bytes": 3000000}},
+              {"dimensions": {"actionType": "DeleteMessage"}, "sum": {"billableOperations": 200000, "bytes": 2000000}}
+            ]
+          }
         ]
       }
     }
