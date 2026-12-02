@@ -1,0 +1,51 @@
+{
+  "suites": {
+    "bounded-audit-history-frontier": {
+      "edited": [
+        "tree-candidate",
+        "reversed-candidate"
+      ],
+      "fallback": [
+        "unavailable-extension",
+        "malformed-extension"
+      ],
+      "initial_size": 512,
+      "max_extension": 1536,
+      "max_frontier": 32,
+      "min_saved_native": 12,
+      "old": "validated-weekday-forecast",
+      "ordinary": [
+        "quick",
+        "small",
+        "recent",
+        "one-old",
+        "short-graph"
+      ],
+      "quality": "Extend only the bounded Git commit frontier when several pinned references are outside the first walk. Preserve all verdicts and native checks when ancestry is unavailable, insufficient or false. Verify small, recent, malformed and short-history cases.",
+      "recent": [
+        "worker-local-http-validator",
+        "audit-shared-pinned-blobs",
+        "offline-audit-git-object-access",
+        "offline-discovery-git-diff",
+        "combined-response-token-residual",
+        "partial-token-quota-bounds",
+        "offline-http-validator-replay",
+        "bounded-first-read-http-validator"
+      ],
+      "scenarios": [
+        "full",
+        "quick",
+        "small",
+        "recent",
+        "one-old",
+        "short-graph",
+        "unavailable-extension",
+        "malformed-extension",
+        "tree-candidate",
+        "reversed-candidate"
+      ],
+      "state_revision": "387521ad1891dead9fb6a661051d560d27b40aae"
+    }
+  },
+  "version": 1
+}
