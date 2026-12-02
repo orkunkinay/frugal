@@ -254,6 +254,8 @@ At the same 10-byte capacity, an admission limit reduced eight reads to four on 
 
 Idle expiry reduced three reads to one in a hot trace under the same five-second deadline. Its oldest hit was 12 seconds past the original write. An explicit invalidation reduced that age to six seconds. Twelve controls and eighty seeded cases matched the independent calculation. A separate local five-run comparison of a cold trace with 20,000 requests and 16 capacities took 604 ms with idle age tracking versus 318 ms with write expiry. [Idle expiry evidence](../rsi/evidence/cache-idle-expiry-replay.json)
 
+A ten-second write-age bound reduced the hot trace's oldest hit from twelve seconds to nine and increased origin reads from one to two. In a different trace, removing the old object preserved a fresh entry and saved one read. Twelve controls and eighty seeded replays passed, including equal deadlines and cases where the idle deadline had already passed first. [Age-bound evidence](../rsi/evidence/cache-absolute-age-cap.json)
+
 ## Measure overlapping work and its latency cost
 
 Sharing a twelve-request burst reduced modeled origin starts from twelve to one. The disjoint trace avoided none. Sharing a slow first response saved two origin starts, but two users waited longer and the largest delay was 185 ms. The seven valid cases and 120 seeded cases matched the independent scheduler. A 20,000-request local input took 14 ms. Use this to compare only work the application has verified can share a result. [Overlap evidence](../rsi/evidence/coalescing-overlap-replay.json)
@@ -501,6 +503,7 @@ python3 benchmarks/rsi_cache_admission.py --anchor e1c16dc --baseline c4ef18b
 python3 benchmarks/rsi_token_usage.py --anchor 396628d --baseline 8c1b5f2
 python3 benchmarks/rsi_prompt_shortening.py --anchor a3044bd --baseline edf02b6
 python3 benchmarks/rsi_cache_idle_expiry.py --anchor 7e6bfbe --baseline 8179b80
+python3 benchmarks/rsi_cache_age_cap.py --anchor 7352694 --baseline 9dedaa4
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
