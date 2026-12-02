@@ -1,0 +1,82 @@
+{
+  "candidate_base": "4951aca8f0d617310e4cba88d68d7669dd0afee9",
+  "candidate_dirty": false,
+  "elapsed_ms": 0,
+  "passed": null,
+  "protocol_anchor": "4951aca8f0d617310e4cba88d68d7669dd0afee9",
+  "protocol_digest": "b4da06f130653d69d9a41e8427127915a12aa808d201e1b894e2f77231b3e673",
+  "rows": {
+    "aligned": {
+      "error": "expected a reviewed Cloudflare queue analytics envelope",
+      "private": true
+    },
+    "category-shape": {
+      "error": "expected a reviewed Cloudflare queue analytics envelope",
+      "private": true
+    },
+    "descriptive-null": {
+      "error": "expected a reviewed Cloudflare queue analytics envelope",
+      "private": true
+    },
+    "dimensions": {
+      "error": "expected a reviewed Cloudflare queue analytics envelope",
+      "private": true
+    },
+    "duplicate": {
+      "error": "expected a reviewed Cloudflare queue analytics envelope",
+      "private": true
+    },
+    "empty": {
+      "error": "expected a reviewed Cloudflare queue analytics envelope",
+      "private": true
+    },
+    "missing-limit": {
+      "error": "expected a reviewed Cloudflare queue analytics envelope",
+      "private": true
+    },
+    "ordinary": {
+      "private": true,
+      "result": null,
+      "unchanged": true
+    },
+    "over": {
+      "error": "expected a reviewed Cloudflare queue analytics envelope",
+      "private": true
+    },
+    "partial-error": {
+      "error": "expected a reviewed Cloudflare queue analytics envelope",
+      "private": true
+    },
+    "partial-values": {
+      "error": "expected a reviewed Cloudflare queue analytics envelope",
+      "private": true
+    },
+    "too-many": {
+      "error": "expected a reviewed Cloudflare queue analytics envelope",
+      "private": true
+    },
+    "truncated": {
+      "error": "expected a reviewed Cloudflare queue analytics envelope",
+      "private": true
+    },
+    "under": {
+      "error": "expected a reviewed Cloudflare queue analytics envelope",
+      "private": true
+    },
+    "unknown-action": {
+      "error": "expected a reviewed Cloudflare queue analytics envelope",
+      "private": true
+    },
+    "unknown-total": {
+      "error": "expected a reviewed Cloudflare queue analytics envelope",
+      "private": true
+    },
+    "zero": {
+      "error": "expected a reviewed Cloudflare queue analytics envelope",
+      "private": true
+    }
+  },
+  "suite": "cloudflare-queue-action-attribution",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
