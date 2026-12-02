@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "suites": {
+    "bounded-telemetry-snapshot-buffer": {
+      "scenarios": ["mutated-critical", "healthy", "over-cap-healthy", "over-cap-critical", "zero-cap", "at-cap", "static-critical", "empty", "isolation", "seeded"],
+      "quality": "Preserve exact critical serialized chronology despite subsequent mutation. Bound captured state per request and flush the oldest snapshot when full so critical context is retained. Stable inputs, zero capacity and interleaved requests must keep their expected records.",
+      "trials": 100,
+      "minimum_wrong_late": 30,
+      "minimum_savings": 30,
+      "isolation": [[[0, 0, 0], [1, 2, 14]], [[0, 1, 7], [1, 3, 21]]],
+      "expected": {
+        "mutated-critical": [4, false],
+        "healthy": [0, null],
+        "over-cap-healthy": [4, null],
+        "over-cap-critical": [7, false],
+        "zero-cap": [3, null],
+        "at-cap": [0, null],
+        "static-critical": [3, true],
+        "empty": [0, null]
+      }
+    }
+  }
+}
