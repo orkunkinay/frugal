@@ -1,0 +1,84 @@
+{
+  "candidate_base": "b72f789222a76e1a2eb7c24f8bd7d1142765bf50",
+  "candidate_dirty": false,
+  "elapsed_ms": 488,
+  "passed": null,
+  "protocol_anchor": "b72f789222a76e1a2eb7c24f8bd7d1142765bf50",
+  "protocol_digest": "588c3fbe715b36c166c10174fff90b362a64aef3bce3a9464f2a2546034da19a",
+  "rows": {
+    "batch-missing": {
+      "fetches": 2,
+      "git_started": true,
+      "pack_growth": 2,
+      "result": {
+        "checked": 8,
+        "issues": {},
+        "pass_": true,
+        "version": 1
+      },
+      "transports": 2
+    },
+    "complete": {
+      "fetches": 0,
+      "git_started": true,
+      "pack_growth": 0,
+      "result": {
+        "checked": 1,
+        "issues": {},
+        "pass_": true,
+        "version": 1
+      },
+      "transports": 0
+    },
+    "legacy-no-lazy-variable": {
+      "fetches": 2,
+      "git_started": true,
+      "pack_growth": 2,
+      "result": {
+        "checked": 1,
+        "issues": {},
+        "pass_": true,
+        "version": 1
+      },
+      "transports": 2
+    },
+    "local-pins": {
+      "fetches": 0,
+      "git_started": true,
+      "pack_growth": 0,
+      "result": {
+        "checked": 1,
+        "issues": {},
+        "pass_": true,
+        "version": 1
+      },
+      "transports": 0
+    },
+    "missing-pins": {
+      "fetches": 2,
+      "git_started": true,
+      "pack_growth": 2,
+      "result": {
+        "checked": 1,
+        "issues": {},
+        "pass_": true,
+        "version": 1
+      },
+      "transports": 2
+    },
+    "quick": {
+      "fetches": 0,
+      "git_started": false,
+      "pack_growth": 0,
+      "result": {
+        "checked": 1,
+        "issues": {},
+        "pass_": true,
+        "version": 1
+      },
+      "transports": 0
+    }
+  },
+  "suite": "offline-audit-git-object-access",
+  "version": 1
+}
