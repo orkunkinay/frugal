@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "scope": "catalog-local-replay",
+  "source": "reviewed fixture",
+  "explain": [
+    {
+      "Plan": {
+        "Node Type": "Seq Scan",
+        "Plan Rows": 10,
+        "Actual Loops": 1,
+        "Actual Rows": 10,
+        "Rows Removed by Filter": 90,
+        "Shared Hit Blocks": 18,
+        "Shared Read Blocks": 0
+      },
+      "Execution Time": "0.42"
+    }
+  ]
+}

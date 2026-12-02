@@ -66,6 +66,12 @@ The Usage dashboard's total egress includes cached traffic. Its separate cached 
 
 Run `python3 scripts/frugal.py import-supabase envelope.json` on a reviewed transcription. Use the reconciliation format below with an extra `account` alias and no `required` field. Record `account/total_egress_gb` and `account/cached_egress_gb` in `GB` as `observability`. The command keeps the original readings under `reported` and puts the split under `estimates`. If the cached value is missing or incompatible, uncached usage stays unknown. Keep a separate billing source for gating actual cost.
 
+## PostgreSQL query plan evidence
+
+Run `python3 scripts/frugal.py import-postgres-plan examples/postgres-plan.json` on a version 1 envelope with a reviewed `scope`, `source` and one PostgreSQL JSON statement plan under `explain`. Keep the raw capture private. Frugal reads the file locally and reports only allowlisted counters and scan types. Use an existing reviewed capture. PostgreSQL executes the statement when collecting `EXPLAIN ANALYZE`. [PostgreSQL EXPLAIN guide](https://www.postgresql.org/docs/current/using-explain.html)
+
+Planned output rows are estimates. For supported executed scan nodes, the row-visit proxy combines emitted rows and filter or recheck rejects with the reported loop count. Per-loop averages may have been rounded. The root's buffer counts already include descendants. Unsupported scans and missing observations can leave the aggregate unknown. Use these counts to compare matched workloads and confirm product behavior separately. Provider charges, network transfer and index maintenance need their own evidence. [Local plan evidence](../rsi/evidence/postgres-execution-plan-evidence.json)
+
 ## Add or update a provider
 
 1. Add config or SDK signals in `engine/providers.py` and a positive and negative fixture. Keep the detector evidentiary.
