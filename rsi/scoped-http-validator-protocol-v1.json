@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "suites": {
+    "worker-local-http-validator": {
+      "scenarios": ["one", "fanout", "isolation", "gap", "restart", "zero", "opaque", "invalid", "seeded", "stress"],
+      "trials": 120,
+      "invalid": 7,
+      "legacy_error": "HTTP validation replay requires a versioned trace and capacities",
+      "examples": {
+        "one": [1, [6, 4, 4], [6, 4, 4]],
+        "fanout": [4, [12, 4, 4], [12, 1, 1]],
+        "isolation": [2, [12, 9, 9], [12, 12, 12]],
+        "gap": [2, [5, 3, 3], [5, 3, 3]],
+        "restart": [3, [5, 3, 3], [5, 1, 1]],
+        "zero": [2, [2], [2]],
+        "opaque": [2, [2, 2, 2], [2, 1, 1]]
+      },
+      "stress": [64, 1, 64, 64, 200000],
+      "quality": "Keep the unscoped report byte-identical. Compare aggregate local digest work with independently filtered workers while preserving global demand, transferred bytes and 304 outcomes. Account for duplicated capacity and explicit cold worker lifetimes, and combine only bounded opaque IDs."
+    }
+  }
+}

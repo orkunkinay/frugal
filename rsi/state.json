@@ -1438,6 +1438,24 @@
       "protocol_anchor": "e1c16dc198a1ab63c243c26e8b4317ea8d19d70e",
       "status": "accepted",
       "suite": "weighted-cache-object-admission"
+    },
+    "worker-local-http-validator": {
+      "estimate": {
+        "confidence": ".88",
+        "effort_usd": 2,
+        "experiment_usd": 0,
+        "generalisability": ".91",
+        "impact_usd": 79,
+        "implementation_usd": 9,
+        "information_usd": 29,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 46,
+        "tokens": 6200
+      },
+      "hypothesis": "A shared digest replay can hide repeated warmup when a deployment routes traffic across independent workers. Explicit worker lifetimes can expose duplicated work, and a partitioned trace can also show when isolation protects hot representations.",
+      "status": "queued",
+      "suite": null
     }
   },
   "protocol_anchor": "6f9b9a5f0063cd519d3cbb89ae9b0370d0e06e36",
