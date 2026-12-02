@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": "2026-12-02.3",
+  "revision": "2026-12-02.4",
   "profiles": {
     "vercel-hobby": {
       "currency": "USD",
@@ -143,6 +143,38 @@
               "up_to": null,
               "price": "0.03",
               "per": 1
+            }
+          ]
+        }
+      }
+    },
+    "supabase-log-drain": {
+      "currency": "USD",
+      "retrieved": "2026-12-02",
+      "valid_days": 60,
+      "fixed": 0,
+      "sources": [
+        "https://supabase.com/docs/guides/platform/manage-your-usage/log-drains"
+      ],
+      "meters": {
+        "hours": {
+          "unit": "h",
+          "billing_increment": 1,
+          "tiers": [
+            {
+              "up_to": null,
+              "price": "0.0822"
+            }
+          ]
+        },
+        "events": {
+          "unit": "count",
+          "billing_increment": 1000000,
+          "tiers": [
+            {
+              "up_to": null,
+              "price": "0.20",
+              "per": 1000000
             }
           ]
         }
