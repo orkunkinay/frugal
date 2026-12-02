@@ -204,6 +204,8 @@ The reverse trace linked changed TypeScript helpers and Python modules to the re
 
 `archive decision <id>` or `archive lesson <id>` removes explicitly selected entries from active state once Git holds the same records. Decision artifacts must also exist at that commit with the stored checksum. Queued work stays active. The receipt gives the commit and path for recovering the selected entries with `git show`. [Evidence](../rsi/evidence/bounded-archive.json)
 
+Use `python3 scripts/rsi.py lookup decision <id>` or `lookup lesson <id>` when an exact ID is known and the archive receipt is unavailable. Active entries take precedence and need zero Git processes. Local first-parent lookup reduced five or six Git processes to three in five controls, including an older record and a rejected one. The nine controls took 857 ms with temporary repository setup. The search defaults to 64 file revisions, stops at four MiB of snapshot data, and reports when a result was unavailable within those limits. [Lookup evidence](../rsi/evidence/bounded-historical-rsi-lookup.json)
+
 The checkpoint follow-up closed temporary handles before replacement, preserved the old file when replacement failed, and rejected archives outside the checkout before creating a lock. It also rejected a committed malformed report even when its bytes matched the stored checksum. File-sharing failure was simulated locally. [Evidence](../rsi/evidence/checkpoint-lifecycle.json) · [Python temporary file behavior](https://docs.python.org/3.11/library/tempfile.html)
 
 Six completed decisions and two overlapping lessons moved out of the active files after all 52 decisions passed verification. Use `git show f4b85f0:rsi/state.json` and `git show f4b85f0:rsi/knowledge.json` to recover them locally. The retained state still passed all 46 decision checks.
@@ -830,6 +832,7 @@ python3 benchmarks/rsi_shared_unknown_delta.py --anchor b409a64 --baseline 994a1
 python3 benchmarks/rsi_unknown_meter_position.py --anchor c1e9446 --baseline fe04ae5
 python3 benchmarks/rsi_reviewed_meter_ranges.py --anchor c2ba28e --baseline 136bac0
 python3 benchmarks/rsi_block_decision_question.py --anchor 458a5b7 --baseline 628e559
+python3 benchmarks/rsi_historical_lookup.py --anchor 007a27c --baseline 28d839a
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
