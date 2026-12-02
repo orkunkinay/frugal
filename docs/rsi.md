@@ -150,6 +150,8 @@ When a meter went missing at the latest complete snapshot, Frugal retained its l
 
 Two simultaneous record commands could both report success while one decision went missing. The recorder now holds a local lock across validation and replacement. Trials preserved distinct decisions, allowed one success for duplicate submissions, and allowed the second writer to finish when the first failed. [Evidence](../rsi/evidence/concurrent-recording.json)
 
+The follow-up moved independent validation outside the lock. Before writing, the recorder rereads the latest checkpoint and verifies that the selected entry, effective protocol anchor, and evidence bytes still match. An unrelated writer finished before the paused verifier in all eight controls. Duplicate submissions still stored exactly one decision. A changed artifact had previously produced a checksum mismatch after recording, and the new check refused to write it. The controlled suite dropped from 3.15 s to 18 ms because it removed waits on an artificial barrier. Single-writer performance was outside this comparison. The temporary fixture resolved platform-specific path aliases before the frozen baseline was captured. [Checkpoint evidence](../rsi/evidence/short-recording-critical-section.json)
+
 ## Composing finalized usage windows
 
 An opt-in additive mode resolved three finalized fragments to 10.25 units, including a real zero. Gaps, overlaps, duplicate reports, and provisional or unconfirmed fragments yielded no resolved total. Scope and unit checks still apply, and exact matching remains the default. The test covers controlled data; the archived Ambleout billing fields remain unknown. [Evidence](../rsi/evidence/additive-windows.json)
@@ -768,6 +770,7 @@ python3 benchmarks/rsi_cache_probe_budget.py --anchor 1fc2b00 --baseline 0c45464
 python3 benchmarks/rsi_marginal_meter_price.py --anchor f1e3f9f --baseline 9ad9314
 python3 benchmarks/rsi_rounded_marginal_price.py --anchor e34b0ce --baseline b91b60a
 python3 benchmarks/rsi_marginal_credit_bounds.py --anchor 4247151 --baseline 828dd77
+python3 benchmarks/rsi_record_lock_duration.py --anchor 00e33d1 --baseline 932a4d8
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
