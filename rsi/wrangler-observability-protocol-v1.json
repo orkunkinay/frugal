@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "suites": {
+    "wrangler-observability-declaration-evidence": {
+      "scenarios": [
+        "root",
+        "nested",
+        "environment",
+        "escaped",
+        "r2-together",
+        "invalid",
+        "non-finite",
+        "unrelated",
+        "comment-only",
+        "ordinary",
+        "broken",
+        "empty",
+        "wrong-file",
+        "capped"
+      ],
+      "expected": {
+        "root": {
+          "path": "wrangler.json",
+          "rows": [
+            {
+              "scope": "root",
+              "path": "wrangler.json",
+              "enabled": true,
+              "head_sampling_rate": "0.25"
+            }
+          ]
+        },
+        "nested": {
+          "path": "wrangler.toml",
+          "rows": [
+            {
+              "scope": "root",
+              "path": "wrangler.toml",
+              "enabled": true,
+              "logs": {
+                "enabled": true,
+                "invocation_logs": false,
+                "persist": false,
+                "export_configured": true
+              },
+              "traces": {
+                "enabled": true,
+                "head_sampling_rate": "0.01",
+                "persist": true
+              }
+            }
+          ]
+        },
+        "environment": {
+          "path": "worker/wrangler.jsonc",
+          "rows": [
+            {
+              "scope": "root",
+              "path": "worker/wrangler.jsonc",
+              "enabled": true
+            },
+            {
+              "scope": "environment",
+              "path": "worker/wrangler.jsonc",
+              "enabled": false,
+              "logs": {
+                "enabled": true,
+                "head_sampling_rate": "0"
+              }
+            }
+          ]
+        },
+        "escaped": {
+          "path": "wrangler.json",
+          "rows": [
+            {
+              "scope": "root",
+              "path": "wrangler.json",
+              "enabled": false
+            }
+          ]
+        },
+        "r2-together": {
+          "path": "wrangler.json",
+          "rows": [
+            {
+              "scope": "root",
+              "path": "wrangler.json",
+              "logs": {
+                "enabled": true
+              }
+            }
+          ]
+        },
+        "invalid": {
+          "path": "wrangler.json",
+          "rows": [
+            {
+              "scope": "root",
+              "path": "wrangler.json",
+              "unresolved_fields": [
+                "enabled",
+                "head_sampling_rate"
+              ],
+              "logs": {
+                "enabled": true,
+                "unresolved_fields": [
+                  "head_sampling_rate",
+                  "persist"
+                ]
+              },
+              "traces": {
+                "unresolved_fields": [
+                  "head_sampling_rate",
+                  "destinations"
+                ]
+              }
+            }
+          ]
+        },
+        "non-finite": {
+          "path": "wrangler.toml",
+          "rows": [
+            {
+              "scope": "root",
+              "path": "wrangler.toml",
+              "unresolved_fields": [
+                "head_sampling_rate"
+              ]
+            }
+          ]
+        },
+        "unrelated": null,
+        "comment-only": null,
+        "ordinary": null,
+        "broken": null,
+        "empty": null,
+        "wrong-file": null,
+        "capped": {
+          "path": "wrangler.json",
+          "rows": {
+            "first": {
+              "scope": "environment",
+              "path": "wrangler.json",
+              "enabled": true
+            },
+            "rows": 64
+          }
+        }
+      },
+      "overflow": 6,
+      "meters": [
+        "meter:cloudflare-observability/ingestion_gb",
+        "meter:cloudflare-observability/storage_gb_month"
+      ],
+      "quality": "Report explicitly declared Workers telemetry controls, retain separate root and environment evidence, distinguish unsound quantities and external exports, and redact names. Preserve existing provider graphs, read counts and absent/noisy cases with a bounded report."
+    }
+  }
+}

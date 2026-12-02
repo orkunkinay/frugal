@@ -1370,6 +1370,24 @@
       "status": "accepted",
       "suite": "vercel-beta-schedules"
     },
+    "wrangler-observability-declaration-evidence": {
+      "estimate": {
+        "confidence": ".94",
+        "effort_usd": 4,
+        "experiment_usd": 0,
+        "generalisability": ".94",
+        "impact_usd": 145,
+        "implementation_usd": 10,
+        "information_usd": 46,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 58,
+        "tokens": 7400
+      },
+      "hypothesis": "Discover locally declared observability collection settings before making byte-cost recommendations. Verify root and environment boundaries, malformed values, explicit export, lack of deployment proof, and no secret identifiers or extra file reads.",
+      "status": "queued",
+      "suite": "wrangler-observability-declaration-evidence"
+    },
     "wrangler-r2-declaration-discovery": {
       "baseline_commit": "9013b4173b1f2395213388cd27cbe13a5154b037",
       "estimate": {
