@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "rounded-marginal-meter-bounds": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                     "benchmarks/rsi_marginal_meter_price.py"),
     "continuous-marginal-meter-bounds": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "bounded-cache-probe-exploration": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                        "benchmarks/fixtures/cache_version_refresh.py",
@@ -174,6 +176,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "rounded-marginal-meter-bounds": ("rsi/rounded-marginal-protocol-v1.json",
+                                     "benchmarks/rsi_rounded_marginal_price.py"),
     "continuous-marginal-meter-bounds": ("rsi/marginal-meter-protocol-v1.json",
                                         "benchmarks/rsi_marginal_meter_price.py"),
     "bounded-cache-probe-exploration": ("rsi/cache-probe-budget-protocol-v1.json",
@@ -801,6 +805,13 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "rounded-marginal-meter-bounds":
+            row, old = rows["seeded"], reference["seeded"]
+            passed = (all([rows[name]["gross"], rows[name]["reason"]] == expected
+                          for name, expected in contract["expected"].items())
+                      and all(rows[name] == reference[name] for name in contract["unchanged"])
+                      and row["cases"] == row["matched"] == old["unavailable"] == contract["trials"]
+                      and row["targets"] == old["targets"] and row["unavailable"] == 0)
         elif suite == "continuous-marginal-meter-bounds":
             row, old = rows["seeded"], reference["seeded"]
             passed = (all(reference[name]["candidate"] is None and rows[name]["endpoint"] == reference[name]["endpoint"]

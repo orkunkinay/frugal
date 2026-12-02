@@ -3,6 +3,7 @@
 from bisect import bisect_right
 from decimal import Context, Decimal, localcontext
 from fractions import Fraction
+from math import ceil, floor
 
 from .cost import billing_increment, marginal_tiers, quote, round_billable_excess
 from .data import identifier, number, versioned
@@ -37,33 +38,69 @@ def charge_curve(rate, allowance):
     return starts, ceiling, charge
 
 
+def difference_bounds(charge, breaks, low, high, quantity, *, integral=False):
+    """Bound incremental charges over a continuous or whole-block interval."""
+    points = {low}
+    if high is not None:
+        points.add(high)
+    # The marginal price changes slope when either end of the increment crosses a breakpoint.
+    for boundary in breaks:
+        for crossing in (boundary, boundary - quantity):
+            neighboring = (floor(crossing), ceil(crossing)) if integral else (crossing,)
+            points.update(point for point in neighboring if point >= low and (high is None or point <= high))
+    differences = [charge(start + quantity) - charge(start) for start in points]
+    return min(differences), max(differences)
+
+
+def rounded_difference_bounds(charge, breaks, allowance, increment, low, high, quantity):
+    def block_charge(position):
+        return charge(allowance + position * increment)
+
+    bounds = []
+    if low <= allowance:
+        below_end = allowance if high is None else min(high, allowance)
+        # Before the allowance, the prior charge is zero and the new charge is monotone.
+        bounds.extend(charge(allowance + round_billable_excess(max(0, start + quantity - allowance), increment))
+                      for start in (low, below_end))
+        if high is not None and high <= allowance:
+            return min(bounds), max(bounds)
+
+    left = (max(low, allowance) - allowance) / increment
+    right = None if high is None else (high - allowance) / increment
+    added = quantity / increment
+    whole = floor(added)
+    fraction = added - whole
+    first, last = ceil(left), None if right is None else ceil(right)
+    ranges = [(ceil(left + fraction), last, whole)]
+    if fraction:
+        # In block k, the extra block is triggered strictly after k - fraction.
+        # The exact threshold belongs to the smaller block count.
+        ranges.append((first, None if right is None else ceil(right + fraction) - 1, whole + 1))
+    block_breaks = [(point - allowance) / increment for point in breaks]
+    for first, last, additional in ranges:
+        if last is None or first <= last:
+            bounds.extend(difference_bounds(block_charge, block_breaks, first, last, additional, integral=True))
+    return min(bounds), max(bounds)
+
+
 def gross_bounds(rate, low, high, quantity):
     if "included" not in rate and "tiers" not in rate and "billing_increment" not in rate:
         return None, "unpriced-quantity"
     allowance = Fraction(number(rate.get("included", 0)))
     raw_increment = billing_increment(rate)
     breaks, ceiling, charge = charge_curve(rate, allowance)
-    if raw_increment is not None:
-        if low != high:
-            return None, "variable-rounded-position"
-        increment = Fraction(raw_increment)
-        before = allowance + round_billable_excess(max(0, low - allowance), increment)
-        after = allowance + round_billable_excess(max(0, low + quantity - allowance), increment)
-        if ceiling is not None and after > ceiling:
-            return None, "unpriced-quantity"
-        cost = charge(after) - charge(before)
-        return (cost, cost), None
-    if ceiling is not None and (high is None or high + quantity > ceiling):
+    if ceiling is not None and high is None:
         return None, "unpriced-quantity"
-    points = {low}
-    if high is not None:
-        points.add(high)
-    # The marginal price changes slope when either end of the increment crosses a breakpoint.
-    for boundary in breaks:
-        points.update(point for point in (boundary, boundary - quantity)
-                      if point >= low and (high is None or point <= high))
-    differences = [charge(start + quantity) - charge(start) for start in points]
-    return (min(differences), max(differences)), None
+    if raw_increment is None:
+        if ceiling is not None and high + quantity > ceiling:
+            return None, "unpriced-quantity"
+        return difference_bounds(charge, breaks, low, high, quantity), None
+    increment = Fraction(raw_increment)
+    if ceiling is not None:
+        maximum = allowance + round_billable_excess(max(0, high + quantity - allowance), increment)
+        if maximum > ceiling:
+            return None, "unpriced-quantity"
+    return rounded_difference_bounds(charge, breaks, allowance, increment, low, high, quantity), None
 
 
 def decimal_money(value, *, upper=False):
