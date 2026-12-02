@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "suites": {
+    "bounded-cache-version-refresh": {
+      "scenarios": ["stable", "churn", "cold", "late-duplicate", "missing-notification", "weak-authority", "timeout", "permission", "deletion", "expensive-probes", "seeded"],
+      "trials": 60,
+      "minimum_improvements": 10,
+      "scenarios_outcome": {
+        "stable": [6, 1, 5, 0, 0, "1.70", true],
+        "churn": [6, 6, 5, 0, 0, "7.70", true],
+        "cold": [6, 6, 0, 0, 0, "7.20", true],
+        "late-duplicate": [4, 3, 2, 0, 0, "3.95", true],
+        "missing-notification": [3, 2, 2, 2, 1, "2.80", true],
+        "weak-authority": [3, 2, 2, 5, 4, "2.80", false],
+        "timeout": [4, 2, 3, 0, 0, "2.50", true],
+        "permission": [2, 1, 1, 0, 0, "1.30", true],
+        "deletion": [3, 2, 2, 0, 0, "2.60", true],
+        "expensive-probes": [6, 1, 5, 0, 0, "7.45", true]
+      }
+    }
+  }
+}
