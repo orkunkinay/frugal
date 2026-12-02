@@ -432,6 +432,8 @@ The audit stays local in a partial clone. The old audit fetched two missing obje
 
 The same local transport restriction now applies to Git diff discovery. The old name-only diff fetched one missing tree in a tree-filtered clone. The revised scan reported the missing local tree with zero transfers and zero new packs. A blob-filtered checkout, a hydrated base, a nested directory and a broad scan preserved their results. The eight-case local suite took 734 ms. [Diff discovery evidence](../rsi/evidence/offline-discovery-git-diff.json)
 
+When several pins lie beyond the first 512 commits, the deep audit can walk from the cut parents within a second fixed budget. In a 61-decision snapshot, 393 additional rows in one command replaced 21 native ancestry commands. All ten controls retained their verdicts, including invalid candidates and unavailable or malformed history. The first recorded full comparison was slower, from 361 ms to 2,386 ms. Six alternating repetitions in separate processes had medians of 244 ms and 114 ms. The reproducible reduction is in subprocess count. The earlier blob batching suite fixes the ancestry command counts at its original revision. [Ancestry evidence](../rsi/evidence/bounded-audit-history-frontier.json) · [All elapsed samples](../rsi/evidence/bounded-audit-history-frontier-timing.json)
+
 Five older decisions and five overlapping notes moved out of the active checkpoint after 62 records passed deep verification. All 57 retained records passed afterward. Recover the older entries with `git show 983365f:rsi/state.json` or `git show 983365f:rsi/knowledge.json`.
 
 ## Preserve exact net value at break-even
@@ -690,6 +692,7 @@ python3 benchmarks/rsi_scoped_http_validator.py --anchor 05e075a --baseline a92b
 python3 benchmarks/rsi_audit_blob_batch.py --anchor e0477c5 --baseline 66509c8
 python3 benchmarks/rsi_local_audit_git.py --anchor b72f789 --baseline beabded
 python3 benchmarks/rsi_local_diff_git.py --anchor 9546c74 --baseline d8f01eb
+python3 benchmarks/rsi_audit_history_frontier.py --anchor 0f039c8 --baseline ea9532d
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
