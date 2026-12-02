@@ -1,0 +1,94 @@
+{
+  "candidate_base": "e7af33a6b2eab8990884a526902897c49977f9d0",
+  "candidate_dirty": false,
+  "elapsed_ms": 6316,
+  "passed": null,
+  "protocol_anchor": "e7af33a6b2eab8990884a526902897c49977f9d0",
+  "protocol_digest": "513b0d7afa039867acda4a2456121a03319031016006d81e18d4fcbda1400615",
+  "rows": {
+    "already-sent": {
+      "count_only": {
+        "outcomes": {
+          "primary": "ok"
+        },
+        "physical": {
+          "primary": 1
+        }
+      },
+      "with_deadline": null
+    },
+    "detached": {
+      "count_only": {
+        "outcomes": {
+          "child": "ok",
+          "primary": "ok"
+        },
+        "physical": {
+          "child": 1,
+          "primary": 2
+        }
+      },
+      "with_deadline": null
+    },
+    "external-cancel": {
+      "count_only": {
+        "outcomes": {
+          "primary": "cancelled"
+        },
+        "physical": {
+          "primary": 1
+        }
+      },
+      "with_deadline": null
+    },
+    "fast": {
+      "count_only": {
+        "outcomes": {
+          "primary": "ok"
+        },
+        "physical": {
+          "primary": 1
+        }
+      },
+      "with_deadline": null
+    },
+    "fresh-operation": {
+      "count_only": {
+        "outcomes": {
+          "fresh": "ok",
+          "primary": "ok"
+        },
+        "physical": {
+          "fresh": 1,
+          "primary": 2
+        }
+      },
+      "with_deadline": null
+    },
+    "retry-sleep": {
+      "count_only": {
+        "outcomes": {
+          "primary": "ok"
+        },
+        "physical": {
+          "primary": 2
+        }
+      },
+      "with_deadline": null
+    },
+    "swallowed-cancel": {
+      "count_only": {
+        "outcomes": {
+          "primary": "ok"
+        },
+        "physical": {
+          "primary": 1
+        }
+      },
+      "with_deadline": null
+    }
+  },
+  "suite": "async-model-operation-deadline",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
