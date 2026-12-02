@@ -1,0 +1,324 @@
+{
+  "baseline_commit": "9a9f7a707fc5be99a767a2802684a35b839f6ea9",
+  "candidate_base": "d45db22b06c415ddcd41b913fbac8a55027309ca",
+  "candidate_dirty": false,
+  "elapsed_ms": 1,
+  "passed": true,
+  "protocol_anchor": "8a2347d443369d2d5dbe5cbffc75845d4dd80dde",
+  "protocol_digest": "13b2c5254c8fe20730052d563fc681ab4a71e42950ab32e35ee0a05fc4a3408f",
+  "rows": {
+    "actual-zero": {
+      "available": true,
+      "error": null,
+      "missing": 0,
+      "operations": {
+        "GetObject": "0"
+      },
+      "partial": true,
+      "private": true,
+      "scoped": true,
+      "totals": [
+        [
+          null,
+          null
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ],
+      "truncated": false,
+      "unchanged": true,
+      "unclassified": 0
+    },
+    "another-account": {
+      "available": true,
+      "error": "expected an export scoped to one Cloudflare account",
+      "private": true,
+      "unchanged": true
+    },
+    "at-limit": {
+      "available": true,
+      "error": null,
+      "missing": 0,
+      "operations": {
+        "GetObject": "7",
+        "PutObject": "2"
+      },
+      "partial": true,
+      "private": true,
+      "scoped": true,
+      "totals": [
+        [
+          null,
+          "2"
+        ],
+        [
+          null,
+          "7"
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ],
+      "truncated": true,
+      "unchanged": true,
+      "unclassified": 0
+    },
+    "bad-count": {
+      "available": true,
+      "error": "decimal must be finite and within the supported range and precision",
+      "private": true,
+      "unchanged": true
+    },
+    "bad-limit": {
+      "available": true,
+      "error": "R2 operation group limit must be between 1 and 10000",
+      "private": true,
+      "unchanged": true
+    },
+    "duplicate": {
+      "available": true,
+      "error": "R2 operations require one group per action",
+      "private": true,
+      "unchanged": true
+    },
+    "empty": {
+      "available": true,
+      "error": null,
+      "missing": 0,
+      "operations": {},
+      "partial": true,
+      "private": true,
+      "scoped": true,
+      "totals": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ],
+      "truncated": false,
+      "unchanged": true,
+      "unclassified": 0
+    },
+    "extra-dimension": {
+      "available": true,
+      "error": "R2 operation groups must use only actionType and sum.requests",
+      "private": true,
+      "unchanged": true
+    },
+    "graphql-errors": {
+      "available": true,
+      "error": "Cloudflare Analytics response contains errors",
+      "private": true,
+      "unchanged": true
+    },
+    "max-window": {
+      "available": true,
+      "error": null,
+      "missing": 0,
+      "operations": {
+        "HeadObject": "9"
+      },
+      "partial": true,
+      "private": true,
+      "scoped": true,
+      "totals": [
+        [
+          null,
+          null
+        ],
+        [
+          "9",
+          "9"
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ],
+      "truncated": false,
+      "unchanged": true,
+      "unclassified": 0
+    },
+    "missing-action": {
+      "available": true,
+      "error": null,
+      "missing": 0,
+      "operations": {
+        "GetObject": "4"
+      },
+      "partial": true,
+      "private": true,
+      "scoped": true,
+      "totals": [
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          "4"
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          "9",
+          "9"
+        ]
+      ],
+      "truncated": false,
+      "unchanged": true,
+      "unclassified": 1
+    },
+    "mixed": {
+      "available": true,
+      "error": null,
+      "missing": 0,
+      "operations": {
+        "DeleteObject": "7",
+        "GetObject": "20.5",
+        "HeadObject": "5",
+        "ListObjects": "20",
+        "PutObject": "3"
+      },
+      "partial": true,
+      "private": true,
+      "scoped": true,
+      "totals": [
+        [
+          "23",
+          "23"
+        ],
+        [
+          "25.5",
+          "25.5"
+        ],
+        [
+          "7",
+          "7"
+        ],
+        [
+          null,
+          null
+        ]
+      ],
+      "truncated": false,
+      "unchanged": true,
+      "unclassified": 0
+    },
+    "over-limit": {
+      "available": true,
+      "error": "R2 operation groups exceed the recorded limit",
+      "private": true,
+      "unchanged": true
+    },
+    "unclassified": {
+      "available": true,
+      "error": null,
+      "missing": 0,
+      "operations": {
+        "GetObject": "4",
+        "PutObject": "9"
+      },
+      "partial": true,
+      "private": true,
+      "scoped": true,
+      "totals": [
+        [
+          null,
+          "9"
+        ],
+        [
+          null,
+          "4"
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          "8",
+          "8"
+        ]
+      ],
+      "truncated": false,
+      "unchanged": true,
+      "unclassified": 1
+    },
+    "unknown-count": {
+      "available": true,
+      "error": null,
+      "missing": 1,
+      "operations": {
+        "GetObject": "5",
+        "ListObjects": "10",
+        "PutObject": null
+      },
+      "partial": true,
+      "private": true,
+      "scoped": true,
+      "totals": [
+        [
+          null,
+          "10"
+        ],
+        [
+          "5",
+          "5"
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ],
+      "truncated": false,
+      "unchanged": true,
+      "unclassified": 0
+    },
+    "wide-window": {
+      "available": true,
+      "error": "R2 operation analytics windows cannot exceed 31 days",
+      "private": true,
+      "unchanged": true
+    },
+    "workers": "db8220177cac726c1ed4cc8b94b1b20d2ff3dcbbb562a06c54ecb8b4daff679f"
+  },
+  "suite": "r2-action-analytics-import",
+  "version": 1
+}

@@ -541,6 +541,19 @@
         "performance"
       ]
     },
+    "r2-attempted-actions-and-pricing-scope": {
+      "conditions": "Use one reviewed GraphQL summary grouped only by actionType and an explicit group limit. Observed attempts can be sampled, truncated or unclassified. Billing exemptions and storage classes still need separate evidence.",
+      "evidence": "rsi/evidence/r2-action-analytics-import.json",
+      "lesson": "The converter classified known actions while suppressing private unknown labels, preserving zero and retaining known subtotals when a class could not be resolved. All four R2 billable operation counters stayed unknown.",
+      "status": "validated",
+      "tags": [
+        "cloudflare",
+        "r2",
+        "storage",
+        "measurement",
+        "analysis"
+      ]
+    },
     "r2-operations-and-retrieval-evidence": {
       "conditions": "Use one alias per R2 billing account. Review storage quantities including applicable minimum retention, and provide retrieved bytes separately from operation counts. Workers and other attached services are separately metered.",
       "evidence": "rsi/evidence/cloudflare-r2-rounded-catalog.json",
