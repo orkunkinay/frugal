@@ -637,6 +637,18 @@
         "caching"
       ]
     },
+    "round-monthly-billable-excess-once": {
+      "conditions": "Specify the increment only where the tariff rounds the monthly post-allowance meter. Combine all applicable usage sharing the account first. Raw usage, rounded units and known costs remain distinct.",
+      "evidence": "rsi/evidence/rounded-monthly-billable-quantities.json",
+      "lesson": "One operation beyond a million-unit allowance now prices one full billing unit if explicitly configured. The calculator passed 120 rational comparisons and exact tests at 30 decimal places with unchanged legacy quotes.",
+      "status": "validated",
+      "tags": [
+        "pricing",
+        "storage",
+        "allowance",
+        "analysis"
+      ]
+    },
     "sanitized-postgres-plan-work": {
       "conditions": "Use a reviewed offline capture and retain no raw query or schema text in reports. Scan visits are approximate, may omit some work, and cannot be put on an invoice. Confirm query outputs, permissions and workload independently.",
       "evidence": "rsi/evidence/postgres-execution-plan-evidence.json",

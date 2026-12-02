@@ -1,0 +1,195 @@
+{
+  "baseline_commit": "9e8beac5440fcfc8ba63a592b770fa7f44c50389",
+  "candidate_base": "1eafe9c5c5bd66e8f3d549bd36979ff4022adb42",
+  "candidate_dirty": false,
+  "elapsed_ms": 6,
+  "passed": true,
+  "protocol_anchor": "9f85068c6f8945882c21a9df70968431f3af3235",
+  "protocol_digest": "a3295506843ecc35ff38df40148686273697897de54e05ddf8da462eaf574f8b",
+  "rows": {
+    "capped-free-only": {
+      "error": "billing increment requires explicit price tiers",
+      "legacy": "6f0537c72efeb332bec05886c012de2d3b81c7a9a73940e52e544aabcd72251f"
+    },
+    "credit": {
+      "direct": true,
+      "error": null,
+      "legacy": "5c98008d79d9cf098f7f0d2b717d24ab4fdfc5789750b2e55ba4cec6f8b599ce",
+      "line": [
+        "2",
+        "0",
+        "0.001",
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    "exact-allowance": {
+      "direct": true,
+      "error": null,
+      "legacy": "e65addad356f5f84a95ed8f9e6727d536a2b16eaffd5aa98edeae61d42943770",
+      "line": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "fraction-over": {
+      "direct": true,
+      "error": null,
+      "legacy": "79c0977cd9796c35eb51715cac9c9475f3ce277719ac7aca0430c37dc1278b9a",
+      "line": [
+        "2",
+        "0",
+        "0.1",
+        "1",
+        "2",
+        "0"
+      ]
+    },
+    "legacy": {
+      "direct": true,
+      "error": null,
+      "legacy": "50b7e973494dc165ea2121911ba2927d945fbdbeff85c7b4cdfd9a644540406a",
+      "line": [
+        "4.2",
+        "0",
+        "2.1",
+        "absent",
+        "4.2",
+        "0"
+      ]
+    },
+    "marginal": {
+      "direct": true,
+      "error": null,
+      "legacy": "f5ee057c41c88569d63fa666bc034c282b183ee65c7208f47f179eab83a54ca0",
+      "line": [
+        "7",
+        "0",
+        "4.1",
+        "6",
+        "7",
+        "0"
+      ]
+    },
+    "operations": {
+      "direct": true,
+      "error": null,
+      "legacy": "c889302dca6c3ee76762745b5d408ab9fc91ebeca318d57c4f3313ca251606ba",
+      "line": [
+        "4.5",
+        "0",
+        "1",
+        "1000000",
+        "4.5",
+        "0"
+      ]
+    },
+    "precise-exact": {
+      "direct": true,
+      "error": null,
+      "legacy": "ea07e3e18d8749c90ac16c2fc002e28ebea3949f65987b1fe8a2a6a70ea739df",
+      "line": [
+        "0.042",
+        "0",
+        "0.021",
+        "0.021",
+        "0.042",
+        "0"
+      ]
+    },
+    "precise-excess": {
+      "direct": true,
+      "error": null,
+      "legacy": "48ee54bff1bb97d79b27930dffa5ee3b61f7ad3255caaed8f47c5050bb226911",
+      "line": [
+        "2",
+        "0",
+        "0.000000000000000000000000000001",
+        "1",
+        "2",
+        "0"
+      ]
+    },
+    "precise-increment": {
+      "direct": true,
+      "error": null,
+      "legacy": "3805733c9e0e224c06cad665681d25ff664090b975e75589fd49bb4a2fb3ecf4",
+      "line": [
+        "0.056",
+        "0",
+        "0.021000000000000000000000000001",
+        "0.028",
+        "0.056",
+        "0"
+      ]
+    },
+    "rounded-beyond-cap": {
+      "direct": true,
+      "error": null,
+      "legacy": "f5ee057c41c88569d63fa666bc034c282b183ee65c7208f47f179eab83a54ca0",
+      "line": [
+        null,
+        "0",
+        "4.1",
+        "6",
+        null,
+        "0"
+      ]
+    },
+    "seeded": {
+      "correct": 120,
+      "tested": 120,
+      "trials": 120
+    },
+    "unavailable": {
+      "direct": true,
+      "error": null,
+      "legacy": "12890d20867d2b9882903455f43ca35286c45cbea63c92433e15fa3bc2885012",
+      "line": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        "0"
+      ]
+    },
+    "unused": {
+      "direct": true,
+      "error": null,
+      "legacy": "dde70ecf3e2d1fc06788a57af04661bba48d7b5874e6c3c54d38ff6ee6c09fb3",
+      "line": [
+        "0",
+        "0.001",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "whole-block": {
+      "direct": true,
+      "error": null,
+      "legacy": "a468ea89d4b2a2a0090ad9cdbfa9be585f31cb515f57ab10b1845a12dcf4d50e",
+      "line": [
+        "2",
+        "0",
+        "1",
+        "1",
+        "2",
+        "0"
+      ]
+    },
+    "zero-increment": {
+      "error": "billing increment must be positive",
+      "legacy": "a468ea89d4b2a2a0090ad9cdbfa9be585f31cb515f57ab10b1845a12dcf4d50e"
+    }
+  },
+  "suite": "rounded-monthly-billable-quantities",
+  "version": 1
+}

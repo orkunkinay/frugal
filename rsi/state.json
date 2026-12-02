@@ -1238,6 +1238,7 @@
       "suite": "rls-statement-invariant-helper-work"
     },
     "rounded-monthly-billable-quantities": {
+      "baseline_commit": "9e8beac5440fcfc8ba63a592b770fa7f44c50389",
       "estimate": {
         "confidence": ".96",
         "effort_usd": 3,
@@ -1251,9 +1252,13 @@
         "seconds": 55,
         "tokens": 7600
       },
+      "evidence": "rsi/evidence/rounded-monthly-billable-quantities.json",
+      "evidence_sha256": "6420071088ef26d7eb85c9b902add0cd9698218a37a3c53d32dcfd2d0e1d50c1",
+      "experiment_elapsed_ms": "6",
       "hypothesis": "Some usage products charge in whole billing increments. Model exact round-up once per post-allowance monthly meter, keep physical usage distinct, and test tiers, allowance crossings and high-precision boundaries before adding a priced storage profile.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "9f85068c6f8945882c21a9df70968431f3af3235",
+      "status": "accepted",
+      "suite": "rounded-monthly-billable-quantities"
     },
     "sqlite-probe-wall-time": {
       "estimate": {
