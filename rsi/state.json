@@ -938,6 +938,24 @@
       "status": "accepted",
       "suite": "python-nested-model-retry-signal"
     },
+    "queue-durable-per-message-ack": {
+      "estimate": {
+        "confidence": ".95",
+        "effort_usd": 4,
+        "experiment_usd": 0,
+        "generalisability": ".96",
+        "impact_usd": 185,
+        "implementation_usd": 12,
+        "information_usd": 51,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 58,
+        "tokens": 7700
+      },
+      "hypothesis": "Acknowledging each message after its durable idempotent effect can shrink retry work without changing completed effects. Test early and late failures, including a failure after the effect commits, and separate queue reads from invocations.",
+      "status": "queued",
+      "suite": "queue-durable-per-message-ack"
+    },
     "queue-per-message-chunk-accounting": {
       "baseline_commit": "a37083de9ae987026a695bdcd0e52cc416998044",
       "estimate": {

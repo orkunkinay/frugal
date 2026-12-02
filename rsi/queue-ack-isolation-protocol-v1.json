@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "suites": {
+    "queue-durable-per-message-ack": {
+      "scenarios": ["early", "late", "after-commit", "mixed-sizes", "healthy", "empty", "seeded"],
+      "quality": "Acknowledge only after a durable effect or a durable idempotency hit. Keep decoded final state, ordered acknowledgements and no duplicate committed effects. Separately count provider deliveries, message chunk operations, handler calls and worker invocations. A crash after commit must preserve replay safety.",
+      "trials": 100,
+      "minimum_reductions": 50,
+      "expected": {
+        "early": [20, 20, 40, 40, 11, 11],
+        "late": [20, 12, 40, 32, 19, 11],
+        "after-commit": [20, 12, 40, 32, 19, 11],
+        "mixed-sizes": [14, 9, 28, 23, 8, 5],
+        "healthy": [10, 10, 30, 30, 10, 10],
+        "empty": [0, 0, 0, 0, 0, 0]
+      }
+    }
+  }
+}
