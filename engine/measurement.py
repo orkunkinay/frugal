@@ -19,6 +19,23 @@ def metrics(data):
     return output
 
 
+def usage_bounds(raw, usage):
+    if not isinstance(raw, dict):
+        raise ValueError("usage bounds require a meter mapping")
+    normalized = {}
+    for key, limits in raw.items():
+        if key not in usage or usage[key]["value"] is not None:
+            raise ValueError("usage bounds require a declared meter with an unavailable exact value")
+        if not isinstance(limits, dict) or set(limits) != {"low", "high"} or limits["low"] is None:
+            raise ValueError("usage bounds must have an ordered lower and upper endpoint")
+        low = number(limits["low"])
+        high = number(limits["high"]) if limits["high"] is not None else None
+        if high is not None and high < low:
+            raise ValueError("usage bounds must have an ordered lower and upper endpoint")
+        normalized[key] = dict(low=low, high=high)
+    return normalized
+
+
 def measurement(value):
     versioned(value)
     if not value["scope"] or not value["source"]:
@@ -28,6 +45,8 @@ def measurement(value):
         raise ValueError("invalid measurement coverage")
     output = dict(kind="measured", scope=value["scope"], workload=value.get("workload"),
                   coverage=coverage, usage=metrics(value["usage"]), source=value["source"])
+    if "usage_bounds" in value:
+        output["usage_bounds"] = usage_bounds(value["usage_bounds"], output["usage"])
     if "window" in value:
         output["window"] = utc_window(value["window"])
     if "cost" in value:

@@ -46,6 +46,29 @@ def regression_change(value, before, op):
     return ZERO if value == ZERO else None
 
 
+def constraint_outcome(value, threshold, op, exception):
+    if (value >= threshold if op == "min" else value <= threshold):
+        return "pass", None
+    if exception is not None:
+        bound = number(exception["bound"], signed=True)
+        if (value >= bound if op == "min" else value <= bound):
+            return "exception", exception["approval"]
+    return "violation", None
+
+
+def bounded_outcome(bounds, threshold, op, exception):
+    """Apply the same monotone policy to the best and worst feasible values."""
+    low, high = bounds["low"], bounds["high"]
+    worst, best = (low, high) if op == "min" else (high, low)
+    if worst is not None:
+        status, approval = constraint_outcome(worst, threshold, op, exception)
+        if status != "violation":
+            return status, approval
+    if best is not None and constraint_outcome(best, threshold, op, exception)[0] == "violation":
+        return "violation", None
+    return "unknown", None
+
+
 def match_workload(metrics, candidate, baseline):
     if not isinstance(metrics, dict) or not 1 <= len(metrics) <= 16:
         raise ValueError("match requires 1–16 workload metrics mapped to their units")
@@ -179,6 +202,12 @@ def _check(policy, candidate, baseline, as_of):
         op = rule["op"]
         if op not in {"max", "min"} | REGRESSION_OPERATORS:
             raise ValueError("unknown policy operator")
+        allow_bounded = rule.get("allow_bounded", False)
+        if type(allow_bounded) is not bool:
+            raise ValueError("allow_bounded must be a boolean")
+        if allow_bounded and (candidate["kind"] != "measured" or op not in {"max", "min"}
+                              or "per" in rule or rule["metric"] == "cost"):
+            raise ValueError("bounded evidence requires an absolute measured usage rule")
         threshold = number(rule["limit"])
         exact_threshold = threshold
         if "reserve" in rule:
@@ -201,24 +230,26 @@ def _check(policy, candidate, baseline, as_of):
         else:
             result = value
             exact_result = exact_value
+        exception = exceptions.get(rule_id)
+        if exception and today > calendar_date(exception["expires"]):
+            exception = None
+        approval = None
+        bounds = None
         if op in REGRESSION_OPERATORS and match_failure:
             status = match_failure
-        elif exact_result is None:
-            status = "unknown"
-            if op == "max_growth_percent" and before == ZERO and value is not None:
-                status = "growth-from-zero"
+        elif exact_result is not None:
+            status, approval = constraint_outcome(exact_result, exact_threshold, op, exception)
         else:
-            passes = exact_result >= exact_threshold if op == "min" else exact_result <= exact_threshold
-            status = "pass" if passes else "violation"
-        exception = exceptions.get(rule_id)
-        approval = None
-        if status == "violation" and exception and today <= calendar_date(exception["expires"]):
-            bound = number(exception["bound"], signed=True)
-            if (exact_result >= bound if op == "min" else exact_result <= bound):
-                status = "exception"
-                approval = exception["approval"]
-        checks.append(dict(id=rule_id, metric=rule["metric"], observed=value, baseline=before,
-                           result=result, limit=threshold, status=status, approval=approval))
+            status = "growth-from-zero" if op == "max_growth_percent" and before == ZERO and value is not None else "unknown"
+            if allow_bounded and candidate["usage"].get(rule["metric"], {}).get("unit") == rule["unit"]:
+                bounds = candidate.get("usage_bounds", {}).get(rule["metric"])
+                if bounds is not None:
+                    status, approval = bounded_outcome(bounds, exact_threshold, op, exception)
+        reading = dict(id=rule_id, metric=rule["metric"], observed=value, baseline=before,
+                       result=result, limit=threshold, status=status, approval=approval)
+        if bounds is not None:
+            reading["bounds"] = dict(bounds)
+        checks.append(reading)
     outcome = dict(version=1, kind=candidate["kind"], scope=candidate["scope"], checks=checks,
                    pass_=all(item["status"] in {"pass", "exception"} for item in checks))
     if matches is not None:
