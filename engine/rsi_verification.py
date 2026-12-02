@@ -13,6 +13,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "reporting-gap-high-band-transfer": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "priced-reporting-gap-headroom": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                       "benchmarks/rsi_unreported_headroom.py"),
     "unreported-allowance-headroom": ("benchmarks/frozen.py", "engine/git_evidence.py"),
@@ -56,6 +57,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "reporting-gap-high-band-transfer": ("rsi/reporting-gap-transfer-protocol-v1.json",
+                                         "benchmarks/rsi_reporting_gap_transfer.py"),
     "priced-reporting-gap-headroom": ("rsi/priced-headroom-protocol-v1.json", "benchmarks/rsi_priced_headroom.py"),
     "unreported-allowance-headroom": ("rsi/unreported-headroom-protocol-v1.json",
                                       "benchmarks/rsi_unreported_headroom.py"),
@@ -665,6 +668,15 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                 row["correct"] is True and row["observed"] == contract["targets"].get(key)
                 and number(row["quotes"][1]) - number(row["quotes"][0]) == contract["extra_quotes"][key])
                 for key, row in rows.items())
+        elif suite == "reporting-gap-high-band-transfer":
+            controls = contract["controls"]
+            passed = (rows == reference and all(row["correct"] is True and row["observed"] == controls.get(key)
+                      and row["count"] == (1 if key in controls else contract["holdouts_per_regime"])
+                      for key, row in rows.items())
+                      and all(row["results"]["high"].get("missed-crossing", 0) == 0 for row in rows.values())
+                      and any(number(row["results"]["high"].get("caught-crossing", 0)) >
+                              number(row["results"]["reported"].get("caught-crossing", 0)) for row in rows.values())
+                      and rows["unknown-price"]["results"]["high"] == {"unknown": 1})
         elif suite == "cache-retention-cost-inversion":
             matched = [rows[key] for key in contract["comparable_with_savings"]]
             passed = (rows == reference and all(row["correct"] is True for row in rows.values())
