@@ -57,6 +57,10 @@ def fixture(name):
         document = trace([message(10, 5000, (101, 100))])
     elif name == "fractional":
         document = trace([message(10, "2.3")])
+    elif name == "too-large":
+        document = trace([message(1, 127999, (2, 7))])
+    elif name == "clipped-to-limit":
+        document = trace([message(1, 127999, (0, 7))])
     return document
 
 
@@ -99,11 +103,11 @@ def generated(trials, implementation):
         for _ in range(rng.randrange(1, 8)):
             low = rng.randrange(49, 160)
             high = low + rng.randrange(8)
-            payload = rng.choice((64000, 128000)) - rng.randrange(180)
+            payload = min(128000 - low, rng.choice((64000, 128000)) - rng.randrange(180))
             messages, *actions = [rng.randrange(6) for _ in range(4)]
             cohorts.append(message(messages, payload, (low, high), actions))
             operation_totals = []
-            for metadata in range(low, high + 1):
+            for metadata in range(low, min(high, 128000 - payload) + 1):
                 units = len(range(0, payload + metadata, 64000))
                 operation_totals.append(messages * units * sum(actions))
             lo.append(min(operation_totals))

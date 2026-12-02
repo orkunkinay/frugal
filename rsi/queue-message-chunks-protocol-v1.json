@@ -17,6 +17,8 @@
         "partial",
         "reversed",
         "fractional",
+        "clipped-to-limit",
+        "too-large",
         "seeded"
       ],
       "trials": 100,
@@ -157,19 +159,19 @@
         "unknown-metadata": [
           null,
           3,
-          null,
+          6,
           [
             [
               1,
-              null
+              2
             ],
             [
               1,
-              null
+              2
             ],
             [
               1,
-              null
+              2
             ]
           ]
         ],
@@ -254,9 +256,31 @@
         },
         "fractional": {
           "error": "queue quantities require whole values"
+        },
+        "clipped-to-limit": [
+          6,
+          6,
+          6,
+          [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        ],
+        "too-large": {
+          "error": "accepted message minimum exceeds 128000 bytes"
         }
       },
-      "quality": "Round per message before counting its writes, reads and deletions. Include reviewed empty pull operations and meter evidence per stage. Carry unknown metadata and partial coverage as bounds. Independent exhaustive controls must preserve same-average payload differences and exact boundary behavior."
+      "quality": "Round per message before counting its writes, reads and deletions. Include reviewed empty pull operations and meter evidence per stage. Carry unknown metadata and partial coverage as bounds. Independent exhaustive controls must preserve same-average payload differences and exact boundary behavior. Apply the documented accepted message limit including metadata, and refuse an infeasible minimum."
     }
   }
 }
