@@ -172,6 +172,18 @@
         "pricing"
       ]
     },
+    "cooperative-model-operation-deadline": {
+      "conditions": "Apply one monotonic caller deadline around the whole cooperative operation alongside physical attempt limits. Distinguish work already sent and verify behavior when lower layers suppress cancellation.",
+      "evidence": "rsi/evidence/async-model-operation-deadline.json",
+      "lesson": "A cooperative operation deadline cancelled a pending SDK retry, reducing the mock from two physical calls to one. It preserved ordinary success, independent manual cancellation and a fresh next request. A custom adapter that swallowed cancellation still made a second call.",
+      "status": "validated",
+      "tags": [
+        "ai",
+        "runtime",
+        "reliability",
+        "budget"
+      ]
+    },
     "deadline-aware-batch-formation": {
       "conditions": "Use FIFO jobs compatible with one worker group and caller-provided handoff wait limits. Treat the result as group formation only. Measure database service, queue backpressure and job execution separately.",
       "evidence": "rsi/evidence/deadline-aware-ledger-batch-replay.json",

@@ -93,6 +93,7 @@
       "suite": "ambleout-route-graph"
     },
     "async-model-operation-deadline": {
+      "baseline_commit": "1f558b75e4e6af0adb7cfc3049b6f05fe020ef6e",
       "estimate": {
         "confidence": ".93",
         "effort_usd": 5,
@@ -106,8 +107,12 @@
         "seconds": 56,
         "tokens": 7800
       },
+      "evidence": "rsi/evidence/async-model-operation-deadline.json",
+      "evidence_sha256": "d5e23a3d546e8e52d80620131d66bed31ea9ea4f9ffeabb05b8500faf41e1eb0",
+      "experiment_elapsed_ms": "3566",
       "hypothesis": "An outer asyncio deadline can terminate an SDK retry wait without surrendering the separate attempt budget. Verify ordinary success, cancellation propagation, already-sent work, and adapters that swallow cancellation.",
-      "status": "queued",
+      "protocol_anchor": "e7af33a6b2eab8990884a526902897c49977f9d0",
+      "status": "accepted",
       "suite": "async-model-operation-deadline"
     },
     "async-model-transport-attempt-boundary": {

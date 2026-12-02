@@ -1,0 +1,147 @@
+{
+  "baseline_commit": "1f558b75e4e6af0adb7cfc3049b6f05fe020ef6e",
+  "candidate_base": "c1e63d228854337e614f811434887037f73b1033",
+  "candidate_dirty": false,
+  "elapsed_ms": 3566,
+  "passed": true,
+  "protocol_anchor": "e7af33a6b2eab8990884a526902897c49977f9d0",
+  "protocol_digest": "513b0d7afa039867acda4a2456121a03319031016006d81e18d4fcbda1400615",
+  "rows": {
+    "already-sent": {
+      "count_only": {
+        "outcomes": {
+          "primary": "ok"
+        },
+        "physical": {
+          "primary": 1
+        }
+      },
+      "with_deadline": {
+        "outcomes": {
+          "primary": "timeout"
+        },
+        "physical": {
+          "primary": 1
+        }
+      }
+    },
+    "detached": {
+      "count_only": {
+        "outcomes": {
+          "child": "ok",
+          "primary": "ok"
+        },
+        "physical": {
+          "child": 1,
+          "primary": 2
+        }
+      },
+      "with_deadline": {
+        "outcomes": {
+          "child": "denied",
+          "primary": "timeout"
+        },
+        "physical": {
+          "primary": 1
+        }
+      }
+    },
+    "external-cancel": {
+      "count_only": {
+        "outcomes": {
+          "primary": "cancelled"
+        },
+        "physical": {
+          "primary": 1
+        }
+      },
+      "with_deadline": {
+        "outcomes": {
+          "primary": "cancelled"
+        },
+        "physical": {
+          "primary": 1
+        }
+      }
+    },
+    "fast": {
+      "count_only": {
+        "outcomes": {
+          "primary": "ok"
+        },
+        "physical": {
+          "primary": 1
+        }
+      },
+      "with_deadline": {
+        "outcomes": {
+          "primary": "ok"
+        },
+        "physical": {
+          "primary": 1
+        }
+      }
+    },
+    "fresh-operation": {
+      "count_only": {
+        "outcomes": {
+          "fresh": "ok",
+          "primary": "ok"
+        },
+        "physical": {
+          "fresh": 1,
+          "primary": 2
+        }
+      },
+      "with_deadline": {
+        "outcomes": {
+          "fresh": "ok",
+          "primary": "timeout"
+        },
+        "physical": {
+          "fresh": 1,
+          "primary": 1
+        }
+      }
+    },
+    "retry-sleep": {
+      "count_only": {
+        "outcomes": {
+          "primary": "ok"
+        },
+        "physical": {
+          "primary": 2
+        }
+      },
+      "with_deadline": {
+        "outcomes": {
+          "primary": "timeout"
+        },
+        "physical": {
+          "primary": 1
+        }
+      }
+    },
+    "swallowed-cancel": {
+      "count_only": {
+        "outcomes": {
+          "primary": "ok"
+        },
+        "physical": {
+          "primary": 1
+        }
+      },
+      "with_deadline": {
+        "outcomes": {
+          "primary": "timeout"
+        },
+        "physical": {
+          "primary": 2
+        }
+      }
+    }
+  },
+  "suite": "async-model-operation-deadline",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
