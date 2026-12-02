@@ -96,14 +96,18 @@ JS_OPENER = {"(": ")", "[": "]", "{": "}"}
 JS_LOOP_CALL = re.compile(NETWORK + "|" + QUERY)
 JS_NETWORK_CALL = re.compile(NETWORK)
 JS_DEFAULT_NETWORK = re.compile(r"\s*[A-Za-z_$][\w$]*\s*=\s*" + NETWORK)
+# At least one listed literal is necessary for each matcher to succeed.
 JS_PATTERNS = {
-    "wildcard-select": re.compile(r"\.select\s*\(\s*['\"]\*['\"]"),
-    "dynamic-page": re.compile(r"\bawait\s+(?:props\.)?searchParams\b|\bdynamic\s*=\s*['\"]force-dynamic['\"]"),
-    "cache-bypass": re.compile(r"\bfetch\s*\([^;]{0,260}?\bcache\s*:\s*['\"]no-store['\"]"),
-    "provider-call": re.compile(r"\.(?:chat\.completions|responses|messages)\.create\s*\("),
-    "unbounded-loop": re.compile(r"\bwhile\s*\(\s*true\s*\)\s*\{[^}]{0,340}?" + NETWORK),
-    "image-transform": re.compile(r"\b(?:sharp|transformImage|proxyImage)\s*\("),
-    "loop-logging": re.compile(r"\bfor\s*\([^\n]{1,200}\)\s*\{[^}]{0,320}?\bconsole\.(?:log|info|debug)\s*\("),
+    "wildcard-select": ((".select",), re.compile(r"\.select\s*\(\s*['\"]\*['\"]")),
+    "dynamic-page": (("searchParams", "force-dynamic"),
+                     re.compile(r"\bawait\s+(?:props\.)?searchParams\b|\bdynamic\s*=\s*['\"]force-dynamic['\"]")),
+    "cache-bypass": (("no-store",), re.compile(r"\bfetch\s*\([^;]{0,260}?\bcache\s*:\s*['\"]no-store['\"]")),
+    "provider-call": ((".create",), re.compile(r"\.(?:chat\.completions|responses|messages)\.create\s*\(")),
+    "unbounded-loop": (("while",), re.compile(r"\bwhile\s*\(\s*true\s*\)\s*\{[^}]{0,340}?" + NETWORK)),
+    "image-transform": (("sharp", "transformImage", "proxyImage"),
+                        re.compile(r"\b(?:sharp|transformImage|proxyImage)\s*\(")),
+    "loop-logging": (("console.",),
+                     re.compile(r"\bfor\s*\([^\n]{1,200}\)\s*\{[^}]{0,320}?\bconsole\.(?:log|info|debug)\s*\(")),
 }
 IMPORT = re.compile(r"""(?:\bfrom\s*|\bimport\s*\(?\s*|\brequire\(\s*)['"]([@A-Za-z0-9_./-]{1,160})['"]""")
 ROUTE = re.compile(r"(?:^|/)(?:app/(?:.*/)?route|pages/api/.+|workers/[^/]+|functions/.+)\.[^.]+$")
@@ -626,30 +630,36 @@ def scan(root, base=None, *, focus=False, brief=None):
         elif path.suffix in CODE:
             code = masked_js(source)
             starts = [0] + [match.end() for match in re.finditer("\n", code)]
-            imports = [(match[1], bisect_right(starts, match.start())) for match in islice(
-                (match for match in IMPORT.finditer(source) if not code[match.start()].isspace()),
-                MAX_SIGNALS_PER_FILE + 1
-            )]
-            for provider in PROVIDERS:
-                if provider.env_prefix:
-                    env_ref = re.search(r"\bprocess\.env\.(?:NEXT_PUBLIC_)?" + provider.env_prefix +
-                                        r"(?:_[A-Z0-9_]+)?\b", code)
-                    if env_ref:
-                        signal(name, bisect_right(starts, env_ref.start()), provider, "environment-reference")
-            iterations = list(islice(JS_ITERATION.finditer(code), MAX_SIGNALS_PER_FILE + 1))
-            if len(iterations) > MAX_SIGNALS_PER_FILE:
-                truncated = True
-            observations.extend(("loop-query", bisect_right(starts, marker.start()))
-                                for marker in iterations[:MAX_SIGNALS_PER_FILE] if js_loop_query(code, source, marker))
-            timers = list(islice(JS_TIMER.finditer(code), MAX_SIGNALS_PER_FILE + 1))
-            if len(timers) > MAX_SIGNALS_PER_FILE:
-                truncated = True
-            observations.extend(("network-timer", bisect_right(starts, marker.start()))
-                                for marker in timers[:MAX_SIGNALS_PER_FILE] if js_timer_network(code, source, marker))
-            for rule, pattern in JS_PATTERNS.items():
+            if "from" in source or "import" in source or "require" in source:
+                imports = [(match[1], bisect_right(starts, match.start())) for match in islice(
+                    (match for match in IMPORT.finditer(source) if not code[match.start()].isspace()),
+                    MAX_SIGNALS_PER_FILE + 1
+                )]
+            if "process.env." in code:
+                for provider in PROVIDERS:
+                    if provider.env_prefix:
+                        env_ref = re.search(r"\bprocess\.env\.(?:NEXT_PUBLIC_)?" + provider.env_prefix +
+                                            r"(?:_[A-Z0-9_]+)?\b", code)
+                        if env_ref:
+                            signal(name, bisect_right(starts, env_ref.start()), provider, "environment-reference")
+            if "for" in code or ".map" in code:
+                iterations = list(islice(JS_ITERATION.finditer(code), MAX_SIGNALS_PER_FILE + 1))
+                if len(iterations) > MAX_SIGNALS_PER_FILE:
+                    truncated = True
+                observations.extend(("loop-query", bisect_right(starts, marker.start()))
+                                    for marker in iterations[:MAX_SIGNALS_PER_FILE] if js_loop_query(code, source, marker))
+            if "setInterval" in code:
+                timers = list(islice(JS_TIMER.finditer(code), MAX_SIGNALS_PER_FILE + 1))
+                if len(timers) > MAX_SIGNALS_PER_FILE:
+                    truncated = True
+                observations.extend(("network-timer", bisect_right(starts, marker.start()))
+                                    for marker in timers[:MAX_SIGNALS_PER_FILE] if js_timer_network(code, source, marker))
+            for rule, (markers, pattern) in JS_PATTERNS.items():
                 if rule == "dynamic-page" and not PAGE.search(name):
                     continue
                 if rule == "image-transform" and not ROUTE.search(name):
+                    continue
+                if not any(marker in code for marker in markers):
                     continue
                 observations.extend((rule, bisect_right(starts, match.start())) for match in
                                     islice(pattern.finditer(code), MAX_SIGNALS_PER_FILE + 1))

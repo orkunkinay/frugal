@@ -13,6 +13,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "javascript-negative-source-fast-path": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "javascript-timer-callback-scope": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "scenario-regret-dependence": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                    "benchmarks/rsi_scenario_regret.py"),
@@ -48,6 +49,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "javascript-negative-source-fast-path": ("rsi/js-scan-anchors-protocol-v1.json", "benchmarks/rsi_js_scan_anchors.py"),
     "javascript-timer-callback-scope": ("rsi/js-timer-scope-protocol-v1.json", "benchmarks/rsi_js_timer_scope.py"),
     "scenario-regret-dependence": ("rsi/regret-dependence-protocol-v1.json", "benchmarks/rsi_regret_dependence.py"),
     "scenario-regret-frontier": ("rsi/scenario-regret-protocol-v1.json", "benchmarks/rsi_scenario_regret.py"),
@@ -602,6 +604,13 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                            and repeated is (bool(row["lines"]) or key in contract["limitations"]))
                 fixed += int(not repeated and len(row["lines"]) < len(control["lines"]))
             passed &= fixed >= contract["minimum_fixed_followups"]
+        elif suite == "javascript-negative-source-fast-path":
+            passed = all(set(row) == {"full", "brief"} and all(
+                report["digest"] == reference[key][scope]["digest"]
+                and report["truncated"] == reference[key][scope]["truncated"]
+                and 100 * number(report["regex_passes"]) <= number(reference[key][scope]["regex_passes"]) * (
+                    contract["max_ratio_percent"] if key in contract["reduced"] else 100)
+                for scope, report in row.items()) for key, row in rows.items())
         elif suite == "cache-retention-cost-inversion":
             matched = [rows[key] for key in contract["comparable_with_savings"]]
             passed = (rows == reference and all(row["correct"] is True for row in rows.values())
