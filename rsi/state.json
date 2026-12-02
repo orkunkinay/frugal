@@ -959,6 +959,7 @@
       "suite": "batch-budget-state"
     },
     "reuse-full-footprint-cache-capacities": {
+      "baseline_commit": "514be0c16339ba1373855943d0a2db4febcfa0f4",
       "estimate": {
         "confidence": ".89",
         "effort_usd": 1,
@@ -972,9 +973,13 @@
         "seconds": 24,
         "tokens": 3150
       },
+      "evidence": "rsi/evidence/reuse-full-footprint-cache-capacities.json",
+      "evidence_sha256": "bad613607372f1e1e562b9c32f4f3cee5f10e1c7277e4cc47991ff665bc9fcea",
+      "experiment_elapsed_ms": "13",
       "hypothesis": "Reuse a cache replay for capacities that can hold every admissible object without eviction. Preserve all totals, TTL and age diagnostics, byte admission distinctions and the default effort on a single capacity.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "c0abc35a562a4558762130155ab6934a767803ec",
+      "status": "accepted",
+      "suite": "reuse-full-footprint-cache-capacities"
     },
     "reuse-paired-evaluation-points": {
       "baseline_commit": "d3bf69a6db82063a1765799779946706e3550d5d",
@@ -1223,6 +1228,24 @@
       "protocol_anchor": "2dcb8a8f64ac4a83e3ff636479969ebc50de3613",
       "status": "accepted",
       "suite": "timed-cache-replay"
+    },
+    "timed-cache-residency-accounting": {
+      "estimate": {
+        "confidence": ".88",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".85",
+        "impact_usd": 69,
+        "implementation_usd": 11,
+        "information_usd": 15,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 28,
+        "tokens": 3800
+      },
+      "hypothesis": "Measure cache byte-seconds across a timed trace and compare eager expiry with request-triggered cleanup. Preserve origin work, avoid implying provider charges, and validate storage costs shifted by reuse.",
+      "status": "queued",
+      "suite": null
     },
     "trace-batch-evidence-index": {
       "baseline_commit": "cd14f24e476d1e4d86dc5fc9f122f2ef3e05ec77",

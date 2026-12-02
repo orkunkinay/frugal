@@ -1,0 +1,79 @@
+{
+  "baseline_commit": "514be0c16339ba1373855943d0a2db4febcfa0f4",
+  "candidate_base": "68789f4b600631a0d283d9797bc3908872140085",
+  "candidate_dirty": false,
+  "elapsed_ms": 13,
+  "passed": true,
+  "protocol_anchor": "c0abc35a562a4558762130155ab6934a767803ec",
+  "protocol_digest": "01882e213907d7d4bb3cefc41ca0bf4f80a0984f84ea08a7254a283746ed32db",
+  "rows": {
+    "admission-classification": {
+      "digest": "ec22d5e6176870295b59ec87f2aea381aae1a03be357e0712ace69850594faba",
+      "elapsed_us": 114,
+      "independent": true,
+      "replays": 3
+    },
+    "all-bypass": {
+      "digest": "99f44f25c660d449d841395b21ef6ae138bde6c662434596d7327d82ab220ef2",
+      "elapsed_us": 113,
+      "independent": true,
+      "replays": 2
+    },
+    "hard-age": {
+      "digest": "fdfcad4c1a63deac6b9ac2297a09565c55dde5594e9fdeb1246b67bb70864c80",
+      "elapsed_us": 265,
+      "independent": true,
+      "replays": 1
+    },
+    "idle": {
+      "digest": "c9ee760d74906b7968e9ccc3e1824c16af9e6570eb8114f0a28085148d58250e",
+      "elapsed_us": 126,
+      "independent": true,
+      "replays": 1
+    },
+    "invalid": {
+      "digest": "e95b157d2d7d1c11e75c97f653001ed7ec28bb5c8aa8d91c3ee1c61162138a3a",
+      "elapsed_us": 104,
+      "independent": true,
+      "replays": 0
+    },
+    "limit-sized": {
+      "digest": "23c3e92b55a7bb5c843d2d0815317bf1a5ab52edefd5e25eceb961a8f001a4e1",
+      "elapsed_us": 8708,
+      "independent": true,
+      "replays": 1
+    },
+    "no-proof": {
+      "digest": "e3c954bf1cd1ebd17aada870c526c3ca4eb40038e21b6015b9abbb0918c8f583",
+      "elapsed_us": 152,
+      "independent": true,
+      "replays": 3
+    },
+    "object-range": {
+      "digest": "39cf7e1ef8cf888884a46e168d32253f7a797f8a39d8521adad0b0fe9e0d3e1c",
+      "elapsed_us": 160,
+      "independent": true,
+      "replays": 4
+    },
+    "single": {
+      "digest": "84b83d6731e087208717f64a0387cb4d3e039df0b266ba42ae86a5dbe0b3b393",
+      "elapsed_us": 354,
+      "independent": true,
+      "replays": 1
+    },
+    "timed": {
+      "digest": "558af9a832e8de68dca6a860ec4c5e8715189d12f1d30a9683c5b041a63fc93b",
+      "elapsed_us": 124,
+      "independent": true,
+      "replays": 1
+    },
+    "weighted": {
+      "digest": "23bd349290434608134e5f822d26539aa1a227ea13c6dd6649d10e9c95bbdc29",
+      "elapsed_us": 127,
+      "independent": true,
+      "replays": 3
+    }
+  },
+  "suite": "reuse-full-footprint-cache-capacities",
+  "version": 1
+}

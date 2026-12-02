@@ -494,6 +494,17 @@
         "overhead"
       ]
     },
+    "reuse-equivalent-cache-sizes": {
+      "conditions": "Reuse outputs only when both eviction and varying physical oversize outcomes are impossible across the capacities.",
+      "evidence": "rsi/evidence/reuse-full-footprint-cache-capacities.json",
+      "lesson": "The 20,000-request fixture used one replay instead of sixteen with exactly the same output. The no-proof case kept each original run.",
+      "status": "validated",
+      "tags": [
+        "caching",
+        "simulation",
+        "overhead"
+      ]
+    },
     "reuse-unchanged-sensitivity-price": {
       "conditions": "Reuse expected pricing for internal sensitivity calculations only when billed meters, units and decimal representations match. Keep named outputs independently mutable.",
       "evidence": "rsi/evidence/sensitivity-quote-effort.json",
