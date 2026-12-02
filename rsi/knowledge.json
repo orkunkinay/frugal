@@ -96,18 +96,6 @@
         "experiments"
       ]
     },
-    "bounded-ranked-route-changes": {
-      "conditions": "Keep numeric route aliases stable across equal-duration disjoint windows and match project, account, environment and filters. Bounds are marginal and share the unattributed remainder. Traffic and causation require independent evidence. A verified exact descending ranking can further bound absent routes by the lowest returned value.",
-      "evidence": "rsi/evidence/route-change-bounds.json",
-      "lesson": "A route omitted after a change declined by 650\u2013700 bytes in the replay. Its absence alone could not establish an exact decline. When the remaining unobserved amount was too high, the direction stayed unknown. In a separate rank replay, compatible evidence changed an ambiguous range of \u2212150 to 400 bytes to a confirmed increase of 350\u2013400 bytes.",
-      "status": "validated",
-      "tags": [
-        "vercel",
-        "measurement",
-        "traffic",
-        "bandwidth"
-      ]
-    },
     "cache-cleanup-residency": {
       "conditions": "Start with an empty cache and specify the actual retention horizon. Include eviction and invalidation. Byte-seconds describe modeled occupancy. Verify what the provider measures and any added cleanup work before using them in a bill.",
       "evidence": "rsi/evidence/timed-cache-residency-accounting.json",
@@ -650,19 +638,6 @@
         "measurement"
       ]
     },
-    "trace-vercel-cron-declarations": {
-      "conditions": "Full static inventories can link legacy crons in the same project to direct Next.js handlers. Custom routing, query parameters, dynamic routes, ambiguous files and partial inventory can require manual verification.",
-      "evidence": "rsi/evidence/static-cron-attribution.json",
-      "lesson": "The detector linked six cron declarations in the unambiguous fixtures. It retained the unresolved counts and never copied the configured URLs. Brief output and source reads matched the baseline.",
-      "status": "validated",
-      "tags": [
-        "vercel",
-        "scheduling",
-        "analysis",
-        "runtime",
-        "legacy-cron"
-      ]
-    },
     "traffic-adjusted-route-observations": {
       "conditions": "Compare resource usage per thousand observed project requests using independent counts with identical window, project, account, environment and filters. Check route and traffic composition separately before drawing a deployment conclusion.",
       "evidence": "rsi/evidence/traffic-adjusted-attribution.json",
@@ -708,18 +683,6 @@
         "regression",
         "pricing",
         "analysis"
-      ]
-    },
-    "vercel-reconcile-top-routes": {
-      "conditions": "Route and total queries need the same project, account, environment, window and filters. Replace raw paths with local integer aliases. These are Observability counters and can differ from actual invoices.",
-      "evidence": "rsi/evidence/vercel-group-attribution.json",
-      "lesson": "When ranked routes sum to 0.8 GB of an independent 1 GB reading, leave 0.2 GB unattributed. Compare native units before display rounding and withhold shares for scope mismatches or overlapping groups. Replaying Ambleout's documented route observations left 23,077 invocations and 1.251 GB outside the three listed routes.",
-      "status": "validated",
-      "tags": [
-        "vercel",
-        "billing",
-        "measurement",
-        "bandwidth"
       ]
     },
     "vercel-schedule-types": {

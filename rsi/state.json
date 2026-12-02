@@ -138,29 +138,6 @@
       "status": "accepted",
       "suite": "batched-admissions"
     },
-    "bound-partial-route-deltas": {
-      "baseline_commit": "a334173c34c40640fd74bdb286ffcf8c56a6e27b",
-      "estimate": {
-        "confidence": ".89",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".85",
-        "impact_usd": 42,
-        "implementation_usd": 9,
-        "information_usd": 11,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 32,
-        "tokens": 3600
-      },
-      "evidence": "rsi/evidence/route-change-bounds.json",
-      "evidence_sha256": "98c96609b02308a1f8a1e35b4ac508d861a18d2efa65c20053f54cf3df56c31d",
-      "experiment_elapsed_ms": "9",
-      "hypothesis": "Compare matched route observations over equal duration windows. Use independently observed remainders to bound changes for routes missing from a top-N group instead of assuming zero traffic.",
-      "protocol_anchor": "d29f9aac82d627f141901a5f4d1a0bea09fcf3ef",
-      "status": "accepted",
-      "suite": "route-change-bounds"
-    },
     "bounded-multi-order-scheduling": {
       "baseline_commit": "2e321ab31ad0787aff8560655613d52ac022dd20",
       "estimate": {
@@ -1201,29 +1178,6 @@
       "status": "rejected",
       "suite": "sqlite-replay-fast-path"
     },
-    "static-cron-attribution": {
-      "baseline_commit": "72e5482eabb2a0e6b69a1cf25e6af0624946a2d0",
-      "estimate": {
-        "confidence": ".9",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".82",
-        "impact_usd": 36,
-        "implementation_usd": 8,
-        "information_usd": 10,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 30,
-        "tokens": 3500
-      },
-      "evidence": "rsi/evidence/static-cron-attribution.json",
-      "evidence_sha256": "9e50c1565cc8ea06c865d5314d7c32d2ddcb6257fb6af92ebb9775156d29d56d",
-      "experiment_elapsed_ms": "33",
-      "hypothesis": "Connect static Vercel cron job declarations to unambiguous file-based HTTP handlers in the same deployment root. Preserve scan read counts, identify unresolved targets, and withhold links when routing depends on external or private data.",
-      "protocol_anchor": "e54549968dc66cdaa051faf875626f597353c2af",
-      "status": "accepted",
-      "suite": "static-cron-attribution"
-    },
     "timed-cache-residency-accounting": {
       "baseline_commit": "ec4c748bab8a80a4b7f9872f82bccedad68f3837",
       "estimate": {
@@ -1407,29 +1361,6 @@
       "protocol_anchor": "e727ed5e9a06513037d45ee70c55edd009cde7a2",
       "status": "accepted",
       "suite": "vercel-beta-schedules"
-    },
-    "vercel-grouped-resource-attribution": {
-      "baseline_commit": "2b3ed36b0b781c818bf3863436db33ed7213d042",
-      "estimate": {
-        "confidence": ".9",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".8",
-        "impact_usd": 40,
-        "implementation_usd": 8,
-        "information_usd": 10,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 30,
-        "tokens": 3500
-      },
-      "evidence": "rsi/evidence/vercel-group-attribution.json",
-      "evidence_sha256": "c91798f2dc25b7ba07e69d95efaf0efc4659755354a3f7e0f543276130007158",
-      "experiment_elapsed_ms": "15",
-      "hypothesis": "Compare reviewed grouped Vercel resource rows with an independent ungrouped total in the same project and window. Retain unattributed work and refuse incomplete or conflicting groups as evidence of billing coverage.",
-      "protocol_anchor": "f92cb60daa86ca1338b4b0dac3f586a181bd6b4b",
-      "status": "accepted",
-      "suite": "vercel-group-attribution"
     },
     "weighted-cache-object-admission": {
       "baseline_commit": "c4ef18b8a9e45bedf00d2ca6d337b90081b6a40c",
