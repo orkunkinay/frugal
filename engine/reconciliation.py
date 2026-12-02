@@ -3,7 +3,7 @@
 from decimal import localcontext
 
 from .data import ZERO, identifier, utc_window, versioned
-from .measurement import metrics
+from .measurement import measurement, metrics
 
 KINDS = {"billing", "observability"}
 
@@ -171,3 +171,19 @@ def reconcile(document):
             meters[key]["context_window"] = context_window
     complete = all(item["status"] == "matched" for item in meters.values())
     return dict(version=1, scope=scope, window=target, coverage="complete" if complete else "partial", meters=meters)
+
+
+def reconciled_measurement(document):
+    """Keep reconciled quantities and bounds in the standard measured input format."""
+    report = reconcile(document)
+    meters = report["meters"]
+    usage = {key: dict(unit=item["unit"], value=item["value"]) for key, item in meters.items()}
+    bounds = {key: item["bounds"] for key, item in meters.items() if item["status"] == "bounded"}
+    workload = identifier(document["workload"]) if document.get("workload") is not None else None
+    snapshot = dict(version=1, coverage="partial", scope=report["scope"], window=report["window"],
+                    source="offline usage reconciliation", workload=workload, usage=usage)
+    if bounds:
+        snapshot["usage_bounds"] = bounds
+    if "output_sha256" in document:
+        snapshot["output_sha256"] = document["output_sha256"]
+    return dict(version=1, **measurement(snapshot))

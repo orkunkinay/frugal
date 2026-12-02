@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "reconciled-usage-policy-export": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                       "benchmarks/rsi_meter_window_bounds.py", "benchmarks/rsi_surrounding_meter_windows.py"),
     "bounded-physical-usage-gates": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "surrounding-window-meter-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                          "benchmarks/rsi_meter_window_bounds.py"),
@@ -85,6 +87,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "reconciled-usage-policy-export": ("rsi/reconciled-policy-export-protocol-v1.json",
+                                       "benchmarks/rsi_reconciled_policy_export.py"),
     "bounded-physical-usage-gates": ("rsi/bounded-usage-policy-protocol-v1.json", "benchmarks/rsi_bounded_usage_policies.py"),
     "surrounding-window-meter-evidence": ("rsi/surrounding-window-protocol-v1.json",
                                          "benchmarks/rsi_surrounding_meter_windows.py"),
@@ -897,6 +901,14 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                                    and row["exact_missing"] is True and (row["bounds"] is None) == (key in contract["unchanged"])
                                    and (key not in contract["unchanged"] or row["digest"] == reference[key]["digest"])))
                               for key, row in rows.items() if key != "seeded"))
+        elif suite == "reconciled-usage-policy-export":
+            passed = rows["cost"]["ordinary_coverage"] == reference["cost"]["ordinary_coverage"] == "complete" and all(
+                row["available"] is True and not reference[key]["available"] and row["private"] is True
+                and row["ordinary"] == reference[key]["ordinary"]
+                and row["export_status"] == (2 if key in contract["invalid"] else 0)
+                and (key in contract["invalid"] or (row["shape"] is True and row["gate"] == contract["gates"][key]
+                     and row["values"] == ["count", *contract["values"][key]]))
+                for key, row in rows.items())
         elif suite == "cache-retention-cost-inversion":
             matched = [rows[key] for key in contract["comparable_with_savings"]]
             passed = (rows == reference and all(row["correct"] is True for row in rows.values())

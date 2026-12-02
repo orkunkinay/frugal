@@ -95,6 +95,7 @@ def cli():
 
     coverage = commands.add_parser("reconcile-usage", help="audit usage by exact billing or observability scope")
     coverage.add_argument("manifest")
+    coverage.add_argument("--measurement", action="store_true", help="export reconciled usage for measured checks")
 
     compare = commands.add_parser("frontier", help="compare feasible architecture alternatives")
     compare.add_argument("alternatives")
@@ -187,9 +188,10 @@ def run(args):
 
         return normalize_token_usage(load(args.export)), 0
     if args.command == "reconcile-usage":
-        from engine.reconciliation import reconcile
+        from engine.reconciliation import reconcile, reconciled_measurement
 
-        return reconcile(load(args.manifest)), 0
+        aggregator = reconciled_measurement if args.measurement else reconcile
+        return aggregator(load(args.manifest)), 0
     if args.command == "frontier":
         from engine.policy import frontier
 
