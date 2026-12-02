@@ -592,6 +592,8 @@ Two fixtures held 100 GB every day. Keeping the same object gave 100 GB-months o
 
 At matched demand, switching a 1,000 GB cohort from Standard to Infrequent Access cost $4.15 more when it required a new Class A write block and $4.85 less when it fit an already billed block. Using the storage rate alone predicted savings in 67 of 90 seeded cases where the combined comparison showed a tie or a higher bill. Account-wide comparison matched all 90 cases in 349 ms. It withheld a verdict when a required quantity was unknown or a price was stale. The modeled month uses stable class placement and reviewed quantities. A migration needs separate estimates for copy operations and any remaining storage commitments. [Storage class comparison](../rsi/evidence/r2-class-switch-shared-usage.json)
 
+An opt-in comparison bounded architecture differences in 100 synthetic cases with unknown total bills. It determined a strict direction or exact tie in 92 cases. In one control the same missing charge could saturate the available credit, widening the result to a possible $3 decrease or $3 increase. The 100 cases and 18 named controls took 41 ms locally. The R2 CLI also preserved a modeled $4.85 saving with an unknown unchanged Class B charge and withheld the result with an unknown Class A quantity changed by the workload. [Conditional comparison evidence](../rsi/evidence/conditional-shared-usage-delta.json)
+
 Structured Wrangler declarations identified all seven R2 examples and excluded ten unsupported or irrelevant cases. JSON, JSONC, TOML, named environments and separate workspace projects preserved ordinary Workers discovery and source read counts. The local suite took 11 ms. Config discoveries establish possible resources, with the deployed environment and actual usage requiring separate evidence. [Binding evidence](../rsi/evidence/wrangler-r2-declaration-discovery.json)
 
 The offline R2 Analytics importer groups reviewed action counts as Class A, Class B, free actions, or unclassified attempts. It kept a genuine zero, disclosed possible truncation and suppressed private unknown labels. In the mixed fixture it reported 23 Class A attempts and 25.5 Class B attempts from the adaptive export. All four billed operation quantities stayed unknown. Seventeen controls preserved the ordinary Workers import. The local suite took 1 ms. [Analytics import evidence](../rsi/evidence/r2-action-analytics-import.json) · [Cloudflare operations dataset](https://developers.cloudflare.com/r2/platform/metrics-analytics/#operations-dataset)
@@ -818,6 +820,7 @@ python3 benchmarks/rsi_transport_deadline.py --anchor 10eccb0 --baseline 0fd7654
 python3 benchmarks/rsi_r2_daily_storage_peak.py --anchor c7cd86b --baseline 5d5080d
 python3 benchmarks/rsi_r2_minimum_residency.py --anchor a5782b8 --baseline 1e1d89b
 python3 benchmarks/rsi_r2_storage_class_switch.py --anchor 2179350 --baseline 503ee03
+python3 benchmarks/rsi_shared_unknown_delta.py --anchor b409a64 --baseline 994a183
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
