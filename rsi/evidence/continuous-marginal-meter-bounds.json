@@ -1,0 +1,259 @@
+{
+  "baseline_commit": "9ad931419bdd51a8b76eec406c380870ce685b0f",
+  "candidate_base": "38c064a093a1b85c511d32e80cb6d89108bc8d70",
+  "candidate_dirty": false,
+  "elapsed_ms": 31,
+  "passed": true,
+  "protocol_anchor": "f1e3f9fe2968d9ae8b337a30ecf55fb8e243dc62",
+  "protocol_digest": "76887dc5c5c432bf4dc2abef39b980cfd53b009cb09bdb2d9e8502e4871d1b5b",
+  "rows": {
+    "above-allowance": {
+      "candidate": [
+        "unknown",
+        null,
+        null,
+        null,
+        null
+      ],
+      "endpoint": [
+        "0",
+        null
+      ],
+      "reason": "unpriced-quantity"
+    },
+    "allowance": {
+      "candidate": [
+        "priced",
+        "0",
+        "4",
+        "0",
+        "4"
+      ],
+      "endpoint": [
+        "0",
+        "4"
+      ],
+      "reason": null
+    },
+    "allowance-only": {
+      "candidate": [
+        "priced",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "endpoint": [
+        "0",
+        "0"
+      ],
+      "reason": null
+    },
+    "credit": {
+      "candidate": [
+        "priced",
+        "3",
+        "15",
+        "1",
+        "15"
+      ],
+      "endpoint": [
+        "3",
+        "3"
+      ],
+      "reason": null
+    },
+    "exact": {
+      "candidate": [
+        "priced",
+        "11",
+        "11",
+        "11",
+        "11"
+      ],
+      "endpoint": [
+        "11",
+        "11"
+      ],
+      "reason": null
+    },
+    "middle-spike": {
+      "candidate": [
+        "priced",
+        "3",
+        "15",
+        "3",
+        "15"
+      ],
+      "endpoint": [
+        "3",
+        "3"
+      ],
+      "reason": null
+    },
+    "none": {
+      "candidate": [
+        "unknown",
+        null,
+        null,
+        null,
+        null
+      ],
+      "endpoint": [
+        null,
+        null
+      ],
+      "reason": "unpriced-meter"
+    },
+    "rational": {
+      "candidate": [
+        "priced",
+        "0.142857142857142857142857142857",
+        "0.142857142857142857142857142858",
+        "0.142857142857142857142857142857",
+        "0.142857142857142857142857142858"
+      ],
+      "endpoint": [
+        "0.1428571428571428571428571429",
+        "0.1428571428571428571428571429"
+      ],
+      "reason": null
+    },
+    "reversed": {
+      "candidate": null,
+      "endpoint": [
+        "3",
+        "3"
+      ],
+      "reason": "marginal pricing requires ordered usage bounds"
+    },
+    "round-inside": {
+      "candidate": [
+        "priced",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "endpoint": [
+        "0",
+        "0"
+      ],
+      "reason": null
+    },
+    "round-start": {
+      "candidate": [
+        "priced",
+        "2",
+        "2",
+        "2",
+        "2"
+      ],
+      "endpoint": [
+        "2",
+        "2"
+      ],
+      "reason": null
+    },
+    "round-unknown": {
+      "candidate": [
+        "unknown",
+        null,
+        null,
+        null,
+        null
+      ],
+      "endpoint": [
+        "2",
+        "0"
+      ],
+      "reason": "variable-rounded-position"
+    },
+    "seeded": {
+      "cases": 90,
+      "endpoint_misses": 37,
+      "extremes": "9d5bd2e72ad4d19a7dca43baa11c9f781312dbaf29cbfb8a40eff007433c7761",
+      "matched": 90
+    },
+    "stale": {
+      "candidate": [
+        "unknown",
+        null,
+        null,
+        null,
+        null
+      ],
+      "endpoint": [
+        "3",
+        "3"
+      ],
+      "reason": "stale-pricing"
+    },
+    "trough": {
+      "candidate": [
+        "priced",
+        "3",
+        "15",
+        "3",
+        "15"
+      ],
+      "endpoint": [
+        "15",
+        "15"
+      ],
+      "reason": null
+    },
+    "unbounded": {
+      "candidate": [
+        "priced",
+        "3",
+        "15",
+        "3",
+        "15"
+      ],
+      "endpoint": [
+        "3",
+        null
+      ],
+      "reason": null
+    },
+    "unpriced": {
+      "candidate": [
+        "unknown",
+        null,
+        null,
+        null,
+        null
+      ],
+      "endpoint": [
+        "3",
+        null
+      ],
+      "reason": "unpriced-quantity"
+    },
+    "wrong-unit": {
+      "candidate": null,
+      "endpoint": [
+        "3",
+        "3"
+      ],
+      "reason": "usage unit does not match price book unit"
+    },
+    "zero": {
+      "candidate": [
+        "priced",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "endpoint": [
+        null,
+        null
+      ],
+      "reason": null
+    }
+  },
+  "suite": "continuous-marginal-meter-bounds",
+  "version": 1
+}

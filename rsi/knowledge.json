@@ -632,6 +632,18 @@
         "measurement"
       ]
     },
+    "tier-aware-marginal-prices": {
+      "conditions": "Use one reviewed meter and account-wide current usage for the same monthly cycle. The calculation is exact for continuous gross tariff bands before display rounding. Unknown credit usage lowers net bounds conservatively. Stale or incomplete rates stay unknown.",
+      "evidence": "rsi/evidence/continuous-marginal-meter-bounds.json",
+      "lesson": "An endpoint-only estimate missed the full marginal price range in 37 of 90 synthetic schedules. Checking where either end of the added usage crosses a rate boundary matched all 90 independent enumerations. A $3 endpoint estimate missed the $15 interior upper bound.",
+      "status": "validated",
+      "tags": [
+        "billing",
+        "pricing",
+        "budget",
+        "analysis"
+      ]
+    },
     "unchanged-external-checkpoints": {
       "conditions": "All checkpoints remain serialized with admissions. Use finalized cumulative usage from disjoint workloads. This reduces ledger statements in local SQLite tests; wall time varied and the change does not reduce lock count.",
       "evidence": "rsi/evidence/repeat-external-budget-checkpoint.json",

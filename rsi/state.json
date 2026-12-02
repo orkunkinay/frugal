@@ -415,6 +415,7 @@
       "suite": "conditional-payload-work-transfer"
     },
     "continuous-marginal-meter-bounds": {
+      "baseline_commit": "9ad931419bdd51a8b76eec406c380870ce685b0f",
       "estimate": {
         "confidence": ".96",
         "effort_usd": 4,
@@ -428,8 +429,12 @@
         "seconds": 58,
         "tokens": 7900
       },
+      "evidence": "rsi/evidence/continuous-marginal-meter-bounds.json",
+      "evidence_sha256": "31c1ff6efd425277216a830912075999676c989d8e2009aaa7ebf2d19dcbbeb2",
+      "experiment_elapsed_ms": "31",
       "hypothesis": "A pricing interval computed from usage endpoints alone can miss a higher or lower marginal price within the interval. Evaluate all relevant tier crossings and retain explicit unknowns for incomplete, stale or unbounded rounded pricing.",
-      "status": "queued",
+      "protocol_anchor": "f1e3f9fe2968d9ae8b337a30ecf55fb8e243dc62",
+      "status": "accepted",
       "suite": "continuous-marginal-meter-bounds"
     },
     "deadline-aware-ledger-batch-replay": {
