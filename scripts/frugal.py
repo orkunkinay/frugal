@@ -47,6 +47,9 @@ def cli():
     marginal = commands.add_parser("marginal-price", help="bound the price of adding usage within a billing cycle")
     marginal.add_argument("request")
 
+    storage = commands.add_parser("replay-r2-storage", help="estimate Standard R2 storage from daily peak footprints")
+    storage.add_argument("trace")
+
     cache = commands.add_parser("replay-cache", help="model origin work at different LRU cache sizes")
     cache.add_argument("trace")
 
@@ -248,6 +251,10 @@ def run(args):
         from engine.marginal import marginal_quote
 
         return marginal_quote(load(args.request), pricing_profiles(args.pricing), args.as_of), 0
+    if args.command == "replay-r2-storage":
+        from engine.r2_storage import replay_storage
+
+        return replay_storage(load(args.trace)), 0
     if args.command == "replay-cache":
         from engine.cache_replay import replay_cache
 

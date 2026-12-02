@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "r2-storage-daily-peak-accounting": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                         "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "monotonic-model-transport-deadline": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                            "benchmarks/frozen_checked.py", "engine/git_access.py",
                                            "benchmarks/fixtures/model_attempt_cap.py",
@@ -211,6 +213,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "r2-storage-daily-peak-accounting": ("rsi/r2-daily-storage-protocol-v1.json",
+                                         "benchmarks/rsi_r2_daily_storage_peak.py"),
     "monotonic-model-transport-deadline": ("rsi/transport-deadline-protocol-v1.json",
                                            "benchmarks/rsi_transport_deadline.py"),
     "async-model-operation-deadline": ("rsi/model-deadline-protocol-v1.json",
@@ -875,6 +879,14 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "r2-storage-daily-peak-accounting":
+            row, old = rows["seeded"], reference["seeded"]
+            passed = (all(rows[name]["result"] == expected and reference[name]["result"] is None
+                          and rows[name]["resident_cost"] == reference[name]["resident_cost"]
+                          for name, expected in contract["expected"].items())
+                      and all(rows[name]["result"] == {"error": error} for name, error in contract["errors"].items())
+                      and rows["burst"]["resident_cost"] == rows["straddle"]["resident_cost"] == "0"
+                      and row["cases"] == row["matched"] == contract["trials"] and row["digest"] == old["digest"])
         elif suite == "monotonic-model-transport-deadline":
             passed = (all(before["guarded"] is None and rows[name]["baseline"] == before["baseline"]
                           for name, before in reference.items())
