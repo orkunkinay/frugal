@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "suites": {
+    "overlapping-meter-window-bounds": {
+      "scenarios": ["disjoint", "overlap-exact", "overlap-bounds", "gap", "duplicate", "cycle",
+                    "impossible-subwindow", "zero-collapse", "partial-zero", "scope", "no-match",
+                    "fractional", "precision", "seeded", "max-meters"],
+      "seeded_trials": 80,
+      "targets": {
+        "disjoint": ["matched", "80", "80"], "overlap-exact": ["matched", "60", "60"],
+        "overlap-bounds": ["bounded", "50", "80"], "gap": ["bounded", "12", null],
+        "duplicate": ["matched", "20", "20"], "cycle": ["conflict", null, null],
+        "impossible-subwindow": ["conflict", null, null], "zero-collapse": ["matched", "0", "0"],
+        "partial-zero": ["bounded", "0", null], "scope": ["bounded", "50", "80"], "no-match": ["unavailable", null, null],
+        "fractional": ["matched", "4/5", "4/5"],
+        "precision": ["matched", "5000000000000000000000000000000000000000000000000000000001/500000000000000000000000000000",
+                      "5000000000000000000000000000000000000000000000000000000001/500000000000000000000000000000"]
+      },
+      "scope_sources": ["slice-00", "slice-01"],
+      "scope_excluded": {"slice-02": "scope", "slice-03": "kind", "slice-04": "unit",
+                         "slice-05": "missing-value", "slice-06": "unfinalized", "slice-07": "window"},
+      "quality": "Opt in to infer the exact total or sharp range implied by finalized nonnegative additive windows. Preserve sum behavior byte for byte. Never double count, clip a window, treat missing evidence as zero, or select a convenient source when any comparable constraint conflicts. Check independently by enumerating feasible traffic and exercise the existing size limits."
+    }
+  }
+}
