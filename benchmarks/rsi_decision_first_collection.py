@@ -12,7 +12,7 @@ sys.path.insert(0, str(ROOT))
 from benchmarks.frozen import run
 from benchmarks.rsi_identifying_meter_windows import options
 from benchmarks.rsi_meter_window_bounds import METER, manifest, window
-from engine.measurement import measurement
+from engine.data import number
 from engine.policy import check
 from engine.reconciliation import reconcile, reconciled_measurement
 
@@ -137,9 +137,9 @@ def seeded(n):
                 whole_reads=sum(row["whole"]["reads"] for row in results),
                 exact_reads=sum(row["exact_first"]["reads"] for row in results),
                 decision_reads=sum(row["decision_first"]["reads"] for row in results),
-                whole_effort=sum(row["whole"]["effort"] for row in results),
-                exact_effort=sum(row["exact_first"]["effort"] for row in results),
-                decision_effort=sum(row["decision_first"]["effort"] for row in results))
+                whole_effort=str(sum(row["whole"]["effort"] for row in results)),
+                exact_effort=str(sum(row["exact_first"]["effort"] for row in results)),
+                decision_effort=str(sum(row["decision_first"]["effort"] for row in results)))
 
 
 def measure(contract):
@@ -159,7 +159,8 @@ def compare(rows, baseline, contract):
     state = rows["seeded"]
     return (rows == baseline and state["cases"] == state["matches"] == state["intact"] == contract["trials"]
             and state["avoided"] >= contract["minimum_avoided"]
-            and state["decision_reads"] < state["exact_reads"] and state["decision_effort"] < state["exact_effort"] < state["whole_effort"]
+            and state["decision_reads"] < state["exact_reads"]
+            and number(state["decision_effort"]) < number(state["exact_effort"]) < number(state["whole_effort"])
             and all(row["reads"] == contract["reads"][name] and row["formula_valid"] is True
                     and (row["outcome"] == row["truth"] if name not in contract["unresolved"] else
                          row["outcome"][0] is False and row["closed"] is (name in contract["blocked"]))
