@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "suites": {
+    "joint-increment-shared-credit": {
+      "scenarios": ["shared", "covered", "mixed", "loose-upper", "unbounded-other", "correlated", "no-credit", "no-addition", "finite-other", "seeded"],
+      "trials": 100,
+      "naive_misses": 10,
+      "minimum_exact_upper": 35,
+      "expected": {
+        "shared": [[6, 6], [6, 6]],
+        "covered": [[0, 0], [0, 0]],
+        "mixed": [[6, 6], [6, 6]],
+        "loose-upper": [[0, 3], [0, 10]],
+        "unbounded-other": [[1, 6], [1, 6]],
+        "correlated": [[1, 1], [0, 8]],
+        "no-credit": [[3, 7], [3, 7]],
+        "no-addition": [[4, 4], [4, 4]],
+        "finite-other": [[3, 5], [3, 5]]
+      }
+    }
+  }
+}
