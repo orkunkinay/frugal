@@ -13,6 +13,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "r2-versioned-list-index-economics": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "r2-action-analytics-import": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "wrangler-r2-declaration-discovery": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "cloudflare-r2-rounded-catalog": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -232,6 +233,8 @@ SUITES = {
     "incomplete-candidate-evidence": ("rsi/evidence-completeness-protocol-v1.json",
                                       "benchmarks/rsi_evidence_completeness.py"),
     "paired-net-value-scenarios": ("rsi/paired-net-value-protocol-v1.json", "benchmarks/rsi_paired_net_value.py"),
+    "r2-versioned-list-index-economics": ("rsi/r2-listing-economics-protocol-v1.json",
+                                         "benchmarks/rsi_r2_listing_economics.py"),
     "r2-action-analytics-import": ("rsi/r2-operation-analytics-protocol-v1.json",
                                   "benchmarks/rsi_r2_operations_import.py"),
     "wrangler-r2-declaration-discovery": ("rsi/r2-binding-discovery-protocol-v1.json",
@@ -1244,6 +1247,19 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                          and (key in contract["invalid"] or (row["equals"] is True
                               and [row["values"], row["diag"]] == contract["expected"][key]))
                          for key, row in rows.items())
+        elif suite == "r2-versioned-list-index-economics":
+            passed = True
+            for name, pair in rows.items():
+                direct, indexed = pair["direct"], pair["indexed"]
+                passed &= (reference[name] == {"direct": direct, "indexed": None}
+                           and direct["exact"] is indexed["exact"] is True
+                           and all(direct[field] == indexed[field]
+                                   for field in ("read_requests", "denied", "fingerprint"))
+                           and direct["counts"]["write"] == indexed["counts"]["write"]
+                           and [direct["counts"]["list"], indexed["counts"]["list"], indexed["counts"]["index_put"],
+                                indexed["counts"]["index_get"], indexed["fallback"]] == contract["work"][name]
+                           and [number(direct["projected"]["usd"]), number(indexed["projected"]["usd"])]
+                           == list(map(number, contract["price"][name])))
         elif suite == "r2-action-analytics-import":
             passed = rows["workers"] == reference["workers"]
             for name, row in rows.items():
