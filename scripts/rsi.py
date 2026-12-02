@@ -442,10 +442,11 @@ def audit(state, *, verify=False):
     history = blob_reader = None
     if verify and len(decisions) >= 8:
         from engine.rsi_blob_batch import audit_blob_reader
-        from engine.rsi_verification import audit_revision_paths, commit_history
+        from engine.rsi_verification import audit_history, audit_revision_paths
 
-        history = commit_history(git)
-        blob_reader = audit_blob_reader(audit_revision_paths(state, decisions), git, frozen_blobs)
+        revisions = audit_revision_paths(state, decisions)
+        history = audit_history(git, revisions)
+        blob_reader = audit_blob_reader(revisions, git, frozen_blobs)
     for key, entry in decisions.items():
         problem = audit_decision(entry, state if verify else None, history, blob_reader)
         if problem is not None:

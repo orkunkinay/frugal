@@ -13,6 +13,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "bounded-audit-history-frontier": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "offline-discovery-git-diff": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                   "benchmarks/rsi_local_audit_git.py"),
     "offline-audit-git-object-access": ("benchmarks/frozen.py", "engine/git_evidence.py"),
@@ -205,6 +206,8 @@ SUITES = {
     "incomplete-candidate-evidence": ("rsi/evidence-completeness-protocol-v1.json",
                                       "benchmarks/rsi_evidence_completeness.py"),
     "paired-net-value-scenarios": ("rsi/paired-net-value-protocol-v1.json", "benchmarks/rsi_paired_net_value.py"),
+    "bounded-audit-history-frontier": ("rsi/audit-history-frontier-protocol-v1.json",
+                                       "benchmarks/rsi_audit_history_frontier.py"),
     "offline-discovery-git-diff": ("rsi/local-diff-git-protocol-v1.json", "benchmarks/rsi_local_diff_git.py"),
     "offline-audit-git-object-access": ("rsi/local-audit-git-protocol-v1.json", "benchmarks/rsi_local_audit_git.py"),
     "audit-shared-pinned-blobs": ("rsi/audit-blob-batch-protocol-v1.json", "benchmarks/rsi_audit_blob_batch.py"),
@@ -341,19 +344,36 @@ SUITES = {
 }
 
 
-def commit_history(git):
+def commit_history(git, *, limit=512, tips=("HEAD",)):
     """Keep a bounded positive ancestry proof from the local Git revision walk."""
     try:
-        raw = git("rev-list", "--parents", "--max-count=512", "HEAD")
+        raw = git("rev-list", "--parents", f"--max-count={limit}", *tips)
         if len(raw) > 2 * 1024 * 1024:
             return {}
         graph = {}
         for line in raw.decode("ascii").splitlines():
             commit, *parents = map(commit_hash, line.split())
             graph[commit] = parents
-        return graph if len(graph) <= 512 else {}
+        return graph if len(graph) <= limit else {}
     except (OSError, ValueError, SubprocessError):
         return {}
+
+
+def audit_history(git, revisions):
+    history = commit_history(git)
+    if len(history) < 512:
+        return history
+    older_refs = {revision.split(":", 1)[0] for revision in revisions} - history.keys()
+    if len(older_refs) < 3:
+        return history
+    frontier = {parent for parents in history.values() for parent in parents if parent not in history}
+    if not 1 <= len(frontier) <= 32:
+        return history
+    older = commit_history(git, limit=1536, tips=sorted(frontier))
+    if (older_refs.isdisjoint(older)
+            or any(commit in history and history[commit] != parents for commit, parents in older.items())):
+        return history
+    return history | older
 
 
 def has_ancestor(history, ancestor, tip):
@@ -1178,6 +1198,26 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                          and (key in contract["invalid"] or (row["equals"] is True
                               and [row["values"], row["diag"]] == contract["expected"][key]))
                          for key, row in rows.items())
+        elif suite == "bounded-audit-history-frontier":
+            passed = True
+            for name, row in rows.items():
+                calls, old = row["calls"], reference[name]["calls"]
+                expected = {"offline-discovery-git-diff": "frozen-check-failed"} if name in contract["edited"] else {}
+                passed &= (row["result"] == reference[name]["result"] and row["result"]["issues"] == expected
+                           and old["extensions"] == 0 and number(row["elapsed_us"]) > 0)
+                if name in contract["ordinary"]:
+                    passed &= calls == old
+                else:
+                    passed &= (calls["initial"] == old["initial"] == 1
+                               and calls["initial_rows"] == old["initial_rows"] == contract["initial_size"]
+                               and calls["blobs"] == old["blobs"] and calls["extensions"] == 1
+                               and 1 <= calls["frontier_tips"] <= contract["max_frontier"])
+                    if name in contract["fallback"]:
+                        passed &= calls["extension_rows"] == 0 and calls["native"] == old["native"]
+                    else:
+                        passed &= (0 < calls["extension_rows"] <= contract["max_extension"]
+                                   and old["native"] - calls["native"] >= contract["min_saved_native"]
+                                   and calls["native"] == int(name in contract["edited"]))
         elif suite == "offline-discovery-git-diff":
             passed = True
             for name, row in rows.items():
