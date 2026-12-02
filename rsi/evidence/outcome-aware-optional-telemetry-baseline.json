@@ -1,0 +1,438 @@
+{
+  "candidate_base": "7a29e3bc8860082ae464d359e6f68530e3213cf4",
+  "candidate_dirty": false,
+  "elapsed_ms": 28,
+  "passed": null,
+  "protocol_anchor": "7a29e3bc8860082ae464d359e6f68530e3213cf4",
+  "protocol_digest": "ccb39de049603c6e8e1bddb2d136fa7eb108435c93ef0957e7fefe453a61b1bc",
+  "rows": {
+    "all-failed": {
+      "eager": {
+        "audit": [],
+        "bytes": 12929,
+        "critical": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "encoded_calls": 20,
+        "gzip_bytes": 371,
+        "mandatory_digest": "76bbb9e25988a09e03de16166c0f2ecc3374795f5006d380786ce8d8d2bacc8d",
+        "optional": [],
+        "optional_target": [],
+        "records": "76bbb9e25988a09e03de16166c0f2ecc3374795f5006d380786ce8d8d2bacc8d",
+        "required": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "response": "138b81a7932feefddb2ef6010e5857bcbf6eaf75ecf61792ac3f96dec38c077b",
+        "rows": 20,
+        "sampled_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "head": {
+        "audit": [],
+        "bytes": 2585,
+        "critical": [
+          0,
+          5,
+          10,
+          15
+        ],
+        "encoded_calls": 20,
+        "gzip_bytes": 179,
+        "mandatory_digest": "ec3b7070c78c568dd936422ff275e83eea6d25e5ffcfe73edbe0aa61d2a6bc54",
+        "optional": [],
+        "optional_target": [],
+        "records": "ec3b7070c78c568dd936422ff275e83eea6d25e5ffcfe73edbe0aa61d2a6bc54",
+        "required": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "response": "138b81a7932feefddb2ef6010e5857bcbf6eaf75ecf61792ac3f96dec38c077b",
+        "rows": 4,
+        "sampled_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "outcome": null
+    },
+    "empty": {
+      "eager": {
+        "audit": [],
+        "bytes": 0,
+        "critical": [],
+        "encoded_calls": 0,
+        "gzip_bytes": 20,
+        "mandatory_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "optional": [],
+        "optional_target": [],
+        "records": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "required": [],
+        "response": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "rows": 0,
+        "sampled_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "head": {
+        "audit": [],
+        "bytes": 0,
+        "critical": [],
+        "encoded_calls": 0,
+        "gzip_bytes": 20,
+        "mandatory_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "optional": [],
+        "optional_target": [],
+        "records": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "required": [],
+        "response": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "rows": 0,
+        "sampled_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "outcome": null
+    },
+    "mostly-healthy": {
+      "eager": {
+        "audit": [],
+        "bytes": 19437,
+        "critical": [
+          1,
+          11
+        ],
+        "encoded_calls": 30,
+        "gzip_bytes": 504,
+        "mandatory_digest": "a5c399585c5cf4f52ac86ef24a5d4a0a4973f341226423fb0dc87f613ae1ca9e",
+        "optional": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29
+        ],
+        "optional_target": [
+          0,
+          10,
+          20
+        ],
+        "records": "fa0fca48534dd9eafdd473ab8979040d8def35853dff37dd1fd713d9de652779",
+        "required": [
+          1,
+          11
+        ],
+        "response": "e249988df341ff6926b4a75706b9a50577979609edea093a806fd717fe8db1df",
+        "rows": 30,
+        "sampled_digest": "d4e3292e04955ac468a4ef6b124a72bd89cc86b2b5e031844a910547e2642d11"
+      },
+      "head": {
+        "audit": [],
+        "bytes": 1943,
+        "critical": [],
+        "encoded_calls": 30,
+        "gzip_bytes": 165,
+        "mandatory_digest": "68db3efd54567e335c3ab417323e24233bd3e170ea82cb9a58e44c079aeaa5f1",
+        "optional": [
+          0,
+          10,
+          20
+        ],
+        "optional_target": [
+          0,
+          10,
+          20
+        ],
+        "records": "6adff4788fdeb597a04a528328f7ff2b50537f1f7865ae128511c66edf9e2864",
+        "required": [
+          1,
+          11
+        ],
+        "response": "e249988df341ff6926b4a75706b9a50577979609edea093a806fd717fe8db1df",
+        "rows": 3,
+        "sampled_digest": "d4e3292e04955ac468a4ef6b124a72bd89cc86b2b5e031844a910547e2642d11"
+      },
+      "outcome": null
+    },
+    "protected-success": {
+      "eager": {
+        "audit": [
+          0
+        ],
+        "bytes": 3280,
+        "critical": [
+          0,
+          1,
+          2
+        ],
+        "encoded_calls": 5,
+        "gzip_bytes": 228,
+        "mandatory_digest": "8f3c84f93799c7acc2c10e8a860cf181f2afc9b85eae5177a2be307e950b83e0",
+        "optional": [
+          3,
+          4
+        ],
+        "optional_target": [
+          4
+        ],
+        "records": "0028af80ad1158f89e45a9d5f373cdaef74841700eff31df6cefdf045ef7d845",
+        "required": [
+          0,
+          1,
+          2
+        ],
+        "response": "bc259873bfff80a0e24abaf445ab87a3b323b3e34e546521b59ccbe7455cf030",
+        "rows": 5,
+        "sampled_digest": "ad14d570dd2a72447799ee0d3f5e2dbef7d005a8671b3195df96dd4c72d6a284"
+      },
+      "head": {
+        "audit": [],
+        "bytes": 645,
+        "critical": [],
+        "encoded_calls": 5,
+        "gzip_bytes": 132,
+        "mandatory_digest": "52382e0495c393b0e6c1f7b8f5eeca0a2fa6e1c88920ae97ed9de68f94a41744",
+        "optional": [
+          4
+        ],
+        "optional_target": [
+          4
+        ],
+        "records": "d92d1b268449bd68567656f7073aa657a84762c801648565c3e22f4b6a260256",
+        "required": [
+          0,
+          1,
+          2
+        ],
+        "response": "bc259873bfff80a0e24abaf445ab87a3b323b3e34e546521b59ccbe7455cf030",
+        "rows": 1,
+        "sampled_digest": "ad14d570dd2a72447799ee0d3f5e2dbef7d005a8671b3195df96dd4c72d6a284"
+      },
+      "outcome": null
+    },
+    "same-output": {
+      "eager": {
+        "audit": [],
+        "bytes": 1400,
+        "critical": [],
+        "encoded_calls": 2,
+        "gzip_bytes": 154,
+        "mandatory_digest": "b7ab752eddcafdc299182cec16f64d41c11ed90f528b498604075b9203fd2ddf",
+        "optional": [
+          0,
+          1
+        ],
+        "optional_target": [
+          0,
+          1
+        ],
+        "records": "a57d2e2c63307fb910d660998657dd6c899f7ec8d1914b507b392d9735ac8d13",
+        "required": [],
+        "response": "dca69467f45aa60da1487a9b96ec9058c8269b17b4ab8f902fe972bc86387c30",
+        "rows": 2,
+        "sampled_digest": "a8d200fc63627c6833ee9983ce1bab756ba92e1f281763a7e5b72f0c8d34e790"
+      },
+      "head": {
+        "audit": [],
+        "bytes": 1400,
+        "critical": [],
+        "encoded_calls": 2,
+        "gzip_bytes": 154,
+        "mandatory_digest": "b7ab752eddcafdc299182cec16f64d41c11ed90f528b498604075b9203fd2ddf",
+        "optional": [
+          0,
+          1
+        ],
+        "optional_target": [
+          0,
+          1
+        ],
+        "records": "a57d2e2c63307fb910d660998657dd6c899f7ec8d1914b507b392d9735ac8d13",
+        "required": [],
+        "response": "dca69467f45aa60da1487a9b96ec9058c8269b17b4ab8f902fe972bc86387c30",
+        "rows": 2,
+        "sampled_digest": "a8d200fc63627c6833ee9983ce1bab756ba92e1f281763a7e5b72f0c8d34e790"
+      },
+      "outcome": null
+    },
+    "seeded": {
+      "cases": 90,
+      "controls": "8ad2b0f6aa039fce9e3f62ff3bc0e105d81f2ca13c5565ba167de4e95e0596cd",
+      "head_losses": 79,
+      "reductions": 0,
+      "verified": 0
+    },
+    "tiny-details": {
+      "eager": {
+        "audit": [],
+        "bytes": 937,
+        "critical": [],
+        "encoded_calls": 7,
+        "gzip_bytes": 181,
+        "mandatory_digest": "9b4a99db520f67024342adc184b8b1f4f8185a3ebb8e9fc004f3e3cfbb9d6217",
+        "optional": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "optional_target": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "records": "1d36ecb1179dd7abb8071962f1e16ef7726d67d865695139bfbb23a0c2c85634",
+        "required": [],
+        "response": "5d301b4eccc403bc6854238d849f44615dc50ae6f3a4e1534c425def9ed11a1c",
+        "rows": 7,
+        "sampled_digest": "911a9859a2df60ba3085ff9f8abc79f5a23c29c3f0a721d62203cefabcb1ad51"
+      },
+      "head": {
+        "audit": [],
+        "bytes": 535,
+        "critical": [],
+        "encoded_calls": 7,
+        "gzip_bytes": 158,
+        "mandatory_digest": "bee52195a64785a6788296ac26d244c15d9b6058245ed091497998f7d7a69056",
+        "optional": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "optional_target": [
+          0,
+          2,
+          4,
+          6
+        ],
+        "records": "d8cb7b604b1f03c05421f506afbd1803d8316f82ba8fe3f9309570e94f178878",
+        "required": [],
+        "response": "5d301b4eccc403bc6854238d849f44615dc50ae6f3a4e1534c425def9ed11a1c",
+        "rows": 4,
+        "sampled_digest": "911a9859a2df60ba3085ff9f8abc79f5a23c29c3f0a721d62203cefabcb1ad51"
+      },
+      "outcome": null
+    },
+    "unknown-status": {
+      "eager": {
+        "audit": [],
+        "bytes": 1939,
+        "critical": [
+          0,
+          1
+        ],
+        "encoded_calls": 3,
+        "gzip_bytes": 183,
+        "mandatory_digest": "eab2c5a83ccd766327d64f9f61679f2ab25ceafb727a10d9a80c4fe317bb6263",
+        "optional": [
+          2
+        ],
+        "optional_target": [],
+        "records": "5e48af3096cef5c791973d9cb9297ac88eea7e358aee3c42be5c9537e77db52b",
+        "required": [
+          0,
+          1
+        ],
+        "response": "7ac32f4c74f92e5f4b95145b36c258963ac55e9a44274e1a9a9a676429c5f434",
+        "rows": 3,
+        "sampled_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "head": {
+        "audit": [],
+        "bytes": 0,
+        "critical": [],
+        "encoded_calls": 3,
+        "gzip_bytes": 20,
+        "mandatory_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "optional": [],
+        "optional_target": [],
+        "records": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "required": [
+          0,
+          1
+        ],
+        "response": "7ac32f4c74f92e5f4b95145b36c258963ac55e9a44274e1a9a9a676429c5f434",
+        "rows": 0,
+        "sampled_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "outcome": null
+    }
+  },
+  "suite": "outcome-aware-optional-telemetry",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
