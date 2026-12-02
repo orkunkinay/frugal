@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "observability-retention-peak-replay": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                            "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "cloudflare-observability-byte-pricing": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                               "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "bounded-historical-rsi-lookup": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -232,6 +234,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "observability-retention-peak-replay": ("rsi/observability-retention-protocol-v1.json",
+                                            "benchmarks/rsi_observability_retention.py"),
     "cloudflare-observability-byte-pricing": ("rsi/cloudflare-observability-pricing-protocol-v1.json",
                                               "benchmarks/rsi_cloudflare_observability_pricing.py"),
     "bounded-historical-rsi-lookup": ("rsi/historical-lookup-protocol-v1.json",
@@ -914,6 +918,13 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "observability-retention-peak-replay":
+            row, old = rows["seeded"], reference["seeded"]
+            passed = (all(rows[name]["result"] == expected and reference[name]["result"] is None
+                          and rows[name]["steady_approximation"] == reference[name]["steady_approximation"]
+                          for name, expected in contract["expected"].items())
+                      and rows["early"]["steady_approximation"] == rows["late"]["steady_approximation"] == "28"
+                      and row["cases"] == row["matched"] == contract["trials"] and row["targets"] == old["targets"])
         elif suite == "cloudflare-observability-byte-pricing":
             row, old = rows["catalog"], reference["catalog"]
             passed = (old["profile"] is None and row["others"] == old["others"]

@@ -53,6 +53,9 @@ def cli():
     lifetimes = commands.add_parser("replay-r2-lifetimes", help="compare lifetime storage commitments by R2 class")
     lifetimes.add_argument("cohorts")
 
+    observability = commands.add_parser("replay-observability", help="model accepted logs and retained queryable bytes")
+    observability.add_argument("cohorts")
+
     cache = commands.add_parser("replay-cache", help="model origin work at different LRU cache sizes")
     cache.add_argument("trace")
 
@@ -265,6 +268,10 @@ def run(args):
         from engine.r2_lifetimes import lifetime_storage
 
         return lifetime_storage(load(args.cohorts)), 0
+    if args.command == "replay-observability":
+        from engine.observability_storage import replay_observability
+
+        return replay_observability(load(args.cohorts)), 0
     if args.command == "replay-cache":
         from engine.cache_replay import replay_cache
 

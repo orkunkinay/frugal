@@ -1,11 +1,10 @@
 """Estimate Standard R2 storage from a reviewed daily-peak footprint trace."""
 
 from fractions import Fraction
-from itertools import pairwise
 
 from .data import decimal_bound, identifier, number, versioned
+from .footprint import DAY, daily_footprint
 
-DAY = 86400
 BILLING_DAYS = 30
 GB_MONTH_BYTES = BILLING_DAYS * 10**9
 
@@ -47,13 +46,7 @@ def replay_storage(document):
     if coverage == "complete":
         if readings[0][0] != 0:
             raise ValueError("a complete storage replay requires an opening reading")
-        daily = [0] * days
-        byte_seconds = 0
-        readings.append((duration, 0))
-        for (start, count), (stop, _) in pairwise(readings):
-            byte_seconds += count * (stop - start)
-            for day in range(start // DAY, (stop - 1) // DAY + 1):
-                daily[day] = max(daily[day], count)
+        daily, byte_seconds = daily_footprint(readings, days)
     else:
         for offset, count in readings:
             day = offset // DAY
