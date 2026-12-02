@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "suites": {
+    "bounded-async-task-footprint": {
+      "scenarios": ["stress", "mixed-errors", "small", "empty", "cancel"],
+      "repetitions": 3,
+      "memory_percent": 60,
+      "fixtures": {
+        "stress": {"jobs": 12000, "limit": 16,
+                   "expected": {"active_peak": 16, "started": 12000, "completed": 12000, "failed": 0,
+                                "active_after": 0, "tasks_after": 0, "cancelled": false}},
+        "mixed-errors": {"jobs": 120, "limit": 8, "fail_every": 7,
+                         "expected": {"active_peak": 8, "started": 120, "completed": 120, "failed": 18,
+                                      "active_after": 0, "tasks_after": 0, "cancelled": false}},
+        "small": {"jobs": 8, "limit": 16, "expected": {"active_peak": 8, "started": 8, "completed": 8, "failed": 0,
+                                                      "active_after": 0, "tasks_after": 0, "cancelled": false}},
+        "empty": {"jobs": 0, "limit": 8, "expected": {"active_peak": 0, "started": 0, "completed": 0, "failed": 0,
+                                                    "active_after": 0, "tasks_after": 0, "cancelled": false}},
+        "cancel": {"jobs": 72, "limit": 8, "cancel": true,
+                   "expected": {"active_peak": 8, "started": 8, "completed": 0, "failed": 0,
+                                "active_after": 0, "tasks_after": 0, "cancelled": true}}
+      },
+      "quality": "Compare matched local operations with identical active concurrency, ordered output, per-item errors and cancellation cleanup. Count live worker tasks while operations are blocked and collect peak traced Python allocations separately. Require a large-case allocation benefit. Timing is diagnostic. These synthetic calls spend no provider budget."
+    }
+  }
+}
