@@ -1,0 +1,262 @@
+{
+  "version": 1,
+  "suites": {
+    "queue-per-message-chunk-accounting": {
+      "scenarios": [
+        "covered-edge",
+        "uncertain-edge",
+        "above-edge",
+        "strict-distribution",
+        "average-of-distribution",
+        "batch-retry-and-poll",
+        "expired-unread",
+        "unknown-metadata",
+        "unknown-zero-actions",
+        "zero-size",
+        "missing-empty",
+        "partial",
+        "reversed",
+        "fractional",
+        "seeded"
+      ],
+      "trials": 100,
+      "expected": {
+        "covered-edge": [
+          3,
+          3,
+          3,
+          [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "uncertain-edge": [
+          null,
+          3,
+          6,
+          [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        ],
+        "above-edge": [
+          6,
+          6,
+          6,
+          [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        ],
+        "strict-distribution": [
+          9,
+          9,
+          9,
+          [
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              3
+            ]
+          ]
+        ],
+        "average-of-distribution": [
+          6,
+          6,
+          6,
+          [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        ],
+        "batch-retry-and-poll": [
+          83,
+          83,
+          83,
+          [
+            [
+              20,
+              20
+            ],
+            [
+              43,
+              43
+            ],
+            [
+              20,
+              20
+            ]
+          ]
+        ],
+        "expired-unread": [
+          40,
+          40,
+          40,
+          [
+            [
+              20,
+              20
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              20,
+              20
+            ]
+          ]
+        ],
+        "unknown-metadata": [
+          null,
+          3,
+          null,
+          [
+            [
+              1,
+              null
+            ],
+            [
+              1,
+              null
+            ],
+            [
+              1,
+              null
+            ]
+          ]
+        ],
+        "unknown-zero-actions": [
+          0,
+          0,
+          0,
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        "zero-size": [
+          3,
+          3,
+          3,
+          [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "missing-empty": [
+          null,
+          3,
+          null,
+          [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              null
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "partial": [
+          null,
+          3,
+          null,
+          [
+            [
+              1,
+              null
+            ],
+            [
+              1,
+              null
+            ],
+            [
+              1,
+              null
+            ]
+          ]
+        ],
+        "reversed": {
+          "error": "metadata byte bounds must be ordered"
+        },
+        "fractional": {
+          "error": "queue quantities require whole values"
+        }
+      },
+      "quality": "Round per message before counting its writes, reads and deletions. Include reviewed empty pull operations and meter evidence per stage. Carry unknown metadata and partial coverage as bounds. Independent exhaustive controls must preserve same-average payload differences and exact boundary behavior."
+    }
+  }
+}
