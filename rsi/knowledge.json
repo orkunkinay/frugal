@@ -108,18 +108,6 @@
         "architecture"
       ]
     },
-    "cache-idle-age-separation": {
-      "conditions": "Separate idle deadlines from the age since writing. Hold arrivals, invalidations and capacity fixed. Verify content correctness for the actual application. Enforce any absolute age separately from idle deadline.",
-      "evidence": "rsi/evidence/cache-absolute-age-cap.json",
-      "lesson": "Idle expiry cut three origin reads to one on the hot trace and served a hit 12 seconds after its write. A deliberate invalidation reset its age. A 10-second age cap brought the oldest modeled hit to nine seconds at a cost of one more origin read. In an eviction case it instead saved a read by freeing room for an active object.",
-      "status": "validated",
-      "tags": [
-        "caching",
-        "freshness",
-        "latency",
-        "measurement"
-      ]
-    },
     "cache-total-cost-inversion": {
       "conditions": "These are synthetic tariffs and identical request traces, with complete meter coverage by construction. Include real cache storage, lookups, writes, cleanup, allowance sharing and related services before using the comparison to choose an implementation.",
       "evidence": "rsi/evidence/cache-retention-cost-inversion.json",
@@ -177,17 +165,6 @@
         "database",
         "freshness",
         "storage"
-      ]
-    },
-    "compose-finalized-additive-counters": {
-      "conditions": "Use aggregation sum only for additive counters whose fragments are explicitly complete. Keep exact mode for cumulative snapshots, peaks and unique counts.",
-      "evidence": "rsi/evidence/additive-windows.json",
-      "lesson": "Adjacent finalized counts resolved to 10.25 in the frozen case. Gapped, overlapping, duplicate, provisional, wrong-scope and incompatible fragments produced no resolved amount.",
-      "status": "validated",
-      "tags": [
-        "billing",
-        "measurement",
-        "aggregation"
       ]
     },
     "concurrent-immutable-reuse": {
@@ -565,18 +542,6 @@
         "measurement",
         "pricing",
         "caching"
-      ]
-    },
-    "revision-lookup-penalty": {
-      "conditions": "Include lookup cost and authority freshness. Direct reads remain a strong baseline for cold or high-churn demand. This prototype is not production cache infrastructure.",
-      "evidence": "rsi/evidence/revision-reuse.json",
-      "lesson": "Warm replay cut origin reads from 382 to 38 with valid versions already available. A same-cost remote version lookup per request raised total reads to 420.",
-      "status": "validated",
-      "tags": [
-        "caching",
-        "storage",
-        "database",
-        "freshness"
       ]
     },
     "scenario-relative-financial-tradeoffs": {

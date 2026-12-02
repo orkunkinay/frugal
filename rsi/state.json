@@ -184,29 +184,6 @@
       "status": "accepted",
       "suite": "bounded-sqlite-hints"
     },
-    "byte-capacity-cache-replay": {
-      "baseline_commit": "0095a24a09e1972591b57ced3caa801aafde7eee",
-      "estimate": {
-        "confidence": ".86",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".91",
-        "impact_usd": 68,
-        "implementation_usd": 10,
-        "information_usd": 14,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 27,
-        "tokens": 3750
-      },
-      "evidence": "rsi/evidence/byte-capacity-cache-replay.json",
-      "evidence_sha256": "9eaf6c1e955ef5cd496b8e3b148af81184cbc939141b5286dafccd47c948d4af",
-      "experiment_elapsed_ms": "154",
-      "hypothesis": "Replay an LRU cache limited by stored bytes rather than object count. Hold the request trace fixed, model storage footprint separately from origin transfer, and test range limits, oversize bypass, expiry and unequal object sizes.",
-      "protocol_anchor": "c35e0b403f91ce3f1c1fc7d31c512613553c898d",
-      "status": "accepted",
-      "suite": "byte-capacity-cache-replay"
-    },
     "cache-absolute-age-cap": {
       "baseline_commit": "9dedaa4ae510aeffdc0efafe61a57918c15dcb4d",
       "estimate": {
@@ -229,29 +206,6 @@
       "protocol_anchor": "735269403f19fc62b7246bb16f0f20b01b4f1cde",
       "status": "accepted",
       "suite": "cache-absolute-age-cap"
-    },
-    "cache-idle-expiry-replay": {
-      "baseline_commit": "8179b8012c428349e128e65f1882164a008537af",
-      "estimate": {
-        "confidence": ".9",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".89",
-        "impact_usd": 65,
-        "implementation_usd": 9,
-        "information_usd": 14,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 26,
-        "tokens": 3500
-      },
-      "evidence": "rsi/evidence/cache-idle-expiry-replay.json",
-      "evidence_sha256": "6234698dde102ef3712fcaa70995d185caa311cb7edb7b247a98d04fecc9920f",
-      "experiment_elapsed_ms": "17",
-      "hypothesis": "Compare write-based and idle expiry on the same cache trace. Track the age since the cached object was written and show when fewer refreshes raise the maximum age delivered.",
-      "protocol_anchor": "7e6bfbebb396f70c0c9cc8adf058a749179228a7",
-      "status": "accepted",
-      "suite": "cache-idle-expiry-replay"
     },
     "cache-retention-cost-inversion": {
       "baseline_commit": "3c8dd446813afedb7b34981d05857b0b422aeef2",
@@ -1003,29 +957,6 @@
       "hypothesis": "A three-day mean reacts to demand shifts with no worse error on transient and weekly workloads.",
       "status": "rejected",
       "suite": "forecast"
-    },
-    "reuse-batch-budget-state": {
-      "baseline_commit": "f5e27bc49e48368aeea629bdecca9f1fab4aeb8d",
-      "estimate": {
-        "confidence": ".86",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".84",
-        "impact_usd": 28,
-        "implementation_usd": 7,
-        "information_usd": 9,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 28,
-        "tokens": 3200
-      },
-      "evidence": "rsi/evidence/batch-budget-state.json",
-      "evidence_sha256": "9f22f48078e5cc20163ceecc69842416afeeddc043f7edbbcd0b6b97afaea316",
-      "experiment_elapsed_ms": "32",
-      "hypothesis": "Once a governor batch owns the ledger lock, read its budget state lazily at most once and persist one final update. Verify every receipt, budget decision, external charge, and rollback against the current grouped behavior.",
-      "protocol_anchor": "a2aec3e6a82da6b7fda2ba9e81ed24b126f1dab8",
-      "status": "accepted",
-      "suite": "batch-budget-state"
     },
     "reuse-full-footprint-cache-capacities": {
       "baseline_commit": "514be0c16339ba1373855943d0a2db4febcfa0f4",
