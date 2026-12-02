@@ -1415,6 +1415,24 @@
       "protocol_anchor": "05e075ae6b24fddd51e5f463ec28f8556e339eef",
       "status": "accepted",
       "suite": "worker-local-http-validator"
+    },
+    "wrangler-r2-declaration-discovery": {
+      "estimate": {
+        "confidence": ".93",
+        "effort_usd": 3,
+        "experiment_usd": 0,
+        "generalisability": ".92",
+        "impact_usd": 81,
+        "implementation_usd": 12,
+        "information_usd": 23,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 53,
+        "tokens": 7400
+      },
+      "hypothesis": "Wrangler files can identify R2 costs before metrics are available. Detect structured declarations, retain project scope and standard Workers discovery, and verify format and privacy controls without extra source reads.",
+      "status": "queued",
+      "suite": null
     }
   },
   "protocol_anchor": "6f9b9a5f0063cd519d3cbb89ae9b0370d0e06e36",

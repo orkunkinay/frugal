@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "suites": {
+    "wrangler-r2-declaration-discovery": {
+      "scenarios": ["json", "toml", "jsonc", "env-json", "env-toml", "escaped-key", "different-workers",
+                    "ordinary", "comment-only", "toml-comment", "wrong-nesting", "wrong-shape", "unbound",
+                    "unreadable-json", "unreadable-toml", "other-file", "sdk-only"],
+      "positive": {
+        "json": ["wrangler.json"], "toml": ["wrangler.toml"], "jsonc": ["wrangler.jsonc"],
+        "env-json": ["subproject/wrangler.json"], "env-toml": ["worker/wrangler.toml"],
+        "escaped-key": ["wrangler.json"], "different-workers": ["media/wrangler.json"]
+      },
+      "meter_count": 10,
+      "quality": "Emit Cloudflare R2 only for structured Wrangler declarations in supported formats or named environments. Preserve ordinary Workers and other storage discovery, source reads and brief output. Treat bucket names as private and keep status as a configuration signal."
+    }
+  }
+}
