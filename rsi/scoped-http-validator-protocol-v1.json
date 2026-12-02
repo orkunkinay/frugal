@@ -7,10 +7,10 @@
       "invalid": 7,
       "legacy_error": "HTTP validation replay requires a versioned trace and capacities",
       "examples": {
-        "one": [1, [6, 4, 4], [6, 4, 4]],
+        "one": [1, [6, 3, 3], [6, 3, 3]],
         "fanout": [4, [12, 4, 4], [12, 1, 1]],
         "isolation": [2, [12, 9, 9], [12, 12, 12]],
-        "gap": [2, [5, 3, 3], [5, 3, 3]],
+        "gap": [2, [5, 3, 3], [5, 2, 2]],
         "restart": [3, [5, 3, 3], [5, 1, 1]],
         "zero": [2, [2], [2]],
         "opaque": [2, [2, 2, 2], [2, 1, 1]]
