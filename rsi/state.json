@@ -754,6 +754,24 @@
       "status": "accepted",
       "suite": "partial-token-quota-bounds"
     },
+    "position-aware-marginal-credit-bounds": {
+      "estimate": {
+        "confidence": ".94",
+        "effort_usd": 4,
+        "experiment_usd": 0,
+        "generalisability": ".87",
+        "impact_usd": 89,
+        "implementation_usd": 15,
+        "information_usd": 37,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 55,
+        "tokens": 7400
+      },
+      "hypothesis": "Using full credits as if untouched makes some marginal net bounds unnecessarily wide. Account for the selected meter's cumulative bill and optional bounds on other eligible charges, preserving gross costs and checking tariff and credit crossings jointly.",
+      "status": "queued",
+      "suite": "position-aware-marginal-credit-bounds"
+    },
     "postgres-inclusive-function-time-additivity": {
       "baseline_commit": "66d586df3668bbd91e36c946aa78d06673cff37d",
       "estimate": {

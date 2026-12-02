@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "suites": {
+    "position-aware-marginal-credit-bounds": {
+      "scenarios": ["after-credit", "other-exact", "other-range", "other-funds-used", "covered", "ineligible", "reverse", "bad-keys", "spike", "rounded", "seeded"],
+      "trials": 90,
+      "minimum_tighter": 10,
+      "expected": {
+        "after-credit": [["2", "2"], null],
+        "other-exact": [["2", "2"], null],
+        "other-range": [["2", "4"], null],
+        "other-funds-used": [["4", "4"], null],
+        "covered": [["0", "0"], null],
+        "ineligible": [["4", "4"], null],
+        "reverse": [null, "marginal pricing requires ordered other eligible charge bounds"],
+        "bad-keys": [null, "marginal pricing requires a lower and upper other eligible charge bound"],
+        "spike": [["0", "4.666666666666666666666666666667"], null],
+        "rounded": [["0", "8"], null]
+      }
+    }
+  }
+}
