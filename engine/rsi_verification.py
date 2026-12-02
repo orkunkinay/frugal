@@ -13,6 +13,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "reconcile-ai-token-meters": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "weighted-cache-object-admission": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "byte-capacity-cache-replay": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "measured-workload-partition-gate": ("benchmarks/frozen.py", "engine/git_evidence.py"),
@@ -29,6 +30,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "reconcile-ai-token-meters": ("rsi/token-reconciliation-protocol-v1.json", "benchmarks/rsi_token_usage.py"),
     "weighted-cache-object-admission": ("rsi/cache-admission-protocol-v1.json", "benchmarks/rsi_cache_admission.py"),
     "byte-capacity-cache-replay": ("rsi/byte-cache-protocol-v1.json", "benchmarks/rsi_byte_cache.py"),
     "measured-workload-partition-gate": ("rsi/measured-partition-protocol-v1.json",
@@ -458,6 +460,11 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                          and (row["error"] == contract["errors"][key] if key in contract["errors"] else
                               row["correct"] is True and row["target"] == contract["targets"].get(key))
                          for key, row in rows.items())
+        elif suite == "reconcile-ai-token-meters":
+            passed = (all(row["adapter"] is True and
+                          (row["error"] == contract["errors"][key] if key in contract["errors"] else
+                           row["observed"] == contract["expected"][key]) for key, row in rows.items())
+                      and any(not row["adapter"] for row in reference.values()))
         elif suite == "shared-static-route-traces":
             passed = all([row["source_reads"], row["edge_walks"]] == contract["effort"][key]
                          and (row["error"] == contract["invalid"][key] if key in contract["invalid"] else

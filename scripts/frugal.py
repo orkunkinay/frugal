@@ -86,6 +86,9 @@ def cli():
     import_supabase = commands.add_parser("import-supabase", help="split reviewed Supabase dashboard egress")
     import_supabase.add_argument("export")
 
+    import_tokens = commands.add_parser("import-token-usage", help="reconcile reviewed text inference token counters")
+    import_tokens.add_argument("export")
+
     coverage = commands.add_parser("reconcile-usage", help="audit usage by exact billing or observability scope")
     coverage.add_argument("manifest")
 
@@ -170,6 +173,10 @@ def run(args):
         from engine.imports import supabase_snapshot
 
         return supabase_snapshot(load(args.export)), 0
+    if args.command == "import-token-usage":
+        from engine.token_usage import normalize_token_usage
+
+        return normalize_token_usage(load(args.export)), 0
     if args.command == "reconcile-usage":
         from engine.reconciliation import reconcile
 
