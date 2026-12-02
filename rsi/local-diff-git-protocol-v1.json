@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "suites": {
+    "offline-discovery-git-diff": {
+      "scenarios": ["complete", "blob-filter", "tree-filter", "legacy-no-lazy-variable", "hydrated", "nested",
+                    "unknown-ref", "broad"],
+      "cold": ["tree-filter", "legacy-no-lazy-variable"],
+      "complete_changes": ["README.md", "app/new.py", "app/route.py"],
+      "local_error": "could not read the Git diff locally; make the base tree available locally",
+      "preserved": {
+        "complete": ["README.md", "app/new.py", "app/route.py"],
+        "blob-filter": ["README.md", "app/new.py", "app/route.py"],
+        "hydrated": ["README.md", "app/new.py", "app/route.py"],
+        "nested": ["new.py", "route.py"],
+        "broad": [null, 3]
+      },
+      "quality": "Use true partial clones with complete current checkouts. Preserve existing local file lists, ignore rules, nested paths, broad static discovery and invalid-ref behavior. When only the base tree is missing, stop with actionable local evidence and no transport or object-store growth, including the simulated older Git condition."
+    }
+  }
+}

@@ -800,6 +800,24 @@
       "status": "accepted",
       "suite": "offline-audit-git-object-access"
     },
+    "offline-discovery-git-diff": {
+      "estimate": {
+        "confidence": ".94",
+        "effort_usd": 2,
+        "experiment_usd": 0,
+        "generalisability": ".92",
+        "impact_usd": 74,
+        "implementation_usd": 6,
+        "information_usd": 27,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 46,
+        "tokens": 6300
+      },
+      "hypothesis": "A focused diff scan can silently retrieve an older tree in a partial clone. Keep diff inventory local while preserving complete, hydrated, blob-filtered and nested scans, and surface missing base data explicitly.",
+      "status": "queued",
+      "suite": null
+    },
     "offline-http-validator-replay": {
       "baseline_commit": "20458e72cc8c9a13f2a7c9c7c441f195c430d089",
       "estimate": {
