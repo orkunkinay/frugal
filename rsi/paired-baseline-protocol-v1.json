@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "suites": {
+    "paired-baseline-provenance": {
+      "scenarios": ["clean", "legacy", "wrong-suite", "wrong-anchor", "wrong-digest", "dirty",
+                    "paired-artifact", "unstated-verdict", "malformed-revision", "older-revision",
+                    "future-revision", "extra-scenario", "missing-reference", "wrong-reference"],
+      "accepted": ["clean", "legacy"],
+      "quality": "A shared-runner comparison must declare its pinned baseline and must use a clean unpaired report for the exact suite and frozen protocol. The evaluation revision must lie between the anchor and the baseline commit. Legacy recorded evidence must still pass. Use no more Git subprocesses on clean recent or legacy controls."
+    }
+  }
+}
