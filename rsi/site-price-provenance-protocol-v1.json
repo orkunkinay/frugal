@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "suites": {
+    "site-relevant-price-provenance": {
+      "scenarios": [
+        "ordinary",
+        "global-revision",
+        "new-profile",
+        "other-worker-meter",
+        "rate",
+        "denominator",
+        "fine-rate",
+        "included",
+        "fixed",
+        "retrieval",
+        "public-date"
+      ],
+      "baseline": {
+        "ordinary": true,
+        "global-revision": false,
+        "new-profile": false,
+        "other-worker-meter": false,
+        "rate": false,
+        "denominator": false,
+        "fine-rate": true,
+        "included": false,
+        "fixed": false,
+        "retrieval": true,
+        "public-date": true
+      },
+      "expected": {
+        "ordinary": true,
+        "global-revision": true,
+        "new-profile": true,
+        "other-worker-meter": true,
+        "rate": false,
+        "denominator": false,
+        "fine-rate": false,
+        "included": false,
+        "fixed": false,
+        "retrieval": false,
+        "public-date": false
+      },
+      "quality": "Tie the static pricing fixture to the values and date it actually displays. Eliminate unrelated catalog revision churn without changing the simulator program. Catch numeric drift, including fine differences, and a stale source date in either public markup or the script."
+    }
+  }
+}

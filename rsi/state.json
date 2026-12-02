@@ -1191,6 +1191,24 @@
       "status": "accepted",
       "suite": "short-recording-critical-section"
     },
+    "site-relevant-price-provenance": {
+      "estimate": {
+        "confidence": ".98",
+        "effort_usd": 4,
+        "experiment_usd": 0,
+        "generalisability": ".93",
+        "impact_usd": 84,
+        "implementation_usd": 6,
+        "information_usd": 51,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 47,
+        "tokens": 6000
+      },
+      "hypothesis": "Unrelated catalog updates repeatedly forced changes to the website's JavaScript comment. Check the exact displayed price profile and retrieval date instead, preserving the actual simulation while catching relevant drift.",
+      "status": "queued",
+      "suite": "site-relevant-price-provenance"
+    },
     "sqlite-probe-wall-time": {
       "estimate": {
         "confidence": ".31",
