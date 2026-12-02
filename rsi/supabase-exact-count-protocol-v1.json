@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "suites": {
+    "supabase-exact-count-cost-signal": {
+      "scenarios": ["head-exact", "rows-exact", "narrow-filtered", "dynamic-columns", "undefined-columns", "quoted",
+                    "planned", "estimated", "mutation", "unknown-options", "override", "spread", "string-hint", "database"],
+      "positive": ["head-exact", "rows-exact", "narrow-filtered", "dynamic-columns", "undefined-columns", "quoted"],
+      "quality": "Keep projection and ordinary findings identical. Recognize exact counts on a securely identified read with simple literal options, including bodyless reads. Retain ambiguous and mutation controls. In a disposable local PostgreSQL database, compare unindexed exact work to an indexed count and a plan-only estimate after a known distribution shift. Preserve exact results when caller semantics require them."
+    }
+  }
+}
