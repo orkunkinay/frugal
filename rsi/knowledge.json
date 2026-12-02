@@ -382,6 +382,18 @@
         "quality"
       ]
     },
+    "minimum-observed-batch-wait": {
+      "conditions": "Set a target group count and explicit per-job wait limits. Use the smallest feasible allowance on the observed arrival trace and reserve time for actual ledger, queue and application work separately.",
+      "evidence": "rsi/evidence/minimum-batch-wait-cap.json",
+      "lesson": "Three milliseconds was enough to achieve two groups on the eight-job burst trace. Empty or already-ready targets used zero wait, impossible sparse targets stayed unreachable, and all 90 seeded cases matched exhaustive search.",
+      "status": "validated",
+      "tags": [
+        "runtime",
+        "scheduling",
+        "performance",
+        "overhead"
+      ]
+    },
     "observed-workload-mix": {
       "conditions": "Use independently reconciled totals and complete, disjoint classes defined by incoming demand. Keep class definitions and units identical. Hidden variation and observation bias may still explain within-class changes.",
       "evidence": "rsi/evidence/traffic-mix-decomposition.json",

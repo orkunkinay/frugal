@@ -207,6 +207,24 @@
       "status": "accepted",
       "suite": "batched-settlement-receipt-lookup"
     },
+    "bounded-async-task-footprint": {
+      "estimate": {
+        "confidence": ".86",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".91",
+        "impact_usd": 67,
+        "implementation_usd": 7,
+        "information_usd": 25,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 35,
+        "tokens": 4350
+      },
+      "hypothesis": "A fixed-size asyncio worker pool can materially reduce pending task creation and Python allocation overhead versus a semaphore inside a full gather while preserving active concurrency, work counts, ordered results and cancellation in a matched local replay.",
+      "status": "queued",
+      "suite": null
+    },
     "bounded-physical-usage-gates": {
       "baseline_commit": "9b860f7a3a2d79b7afc279832525dffa0b7ed017",
       "estimate": {
@@ -709,6 +727,7 @@
       "suite": "measured-workload-partition-gate"
     },
     "minimum-batch-wait-cap": {
+      "baseline_commit": "b07141465c42c393a1abc86aacaa8c48b9b76dee",
       "estimate": {
         "confidence": ".89",
         "effort_usd": 1,
@@ -722,9 +741,13 @@
         "seconds": 29,
         "tokens": 3600
       },
+      "evidence": "rsi/evidence/minimum-batch-wait-cap.json",
+      "evidence_sha256": "9f2af18c258774070b12a55644e985f6d960ca7a03b6a4ca5cf270252d9610db",
+      "experiment_elapsed_ms": "61",
       "hypothesis": "A monotone search can recover the smallest global wait allowance that reaches a target number of FIFO batches within every job\u2019s original cap. Verify attainable and unattainable goals, exact thresholds and bounded local analysis work.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "00b5c5a63a210f200ec43ce25dcbfd504605c4c4",
+      "status": "accepted",
+      "suite": "minimum-batch-wait-cap"
     },
     "overlapping-meter-window-bounds": {
       "baseline_commit": "9d2d16ece37df6f14f4164bb283ed3f212f9aceb",
