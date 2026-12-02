@@ -1,0 +1,101 @@
+{
+  "candidate_base": "c5351b7c11a2ab80ea8144eb4e22f9d4d336922b",
+  "candidate_dirty": false,
+  "elapsed_ms": 15,
+  "passed": null,
+  "protocol_anchor": "c5351b7c11a2ab80ea8144eb4e22f9d4d336922b",
+  "protocol_digest": "c427bd39613885300307abd7bdf980b7076e5692bc9ecfa31ea7ec5dd37d7f7d",
+  "rows": {
+    "bad-cap": {
+      "available": false,
+      "error": null,
+      "meaning": null,
+      "unchanged": true
+    },
+    "bad-order": {
+      "available": false,
+      "error": null,
+      "meaning": null,
+      "unchanged": true
+    },
+    "boolean-time": {
+      "available": false,
+      "error": null,
+      "meaning": null,
+      "unchanged": true
+    },
+    "bursty": {
+      "available": false,
+      "error": null,
+      "meaning": null,
+      "unchanged": true
+    },
+    "empty": {
+      "available": false,
+      "error": null,
+      "meaning": null,
+      "unchanged": true
+    },
+    "included-at-deadline": {
+      "available": false,
+      "error": null,
+      "meaning": null,
+      "unchanged": true
+    },
+    "large-gap": {
+      "available": false,
+      "error": null,
+      "meaning": null,
+      "unchanged": true
+    },
+    "max-jobs": {
+      "available": false,
+      "error": null,
+      "meaning": null,
+      "unchanged": true
+    },
+    "negative-delay": {
+      "available": false,
+      "error": null,
+      "meaning": null,
+      "unchanged": true
+    },
+    "one-item": {
+      "available": false,
+      "error": null,
+      "meaning": null,
+      "unchanged": true
+    },
+    "oversize": {
+      "available": false,
+      "error": null,
+      "meaning": null,
+      "unchanged": true
+    },
+    "ready-burst": {
+      "available": false,
+      "error": null,
+      "meaning": null,
+      "unchanged": true
+    },
+    "seeded": {
+      "available": false,
+      "successes": 0,
+      "trials": 100
+    },
+    "sparse": {
+      "available": false,
+      "error": null,
+      "meaning": null,
+      "unchanged": true
+    },
+    "urgent": {
+      "available": false,
+      "error": null,
+      "meaning": null,
+      "unchanged": true
+    }
+  },
+  "suite": "deadline-aware-ledger-batch-replay",
+  "version": 1
+}
