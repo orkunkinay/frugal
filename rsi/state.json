@@ -1233,6 +1233,7 @@
       "suite": null
     },
     "supabase-drain-packaged-cost": {
+      "baseline_commit": "71d29170b5a399f3b289d2f79cdcdae5396f76ee",
       "estimate": {
         "confidence": ".97",
         "effort_usd": 4,
@@ -1246,8 +1247,12 @@
         "seconds": 50,
         "tokens": 5500
       },
+      "evidence": "rsi/evidence/supabase-drain-packaged-cost.json",
+      "evidence_sha256": "e826856b31e7eb4dde4f63b3ddfab5c4ddfe5af6615ebf84e81d575b1318e3af",
+      "experiment_elapsed_ms": "1",
       "hypothesis": "Supabase's current Log Drain prices charge configured hours and independently packaged events. Test when pooling separate drains understates cost, keep egress outside the add-on scope, and use the posted precision without claiming invoice rounding.",
-      "status": "queued",
+      "protocol_anchor": "95540b2de29af90df9a597c61e22b9ea35abd3ec",
+      "status": "accepted",
       "suite": "supabase-drain-packaged-cost"
     },
     "supabase-exact-count-cost-signal": {

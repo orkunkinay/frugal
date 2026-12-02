@@ -1,0 +1,156 @@
+{
+  "baseline_commit": "71d29170b5a399f3b289d2f79cdcdae5396f76ee",
+  "candidate_base": "0a6882a4996c26859e1cf9fa10c40f975acb3631",
+  "candidate_dirty": false,
+  "elapsed_ms": 1,
+  "passed": true,
+  "protocol_anchor": "95540b2de29af90df9a597c61e22b9ea35abd3ec",
+  "protocol_digest": "e5f2eba1c2520c1a760f5759bf06ecb7951c0c0b1c5fb0f08fa0d0eb16ac00e3",
+  "rows": {
+    "catalog": {
+      "others": "73a586220b1a6a1b45678c9c8ca76f2f335b1b43ecba3e560148b8da370d4a60",
+      "profile": {
+        "currency": "USD",
+        "fixed": 0,
+        "meters": {
+          "events": {
+            "billing_increment": 1000000,
+            "tiers": [
+              {
+                "per": 1000000,
+                "price": "0.20",
+                "up_to": null
+              }
+            ],
+            "unit": "count"
+          },
+          "hours": {
+            "billing_increment": 1,
+            "tiers": [
+              {
+                "price": "0.0822",
+                "up_to": null
+              }
+            ],
+            "unit": "h"
+          }
+        },
+        "retrieved": "2026-12-02",
+        "sources": [
+          "https://supabase.com/docs/guides/platform/manage-your-usage/log-drains"
+        ],
+        "valid_days": 60
+      },
+      "revision": "2026-12-02.4"
+    },
+    "egress-separate": [
+      null,
+      "1.9728",
+      [
+        "drain-1/egress_gb"
+      ],
+      [],
+      [
+        "0"
+      ]
+    ],
+    "empty": [
+      "0",
+      "0",
+      [],
+      [],
+      [
+        "0"
+      ]
+    ],
+    "event-edge": [
+      "0.2822",
+      "0.2822",
+      [],
+      [],
+      [
+        "1000000"
+      ]
+    ],
+    "event-edge-plus-one": [
+      "0.4822",
+      "0.4822",
+      [],
+      [],
+      [
+        "2000000"
+      ]
+    ],
+    "fractional-hour": [
+      "0.0822",
+      "0.0822",
+      [],
+      [],
+      [
+        "0"
+      ]
+    ],
+    "full-cycle": [
+      "60.206",
+      "60.206",
+      [],
+      [],
+      [
+        "1000000"
+      ]
+    ],
+    "pooled-incorrectly": [
+      "0.3644",
+      "0.3644",
+      [],
+      [],
+      [
+        "1000000"
+      ]
+    ],
+    "separate-drains": [
+      "0.5644",
+      "0.5644",
+      [],
+      [],
+      [
+        "1000000",
+        "1000000"
+      ]
+    ],
+    "single-day": [
+      "1.9728",
+      "1.9728",
+      [],
+      [],
+      [
+        "0"
+      ]
+    ],
+    "stale": [
+      "1.9728",
+      "1.9728",
+      [],
+      [
+        "drain-1"
+      ],
+      [
+        "0"
+      ]
+    ],
+    "unknown-events": [
+      null,
+      "0.0822",
+      [
+        "drain-1/events"
+      ],
+      [],
+      [
+        null
+      ]
+    ]
+  },
+  "suite": "supabase-drain-packaged-cost",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

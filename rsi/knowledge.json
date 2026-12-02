@@ -619,6 +619,18 @@
         "analysis"
       ]
     },
+    "supabase-drain-hours-and-package-scopes": {
+      "conditions": "Price each drain alias independently and apply egress at the organization scope. Use billed configured hours when possible. Supabase's published hourly rate gives sub-cent modeled values, while displayed invoice rounding is separate. Log Drains are outside the Spend Cap.",
+      "evidence": "rsi/evidence/supabase-drain-packaged-cost.json",
+      "lesson": "Two 100,000-event drains billed two independently rounded packages. Pooling them would understate the modeled charge by $0.20. A drain configured for 24 hours cost $1.9728 at the posted rate even with zero events.",
+      "status": "validated",
+      "tags": [
+        "supabase",
+        "billing",
+        "observability",
+        "egress"
+      ]
+    },
     "supabase-egress-inclusive-totals": {
       "conditions": "Split only matched totals and cached values in GB. The Usage dashboard includes cached egress in its combined total. Keep tariff and invoice coverage separate.",
       "evidence": "rsi/evidence/supabase-egress-split.json",
