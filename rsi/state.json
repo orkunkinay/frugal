@@ -1301,6 +1301,24 @@
       "status": "accepted",
       "suite": "wrangler-observability-declaration-evidence"
     },
+    "wrangler-queue-declaration-evidence": {
+      "estimate": {
+        "confidence": ".96",
+        "effort_usd": 4,
+        "experiment_usd": 0,
+        "generalisability": ".95",
+        "impact_usd": 155,
+        "implementation_usd": 11,
+        "information_usd": 47,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 59,
+        "tokens": 7800
+      },
+      "hypothesis": "Queue-specific guidance should activate from actual Wrangler producer or consumer declarations. Verify formats, environment separation, explicit limits, redaction and unchanged scan overhead.",
+      "status": "queued",
+      "suite": "wrangler-queue-declaration-evidence"
+    },
     "wrangler-r2-declaration-discovery": {
       "baseline_commit": "9013b4173b1f2395213388cd27cbe13a5154b037",
       "estimate": {

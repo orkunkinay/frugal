@@ -1,0 +1,214 @@
+{
+  "version": 1,
+  "suites": {
+    "wrangler-queue-declaration-evidence": {
+      "scenarios": [
+        "producer",
+        "consumer",
+        "mixed",
+        "defaults-unresolved",
+        "invalid-limits",
+        "cap-consumers",
+        "cap-scopes",
+        "distinct-files",
+        "wrong-shape",
+        "nested-only",
+        "commented",
+        "alternate-file",
+        "bare"
+      ],
+      "expected": {
+        "producer": {
+          "paths": [
+            "wrangler.json"
+          ],
+          "detail": [
+            {
+              "path": "wrangler.json",
+              "scope": "root",
+              "producer_declarations": 1,
+              "consumer_declarations": 0,
+              "consumer_limits": []
+            }
+          ]
+        },
+        "consumer": {
+          "paths": [
+            "wrangler.toml"
+          ],
+          "detail": [
+            {
+              "path": "wrangler.toml",
+              "scope": "root",
+              "producer_declarations": 0,
+              "consumer_declarations": 1,
+              "consumer_limits": [
+                {
+                  "max_batch_size": 12,
+                  "max_batch_timeout": 3,
+                  "max_retries": 7,
+                  "dead_letter_configured": true
+                }
+              ]
+            }
+          ]
+        },
+        "mixed": {
+          "paths": [
+            "worker/wrangler.jsonc"
+          ],
+          "detail": [
+            {
+              "path": "worker/wrangler.jsonc",
+              "scope": "root",
+              "producer_declarations": 1,
+              "consumer_declarations": 0,
+              "consumer_limits": []
+            },
+            {
+              "path": "worker/wrangler.jsonc",
+              "scope": "environment",
+              "producer_declarations": 0,
+              "consumer_declarations": 1,
+              "consumer_limits": [
+                {
+                  "max_retries": 0
+                }
+              ]
+            }
+          ]
+        },
+        "defaults-unresolved": {
+          "paths": [
+            "wrangler.json"
+          ],
+          "detail": [
+            {
+              "path": "wrangler.json",
+              "scope": "root",
+              "producer_declarations": 0,
+              "consumer_declarations": 1,
+              "consumer_limits": [
+                {}
+              ]
+            }
+          ]
+        },
+        "invalid-limits": {
+          "paths": [
+            "wrangler.json"
+          ],
+          "detail": [
+            {
+              "path": "wrangler.json",
+              "scope": "root",
+              "producer_declarations": 0,
+              "consumer_declarations": 1,
+              "consumer_limits": [
+                {
+                  "unresolved_fields": [
+                    "max_batch_size",
+                    "max_batch_timeout",
+                    "max_retries",
+                    "dead_letter_queue"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "cap-consumers": {
+          "paths": [
+            "wrangler.json"
+          ],
+          "detail": [
+            {
+              "path": "wrangler.json",
+              "scope": "root",
+              "producer_declarations": 0,
+              "consumer_declarations": 12,
+              "consumer_limits": [
+                {
+                  "max_retries": 0
+                },
+                {
+                  "max_retries": 1
+                },
+                {
+                  "max_retries": 2
+                },
+                {
+                  "max_retries": 3
+                },
+                {
+                  "max_retries": 4
+                },
+                {
+                  "max_retries": 5
+                },
+                {
+                  "max_retries": 6
+                },
+                {
+                  "max_retries": 7
+                }
+              ],
+              "consumer_limits_omitted": 4
+            }
+          ]
+        },
+        "cap-scopes": {
+          "paths": [
+            "wrangler.toml"
+          ],
+          "detail": {
+            "first": {
+              "path": "wrangler.toml",
+              "scope": "environment",
+              "producer_declarations": 1,
+              "consumer_declarations": 0,
+              "consumer_limits": []
+            },
+            "rows": 64
+          },
+          "omitted": 6
+        },
+        "distinct-files": {
+          "paths": [
+            "a/wrangler.json",
+            "b/wrangler.json"
+          ],
+          "detail": [
+            {
+              "path": "a/wrangler.json",
+              "scope": "root",
+              "producer_declarations": 1,
+              "consumer_declarations": 0,
+              "consumer_limits": []
+            },
+            {
+              "path": "b/wrangler.json",
+              "scope": "root",
+              "producer_declarations": 0,
+              "consumer_declarations": 1,
+              "consumer_limits": [
+                {}
+              ]
+            }
+          ]
+        },
+        "wrong-shape": null,
+        "nested-only": null,
+        "commented": null,
+        "alternate-file": null,
+        "bare": null
+      },
+      "meters": [
+        "meter:cloudflare-queues/direct_egress_gb",
+        "meter:cloudflare-queues/queues",
+        "meter:cloudflare-queues/standard_operations"
+      ],
+      "quality": "Ground queue lesson selection in declarative producer or consumer evidence. Redact names, preserve explicit safe consumer settings, leave defaults unresolved, and keep all earlier signals and source reads unchanged. Cap details and expose omissions."
+    }
+  }
+}
