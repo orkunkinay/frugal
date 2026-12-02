@@ -309,6 +309,18 @@
         "caching"
       ]
     },
+    "measured-usage-bound-proofs": {
+      "conditions": "Use trusted measured bounds on the same meter and scope with absolute resource limits. Keep unavailable endpoints distinct from observed zero, and keep money, ratios and before/after growth on their existing evidence requirements.",
+      "evidence": "rsi/evidence/bounded-physical-usage-gates.json",
+      "lesson": "Opt-in absolute usage rules matched all 100 independently enumerated outcomes. A range across a financial limit stays unknown. Sound endpoint checks preserve approved exceptions and separately required output fingerprints.",
+      "status": "validated",
+      "tags": [
+        "measurement",
+        "policy",
+        "billing",
+        "quality"
+      ]
+    },
     "observed-workload-mix": {
       "conditions": "Use independently reconciled totals and complete, disjoint classes defined by incoming demand. Keep class definitions and units identical. Hidden variation and observation bias may still explain within-class changes.",
       "evidence": "rsi/evidence/traffic-mix-decomposition.json",

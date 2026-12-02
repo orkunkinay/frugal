@@ -1,0 +1,330 @@
+{
+  "baseline_commit": "9b860f7a3a2d79b7afc279832525dffa0b7ed017",
+  "candidate_base": "0c73641a24b2bce548682e8016ad20ab9fd4ab0f",
+  "candidate_dirty": false,
+  "elapsed_ms": 19,
+  "passed": true,
+  "protocol_anchor": "5a7b2ff43b271b9ee28f77f65ed619b56cfc3538",
+  "protocol_digest": "8775820b73f338da5ee374366349ac7f40d8c964d6964f17f9d772007412836a",
+  "rows": {
+    "bad-range": {
+      "error": "usage bounds must have an ordered lower and upper endpoint",
+      "unchanged": true
+    },
+    "cap-exact-limit": {
+      "bounds": [
+        "5",
+        "10"
+      ],
+      "digest": "3ae43c879ff2684cdcdc2aaa0e9ade1821daae9293db1f4de611c1ee5a7be1c8",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "pass",
+        true,
+        null
+      ]
+    },
+    "cap-fail": {
+      "bounds": [
+        "11",
+        "20"
+      ],
+      "digest": "8a6e105c53a5b13fbbf2bebf2b47fb26a6da1cb86b0e5fcef72fe606a34c54f3",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "violation",
+        false,
+        null
+      ]
+    },
+    "cap-lower-violation": {
+      "bounds": [
+        "11",
+        null
+      ],
+      "digest": "e9b8fe3403dca6ee36f4390755a42b1b9997e2633e24c7724b262fbbbc0d7426",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "violation",
+        false,
+        null
+      ]
+    },
+    "cap-pass": {
+      "bounds": [
+        "5",
+        "8"
+      ],
+      "digest": "8910c53bbdc171afa1bb1bc1ea0c0712833f7483e859d72d48aadd475541f46f",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "pass",
+        true,
+        null
+      ]
+    },
+    "cap-straddle": {
+      "bounds": [
+        "5",
+        "12"
+      ],
+      "digest": "99e07d0572b54f0992629bb98febc0989303a9db08169017d4982ca43d2a45fc",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "unknown",
+        false,
+        null
+      ]
+    },
+    "cap-without-upper": {
+      "bounds": [
+        "5",
+        null
+      ],
+      "digest": "331dcf0c91b1210e42c738e34be48a878f3de14a0ba750319a765269381306b2",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "unknown",
+        false,
+        null
+      ]
+    },
+    "cost": {
+      "error": "bounded evidence requires an absolute measured usage rule",
+      "unchanged": true
+    },
+    "default": {
+      "bounds": null,
+      "digest": "a8aa0125b09f048d5526d6836d66d612c2a8d6eae0d27698d2c1c2f81d70c606",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "unknown",
+        false,
+        null
+      ]
+    },
+    "empty-low": {
+      "error": "usage bounds must have an ordered lower and upper endpoint",
+      "unchanged": true
+    },
+    "exact-conflict": {
+      "error": "usage bounds require a declared meter with an unavailable exact value",
+      "unchanged": true
+    },
+    "exception-covered": {
+      "bounds": [
+        "9",
+        "12"
+      ],
+      "digest": "88b77ce3591f4f1ae89030d3ab90416f7ea892a0ffb4cdb5f269ff33cc99c4a1",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "exception",
+        true,
+        "reviewed"
+      ]
+    },
+    "exception-expired": {
+      "bounds": [
+        "11",
+        "12"
+      ],
+      "digest": "4bf11ec05d14cbe9e2ca69b61e0a01248ab06648882ab88d12af0fdccd0bcdbe",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "violation",
+        false,
+        null
+      ]
+    },
+    "exception-straddle": {
+      "bounds": [
+        "11",
+        "14"
+      ],
+      "digest": "76bbfc6246277770536645bb09681265fca3d1bf87afdb60594bacfbbbb3b7f2",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "unknown",
+        false,
+        null
+      ]
+    },
+    "invalid-option": {
+      "error": "allow_bounded must be a boolean",
+      "unchanged": true
+    },
+    "min-fail": {
+      "bounds": [
+        "0",
+        "6"
+      ],
+      "digest": "ceaa984085975551d4340e23de868cb8c1aeecca63976816faa97d64ac0a465a",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "violation",
+        false,
+        null
+      ]
+    },
+    "min-straddle": {
+      "bounds": [
+        "5",
+        "12"
+      ],
+      "digest": "99e07d0572b54f0992629bb98febc0989303a9db08169017d4982ca43d2a45fc",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "unknown",
+        false,
+        null
+      ]
+    },
+    "min-without-upper": {
+      "bounds": [
+        "10",
+        null
+      ],
+      "digest": "797d3667a628f025a115f3fdd0f6dcdfc00a83b5ea74d29db024e9eda23e03c7",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "pass",
+        true,
+        null
+      ]
+    },
+    "missing-results": {
+      "bounds": [
+        "5",
+        "8"
+      ],
+      "digest": "3bef11d84a37213753a596df78467195eb27e3a1a9f061034f4e8acfab44481f",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "pass",
+        false,
+        null
+      ]
+    },
+    "opt-out": {
+      "bounds": null,
+      "digest": "a8aa0125b09f048d5526d6836d66d612c2a8d6eae0d27698d2c1c2f81d70c606",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "unknown",
+        false,
+        null
+      ]
+    },
+    "precision": {
+      "bounds": [
+        "10000000000000000000000000000001/1000000000000000000000000000000",
+        null
+      ],
+      "digest": "516c6db4567248856369fe5dd7b20316fc10b589fc855f6b1100384689720eba",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "violation",
+        false,
+        null
+      ]
+    },
+    "projected": {
+      "error": "bounded evidence requires an absolute measured usage rule",
+      "unchanged": true
+    },
+    "ratio": {
+      "error": "bounded evidence requires an absolute measured usage rule",
+      "unchanged": true
+    },
+    "regression": {
+      "error": "bounded evidence requires an absolute measured usage rule",
+      "unchanged": true
+    },
+    "reserve-straddle": {
+      "bounds": [
+        "5",
+        "9"
+      ],
+      "digest": "922732c688d90292e305bd88935d79e9c01c58133bdb8c117a5276cdd12eb75a",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "unknown",
+        false,
+        null
+      ]
+    },
+    "seeded": {
+      "correct": 100,
+      "trials": 100,
+      "used": 100
+    },
+    "undeclared": {
+      "error": "usage bounds require a declared meter with an unavailable exact value",
+      "unchanged": true
+    },
+    "unit-mismatch": {
+      "bounds": null,
+      "digest": "a8aa0125b09f048d5526d6836d66d612c2a8d6eae0d27698d2c1c2f81d70c606",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "unknown",
+        false,
+        null
+      ]
+    },
+    "verified-results": {
+      "bounds": [
+        "5",
+        "8"
+      ],
+      "digest": "5b0cd2fab67c31beb7494d7b5e73a7b8e5148fa28eaa29a5b58a71954f071d80",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "pass",
+        true,
+        null
+      ]
+    }
+  },
+  "suite": "bounded-physical-usage-gates",
+  "version": 1
+}
