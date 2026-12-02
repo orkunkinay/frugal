@@ -88,6 +88,8 @@ For independent worker caches, supply `scope_ids` with one opaque integer per re
 
 For compression changes, compare encoded bytes, compressor work and client-decoded content across complete representative bodies. A 512-byte preview kept most savings on calibration bodies and missed more than 52 KB of savings when compression opportunity appeared later in held-out bodies. Check supported content encodings and costs at the boundary that actually compresses and transfers them. [Compression holdouts](../rsi/evidence/prefix-only-compression-transfer.json) · [HTTP content codings](https://www.rfc-editor.org/rfc/rfc9110.html#section-12.5.3)
 
+If the same eligible representation is encoded repeatedly, compare per-request encoding with reusing the exact first result. A decision to serve the original body can cost just one metadata entry. Keep independent entry and encoded-byte budgets, and include metadata, version lookup and concurrent buffers in a deployment comparison. The local prototype preserved encoded outputs and saved no CPU work in the tested churn cases. [Versioned encoding evidence](../rsi/evidence/versioned-compression-verdict-reuse.json)
+
 ### Test whether overlapping requests can share work
 
 Run `python3 scripts/frugal.py replay-coalescing examples/coalescing-trace.json`. The trace takes 1–20,000 rows of `[opaque_id, origin_bytes_or_null, arrival_ms, origin_duration_ms]` ordered by elapsed arrival time. Include work that would have gone to origin in both alternatives. A request joins an identical operation still in flight and receives its result at completion. A later request arriving at or after completion starts its own operation.
