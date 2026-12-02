@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "suites": {
+    "transferable-cache-scope-allocation": {
+      "scenarios": ["stable", "scope-shift", "storage-repriced", "new-keys", "invalidation", "unpriced-storage"],
+      "expected": {
+        "stable": [[4, 2], [4, 2], "13", "3", "3"],
+        "scope-shift": [[4, 2], [3, 3], "3", "13", "3"],
+        "storage-repriced": [[4, 2], [1, 5], "49", "113/2", "31"],
+        "new-keys": [[4, 2], [3, 3], "13", "13", "13"],
+        "invalidation": [[4, 2], [4, 2], "13", "4", "4"],
+        "unpriced-storage": [[4, 2], null, null, null, null]
+      },
+      "quality": "Select the split using the calibration trace alone. Accept transfer only when its matched holdout estimates never exceed equal allocation and improve at least one known holdout. Use the same total cache size and offered requests, exact synthetic pricing, separately optimized held-out comparisons and frozen arithmetic targets. Withhold a verdict for unpriced storage. No production or paid work."
+    }
+  }
+}
