@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "nested-model-retry-clamp": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "rounded-forecast-billing-precision": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                           "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "decision-led-joint-credit-refinement": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -193,6 +195,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "nested-model-retry-clamp": ("rsi/model-retry-clamp-protocol-v1.json", "benchmarks/rsi_model_retry_clamp.py"),
     "rounded-forecast-billing-precision": ("rsi/rounded-forecast-protocol-v1.json",
                                           "benchmarks/rsi_rounded_forecast_precision.py"),
     "decision-led-joint-credit-refinement": ("rsi/contested-credit-protocol-v1.json",
@@ -844,6 +847,15 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "nested-model-retry-clamp":
+            if rows["sdk-versions"] != reference["sdk-versions"] or rows["sdk-versions"] != contract["versions"]:
+                raise ValueError("unexpected SDK evidence")
+            for name, expected in contract["replays"].items():
+                row, old = rows[name], reference[name]
+                if [row["nested"], row["reduced"]] != expected or row["nested"] != old["nested"] or old["reduced"] is not None:
+                    raise ValueError("unexpected retry control evidence")
+            passed = (all(row["nested"][2:4] == row["reduced"][2:4] for name, row in rows.items() if name != "sdk-versions")
+                      and rows["sustained"]["reduced"][0] < rows["sustained"]["nested"][0])
         elif suite == "rounded-forecast-billing-precision":
             row, old = rows["seeded"], reference["seeded"]
             passed = (all(rows[name]["outcome"] == expected for name, expected in contract["expected"].items())
