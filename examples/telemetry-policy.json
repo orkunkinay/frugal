@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "scope": "illustrative-telemetry",
+  "workload": "order-detail",
+  "match": {"requests": "count"},
+  "match_window": "exact",
+  "match_workload_digest": true,
+  "match_outputs": ["diagnostics", "responses"],
+  "constraints": [
+    {"id": "log-budget", "metric": "log_bytes", "unit": "bytes", "op": "max", "limit": 20000},
+    {"id": "log-regression", "metric": "log_bytes", "unit": "bytes", "op": "max_increase", "limit": 0}
+  ]
+}

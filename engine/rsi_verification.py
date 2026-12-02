@@ -13,6 +13,10 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "measured-telemetry-quality-policy": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                          "benchmarks/frozen_checked.py", "engine/git_access.py",
+                                          "benchmarks/rsi_outcome_telemetry.py",
+                                          "benchmarks/fixtures/outcome_telemetry.py"),
     "bounded-telemetry-snapshot-buffer": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                           "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "outcome-aware-optional-telemetry": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -240,6 +244,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "measured-telemetry-quality-policy": ("rsi/telemetry-policy-gate-protocol-v1.json",
+                                          "benchmarks/rsi_telemetry_policy_gate.py"),
     "bounded-telemetry-snapshot-buffer": ("rsi/telemetry-snapshot-protocol-v1.json",
                                           "benchmarks/rsi_telemetry_snapshot.py"),
     "outcome-aware-optional-telemetry": ("rsi/outcome-telemetry-protocol-v1.json",
@@ -930,6 +936,20 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "measured-telemetry-quality-policy":
+            passed = True
+            for name, expected in contract["expected"].items():
+                row, old = rows[name], reference[name]
+                guarded = row["guarded"]
+                passed &= (old["guarded"] is None and guarded["private"] is True
+                           and row["basic"] == old["basic"] and row["byte_evidence"] == old["byte_evidence"]
+                           and [row["basic"]["verdict"], guarded["verdict"], guarded["workload"],
+                                guarded["outputs"]["diagnostics"]] == expected)
+            passed &= (rows["safe"]["byte_evidence"] == [19437, 5353, 5353]
+                       and rows["approval-head"]["basic"]["checks"] == rows["approval-head"]["guarded"]["checks"]
+                       == ["pass", "exception"]
+                       and rows["wrong-measurement-boundary"]["byte_evidence"][1] > 20000
+                       and rows["wrong-measurement-boundary"]["byte_evidence"][2] < 20000)
         elif suite == "bounded-telemetry-snapshot-buffer":
             passed = True
             for name, expected in contract["expected"].items():
