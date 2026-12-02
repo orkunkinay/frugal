@@ -131,6 +131,18 @@
         "bandwidth"
       ]
     },
+    "calibrated-coalescing-transfer": {
+      "conditions": "Treat a selected wait as trace-specific. Replay unseen workloads and worker placement. A fixed wait at the allowance caps added delay only in the fixed-duration model.",
+      "evidence": "rsi/evidence/transferable-coalescing-wait.json",
+      "lesson": "Three of eight holdouts exceeded their delay allowances when transferring a calibration choice. One still saved eleven calls while adding 37 ms against a 5 ms limit.",
+      "status": "rejected",
+      "tags": [
+        "caching",
+        "latency",
+        "traffic",
+        "experiment"
+      ]
+    },
     "cloudflare-analytics-estimates": {
       "conditions": "Use a reviewed single-account ungrouped GraphQL summary. Adaptive sampling can change counts, and CPU quantiles cannot establish total billable CPU.",
       "evidence": "rsi/evidence/cloudflare-offline-import.json",

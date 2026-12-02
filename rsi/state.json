@@ -707,6 +707,24 @@
       "status": "accepted",
       "suite": "measured-output-match"
     },
+    "measured-workload-partition-gate": {
+      "estimate": {
+        "confidence": ".88",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".92",
+        "impact_usd": 65,
+        "implementation_usd": 10,
+        "information_usd": 13,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 26,
+        "tokens": 3400
+      },
+      "hypothesis": "Require a measured regression to preserve a complete, reconciled workload partition before treating cost movement as an improvement. Preserve absolute caps and reject mismatched class counts, even at the same total traffic.",
+      "status": "queued",
+      "suite": null
+    },
     "meter-coupling": {
       "baseline_commit": "4a87e94976874de54f4fbfaa398b90815e884bae",
       "estimate": {
@@ -1253,6 +1271,7 @@
       "suite": "traffic-mix-decomposition"
     },
     "transferable-coalescing-wait": {
+      "baseline_commit": "809bb3899a676d336137c503bc52e72e10f95749",
       "estimate": {
         "confidence": ".48",
         "effort_usd": 1,
@@ -1266,9 +1285,13 @@
         "seconds": 24,
         "tokens": 3000
       },
+      "evidence": "rsi/evidence/transferable-coalescing-wait.json",
+      "evidence_sha256": "e29d7e5378570a727248621e240e555bb6b72608355f1e6518dd9e4946522019",
+      "experiment_elapsed_ms": "1",
       "hypothesis": "Test whether a wait chosen from a calibration trace still meets the same extra-latency budget on unseen timing and routing patterns. Compare a fixed wait equal to the allowed delay and preserve evidence of trade-offs even if transfer fails.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "20672366d1eb0e6e6636ecbdf429f538cfb9f144",
+      "status": "rejected",
+      "suite": "transferable-coalescing-wait"
     },
     "unused-loop-closure-signal": {
       "baseline_commit": "6f2129495f651574d796c901897bc9a52c7e9239",
