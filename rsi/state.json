@@ -344,6 +344,24 @@
       "status": "rejected",
       "suite": "regime-confirmation"
     },
+    "decision-first-usage-collection": {
+      "estimate": {
+        "confidence": ".88",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".92",
+        "impact_usd": 62,
+        "implementation_usd": 7,
+        "information_usd": 19,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 33,
+        "tokens": 4020
+      },
+      "hypothesis": "Checking policy against saved bounds before planning new usage reports avoids unnecessary data gathering while preserving release decisions. Compare whole-export, least-effort exact-first, and decision-first sequences under equal quality requirements.",
+      "status": "queued",
+      "suite": null
+    },
     "disjoint-window-solver-bypass": {
       "baseline_commit": "fe22f6a4f72ad6a75c4622e1e918341272398a76",
       "estimate": {
@@ -529,6 +547,7 @@
       "suite": "instance-local-coalescing"
     },
     "least-effort-meter-measurement-plan": {
+      "baseline_commit": "e046a917adbce6c860e32da702cf2110a489c1f3",
       "estimate": {
         "confidence": ".83",
         "effort_usd": 1,
@@ -542,9 +561,13 @@
         "seconds": 43,
         "tokens": 5100
       },
+      "evidence": "rsi/evidence/least-effort-meter-measurement-plan.json",
+      "evidence_sha256": "c786bc7674bf4d0a925ce58628cdd4e9cc7d558f24733d8039f1836a94b17e45",
+      "experiment_elapsed_ms": "21",
       "hypothesis": "Two or more small authorized reports can determine a target at lower reviewed effort than a single full export. Find the least-effort combination under an explicit cap and verify the signed formula and selected effort with independent enumeration.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "73b69745dd14c0000b4ac69133ed3cdfb3d07df4",
+      "status": "accepted",
+      "suite": "least-effort-meter-measurement-plan"
     },
     "long-lived-index": {
       "estimate": {

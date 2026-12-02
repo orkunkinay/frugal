@@ -1,0 +1,211 @@
+{
+  "baseline_commit": "e046a917adbce6c860e32da702cf2110a489c1f3",
+  "candidate_base": "ed36735b30eb0c1cb1f8e63f8b4b7baadc57fde4",
+  "candidate_dirty": false,
+  "elapsed_ms": 21,
+  "passed": true,
+  "protocol_anchor": "73b69745dd14c0000b4ac69133ed3cdfb3d07df4",
+  "protocol_digest": "8e4729ebcd7ccbccb9daa8723b529c079fde3d4e58c4865413a26d64d55c19d9",
+  "rows": {
+    "already-exact": {
+      "available": true,
+      "control": "5431342eada14bbdf2b3818925f54190551b2131c5a29ae681db2ec47ca36af1",
+      "equal": true,
+      "error": null,
+      "exact": true,
+      "unchanged": true,
+      "values": null
+    },
+    "contradiction": {
+      "available": true,
+      "control": "be137881cf0277828cc960f665973bb52ee6092ff6d9bb4fad201c887cb62082",
+      "equal": true,
+      "error": null,
+      "exact": false,
+      "unchanged": true,
+      "values": null
+    },
+    "equal-effort": {
+      "available": true,
+      "control": "03e872c66a3face908f9d9ba1b0056888eb789e83c6c637aa51cc6f02621ddea",
+      "equal": true,
+      "error": null,
+      "exact": false,
+      "unchanged": true,
+      "values": [
+        "2",
+        "0",
+        [
+          [
+            "target",
+            1
+          ]
+        ]
+      ]
+    },
+    "invalid-cap": {
+      "control": "763e28be343d421c75b56b238ae65d1cd24a217d9a1b8493662fe005efca7b80",
+      "error": "choose 1\u201316 additional measurement windows",
+      "unchanged": true
+    },
+    "invalid-options": {
+      "control": "df6ccc6e1bcaf156491406307aef109cc3a40861b57f538f33af9f764e5fa3ff",
+      "error": "measurement plan requires candidate windows",
+      "unchanged": true
+    },
+    "limited": {
+      "available": true,
+      "control": "763e28be343d421c75b56b238ae65d1cd24a217d9a1b8493662fe005efca7b80",
+      "equal": true,
+      "error": null,
+      "exact": false,
+      "unchanged": true,
+      "values": [
+        "9",
+        "0",
+        [
+          [
+            "target",
+            1
+          ]
+        ]
+      ]
+    },
+    "no-plan": {
+      "available": true,
+      "control": "5c737698f801c809c1bf89c42286e2678a8befb16e722ddec70fe7064d698d73",
+      "equal": true,
+      "error": null,
+      "exact": false,
+      "unchanged": true,
+      "values": null
+    },
+    "not-requested": {
+      "available": false,
+      "control": "763e28be343d421c75b56b238ae65d1cd24a217d9a1b8493662fe005efca7b80",
+      "equal": true,
+      "error": null,
+      "exact": false,
+      "unchanged": true,
+      "values": null
+    },
+    "pair": {
+      "available": true,
+      "control": "763e28be343d421c75b56b238ae65d1cd24a217d9a1b8493662fe005efca7b80",
+      "equal": true,
+      "error": null,
+      "exact": false,
+      "unchanged": true,
+      "values": [
+        "2",
+        "12",
+        [
+          [
+            "gap",
+            1
+          ],
+          [
+            "left",
+            1
+          ]
+        ]
+      ]
+    },
+    "seeded": {
+      "checked": 80,
+      "faults": 0,
+      "plans": 40,
+      "supported": 80
+    },
+    "stable-id": {
+      "available": true,
+      "control": "763e28be343d421c75b56b238ae65d1cd24a217d9a1b8493662fe005efca7b80",
+      "equal": true,
+      "error": null,
+      "exact": false,
+      "unchanged": true,
+      "values": [
+        "2",
+        "12",
+        [
+          [
+            "alt_gap",
+            1
+          ],
+          [
+            "left",
+            1
+          ]
+        ]
+      ]
+    },
+    "subtract": {
+      "available": true,
+      "control": "f83760491b6db448077cd799494fec1d902564b9e7d51a62dae42aca5377ac37",
+      "equal": true,
+      "error": null,
+      "exact": false,
+      "unchanged": true,
+      "values": [
+        "2",
+        "80",
+        [
+          [
+            "first",
+            -1
+          ],
+          [
+            "second",
+            -1
+          ]
+        ]
+      ]
+    },
+    "without-evidence": {
+      "available": true,
+      "control": "cefdd12cd336122de44b444e78fe8eb828be06c0c6d1c583960fe9d9ccd73aca",
+      "equal": true,
+      "error": null,
+      "exact": false,
+      "unchanged": true,
+      "values": [
+        "2",
+        "0",
+        [
+          [
+            "first",
+            1
+          ],
+          [
+            "last",
+            1
+          ]
+        ]
+      ]
+    },
+    "zero-effort": {
+      "available": true,
+      "control": "763e28be343d421c75b56b238ae65d1cd24a217d9a1b8493662fe005efca7b80",
+      "equal": true,
+      "error": null,
+      "exact": false,
+      "unchanged": true,
+      "values": [
+        "0",
+        "12",
+        [
+          [
+            "extra_gap",
+            1
+          ],
+          [
+            "left",
+            1
+          ]
+        ]
+      ]
+    }
+  },
+  "suite": "least-effort-meter-measurement-plan",
+  "version": 1
+}
