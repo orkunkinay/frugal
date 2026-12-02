@@ -181,18 +181,6 @@
         "overhead"
       ]
     },
-    "disjoint-additive-fast-path": {
-      "conditions": "Use the simple sum and coverage logic for disjoint windows. Keep the constraint solver when any eligible window overlaps another. Preserve missing uppers and the report's decimal formatting.",
-      "evidence": "rsi/evidence/disjoint-window-solver-bypass.json",
-      "lesson": "The 100-meter local fixture kept the same report and cut graph solver calls from 200 to zero. Local median time dropped from 43.9 ms to 4.3 ms across eleven measurements per revision.",
-      "status": "validated",
-      "tags": [
-        "measurement",
-        "overhead",
-        "performance",
-        "billing"
-      ]
-    },
     "eager-gather-source-evidence": {
       "conditions": "The scanner follows direct module imports and one synchronous comprehension over a named collection. Confirm real collection size, memory and failure semantics before changing how it launches work.",
       "evidence": "rsi/evidence/asyncio-eager-comprehension-signal.json",
@@ -276,18 +264,6 @@
         "overhead"
       ]
     },
-    "identifying-usage-exports": {
-      "conditions": "List only available windows with comparable reviewed effort and matching usage definitions. The suggestion is a sufficient equality relationship for one additional reading. Missing suggestions may still leave other ways to collect or narrow evidence.",
-      "evidence": "rsi/evidence/identifying-meter-export-window.json",
-      "lesson": "Existing totals of 30 and 50 let one additional overlap reading resolve the full total as 80 minus that reading. A hole between disjoint reports resolved as 12 plus the missing interval. Across 80 synthetic trials, 127 suggested formulas matched 1,913 feasible assignments.",
-      "status": "validated",
-      "tags": [
-        "measurement",
-        "billing",
-        "overhead",
-        "analysis"
-      ]
-    },
     "immutable-audit-blob-reuse": {
       "conditions": "Only immutable blobs are shared during a deep audit. Working files and ancestry still undergo individual validation. Size checks and a four-mebibyte prefetch cap limit bulk reads, with individual reads for cache misses or unavailable Git batch commands.",
       "evidence": "rsi/evidence/audit-shared-pinned-blobs.json",
@@ -298,18 +274,6 @@
         "overhead",
         "git",
         "measurement"
-      ]
-    },
-    "least-effort-additive-evidence": {
-      "conditions": "Use caller-reviewed additive effort units and exact window arithmetic. Include the full period when available, set a request-count cap, and keep evidence collection and approvals under the caller's control.",
-      "evidence": "rsi/evidence/least-effort-meter-measurement-plan.json",
-      "lesson": "Two targeted measurements identified the same usage as a whole-period measurement in a local fixture, at 2 rather than 9 caller-assigned effort units. All 80 seeded cases matched exhaustive subset selection and ground truth; 40 needed a plan.",
-      "status": "validated",
-      "tags": [
-        "measurement",
-        "overhead",
-        "billing",
-        "analysis"
       ]
     },
     "measured-replay-output-match": {
@@ -688,18 +652,6 @@
         "database",
         "supabase",
         "measurement"
-      ]
-    },
-    "surrounding-additive-meter-evidence": {
-      "conditions": "Set the context window only when the source quantities share a finalized accounting definition across that entire period. Evidence wholly separate from the target cannot measure it. Exclude out-of-scope sources and preserve conflicting evidence.",
-      "evidence": "rsi/evidence/surrounding-window-meter-evidence.json",
-      "lesson": "A surrounding total of 80 and exterior fragments of 10 and 20 recovered exactly 50 in the target window. With weaker evidence, a separate test yielded 30\u201370. All 80 seeded cases matched an independent enumeration.",
-      "status": "validated",
-      "tags": [
-        "measurement",
-        "billing",
-        "analysis",
-        "forecast"
       ]
     },
     "unchanged-external-checkpoints": {

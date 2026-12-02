@@ -460,52 +460,6 @@
       "status": "accepted",
       "suite": "direct-responses-cache-meter-import"
     },
-    "disjoint-window-solver-bypass": {
-      "baseline_commit": "fe22f6a4f72ad6a75c4622e1e918341272398a76",
-      "estimate": {
-        "confidence": ".94",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".9",
-        "impact_usd": 29,
-        "implementation_usd": 5,
-        "information_usd": 14,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 21,
-        "tokens": 2500
-      },
-      "evidence": "rsi/evidence/disjoint-window-solver-bypass.json",
-      "evidence_sha256": "3b1497e4b18c26fb1a8234d12243f10578726591a8295348f6574e8191a1a47e",
-      "experiment_elapsed_ms": "56",
-      "hypothesis": "The disjoint additive case can use an exact scan for total and coverage, avoiding the constraint graph while retaining equal results for gaps, overlapping input, contradictory evidence and existing exact or sum modes.",
-      "protocol_anchor": "6013d19dae1db72c64345760c711f7bbae5bd94c",
-      "status": "accepted",
-      "suite": "disjoint-window-solver-bypass"
-    },
-    "identifying-meter-export-window": {
-      "baseline_commit": "3f60c18d78e5087b8cbe6fd9d077321494baad6e",
-      "estimate": {
-        "confidence": ".84",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".92",
-        "impact_usd": 66,
-        "implementation_usd": 11,
-        "information_usd": 23,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 34,
-        "tokens": 4450
-      },
-      "evidence": "rsi/evidence/identifying-meter-export-window.json",
-      "evidence_sha256": "51daaa2bfdf06142fbf3d56481b4d1d8d831833ed89047a8106f8b17b69cbc11",
-      "experiment_elapsed_ms": "11",
-      "hypothesis": "When existing exports only bound usage, graph connectivity can identify a single available additional window that would determine the target. Rank caller-supplied options by reviewed effort, and prove the formula against every feasible outcome before recommending a new export.",
-      "protocol_anchor": "7462abf5ba632360b76f92cff0ededc44dca9c8e",
-      "status": "accepted",
-      "suite": "identifying-meter-export-window"
-    },
     "incomplete-candidate-evidence": {
       "baseline_commit": "d93522d215acd11e91fac0574b46dfa926ec15bf",
       "estimate": {
@@ -551,29 +505,6 @@
       "protocol_anchor": "6368c8b1242a32351c9a7be46c8200d5d45e2287",
       "status": "accepted",
       "suite": "instance-local-coalescing"
-    },
-    "least-effort-meter-measurement-plan": {
-      "baseline_commit": "e046a917adbce6c860e32da702cf2110a489c1f3",
-      "estimate": {
-        "confidence": ".83",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".9",
-        "impact_usd": 63,
-        "implementation_usd": 13,
-        "information_usd": 23,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 43,
-        "tokens": 5100
-      },
-      "evidence": "rsi/evidence/least-effort-meter-measurement-plan.json",
-      "evidence_sha256": "c786bc7674bf4d0a925ce58628cdd4e9cc7d558f24733d8039f1836a94b17e45",
-      "experiment_elapsed_ms": "21",
-      "hypothesis": "Two or more small authorized reports can determine a target at lower reviewed effort than a single full export. Find the least-effort combination under an explicit cap and verify the signed formula and selected effort with independent enumeration.",
-      "protocol_anchor": "73b69745dd14c0000b4ac69133ed3cdfb3d07df4",
-      "status": "accepted",
-      "suite": "least-effort-meter-measurement-plan"
     },
     "long-lived-index": {
       "estimate": {
@@ -1277,29 +1208,6 @@
       "protocol_anchor": "2d1f1b2286b9a18365c9b186aa264fc15d07877e",
       "status": "accepted",
       "suite": "supabase-exact-count-cost-signal"
-    },
-    "surrounding-window-meter-evidence": {
-      "baseline_commit": "d66aa1bb873c17e4ab429f7cdfe8818bf0147586",
-      "estimate": {
-        "confidence": ".88",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".91",
-        "impact_usd": 57,
-        "implementation_usd": 9,
-        "information_usd": 19,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 28,
-        "tokens": 3700
-      },
-      "evidence": "rsi/evidence/surrounding-window-meter-evidence.json",
-      "evidence_sha256": "e1a2f5c50a2b2d8afb33146153263f80e541eca7cff7240d0c20a6aa88a02781",
-      "experiment_elapsed_ms": "10",
-      "hypothesis": "Comparable finalized reports from an explicitly bounded surrounding period can improve measurement of a smaller target window without prorating usage. An enclosing total and adjacent readings should isolate target consumption while hidden gaps and conflicting readings remain unresolved.",
-      "protocol_anchor": "3bb0fd42a76101a02ca0941ab1d92ad1882438d0",
-      "status": "accepted",
-      "suite": "surrounding-window-meter-evidence"
     },
     "trace-specific-lesson-eligibility": {
       "baseline_commit": "2a85ee487d955024f3ab9868960dedd336f54762",
