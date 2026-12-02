@@ -532,6 +532,8 @@ An outer-loop prototype reduced the provider-stop and long-delay scenarios from 
 
 A separate async prototype stopped before the transport when a logical operation exhausted its local attempt budget. A sustained failure reached the mock four times under its cap, down from nine. A six-attempt budget preserved a recovery that occurred on the sixth request and withheld one that needed a seventh. Two concurrent tasks used a shared cap of three, and independent tasks used distinct caps. Ten controls took 3.14 s in the recorded run. This counts requests through one SDK in a single event loop. [Attempt boundary evidence](../rsi/evidence/async-model-transport-attempt-boundary.json)
 
+Resetting the owner's context alone let a detached child use the inherited allowance after exit or cancellation. Closing the shared allowance reduced new attempts from one to zero in both cases. A previously started request still counted once, and its subsequent retry was refused. A separate operation with a fresh allowance completed normally. Five controls took 3.44 s locally. The original attempt boundary suite still passed. [Scope exit evidence](../rsi/evidence/close-inherited-model-attempt-scope.json)
+
 ## Move response verification before expensive work
 
 In a 30-request local HTTP replay, conditional responses reduced body transfer from 73,530 to 2,451 bytes. Rendering before checking a digest still rendered 30 times. Preparing two language digests at publication reduced that warm workload to one serving render and two publication renders. The cold workload increased from 20 total renders to 60, and the workload with a change before every request increased from 15 to 45 without reducing transfer. Seven matched controls preserved the visible content, access denial, and response variants. The local suite took 279 ms. Counts exclude HTTP headers, transport, and hosting charges. The prerecording runner avoided the standard library’s automatic zero content length on an empty 304 response. [HTTP experiment](../rsi/evidence/conditional-payload-work-transfer.json) · [Conditional GET](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.2)
@@ -800,6 +802,7 @@ python3 benchmarks/rsi_model_retry_clamp.py --anchor 9a0db02 --baseline 9670b30
 python3 benchmarks/rsi_nested_retry_signal.py --anchor b89dc3b --baseline 91a49c8
 python3 benchmarks/rsi_retry_outer_policy.py --anchor 6b151ec --baseline 568ca04
 python3 benchmarks/rsi_model_attempt_boundary.py --anchor 0f7e3e6 --baseline d8ddeea
+python3 benchmarks/rsi_async_attempt_scope_exit.py --anchor 4abc7f9 --baseline 53c1dbd
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.

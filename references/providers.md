@@ -88,6 +88,8 @@ Check what the application does after the SDK returns its final error. The local
 
 A local prototype reserved an attempt before the SDK reached transport. It counted physical attempts from SDK and application retry layers against the same operation limit. Review recovery, task lifetime and other transports before using that pattern. A lower cap can withhold a legitimate late recovery. [Async boundary experiment](../rsi/evidence/async-model-transport-attempt-boundary.json)
 
+Tasks can inherit a reference to an operation's shared allowance. Revoke that allowance when the owner exits or is cancelled. The local replay blocked new attempts from inherited tasks while retaining the record of a request already sent. [Scope exit experiment](../rsi/evidence/close-inherited-model-attempt-scope.json) · [Python task contexts](https://docs.python.org/3/library/asyncio-task.html#creating-tasks)
+
 ## Supabase dashboard egress
 
 For a static projection review, Frugal can detect empty `.select()` calls on read and common mutation chains when it can follow a direct SDK client in the same file. Module-level `const` bindings from supported named SDK imports or aliases provide the evidence. Dynamic clients, wrappers and complex syntax need separate review. Match columns to consumers and measure response bytes under the same rows and permissions. [Select API](https://supabase.com/docs/reference/javascript/select) · [Mutation response API](https://supabase.com/docs/reference/javascript/using-modifiers-select)
