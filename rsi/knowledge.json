@@ -48,6 +48,19 @@
         "experiments"
       ]
     },
+    "async-pending-task-memory": {
+      "conditions": "Use only when pending tasks matter and the app can preserve error, cancellation and ordering semantics. The fixture keeps every result. Confirm actual memory, workload size, peak concurrency and billed operations separately.",
+      "evidence": "rsi/evidence/bounded-async-task-footprint.json",
+      "lesson": "With 16 active slots and the same 12,000 operations, the local worker pool held 16 live work tasks versus 12,000 for a semaphore inside full gather. Median traced Python allocations fell from 17.1 MB to 0.73 MB. Ordered results, per-item errors and cancellation cleanup matched the fixtures.",
+      "status": "validated",
+      "tags": [
+        "analysis",
+        "asyncio",
+        "overhead",
+        "runtime",
+        "performance"
+      ]
+    },
     "authoritative-external-checkpoint-hint": {
       "conditions": "It remains a benchmark prototype. The local results are sensitive to contention and filesystem timings. Acknowledged values select the read path and the authoritative database snapshot verifies it. Integrate only after measuring the operational frequency, net benefit and fault behavior on the actual system.",
       "evidence": "rsi/evidence/external-checkpoint-read-hint.json",

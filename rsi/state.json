@@ -69,6 +69,24 @@
       "status": "accepted",
       "suite": "ambleout-route-graph"
     },
+    "asyncio-eager-comprehension-signal": {
+      "estimate": {
+        "confidence": ".85",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".87",
+        "impact_usd": 68,
+        "implementation_usd": 11,
+        "information_usd": 22,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 36,
+        "tokens": 4650
+      },
+      "hypothesis": "Recognize clear eager asyncio.gather expansion over runtime-sized input without treating import shadows, fixed short call lists, other libraries or prebuilt task collections as the same evidence. Preserve existing repeated-work findings.",
+      "status": "queued",
+      "suite": null
+    },
     "attribution-traffic-normalization": {
       "baseline_commit": "5ce7d52cbbdc951c73d28ff65eeb2f6a35bcf25d",
       "estimate": {
@@ -162,6 +180,7 @@
       "suite": "batched-settlement-receipt-lookup"
     },
     "bounded-async-task-footprint": {
+      "baseline_commit": "d1d83def686776bd5785bba4371deab34c83ce1c",
       "estimate": {
         "confidence": ".86",
         "effort_usd": 1,
@@ -175,9 +194,13 @@
         "seconds": 35,
         "tokens": 4350
       },
+      "evidence": "rsi/evidence/bounded-async-task-footprint.json",
+      "evidence_sha256": "be3e0700b3b10f4507101094f025a7eb97cf1096181ee0f7f6eac02614c2c05b",
+      "experiment_elapsed_ms": "1326",
       "hypothesis": "A fixed-size asyncio worker pool can materially reduce pending task creation and Python allocation overhead versus a semaphore inside a full gather while preserving active concurrency, work counts, ordered results and cancellation in a matched local replay.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "712d499bee70c3db26226216cb362900dace164a",
+      "status": "accepted",
+      "suite": "bounded-async-task-footprint"
     },
     "bounded-physical-usage-gates": {
       "baseline_commit": "9b860f7a3a2d79b7afc279832525dffa0b7ed017",

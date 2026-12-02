@@ -1,0 +1,193 @@
+{
+  "baseline_commit": "d1d83def686776bd5785bba4371deab34c83ce1c",
+  "candidate_base": "d901a2dad987f810bb0b288d81ff2adc121e9c93",
+  "candidate_dirty": false,
+  "elapsed_ms": 1326,
+  "passed": true,
+  "protocol_anchor": "712d499bee70c3db26226216cb362900dace164a",
+  "protocol_digest": "ce9f9a2a6c0e78737db73f7d31c92f7951699d7f480482a2c428d7c67547bf09",
+  "rows": {
+    "cancel": {
+      "gather": {
+        "counts": {
+          "active_after": 0,
+          "active_peak": 8,
+          "cancelled": true,
+          "completed": 0,
+          "failed": 0,
+          "output": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "pending": 72,
+          "started": 8,
+          "tasks_after": 0
+        },
+        "median_bytes": 168440,
+        "median_ns": 543667,
+        "memory_samples": 3,
+        "time_samples": 3
+      },
+      "workers": {
+        "counts": {
+          "active_after": 0,
+          "active_peak": 8,
+          "cancelled": true,
+          "completed": 0,
+          "failed": 0,
+          "output": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "pending": 8,
+          "started": 8,
+          "tasks_after": 0
+        },
+        "median_bytes": 33776,
+        "median_ns": 307541,
+        "memory_samples": 3,
+        "time_samples": 3
+      }
+    },
+    "empty": {
+      "gather": {
+        "counts": {
+          "active_after": 0,
+          "active_peak": 0,
+          "cancelled": false,
+          "completed": 0,
+          "failed": 0,
+          "output": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "pending": 0,
+          "started": 0,
+          "tasks_after": 0
+        },
+        "median_bytes": 11872,
+        "median_ns": 187584,
+        "memory_samples": 3,
+        "time_samples": 3
+      },
+      "workers": {
+        "counts": {
+          "active_after": 0,
+          "active_peak": 0,
+          "cancelled": false,
+          "completed": 0,
+          "failed": 0,
+          "output": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "pending": 0,
+          "started": 0,
+          "tasks_after": 0
+        },
+        "median_bytes": 11864,
+        "median_ns": 193416,
+        "memory_samples": 3,
+        "time_samples": 3
+      }
+    },
+    "mixed-errors": {
+      "gather": {
+        "counts": {
+          "active_after": 0,
+          "active_peak": 8,
+          "cancelled": false,
+          "completed": 120,
+          "failed": 18,
+          "output": "7b456742f771645ede0a41c01de18bfe451f7b3a1d0f5a2738ebf6b18a73f0fd",
+          "pending": 120,
+          "started": 120,
+          "tasks_after": 0
+        },
+        "median_bytes": 180552,
+        "median_ns": 1148917,
+        "memory_samples": 3,
+        "time_samples": 3
+      },
+      "workers": {
+        "counts": {
+          "active_after": 0,
+          "active_peak": 8,
+          "cancelled": false,
+          "completed": 120,
+          "failed": 18,
+          "output": "7b456742f771645ede0a41c01de18bfe451f7b3a1d0f5a2738ebf6b18a73f0fd",
+          "pending": 8,
+          "started": 120,
+          "tasks_after": 0
+        },
+        "median_bytes": 32864,
+        "median_ns": 611209,
+        "memory_samples": 3,
+        "time_samples": 3
+      }
+    },
+    "small": {
+      "gather": {
+        "counts": {
+          "active_after": 0,
+          "active_peak": 8,
+          "cancelled": false,
+          "completed": 8,
+          "failed": 0,
+          "output": "c8516a42045954ea39adace42b25f0a5c887b830a40e6857b624877a9982f0c3",
+          "pending": 8,
+          "started": 8,
+          "tasks_after": 0
+        },
+        "median_bytes": 27376,
+        "median_ns": 318833,
+        "memory_samples": 3,
+        "time_samples": 3
+      },
+      "workers": {
+        "counts": {
+          "active_after": 0,
+          "active_peak": 8,
+          "cancelled": false,
+          "completed": 8,
+          "failed": 0,
+          "output": "c8516a42045954ea39adace42b25f0a5c887b830a40e6857b624877a9982f0c3",
+          "pending": 8,
+          "started": 8,
+          "tasks_after": 0
+        },
+        "median_bytes": 27448,
+        "median_ns": 297167,
+        "memory_samples": 3,
+        "time_samples": 3
+      }
+    },
+    "stress": {
+      "gather": {
+        "counts": {
+          "active_after": 0,
+          "active_peak": 16,
+          "cancelled": false,
+          "completed": 12000,
+          "failed": 0,
+          "output": "e287fba5201a5983a2b47e4f4e3ec52dfb70fa675705d678ff0e2a2f92fbbbbf",
+          "pending": 12000,
+          "started": 12000,
+          "tasks_after": 0
+        },
+        "median_bytes": 17067328,
+        "median_ns": 77990084,
+        "memory_samples": 3,
+        "time_samples": 3
+      },
+      "workers": {
+        "counts": {
+          "active_after": 0,
+          "active_peak": 16,
+          "cancelled": false,
+          "completed": 12000,
+          "failed": 0,
+          "output": "e287fba5201a5983a2b47e4f4e3ec52dfb70fa675705d678ff0e2a2f92fbbbbf",
+          "pending": 16,
+          "started": 12000,
+          "tasks_after": 0
+        },
+        "median_bytes": 727664,
+        "median_ns": 21066541,
+        "memory_samples": 3,
+        "time_samples": 3
+      }
+    }
+  },
+  "suite": "bounded-async-task-footprint",
+  "version": 1
+}
