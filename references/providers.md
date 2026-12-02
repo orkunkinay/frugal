@@ -90,6 +90,8 @@ A local prototype reserved an attempt before the SDK reached transport. It count
 
 Tasks can inherit a reference to an operation's shared allowance. Revoke that allowance when the owner exits or is cancelled. The local replay blocked new attempts from inherited tasks while retaining the record of a request already sent. [Scope exit experiment](../rsi/evidence/close-inherited-model-attempt-scope.json) · [Python task contexts](https://docs.python.org/3/library/asyncio-task.html#creating-tasks)
 
+For a cooperative async client, an operation deadline can cancel a pending SDK retry wait. Keep physical attempt accounting since cancellation can arrive after a request was sent. In the cancellation-suppression control, a custom mock transport returned from cancellation and the SDK made an additional attempt. [Operation deadline experiment](../rsi/evidence/async-model-operation-deadline.json) · [Python async timeouts](https://docs.python.org/3/library/asyncio-task.html#timeouts)
+
 ## Supabase dashboard egress
 
 For a static projection review, Frugal can detect empty `.select()` calls on read and common mutation chains when it can follow a direct SDK client in the same file. Module-level `const` bindings from supported named SDK imports or aliases provide the evidence. Dynamic clients, wrappers and complex syntax need separate review. Match columns to consumers and measure response bytes under the same rows and permissions. [Select API](https://supabase.com/docs/reference/javascript/select) · [Mutation response API](https://supabase.com/docs/reference/javascript/using-modifiers-select)
