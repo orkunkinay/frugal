@@ -47,7 +47,8 @@ def shared_context(baseline, candidate, document):
     return dict(scope=document["scope"], evidence=document["evidence"], source=document["source"], usage=usage)
 
 
-def compare_workloads(baseline, candidate, profiles, demand, as_of=None, *, shared_usage=None):
+def compare_workloads(baseline, candidate, profiles, demand, as_of=None, *, shared_usage=None,
+                      conditional_delta=False):
     """A delta is candidate minus baseline. Inventory completeness is declared by the caller."""
     keys = (demand,) if isinstance(demand, str) else tuple(demand)
     if not keys or len(keys) != len(set(keys)) or any(not isinstance(key, str) or not key for key in keys):
@@ -59,6 +60,11 @@ def compare_workloads(baseline, candidate, profiles, demand, as_of=None, *, shar
         raise ValueError("comparison needs the same named scenarios")
     shared = shared_context(baseline, candidate, shared_usage) if shared_usage is not None else None
     background = shared["usage"] if shared else None
+    local_meters = None
+    if conditional_delta and baseline["accounts"] == candidate["accounts"]:
+        local_meters = tuple(set(document.get("required_meters", {})) |
+                             {term["meter"] for term in document["terms"]}
+                             for document in (baseline, candidate))
     as_of = pricing_date(as_of)
     baseline_scenarios = baseline.get("scenarios", {})
     constant_baseline = bool(baseline_scenarios) and all(
@@ -93,6 +99,13 @@ def compare_workloads(baseline, candidate, profiles, demand, as_of=None, *, shar
             comparisons[name] = dict(demand={key: dict(item) for key, item in matched.items()},
                                      delta=delta, direction=direction,
                                      baseline=baseline_bill, candidate=candidate_bill, meters=meters)
+            if conditional_delta:
+                bound = None
+                if delta is None and local_meters is not None:
+                    from .shared_delta import conditional_bill_delta
+
+                    bound = conditional_bill_delta(original, changed, profiles, background or {}, local_meters)
+                comparisons[name]["conditional_delta"] = bound
     result = dict(version=1, kind="projected", scope=baseline["scope"], workload=baseline["workload"],
                   currency=baseline["currency"], as_of=as_of.isoformat(), scenarios=comparisons)
     if shared is not None:
@@ -100,7 +113,8 @@ def compare_workloads(baseline, candidate, profiles, demand, as_of=None, *, shar
     return result
 
 
-def sweep_workloads(baseline, candidate, profiles, demand, variable, values, as_of=None, *, shared_usage=None):
+def sweep_workloads(baseline, candidate, profiles, demand, variable, values, as_of=None, *, shared_usage=None,
+                    conditional_delta=False):
     """Locate sampled crossings and ties without assuming monotonic bills."""
     if baseline.get("scenarios") or candidate.get("scenarios"):
         raise ValueError("use models with default assumptions only for a sweep")
@@ -115,12 +129,16 @@ def sweep_workloads(baseline, candidate, profiles, demand, variable, values, as_
     comparison = compare_workloads(dict(baseline, scenarios={name: {} for name in labels}),
                                    dict(candidate, scenarios={name: {variable: value}
                                                               for name, value in labels.items()}),
-                                   profiles, demand, as_of, shared_usage=shared_usage)
+                                   profiles, demand, as_of, shared_usage=shared_usage,
+                                   conditional_delta=conditional_delta)
     scenarios = comparison.pop("scenarios")
     points = [dict(value=value, delta=row["delta"], direction=row["direction"],
                    baseline=row["baseline"]["total"], candidate=row["candidate"]["total"],
                    blockers=sorted(set(row["baseline"]["blockers"]) | set(row["candidate"]["blockers"])))
               for name, value in labels.items() for row in (scenarios[name],)]
+    if conditional_delta:
+        for point, name in zip(points, labels, strict=True):
+            point["conditional_delta"] = scenarios[name]["conditional_delta"]
     ties = [point["value"] for point in points if point["delta"] == 0]
     brackets = [[left["value"], right["value"]]
                 for left, right in zip(points, points[1:])
