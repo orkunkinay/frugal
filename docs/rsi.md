@@ -286,6 +286,8 @@ Frugal now imports root execution log counters when captured. In the local repla
 
 Two overlapping reports with 30 and 50 requests imply 50 to 80 requests overall. Adding a comparable reading of 20 in their common period yields exactly 60. Gaps, contradictions and cross-scope exports remained distinct, and decimal precision was preserved. All 80 synthetic trials matched an independent enumeration, including 15 contradictory cases. The bounded 100-meter case also passed. The opt-in mode took 73 ms for the complete local suite. Recovered totals depend on the attached sources and their reporting definitions. [Window evidence](../rsi/evidence/overlapping-meter-window-bounds.json)
 
+Disjoint windows now use direct arithmetic. For 100 meters across 40 fragments, graph passes dropped from 200 to zero and the local median of 11 runs dropped from 43.9 to 4.3 ms across the two revisions. All 13 reports were byte-identical. Overlaps still use the constraint solver. [Reconciliation work evidence](../rsi/evidence/disjoint-window-solver-bypass.json)
+
 ## Route studies can share their evidence
 
 Bundle retrieval reproduced first-choice lessons from individual route requests across 60 seeded mixes and ten named controls. Sixteen similar traces went from 8,224 to 1,307 JSON bytes and from 16 lesson rankings to one. A five-route scan fixture went from 2,584 to 1,273 bytes. Three unrelated routes grew from 1,457 to 1,555 bytes because of the assignment map. The suite took 23 ms locally. Agent token overhead still needs a separate measurement. The initial ranking gave one unscheduled route a schedule-specific lesson, which motivated a separate eligibility trial. [Route bundle evidence](../rsi/evidence/route-balanced-lesson-retrieval.json)
@@ -604,6 +606,7 @@ python3 benchmarks/rsi_postgres_plan_wal.py --anchor 0394e25 --baseline cfd52e5
 python3 benchmarks/rsi_route_memory.py --anchor 686eeae --baseline 74c633f
 python3 benchmarks/rsi_trace_lesson_topics.py --anchor fcd72bb --baseline 2a85ee4
 python3 benchmarks/rsi_meter_window_bounds.py --anchor bc6afa2 --baseline 9d2d16e
+python3 benchmarks/rsi_disjoint_window_speed.py --anchor 6013d19 --baseline fe22f6a
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
