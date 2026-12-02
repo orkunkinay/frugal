@@ -1,0 +1,57 @@
+{
+  "candidate_base": "396628d174341a9a248a2bb7307cc78ab8d66578",
+  "candidate_dirty": false,
+  "elapsed_ms": 0,
+  "passed": null,
+  "protocol_anchor": "396628d174341a9a248a2bb7307cc78ab8d66578",
+  "protocol_digest": "15cf82566d801bf2fe4cb63316d0fdebad5c349b79c0b5aff2e2fd5598935543",
+  "rows": {
+    "exclusive": {
+      "adapter": false
+    },
+    "fractional": {
+      "adapter": false
+    },
+    "inclusive": {
+      "adapter": false
+    },
+    "input-overflow": {
+      "adapter": false
+    },
+    "known-zero": {
+      "adapter": false
+    },
+    "missing-output": {
+      "adapter": false
+    },
+    "missing-parts": {
+      "adapter": false
+    },
+    "missing-read": {
+      "adapter": false
+    },
+    "missing-write-total": {
+      "adapter": false
+    },
+    "one-missing-write": {
+      "adapter": false
+    },
+    "output-overflow": {
+      "adapter": false
+    },
+    "single-write-rate": {
+      "adapter": false
+    },
+    "unexpected-field": {
+      "adapter": false
+    },
+    "write-overflow": {
+      "adapter": false
+    },
+    "wrong-accounting": {
+      "adapter": false
+    }
+  },
+  "suite": "reconcile-ai-token-meters",
+  "version": 1
+}
