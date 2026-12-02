@@ -483,6 +483,7 @@
       "suite": "route-rank-tail"
     },
     "external-checkpoint-read-hint": {
+      "baseline_commit": "3fcea87998e8746c7a73f398f310ce80c621dc1f",
       "estimate": {
         "confidence": ".8",
         "effort_usd": 1,
@@ -496,9 +497,13 @@
         "seconds": 28,
         "tokens": 3900
       },
+      "evidence": "rsi/evidence/external-checkpoint-read-hint.json",
+      "evidence_sha256": "96a32ea003b5a31f826cd0582ef6e1a809b3806c5dfe9851925e709b85a38af7",
+      "experiment_elapsed_ms": "2167",
       "hypothesis": "Prototype authoritative reads only for previously acknowledged repeated external checkpoints. Verify no fresh-path probe, stale hint fallback, frozen and contended parity, and require recorded serial and mixed work to justify relaxing duplicate write lock acquisition.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "6bf1f88d556cdc9a84533d47d0a3fbed54d34978",
+      "status": "accepted",
+      "suite": "external-checkpoint-read-hint"
     },
     "frontier-with-uncertainty": {
       "baseline_commit": "3c1ecc32cce313635ec66d98ba3ebbb8e88b1d58",
@@ -1315,6 +1320,24 @@
       "protocol_anchor": "20672366d1eb0e6e6636ecbdf429f538cfb9f144",
       "status": "rejected",
       "suite": "transferable-coalescing-wait"
+    },
+    "unreported-allowance-headroom": {
+      "estimate": {
+        "confidence": ".9",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".94",
+        "impact_usd": 72,
+        "implementation_usd": 9,
+        "information_usd": 17,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 27,
+        "tokens": 3750
+      },
+      "hypothesis": "Show estimated allowance headroom at an explicit date beyond the latest finalized snapshot using qualified rate bands. Preserve measured remaining usage, leave missing meters unknown and quantify the misleading extra availability from delayed reports.",
+      "status": "queued",
+      "suite": null
     },
     "unused-loop-closure-signal": {
       "baseline_commit": "6f2129495f651574d796c901897bc9a52c7e9239",
