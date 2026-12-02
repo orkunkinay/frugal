@@ -1,0 +1,35 @@
+{
+  "suites": {
+    "audit-shared-pinned-blobs": {
+      "fallback": [
+        "metadata-unavailable",
+        "malformed-metadata",
+        "contents-unavailable"
+      ],
+      "issues": {
+        "changed-result": "frozen-check-failed",
+        "checksum-failure": "checksum-mismatch",
+        "missing-blob": "frozen-check-failed",
+        "oversize-blob": "frozen-check-failed"
+      },
+      "min_legacy_batches": 48,
+      "quality": "Preserve every quick and deep outcome, individual evidence failures and Git ancestry checks. Batch immutable pinned blobs by object identity only for larger audits. Check advertised object sizes before reading, cap the prefetched contents, and keep individual reads when bulk metadata or content becomes unavailable.",
+      "scenarios": [
+        "full",
+        "quick",
+        "small",
+        "changed-result",
+        "checksum-failure",
+        "missing-blob",
+        "oversize-blob",
+        "metadata-unavailable",
+        "malformed-metadata",
+        "contents-unavailable",
+        "limited-budget"
+      ],
+      "small_budget": 65536,
+      "state_revision": "50626202cde94eea3c587044d7d24240203fe6b7"
+    }
+  },
+  "version": 1
+}

@@ -115,6 +115,24 @@
       "status": "accepted",
       "suite": "asyncio-eager-comprehension-signal"
     },
+    "audit-shared-pinned-blobs": {
+      "estimate": {
+        "confidence": ".9",
+        "effort_usd": 3,
+        "experiment_usd": 0,
+        "generalisability": ".89",
+        "impact_usd": 67,
+        "implementation_usd": 14,
+        "information_usd": 25,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 60,
+        "tokens": 8200
+      },
+      "hypothesis": "Large deep audits use one immutable blob subprocess per reviewed decision. Resolve those paths once, deduplicate blob contents within a byte budget, and preserve individual artifact verdicts and ordinary fallback behavior.",
+      "status": "queued",
+      "suite": null
+    },
     "batched-admission-history-lookup": {
       "baseline_commit": "d82b9e1d763be0fb24936de756ed96cd8f9bc9b7",
       "estimate": {
