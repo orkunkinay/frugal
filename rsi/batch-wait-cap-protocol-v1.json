@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "suites": {
+    "minimum-batch-wait-cap": {
+      "scenarios": ["bursty-two", "skipped-count", "sparse-zero", "sparse-unreachable", "urgent", "empty",
+                    "nonempty-zero", "already-ready", "wide-horizon", "max-jobs", "negative-target",
+                    "boolean-target", "legacy", "seeded"],
+      "trials": 90,
+      "targets": {
+        "bursty-two": ["reachable", 3, 2, 3], "skipped-count": ["reachable", 3, 2, 3],
+        "sparse-zero": ["reachable", 0, 3, 0], "sparse-unreachable": ["unreachable", null, null, null],
+        "urgent": ["reachable", 3, 2, 3], "empty": ["reachable", 0, 0, 0],
+        "nonempty-zero": ["unreachable", null, null, null], "already-ready": ["reachable", 0, 3, 0],
+        "wide-horizon": ["reachable", 1000000000000, 1, 1000000000000], "max-jobs": ["reachable", 31, 625, 31]
+      },
+      "calls": {"wide-horizon": 43, "sparse-zero": 2, "already-ready": 2,
+                "sparse-unreachable": 2, "legacy": 2},
+      "errors": {
+        "negative-target": "target groups must be a whole number from 0 to 20,000",
+        "boolean-target": "target groups must be a whole number from 0 to 20,000"
+      },
+      "quality": "Recover the least global grouping wait that attains the stated upper bound on groups under all original per-job limits. Validate against exact small-case partitions at every possible threshold. Preserve ordinary replay results and keep analysis work logarithmic even for a trillion-millisecond span. The replay covers handoff wait and leaves downstream latency outside the calculation."
+    }
+  }
+}
