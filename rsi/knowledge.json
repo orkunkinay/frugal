@@ -36,6 +36,18 @@
         "architecture"
       ]
     },
+    "ask-for-billing-headroom-when-it-matters": {
+      "conditions": "Prototype for one flat rounded rate, no changing eligible credit, a baseline above included quantities, and a known independent delta under matched demand. Use the full modeled billing scope. An absolute worst-case regret ceiling is not expected savings or actual evidence-collection cost.",
+      "evidence": "rsi/evidence/decision-aware-billing-block-evidence.json",
+      "lesson": "One bit about headroom resolved every sampled billing position in 48 contested synthetic scenarios. The prototype withheld questions for the other 52 cases, including when evidence cost met its worst-case benefit. The pinned R2 example asks if 1,000 writes fit and caps modeled information value at $4.15.",
+      "status": "validated",
+      "tags": [
+        "billing",
+        "uncertainty",
+        "evidence",
+        "architecture"
+      ]
+    },
     "authoritative-version-refresh": {
       "conditions": "Use only when the version source covers the exact authorized representation and reflects writes under the required consistency contract. On unavailable evidence, reload from the authoritative origin. Include metadata reads and writes, invalidation delivery, concurrency and shifted storage charges.",
       "evidence": "rsi/evidence/bounded-cache-version-refresh.json",

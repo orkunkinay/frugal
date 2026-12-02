@@ -1,0 +1,108 @@
+{
+  "baseline_commit": "628e559b75e41c11164e8d7c80a94e01aab3bb5a",
+  "candidate_base": "07412094ffdd325cdd9aaaad380e3a41d380f235",
+  "candidate_dirty": false,
+  "elapsed_ms": 43,
+  "passed": true,
+  "protocol_anchor": "458a5b737348ab4f5d7a07fdf6d03ae9fce75070",
+  "protocol_digest": "08c795f9b363943654f93f8b8ff903368b4f7619cfcf41d9c93549811631164e",
+  "rows": {
+    "cheap-evidence": {
+      "high": "4.15",
+      "low": "-4.85",
+      "query": {
+        "base_variant": "baseline",
+        "if_enough": "-4.85",
+        "if_short": "4.15",
+        "minimum_headroom": "1000"
+      },
+      "worst_case_gain_ceiling": "4.15"
+    },
+    "credit-coupled": null,
+    "equal": {
+      "high": "0",
+      "low": "0",
+      "query": null,
+      "worst_case_gain_ceiling": "0"
+    },
+    "expensive-evidence": {
+      "high": "4.15",
+      "low": "-4.85",
+      "query": null,
+      "worst_case_gain_ceiling": "4.15"
+    },
+    "generated": {
+      "cases": 100,
+      "correct": 100,
+      "exact_queries": 48,
+      "positions": 5332,
+      "raw_required": 48,
+      "requested": 48,
+      "targets": "1b3aa0d50596937dfb0cccdc61308507e25660a12b9afbd909f7027beec8cd52"
+    },
+    "inside-allowance": null,
+    "invalid-effort": {
+      "error": "decimal must be finite and within the supported range and precision"
+    },
+    "out-of-allowance": {
+      "high": "2",
+      "low": "-2",
+      "query": {
+        "base_variant": "baseline",
+        "if_enough": "-2",
+        "if_short": "2",
+        "minimum_headroom": "1"
+      },
+      "worst_case_gain_ceiling": "2"
+    },
+    "ready": {
+      "high": "4.15",
+      "low": "-4.85",
+      "query": {
+        "base_variant": "baseline",
+        "if_enough": "-4.85",
+        "if_short": "4.15",
+        "minimum_headroom": "1000"
+      },
+      "worst_case_gain_ceiling": "4.15"
+    },
+    "reverse": {
+      "high": "4.85",
+      "low": "-4.15",
+      "query": {
+        "base_variant": "candidate",
+        "if_enough": "4.85",
+        "if_short": "-4.15",
+        "minimum_headroom": "1000"
+      },
+      "worst_case_gain_ceiling": "4.15"
+    },
+    "tiered": null,
+    "weak-dominance": {
+      "high": "0",
+      "low": "-9",
+      "query": null,
+      "worst_case_gain_ceiling": "0"
+    },
+    "whole-block": {
+      "high": "4.15",
+      "low": "4.15",
+      "query": null,
+      "worst_case_gain_ceiling": "0"
+    },
+    "whole-plus-partial": {
+      "high": "4.15",
+      "low": "-4.85",
+      "query": {
+        "base_variant": "baseline",
+        "if_enough": "-4.85",
+        "if_short": "4.15",
+        "minimum_headroom": "1000"
+      },
+      "worst_case_gain_ceiling": "4.15"
+    }
+  },
+  "suite": "decision-aware-billing-block-evidence",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

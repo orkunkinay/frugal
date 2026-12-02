@@ -392,6 +392,7 @@
       "suite": "deadline-aware-ledger-batch-replay"
     },
     "decision-aware-billing-block-evidence": {
+      "baseline_commit": "628e559b75e41c11164e8d7c80a94e01aab3bb5a",
       "estimate": {
         "confidence": ".91",
         "effort_usd": 5,
@@ -405,8 +406,12 @@
         "seconds": 57,
         "tokens": 7600
       },
+      "evidence": "rsi/evidence/decision-aware-billing-block-evidence.json",
+      "evidence_sha256": "1d70e32168ea57c5c2bf99a4bd27145f405efd6c9a613f3632a28160e59632f1",
+      "experiment_elapsed_ms": "43",
       "hypothesis": "A decision-specific billing-block question could resolve an uncertain architecture choice without requesting exact shared usage. Test when a binary capacity predicate is exact and when the maximum regret avoided cannot justify obtaining it.",
-      "status": "queued",
+      "protocol_anchor": "458a5b737348ab4f5d7a07fdf6d03ae9fce75070",
+      "status": "accepted",
       "suite": "decision-aware-billing-block-evidence"
     },
     "decision-led-joint-credit-refinement": {
