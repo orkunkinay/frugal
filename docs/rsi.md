@@ -602,6 +602,8 @@ A follow-up trial supplied reviewed ranges for the common quantity. It matched a
 
 A follow-up prototype tested that smaller question across 100 synthetic comparisons and 5,332 billing positions. One yes-or-no answer resolved all 48 cases where the modeled worst-case regret avoided exceeded evidence cost. It asked nothing in 52 cases. In the pinned R2 example, fitting 1,000 additional writes into already paid capacity changes the modeled choice from a $4.15 increase to a $4.85 saving. $4.15 is the maximum regret this information could avoid under the modeled comparison. The suite took 43 ms. It covers a single flat rounded rate and uses no provider calls or measured acquisition costs. [Binary evidence trial](../rsi/evidence/decision-aware-billing-block-evidence.json) · [R2 billing units](https://developers.cloudflare.com/r2/pricing/#billable-unit-rounding)
 
+Cloudflare's new Paid Observability tariff priced two fixtures with the same event count at $0 and $7 based on bytes and storage. It also found a storage charge under the ingestion allowance. The model reproduced the provider's $7 example, counted allowances once across datasets, and flagged stale pricing and unavailable byte readings in a 12-control suite that took 1 ms. This models the account's usage charges after the transition. Legacy Log Explorer and Enterprise renewal terms require separate pricing. [Tariff evidence](../rsi/evidence/cloudflare-observability-byte-pricing.json) · [Official tariff](https://developers.cloudflare.com/observability/pricing/)
+
 Structured Wrangler declarations identified all seven R2 examples and excluded ten unsupported or irrelevant cases. JSON, JSONC, TOML, named environments and separate workspace projects preserved ordinary Workers discovery and source read counts. The local suite took 11 ms. Config discoveries establish possible resources, with the deployed environment and actual usage requiring separate evidence. [Binding evidence](../rsi/evidence/wrangler-r2-declaration-discovery.json)
 
 The offline R2 Analytics importer groups reviewed action counts as Class A, Class B, free actions, or unclassified attempts. It kept a genuine zero, disclosed possible truncation and suppressed private unknown labels. In the mixed fixture it reported 23 Class A attempts and 25.5 Class B attempts from the adaptive export. All four billed operation quantities stayed unknown. Seventeen controls preserved the ordinary Workers import. The local suite took 1 ms. [Analytics import evidence](../rsi/evidence/r2-action-analytics-import.json) · [Cloudflare operations dataset](https://developers.cloudflare.com/r2/platform/metrics-analytics/#operations-dataset)
@@ -833,6 +835,7 @@ python3 benchmarks/rsi_unknown_meter_position.py --anchor c1e9446 --baseline fe0
 python3 benchmarks/rsi_reviewed_meter_ranges.py --anchor c2ba28e --baseline 136bac0
 python3 benchmarks/rsi_block_decision_question.py --anchor 458a5b7 --baseline 628e559
 python3 benchmarks/rsi_historical_lookup.py --anchor 007a27c --baseline 28d839a
+python3 benchmarks/rsi_cloudflare_observability_pricing.py --anchor a0d0f9a --baseline 506a224
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.

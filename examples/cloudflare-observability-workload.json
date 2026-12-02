@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "scope": "one-observability-account-cycle",
+  "workload": "illustrative-cloudflare-logs-and-traces",
+  "coverage": "complete",
+  "currency": "USD",
+  "accounts": {"observability": "cloudflare-observability-paid"},
+  "required_meters": {
+    "observability/ingestion_gb": "GB",
+    "observability/storage_gb_month": "GB-month"
+  },
+  "variables": {
+    "ingested_gb": {"value": 75, "evidence": "assumed", "source": "Cloudflare's published example"},
+    "queryable_gb_month": {"value": "17.5", "evidence": "assumed", "source": "Published steady-ingestion example"}
+  },
+  "terms": [
+    {
+      "meter": "observability/ingestion_gb",
+      "unit": "GB",
+      "expression": "ingested_gb",
+      "source": "Uncompressed accepted records including enrichment"
+    },
+    {
+      "meter": "observability/storage_gb_month",
+      "unit": "GB-month",
+      "expression": "queryable_gb_month",
+      "source": "Queryable storage quantity for the same cycle"
+    }
+  ]
+}
