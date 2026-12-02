@@ -298,6 +298,8 @@ Frugal can suggest a single reviewed export that determines the remaining total.
 
 With a cap of two additional readings, two small exports resolved the same synthetic target at 2 versus 9 caller-assigned effort units. With a cap of one, the plan chose the full export. The 21 ms local suite matched exhaustive option sets across all 80 seeded trials, including 40 cases where a plan applied. This compares specified effort and exact relationships. It leaves the real cost and availability of exports for the caller to establish. [Collection plan evidence](../rsi/evidence/least-effort-meter-measurement-plan.json)
 
+Checking bounds first preserved all 100 seeded release decisions. It skipped evidence collection in 12 cases, below the frozen 20-case threshold for recommending the workflow broadly. In the simulated comparison, 63 planned reads fell to 51 and caller-assigned effort fell from 339 to 283. A full-period strategy used 59 reads and 531 effort units. Missing outputs, an unavailable source and missing invoice evidence could still block the decision. The local suite took 37 ms. Evaluate collection cost and the decisions it can change before adopting a standard sequence. [Collection experiment](../rsi/evidence/decision-first-usage-collection.json) · [Value of information](https://doi.org/10.1287/deca.2024.0187)
+
 ## Route studies can share their evidence
 
 Bundle retrieval reproduced first-choice lessons from individual route requests across 60 seeded mixes and ten named controls. Sixteen similar traces went from 8,224 to 1,307 JSON bytes and from 16 lesson rankings to one. A five-route scan fixture went from 2,584 to 1,273 bytes. Three unrelated routes grew from 1,457 to 1,555 bytes because of the assignment map. The suite took 23 ms locally. Agent token overhead still needs a separate measurement. The initial ranking gave one unscheduled route a schedule-specific lesson, which motivated a separate eligibility trial. [Route bundle evidence](../rsi/evidence/route-balanced-lesson-retrieval.json)
@@ -622,6 +624,7 @@ python3 benchmarks/rsi_bounded_usage_policies.py --anchor 5a7b2ff --baseline 9b8
 python3 benchmarks/rsi_reconciled_policy_export.py --anchor c303d16 --baseline 76f195c
 python3 benchmarks/rsi_identifying_meter_windows.py --anchor 7462abf --baseline 3f60c18
 python3 benchmarks/rsi_least_effort_meter_plan.py --anchor 73b6974 --baseline e046a91
+python3 benchmarks/rsi_decision_first_collection.py --anchor 1c39e7c --baseline 38b92d9
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
