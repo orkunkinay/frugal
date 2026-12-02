@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "surrounding-window-meter-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                         "benchmarks/rsi_meter_window_bounds.py"),
     "disjoint-window-solver-bypass": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                      "benchmarks/rsi_meter_window_bounds.py"),
     "overlapping-meter-window-bounds": ("benchmarks/frozen.py", "engine/git_evidence.py"),
@@ -82,6 +84,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "surrounding-window-meter-evidence": ("rsi/surrounding-window-protocol-v1.json",
+                                         "benchmarks/rsi_surrounding_meter_windows.py"),
     "disjoint-window-solver-bypass": ("rsi/disjoint-window-speed-protocol-v1.json",
                                      "benchmarks/rsi_disjoint_window_speed.py"),
     "overlapping-meter-window-bounds": ("rsi/meter-window-bounds-protocol-v1.json", "benchmarks/rsi_meter_window_bounds.py"),
@@ -862,6 +866,26 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                          and (row["graph_calls"] == 0 and reference[key]["graph_calls"] == 2 * row["meters"]
                               if key in contract["disjoint"] else row["graph_calls"] == reference[key]["graph_calls"])
                          and number(row["median_ns"]) > 0 for key, row in rows.items())
+        elif suite == "surrounding-window-meter-evidence":
+            seeded = rows["seeded"]
+            passed = (seeded["trials"] == seeded["correct"] == seeded["supported"] == contract["seeded_trials"]
+                      and reference["seeded"]["supported"] == 0
+                      and rows["outside-another-scope"]["excluded"] == contract["excluded"])
+            for key, row in rows.items():
+                if key == "seeded":
+                    continue
+                passed &= (row["ordinary"] == reference[key]["ordinary"] and row["unchanged"] is True
+                           and row["error"] == contract["errors"].get(key))
+                if key in contract["errors"]:
+                    continue
+                if key in contract["unchanged"]:
+                    passed &= row["digest"] == reference[key]["digest"] == row["ordinary"]
+                else:
+                    expected = contract["targets"][key]
+                    passed &= (row["bounds"] == expected and row["status"] == expected[0]
+                               and row["context"] == contract["context"] and reference[key]["context"] is None
+                               and row["exact"] == (expected[1] if expected[0] == "matched" else None)
+                               and row["coverage"] == ("complete" if expected[0] == "matched" else "partial"))
         elif suite == "cache-retention-cost-inversion":
             matched = [rows[key] for key in contract["comparable_with_savings"]]
             passed = (rows == reference and all(row["correct"] is True for row in rows.values())

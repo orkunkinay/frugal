@@ -60,12 +60,16 @@ def shortest_constraints(edges, count, source):
     return None
 
 
-def interval_window(fragments, target):
+def interval_window(fragments, target, *, surrounding=False):
     """Find compatible bounds on the difference between the two cumulative endpoints."""
     ordered = sorted(fragments)
-    coverage = window_coverage(ordered, target)
     with localcontext() as context:
         context.prec = 96
+        if surrounding and any(start < target["start"] or end > target["end"] for start, end, _ in ordered):
+            if not any(start < target["end"] and end > target["start"] for start, end, _ in ordered):
+                return "unavailable", None, None
+            return overlapping_window(ordered, target)
+        coverage = window_coverage(ordered, target)
         if coverage != "conflict":
             # At the lower bound, zero-use fragments add no precision to the graph's path.
             low = sum((value for _, _, value in ordered if value), ZERO)
@@ -81,18 +85,20 @@ def overlapping_window(ordered, target):
     for start, end, _ in ordered:
         endpoints.update((start, end))
     positions = {stamp: index for index, stamp in enumerate(sorted(endpoints))}
-    last = len(positions) - 1
+    latest = len(positions) - 1
+    first, last = positions[target["start"]], positions[target["end"]]
     # Cumulative use never decreases. An observed window constrains its difference in both directions.
-    edges = [(index, index - 1, ZERO) for index in range(last, 0, -1)]
+    edges = [(index, index - 1, ZERO) for index in range(latest, 0, -1)]
     for start, end, value in ordered:
         left, right = positions[start], positions[end]
         edges.extend(((left, right, value), (right, left, -value)))
-    # Every position is reachable from the end, so this pass detects any contradiction.
-    backward = shortest_constraints(edges, len(positions), last)
-    if backward is None:
+    # The latest point reaches every position, including context after the target.
+    feasible = shortest_constraints(edges, len(positions), latest)
+    if feasible is None:
         return "conflict", None, None
-    low = ZERO - backward[0]
-    high = shortest_constraints(edges, len(positions), 0)[last]
+    backward = feasible if last == latest else shortest_constraints(edges, len(positions), last)
+    low = ZERO - backward[first]
+    high = shortest_constraints(edges, len(positions), first)[last]
     bounds = dict(low=low, high=high)
     return ("matched", low, bounds) if low == high else ("bounded", None, bounds)
 
@@ -113,6 +119,12 @@ def reconcile(document):
             raise ValueError("meter aggregation must be exact, sum or intervals")
         if kind not in KINDS or not isinstance(unit, str) or not unit:
             raise ValueError("required meter needs an evidence kind and unit")
+        context_window = None
+        if aggregation == "intervals" and "context_window" in requirement:
+            context_window = utc_window(requirement["context_window"])
+            if not context_window["start"] <= target["start"] < target["end"] <= context_window["end"]:
+                raise ValueError("meter context window must contain the requested window")
+        eligible_window = context_window or target
         found, excluded = {}, {}
         for snapshot in snapshots:
             evidence = snapshot["usage"].get(key)
@@ -121,7 +133,7 @@ def reconcile(document):
             name = snapshot["id"]
             interval = snapshot["window"]
             in_window = (interval == target if aggregation == "exact" else
-                         target["start"] <= interval["start"] < interval["end"] <= target["end"])
+                         eligible_window["start"] <= interval["start"] < interval["end"] <= eligible_window["end"])
             if snapshot["kind"] != kind:
                 excluded[name] = "kind"
             elif snapshot["scope"] != scope:
@@ -140,7 +152,7 @@ def reconcile(document):
         value = None
         bounds = None
         if aggregation == "intervals" and found:
-            status, value, bounds = interval_window(found.values(), target)
+            status, value, bounds = interval_window(found.values(), target, surrounding=context_window is not None)
         elif aggregation == "sum" and found:
             status, value = sum_window(found.values(), target)
         elif len(found) == 1:
@@ -155,5 +167,7 @@ def reconcile(document):
             meters[key]["aggregation"] = aggregation
         if aggregation == "intervals":
             meters[key]["bounds"] = bounds
+        if context_window is not None:
+            meters[key]["context_window"] = context_window
     complete = all(item["status"] == "matched" for item in meters.values())
     return dict(version=1, scope=scope, window=target, coverage="complete" if complete else "partial", meters=meters)
