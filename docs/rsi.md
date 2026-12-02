@@ -598,6 +598,8 @@ The next comparison covered changed quantities when the common billing position 
 
 A follow-up trial supplied reviewed ranges for the common quantity. It matched all 100 enumerated outcomes and narrowed 76 ranges. Only eight changed the decision, below the frozen minimum of ten. The 100 cases and 17 controls took 109 ms. The candidate was reverted. The next experiment asks whether the workload fits the current billing block, which could be cheaper to answer than collecting an account-wide quantity. [Rejected range trial](../rsi/evidence/reviewed-shared-meter-ranges.json) · [Value of information research](https://doi.org/10.1287/deca.2024.0187)
 
+A follow-up prototype tested that smaller question across 100 synthetic comparisons and 5,332 billing positions. One yes-or-no answer resolved all 48 cases where the modeled worst-case regret avoided exceeded evidence cost. It asked nothing in 52 cases. In the pinned R2 example, fitting 1,000 additional writes into already paid capacity changes the modeled choice from a $4.15 increase to a $4.85 saving. $4.15 is the maximum regret this information could avoid under the modeled comparison. The suite took 43 ms. It covers a single flat rounded rate and uses no provider calls or measured acquisition costs. [Binary evidence trial](../rsi/evidence/decision-aware-billing-block-evidence.json) · [R2 billing units](https://developers.cloudflare.com/r2/pricing/#billable-unit-rounding)
+
 Structured Wrangler declarations identified all seven R2 examples and excluded ten unsupported or irrelevant cases. JSON, JSONC, TOML, named environments and separate workspace projects preserved ordinary Workers discovery and source read counts. The local suite took 11 ms. Config discoveries establish possible resources, with the deployed environment and actual usage requiring separate evidence. [Binding evidence](../rsi/evidence/wrangler-r2-declaration-discovery.json)
 
 The offline R2 Analytics importer groups reviewed action counts as Class A, Class B, free actions, or unclassified attempts. It kept a genuine zero, disclosed possible truncation and suppressed private unknown labels. In the mixed fixture it reported 23 Class A attempts and 25.5 Class B attempts from the adaptive export. All four billed operation quantities stayed unknown. Seventeen controls preserved the ordinary Workers import. The local suite took 1 ms. [Analytics import evidence](../rsi/evidence/r2-action-analytics-import.json) · [Cloudflare operations dataset](https://developers.cloudflare.com/r2/platform/metrics-analytics/#operations-dataset)
@@ -827,6 +829,7 @@ python3 benchmarks/rsi_r2_storage_class_switch.py --anchor 2179350 --baseline 50
 python3 benchmarks/rsi_shared_unknown_delta.py --anchor b409a64 --baseline 994a183
 python3 benchmarks/rsi_unknown_meter_position.py --anchor c1e9446 --baseline fe04ae5
 python3 benchmarks/rsi_reviewed_meter_ranges.py --anchor c2ba28e --baseline 136bac0
+python3 benchmarks/rsi_block_decision_question.py --anchor 458a5b7 --baseline 628e559
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
