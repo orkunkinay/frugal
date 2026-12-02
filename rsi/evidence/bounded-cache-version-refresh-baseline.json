@@ -1,0 +1,208 @@
+{
+  "candidate_base": "e750d4f664be306783f2989078fb88c7b8949ecf",
+  "candidate_dirty": false,
+  "elapsed_ms": 5,
+  "passed": null,
+  "protocol_anchor": "e750d4f664be306783f2989078fb88c7b8949ecf",
+  "protocol_digest": "b5425c5e3025076dc63caab5047e49626fc931c41d40ec2ac363cc7a4bbde801",
+  "rows": {
+    "churn": {
+      "baseline": {
+        "body_bytes": 6165,
+        "denied": 0,
+        "full": 6,
+        "invalidations": 0,
+        "missing": 0,
+        "modeled_cost": "7.20",
+        "notices": 0,
+        "output": "23f7aad3f3105134a0450e8edcf14d7e711eb58278750f16444ebf3b121bc3b0",
+        "probes": 0,
+        "publishes": 6,
+        "requests": 16,
+        "stale": 0,
+        "worst_stale_seconds": 0
+      },
+      "candidate": null,
+      "workload": "eb39431fdd1a4989c0a4e57dd3c00154c2edbaf764f96c34fa358bf06d10a05c"
+    },
+    "cold": {
+      "baseline": {
+        "body_bytes": 6150,
+        "denied": 0,
+        "full": 6,
+        "invalidations": 0,
+        "missing": 0,
+        "modeled_cost": "7.20",
+        "notices": 0,
+        "output": "fc0982fc92bca84b8d82329c8fc1c37ce23e1d8872734d972de39b6c47756f8c",
+        "probes": 0,
+        "publishes": 6,
+        "requests": 6,
+        "stale": 0,
+        "worst_stale_seconds": 0
+      },
+      "candidate": null,
+      "workload": "7b11f8394f4fa1addb872cfd88b016ea8e2b705adcfcd909787e7997b6a2f453"
+    },
+    "deletion": {
+      "baseline": {
+        "body_bytes": 1025,
+        "denied": 0,
+        "full": 3,
+        "invalidations": 0,
+        "missing": 4,
+        "modeled_cost": "3.40",
+        "notices": 0,
+        "output": "b42670d264f25c5543126e00c0fc8d753e6082362e72b5a6d850ea8d6bccd795",
+        "probes": 0,
+        "publishes": 2,
+        "requests": 7,
+        "stale": 0,
+        "worst_stale_seconds": 0
+      },
+      "candidate": null,
+      "workload": "1f69de8fdef039038eda5d88001caf9dc18e1e44ea035a7ed73e2862af77c933"
+    },
+    "expensive-probes": {
+      "baseline": {
+        "body_bytes": 6150,
+        "denied": 0,
+        "full": 6,
+        "invalidations": 0,
+        "missing": 0,
+        "modeled_cost": "6.20",
+        "notices": 0,
+        "output": "d325b24eecba665a0a9a60d7ae6b3ed93ba5dff3938b6f770aeb2c99d32c6c70",
+        "probes": 0,
+        "publishes": 1,
+        "requests": 16,
+        "stale": 0,
+        "worst_stale_seconds": 0
+      },
+      "candidate": null,
+      "workload": "58f66a73808d44baab6a10eeffe3e16e3fec9a871b212a567c16db647f43db8b"
+    },
+    "late-duplicate": {
+      "baseline": {
+        "body_bytes": 4105,
+        "denied": 0,
+        "full": 4,
+        "invalidations": 1,
+        "missing": 0,
+        "modeled_cost": "4.75",
+        "notices": 3,
+        "output": "21b9b77f91f1b112ea91ebcefca2eac32ed12e65e4263da3d0155643d6768cc4",
+        "probes": 0,
+        "publishes": 3,
+        "requests": 8,
+        "stale": 0,
+        "worst_stale_seconds": 0
+      },
+      "candidate": null,
+      "workload": "9480558adf7ea1e33e2ac18ff418b5f0552cfe511e77a1fd7ac586c6179a6525"
+    },
+    "missing-notification": {
+      "baseline": {
+        "body_bytes": 3079,
+        "denied": 0,
+        "full": 3,
+        "invalidations": 0,
+        "missing": 0,
+        "modeled_cost": "3.60",
+        "notices": 0,
+        "output": "97e99ef0cbac0e2bd8389a2a6e89feeffe1f45f9a7d438a522c8b3d004d986f3",
+        "probes": 0,
+        "publishes": 3,
+        "requests": 7,
+        "stale": 2,
+        "worst_stale_seconds": 1
+      },
+      "candidate": null,
+      "workload": "261eea7af8a734ca64d669a84c3f20e29c9b8098963b618c156b3fb6b07a9144"
+    },
+    "permission": {
+      "baseline": {
+        "body_bytes": 2050,
+        "denied": 1,
+        "full": 2,
+        "invalidations": 0,
+        "missing": 0,
+        "modeled_cost": "2.20",
+        "notices": 0,
+        "output": "a0ef77dbb4ae4afebb5a07beec1f3c7337dc24c92007ae4bb5ba62dc137e55f2",
+        "probes": 0,
+        "publishes": 1,
+        "requests": 3,
+        "stale": 0,
+        "worst_stale_seconds": 0
+      },
+      "candidate": null,
+      "workload": "bb86be2ba232039896b98a8a785aa575ed85a30c9f4aa868454d3daacaaf9b43"
+    },
+    "seeded": {
+      "baseline": "fe389f7c56a3e92bc31efff8a4506ca4b2e44fb7ffe34a385ca25eb518a466b0",
+      "cases": 60,
+      "improved": null,
+      "matched": null
+    },
+    "stable": {
+      "baseline": {
+        "body_bytes": 6150,
+        "denied": 0,
+        "full": 6,
+        "invalidations": 0,
+        "missing": 0,
+        "modeled_cost": "6.20",
+        "notices": 0,
+        "output": "d325b24eecba665a0a9a60d7ae6b3ed93ba5dff3938b6f770aeb2c99d32c6c70",
+        "probes": 0,
+        "publishes": 1,
+        "requests": 16,
+        "stale": 0,
+        "worst_stale_seconds": 0
+      },
+      "candidate": null,
+      "workload": "58f66a73808d44baab6a10eeffe3e16e3fec9a871b212a567c16db647f43db8b"
+    },
+    "timeout": {
+      "baseline": {
+        "body_bytes": 4100,
+        "denied": 0,
+        "full": 4,
+        "invalidations": 0,
+        "missing": 0,
+        "modeled_cost": "4.20",
+        "notices": 0,
+        "output": "20a3266322f8ad4056dd4351f3712b1476b0a1efda066fb4bf9c3382707c5f3c",
+        "probes": 0,
+        "publishes": 1,
+        "requests": 10,
+        "stale": 0,
+        "worst_stale_seconds": 0
+      },
+      "candidate": null,
+      "workload": "6cf0e5e61c295ba8a0fd5f21b7213288e4f66dc1cf705694cedff88e9dea6454"
+    },
+    "weak-authority": {
+      "baseline": {
+        "body_bytes": 3079,
+        "denied": 0,
+        "full": 3,
+        "invalidations": 0,
+        "missing": 0,
+        "modeled_cost": "3.60",
+        "notices": 0,
+        "output": "97e99ef0cbac0e2bd8389a2a6e89feeffe1f45f9a7d438a522c8b3d004d986f3",
+        "probes": 0,
+        "publishes": 3,
+        "requests": 7,
+        "stale": 2,
+        "worst_stale_seconds": 1
+      },
+      "candidate": null,
+      "workload": "6f9c69353b64e44be099426fd926b9fd4fb56f6bae6bba8cdd9b72de80ce7299"
+    }
+  },
+  "suite": "bounded-cache-version-refresh",
+  "version": 1
+}
