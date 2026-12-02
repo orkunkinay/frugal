@@ -70,6 +70,7 @@
       "suite": "ambleout-route-graph"
     },
     "async-worker-failure-contract-transfer": {
+      "baseline_commit": "f561b4198459073113c663fdeed50cbfb93a2eda",
       "estimate": {
         "confidence": ".73",
         "effort_usd": 1,
@@ -83,9 +84,13 @@
         "seconds": 26,
         "tokens": 3350
       },
+      "evidence": "rsi/evidence/async-worker-failure-contract-transfer.json",
+      "evidence_sha256": "48777cfbd3fb2da0ebf1cb43169294519f2a81c2b3a947f98d9f75f63c9f1409",
+      "experiment_elapsed_ms": "3",
       "hypothesis": "The bounded TaskGroup iterator can replace default asyncio.gather even when per-item failures are not caught. Verify caller-facing exception shape, already completed effects, remaining work and external cancellation using controlled local task arrivals.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "cf2ee8943be0c682fcbd9a94d22581757e22306d",
+      "status": "rejected",
+      "suite": "async-worker-failure-contract-transfer"
     },
     "asyncio-eager-comprehension-signal": {
       "baseline_commit": "b0697c70fd7f3786c3ffc429a6920a55d9846041",
@@ -408,6 +413,24 @@
       "protocol_anchor": "1c39e7ce81c6999f7534b9df74f07920a5534b59",
       "status": "rejected",
       "suite": "decision-first-usage-collection"
+    },
+    "direct-messages-cache-meter-import": {
+      "estimate": {
+        "confidence": ".89",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".86",
+        "impact_usd": 60,
+        "implementation_usd": 8,
+        "information_usd": 20,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 32,
+        "tokens": 3750
+      },
+      "hypothesis": "Import a reviewed Anthropic Messages usage record into the existing disjoint token meters. Match manual normalization for uncached input, cached reads, cache writes by lifetime and output, leaving unavailable values and unrelated billing out of the result.",
+      "status": "queued",
+      "suite": null
     },
     "disjoint-window-solver-bypass": {
       "baseline_commit": "fe22f6a4f72ad6a75c4622e1e918341272398a76",

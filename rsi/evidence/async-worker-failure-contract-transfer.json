@@ -1,0 +1,204 @@
+{
+  "baseline_commit": "f561b4198459073113c663fdeed50cbfb93a2eda",
+  "candidate_base": "6f6052412e9a9afc3cb5e259b63f8a3c28b8677b",
+  "candidate_dirty": false,
+  "elapsed_ms": 3,
+  "passed": false,
+  "protocol_anchor": "cf2ee8943be0c682fcbd9a94d22581757e22306d",
+  "protocol_digest": "bd850461b9c48c5d5168c0a90b015faa1b77f651f168d8451c07f9245a3be2df",
+  "rows": {
+    "after-effect": {
+      "gather": {
+        "cancelled": [],
+        "effects": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "entered": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "leaf_types": [
+          "FixtureFailure"
+        ],
+        "output": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "pending_after_return": 6,
+        "remaining": 0,
+        "status": "FixtureFailure"
+      },
+      "workers": {
+        "cancelled": [
+          2
+        ],
+        "effects": [
+          0
+        ],
+        "entered": [
+          0,
+          1,
+          2
+        ],
+        "leaf_types": [
+          "FixtureFailure"
+        ],
+        "output": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "pending_after_return": 0,
+        "remaining": 0,
+        "status": "ExceptionGroup"
+      }
+    },
+    "cancel": {
+      "gather": {
+        "cancelled": [
+          0,
+          1
+        ],
+        "effects": [],
+        "entered": [
+          0,
+          1
+        ],
+        "leaf_types": [],
+        "output": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "pending_after_return": 0,
+        "remaining": 0,
+        "status": "cancelled"
+      },
+      "workers": {
+        "cancelled": [
+          0,
+          1
+        ],
+        "effects": [],
+        "entered": [
+          0,
+          1
+        ],
+        "leaf_types": [],
+        "output": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "pending_after_return": 0,
+        "remaining": 0,
+        "status": "cancelled"
+      }
+    },
+    "first-failure": {
+      "gather": {
+        "cancelled": [],
+        "effects": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "entered": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "leaf_types": [
+          "FixtureFailure"
+        ],
+        "output": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "pending_after_return": 7,
+        "remaining": 0,
+        "status": "FixtureFailure"
+      },
+      "workers": {
+        "cancelled": [
+          1
+        ],
+        "effects": [],
+        "entered": [
+          0,
+          1
+        ],
+        "leaf_types": [
+          "FixtureFailure"
+        ],
+        "output": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "pending_after_return": 0,
+        "remaining": 0,
+        "status": "ExceptionGroup"
+      }
+    },
+    "success": {
+      "gather": {
+        "cancelled": [],
+        "effects": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "entered": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "leaf_types": [],
+        "output": "7b428cf26c77234a7b4dd3d78907548fcb199ebba2462db3a2bf6ea5a0a97274",
+        "pending_after_return": 0,
+        "remaining": 0,
+        "status": "result"
+      },
+      "workers": {
+        "cancelled": [],
+        "effects": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "entered": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "leaf_types": [],
+        "output": "7b428cf26c77234a7b4dd3d78907548fcb199ebba2462db3a2bf6ea5a0a97274",
+        "pending_after_return": 0,
+        "remaining": 0,
+        "status": "result"
+      }
+    }
+  },
+  "suite": "async-worker-failure-contract-transfer",
+  "version": 1
+}

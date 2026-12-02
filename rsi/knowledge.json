@@ -48,6 +48,18 @@
         "experiments"
       ]
     },
+    "async-default-failure-contract": {
+      "conditions": "Check whether sibling tasks should continue, which effects may already commit, and which errors callers catch. An allocation improvement is usable only after preserving those requirements. Keep the test event loop alive to observe post-return effects.",
+      "evidence": "rsi/evidence/async-worker-failure-contract-transfer.json",
+      "lesson": "After one uncaught task failed, default gather returned the original exception and the seven other items completed. The bounded TaskGroup returned an exception group and stopped the remaining work. Success and explicit cancellation matched.",
+      "status": "rejected",
+      "tags": [
+        "analysis",
+        "asyncio",
+        "overhead",
+        "reliability"
+      ]
+    },
     "async-pending-task-memory": {
       "conditions": "Use only when pending tasks matter and the app can preserve error, cancellation and ordering semantics. The fixture keeps every result. Confirm actual memory, workload size, peak concurrency and billed operations separately.",
       "evidence": "rsi/evidence/bounded-async-task-footprint.json",
