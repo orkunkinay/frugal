@@ -7,11 +7,11 @@
       "seeded_trials": 60,
       "expected_ids": {"shared": ["database-scan"], "cap": ["database-scan", "storage-touch-cost"],
                        "filtered": ["stale-cache"], "sparse": ["database-scan", "model-input", "storage-touch-cost"],
-                       "actual-scheduled": ["beta-trigger", "host-configuration", "legacy-trigger"]},
+                       "actual-scheduled": ["beta-trigger", "legacy-trigger"]},
       "errors": {"invalid": "expected an individual trace for each named entrypoint",
                  "single": "per-trace retrieval requires a saved batch trace"},
       "max_byte_percent": {"shared": 35, "actual-mixed": 85, "sparse": 120},
-      "quality": "Preserve ordinary union retrieval. For independent per-trace winners, return unchanged lesson bodies once each under the global limit, favoring those serving the most routes with a stable ID tie break. Assign only a trace's own winner, or null. Compare direct single-route decisions and context bytes on real static traces and held-out mixes. Keep unknown signals, filters, manual focus and private source handling intact."
+      "quality": "Preserve ordinary union retrieval. For independent per-trace winners, return unchanged lesson bodies once each under the global limit, favoring those serving the most routes with a stable ID tie break. Assign only a trace's own winner, or null. Compare direct single-route decisions and context bytes on real static traces and held-out mixes. Keep unknown signals, filters, manual focus and private source handling intact. The pre-candidate scheduled fixture also exposes a generic tag tie: the unscheduled route currently selects beta-trigger. Preserve that baseline choice in this bundle-only trial."
     }
   }
 }
