@@ -13,6 +13,9 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "bounded-cache-probe-exploration": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                       "benchmarks/fixtures/cache_version_refresh.py",
+                                       "benchmarks/rsi_cache_version_refresh.py"),
     "bounded-cache-version-refresh": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "replay-fingerprint-export-continuity": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "measured-workload-fingerprint-gate": ("benchmarks/frozen.py", "engine/git_evidence.py"),
@@ -170,6 +173,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "bounded-cache-probe-exploration": ("rsi/cache-probe-budget-protocol-v1.json",
+                                        "benchmarks/rsi_cache_probe_budget.py"),
     "bounded-cache-version-refresh": ("rsi/cache-version-refresh-protocol-v1.json",
                                       "benchmarks/rsi_cache_version_refresh.py"),
     "replay-fingerprint-export-continuity": ("rsi/workload-digest-exports-protocol-v1.json",
@@ -793,6 +798,17 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "bounded-cache-probe-exploration":
+            def probe_budget_outcome(name, target):
+                row, old = rows[name], reference[name]
+                after = row["budgeted"]
+                return (old["budgeted"] is None and after is not None and after["quality"] is True
+                        and all(row[key] == old[key] for key in ("workload", "baseline", "always"))
+                        and [after["operation_counts"], after["cost_delta"], after["worst_window_delta"]] == target)
+            row, old = rows["seeded"], reference["seeded"]
+            passed = (all(probe_budget_outcome(name, target) for name, target in contract["outcomes"].items())
+                      and row["control"] == old["control"] and row["cases"] == row["qualified"] == contract["trials"]
+                      and row["beat_always"] >= contract["beat_always"] and row["saved"] >= contract["min_saved"])
         elif suite == "bounded-cache-version-refresh":
             def version_refresh_outcome(name, expected):
                 row, old = rows[name], reference[name]
