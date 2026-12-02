@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "suites": {
+    "rounded-marginal-meter-bounds": {
+      "scenarios": ["block", "monthly-operations", "whole-block", "both-sides", "threshold", "above-threshold", "near-zero", "free", "finite", "past-finite", "finite-unbounded", "spike", "fractional-spike", "infinite", "wide", "legacy-exact", "legacy-round-start", "legacy-round-inside", "legacy-stale", "seeded"],
+      "trials": 100,
+      "unchanged": ["legacy-exact", "legacy-round-start", "legacy-round-inside", "legacy-stale"],
+      "expected": {
+        "block": [["0", "2"], null],
+        "monthly-operations": [["0", "4.5"], null],
+        "whole-block": [["6", "6"], null],
+        "both-sides": [["0", "2"], null],
+        "threshold": [["0", "2"], null],
+        "above-threshold": [["2", "2"], null],
+        "near-zero": [["0", "2"], null],
+        "free": [["0", "0"], null],
+        "finite": [["2", "2"], null],
+        "past-finite": [[null, null], "unpriced-quantity"],
+        "finite-unbounded": [[null, null], "unpriced-quantity"],
+        "spike": [["10", "42"], null],
+        "fractional-spike": [["10", "72"], null],
+        "infinite": [["10", "42"], null],
+        "wide": [["1", "1"], null]
+      }
+    }
+  }
+}
