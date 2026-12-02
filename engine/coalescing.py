@@ -35,7 +35,7 @@ def peak_work(events):
     return peak
 
 
-def scheduled_work(rows, *, coalesce, wait_budget=None):
+def scheduled_work(rows, *, coalesce, wait_budget=None, join_delays=None):
     completing, in_flight = [], {}
     durations = []
     starts = known = unknown = peak = 0
@@ -49,6 +49,8 @@ def scheduled_work(rows, *, coalesce, wait_budget=None):
         launch = arrival
         if coalesce and key in in_flight:
             shared = in_flight[key] - arrival
+            if join_delays is not None:
+                join_delays.append(shared)
             if wait_budget is None or shared <= wait_budget:
                 durations.append(shared)
                 continue
@@ -92,22 +94,49 @@ def impact(standalone, candidate, before, after):
                 slower_requests=slower, max_extra_latency_ms=extra)
 
 
+def bounded_work(requests, wait, standalone, before):
+    result, after = scheduled_work(requests, coalesce=True, wait_budget=wait)
+    return dict(result, **impact(standalone, result, before, after))
+
+
 def replay_coalescing(document):
     """Replay origin work at identical arrivals with and without overlap sharing."""
     versioned(document)
     required = {"version", "requests"}
-    if not required <= document.keys() <= required | {"wait_budget_ms"}:
+    if not required <= document.keys() <= required | {"wait_budget_ms", "max_extra_latency_ms"}:
         raise ValueError("coalescing replay requires a versioned request trace")
     wait = document.get("wait_budget_ms")
     if "wait_budget_ms" in document and (type(wait) is not int or not 0 <= wait <= MAX_MILLISECONDS):
         raise ValueError("shared wait must be whole milliseconds within range")
+    limit = document.get("max_extra_latency_ms")
+    if "max_extra_latency_ms" in document and (type(limit) is not int or not 0 <= limit <= MAX_MILLISECONDS):
+        raise ValueError("maximum added latency must be whole milliseconds within range")
     requests = document["requests"]
     validate_trace(requests)
     standalone, before = scheduled_work(requests, coalesce=False)
-    coalesced, after = scheduled_work(requests, coalesce=True)
-    report = dict(version=1, kind="projected", requests=len(requests), standalone=standalone, coalesced=coalesced,
-                  **impact(standalone, coalesced, before, after))
+    join_delays = [] if limit is not None else None
+    coalesced, after = scheduled_work(requests, coalesce=True, join_delays=join_delays)
+    savings = impact(standalone, coalesced, before, after)
+    report = dict(version=1, kind="projected", requests=len(requests), standalone=standalone,
+                  coalesced=coalesced, **savings)
     if wait is not None:
-        bounded, after_wait = scheduled_work(requests, coalesce=True, wait_budget=wait)
-        report["bounded_wait"] = dict(bounded, **impact(standalone, bounded, before, after_wait))
+        report["bounded_wait"] = bounded_work(requests, wait, standalone, before)
+    if limit is not None:
+        longest_join = max(join_delays, default=0)
+        # Added latency is clipped by the wait. Origin work changes only when
+        # that wait reaches an observed join delay, so stop at the cheapest plateau's start.
+        ceiling = longest_join if savings["max_extra_latency_ms"] <= limit else limit
+        selected = max((delay for delay in join_delays if delay <= ceiling), default=0)
+        if not selected:
+            option = dict(standalone, wait_budget_ms=None, fallback_requests=0, avoided_origin_requests=0,
+                          avoided_origin_bytes=None if standalone["origin_bytes"] is None else 0,
+                          slower_requests=0, max_extra_latency_ms=0)
+        elif selected == longest_join:
+            option = dict(coalesced, wait_budget_ms=selected, fallback_requests=0, **savings)
+        elif selected == wait:
+            option = report["bounded_wait"]
+        else:
+            option = bounded_work(requests, selected, standalone, before)
+        report["latency_constrained"] = dict(option, allowed_extra_latency_ms=limit,
+                                             strategy="bounded-wait" if selected else "standalone")
     return report
