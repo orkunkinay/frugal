@@ -1,0 +1,523 @@
+{
+  "baseline_commit": "b8be27bbc7ddfbe5cc10b0c1037206089aa7c712",
+  "candidate_base": "2dfb4dce968bdc1bdeadb7264c562e8c03f6c28a",
+  "candidate_dirty": false,
+  "elapsed_ms": 15,
+  "passed": true,
+  "protocol_anchor": "6eada955e59a9a8afd75c1c2f1af07c2997ce172",
+  "protocol_digest": "ff9641c90205c68d57ae26317c4433a74f2585d0fc4ba3d7b39fa9d8e109d7c7",
+  "rows": {
+    "alternate-file": {
+      "brief": false,
+      "detail": null,
+      "existing": [
+        "9595f772384741a8f9307309f65d754f698a277369ebf5d7176e830ce28eb2a9",
+        "73d770be9f718bd3f7a7739a2215b48d5a1e5fec9d68c1668cecb3b859d9ec1e"
+      ],
+      "meters": [],
+      "omitted": null,
+      "private": true,
+      "provider": null,
+      "reads": [
+        [],
+        []
+      ],
+      "selected": []
+    },
+    "bare": {
+      "brief": false,
+      "detail": null,
+      "existing": [
+        "f352dcbb6572cb71e42c7c22e08f71ca0b3451a34458a224f5a47237e60e9ed9",
+        "f835fa38c777f17f94ff57423a0b21cbbcbdd8ee7747c67477ddd377116502d5"
+      ],
+      "meters": [],
+      "omitted": null,
+      "private": true,
+      "provider": null,
+      "reads": [
+        [
+          "wrangler.toml"
+        ],
+        [
+          "wrangler.toml"
+        ]
+      ],
+      "selected": [
+        "c-generic-worker"
+      ]
+    },
+    "cap-consumers": {
+      "brief": true,
+      "detail": [
+        {
+          "consumer_declarations": 12,
+          "consumer_limits": [
+            {
+              "max_retries": 0
+            },
+            {
+              "max_retries": 1
+            },
+            {
+              "max_retries": 2
+            },
+            {
+              "max_retries": 3
+            },
+            {
+              "max_retries": 4
+            },
+            {
+              "max_retries": 5
+            },
+            {
+              "max_retries": 6
+            },
+            {
+              "max_retries": 7
+            }
+          ],
+          "consumer_limits_omitted": 4,
+          "path": "wrangler.json",
+          "producer_declarations": 0,
+          "scope": "root"
+        }
+      ],
+      "existing": [
+        "928634f507c21ca45878ea7bcd68f552985b211bce75827943d5c74e574bf2dc",
+        "f835fa38c777f17f94ff57423a0b21cbbcbdd8ee7747c67477ddd377116502d5"
+      ],
+      "meters": [
+        "meter:cloudflare-queues/direct_egress_gb",
+        "meter:cloudflare-queues/queues",
+        "meter:cloudflare-queues/standard_operations"
+      ],
+      "omitted": null,
+      "private": true,
+      "provider": [
+        {
+          "kind": "queue-declaration",
+          "line": 1,
+          "path": "wrangler.json"
+        }
+      ],
+      "reads": [
+        [
+          "wrangler.json"
+        ],
+        [
+          "wrangler.json"
+        ]
+      ],
+      "selected": [
+        "d-queue"
+      ]
+    },
+    "cap-scopes": {
+      "brief": true,
+      "detail": {
+        "first": {
+          "consumer_declarations": 0,
+          "consumer_limits": [],
+          "path": "wrangler.toml",
+          "producer_declarations": 1,
+          "scope": "environment"
+        },
+        "rows": 64
+      },
+      "existing": [
+        "f352dcbb6572cb71e42c7c22e08f71ca0b3451a34458a224f5a47237e60e9ed9",
+        "f835fa38c777f17f94ff57423a0b21cbbcbdd8ee7747c67477ddd377116502d5"
+      ],
+      "meters": [
+        "meter:cloudflare-queues/direct_egress_gb",
+        "meter:cloudflare-queues/queues",
+        "meter:cloudflare-queues/standard_operations"
+      ],
+      "omitted": 6,
+      "private": true,
+      "provider": [
+        {
+          "kind": "queue-declaration",
+          "line": 1,
+          "path": "wrangler.toml"
+        }
+      ],
+      "reads": [
+        [
+          "wrangler.toml"
+        ],
+        [
+          "wrangler.toml"
+        ]
+      ],
+      "selected": [
+        "d-queue"
+      ]
+    },
+    "commented": {
+      "brief": false,
+      "detail": null,
+      "existing": [
+        "f512f002c60c9e417e07b9802069dcabefa024b640988d442ce78e00c48fa1c4",
+        "f835fa38c777f17f94ff57423a0b21cbbcbdd8ee7747c67477ddd377116502d5"
+      ],
+      "meters": [],
+      "omitted": null,
+      "private": true,
+      "provider": null,
+      "reads": [
+        [
+          "wrangler.jsonc"
+        ],
+        [
+          "wrangler.jsonc"
+        ]
+      ],
+      "selected": [
+        "c-generic-worker"
+      ]
+    },
+    "consumer": {
+      "brief": true,
+      "detail": [
+        {
+          "consumer_declarations": 1,
+          "consumer_limits": [
+            {
+              "dead_letter_configured": true,
+              "max_batch_size": 12,
+              "max_batch_timeout": 3,
+              "max_retries": 7
+            }
+          ],
+          "path": "wrangler.toml",
+          "producer_declarations": 0,
+          "scope": "root"
+        }
+      ],
+      "existing": [
+        "f352dcbb6572cb71e42c7c22e08f71ca0b3451a34458a224f5a47237e60e9ed9",
+        "f835fa38c777f17f94ff57423a0b21cbbcbdd8ee7747c67477ddd377116502d5"
+      ],
+      "meters": [
+        "meter:cloudflare-queues/direct_egress_gb",
+        "meter:cloudflare-queues/queues",
+        "meter:cloudflare-queues/standard_operations"
+      ],
+      "omitted": null,
+      "private": true,
+      "provider": [
+        {
+          "kind": "queue-declaration",
+          "line": 1,
+          "path": "wrangler.toml"
+        }
+      ],
+      "reads": [
+        [
+          "wrangler.toml"
+        ],
+        [
+          "wrangler.toml"
+        ]
+      ],
+      "selected": [
+        "d-queue"
+      ]
+    },
+    "defaults-unresolved": {
+      "brief": true,
+      "detail": [
+        {
+          "consumer_declarations": 1,
+          "consumer_limits": [
+            {}
+          ],
+          "path": "wrangler.json",
+          "producer_declarations": 0,
+          "scope": "root"
+        }
+      ],
+      "existing": [
+        "928634f507c21ca45878ea7bcd68f552985b211bce75827943d5c74e574bf2dc",
+        "f835fa38c777f17f94ff57423a0b21cbbcbdd8ee7747c67477ddd377116502d5"
+      ],
+      "meters": [
+        "meter:cloudflare-queues/direct_egress_gb",
+        "meter:cloudflare-queues/queues",
+        "meter:cloudflare-queues/standard_operations"
+      ],
+      "omitted": null,
+      "private": true,
+      "provider": [
+        {
+          "kind": "queue-declaration",
+          "line": 1,
+          "path": "wrangler.json"
+        }
+      ],
+      "reads": [
+        [
+          "wrangler.json"
+        ],
+        [
+          "wrangler.json"
+        ]
+      ],
+      "selected": [
+        "d-queue"
+      ]
+    },
+    "distinct-files": {
+      "brief": true,
+      "detail": [
+        {
+          "consumer_declarations": 0,
+          "consumer_limits": [],
+          "path": "a/wrangler.json",
+          "producer_declarations": 1,
+          "scope": "root"
+        },
+        {
+          "consumer_declarations": 1,
+          "consumer_limits": [
+            {}
+          ],
+          "path": "b/wrangler.json",
+          "producer_declarations": 0,
+          "scope": "root"
+        }
+      ],
+      "existing": [
+        "2ab9ab68d3e18c7d69659b74b48a5cd87880757ff71e2abb6739af84ecd3ea9c",
+        "450272a3ba54843cb09a0f8564fe499cad0512866b9fafb3b86749050f335eb7"
+      ],
+      "meters": [
+        "meter:cloudflare-queues/direct_egress_gb",
+        "meter:cloudflare-queues/queues",
+        "meter:cloudflare-queues/standard_operations"
+      ],
+      "omitted": null,
+      "private": true,
+      "provider": [
+        {
+          "kind": "queue-declaration",
+          "line": 1,
+          "path": "a/wrangler.json"
+        },
+        {
+          "kind": "queue-declaration",
+          "line": 1,
+          "path": "b/wrangler.json"
+        }
+      ],
+      "reads": [
+        [
+          "a/wrangler.json",
+          "b/wrangler.json"
+        ],
+        [
+          "a/wrangler.json",
+          "b/wrangler.json"
+        ]
+      ],
+      "selected": [
+        "d-queue"
+      ]
+    },
+    "invalid-limits": {
+      "brief": true,
+      "detail": [
+        {
+          "consumer_declarations": 1,
+          "consumer_limits": [
+            {
+              "unresolved_fields": [
+                "max_batch_size",
+                "max_batch_timeout",
+                "max_retries",
+                "dead_letter_queue"
+              ]
+            }
+          ],
+          "path": "wrangler.json",
+          "producer_declarations": 0,
+          "scope": "root"
+        }
+      ],
+      "existing": [
+        "928634f507c21ca45878ea7bcd68f552985b211bce75827943d5c74e574bf2dc",
+        "f835fa38c777f17f94ff57423a0b21cbbcbdd8ee7747c67477ddd377116502d5"
+      ],
+      "meters": [
+        "meter:cloudflare-queues/direct_egress_gb",
+        "meter:cloudflare-queues/queues",
+        "meter:cloudflare-queues/standard_operations"
+      ],
+      "omitted": null,
+      "private": true,
+      "provider": [
+        {
+          "kind": "queue-declaration",
+          "line": 1,
+          "path": "wrangler.json"
+        }
+      ],
+      "reads": [
+        [
+          "wrangler.json"
+        ],
+        [
+          "wrangler.json"
+        ]
+      ],
+      "selected": [
+        "d-queue"
+      ]
+    },
+    "mixed": {
+      "brief": true,
+      "detail": [
+        {
+          "consumer_declarations": 0,
+          "consumer_limits": [],
+          "path": "worker/wrangler.jsonc",
+          "producer_declarations": 1,
+          "scope": "root"
+        },
+        {
+          "consumer_declarations": 1,
+          "consumer_limits": [
+            {
+              "max_retries": 0
+            }
+          ],
+          "path": "worker/wrangler.jsonc",
+          "producer_declarations": 0,
+          "scope": "environment"
+        }
+      ],
+      "existing": [
+        "78c7a955bf152a1b870baad7bbeaf1b6c0358ff7f2409cfe53915a26248a247a",
+        "0855b428f33eed22f192971c4dc19bb53d39cffad2e73bbb0f4962b6fb93e3d1"
+      ],
+      "meters": [
+        "meter:cloudflare-queues/direct_egress_gb",
+        "meter:cloudflare-queues/queues",
+        "meter:cloudflare-queues/standard_operations"
+      ],
+      "omitted": null,
+      "private": true,
+      "provider": [
+        {
+          "kind": "queue-declaration",
+          "line": 1,
+          "path": "worker/wrangler.jsonc"
+        }
+      ],
+      "reads": [
+        [
+          "worker/wrangler.jsonc"
+        ],
+        [
+          "worker/wrangler.jsonc"
+        ]
+      ],
+      "selected": [
+        "a-r2"
+      ]
+    },
+    "nested-only": {
+      "brief": false,
+      "detail": null,
+      "existing": [
+        "928634f507c21ca45878ea7bcd68f552985b211bce75827943d5c74e574bf2dc",
+        "f835fa38c777f17f94ff57423a0b21cbbcbdd8ee7747c67477ddd377116502d5"
+      ],
+      "meters": [],
+      "omitted": null,
+      "private": true,
+      "provider": null,
+      "reads": [
+        [
+          "wrangler.json"
+        ],
+        [
+          "wrangler.json"
+        ]
+      ],
+      "selected": [
+        "c-generic-worker"
+      ]
+    },
+    "producer": {
+      "brief": true,
+      "detail": [
+        {
+          "consumer_declarations": 0,
+          "consumer_limits": [],
+          "path": "wrangler.json",
+          "producer_declarations": 1,
+          "scope": "root"
+        }
+      ],
+      "existing": [
+        "928634f507c21ca45878ea7bcd68f552985b211bce75827943d5c74e574bf2dc",
+        "f835fa38c777f17f94ff57423a0b21cbbcbdd8ee7747c67477ddd377116502d5"
+      ],
+      "meters": [
+        "meter:cloudflare-queues/direct_egress_gb",
+        "meter:cloudflare-queues/queues",
+        "meter:cloudflare-queues/standard_operations"
+      ],
+      "omitted": null,
+      "private": true,
+      "provider": [
+        {
+          "kind": "queue-declaration",
+          "line": 1,
+          "path": "wrangler.json"
+        }
+      ],
+      "reads": [
+        [
+          "wrangler.json"
+        ],
+        [
+          "wrangler.json"
+        ]
+      ],
+      "selected": [
+        "d-queue"
+      ]
+    },
+    "wrong-shape": {
+      "brief": false,
+      "detail": null,
+      "existing": [
+        "928634f507c21ca45878ea7bcd68f552985b211bce75827943d5c74e574bf2dc",
+        "f835fa38c777f17f94ff57423a0b21cbbcbdd8ee7747c67477ddd377116502d5"
+      ],
+      "meters": [],
+      "omitted": null,
+      "private": true,
+      "provider": null,
+      "reads": [
+        [
+          "wrangler.json"
+        ],
+        [
+          "wrangler.json"
+        ]
+      ],
+      "selected": [
+        "c-generic-worker"
+      ]
+    }
+  },
+  "suite": "wrangler-queue-declaration-evidence",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

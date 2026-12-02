@@ -558,6 +558,21 @@
         "planning"
       ]
     },
+    "review-declared-queue-delivery-controls": {
+      "conditions": "Local Wrangler declarations leave deployment, inherited settings, and billing unverified. Use reviewed account counters to establish deliveries and retry amplification. Names are excluded from generated reports.",
+      "evidence": "rsi/evidence/wrangler-queue-declaration-evidence.json",
+      "lesson": "Thirteen controls detected producer or consumer declarations in supported Wrangler formats without extra source reads. Queue-only reports selected queue guidance while a mixed report preserved its applicable R2 lesson.",
+      "requires_evidence_topics": [
+        "queues"
+      ],
+      "status": "validated",
+      "tags": [
+        "queues",
+        "cloudflare",
+        "discovery",
+        "configuration"
+      ]
+    },
     "review-declared-workers-telemetry": {
       "conditions": "Repository declarations do not establish the deployed environment, defaults, effective inheritance, or accepted bytes. Check export costs and preserve operational and security signals before changing sampling or persistence.",
       "evidence": "rsi/evidence/wrangler-observability-declaration-evidence.json",
