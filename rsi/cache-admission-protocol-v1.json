@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "suites": {
+    "weighted-cache-object-admission": {
+      "scenarios": ["ordinary", "pollution", "large-hot", "more-bytes", "physical-cap", "expiry-and-invalidation",
+                    "footprint-on-hit", "unknown-origin", "zero-limit", "seeded", "object-mode", "invalid-limit"],
+      "targets": {
+        "pollution": {"base_reads": 8, "reads": 4, "base_bytes": 80, "bytes": 40},
+        "large-hot": {"base_reads": 1, "reads": 12, "base_bytes": 1000, "bytes": 12000},
+        "more-bytes": {"base_reads": 5, "reads": 4, "base_bytes": 1004, "bytes": 2002}
+      },
+      "errors": {
+        "object-mode": "object admission limit requires byte capacities",
+        "invalid-limit": "object admission limit must be a whole number of bytes within range"
+      },
+      "quality": "Separate the maximum admitted footprint from physical capacity. Reject oversized objects without evicting earlier data and preserve TTL and invalidation semantics. Report explicit admission bypasses independently of physically oversized misses. Keep original reports and expose workloads that save reads while consuming more transfer."
+    }
+  }
+}
