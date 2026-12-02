@@ -47,6 +47,11 @@ RULES = {
                                  "Select the related fields needed by consumers and review child result limits.",
                                  "A narrower response or smaller child result requires a consumer contract.",
                                  "Compare parent and child counts, response bytes, and required output at the same access scope."),
+    "exact-row-count": ("medium", "medium", "medium", "A Supabase read requests an exact row count.",
+                        "count requests × rows examined per exact count",
+                        "Profile filters and indexes. Consider approximate or cached counts when consumers permit them.",
+                        "Stale estimates can change pagination, totals, and user decisions.",
+                        "Compare exact results and rows visited on representative plans before changing count semantics."),
     "dynamic-page": ("medium", "high", "medium", "A page awaits searchParams or explicitly forces dynamic rendering.",
                      "page requests × origin fraction × bytes and active CPU",
                      "Separate public stable data from request-specific rendering and check cache eligibility.",
@@ -450,25 +455,31 @@ def direct_factory_initializer(code, binding):
     return word is not None and word[0] not in {"in", "instanceof", "as", "satisfies"}
 
 
-def literal_head_projection(args):
-    columns, comma, options = args.partition(",")
-    options = options.strip()
-    if not comma or columns.strip() not in {"'*'", '"*"'} or not options.startswith("{") or not options.endswith("}"):
-        return False
+def uncomment_js(fragment):
+    return LEX.sub(lambda match: " " if match[0].startswith(("//", "/*")) else match[0], fragment)
+
+
+def literal_select_options(code, source, start, close):
+    comma = js_boundary(code, start, close, ",")
+    if comma is None or comma == close:
+        return {}
+    options = uncomment_js(source[comma + 1:close]).strip()
+    if not options.startswith("{") or not options.endswith("}"):
+        return {}
     fields = options[1:-1].strip().removesuffix(",").split(",")
-    seen = set()
+    settings = {}
     for field in fields:
         key, colon, value = (part.strip() for part in field.partition(":"))
         if not colon:
-            return False
-        if key in {"head", "'head'", '"head"'} and value == "true" and "head" not in seen:
-            seen.add("head")
-        elif (key in {"count", "'count'", '"count"'} and "count" not in seen and len(value) >= 2
+            return {}
+        if key in {"head", "'head'", '"head"'} and value in {"true", "false"} and "head" not in settings:
+            settings["head"] = value == "true"
+        elif (key in {"count", "'count'", '"count"'} and "count" not in settings and len(value) >= 2
               and value[0] == value[-1] and value[0] in "'\"" and value[1:-1] in {"exact", "planned", "estimated"}):
-            seen.add("count")
+            settings["count"] = value[1:-1]
         else:
-            return False
-    return "head" in seen
+            return {}
+    return settings
 
 
 def literal_embedded_projection(args):
@@ -522,15 +533,17 @@ def supabase_projection_at(code, source, end):
                 return None
         elif method == "select":
             # Masking also removes actual column strings. Only remove comments here.
-            args = LEX.sub(lambda match: "" if match[0].startswith(("//", "/*")) else match[0],
-                           source[call.end():close])
+            args = uncomment_js(source[call.end():close])
+            rules = []
             if not args.strip():
-                return call.start("method"), "wildcard-select"
-            if not mutated and literal_head_projection(args):
-                return call.start("dot"), None
-            if literal_embedded_projection(args):
-                return call.start("method"), "embedded-wildcard-select"
-            return None
+                rules.append("wildcard-select")
+            elif literal_embedded_projection(args):
+                rules.append("embedded-wildcard-select")
+            options = {} if mutated else literal_select_options(code, source, call.end(), close)
+            if options.get("count") == "exact":
+                rules.append("exact-row-count")
+            bodyless = call.start("dot") if options.get("head") is True else None
+            return call.start("method"), rules, bodyless
         elif not mutated and method in SUPABASE_MUTATIONS:
             mutated = True
         elif not mutated or method not in SUPABASE_MUTATION_FILTERS:
@@ -539,7 +552,8 @@ def supabase_projection_at(code, source, end):
 
 
 def supabase_projections(code, source):
-    if r"\u" in source or (JS_EMPTY_SELECT.search(code) is None and (
+    may_count = "count" in source and "exact" in source
+    if r"\u" in source or (not may_count and JS_EMPTY_SELECT.search(code) is None and (
             "head" not in source or JS_WILDCARD_SELECT.search(code) is None)):
         return [], set(), False
     factories = set()
@@ -577,11 +591,10 @@ def supabase_projections(code, source):
                 continue
             projection = supabase_projection_at(code, source, ref.end())
             if projection is not None:
-                position, rule = projection
-                if rule is None:
-                    bodyless.add(position)
-                else:
-                    signals.append((rule, position))
+                position, rules, omitted_body = projection
+                if omitted_body is not None:
+                    bodyless.add(omitted_body)
+                signals.extend((rule, position) for rule in rules)
     return signals, bodyless, truncated
 
 
