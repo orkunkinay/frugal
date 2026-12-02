@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "external-checkpoint-read-hint": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                      "benchmarks/rsi_external_checkpoint.py"),
     "repeat-external-budget-checkpoint": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "javascript-marker-free-files": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/rsi_js_scan_anchors.py"),
     "javascript-negative-source-fast-path": ("benchmarks/frozen.py", "engine/git_evidence.py"),
@@ -51,6 +53,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "external-checkpoint-read-hint": ("rsi/external-read-hint-protocol-v1.json", "benchmarks/rsi_external_read_hint.py"),
     "repeat-external-budget-checkpoint": ("rsi/external-checkpoint-protocol-v1.json",
                                           "benchmarks/rsi_external_checkpoint.py"),
     "javascript-marker-free-files": ("rsi/js-file-precheck-protocol-v1.json", "benchmarks/rsi_js_file_precheck.py"),
@@ -629,6 +632,22 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                       and rows["concurrent"]["quality"]["decisions"] == {"admitted": 18, "deferred": 12, "observation": 30}
                       and rows["freeze"]["quality"]["decisions"] == ["admitted", "duplicate", "frozen"]
                       and rows["mixed"]["quality"]["rejected"] == 1)
+        elif suite == "external-checkpoint-read-hint":
+            passed = True
+            for key, row in rows.items():
+                old, trial = row["control"], row["prototype"]
+                passed &= (row["stable"] is True and all(
+                    old[field] == reference[key]["control"][field] for field in
+                    ("outcome", "writes", "locks", "probes", "shortcuts"))
+                    and trial["outcome"] == old["outcome"] and trial["writes"] == old["writes"]
+                    and trial["probes"] == contract["probes"][key] and trial["shortcuts"] == contract["shortcuts"][key]
+                    and number(old["locks"]) - number(trial["locks"]) == number(trial["shortcuts"]))
+                if key in contract["timed"]:
+                    passed &= (0 < 100 * number(trial["median_us"]) <=
+                               contract["median_ratio_percent"] * number(old["median_us"]))
+            passed &= (rows["stale"]["prototype"]["outcome"]["rejected"] == 1
+                       and rows["concurrent"]["prototype"]["outcome"]["decisions"] ==
+                       {"admitted": 18, "deferred": 12, "observation": 30})
         elif suite == "cache-retention-cost-inversion":
             matched = [rows[key] for key in contract["comparable_with_savings"]]
             passed = (rows == reference and all(row["correct"] is True for row in rows.values())
