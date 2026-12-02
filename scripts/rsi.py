@@ -170,7 +170,7 @@ def select_experiments(ranked, seconds, tokens, limit, short_queue):
     return selected
 
 
-def retrieve(knowledge, tags, limit, *, statuses=(), preferred=()):
+def retrieve(knowledge, tags, limit, *, statuses=(), preferred=(), trace_scoped=False):
     if not 1 <= limit <= 10:
         raise ValueError("limit must be 1–10")
     tags = {identifier(tag) for tag in tags}
@@ -186,6 +186,12 @@ def retrieve(knowledge, tags, limit, *, statuses=(), preferred=()):
         identifier(name)
         if statuses and item["status"] not in statuses:
             continue
+        if trace_scoped and "requires_trace_topics" in item:
+            required = item["requires_trace_topics"]
+            if not isinstance(required, list) or not 1 <= len(required) <= 8:
+                raise ValueError("trace lesson prerequisites require 1–8 topic tags")
+            if tags.isdisjoint({identifier(topic) for topic in required}):
+                continue
         overlap = tags.intersection(item["tags"])
         if overlap:
             matches.append((-len(preferred & overlap), -len(overlap), name, item))
@@ -288,7 +294,8 @@ def retrieve_from_scan(knowledge, report, tags, limit, *, statuses=(), per_trace
     if "scheduling" in preferred or (scope == "static-imports" and not preferred):
         preferred.update(schedules)
     return dict(tags=sorted(topics),
-                lessons=retrieve(knowledge, topics, limit, statuses=statuses, preferred=preferred))
+                lessons=retrieve(knowledge, topics, limit, statuses=statuses, preferred=preferred,
+                                 trace_scoped=scope == "static-imports"))
 
 
 def retrieve_trace_bundle(knowledge, trace_topics, tags, limit, statuses, topics):
@@ -303,7 +310,7 @@ def retrieve_trace_bundle(knowledge, trace_topics, tags, limit, statuses, topics
         preferred = explicit.union(schedules) if not explicit or "scheduling" in explicit else explicit
         signature = (frozenset(unit_topics | explicit), frozenset(preferred))
         if signature not in ranked:
-            answers = retrieve(knowledge, signature[0], 1, statuses=statuses, preferred=signature[1])
+            answers = retrieve(knowledge, signature[0], 1, statuses=statuses, preferred=signature[1], trace_scoped=True)
             ranked[signature] = answers[0] if answers else None
         winner = ranked[signature]
         choices[route] = winner["id"] if winner is not None else None

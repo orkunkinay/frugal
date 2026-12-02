@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "trace-specific-lesson-eligibility": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                           "benchmarks/rsi_route_memory.py", "benchmarks/rsi_batch_trace.py"),
     "route-balanced-lesson-retrieval": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/rsi_batch_trace.py"),
     "postgres-plan-write-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                     "benchmarks/rsi_postgres_index_write_cost.py",
@@ -77,6 +79,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "trace-specific-lesson-eligibility": ("rsi/trace-lesson-topics-protocol-v1.json", "benchmarks/rsi_trace_lesson_topics.py"),
     "route-balanced-lesson-retrieval": ("rsi/route-memory-protocol-v1.json", "benchmarks/rsi_route_memory.py"),
     "postgres-plan-write-evidence": ("rsi/postgres-plan-wal-protocol-v1.json", "benchmarks/rsi_postgres_plan_wal.py"),
     "postgres-read-only-index-benefit": ("rsi/postgres-index-write-cost-protocol-v1.json",
@@ -825,6 +828,14 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                         passed &= (100 * number(row["bytes"][1]) <= contract["max_byte_percent"][key] * number(row["bytes"][0]))
                     if key in contract["expected_ids"]:
                         passed &= row["actual"] == contract["expected_ids"][key]
+        elif suite == "trace-specific-lesson-eligibility":
+            passed = all(row["available"] is True and not reference[key]["available"] and row["private"] is True
+                         and row["error"] == contract["errors"].get(key)
+                         and (key in contract["errors"] or (row["targets"] == contract["targets"][key]
+                              and row["tags"] == reference[key]["tags"]
+                              and row["assignments"] == contract["assignments"].get(key)
+                              and (key not in contract["unchanged"] or row["digest"] == reference[key]["digest"])))
+                         for key, row in rows.items())
         elif suite == "cache-retention-cost-inversion":
             matched = [rows[key] for key in contract["comparable_with_savings"]]
             passed = (rows == reference and all(row["correct"] is True for row in rows.values())
