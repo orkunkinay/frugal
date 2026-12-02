@@ -1,0 +1,512 @@
+{
+  "candidate_base": "0585f6087164617be1c64db44c597588160e1ff5",
+  "candidate_dirty": false,
+  "elapsed_ms": 1142,
+  "passed": null,
+  "protocol_anchor": "0585f6087164617be1c64db44c597588160e1ff5",
+  "protocol_digest": "ef77587ad52e2be02ac32e3abe6fe39a90350fa8f69f318568343d8ffa10e9c6",
+  "rows": {
+    "postgres-concurrent": {
+      "contents": [
+        {
+          "units": 32
+        },
+        {
+          "units": 0
+        },
+        false,
+        8,
+        8,
+        0
+      ],
+      "elapsed_ns": 5126125,
+      "error": null,
+      "state": "5fdc92da4f6fefc8beb580a4decc57ba73fec3cd18bc885f9f52532c39d6ea19",
+      "stats": {
+        "cycle_writes": 1,
+        "reads": 1,
+        "receipt_reads": 32,
+        "receipt_writes": 8,
+        "tokens": 1,
+        "transactions": 4
+      }
+    },
+    "postgres-conflict": {
+      "contents": [
+        {
+          "units": 30
+        },
+        {
+          "units": 0
+        },
+        false,
+        3,
+        0,
+        0
+      ],
+      "elapsed_ns": 1959334,
+      "error": "receipt already settled with different actual usage",
+      "state": "61f8c3f59f074c8b895b03ed8a7d1dd52aad7e5ddf6e650bceeac9c0e8d17a07",
+      "stats": {
+        "cycle_writes": 0,
+        "reads": 1,
+        "receipt_reads": 2,
+        "receipt_writes": 1,
+        "tokens": 1,
+        "transactions": 1
+      }
+    },
+    "postgres-existing": {
+      "contents": [
+        {
+          "units": 128
+        },
+        {
+          "units": 0
+        },
+        false,
+        32,
+        32,
+        0
+      ],
+      "elapsed_ns": 2997291,
+      "error": null,
+      "state": "cf4933ea90d487fef3aad31dd317d558c454903724f4544a8ee6879bdf442cd1",
+      "stats": {
+        "cycle_writes": 0,
+        "reads": 0,
+        "receipt_reads": 32,
+        "receipt_writes": 0,
+        "tokens": 1,
+        "transactions": 1
+      }
+    },
+    "postgres-fresh": {
+      "contents": [
+        {
+          "units": 128
+        },
+        {
+          "units": 0
+        },
+        false,
+        32,
+        32,
+        0
+      ],
+      "elapsed_ns": 5207375,
+      "error": null,
+      "state": "cf4933ea90d487fef3aad31dd317d558c454903724f4544a8ee6879bdf442cd1",
+      "stats": {
+        "cycle_writes": 1,
+        "reads": 1,
+        "receipt_reads": 32,
+        "receipt_writes": 32,
+        "tokens": 1,
+        "transactions": 1
+      }
+    },
+    "postgres-outside": {
+      "contents": [
+        {
+          "units": 10
+        },
+        {
+          "units": 0
+        },
+        false,
+        1,
+        0,
+        1
+      ],
+      "elapsed_ns": 2070500,
+      "error": "unknown receipt for this cycle",
+      "state": "a287d2ec658da4d12db817399d752ad2ef2f743eca8be092255ebf015f31c98e",
+      "stats": {
+        "cycle_writes": 0,
+        "reads": 1,
+        "receipt_reads": 2,
+        "receipt_writes": 1,
+        "tokens": 1,
+        "transactions": 1
+      }
+    },
+    "postgres-overrun-refund": {
+      "contents": [
+        {
+          "units": 18
+        },
+        {
+          "units": 0
+        },
+        true,
+        2,
+        2,
+        0
+      ],
+      "elapsed_ns": 1897709,
+      "error": null,
+      "state": "bea769dfbc55c23c52b16fcb91c367d7b5d9034cc6a85560f659ce7bd52da9a7",
+      "stats": {
+        "cycle_writes": 1,
+        "reads": 1,
+        "receipt_reads": 2,
+        "receipt_writes": 2,
+        "tokens": 1,
+        "transactions": 1
+      }
+    },
+    "postgres-same-batch": {
+      "contents": [
+        {
+          "units": 20
+        },
+        {
+          "units": 0
+        },
+        false,
+        5,
+        5,
+        0
+      ],
+      "elapsed_ns": 2813000,
+      "error": null,
+      "state": "13d6b1b5d86f5627a2f424695f015758379bd9a18ebd0c729f8e35e67f82a162",
+      "stats": {
+        "cycle_writes": 1,
+        "reads": 1,
+        "receipt_reads": 10,
+        "receipt_writes": 5,
+        "tokens": 1,
+        "transactions": 1
+      }
+    },
+    "postgres-single": {
+      "contents": [
+        {
+          "units": 4
+        },
+        {
+          "units": 0
+        },
+        false,
+        1,
+        1,
+        0
+      ],
+      "elapsed_ns": 3490584,
+      "error": null,
+      "state": "fe8beec1dac4e8afba87d447de48d78320fd3bb922fa9bf85a7af78682f94876",
+      "stats": {
+        "cycle_writes": 1,
+        "reads": 1,
+        "receipt_reads": 2,
+        "receipt_writes": 1,
+        "tokens": 1,
+        "transactions": 2
+      }
+    },
+    "postgres-stored-conflict": {
+      "contents": [
+        {
+          "units": 24
+        },
+        {
+          "units": 0
+        },
+        false,
+        3,
+        1,
+        0
+      ],
+      "elapsed_ns": 2001167,
+      "error": "receipt already settled with different actual usage",
+      "state": "3e1fe9889fb74e6f955f89d5e56815dd4b5e94618abe84391942085f94ccd870",
+      "stats": {
+        "cycle_writes": 0,
+        "reads": 1,
+        "receipt_reads": 2,
+        "receipt_writes": 1,
+        "tokens": 1,
+        "transactions": 1
+      }
+    },
+    "postgres-unknown": {
+      "contents": [
+        {
+          "units": 20
+        },
+        {
+          "units": 0
+        },
+        false,
+        2,
+        0,
+        0
+      ],
+      "elapsed_ns": 1771541,
+      "error": "unknown receipt for this cycle",
+      "state": "90416376527f7b6707a883d19afe7589e10980934a62e356be656a42e0e2f8e9",
+      "stats": {
+        "cycle_writes": 0,
+        "reads": 1,
+        "receipt_reads": 2,
+        "receipt_writes": 1,
+        "tokens": 1,
+        "transactions": 1
+      }
+    },
+    "sqlite-concurrent": {
+      "contents": [
+        {
+          "units": 32
+        },
+        {
+          "units": 0
+        },
+        false,
+        8,
+        8,
+        0
+      ],
+      "elapsed_ns": 9864291,
+      "error": null,
+      "state": "5fdc92da4f6fefc8beb580a4decc57ba73fec3cd18bc885f9f52532c39d6ea19",
+      "stats": {
+        "cycle_writes": 1,
+        "reads": 1,
+        "receipt_reads": 32,
+        "receipt_writes": 8,
+        "tokens": 1,
+        "transactions": 4
+      }
+    },
+    "sqlite-conflict": {
+      "contents": [
+        {
+          "units": 30
+        },
+        {
+          "units": 0
+        },
+        false,
+        3,
+        0,
+        0
+      ],
+      "elapsed_ns": 323667,
+      "error": "receipt already settled with different actual usage",
+      "state": "61f8c3f59f074c8b895b03ed8a7d1dd52aad7e5ddf6e650bceeac9c0e8d17a07",
+      "stats": {
+        "cycle_writes": 0,
+        "reads": 1,
+        "receipt_reads": 2,
+        "receipt_writes": 1,
+        "tokens": 1,
+        "transactions": 1
+      }
+    },
+    "sqlite-existing": {
+      "contents": [
+        {
+          "units": 128
+        },
+        {
+          "units": 0
+        },
+        false,
+        32,
+        32,
+        0
+      ],
+      "elapsed_ns": 218875,
+      "error": null,
+      "state": "cf4933ea90d487fef3aad31dd317d558c454903724f4544a8ee6879bdf442cd1",
+      "stats": {
+        "cycle_writes": 0,
+        "reads": 0,
+        "receipt_reads": 32,
+        "receipt_writes": 0,
+        "tokens": 1,
+        "transactions": 1
+      }
+    },
+    "sqlite-fresh": {
+      "contents": [
+        {
+          "units": 128
+        },
+        {
+          "units": 0
+        },
+        false,
+        32,
+        32,
+        0
+      ],
+      "elapsed_ns": 914750,
+      "error": null,
+      "state": "cf4933ea90d487fef3aad31dd317d558c454903724f4544a8ee6879bdf442cd1",
+      "stats": {
+        "cycle_writes": 1,
+        "reads": 1,
+        "receipt_reads": 32,
+        "receipt_writes": 32,
+        "tokens": 1,
+        "transactions": 1
+      }
+    },
+    "sqlite-outside": {
+      "contents": [
+        {
+          "units": 10
+        },
+        {
+          "units": 0
+        },
+        false,
+        1,
+        0,
+        1
+      ],
+      "elapsed_ns": 274625,
+      "error": "unknown receipt for this cycle",
+      "state": "a287d2ec658da4d12db817399d752ad2ef2f743eca8be092255ebf015f31c98e",
+      "stats": {
+        "cycle_writes": 0,
+        "reads": 1,
+        "receipt_reads": 2,
+        "receipt_writes": 1,
+        "tokens": 1,
+        "transactions": 1
+      }
+    },
+    "sqlite-overrun-refund": {
+      "contents": [
+        {
+          "units": 18
+        },
+        {
+          "units": 0
+        },
+        true,
+        2,
+        2,
+        0
+      ],
+      "elapsed_ns": 483667,
+      "error": null,
+      "state": "bea769dfbc55c23c52b16fcb91c367d7b5d9034cc6a85560f659ce7bd52da9a7",
+      "stats": {
+        "cycle_writes": 1,
+        "reads": 1,
+        "receipt_reads": 2,
+        "receipt_writes": 2,
+        "tokens": 1,
+        "transactions": 1
+      }
+    },
+    "sqlite-same-batch": {
+      "contents": [
+        {
+          "units": 20
+        },
+        {
+          "units": 0
+        },
+        false,
+        5,
+        5,
+        0
+      ],
+      "elapsed_ns": 447833,
+      "error": null,
+      "state": "13d6b1b5d86f5627a2f424695f015758379bd9a18ebd0c729f8e35e67f82a162",
+      "stats": {
+        "cycle_writes": 1,
+        "reads": 1,
+        "receipt_reads": 10,
+        "receipt_writes": 5,
+        "tokens": 1,
+        "transactions": 1
+      }
+    },
+    "sqlite-single": {
+      "contents": [
+        {
+          "units": 4
+        },
+        {
+          "units": 0
+        },
+        false,
+        1,
+        1,
+        0
+      ],
+      "elapsed_ns": 743708,
+      "error": null,
+      "state": "fe8beec1dac4e8afba87d447de48d78320fd3bb922fa9bf85a7af78682f94876",
+      "stats": {
+        "cycle_writes": 1,
+        "reads": 1,
+        "receipt_reads": 2,
+        "receipt_writes": 1,
+        "tokens": 1,
+        "transactions": 2
+      }
+    },
+    "sqlite-stored-conflict": {
+      "contents": [
+        {
+          "units": 24
+        },
+        {
+          "units": 0
+        },
+        false,
+        3,
+        1,
+        0
+      ],
+      "elapsed_ns": 301250,
+      "error": "receipt already settled with different actual usage",
+      "state": "3e1fe9889fb74e6f955f89d5e56815dd4b5e94618abe84391942085f94ccd870",
+      "stats": {
+        "cycle_writes": 0,
+        "reads": 1,
+        "receipt_reads": 2,
+        "receipt_writes": 1,
+        "tokens": 1,
+        "transactions": 1
+      }
+    },
+    "sqlite-unknown": {
+      "contents": [
+        {
+          "units": 20
+        },
+        {
+          "units": 0
+        },
+        false,
+        2,
+        0,
+        0
+      ],
+      "elapsed_ns": 300625,
+      "error": "unknown receipt for this cycle",
+      "state": "90416376527f7b6707a883d19afe7589e10980934a62e356be656a42e0e2f8e9",
+      "stats": {
+        "cycle_writes": 0,
+        "reads": 1,
+        "receipt_reads": 2,
+        "receipt_writes": 1,
+        "tokens": 1,
+        "transactions": 1
+      }
+    }
+  },
+  "suite": "batched-settlement-receipt-lookup",
+  "version": 1
+}
