@@ -1,0 +1,63 @@
+{
+  "candidate_base": "d78fba19c3eded04c1cbae28e9a2ca459de3ba7c",
+  "candidate_dirty": false,
+  "elapsed_ms": 14,
+  "passed": null,
+  "protocol_anchor": "d78fba19c3eded04c1cbae28e9a2ca459de3ba7c",
+  "protocol_digest": "7c9d55721ed3acf7b7cd37efbf535efa76d38f64b36bee3ebb77017f51705d81",
+  "rows": {
+    "changed-demand": {
+      "combined": null,
+      "queue_only": "-2.4"
+    },
+    "existing": {
+      "combined": null,
+      "queue_only": "-2.4"
+    },
+    "fresh": {
+      "combined": null,
+      "queue_only": "-2.4"
+    },
+    "paid-reads": {
+      "combined": null,
+      "queue_only": "-2.4"
+    },
+    "retried": {
+      "combined": null,
+      "queue_only": "-9.6"
+    },
+    "seeded": {
+      "cases": 90,
+      "matched": 0,
+      "misleading": 31,
+      "targets": "43670f4c603e682472807168710d756b19738eda8ecc7a0b2ee4239065086309"
+    },
+    "sized-retention": {
+      "combined": null,
+      "queue_only": "-1.2"
+    },
+    "small-existing": {
+      "combined": null,
+      "queue_only": "0"
+    },
+    "small-fresh": {
+      "combined": null,
+      "queue_only": "0"
+    },
+    "stale": {
+      "combined": null,
+      "queue_only": "-2.4"
+    },
+    "unknown-read-position": {
+      "combined": null,
+      "queue_only": "-2.4"
+    },
+    "unknown-writes": {
+      "combined": null,
+      "queue_only": "-2.4"
+    }
+  },
+  "suite": "queue-payload-reference-total-cost",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
