@@ -161,6 +161,24 @@
       "status": "accepted",
       "suite": "bounded-multi-order-scheduling"
     },
+    "bounded-physical-usage-gates": {
+      "estimate": {
+        "confidence": ".9",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".94",
+        "impact_usd": 64,
+        "implementation_usd": 12,
+        "information_usd": 21,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 34,
+        "tokens": 4450
+      },
+      "hypothesis": "An opt-in absolute measured usage policy can prove pass or violation from tight bounds without waiting for an exact export. Test against all feasible values, including reserves, bounds without a ceiling, expired approvals, incompatible units and separate output gates.",
+      "status": "queued",
+      "suite": null
+    },
     "bounded-sqlite-replay-hints": {
       "baseline_commit": "a900d3ab4d32d98db5645c756cb637c3fabf722f",
       "estimate": {
@@ -1207,6 +1225,7 @@
       "suite": "supabase-exact-count-cost-signal"
     },
     "surrounding-window-meter-evidence": {
+      "baseline_commit": "d66aa1bb873c17e4ab429f7cdfe8818bf0147586",
       "estimate": {
         "confidence": ".88",
         "effort_usd": 1,
@@ -1220,9 +1239,13 @@
         "seconds": 28,
         "tokens": 3700
       },
+      "evidence": "rsi/evidence/surrounding-window-meter-evidence.json",
+      "evidence_sha256": "e1a2f5c50a2b2d8afb33146153263f80e541eca7cff7240d0c20a6aa88a02781",
+      "experiment_elapsed_ms": "10",
       "hypothesis": "Comparable finalized reports from an explicitly bounded surrounding period can improve measurement of a smaller target window without prorating usage. An enclosing total and adjacent readings should isolate target consumption while hidden gaps and conflicting readings remain unresolved.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "3bb0fd42a76101a02ca0941ab1d92ad1882438d0",
+      "status": "accepted",
+      "suite": "surrounding-window-meter-evidence"
     },
     "timed-cache-residency-accounting": {
       "baseline_commit": "ec4c748bab8a80a4b7f9872f82bccedad68f3837",

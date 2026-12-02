@@ -676,6 +676,18 @@
         "measurement"
       ]
     },
+    "surrounding-additive-meter-evidence": {
+      "conditions": "Set the context window only when the source quantities share a finalized accounting definition across that entire period. Evidence wholly separate from the target cannot measure it. Exclude out-of-scope sources and preserve conflicting evidence.",
+      "evidence": "rsi/evidence/surrounding-window-meter-evidence.json",
+      "lesson": "A surrounding total of 80 and exterior fragments of 10 and 20 recovered exactly 50 in the target window. With weaker evidence, a separate test yielded 30\u201370. All 80 seeded cases matched an independent enumeration.",
+      "status": "validated",
+      "tags": [
+        "measurement",
+        "billing",
+        "analysis",
+        "forecast"
+      ]
+    },
     "uncertainty-aware-architecture-frontier": {
       "conditions": "Use conservative low/high ranges from matched scope and units. Cross-scenario correlation is not represented by independent intervals.",
       "evidence": "rsi/evidence/interval-frontier.json",
