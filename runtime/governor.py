@@ -321,6 +321,7 @@ class Governor:
                 receipts = {token: (reserved, actual) for token, reserved, actual in existing.fetchall()}
             total = None
             frozen = False
+            pending = {}
             for token, usage in settlements:
                 row = (receipts.get(token) if receipts is not None else
                        execute("SELECT reserved, actual FROM frugal_admissions WHERE cycle = ? AND token = ?",
@@ -338,10 +339,20 @@ class Governor:
                     total[key] += used - reserved[key]
                     frozen = frozen or used > reserved[key]
                 actual = compact(usage)
-                execute("UPDATE frugal_admissions SET actual = ? WHERE token = ?", (actual, token))
+                pending[token] = actual
                 if receipts is not None:
                     receipts[token] = (row[0], actual)
             if total is not None:
+                if len(pending) == 1:
+                    token, actual = next(iter(pending.items()))
+                    execute("UPDATE frugal_admissions SET actual = ? WHERE token = ?", (actual, token))
+                else:
+                    cases = " ".join("WHEN ? THEN ?" for _ in pending)
+                    placeholders = ", ".join("?" for _ in pending)
+                    values = tuple(value for pair in pending.items() for value in pair)
+                    execute(f"""UPDATE frugal_admissions SET actual = CASE token {cases} ELSE actual END
+                              WHERE cycle = ? AND token IN ({placeholders})""",
+                            (*values, self.start, *pending))
                 execute("UPDATE frugal_cycles SET total = ?, frozen = ? WHERE start = ?",
                         (compact(total), int(frozen), self.start))
 
