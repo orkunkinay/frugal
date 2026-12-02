@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "suites": {
+    "supabase-implicit-column-projection": {
+      "scenarios": ["direct", "alias-generic", "browser", "server", "schema", "comments", "mutation",
+                    "mutation-no-return", "narrow", "count-only", "foreign-lib", "mixed-calls", "shadow",
+                    "factory-shadow", "rebound", "escaped", "legacy-explicit", "unknown-client", "masked-source"],
+      "lines": {"direct": [3], "alias-generic": [5], "browser": [3], "server": [3], "schema": [3],
+                "comments": [3], "mutation": [3], "mutation-no-return": [], "narrow": [], "count-only": [],
+                "foreign-lib": [], "mixed-calls": [4], "shadow": [], "factory-shadow": [], "rebound": [],
+                "escaped": [], "legacy-explicit": [1], "unknown-client": [], "masked-source": []},
+      "quality": "Find omitted columns only on bounded Supabase read or mutation chains with a conservatively traced client. Preserve the normal Node scan and all other signals. Keep explicit narrow projections, count-only calls, browser interfaces and ambiguous or shadowed bindings quiet. Validate a serialized payload comparison with a fixed local stub using the documented default-column contract."
+    }
+  }
+}
