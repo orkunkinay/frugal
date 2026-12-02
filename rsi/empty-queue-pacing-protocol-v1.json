@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "suites": {
+    "bounded-empty-queue-polling": {
+      "scenarios": ["idle", "isolated", "burst", "steady", "initial-backlog", "near-cap", "boundaries", "seeded"],
+      "named": ["idle", "isolated", "burst", "steady", "initial-backlog", "near-cap", "boundaries"],
+      "quality": "Compare two fixed poll cadences and a resetting adaptive interval over the same arrivals and capacity. Keep exact delivered effects, count paid empty reads, and explicitly preserve evidence that adaptive polling can raise latency or incur more idle reads than a fixed baseline.",
+      "trials": 100,
+      "minimum_fewer": 30,
+      "minimum_latency_tradeoffs": 30
+    }
+  }
+}
