@@ -99,26 +99,11 @@ def bounded_work(requests, wait, standalone, before):
     return dict(result, **impact(standalone, result, before, after))
 
 
-def replay_coalescing(document):
-    """Replay origin work at identical arrivals with and without overlap sharing."""
-    versioned(document)
-    required = {"version", "requests"}
-    if not required <= document.keys() <= required | {"wait_budget_ms", "max_extra_latency_ms"}:
-        raise ValueError("coalescing replay requires a versioned request trace")
-    wait = document.get("wait_budget_ms")
-    if "wait_budget_ms" in document and (type(wait) is not int or not 0 <= wait <= MAX_MILLISECONDS):
-        raise ValueError("shared wait must be whole milliseconds within range")
-    limit = document.get("max_extra_latency_ms")
-    if "max_extra_latency_ms" in document and (type(limit) is not int or not 0 <= limit <= MAX_MILLISECONDS):
-        raise ValueError("maximum added latency must be whole milliseconds within range")
-    requests = document["requests"]
-    validate_trace(requests)
-    standalone, before = scheduled_work(requests, coalesce=False)
+def sharing_results(requests, standalone, before, wait, limit):
     join_delays = [] if limit is not None else None
     coalesced, after = scheduled_work(requests, coalesce=True, join_delays=join_delays)
     savings = impact(standalone, coalesced, before, after)
-    report = dict(version=1, kind="projected", requests=len(requests), standalone=standalone,
-                  coalesced=coalesced, **savings)
+    report = dict(coalesced=coalesced, **savings)
     if wait is not None:
         report["bounded_wait"] = bounded_work(requests, wait, standalone, before)
     if limit is not None:
@@ -139,4 +124,49 @@ def replay_coalescing(document):
             option = bounded_work(requests, selected, standalone, before)
         report["latency_constrained"] = dict(option, allowed_extra_latency_ms=limit,
                                              strategy="bounded-wait" if selected else "standalone")
+    return report
+
+
+def worker_requests(requests, workers):
+    identifiers = {}
+    result = []
+    for worker, (key, size, start, duration) in zip(workers, requests, strict=True):
+        pair = identifiers.setdefault((worker, key), len(identifiers))
+        result.append((pair, size, start, duration))
+    return result
+
+
+def replay_coalescing(document):
+    """Replay origin work at identical arrivals with and without overlap sharing."""
+    versioned(document)
+    required = {"version", "requests"}
+    optional = {"wait_budget_ms", "max_extra_latency_ms", "worker_ids"}
+    if not required <= document.keys() <= required | optional:
+        raise ValueError("coalescing replay requires a versioned request trace")
+    wait = document.get("wait_budget_ms")
+    if "wait_budget_ms" in document and (type(wait) is not int or not 0 <= wait <= MAX_MILLISECONDS):
+        raise ValueError("shared wait must be whole milliseconds within range")
+    limit = document.get("max_extra_latency_ms")
+    if "max_extra_latency_ms" in document and (type(limit) is not int or not 0 <= limit <= MAX_MILLISECONDS):
+        raise ValueError("maximum added latency must be whole milliseconds within range")
+    requests = document["requests"]
+    validate_trace(requests)
+    workers = document.get("worker_ids")
+    if "worker_ids" in document:
+        if not isinstance(workers, list) or len(workers) != len(requests):
+            raise ValueError("worker IDs must align with ordered requests")
+        if any(type(worker) is not int or not 0 <= worker <= MAX_KEY for worker in workers):
+            raise ValueError("worker IDs must be opaque nonnegative 32-bit integers")
+    standalone, before = scheduled_work(requests, coalesce=False)
+    shared = sharing_results(requests, standalone, before, wait, limit)
+    report = dict(version=1, kind="projected", requests=len(requests), standalone=standalone, **shared)
+    if workers is not None:
+        count = len(set(workers))
+        if count == 1:
+            from copy import deepcopy
+
+            local = deepcopy(shared)
+        else:
+            local = sharing_results(worker_requests(requests, workers), standalone, before, wait, limit)
+        report["worker_local"] = dict(local, workers=count)
     return report
