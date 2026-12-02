@@ -16,13 +16,19 @@ def replay_cache(document):
     """Return aggregate origin work for one ordered trace and several capacities."""
     versioned(document)
     required = {"version", "strategy", "capacities", "requests"}
-    optional = {"invalidations", "ttl_seconds", "capacity_unit"}
+    optional = {"invalidations", "ttl_seconds", "capacity_unit", "max_object_bytes"}
     if not required <= document.keys() <= required | optional or document["strategy"] != "lru":
         raise ValueError("cache replay requires a versioned LRU trace and capacities")
     unit = document.get("capacity_unit", "objects")
     if unit not in ("objects", "bytes"):
         raise ValueError("cache capacities must use objects or bytes")
     weighted = unit == "bytes"
+    max_object = document.get("max_object_bytes")
+    if "max_object_bytes" in document:
+        if not weighted:
+            raise ValueError("object admission limit requires byte capacities")
+        if type(max_object) is not int or not 0 <= max_object <= MAX_RESPONSE_BYTES:
+            raise ValueError("object admission limit must be a whole number of bytes within range")
     ttl = document.get("ttl_seconds")
     if "ttl_seconds" in document and (type(ttl) is not int or not 1 <= ttl <= MAX_SECONDS):
         raise ValueError("cache TTL must be a positive whole number of seconds within range")
@@ -69,7 +75,10 @@ def replay_cache(document):
     report = dict(version=1, kind="projected", strategy="lru", requests=len(trace), distinct_keys=len(keys))
     if weighted:
         report["capacity_unit"] = unit
-        report["capacities"] = [replay_weighted_capacity(footprint_rows, events, size, ttl) for size in capacities]
+        report["capacities"] = [replay_weighted_capacity(footprint_rows, events, size, ttl, max_object)
+                                for size in capacities]
+        if max_object is not None:
+            report["max_object_bytes"] = max_object
         if ttl is not None:
             report["ttl_seconds"] = ttl
     elif ttl is None:
@@ -199,10 +208,12 @@ def replay_timed_capacity(trace, events, capacity, ttl):
     return result
 
 
-def replay_weighted_capacity(trace, events, capacity, ttl):
+def replay_weighted_capacity(trace, events, capacity, ttl, max_object=None):
     recent = OrderedDict()
     expires = OrderedDict()
     requests = known = unknown = expired = discarded = oversized = occupied = peak = 0
+    admission_bypasses = 0
+    cutoff = MAX_RESPONSE_BYTES if max_object is None else max_object
     for index, (key, size, second, footprint) in enumerate(trace):
         while expires:
             first = next(iter(expires))
@@ -235,6 +246,9 @@ def replay_weighted_capacity(trace, events, capacity, ttl):
         if footprint > capacity:
             oversized += 1
             continue
+        if footprint > cutoff:
+            admission_bypasses += 1
+            continue
         while occupied + footprint > capacity:
             oldest, resident_bytes = recent.popitem(last=False)
             occupied -= resident_bytes
@@ -246,6 +260,8 @@ def replay_weighted_capacity(trace, events, capacity, ttl):
             expires[key] = second + ttl
     result = cache_outcome(capacity, requests, known, unknown)
     result.update(peak_cached_bytes=peak, oversize_origin_responses=oversized)
+    if max_object is not None:
+        result["admission_bypasses"] = admission_bypasses
     if ttl is not None:
         result["expired_cached_entries"] = expired
     if events:

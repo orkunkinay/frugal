@@ -13,6 +13,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "weighted-cache-object-admission": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "byte-capacity-cache-replay": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "measured-workload-partition-gate": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "transferable-coalescing-wait": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/rsi_coalescing_wait.py"),
@@ -28,6 +29,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "weighted-cache-object-admission": ("rsi/cache-admission-protocol-v1.json", "benchmarks/rsi_cache_admission.py"),
     "byte-capacity-cache-replay": ("rsi/byte-cache-protocol-v1.json", "benchmarks/rsi_byte_cache.py"),
     "measured-workload-partition-gate": ("rsi/measured-partition-protocol-v1.json",
                                          "benchmarks/rsi_workload_partition.py"),
@@ -450,6 +452,11 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
             passed = all(row["error"] == contract["errors"][key] if key in contract["errors"] else
                          row["correct"] is True and (key != "ordinary" or row["digest"] == reference[key]["digest"])
                          and (key not in contract["origin_targets"] or row["origins"] == contract["origin_targets"][key])
+                         for key, row in rows.items())
+        elif suite == "weighted-cache-object-admission":
+            passed = all(row["raw"] == reference[key]["raw"] and row["fixtures"] == (60 if key == "seeded" else 1)
+                         and (row["error"] == contract["errors"][key] if key in contract["errors"] else
+                              row["correct"] is True and row["target"] == contract["targets"].get(key))
                          for key, row in rows.items())
         elif suite == "shared-static-route-traces":
             passed = all([row["source_reads"], row["edge_walks"]] == contract["effort"][key]
