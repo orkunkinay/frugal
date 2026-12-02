@@ -13,6 +13,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "checked-frozen-worktrees": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "short-recording-critical-section": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "position-aware-marginal-credit-bounds": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                               "benchmarks/rsi_marginal_meter_price.py"),
@@ -179,6 +180,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "checked-frozen-worktrees": ("rsi/checked-worktree-protocol-v1.json",
+                                 "benchmarks/rsi_checked_worktree.py"),
     "short-recording-critical-section": ("rsi/record-lock-duration-protocol-v1.json",
                                          "benchmarks/rsi_record_lock_duration.py"),
     "position-aware-marginal-credit-bounds": ("rsi/marginal-credit-protocol-v1.json",
@@ -510,6 +513,12 @@ def verify_paired_baseline(report, suite, anchor, digest, baseline, scenarios, g
         raise ValueError("baseline measurement revision is outside its recorded history") from None
 
 
+def verify_worktree_check(report, inputs):
+    if ("benchmarks/frozen_checked.py" in inputs
+            and report.get("worktree_check") != "tracked-and-untracked"):
+        raise ValueError("checked experiment requires a worktree receipt")
+
+
 def evidence_availability(requirements, candidate, control):
     if not control or not isinstance(requirements, dict) or not requirements or requirements.keys() - candidate.keys():
         raise ValueError("required evidence must name scenarios in a paired trial")
@@ -575,6 +584,7 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
     historical_baseline = HISTORICAL_BASELINES.get(suite)
     baseline = historical_baseline or entry.get("baseline_commit")
     inputs = FROZEN_INPUTS.get(suite, ())
+    verify_worktree_check(evidence, inputs)
     paired_runner = "benchmarks/frozen.py" in inputs
     if (paired_runner or "baseline_commit" in evidence) and evidence.get("baseline_commit") != baseline:
         raise ValueError("report uses a different baseline revision")
@@ -605,6 +615,7 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
     if paired_runner:
         verify_paired_baseline(baseline_report, suite, anchor, evidence["protocol_digest"], baseline,
                                set(contract["scenarios"]), git, history)
+        verify_worktree_check(baseline_report, inputs)
     reference = baseline_report["rows"] if baseline_report is not None else None
     if "required_evidence" in contract:
         available = evidence_availability(contract["required_evidence"], rows, reference)
@@ -812,6 +823,21 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "checked-frozen-worktrees":
+            def checkout_scope_matches(name, old_dirty, new_dirty):
+                before, after = reference[name], rows[name]
+                return (before["dirty"] is old_dirty and after["dirty"] is new_dirty
+                        and before["error"] is None and after["error"] is None
+                        and before["rows"] == after["rows"] and before["worktree"] is None
+                        and after["worktree"] == "tracked-and-untracked"
+                        and before["transports"] == after["transports"] == 0)
+            absent, old_absent = rows["missing-object"], reference["missing-object"]
+            passed = (all(checkout_scope_matches(name, *flags) for name, flags in contract["worktrees"].items())
+                      and rows["pin-changed"] == reference["pin-changed"] and rows["pin-changed"]["error"] is not None
+                      and old_absent["error"] is None and old_absent["transports"] >= 1 and old_absent["new_packs"] >= 1
+                      and absent["error"] is not None and absent["transports"] == absent["new_packs"] == 0
+                      and old_absent["rows"] == {"one": 2} and reference["receipts"] is None
+                      and rows["receipts"] == contract["receipts"])
         elif suite == "short-recording-critical-section":
             passed = rows == contract["improved"] and reference == contract["old"]
         elif suite == "position-aware-marginal-credit-bounds":
