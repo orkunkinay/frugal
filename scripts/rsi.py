@@ -170,7 +170,7 @@ def select_experiments(ranked, seconds, tokens, limit, short_queue):
     return selected
 
 
-def retrieve(knowledge, tags, limit, *, statuses=(), preferred=(), trace_scoped=False):
+def retrieve(knowledge, tags, limit, *, statuses=(), preferred=(), trace_scoped=False, evidence_scoped=False):
     if not 1 <= limit <= 10:
         raise ValueError("limit must be 1–10")
     tags = {identifier(tag) for tag in tags}
@@ -181,17 +181,30 @@ def retrieve(knowledge, tags, limit, *, statuses=(), preferred=(), trace_scoped=
     entries = versioned(knowledge)["entries"]
     if len(entries) > 64:
         raise ValueError("keep at most 64 active lessons")
+    prerequisites = []
+    if trace_scoped:
+        prerequisites.append(("requires_trace_topics", "trace"))
+    if evidence_scoped:
+        prerequisites.append(("requires_evidence_topics", "guided"))
+
+    def applies(item):
+        for field, label in prerequisites:
+            if field not in item:
+                continue
+            required = item[field]
+            if not isinstance(required, list) or not 1 <= len(required) <= 8:
+                raise ValueError(f"{label} lesson prerequisites require 1–8 topic tags")
+            if tags.isdisjoint({identifier(topic) for topic in required}):
+                return False
+        return True
+
     matches = []
     for name, item in entries.items():
         identifier(name)
         if statuses and item["status"] not in statuses:
             continue
-        if trace_scoped and "requires_trace_topics" in item:
-            required = item["requires_trace_topics"]
-            if not isinstance(required, list) or not 1 <= len(required) <= 8:
-                raise ValueError("trace lesson prerequisites require 1–8 topic tags")
-            if tags.isdisjoint({identifier(topic) for topic in required}):
-                continue
+        if not applies(item):
+            continue
         overlap = tags.intersection(item["tags"])
         if overlap:
             matches.append((-len(preferred & overlap), -len(overlap), name, item))
@@ -200,9 +213,14 @@ def retrieve(knowledge, tags, limit, *, statuses=(), preferred=(), trace_scoped=
 
 PROVIDER_TOPICS = {
     "vercel": ("vercel",), "cloudflare": ("cloudflare",), "supabase": ("database", "supabase"),
+    "cloudflare-r2": ("cloudflare", "r2", "storage"),
+    "cloudflare-observability": ("cloudflare", "observability"),
+    "cloudflare-queues": ("cloudflare", "queues"),
+    "supabase-log-drain": ("supabase", "supabase-log-drain", "observability"),
     "postgres": ("database",), "hosted-cache": ("caching",), "object-storage": ("storage", "bandwidth"),
     "background-jobs": ("reliability",), "ai-api": ("ai",),
 }
+METERED_PRODUCT_TOPICS = frozenset(("r2", "observability", "queues", "supabase-log-drain"))
 FINDING_TOPICS = {
     "loop-query": ("analysis", "database"), "wildcard-select": ("database", "bandwidth"),
     "eager-async-gather": ("asyncio", "overhead"),
@@ -292,11 +310,13 @@ def retrieve_from_scan(knowledge, report, tags, limit, *, statuses=(), per_trace
         topics, schedules = scan_topics(report)
     topics.update(tags)
     preferred = set(tags)
-    if "scheduling" in preferred or (scope == "static-imports" and not preferred):
+    if not tags:
+        preferred.update(topics & METERED_PRODUCT_TOPICS)
+    if "scheduling" in preferred or (scope == "static-imports" and not tags):
         preferred.update(schedules)
     return dict(tags=sorted(topics),
                 lessons=retrieve(knowledge, topics, limit, statuses=statuses, preferred=preferred,
-                                 trace_scoped=scope == "static-imports"))
+                                 trace_scoped=scope == "static-imports", evidence_scoped=True))
 
 
 def retrieve_trace_bundle(knowledge, trace_topics, tags, limit, statuses, topics):
@@ -309,9 +329,12 @@ def retrieve_trace_bundle(knowledge, trace_topics, tags, limit, statuses, topics
     choices = {}
     for route, (unit_topics, schedules) in trace_topics.items():
         preferred = explicit.union(schedules) if not explicit or "scheduling" in explicit else explicit
+        if not explicit:
+            preferred.update(unit_topics & METERED_PRODUCT_TOPICS)
         signature = (frozenset(unit_topics | explicit), frozenset(preferred))
         if signature not in ranked:
-            answers = retrieve(knowledge, signature[0], 1, statuses=statuses, preferred=signature[1], trace_scoped=True)
+            answers = retrieve(knowledge, signature[0], 1, statuses=statuses, preferred=signature[1],
+                               trace_scoped=True, evidence_scoped=True)
             ranked[signature] = answers[0] if answers else None
         winner = ranked[signature]
         choices[route] = winner["id"] if winner is not None else None

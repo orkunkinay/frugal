@@ -4,6 +4,9 @@
       "conditions": "Acknowledge only after a durable effect or idempotency hit. The in-process fixture uses one transient fault per batch and an idempotent store. Provider traffic, worker retries, ordering guarantees and concurrent consumers need separate evidence.",
       "evidence": "rsi/evidence/queue-durable-per-message-ack.json",
       "lesson": "Individual acknowledgement reduced a late failure from 20 to 12 billed reads and from 40 to 32 total queue operations, while both arms took two invocations. All 100 generated cases preserved completed effects and read savings matched independently counted chunks.",
+      "requires_evidence_topics": [
+        "queues"
+      ],
       "status": "validated",
       "tags": [
         "cloudflare",
@@ -102,12 +105,16 @@
       "conditions": "Use one common nonnegative account quantity, known local quantities, and fresh additive meter rates. A priced tail is required when current usage has no upper bound. Changed credit-eligible meters with active credits remain unresolved. Distinct meter bounds can be conservative when positions are linked.",
       "evidence": "rsi/evidence/unknown-shared-meter-position.json",
       "lesson": "A missing shared meter position no longer hid all architectural differences. Signed marginal bounds matched 90 synthetic cases and resolved 62 directions or ties. The R2 Class A example remained undecided at a possible $4.85 saving or $4.15 increase.",
+      "requires_evidence_topics": [
+        "r2"
+      ],
       "status": "validated",
       "tags": [
         "billing",
         "cloudflare",
         "uncertainty",
-        "architecture"
+        "architecture",
+        "r2"
       ]
     },
     "bounded-input-token-counts": {
@@ -158,10 +165,24 @@
         "quality"
       ]
     },
+    "cloudflare-analytics-estimates": {
+      "conditions": "Use a reviewed single-account ungrouped GraphQL summary. Adaptive sampling can change counts, and CPU quantiles cannot establish total billable CPU.",
+      "evidence": "rsi/evidence/cloudflare-offline-import.json",
+      "lesson": "Nine offline controls preserved estimate values and actual zero while withholding billed quantities and rejecting grouped, partial-error and wrong-scope inputs.",
+      "status": "validated",
+      "tags": [
+        "billing",
+        "measurement",
+        "cloudflare"
+      ]
+    },
     "cloudflare-observability-pooled-byte-cost": {
       "conditions": "Use post-transition Paid accounts with reviewed uncompressed accepted ingestion and daily-peak queryable storage for one account cycle. Legacy Log Explorer, Free daily admission, pre-change usage and delayed Enterprise renewal require separate treatment.",
       "evidence": "rsi/evidence/cloudflare-observability-byte-pricing.json",
       "lesson": "Cloudflare Observability's December 2026 byte tariff returned the official $7 example. Equal event counts produced $0 and $7 in two byte-size fixtures, and storage charged $0.05 below the ingestion allowance. Included quantities apply once across shared datasets.",
+      "requires_evidence_topics": [
+        "observability"
+      ],
       "status": "validated",
       "tags": [
         "billing",
@@ -174,6 +195,9 @@
       "conditions": "Use reviewed account-wide billable operation and queue counts. The profile covers Workers Paid queue charges separately from Worker execution and downstream services. Direct queue egress is zero under the dated tariff. Daily Free limits need separate modeling.",
       "evidence": "rsi/evidence/cloudflare-queues-monthly-pricing.json",
       "lesson": "The Paid queue profile matched the $35.60 and $239.60 official examples, counted account allowances once, and preserved unknown total when the queue count was missing. Message batches and message counts alone cannot establish billable operations.",
+      "requires_evidence_topics": [
+        "queues"
+      ],
       "status": "validated",
       "tags": [
         "cloudflare",
@@ -186,6 +210,9 @@
       "conditions": "Use trusted test-runner bytes at the bill-relevant stage and independently verify the scope and stage of each metric. An output fingerprint can establish invariant records but cannot authenticate resource meter inputs.",
       "evidence": "rsi/evidence/measured-telemetry-quality-policy.json",
       "lesson": "The example rejects cheaper telemetry when critical diagnostics or audit data are dropped, including when an exception approved extra bytes. An intentionally wrong gzip byte total still passed even though actual uncompressed bytes exceeded the cap.",
+      "requires_evidence_topics": [
+        "observability"
+      ],
       "status": "validated",
       "tags": [
         "observability",
@@ -222,6 +249,9 @@
       "conditions": "The source documents billing for a failed authorized conditional PutObject. The fixture models immutable versions and local request joining. Keep scope and expected digest in the key, authorize first, and account for independent workers, receipt loss and external coordination separately.",
       "evidence": "rsi/evidence/r2-conditional-publish-attempt-cost.json",
       "lesson": "Sixteen concurrent callers produced one committed effect in both arms. Worker-local reuse used one attempt and no verification reads instead of 16 attempts and 15 reads. Four worker instances still made four attempts. Content conflicts and denials stayed intact.",
+      "requires_evidence_topics": [
+        "r2"
+      ],
       "status": "validated",
       "tags": [
         "cloudflare",
@@ -247,12 +277,16 @@
       "conditions": "Confirm the same authorized target deliveries, use reviewed per-drain and organization egress, and include relay service and onward transfer. Test recoverability, freshness, egress failure isolation and duplicate handling before adopting the architecture.",
       "evidence": "rsi/evidence/supabase-drain-fanout-total-cost.json",
       "lesson": "One drain with a $40 synthetic relay fee saved roughly $20 per cycle. A $70 fee made it about $10 more expensive. Drain-only arithmetic missed 52 of 90 ties or increases. Unknown egress allowance position still allowed a bounded saving in the cheaper relay fixture.",
+      "requires_evidence_topics": [
+        "supabase-log-drain"
+      ],
       "status": "validated",
       "tags": [
         "supabase",
         "billing",
         "architecture",
-        "observability"
+        "observability",
+        "supabase-log-drain"
       ]
     },
     "event-conditioned-forecast": {
@@ -341,18 +375,25 @@
       "conditions": "Use reviewed object cohorts, billable bytes and whole aligned days. A life-cycle quantity can span multiple invoices. Include account allowances, retrieval and operation charges for any monthly architecture comparison.",
       "evidence": "rsi/evidence/r2-infrequent-object-residency.json",
       "lesson": "Two 100 GB daily footprints led to 100 versus 3,000 modeled Infrequent Access GB-months of lifetime commitment. Daily replacements triggered the 30-day minimum repeatedly. The cohort tool matched 80 explicit checks and retained floors for open lifetimes.",
+      "requires_evidence_topics": [
+        "r2"
+      ],
       "status": "validated",
       "tags": [
         "storage",
         "billing",
         "pricing",
-        "cloudflare"
+        "cloudflare",
+        "r2"
       ]
     },
     "observability-carryover-and-daily-peaks": {
       "conditions": "Replay reviewed account-wide accepted and queryable bytes over UTC days aligned to the billing evidence. Do not assume provider delay, enrichment or retention. A verified subset gives floors only, and adjacent billing cycles need separate shared coverage.",
       "evidence": "rsi/evidence/observability-retention-peak-replay.json",
       "lesson": "Equal 120 GB ingestion gave 28 or 8 GB-month of current storage depending on timing. The later trace carried 20 GB-month into the next cycle without new ingestion. The replay matched 90 independent timelines and preserved equal-time expiry semantics.",
+      "requires_evidence_topics": [
+        "observability"
+      ],
       "status": "validated",
       "tags": [
         "billing",
@@ -416,6 +457,9 @@
       "conditions": "Use accepted messages under the documented 128 KB limit including metadata, decimal 64 KB chunks, one billing scope and reviewed per-message operation assumptions. Unknown empty pulls or partial cohort coverage leave the upper total open.",
       "evidence": "rsi/evidence/queue-per-message-chunk-accounting.json",
       "lesson": "Equal counts and 64 KB average sizes could yield six or nine billed queue units. The replay matched 100 independent chunk and metadata controls, and ten two-chunk messages with one retry each and three empty polls totaled 83 operations.",
+      "requires_evidence_topics": [
+        "queues"
+      ],
       "status": "validated",
       "tags": [
         "cloudflare",
@@ -428,6 +472,9 @@
       "conditions": "Use equal logical delivery counts and payload bytes. Include retries, extra object writes and storage, shared R2 usage, and any downstream charges. Separately test immutable content, authorization, retention through retry horizons and failure recovery before implementation.",
       "evidence": "rsi/evidence/queue-payload-reference-total-cost.json",
       "lesson": "The same modeled queue savings of $2.40 became $2.10 extra when offloading required new R2 writes, or remained $2.40 saved when existing objects fit the allowances. An unmeasured shared read position still bounded the existing-object saving between $1.68 and $2.40.",
+      "requires_evidence_topics": [
+        "queues"
+      ],
       "status": "validated",
       "tags": [
         "cloudflare",
@@ -440,6 +487,9 @@
       "conditions": "Use one reviewed GraphQL summary grouped only by actionType and an explicit group limit. Observed attempts can be sampled, truncated or unclassified. Billing exemptions and storage classes still need separate evidence.",
       "evidence": "rsi/evidence/r2-action-analytics-import.json",
       "lesson": "The converter classified known actions while suppressing private unknown labels, preserving zero and retaining known subtotals when a class could not be resolved. All four R2 billable operation counters stayed unknown.",
+      "requires_evidence_topics": [
+        "r2"
+      ],
       "status": "validated",
       "tags": [
         "cloudflare",
@@ -453,18 +503,25 @@
       "conditions": "Review same-period account quantities, retrieval bytes and storage commitments. This comparison holds demand constant. Unknown or stale charges leave the choice unresolved.",
       "evidence": "rsi/evidence/r2-class-switch-shared-usage.json",
       "lesson": "A 1,000 GB R2 cohort cost $4.15 more to switch when it needed a new write block and $4.85 less when it fit an already billed block. Storage rates alone missed 67 of 90 seeded comparisons; combined account quotes matched all 90.",
+      "requires_evidence_topics": [
+        "r2"
+      ],
       "status": "validated",
       "tags": [
         "cloudflare",
         "storage",
         "billing",
-        "optimization"
+        "optimization",
+        "r2"
       ]
     },
     "r2-operations-and-retrieval-evidence": {
       "conditions": "Use one alias per R2 billing account. Review storage quantities including applicable minimum retention, and provide retrieved bytes separately from operation counts. Workers and other attached services are separately metered.",
       "evidence": "rsi/evidence/cloudflare-r2-rounded-catalog.json",
       "lesson": "The dated profile reproduced published Standard, Infrequent Access and asset-hosting examples. A million actual retrieved gigabytes raised the archive example from $29.90 to $10,019.90, even with the same requests. Free direct egress and retrieval billing are distinct.",
+      "requires_evidence_topics": [
+        "r2"
+      ],
       "status": "validated",
       "tags": [
         "cloudflare",
@@ -478,12 +535,16 @@
       "conditions": "Use aligned billing days and a verified Standard storage scope. Samples alone provide a conditional lower bound. Minimum Infrequent Access residence, retention requirements, object operations and invoice coverage need their own evidence.",
       "evidence": "rsi/evidence/r2-storage-daily-peak-accounting.json",
       "lesson": "Two one-hour storage bursts had identical byte-seconds but gave 15 and 30 GB-months under daily peaks. Under the dated R2 rates those layouts priced at $0.075 and $0.30, while time averages indicated zero. Ninety oracle cases matched.",
+      "requires_evidence_topics": [
+        "r2"
+      ],
       "status": "validated",
       "tags": [
         "storage",
         "billing",
         "pricing",
-        "cloudflare"
+        "cloudflare",
+        "r2"
       ]
     },
     "raw-usage-ranges-did-not-earn-integration": {
@@ -514,6 +575,9 @@
       "conditions": "Confirm authorized access and retained immutable content through the full delivery and retry horizon. Use inline payloads only when already available and support their queue cost. Missing or corrupt pinned data requires an explicit failure route. The fixture assumes trusted message dispatch and does not provide distributed retention guarantees.",
       "evidence": "rsi/evidence/queue-pointer-lifetime-contract.json",
       "lesson": "A mutable reference violated 78 of 90 generated contracts. Scoped immutable fetches and inline fallback met all 90. A reference with insufficient lifetime used no object read but returned to the original inline payload cost.",
+      "requires_evidence_topics": [
+        "queues"
+      ],
       "status": "validated",
       "tags": [
         "cloudflare",
@@ -538,6 +602,9 @@
       "conditions": "Repository declarations do not establish the deployed environment, defaults, effective inheritance, or accepted bytes. Check export costs and preserve operational and security signals before changing sampling or persistence.",
       "evidence": "rsi/evidence/wrangler-observability-declaration-evidence.json",
       "lesson": "Wrangler JSON, JSONC, and TOML can expose independent log and trace controls in a local scan. All 14 fixtures preserved existing reads and graph evidence after removing the new details. Destination and environment names remained private.",
+      "requires_evidence_topics": [
+        "observability"
+      ],
       "status": "validated",
       "tags": [
         "cloudflare",
@@ -562,6 +629,9 @@
       "conditions": "Only defer optional application payload materialization. Preserve required request summaries, audit events, and detailed timelines for verified critical outcomes. The controlled fixture made no provider calls and does not measure provider-added bytes, ingestion charges or timing overhead.",
       "evidence": "rsi/evidence/outcome-aware-optional-telemetry.json",
       "lesson": "Sending optional details after the outcome cut uncompressed fixture bytes from 19,437 to 5,353 and serializer calls from 30 to five. Required diagnostic and audit bytes matched in all 90 seeded workloads. Whole-request head sampling lost required evidence in 79.",
+      "requires_evidence_topics": [
+        "observability"
+      ],
       "status": "validated",
       "tags": [
         "observability",
@@ -610,6 +680,9 @@
       "conditions": "Use only short, immutable field projections and preserve per-request order. Overflow emits older records synchronously and limits potential savings. Sink durability, process crashes and provider filtering need separate checks.",
       "evidence": "rsi/evidence/bounded-telemetry-snapshot-buffer.json",
       "lesson": "Late evaluation of live mutable state gave incorrect timelines in 42 generated cases. Immutable projections preserved expected bytes in all 100 within the chosen cap and skipped serialization in 43. A healthy seven-stage fixture with capacity three still emitted four oldest snapshots.",
+      "requires_evidence_topics": [
+        "observability"
+      ],
       "status": "validated",
       "tags": [
         "observability",
@@ -635,12 +708,16 @@
       "conditions": "Price each drain alias independently and apply egress at the organization scope. Use billed configured hours when possible. Supabase's published hourly rate gives sub-cent modeled values, while displayed invoice rounding is separate. Log Drains are outside the Spend Cap.",
       "evidence": "rsi/evidence/supabase-drain-packaged-cost.json",
       "lesson": "Two 100,000-event drains billed two independently rounded packages. Pooling them would understate the modeled charge by $0.20. A drain configured for 24 hours cost $1.9728 at the posted rate even with zero events.",
+      "requires_evidence_topics": [
+        "supabase-log-drain"
+      ],
       "status": "validated",
       "tags": [
         "supabase",
         "billing",
         "observability",
-        "egress"
+        "egress",
+        "supabase-log-drain"
       ]
     },
     "supabase-egress-inclusive-totals": {
@@ -748,6 +825,9 @@
       "conditions": "A structured Wrangler declaration is configuration evidence across supported syntaxes and named environments. Verify the selected environment, storage class and actual call path independently. Generic S3 client packages cannot establish R2 on their own.",
       "evidence": "rsi/evidence/wrangler-r2-declaration-discovery.json",
       "lesson": "Seven positive declarations produced scoped R2 evidence and ten negatives avoided attribution. Full and brief scans needed the same file reads and preserved generic Workers and storage output without copying bucket names.",
+      "requires_evidence_topics": [
+        "r2"
+      ],
       "status": "validated",
       "tags": [
         "cloudflare",
