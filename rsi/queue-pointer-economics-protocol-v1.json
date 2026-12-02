@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "suites": {
+    "queue-payload-reference-total-cost": {
+      "scenarios": ["fresh", "existing", "retried", "paid-reads", "unknown-read-position", "sized-retention", "small-existing", "small-fresh", "unknown-writes", "stale", "changed-demand", "seeded"],
+      "quality": "Compare equal delivered demand while moving bytes from Cloudflare Queues to references to R2. Price both accounts, preserve unknowns, include retries and monthly shared usage, and test where reduced queue operations fail to improve the joint tariff.",
+      "trials": 90,
+      "minimum_misleading": 10,
+      "expected": {
+        "fresh": ["4.4", "6.5", "2.1", "higher", null],
+        "existing": ["4.4", "2", "-2.4", "lower", null],
+        "retried": ["18.8", "12.8", "-6", "lower", null],
+        "paid-reads": ["4.4", "2.72", "-1.68", "lower", null],
+        "unknown-read-position": [null, null, null, "unknown", ["-2.4", "-1.68", "lower"]],
+        "sized-retention": ["2", "0.83", "-1.17", "lower", null],
+        "small-existing": ["2", "2", "0", "same", null],
+        "small-fresh": ["2", "6.5", "4.5", "higher", null],
+        "unknown-writes": ["4.4", null, null, "unknown", null],
+        "stale": [null, null, null, "unknown", null],
+        "changed-demand": "demand differs or is unavailable in a matched scenario"
+      }
+    }
+  }
+}
