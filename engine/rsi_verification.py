@@ -13,6 +13,9 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "postgres-inclusive-function-time-additivity": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                                    "benchmarks/rsi_supabase_exact_count.py",
+                                                    "benchmarks/rsi_supabase_default_select.py"),
     "postgres-transaction-helper-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                              "benchmarks/rsi_policy_invocations.py",
                                              "benchmarks/fixtures/policy_invocations.py",
@@ -217,6 +220,8 @@ SUITES = {
     "incomplete-candidate-evidence": ("rsi/evidence-completeness-protocol-v1.json",
                                       "benchmarks/rsi_evidence_completeness.py"),
     "paired-net-value-scenarios": ("rsi/paired-net-value-protocol-v1.json", "benchmarks/rsi_paired_net_value.py"),
+    "postgres-inclusive-function-time-additivity": ("rsi/postgres-inclusive-time-protocol-v1.json",
+                                                    "benchmarks/rsi_postgres_inclusive_time.py"),
     "postgres-transaction-helper-evidence": ("rsi/postgres-function-evidence-protocol-v1.json",
                                              "benchmarks/rsi_postgres_function_evidence.py"),
     "rls-statement-invariant-helper-work": ("rsi/policy-invocations-protocol-v1.json",
@@ -1217,6 +1222,28 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                          and (key in contract["invalid"] or (row["equals"] is True
                               and [row["values"], row["diag"]] == contract["expected"][key]))
                          for key, row in rows.items())
+        elif suite == "postgres-inclusive-function-time-additivity":
+            for name, row in rows.items():
+                old = reference[name]
+                if not (row["oracle"] is old["oracle"] is True and row["result"] == old["result"]
+                        and {key: value["calls"] for key, value in row["functions"].items()} == contract["calls"][name]
+                        and {key: value["calls"] for key, value in old["functions"].items()} == contract["calls"][name]):
+                    raise ValueError("function profiling workload changed")
+                functions = row["functions"].values()
+                if functions:
+                    total = sum(number(value["inclusive_ms"]) for value in functions)
+                    own = sum(number(value["self_ms"]) for value in functions)
+                    if (not all(number(value["inclusive_ms"]) >= number(value["self_ms"]) for value in functions)
+                            or total != number(row["inclusive_sum_ms"]) or own != number(row["self_sum_ms"])):
+                        raise ValueError("invalid function timing counters")
+                elif row["inclusive_sum_ms"] is not None or row["self_sum_ms"] is not None:
+                    raise ValueError("untracked timing must remain unknown")
+            top = rows["top-level"]
+            if abs(number(top["inclusive_sum_ms"]) - number(top["self_sum_ms"])) > number(".01"):
+                raise ValueError("independent top-level function timings differ")
+            passed = all(100 * number(rows[name]["inclusive_sum_ms"])
+                         <= number(contract["maximum_ratio_percent"]) * number(rows[name]["self_sum_ms"])
+                         for name in contract["complete"])
         elif suite == "postgres-transaction-helper-evidence":
             passed = (number(rows["live-reverse"]["obtained"]) >= number(contract["minimum_direct"])
                       and rows["live-improved"]["obtained"] == rows["changed-output"]["obtained"] == "1")
