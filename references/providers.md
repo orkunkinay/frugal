@@ -84,6 +84,8 @@ Add `--measurement` to export an executed plan as a partial measured snapshot fo
 
 When an executed capture includes root write-ahead log (WAL) counters, the summary includes `execution_wal`. Measured exports include `postgres/wal_bytes` in `bytes`, and `postgres/wal_records` and `postgres/wal_full_page_images` in `count`. These count log data generated during the measured execution node. Keep checkpoints and data comparable. Provider charges, commit and flush behavior, and log data outside the root need separate evidence. Capture writes only in a disposable or explicitly approved environment. [PostgreSQL EXPLAIN options](https://www.postgresql.org/docs/current/sql-explain.html)
 
+For slow Supabase row-access policies, inspect the provider advisor and compare matched allowed and denied reads. PostgreSQL can evaluate a stable, row-independent caller helper once per statement. Wrapping a helper that depends on the row leaves it correlated. Check the plan, tracked function calls, missing identity and caller changes in prepared statements before changing a policy. [Supabase advisor](https://supabase.com/docs/guides/observability/advisors?lint=0003_auth_rls_initplan) · [Local policy evidence](../rsi/evidence/rls-statement-invariant-helper-work.json)
+
 ## Add or update a provider
 
 1. Add config or SDK signals in `engine/providers.py` and a positive and negative fixture. Keep the detector evidentiary.
