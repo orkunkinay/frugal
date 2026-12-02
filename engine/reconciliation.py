@@ -1,8 +1,9 @@
 """Audit meter evidence by exact scope, UTC window, unit and evidence type."""
 
+from collections import defaultdict
 from decimal import localcontext
 
-from .data import ZERO, identifier, utc_window, versioned
+from .data import ZERO, identifier, number, utc_window, versioned
 from .measurement import measurement, metrics
 
 KINDS = {"billing", "observability"}
@@ -103,6 +104,53 @@ def overlapping_window(ordered, target):
     return ("matched", low, bounds) if low == high else ("bounded", None, bounds)
 
 
+def exact_offsets(graph, origin):
+    offsets = {origin: ZERO}
+    pending = [origin]
+    while pending:
+        point = pending.pop()
+        for neighbor, amount in graph[point]:
+            if neighbor not in offsets:
+                offsets[neighbor] = offsets[point] + amount
+                pending.append(neighbor)
+    return offsets
+
+
+def identifying_windows(raw, source_window, fragments, target, status):
+    """Identify single readings that connect known cumulative offsets."""
+    if not isinstance(raw, dict) or not 1 <= len(raw) <= 16:
+        raise ValueError("choose 1–16 measurement candidate windows")
+    candidates = []
+    for name, item in raw.items():
+        name = identifier(name)
+        window = utc_window(item["window"])
+        if not source_window["start"] <= window["start"] < window["end"] <= source_window["end"]:
+            raise ValueError("measurement candidate falls outside the eligible window")
+        try:
+            effort = number(item["effort"])
+        except ValueError:
+            raise ValueError("measurement candidates require a nonnegative finite effort") from None
+        candidates.append(dict(id=name, window=window, effort=effort))
+    if status != "bounded" and not (status == "unavailable" and not fragments):
+        return []
+    graph = defaultdict(list)
+    found = []
+    with localcontext() as context:
+        context.prec = 96
+        for start, end, amount in fragments:
+            graph[start].append((end, amount))
+            graph[end].append((start, -amount))
+        from_start = exact_offsets(graph, target["start"])
+        from_end = exact_offsets(graph, target["end"])
+        for candidate in candidates:
+            start, end = (candidate["window"][key] for key in ("start", "end"))
+            if start in from_start and end in from_end:
+                found.append(dict(candidate, coefficient=1, offset=from_start[start] - from_end[end]))
+            elif start in from_end and end in from_start:
+                found.append(dict(candidate, coefficient=-1, offset=from_start[end] - from_end[start]))
+    return sorted(found, key=lambda item: (item["effort"], item["id"]))
+
+
 def reconcile(document):
     """Match exact evidence or infer additive totals within the same scope."""
     versioned(document)
@@ -167,6 +215,9 @@ def reconcile(document):
             meters[key]["aggregation"] = aggregation
         if aggregation == "intervals":
             meters[key]["bounds"] = bounds
+            if "candidate_windows" in requirement:
+                meters[key]["identifying_windows"] = identifying_windows(
+                    requirement["candidate_windows"], eligible_window, found.values(), target, status)
         if context_window is not None:
             meters[key]["context_window"] = context_window
     complete = all(item["status"] == "matched" for item in meters.values())
