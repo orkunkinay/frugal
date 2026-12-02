@@ -474,6 +474,18 @@
         "architecture"
       ]
     },
+    "recover-exact-id-without-index": {
+      "conditions": "Use an exact known identifier and available first-parent checkout history. A miss can mean the revision or byte cap was reached. Active records take precedence, and this command does not rerun archival evidence.",
+      "evidence": "rsi/evidence/bounded-historical-rsi-lookup.json",
+      "lesson": "Archived decisions and lessons are discoverable after their receipt is forgotten. Batched lookup used three Git processes where manual search used five or six. Active queries used none. Restore history separately when the local checkout has insufficient evidence.",
+      "status": "validated",
+      "tags": [
+        "rsi",
+        "git",
+        "overhead",
+        "evidence"
+      ]
+    },
     "refine-contested-budget-decisions": {
       "conditions": "Escalate computation only when a feasible lower result and safe upper result straddle the budget. Keep a separate cap on pair expansions and scored partial states. Correlated workload routes still require reviewed joint evidence.",
       "evidence": "rsi/evidence/decision-led-joint-credit-refinement.json",
