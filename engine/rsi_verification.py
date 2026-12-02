@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "bounded-telemetry-snapshot-buffer": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                          "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "outcome-aware-optional-telemetry": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                          "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "wrangler-observability-declaration-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -238,6 +240,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "bounded-telemetry-snapshot-buffer": ("rsi/telemetry-snapshot-protocol-v1.json",
+                                          "benchmarks/rsi_telemetry_snapshot.py"),
     "outcome-aware-optional-telemetry": ("rsi/outcome-telemetry-protocol-v1.json",
                                          "benchmarks/rsi_outcome_telemetry.py"),
     "wrangler-observability-declaration-evidence": ("rsi/wrangler-observability-protocol-v1.json",
@@ -926,6 +930,19 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "bounded-telemetry-snapshot-buffer":
+            passed = True
+            for name, expected in contract["expected"].items():
+                row, old = rows[name], reference[name]
+                result = row["result"]
+                passed &= (old["result"] is None and result["match"] is True and result["peak"] <= row["limit"]
+                           and [result["retained"], row["late"]] == expected
+                           and all(row[key] == old[key] for key in ("stages", "required", "late", "limit")))
+            seeded, old = rows["seeded"], reference["seeded"]
+            passed &= (rows["isolation"] == contract["isolation"] and reference["isolation"] is None
+                       and seeded["cases"] == seeded["matches"] == contract["trials"]
+                       and seeded["incorrect_late"] == old["incorrect_late"] >= contract["minimum_wrong_late"]
+                       and contract["minimum_savings"] <= seeded["avoided"] <= seeded["cases"])
         elif suite == "outcome-aware-optional-telemetry":
             passed = True
             for name, calls in contract["encoded_calls"].items():
