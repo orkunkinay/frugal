@@ -259,14 +259,17 @@ def scan_topics(report):
     return topics, schedules
 
 
-def retrieve_from_scan(knowledge, report, tags, limit, *, statuses=()):
+def retrieve_from_scan(knowledge, report, tags, limit, *, statuses=(), per_trace=False):
     versioned(report)
     scope = report.get("scope")
+    if per_trace and scope != "static-imports-batch":
+        raise ValueError("per-trace retrieval requires a saved batch trace")
     if scope == "static-imports-batch":
         traces = report.get("traces")
         if not isinstance(traces, dict) or not 1 <= len(traces) <= 16:
             raise ValueError("guided retrieval requires 1–16 saved traces")
         topics, schedules = set(), set()
+        trace_topics = {}
         for entrypoint, unit in traces.items():
             if (not isinstance(entrypoint, str) or not isinstance(unit, dict)
                     or unit.get("entrypoint") != entrypoint or unit.get("scope") != "static-imports"):
@@ -274,6 +277,10 @@ def retrieve_from_scan(knowledge, report, tags, limit, *, statuses=()):
             unit_topics, unit_schedules = scan_topics(unit)
             topics.update(unit_topics)
             schedules.update(unit_schedules)
+            if per_trace:
+                trace_topics[entrypoint] = (unit_topics, unit_schedules)
+        if per_trace:
+            return retrieve_trace_bundle(knowledge, trace_topics, tags, limit, statuses, topics)
     else:
         topics, schedules = scan_topics(report)
     topics.update(tags)
@@ -282,6 +289,32 @@ def retrieve_from_scan(knowledge, report, tags, limit, *, statuses=()):
         preferred.update(schedules)
     return dict(tags=sorted(topics),
                 lessons=retrieve(knowledge, topics, limit, statuses=statuses, preferred=preferred))
+
+
+def retrieve_trace_bundle(knowledge, trace_topics, tags, limit, statuses, topics):
+    if not 1 <= limit <= 10:
+        raise ValueError("limit must be 1–10")
+    explicit = set(tags)
+    ranked = {}
+    lessons = {}
+    support = {}
+    choices = {}
+    for route, (unit_topics, schedules) in trace_topics.items():
+        preferred = explicit.union(schedules) if not explicit or "scheduling" in explicit else explicit
+        signature = (frozenset(unit_topics | explicit), frozenset(preferred))
+        if signature not in ranked:
+            answers = retrieve(knowledge, signature[0], 1, statuses=statuses, preferred=signature[1])
+            ranked[signature] = answers[0] if answers else None
+        winner = ranked[signature]
+        choices[route] = winner["id"] if winner is not None else None
+        if winner is not None:
+            key = winner["id"]
+            lessons[key] = winner
+            support[key] = support.get(key, 0) + 1
+    selected = sorted(support, key=lambda key: (-support[key], key))[:limit]
+    included = set(selected)
+    return dict(tags=sorted(topics | explicit), lessons=[lessons[key] for key in selected],
+                trace_lessons={route: key if key in included else None for route, key in choices.items()})
 
 
 def net_value(document):
@@ -553,6 +586,7 @@ def main():
     memory = commands.add_parser("retrieve")
     memory.add_argument("tags", nargs="*")
     memory.add_argument("--from-scan", type=Path, help="choose topics from a saved scan or trace")
+    memory.add_argument("--per-trace", action="store_true", help="bundle first-choice lessons from a batch trace")
     memory.add_argument("--limit", type=int, default=3)
     memory.add_argument("--status", action="append", choices=LESSON_STATUSES, default=[],
                         help="include lessons of this status; repeat to combine statuses")
@@ -578,11 +612,14 @@ def main():
         elif args.command == "summary":
             result = summary(load_state(args.state))
         elif args.command == "retrieve":
+            if args.per_trace and args.from_scan is None:
+                raise ValueError("per-trace retrieval requires a saved batch trace")
             if not args.tags and args.from_scan is None:
                 raise ValueError("supply lesson tags or a scan report")
             knowledge = load(ROOT / "rsi/knowledge.json")
             if args.from_scan is not None:
-                result = retrieve_from_scan(knowledge, load(args.from_scan), args.tags, args.limit, statuses=args.status)
+                result = retrieve_from_scan(knowledge, load(args.from_scan), args.tags, args.limit,
+                                            statuses=args.status, per_trace=args.per_trace)
             else:
                 result = retrieve(knowledge, args.tags, args.limit, statuses=args.status)
         elif args.command == "record":
