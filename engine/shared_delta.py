@@ -13,11 +13,9 @@ def local_quantities(key, before, after, local_meters):
                  for side, meters in zip((before, after), local_meters, strict=True))
 
 
-def changed_meter_delta(rate, original, candidate, limits):
+def changed_meter_delta(rate, original, candidate):
     start, stop = sorted(map(Fraction, (original, candidate)))
-    low, high = (limits["low"], limits["high"]) if limits is not None else (0, None)
-    maximum = None if high is None else start + Fraction(high)
-    gross, _, _ = price_bounds(rate, start + Fraction(low), maximum, stop - start, 0, 0)
+    gross, _, _ = price_bounds(rate, start, None, stop - start, 0, 0)
     if gross is None or original < candidate:
         return gross
     return -gross[1], -gross[0]
@@ -35,12 +33,11 @@ def exact_charge(rate, quantity):
     return charge(quantity)
 
 
-def account_delta(account, before, after, profile, shared, local_meters):
+def account_delta(account, before, after, profile, background, local_meters):
     left = before["pricing"]["accounts"][account]["meters"]
     right = after["pricing"]["accounts"][account]["meters"]
     known_delta = before_eligible = after_eligible = low = high = Fraction(0)
     credit = Fraction(number(profile.get("credit", 0)))
-    background, limits = shared.get("usage", {}), shared.get("usage_bounds", {})
     shared_eligible = False
     for meter in left.keys() | right.keys():
         a, b = left.get(meter), right.get(meter)
@@ -59,7 +56,7 @@ def account_delta(account, before, after, profile, shared, local_meters):
             if (rate is None or eligible or background[key]["value"] is not None
                     or len(rate.get("tiers", ())) > 256):
                 return None
-            bounds = changed_meter_delta(rate, original, candidate, limits.get(key))
+            bounds = changed_meter_delta(rate, original, candidate)
             if bounds is None:
                 return None
             low += bounds[0]
@@ -85,13 +82,13 @@ def account_delta(account, before, after, profile, shared, local_meters):
     return low + min(known_delta, delta_without_shared_credit), high + max(known_delta, delta_without_shared_credit)
 
 
-def conditional_bill_delta(before, after, profiles, shared, local_meters):
+def conditional_bill_delta(before, after, profiles, background, local_meters):
     for side in (before, after):
         if side["coverage"] != "complete" or side["pricing"]["stale"]:
             return None
     low = high = Fraction(0)
     for account, bill in before["pricing"]["accounts"].items():
-        bounds = account_delta(account, before, after, profiles[bill["profile"]], shared, local_meters)
+        bounds = account_delta(account, before, after, profiles[bill["profile"]], background, local_meters)
         if bounds is None:
             return None
         low += bounds[0]

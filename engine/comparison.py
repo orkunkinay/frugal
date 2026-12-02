@@ -31,7 +31,7 @@ def metered(side):
 
 
 def shared_context(baseline, candidate, document):
-    from .measurement import metrics, usage_bounds
+    from .measurement import metrics
 
     versioned(document)
     if document["scope"] != baseline["scope"] or document["evidence"] not in EVIDENCE or not document["source"]:
@@ -44,10 +44,7 @@ def shared_context(baseline, candidate, document):
         profile = baseline["accounts"].get(account)
         if not sep or profile is None or candidate["accounts"].get(account) != profile:
             raise ValueError("shared usage must reference the same billing account and profile in both variants")
-    context = dict(scope=document["scope"], evidence=document["evidence"], source=document["source"], usage=usage)
-    if "usage_bounds" in document:
-        context["usage_bounds"] = usage_bounds(document["usage_bounds"], usage)
-    return context
+    return dict(scope=document["scope"], evidence=document["evidence"], source=document["source"], usage=usage)
 
 
 def compare_workloads(baseline, candidate, profiles, demand, as_of=None, *, shared_usage=None,
@@ -107,7 +104,7 @@ def compare_workloads(baseline, candidate, profiles, demand, as_of=None, *, shar
                 if delta is None and local_meters is not None:
                     from .shared_delta import conditional_bill_delta
 
-                    bound = conditional_bill_delta(original, changed, profiles, shared or {}, local_meters)
+                    bound = conditional_bill_delta(original, changed, profiles, background or {}, local_meters)
                 comparisons[name]["conditional_delta"] = bound
     result = dict(version=1, kind="projected", scope=baseline["scope"], workload=baseline["workload"],
                   currency=baseline["currency"], as_of=as_of.isoformat(), scenarios=comparisons)
