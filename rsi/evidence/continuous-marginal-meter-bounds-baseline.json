@@ -1,0 +1,144 @@
+{
+  "candidate_base": "f1e3f9fe2968d9ae8b337a30ecf55fb8e243dc62",
+  "candidate_dirty": false,
+  "elapsed_ms": 23,
+  "passed": null,
+  "protocol_anchor": "f1e3f9fe2968d9ae8b337a30ecf55fb8e243dc62",
+  "protocol_digest": "76887dc5c5c432bf4dc2abef39b980cfd53b009cb09bdb2d9e8502e4871d1b5b",
+  "rows": {
+    "above-allowance": {
+      "candidate": null,
+      "endpoint": [
+        "0",
+        null
+      ]
+    },
+    "allowance": {
+      "candidate": null,
+      "endpoint": [
+        "0",
+        "4"
+      ]
+    },
+    "allowance-only": {
+      "candidate": null,
+      "endpoint": [
+        "0",
+        "0"
+      ]
+    },
+    "credit": {
+      "candidate": null,
+      "endpoint": [
+        "3",
+        "3"
+      ]
+    },
+    "exact": {
+      "candidate": null,
+      "endpoint": [
+        "11",
+        "11"
+      ]
+    },
+    "middle-spike": {
+      "candidate": null,
+      "endpoint": [
+        "3",
+        "3"
+      ]
+    },
+    "none": {
+      "candidate": null,
+      "endpoint": [
+        null,
+        null
+      ]
+    },
+    "rational": {
+      "candidate": null,
+      "endpoint": [
+        "0.1428571428571428571428571429",
+        "0.1428571428571428571428571429"
+      ]
+    },
+    "reversed": {
+      "candidate": null,
+      "endpoint": [
+        "3",
+        "3"
+      ]
+    },
+    "round-inside": {
+      "candidate": null,
+      "endpoint": [
+        "0",
+        "0"
+      ]
+    },
+    "round-start": {
+      "candidate": null,
+      "endpoint": [
+        "2",
+        "2"
+      ]
+    },
+    "round-unknown": {
+      "candidate": null,
+      "endpoint": [
+        "2",
+        "0"
+      ]
+    },
+    "seeded": {
+      "cases": 90,
+      "endpoint_misses": 37,
+      "extremes": "9d5bd2e72ad4d19a7dca43baa11c9f781312dbaf29cbfb8a40eff007433c7761",
+      "matched": null
+    },
+    "stale": {
+      "candidate": null,
+      "endpoint": [
+        "3",
+        "3"
+      ]
+    },
+    "trough": {
+      "candidate": null,
+      "endpoint": [
+        "15",
+        "15"
+      ]
+    },
+    "unbounded": {
+      "candidate": null,
+      "endpoint": [
+        "3",
+        null
+      ]
+    },
+    "unpriced": {
+      "candidate": null,
+      "endpoint": [
+        "3",
+        null
+      ]
+    },
+    "wrong-unit": {
+      "candidate": null,
+      "endpoint": [
+        "3",
+        "3"
+      ]
+    },
+    "zero": {
+      "candidate": null,
+      "endpoint": [
+        null,
+        null
+      ]
+    }
+  },
+  "suite": "continuous-marginal-meter-bounds",
+  "version": 1
+}
