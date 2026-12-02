@@ -6,6 +6,7 @@
   "objectives": {"cost": "min", "latency_ms": "min"},
   "limits": {"latency_ms": {"max": 100}},
   "regret_metric": "cost",
+  "regret_sensitivity": true,
   "alternatives": {
     "direct": {
       "quiet": {"requests": 100, "cost": 5, "latency_ms": 40},

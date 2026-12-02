@@ -90,6 +90,8 @@ Use `"mode": "paired-scenarios"` when you have numbers for the same traffic or l
 
 An optional `"regret_metric": "cost"` shows how far each viable option is from the best cost in each case. `winners` identifies the nondominated options with the smallest worst gap. Use one objective and the same unit across all scenarios. Frugal first applies every hard constraint, then lists the alternatives that set each reference. Adding a scenario or a viable option can change the choice even when the added option does poorly overall. Run `python3 scripts/frugal.py frontier examples/paired-frontier.json` to see the report. [Planning under uncertainty](https://arxiv.org/abs/2203.01420) · [Local evidence](../rsi/evidence/scenario-regret-frontier.json)
 
+Set `"regret_sensitivity": true` to see how much the choice depends on one scenario or reference alternative. `scenarios_without` omits one scenario from the regret score and keeps the original quality screen and Pareto shortlist. `reference_options_without` removes one option that alone set a scenario reference and recomputes the frontier among the remaining viable options. Both are diagnostic comparisons. Keep credible scenarios and alternatives in the primary decision. [Sensitivity evidence](../rsi/evidence/scenario-regret-dependence.json)
+
 ## Compare projected workloads at matched demand
 
 ```sh
