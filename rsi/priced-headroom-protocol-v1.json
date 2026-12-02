@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "suites": {
+    "priced-reporting-gap-headroom": {
+      "scenarios": ["rising", "cycle-end", "cutoff", "quiet", "credit", "no-budget", "stale", "partial", "missing",
+                    "no-pricing", "tier-unavailable", "zero-price", "legacy", "missing-date", "bad-flag"],
+      "targets": {
+        "rising": [["5", "5", "7", "15"], ["5", "5", "3", "0"], ["0", "0", "0", "5"], [null, null, null, null]],
+        "cycle-end": [["5", "47", "79", "111"], ["5", "0", "0", "0"], ["0", "37", "69", "101"], [null, null, null, null]],
+        "cutoff": [["5", "5", "5", "5"], ["5", "5", "5", "5"], ["0", "0", "0", "0"], [null, null, null, null]],
+        "quiet": [["5", "5", "5", "5"], ["5", "5", "5", "5"], ["0", "0", "0", "0"], [null, null, null, null]],
+        "credit": [["5", "5", "6", "14"], ["5", "5", "4", "0"], ["0", "0", "0", "4"], [null, null, null, null]],
+        "no-budget": [["5", "5", "7", "15"], [null, null, null, null], [null, null, null, null], [null, null, null, null]],
+        "stale": [[null, null, null, null], [null, null, null, null], [null, null, null, null], ["stale-pricing", "stale-pricing", "stale-pricing", "stale-pricing"]],
+        "partial": [[null, null, null, null], [null, null, null, null], [null, null, null, null], ["incomplete-coverage", "incomplete-coverage", "incomplete-coverage", "incomplete-coverage"]],
+        "missing": [[null, null, null, null], [null, null, null, null], [null, null, null, null], ["unknown-charges", "unknown-charges", "unknown-charges", "unknown-charges"]],
+        "no-pricing": [[null, null, null, null], [null, null, null, null], [null, null, null, null], ["pricing-unavailable", "pricing-unavailable", "pricing-unavailable", "pricing-unavailable"]],
+        "tier-unavailable": [["5", "5", "7", null], ["5", "5", "3", null], ["0", "0", "0", null], [null, null, null, "unknown-charges"]],
+        "zero-price": [["0", "0", "0", "0"], ["10", "10", "10", "10"], ["0", "0", "0", "0"], [null, null, null, null]]
+      },
+      "extra_quotes": {"rising": 4, "cycle-end": 1, "cutoff": 1, "quiet": 0, "credit": 4, "no-budget": 4,
+                       "stale": 0, "partial": 0, "missing": 0, "no-pricing": 0, "tier-unavailable": 4, "zero-price": 0, "legacy": 0},
+      "errors": {"missing-date": "cost headroom requires a headroom date", "bad-flag": "cost headroom option must be a boolean"},
+      "quality": "Price reported and estimated current usage with the same cycle tariff while preserving existing forecasts. Verify fixed fees, included usage, tiers and credits. Treat stale, incomplete and missing pricing as unknown. Check exact quote reuse and disable unnecessary calls. Projected costs cannot stand in for an invoice or a runtime reservation."
+    }
+  }
+}
