@@ -4,7 +4,7 @@ import hashlib
 import json
 from subprocess import SubprocessError
 
-from .data import commit_hash, load, number, versioned
+from .data import commit_hash, identifier, load, number, versioned
 
 
 BASELINE_FREE_SUITES = {"forecast", "regime-confirmation"}
@@ -13,6 +13,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "incomplete-candidate-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "paired-net-value-scenarios": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "cache-retention-cost-inversion": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "timed-cache-residency-accounting": ("benchmarks/frozen.py", "engine/git_evidence.py"),
@@ -37,6 +38,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "incomplete-candidate-evidence": ("rsi/evidence-completeness-protocol-v1.json",
+                                      "benchmarks/rsi_evidence_completeness.py"),
     "paired-net-value-scenarios": ("rsi/paired-net-value-protocol-v1.json", "benchmarks/rsi_paired_net_value.py"),
     "cache-retention-cost-inversion": ("rsi/cache-retention-cost-protocol-v1.json",
                                      "benchmarks/rsi_cache_retention_cost.py"),
@@ -218,6 +221,38 @@ def verify_paired_baseline(report, suite, anchor, digest, baseline, scenarios, g
         raise ValueError("baseline measurement revision is outside its recorded history") from None
 
 
+def evidence_availability(requirements, candidate, control):
+    if not control or not isinstance(requirements, dict) or not requirements or requirements.keys() - candidate.keys():
+        raise ValueError("required evidence must name scenarios in a paired trial")
+    missing = failed = False
+    for name, fields in requirements.items():
+        if not isinstance(fields, dict) or set(fields) != {"measurements", "quality_checks"}:
+            raise ValueError("required evidence must declare measurements and quality checks")
+        measures, checks = fields["measurements"], fields["quality_checks"]
+        if not isinstance(measures, list) or not isinstance(checks, list) or not 1 <= len(measures) + len(checks) <= 16:
+            raise ValueError("declare 1–16 required evidence fields per scenario")
+        names = {identifier(field) for field in (*measures, *checks)}
+        if len(names) != len(measures) + len(checks):
+            raise ValueError("required evidence fields must be distinct")
+        for row, is_control in ((control[name], True), (candidate[name], False)):
+            if not isinstance(row, dict) or names - row.keys():
+                raise ValueError("supply each declared observation, using null when unavailable")
+            for field in measures:
+                if row[field] is None:
+                    missing = True
+                else:
+                    number(row[field], signed=True)
+            for field in checks:
+                value = row[field]
+                if value is None:
+                    missing = True
+                elif type(value) is not bool or (is_control and not value):
+                    raise ValueError("a quality check must be boolean and the baseline must pass")
+                elif not value:
+                    failed = True
+    return False if failed else None if missing else True
+
+
 def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
     versioned(evidence)
     entry = entry or {}
@@ -263,6 +298,12 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
         verify_paired_baseline(baseline_report, suite, anchor, evidence["protocol_digest"], baseline,
                                set(contract["scenarios"]), git, history)
     reference = baseline_report["rows"] if baseline_report is not None else None
+    if "required_evidence" in contract:
+        available = evidence_availability(contract["required_evidence"], rows, reference)
+        if available is not True:
+            if evidence["passed"] or evidence["candidate_dirty"] is not False:
+                raise ValueError("record a clean report without claiming a pass on incomplete or failed evidence")
+            return available
     if suite == "diff-scan":
         passed = all(row["quality_passed"] is True
                      and row["baseline_findings"] == reference[key]["baseline_findings"]
@@ -519,6 +560,14 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
             passed = all(row["legacy"] == reference[key]["legacy"] and (
                 row["error"] == contract["errors"][key] if key in contract["errors"] else
                 row["correct"] is True and row["target"] == contract["targets"][key]) for key, row in rows.items())
+        elif suite == "incomplete-candidate-evidence":
+            passed = (all(row["status"] == contract["statuses"][key] and (
+                row["unchanged"] is True if row["status"] == "invalid" else
+                row["shallow"] is True and row["deep"] is True and row["checked"] == 1)
+                for key, row in rows.items()) and rows["audit-relabel"]["mismatch"] == "frozen-check-failed"
+                and rows["archive-inconclusive"]["archived"] is True
+                and all(reference[key]["status"] == rows[key]["status"] for key in ("positive", "rejected"))
+                and reference["unavailable-candidate"]["status"] == "rejected")
         elif suite == "shared-static-route-traces":
             passed = all([row["source_reads"], row["edge_walks"]] == contract["effort"][key]
                          and (row["error"] == contract["invalid"][key] if key in contract["invalid"] else

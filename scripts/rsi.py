@@ -18,7 +18,8 @@ sys.path.insert(0, str(ROOT))
 from engine.data import MAX_INPUT, ONE, ZERO, as_json, commit_hash, currency_code, decode_json, identifier, is_hex_digest, load, number, versioned
 
 LESSON_STATUSES = ("conditional", "hypothesis", "rejected", "validated")
-HYPOTHESIS_STATUSES = ("accepted", "rejected", "inconclusive", "queued")
+DECISION_STATUSES = {True: "accepted", False: "rejected", None: "inconclusive"}
+HYPOTHESIS_STATUSES = (*DECISION_STATUSES.values(), "queued")
 
 
 def load_state(path):
@@ -364,7 +365,7 @@ def report_bytes(path):
 def audit(state, *, verify=False):
     issues = {}
     decisions = {key: entry for key, entry in state["hypotheses"].items()
-                 if entry["status"] in {"accepted", "rejected"}}
+                 if entry["status"] in DECISION_STATUSES.values()}
     history = None
     if verify and len(decisions) >= 8:
         from engine.rsi_verification import commit_history
@@ -395,12 +396,11 @@ def audit_decision(entry, verification_state, history=None):
         evidence = versioned(decode_json(content))
     except (TypeError, ValueError, UnicodeError, RecursionError):
         return "invalid-artifact"
-    expected_pass = entry["status"] == "accepted"
     if not matches_recorded_decision(entry, evidence):
         return "decision-mismatch"
     if verification_state is not None:
         try:
-            if verdict(verification_state, evidence, entry, history=history) is not expected_pass:
+            if DECISION_STATUSES[verdict(verification_state, evidence, entry, history=history)] != entry["status"]:
                 return "frozen-check-failed"
         except (OSError, KeyError, TypeError, ValueError, AttributeError, subprocess.SubprocessError):
             return "frozen-check-failed"
@@ -460,7 +460,7 @@ def record_locked(path, key, artifact):
     evidence = decode_json(content)
     if entry["suite"] != evidence["suite"]:
         raise ValueError("report does not match the hypothesis suite")
-    entry["status"] = "accepted" if verdict(state, evidence, entry) else "rejected"
+    entry["status"] = DECISION_STATUSES[verdict(state, evidence, entry)]
     entry["evidence"] = artifact.relative_to(ROOT).as_posix()
     entry["evidence_sha256"] = hashlib.sha256(content).hexdigest()
     entry["experiment_elapsed_ms"] = number(evidence["elapsed_ms"])
@@ -499,7 +499,7 @@ def archive(path, kind, keys):
 def verify_archive_artifacts(commit, entries):
     revisions = []
     for entry in entries:
-        if entry["status"] not in {"accepted", "rejected"}:
+        if entry["status"] not in DECISION_STATUSES.values():
             raise ValueError("archive only completed decisions")
         artifact = Path(entry["evidence"])
         if artifact.parent != Path("rsi/evidence") or artifact.suffix != ".json":
