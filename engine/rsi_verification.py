@@ -13,6 +13,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "audit-shared-pinned-blobs": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "worker-local-http-validator": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                      "benchmarks/rsi_http_validator_replay.py"),
     "offline-http-validator-replay": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -201,6 +202,7 @@ SUITES = {
     "incomplete-candidate-evidence": ("rsi/evidence-completeness-protocol-v1.json",
                                       "benchmarks/rsi_evidence_completeness.py"),
     "paired-net-value-scenarios": ("rsi/paired-net-value-protocol-v1.json", "benchmarks/rsi_paired_net_value.py"),
+    "audit-shared-pinned-blobs": ("rsi/audit-blob-batch-protocol-v1.json", "benchmarks/rsi_audit_blob_batch.py"),
     "worker-local-http-validator": ("rsi/scoped-http-validator-protocol-v1.json",
                                      "benchmarks/rsi_scoped_http_validator.py"),
     "offline-http-validator-replay": ("rsi/http-validator-replay-protocol-v1.json",
@@ -425,6 +427,28 @@ def evidence_availability(requirements, candidate, control):
     return False if failed else None if missing else True
 
 
+def pinned_trial_revisions(suite, anchor, baseline, paths):
+    revisions = [f"{anchor}:{path}" for path in paths]
+    if suite not in BASELINE_FREE_SUITES:
+        revisions.append(f"{commit_hash(baseline)}:rsi/evidence/{suite}-baseline.json")
+    return revisions
+
+
+def audit_revision_paths(state, decisions):
+    revisions = {}
+    for entry in decisions.values():
+        try:
+            suite = entry["suite"]
+            anchor = commit_hash(entry.get("protocol_anchor", state["protocol_anchor"]))
+            baseline = HISTORICAL_BASELINES.get(suite) or entry.get("baseline_commit")
+            paths = (*SUITES[suite], *FROZEN_INPUTS.get(suite, ()))
+            revisions.update(dict.fromkeys(pinned_trial_revisions(suite, anchor, baseline, paths)))
+        except (TypeError, ValueError, KeyError):
+            # The individual verdict still validates malformed state and reports the failure.
+            continue
+    return list(revisions)
+
+
 def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
     versioned(evidence)
     entry = entry or {}
@@ -442,10 +466,7 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
     verify_revision(historical_baseline or anchor, None if historical_baseline else baseline,
                     evidence.get("candidate_base"), git, history)
     pinned_paths = (protocol_path, runner)
-    revisions = [f"{anchor}:{path}" for path in (*pinned_paths, *inputs)]
-    if suite not in BASELINE_FREE_SUITES:
-        baseline = commit_hash(baseline)
-        revisions.append(f"{baseline}:rsi/evidence/{suite}-baseline.json")
+    revisions = pinned_trial_revisions(suite, anchor, baseline, (*pinned_paths, *inputs))
     protocol_bytes, runner_bytes, *remaining = frozen_blobs(revisions)
     input_blobs, baseline_blobs = remaining[:len(inputs)], remaining[len(inputs):]
     if any(pinned != (root / path).read_bytes() for path, pinned in zip(inputs, input_blobs)):
@@ -1152,6 +1173,26 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                          and (key in contract["invalid"] or (row["equals"] is True
                               and [row["values"], row["diag"]] == contract["expected"][key]))
                          for key, row in rows.items())
+        elif suite == "audit-shared-pinned-blobs":
+            passed = True
+            for name, row in rows.items():
+                current, old = row["commands"], reference[name]["commands"]
+                expected = ({"offline-http-validator-replay": contract["issues"][name]}
+                            if name in contract["issues"] else {})
+                passed &= (row["report"] == reference[name]["report"] and row["report"]["issues"] == expected
+                           and current["other"] == old["other"] and current["fault_requested"] == 0
+                           and number(row["elapsed_us"]) > 0 and old["info"] == old["packed_calls"] == 0)
+                if name in {"small", "quick"}:
+                    passed &= current == old
+                elif name in contract["fallback"]:
+                    passed &= current["batch"] == old["batch"] + int(name == "contents-unavailable") and current["info"] == 1
+                elif name == "limited-budget":
+                    passed &= (current["info"] == 1 and 1 < current["batch"] <= old["batch"] + 1
+                               and current["packed_calls"] == 1 and 0 < current["packed_output_bytes"]
+                               <= contract["small_budget"] + 128 * current["packed_objects"])
+                else:
+                    passed &= (current["info"] == current["batch"] == current["packed_calls"] == 1
+                               and old["batch"] >= contract["min_legacy_batches"] and current["packed_objects"] > 0)
         elif suite == "worker-local-http-validator":
             seeded = rows["seeded"]
             passed = (reference["seeded"]["seen"] == 0 and reference["stress"] is None

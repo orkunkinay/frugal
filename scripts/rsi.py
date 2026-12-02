@@ -406,10 +406,11 @@ def frozen_blobs(revisions):
     return read(revisions, git)
 
 
-def verdict(state, evidence, entry=None, *, history=None):
+def verdict(state, evidence, entry=None, *, history=None, blob_reader=None):
     from engine.rsi_verification import verdict as verify
 
-    return verify(state, evidence, entry, root=ROOT, git=git, frozen_blobs=frozen_blobs, history=history)
+    return verify(state, evidence, entry, root=ROOT, git=git,
+                  frozen_blobs=blob_reader if blob_reader is not None else frozen_blobs, history=history)
 
 
 def report_path(path):
@@ -436,19 +437,21 @@ def audit(state, *, verify=False):
     issues = {}
     decisions = {key: entry for key, entry in state["hypotheses"].items()
                  if entry["status"] in DECISION_STATUSES.values()}
-    history = None
+    history = blob_reader = None
     if verify and len(decisions) >= 8:
-        from engine.rsi_verification import commit_history
+        from engine.rsi_blob_batch import audit_blob_reader
+        from engine.rsi_verification import audit_revision_paths, commit_history
 
         history = commit_history(git)
+        blob_reader = audit_blob_reader(audit_revision_paths(state, decisions), git, frozen_blobs)
     for key, entry in decisions.items():
-        problem = audit_decision(entry, state if verify else None, history)
+        problem = audit_decision(entry, state if verify else None, history, blob_reader)
         if problem is not None:
             issues[key] = problem
     return dict(version=1, checked=len(decisions), issues=issues, pass_=not issues)
 
 
-def audit_decision(entry, verification_state, history=None):
+def audit_decision(entry, verification_state, history=None, blob_reader=None):
     expected = entry.get("evidence_sha256")
     if not is_hex_digest(expected, 64):
         return "invalid-checksum"
@@ -470,7 +473,8 @@ def audit_decision(entry, verification_state, history=None):
         return "decision-mismatch"
     if verification_state is not None:
         try:
-            if DECISION_STATUSES[verdict(verification_state, evidence, entry, history=history)] != entry["status"]:
+            outcome = verdict(verification_state, evidence, entry, history=history, blob_reader=blob_reader)
+            if DECISION_STATUSES[outcome] != entry["status"]:
                 return "frozen-check-failed"
         except (OSError, KeyError, TypeError, ValueError, AttributeError, subprocess.SubprocessError):
             return "frozen-check-failed"
