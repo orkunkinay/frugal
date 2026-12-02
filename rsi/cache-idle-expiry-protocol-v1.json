@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "suites": {
+    "cache-idle-expiry-replay": {
+      "scenarios": ["ordinary", "explicit-write", "hot", "exact-boundary", "reset-by-invalidation",
+                    "no-hits", "same-time-hits", "byte-weighted", "admission", "seeded",
+                    "missing-ttl", "invalid-basis"],
+      "targets": {
+        "hot": [3, 1, 12],
+        "exact-boundary": [2, 2, 4],
+        "reset-by-invalidation": [3, 2, 6],
+        "no-hits": [3, 3, null],
+        "same-time-hits": [1, 1, 0]
+      },
+      "errors": {
+        "missing-ttl": "cache expiry basis requires a TTL",
+        "invalid-basis": "cache expiry basis must be write or access"
+      },
+      "quality": "Compare identical arrivals and separate age since write from time since last access. An idle hit refreshes only its deadline and keeps original footprint and write time. Apply expiration before invalidation and preserve prior reports, unknown transfer and admission limits. Match an independent list-based replay."
+    }
+  }
+}
