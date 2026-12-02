@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "suites": {
+    "batched-settlement-receipt-lookup": {
+      "scenarios": ["sqlite-fresh", "sqlite-existing", "sqlite-same-batch", "sqlite-conflict",
+                    "sqlite-stored-conflict", "sqlite-outside", "sqlite-unknown", "sqlite-overrun-refund",
+                    "sqlite-concurrent", "sqlite-single", "postgres-fresh", "postgres-existing",
+                    "postgres-same-batch", "postgres-conflict", "postgres-stored-conflict", "postgres-outside",
+                    "postgres-unknown", "postgres-overrun-refund", "postgres-concurrent", "postgres-single"],
+      "cases": {
+        "fresh": {"before": 32, "after": 1, "tokens": 32, "units": 128, "frozen": false, "counts": [32, 32, 0]},
+        "existing": {"before": 32, "after": 1, "tokens": 32, "units": 128, "frozen": false, "counts": [32, 32, 0]},
+        "same-batch": {"before": 10, "after": 1, "tokens": 5, "units": 20, "frozen": false, "counts": [5, 5, 0]},
+        "conflict": {"before": 2, "after": 1, "tokens": 2, "units": 30, "frozen": false, "counts": [3, 0, 0]},
+        "stored-conflict": {"before": 2, "after": 1, "tokens": 2, "units": 24, "frozen": false, "counts": [3, 1, 0]},
+        "outside": {"before": 2, "after": 1, "tokens": 2, "units": 10, "frozen": false, "counts": [1, 0, 1]},
+        "unknown": {"before": 2, "after": 1, "tokens": 2, "units": 20, "frozen": false, "counts": [2, 0, 0]},
+        "overrun-refund": {"before": 2, "after": 1, "tokens": 2, "units": 18, "frozen": true, "counts": [2, 2, 0]},
+        "concurrent": {"before": 32, "after": 4, "tokens": 8, "units": 32, "frozen": false, "counts": [8, 8, 0]},
+        "single": {"before": 2, "after": 2, "tokens": 1, "units": 4, "frozen": false, "counts": [1, 1, 0]}
+      },
+      "errors": {"conflict": "receipt already settled with different actual usage",
+                 "stored-conflict": "receipt already settled with different actual usage",
+                 "outside": "unknown receipt for this cycle", "unknown": "unknown receipt for this cycle"},
+      "quality": "Batch the locked receipt reads only. Preserve the number of writes, current and previous cycle rows, actual settlement values, rollover, repeat behavior, group rollback, and freezing when one receipt overruns even if another refunds. Check SQLite and a disposable PostgreSQL ledger. Report wall time as diagnostic."
+    }
+  }
+}
