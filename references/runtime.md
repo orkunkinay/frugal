@@ -27,6 +27,8 @@ An already-ready background worker can call `admit_batch([(operation, key), ...]
 
 Admission batches read existing keys together under the ledger lock. Later items see reservations made earlier in the same transaction. A deferred item can still be retried in the group because it creates no reservation. Verify round-trip behavior and lock latency against the database your workers use. [Local SQLite and PostgreSQL results](../rsi/evidence/batched-admission-history-lookup.json)
 
+One insert records the new reservations before the cycle total commits. The batch still evaluates fallback choices and per-action in-flight limits in order. A failed transaction discards the entire group so the worker can safely check the same keys after reconnecting. [Reservation write evidence](../rsi/evidence/grouped-admission-reservation-writes.json)
+
 For work that is already complete, use `settle_batch([(receipt, actual), ...])` with 1–32 receipts. Pass actual usage for every configured dimension. A retry with identical inputs is idempotent. An unknown receipt, a receipt from another cycle, or a conflicting actual rolls the whole group back. Settle known overruns promptly with `settle` when waiting for a group would delay a freeze. Keep the original receipts and usage until settlement is confirmed.
 
 Settlement batches read the current cycle's receipts together under the ledger lock. Later repeats in a batch see the new actuals from earlier items. An individual overrun still freezes the ledger when another receipt refunds enough to lower the total. [Local settlement lookup evidence](../rsi/evidence/batched-settlement-receipt-lookup.json)

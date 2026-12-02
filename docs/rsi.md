@@ -362,6 +362,8 @@ For 96 ready jobs, groups of 16 reduced SQLite transactions from 96 to six. The 
 
 Grouped admissions now share one history read. For a group of 32 fresh or duplicate requests, lookups fell from 32 to one in SQLite and PostgreSQL. Four replaying groups used four lookups instead of 32, with eight admissions and 24 duplicates in both runs. Eighteen controls checked rollover, retry timing, conflicts and budget state. The suite took 1.2 seconds including a disposable PostgreSQL server. The measured saving is in database statements. [History lookup evidence](../rsi/evidence/batched-admission-history-lookup.json)
 
+Persisting grouped reservations also reduced 32 insert statements to one on both backends. The fallback fixture retained six admissions, two deferrals, one duplicate and the same two-dimensional state. A forced cycle-update failure left no new receipts, and reopening admitted the same four keys. The 22-case local trial took 1.4 seconds. Earlier lookup-only results retain their own recorded revision for comparison. [Grouped reservation evidence](../rsi/evidence/grouped-admission-reservation-writes.json)
+
 For 96 completed jobs, settling groups of 16 reduced transactions and budget reads and writes from 96 to six. The median of five serial runs was 2.7 ms versus 39.0 ms in the recorded SQLite comparison. All nine controls preserved receipt accounting, including duplicate replay and an overrun offset by another refund. Unknown or conflicting receipts rolled back the whole group. A generated module and a separate local PostgreSQL replay also passed. [SQLite settlement evidence](../rsi/evidence/batch-budget-settlement.json) · [PostgreSQL evidence](../benchmarks/postgres-settlement-results.json)
 
 Settlement now shares one receipt read per group. A batch of 32 completed or already settled receipts needed one lookup, compared with 32 before. Four concurrent groups used four lookups instead of 32. SQLite and PostgreSQL matched persisted state across 20 controls, with rollback, old-cycle receipts and overrun freezes included. The local suite took 1.0 seconds, including PostgreSQL startup. [Receipt lookup evidence](../rsi/evidence/batched-settlement-receipt-lookup.json)
@@ -634,6 +636,7 @@ python3 benchmarks/rsi_decision_first_collection.py --anchor 1c39e7c --baseline 
 python3 benchmarks/rsi_batch_history.py --anchor ffb65a5 --baseline d82b9e1
 python3 benchmarks/rsi_batch_receipt_lookup.py --anchor 0585f60 --baseline 66f689d
 python3 benchmarks/rsi_grouped_receipt_writes.py --anchor 82b2e45 --baseline ec78c4b
+python3 benchmarks/rsi_grouped_admission_writes.py --anchor f04db02 --baseline bece490
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
