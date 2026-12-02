@@ -24,7 +24,7 @@ Once GitHub reports a successful deployment, open the exact project URL and chec
 - The website reads [benchmarks/results.json](../benchmarks/results.json) directly. Run `python3 benchmarks/run.py` and review changed figures before committing a new snapshot. Update the clearly labeled default figures in `index.html` too. They appear if scripts or benchmark data are unavailable.
 - Keep Ambleout’s reported allowance incident, separately measured production window, controlled replay with simulated delivery, and workload projections distinct. Update the narrative from the [case study](ambleout.md), the [live counters](../benchmarks/fixtures/ambleout/vercel.json), and the [replay evidence](../benchmarks/fixtures/ambleout/replay.json).
 - The Ambleout case study uses the official AmbleOut dark lockup from the application’s brand assets. The before-and-after diagrams describe the serving patterns in the case study.
-- The cost simulator uses the dated Cloudflare Workers Paid example from the [pricing catalog](../pricing/catalog.json). If the chosen pricing snapshot changes, update the JavaScript assumptions, pricing disclosure and default figures together.
+- The cost simulator uses the dated `cloudflare-workers-paid` profile from the [pricing catalog](../pricing/catalog.json). When the displayed rates, allowances or retrieval date change, update the JavaScript assumptions, pricing disclosure and default figures together. New unrelated profiles leave the simulator files alone.
 - Open [the social card source](website/social-card.html) in the local preview at 1200 × 630 to regenerate [the branded share image](../assets/frugal/social.png). Local font licenses are beside their binaries in `assets/frugal/`.
 
 ## Verification

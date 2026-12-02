@@ -236,6 +236,8 @@ An offline Cloudflare Queues importer preserved 1.25 million estimated operation
 
 An optional grouped query separates estimated reads, writes and deletes. One fixture had 150,000 fewer grouped operations than the ungrouped estimate and one had 100,000 more. Partial values, unrecognized actions, and possible truncation left the residual unavailable. The 17 controls took 1 ms and preserved the ungrouped report. [Queue attribution evidence](../rsi/evidence/cloudflare-queue-action-attribution.json)
 
+The website pricing test now follows the displayed Workers profile and retrieval date. Three unrelated pricing changes no longer caused failures. The revised test caught date drift in the public page and simulator metadata, plus a rate difference that float conversion had hidden. The runnable JavaScript was identical. Eleven controls took 16 ms, and the local project subpath served the updated metadata. [Website pricing evidence](../rsi/evidence/site-relevant-price-provenance.json)
+
 For grouped route traces, Frugal looks up one shared lesson set. The four-route fixture used one lookup instead of four and returned 378 bytes instead of 1,506. Mixed-provider and mixed-schedule inputs retained every expected lesson. The single-route report was identical and invalid batches made zero lookups. The byte counts measure serialized output from the fixture. [Evidence](../rsi/evidence/batch-trace-guidance.json)
 
 ## Comparable measured windows
@@ -884,6 +886,7 @@ python3 benchmarks/rsi_metered_lesson_scope.py --anchor de5f5a9 --baseline 1929c
 python3 benchmarks/rsi_wrangler_queue_discovery.py --anchor 6eada95 --baseline b8be27b
 python3 benchmarks/rsi_queue_analytics_import.py --anchor 1b59a43 --baseline 59e5916
 python3 benchmarks/rsi_queue_action_attribution.py --anchor 4951aca --baseline dd153b5
+python3 benchmarks/rsi_site_price_provenance.py --anchor e5a6631 --baseline 3ffdba4
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
