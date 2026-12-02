@@ -103,7 +103,8 @@ def measure(contract):
 
 
 def measure_maps(data):
-    calls = {f"function.{key}": dict(unit="count", value=value) for key, value in data["counts"].items()}
+    calls = {f"function.{key}": dict(unit="count", value=None if value is None else str(value))
+             for key, value in data["counts"].items()}
     times = {f"function_self.{key}": dict(unit="ms", value=value) for key, value in data.get("self_ms", {}).items()}
     return calls | times
 
