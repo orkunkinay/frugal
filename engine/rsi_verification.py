@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "bounded-empty-queue-polling": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                   "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "bounded-serialized-lesson-context": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                           "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "site-relevant-price-provenance": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -273,6 +275,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "bounded-empty-queue-polling": ("rsi/empty-queue-pacing-protocol-v1.json",
+                                   "benchmarks/rsi_empty_queue_pacing.py"),
     "bounded-serialized-lesson-context": ("rsi/lesson-byte-budget-protocol-v1.json",
                                           "benchmarks/rsi_lesson_byte_budget.py"),
     "site-relevant-price-provenance": ("rsi/site-price-provenance-protocol-v1.json",
@@ -991,6 +995,18 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "bounded-empty-queue-polling":
+            passed = all(rows[name]["adaptive"] == rows[name]["reference"] and rows[name]["adaptive"]["same"] is True
+                         and reference[name]["adaptive"] is None
+                         and all(rows[name][key] == reference[name][key] for key in ("reference", "fast", "slow"))
+                         for name in contract["named"])
+            idle, burst, seeded, old = rows["idle"], rows["burst"], rows["seeded"], reference["seeded"]
+            passed &= (idle["slow"]["empty"] <= idle["adaptive"]["empty"] < idle["fast"]["empty"]
+                       and burst["adaptive"]["p95"] < burst["slow"]["p95"]
+                       and seeded["cases"] == seeded["matched"] == contract["trials"]
+                       and seeded["targets"] == old["targets"]
+                       and contract["minimum_fewer"] <= seeded["fewer_fast"] <= seeded["cases"]
+                       and contract["minimum_latency_tradeoffs"] <= seeded["worse_fast"] <= seeded["cases"])
         elif suite == "bounded-serialized-lesson-context":
             passed = True
             for name, expected in contract["expected"].items():
