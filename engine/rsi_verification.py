@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "cloudflare-queue-analytics-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                           "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "wrangler-queue-declaration-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                             "benchmarks/frozen_checked.py", "engine/git_access.py",
                                             "benchmarks/rsi_metered_lesson_scope.py",
@@ -264,6 +266,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "cloudflare-queue-analytics-evidence": ("rsi/queue-analytics-import-protocol-v1.json",
+                                           "benchmarks/rsi_queue_analytics_import.py"),
     "wrangler-queue-declaration-evidence": ("rsi/wrangler-queue-discovery-protocol-v1.json",
                                             "benchmarks/rsi_wrangler_queue_discovery.py"),
     "guided-metered-product-lesson-scope": ("rsi/metered-lesson-scope-protocol-v1.json",
@@ -974,6 +978,17 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "cloudflare-queue-analytics-evidence":
+            passed = True
+            for name, expected in contract["expected"].items():
+                row = rows[name]
+                passed &= reference[name] is None and row["private"] is True
+                if isinstance(expected, str):
+                    passed &= row.get("error") == expected
+                else:
+                    passed &= (row["samples"] == expected and row["units"] == ["count", "bytes"]
+                               and row["invoices"] == contract["invoice"]
+                               and row["coverage"] == "partial" and row["sampling"] == "adaptive")
         elif suite == "wrangler-queue-declaration-evidence":
             passed = True
             for name, expected in contract["expected"].items():
