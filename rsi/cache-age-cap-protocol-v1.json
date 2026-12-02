@@ -2,20 +2,21 @@
   "version": 1,
   "suites": {
     "cache-absolute-age-cap": {
-      "scenarios": ["ordinary", "hot", "absolute-boundary", "order-matters", "coincidence", "idle-first",
+      "scenarios": ["ordinary", "hot", "absolute-boundary", "order-matters", "coincidence", "idle-first", "both-elapsed",
                     "reset-by-invalidation", "weighted", "seeded", "wrong-basis", "invalid-age"],
       "targets": {
         "hot": [1, 2, 9, 1],
         "absolute-boundary": [1, 2, 9, 1],
         "order-matters": [4, 3, 7, 1],
         "coincidence": [2, 2, null, 1],
-        "idle-first": [2, 2, null, 0]
+        "idle-first": [2, 2, null, 0],
+        "both-elapsed": [2, 2, null, 0]
       },
       "errors": {
         "wrong-basis": "maximum write age requires access-based expiry",
         "invalid-age": "maximum write age must be a positive whole number of seconds within range"
       },
-      "quality": "Expire at the earlier of the idle and absolute write-age limits. Preserve original write ordering even after later hits. Each removal counts once, and a hit must be younger than the configured maximum. Compare byte and object capacity variants, invalidation, ties and two independent expiration orders while retaining prior input behavior."
+      "quality": "Expire at the earlier of the idle and absolute write-age limits. Preserve original write ordering even after later hits. Count each removal once by its earliest deadline and count ties as write age. A hit must be younger than the configured maximum. Compare byte and object capacity variants, invalidation, ties and two independent expiration orders while retaining prior input behavior."
     }
   }
 }

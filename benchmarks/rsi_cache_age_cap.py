@@ -30,6 +30,8 @@ def fixtures(name):
         doc.update(ttl_seconds=8, requests=[[1, 10, 0], [2, 20, 3], [1, 10, 7], [3, 30, 10], [2, 20, 10]])
     elif name in {"coincidence", "idle-first"}:
         doc.update(max_write_age_seconds=5 if name == "coincidence" else 10, requests=[[1, 10, 0], [1, 10, 5]])
+    elif name == "both-elapsed":
+        doc.update(ttl_seconds=3, max_write_age_seconds=5, requests=[[1, 10, 0], [1, 10, 10]])
     elif name == "reset-by-invalidation":
         doc["invalidations"] = [[2, 1]]
     elif name == "weighted":
@@ -71,10 +73,14 @@ def oracle(doc, capacity):
     for index, row in enumerate(doc["requests"]):
         key, origin, now = row[:3]
         footprint = row[-1] if byte_mode else 1
-        newer = [item for item in resident if now - item[1] < doc["max_write_age_seconds"]]
-        counters["age"] += len(resident) - len(newer)
-        valid = [item for item in newer if now - item[2] < doc["ttl_seconds"]]
-        counters["idle"] += len(newer) - len(valid)
+        valid = []
+        for item in resident:
+            deadline = item[1] + doc["max_write_age_seconds"]
+            idle = item[2] + doc["ttl_seconds"]
+            if now < min(deadline, idle):
+                valid.append(item)
+            else:
+                counters["age" if deadline <= idle else "idle"] += 1
         targets = events.get(index, ())
         resident = [item for item in valid if item[0] not in targets and None not in targets]
         counters["discarded"] += len(valid) - len(resident)
