@@ -1,0 +1,133 @@
+{
+  "baseline_commit": "1e1d89b87b41e5ad6ebc2c2f6326f1da1306b451",
+  "candidate_base": "7078be648de53410c77eaa88f389f37c7a4f4ce6",
+  "candidate_dirty": false,
+  "elapsed_ms": 19,
+  "passed": true,
+  "protocol_anchor": "a5782b8e2d6c4cc6d1816295e775ee63e36e4de6",
+  "protocol_digest": "fefefc257be74fcac31e9713977be7c6fedb3cceafc2c985df6d3841c0c48bb8",
+  "rows": {
+    "bad-closed": {
+      "calendar": null,
+      "commitment_charge": null,
+      "footprint_charge": null,
+      "result": "cohort closed must be a boolean"
+    },
+    "closed-zero-days": {
+      "calendar": null,
+      "commitment_charge": null,
+      "footprint_charge": null,
+      "result": "a closed cohort needs at least one aligned day"
+    },
+    "early": {
+      "calendar": null,
+      "commitment_charge": "10",
+      "footprint_charge": "1.67",
+      "result": [
+        5000000000000,
+        30000000000000,
+        25000000000000,
+        25000000000000,
+        true
+      ]
+    },
+    "empty": {
+      "calendar": null,
+      "commitment_charge": null,
+      "footprint_charge": null,
+      "result": [
+        0,
+        0,
+        0,
+        0,
+        true
+      ]
+    },
+    "fractional": {
+      "calendar": null,
+      "commitment_charge": null,
+      "footprint_charge": null,
+      "result": "cohort counts, bytes and days must be whole numbers"
+    },
+    "long": {
+      "calendar": null,
+      "commitment_charge": null,
+      "footprint_charge": null,
+      "result": [
+        31000000000,
+        31000000000,
+        0,
+        0,
+        true
+      ]
+    },
+    "open": {
+      "calendar": null,
+      "commitment_charge": null,
+      "footprint_charge": null,
+      "result": [
+        12000000000,
+        90000000000,
+        28000000000,
+        78000000000,
+        false
+      ]
+    },
+    "open-long": {
+      "calendar": null,
+      "commitment_charge": null,
+      "footprint_charge": null,
+      "result": [
+        40000000000,
+        40000000000,
+        0,
+        0,
+        false
+      ]
+    },
+    "rotation": {
+      "calendar": "946734f0e8fb5e86c8536014cec02d913ae0ce1f8ce1297a51ce783243915084",
+      "commitment_charge": "30",
+      "footprint_charge": "1",
+      "result": [
+        3000000000000,
+        90000000000000,
+        87000000000000,
+        87000000000000,
+        true
+      ]
+    },
+    "seeded": {
+      "cases": 80,
+      "matched": 80,
+      "target": "88a7634b53fb267e15759e7a40110fc3348774dd94d75dbd5d22b2e5f39a454a"
+    },
+    "steady": {
+      "calendar": "946734f0e8fb5e86c8536014cec02d913ae0ce1f8ce1297a51ce783243915084",
+      "commitment_charge": "1",
+      "footprint_charge": "1",
+      "result": [
+        3000000000000,
+        3000000000000,
+        0,
+        0,
+        true
+      ]
+    },
+    "zero-bytes": {
+      "calendar": null,
+      "commitment_charge": null,
+      "footprint_charge": null,
+      "result": [
+        0,
+        0,
+        0,
+        0,
+        true
+      ]
+    }
+  },
+  "suite": "r2-infrequent-object-residency",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

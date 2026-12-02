@@ -1054,6 +1054,7 @@
       "suite": "r2-conditional-publish-attempt-cost"
     },
     "r2-infrequent-object-residency": {
+      "baseline_commit": "1e1d89b87b41e5ad6ebc2c2f6326f1da1306b451",
       "estimate": {
         "confidence": ".96",
         "effort_usd": 5,
@@ -1067,8 +1068,12 @@
         "seconds": 57,
         "tokens": 7800
       },
+      "evidence": "rsi/evidence/r2-infrequent-object-residency.json",
+      "evidence_sha256": "5cc6583e1b4e501a3d5ac066f1831069b6624e2ec145169ee86e61d494d6e94f",
+      "experiment_elapsed_ms": "19",
       "hypothesis": "Two identical R2 footprints can imply different Infrequent Access storage commitments because objects turn over. Preserve object cohorts, compute minimum residency, and keep open lifetimes bounded instead of claiming invoice totals.",
-      "status": "queued",
+      "protocol_anchor": "a5782b8e2d6c4cc6d1816295e775ee63e36e4de6",
+      "status": "accepted",
       "suite": "r2-infrequent-object-residency"
     },
     "r2-list-index-demand-warmup": {

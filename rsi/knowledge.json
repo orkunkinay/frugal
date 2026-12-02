@@ -350,6 +350,18 @@
         "analysis"
       ]
     },
+    "object-residency-minimum-with-churn": {
+      "conditions": "Use reviewed object cohorts, billable bytes and whole aligned days. A life-cycle quantity can span multiple invoices. Include account allowances, retrieval and operation charges for any monthly architecture comparison.",
+      "evidence": "rsi/evidence/r2-infrequent-object-residency.json",
+      "lesson": "Two 100 GB daily footprints led to 100 versus 3,000 modeled Infrequent Access GB-months of lifetime commitment. Daily replacements triggered the 30-day minimum repeatedly. The cohort tool matched 80 explicit checks and retained floors for open lifetimes.",
+      "status": "validated",
+      "tags": [
+        "storage",
+        "billing",
+        "pricing",
+        "cloudflare"
+      ]
+    },
     "offline-revalidation-work-evidence": {
       "conditions": "Use ordered authorized requests and independently established matches for exact representations. Digests are initially cold, filled promptly and kept per scope. The replay uses modeled work counts and response body bytes, excluding calls to obtain versions or infrastructure fees.",
       "evidence": "rsi/evidence/offline-http-validator-replay.json",
