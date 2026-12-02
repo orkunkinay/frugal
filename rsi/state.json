@@ -799,6 +799,24 @@
       "status": "accepted",
       "suite": "paced-retry"
     },
+    "paired-baseline-provenance": {
+      "estimate": {
+        "confidence": ".89",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".91",
+        "impact_usd": 49,
+        "implementation_usd": 8,
+        "information_usd": 10,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 25,
+        "tokens": 3100
+      },
+      "hypothesis": "Require a new paired benchmark to prove that its committed baseline came from the same protocol and a clean earlier candidate. Preserve historical evidence and reject mismatched envelopes without adding Git calls on the recent-ancestry path.",
+      "status": "queued",
+      "suite": null
+    },
     "paired-scenario-frontier": {
       "baseline_commit": "5066051528cd09b13414b1002260c42d79767ffb",
       "estimate": {
@@ -1276,6 +1294,7 @@
       "suite": "traffic-mix-decomposition"
     },
     "unused-loop-closure-signal": {
+      "baseline_commit": "6f2129495f651574d796c901897bc9a52c7e9239",
       "estimate": {
         "confidence": ".68",
         "effort_usd": 1,
@@ -1289,9 +1308,13 @@
         "seconds": 24,
         "tokens": 3200
       },
+      "evidence": "rsi/evidence/unused-loop-closure-signal.json",
+      "evidence_sha256": "7910499ceae9ecfb54898ac6199241af2adc818f4e1142ac670227422faa67b0",
+      "experiment_elapsed_ms": "155",
       "hypothesis": "Avoid treating work in an uncalled local loop closure as repeated execution. Verify immediate invocation, escaping calls, guarded uses and direct provider calls before claiming fewer false positives.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "042ca16fa54b332502bbbfb26b10794b4f38b118",
+      "status": "accepted",
+      "suite": "unused-loop-closure-signal"
     },
     "validated-weekday-forecast": {
       "baseline_commit": "1f03baacb6b8f06cc61b4cb2e307cfb7f42d6797",
