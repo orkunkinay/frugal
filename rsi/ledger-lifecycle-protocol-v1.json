@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "suites": {
+    "batched-ledger-lifecycle-overhead": {
+      "scenarios": ["sqlite-fresh-prior-single", "sqlite-fresh-current-single", "sqlite-fresh-prior-group",
+                    "sqlite-fresh-current-group", "sqlite-replay-prior-single", "sqlite-replay-current-single",
+                    "sqlite-replay-prior-group", "sqlite-replay-current-group", "postgres-fresh-prior-single",
+                    "postgres-fresh-current-single", "postgres-fresh-prior-group", "postgres-fresh-current-group",
+                    "postgres-replay-prior-single", "postgres-replay-current-single", "postgres-replay-prior-group",
+                    "postgres-replay-current-group"],
+      "previous": "d82b9e1d763be0fb24936de756ed96cd8f9bc9b7",
+      "previous_sha256": "bbf132839b0f0d966e891a0cdbb7f907e4784437f46c669a4cfa0fedee7a7c8b",
+      "jobs": 48,
+      "batch": 16,
+      "repetitions": 5,
+      "statements": {
+        "sqlite-fresh-prior-single": 384, "sqlite-fresh-current-single": 384, "sqlite-fresh-prior-group": 204,
+        "sqlite-fresh-current-group": 24, "sqlite-replay-prior-single": 96, "sqlite-replay-current-single": 96,
+        "sqlite-replay-prior-group": 96, "sqlite-replay-current-group": 6,
+        "postgres-fresh-prior-single": 432, "postgres-fresh-current-single": 432, "postgres-fresh-prior-group": 252,
+        "postgres-fresh-current-group": 72, "postgres-replay-prior-single": 96, "postgres-replay-current-single": 96,
+        "postgres-replay-prior-group": 96, "postgres-replay-current-group": 6
+      },
+      "quality": "Compare four pinned runtime and grouping arms with identical workloads, settlement values, replay behavior and committed outcomes. Count SQL delivered under the ledger transaction, including all PostgreSQL database clock reads. Alternate runtime order on each repeat and report local latency as a diagnostic separate from stable SQL work and any provider or remote network costs."
+    }
+  }
+}
