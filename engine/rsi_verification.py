@@ -13,6 +13,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "transferable-coalescing-wait": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/rsi_coalescing_wait.py"),
     "instance-local-coalescing": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                   "benchmarks/rsi_coalescing_replay.py", "benchmarks/rsi_coalescing_selection.py",
                                   "benchmarks/rsi_coalescing_wait.py"),
@@ -25,6 +26,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "transferable-coalescing-wait": ("rsi/coalescing-transfer-protocol-v1.json",
+                                    "benchmarks/rsi_coalescing_transfer.py"),
     "instance-local-coalescing": ("rsi/coalescing-workers-protocol-v1.json", "benchmarks/rsi_coalescing_workers.py"),
     "coalescing-latency-constrained-selection": ("rsi/coalescing-selection-protocol-v1.json",
                                                 "benchmarks/rsi_coalescing_selection.py"),
@@ -425,6 +428,14 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                               row["correct"] is True and
                               (key not in contract["choices"] or row["choice"] == contract["choices"][key]))
                          for key, row in rows.items())
+        elif suite == "transferable-coalescing-wait":
+            passed = (all(row["verified"] is True and row["control"] == reference[key]["control"]
+                          and number(row["control"]["extra"]) <= number(row["limit"])
+                          and number(row["candidate"]["extra"]) <= number(row["limit"])
+                          and number(row["candidate"]["origins"]) <= number(row["control"]["origins"])
+                          for key, row in rows.items())
+                      and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
+                              for row in rows.values()) >= contract["minimum_better"])
         elif suite == "shared-static-route-traces":
             passed = all([row["source_reads"], row["edge_walks"]] == contract["effort"][key]
                          and (row["error"] == contract["invalid"][key] if key in contract["invalid"] else
