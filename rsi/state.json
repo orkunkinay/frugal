@@ -506,29 +506,6 @@
       "status": "accepted",
       "suite": "incomplete-candidate-evidence"
     },
-    "instance-local-coalescing": {
-      "baseline_commit": "de5bb070abd4bdf4af7df2cb53c534baad1d6d0f",
-      "estimate": {
-        "confidence": ".85",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".91",
-        "impact_usd": 70,
-        "implementation_usd": 10,
-        "information_usd": 15,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 28,
-        "tokens": 3500
-      },
-      "evidence": "rsi/evidence/instance-local-coalescing.json",
-      "evidence_sha256": "371929dfce56da3bcba14439bf5465f00b6f68647ff400f48bb892f4dbed2007",
-      "experiment_elapsed_ms": "16",
-      "hypothesis": "Measure how routing equivalent work to separate workers changes modeled coalescing savings. Keep global estimates visible and use real shared-state scope before drawing a conclusion.",
-      "protocol_anchor": "6368c8b1242a32351c9a7be46c8200d5d45e2287",
-      "status": "accepted",
-      "suite": "instance-local-coalescing"
-    },
     "joint-increment-shared-credit": {
       "baseline_commit": "c5b0413b5fae23b300d2f00bfc2279ac79ad2a53",
       "estimate": {
@@ -592,29 +569,6 @@
       "protocol_anchor": "bc20a0a066f1e247bfe28b6be381bab160be1eb4",
       "status": "accepted",
       "suite": "measured-workload-fingerprint-gate"
-    },
-    "measured-workload-partition-gate": {
-      "baseline_commit": "4646bb727ddd987e6322b3b3062a342288bea036",
-      "estimate": {
-        "confidence": ".88",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".92",
-        "impact_usd": 65,
-        "implementation_usd": 10,
-        "information_usd": 13,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 26,
-        "tokens": 3400
-      },
-      "evidence": "rsi/evidence/measured-workload-partition-gate.json",
-      "evidence_sha256": "da572ab3de8a0bb55e1c90bf9d0628c38131956e175f7038023128c5269e4798",
-      "experiment_elapsed_ms": "2",
-      "hypothesis": "Require a measured regression to preserve a complete, reconciled workload partition before treating cost movement as an improvement. Preserve absolute caps and reject mismatched class counts, even at the same total traffic.",
-      "protocol_anchor": "a18536f3702d2356b3e9c640177aec89da433838",
-      "status": "accepted",
-      "suite": "measured-workload-partition-gate"
     },
     "model-retry-outer-provider-signals": {
       "baseline_commit": "568ca04731657111d274e0bee241737e09e99aa3",
@@ -800,29 +754,6 @@
       "status": "rejected",
       "suite": "postgres-inclusive-function-time-additivity"
     },
-    "postgres-plan-write-evidence": {
-      "baseline_commit": "cfd52e50fa522ba22e1c4744ce8061c4e7c3f424",
-      "estimate": {
-        "confidence": ".91",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".86",
-        "impact_usd": 61,
-        "implementation_usd": 8,
-        "information_usd": 24,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 26,
-        "tokens": 3450
-      },
-      "evidence": "rsi/evidence/postgres-plan-write-evidence.json",
-      "evidence_sha256": "e7e0511282ea23e46be0c59395850b1c3cd5e737ba866e74e0e86498a2533a0c",
-      "experiment_elapsed_ms": "978",
-      "hypothesis": "Expose optional root PostgreSQL WAL counters in sanitized imports and measured checks. Preserve usage and behavior for plans without WAL evidence, and prove a same-result write regression can block release without running either statement from Frugal.",
-      "protocol_anchor": "0394e25412d6e3532d5d57e0ebc1c106f2f8776d",
-      "status": "accepted",
-      "suite": "postgres-plan-write-evidence"
-    },
     "postgres-self-time-meter-evidence": {
       "baseline_commit": "125685a0af694c5b8622ba0404d41fea7a6bf23b",
       "estimate": {
@@ -845,29 +776,6 @@
       "protocol_anchor": "accf9b08f36455859294f8d271fe0c927c0b12d5",
       "status": "accepted",
       "suite": "postgres-self-time-meter-evidence"
-    },
-    "prefix-only-compression-transfer": {
-      "baseline_commit": "ed41ad4fe4e21fa5c094bf734ce48379afc3571c",
-      "estimate": {
-        "confidence": ".55",
-        "effort_usd": 2,
-        "experiment_usd": 0,
-        "generalisability": ".91",
-        "impact_usd": 75,
-        "implementation_usd": 5,
-        "information_usd": 44,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 39,
-        "tokens": 4900
-      },
-      "evidence": "rsi/evidence/prefix-only-compression-transfer.json",
-      "evidence_sha256": "08459eb3d22cdadba589e78735a2e3cd174a182198fda5c8b1a6091384e44491",
-      "experiment_elapsed_ms": "67",
-      "hypothesis": "A 512-byte compression probe may avoid wasted whole-body compression on representations that cannot shrink. Verify compute and transfer separately and stress whether the prefix prediction holds when large sections differ in entropy.",
-      "protocol_anchor": "d32f33242436c68c942e5de05f7f116d65578796",
-      "status": "rejected",
-      "suite": "prefix-only-compression-transfer"
     },
     "priced-reporting-gap-headroom": {
       "baseline_commit": "6dfc50c935e802b4e926f6008b92c0523ec615b4",

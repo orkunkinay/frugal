@@ -158,18 +158,6 @@
         "model"
       ]
     },
-    "compression-prefix-transfer": {
-      "conditions": "The initial prefix can differ from the whole representation. These local gzip level-one results use synthetic public bodies and separate encoding compatibility, output equality, CPU proxies and encoded size.",
-      "evidence": "rsi/evidence/prefix-only-compression-transfer.json",
-      "lesson": "One prefix probe cut compressor input from 403,219 to 138,072 bytes on calibration and preserved most savings there. Two held-out bodies with compressible middle or tail lost all 52\u201374 KB of savings. The rule stayed a benchmark prototype.",
-      "status": "rejected",
-      "tags": [
-        "bandwidth",
-        "compression",
-        "rendering",
-        "architecture"
-      ]
-    },
     "concurrent-immutable-reuse": {
       "conditions": "Here each authorization and latest-version lookup still runs before reuse. The prototype assumes authorization at request entry, immutable reads and a process-local cache. Treat it as unverified for production costs, durable revocation guarantees and multiple workers.",
       "evidence": "rsi/evidence/concurrent-revision.json",
@@ -205,18 +193,6 @@
         "runtime",
         "reliability",
         "budget"
-      ]
-    },
-    "deadline-aware-batch-formation": {
-      "conditions": "Use FIFO jobs compatible with one worker group and caller-provided handoff wait limits. Treat the result as group formation only. Measure database service, queue backpressure and job execution separately.",
-      "evidence": "rsi/evidence/deadline-aware-ledger-batch-replay.json",
-      "lesson": "The bursty synthetic trace went from eight groups to two with at most three milliseconds of grouping delay. Sparse and already-ready groups showed no group reduction and extra waiting. All 100 small cases matched an independent optimum.",
-      "status": "validated",
-      "tags": [
-        "runtime",
-        "scheduling",
-        "performance",
-        "overhead"
       ]
     },
     "event-conditioned-forecast": {
@@ -337,18 +313,6 @@
         "caching"
       ]
     },
-    "nested-postgres-timing-overlap": {
-      "conditions": "PostgreSQL inclusive time includes called helpers. Self time excludes separately tracked nested time, and missing, inlined or omitted code needs separate coverage. The observations are elapsed function instrumentation within a transaction.",
-      "evidence": "rsi/evidence/postgres-inclusive-function-time-additivity.json",
-      "lesson": "Adding inclusive times gave 47.31 ms for a nested fixture versus 23.74 ms of tracked self time. Independent top-level calls matched exactly. Disabled tracking remained unknown, and excluding a child left very little observed self time.",
-      "status": "rejected",
-      "tags": [
-        "postgresql",
-        "database",
-        "measurement",
-        "analysis"
-      ]
-    },
     "object-residency-minimum-with-churn": {
       "conditions": "Use reviewed object cohorts, billable bytes and whole aligned days. A life-cycle quantity can span multiple invoices. Include account allowances, retrieval and operation charges for any monthly architecture comparison.",
       "evidence": "rsi/evidence/r2-infrequent-object-residency.json",
@@ -398,18 +362,6 @@
         "runtime",
         "reliability",
         "overhead"
-      ]
-    },
-    "postgres-wal-policy-checks": {
-      "conditions": "Use comparable execution captures on logged tables. Keep checkpoint behavior and workload matched, and use independent output evidence. Plan-node generation counters exclude provider charges and may omit work outside the root node.",
-      "evidence": "rsi/evidence/postgres-plan-write-evidence.json",
-      "lesson": "An existing measured check now catches rising root WAL bytes while the durable output fingerprint still matches. The local indexed write generated 13,100 bytes versus 6,700, and an unavailable counter blocked its required check.",
-      "status": "validated",
-      "tags": [
-        "database",
-        "measurement",
-        "storage",
-        "policy"
       ]
     },
     "priced-lagged-budget-headroom": {
