@@ -1,0 +1,62 @@
+{
+  "candidate_base": "a0d0f9a30513e08ced795d11a2598a323620d95c",
+  "candidate_dirty": false,
+  "elapsed_ms": 0,
+  "passed": null,
+  "protocol_anchor": "a0d0f9a30513e08ced795d11a2598a323620d95c",
+  "protocol_digest": "1f1673d14fbdb74ac603b6525ce320ade99f58541e44f16c9ca5c00d5eb65cef",
+  "rows": {
+    "before-switch": {
+      "catalog": null,
+      "events": "15000000"
+    },
+    "both-at-allowance": {
+      "catalog": null,
+      "events": "15000000"
+    },
+    "catalog": {
+      "others": "b4f36e2fe8538eab06766823d55aec83bb95d67a1a658d6237328a2adcbca756",
+      "profile": null,
+      "revision": "2026-12-02.1"
+    },
+    "event-count-only": {
+      "catalog": null,
+      "events": "15000000"
+    },
+    "expired": {
+      "catalog": null,
+      "events": "15000000"
+    },
+    "fractional": {
+      "catalog": null,
+      "events": "15000000"
+    },
+    "ingestion-only": {
+      "catalog": null,
+      "events": "15000000"
+    },
+    "missing-ingestion": {
+      "catalog": null,
+      "events": "15000000"
+    },
+    "pooled": {
+      "catalog": null,
+      "events": "15000000"
+    },
+    "published": {
+      "catalog": null,
+      "events": "15000000"
+    },
+    "same-events-small": {
+      "catalog": null,
+      "events": "15000000"
+    },
+    "storage-only": {
+      "catalog": null,
+      "events": "15000000"
+    }
+  },
+  "suite": "cloudflare-observability-byte-pricing",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
