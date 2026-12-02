@@ -1,0 +1,29 @@
+{
+  "candidate_base": "1b59a43b21af150b4679c233628612c401f63835",
+  "candidate_dirty": false,
+  "elapsed_ms": 1,
+  "passed": null,
+  "protocol_anchor": "1b59a43b21af150b4679c233628612c401f63835",
+  "protocol_digest": "596c36206eb234218c8434f0a8cb56ee829197c4fd97b2a33168ed00dbb4c35a",
+  "rows": {
+    "bytes-and-count": null,
+    "count-only": null,
+    "dimensions-empty": null,
+    "empty": null,
+    "fractional": null,
+    "grouped": null,
+    "long-window": null,
+    "missing-bytes": null,
+    "missing-operations": null,
+    "multiple": null,
+    "negative": null,
+    "nil-row": null,
+    "ordinary": null,
+    "partial-error": null,
+    "wrong-envelope": null,
+    "zero": null
+  },
+  "suite": "cloudflare-queue-analytics-evidence",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
