@@ -1,0 +1,22 @@
+{
+  "candidate_base": "af9298ccfedf4e74c39e24635837133648acf060",
+  "candidate_dirty": false,
+  "elapsed_ms": 0,
+  "passed": null,
+  "protocol_anchor": "af9298ccfedf4e74c39e24635837133648acf060",
+  "protocol_digest": "9511f85aa6a559a1164ea28e54b95112d1f6382a445ffc4e633581a7c218ad87",
+  "rows": {
+    "invalid": null,
+    "known-delta": null,
+    "missing-version": null,
+    "no-authority": null,
+    "seeded": null,
+    "stress": null,
+    "turnover": null,
+    "unknown-delta": null,
+    "warm": null,
+    "zero-body": null
+  },
+  "suite": "offline-http-validator-replay",
+  "version": 1
+}
