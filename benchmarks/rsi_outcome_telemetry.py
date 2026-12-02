@@ -47,7 +47,8 @@ def encode(event):
 
 def replay(jobs, mode, select=None):
     records = []
-    required = []
+    required = set()
+    selected_optional = set()
     response = []
     calls = 0
     for info in jobs:
@@ -58,7 +59,9 @@ def replay(jobs, mode, select=None):
         protective = (info["audited"] or info["retried"] or status is None or elapsed is None
                       or status >= 500 or elapsed >= SLOW_MS)
         if protective:
-            required.append(index)
+            required.add(index)
+        elif info["selected"]:
+            selected_optional.add(index)
         audit = encode(dict(kind="audit", request=index, action="verified")) if info["audited"] else None
 
         def render():
@@ -75,11 +78,17 @@ def replay(jobs, mode, select=None):
             continue
         records.append((index, summary, audit, detail))
     batch = b"\n".join(item for row in records for item in row[1:] if item is not None)
+    mandatory = b"\n".join(item for index, summary, audit, detail in records
+                           for item in (summary, audit, detail if index in required else None) if item is not None)
+    sampled = b"\n".join(detail for index, _, _, detail in records
+                         if index in selected_optional and detail is not None)
     return dict(encoded_calls=calls, rows=len(records),
                 audit=[index for index, _, event, _ in records if event is not None],
                 critical=[index for index, _, _, detail in records if detail is not None and index in required],
                 optional=[index for index, _, _, detail in records if detail is not None and index not in required],
-                required=required, bytes=len(batch), gzip_bytes=len(compress(batch, mtime=0)),
+                required=sorted(required), optional_target=sorted(selected_optional),
+                mandatory_digest=sha256(mandatory).hexdigest(), sampled_digest=sha256(sampled).hexdigest(),
+                bytes=len(batch), gzip_bytes=len(compress(batch, mtime=0)),
                 response=sha256(as_json(response).encode()).hexdigest(),
                 records=sha256(batch).hexdigest())
 
@@ -95,7 +104,9 @@ def matches(rows):
         return False
     return (new["rows"] == old["rows"] and new["response"] == old["response"]
             and new["critical"] == old["required"] and new["audit"] == old["audit"]
-            and set(new["optional"]) <= set(old["optional"]) and new["bytes"] <= old["bytes"]
+            and new["optional"] == old["optional_target"] and new["bytes"] <= old["bytes"]
+            and new["mandatory_digest"] == old["mandatory_digest"]
+            and new["sampled_digest"] == old["sampled_digest"]
             and new["encoded_calls"] == len(new["critical"]) + len(new["optional"]))
 
 
