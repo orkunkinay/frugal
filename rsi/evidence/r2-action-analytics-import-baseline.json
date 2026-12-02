@@ -1,0 +1,61 @@
+{
+  "candidate_base": "8a2347d443369d2d5dbe5cbffc75845d4dd80dde",
+  "candidate_dirty": false,
+  "elapsed_ms": 0,
+  "passed": null,
+  "protocol_anchor": "8a2347d443369d2d5dbe5cbffc75845d4dd80dde",
+  "protocol_digest": "13b2c5254c8fe20730052d563fc681ab4a71e42950ab32e35ee0a05fc4a3408f",
+  "rows": {
+    "actual-zero": {
+      "available": false
+    },
+    "another-account": {
+      "available": false
+    },
+    "at-limit": {
+      "available": false
+    },
+    "bad-count": {
+      "available": false
+    },
+    "bad-limit": {
+      "available": false
+    },
+    "duplicate": {
+      "available": false
+    },
+    "empty": {
+      "available": false
+    },
+    "extra-dimension": {
+      "available": false
+    },
+    "graphql-errors": {
+      "available": false
+    },
+    "max-window": {
+      "available": false
+    },
+    "missing-action": {
+      "available": false
+    },
+    "mixed": {
+      "available": false
+    },
+    "over-limit": {
+      "available": false
+    },
+    "unclassified": {
+      "available": false
+    },
+    "unknown-count": {
+      "available": false
+    },
+    "wide-window": {
+      "available": false
+    },
+    "workers": "db8220177cac726c1ed4cc8b94b1b20d2ff3dcbbb562a06c54ecb8b4daff679f"
+  },
+  "suite": "r2-action-analytics-import",
+  "version": 1
+}
