@@ -77,3 +77,28 @@ def normalize_token_usage(document):
     if "window" in document:
         result["window"] = utc_window(document["window"])
     return result
+
+
+def normalize_anthropic_messages(document):
+    """Read a reviewed Messages usage object with separate cache lifetimes."""
+    versioned(document)
+    required = {"version", "scope", "source", "account", "usage"}
+    if not required <= document.keys() <= required | {"workload", "window"}:
+        raise ValueError("expected a reviewed Messages usage envelope")
+    usage = document["usage"]
+    counters = {"input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens",
+                "cache_creation"}
+    if not isinstance(usage, dict) or not usage or not usage.keys() <= counters:
+        raise ValueError("expected only supported Messages token counters")
+    creation = usage.get("cache_creation")
+    if creation is None:
+        creation = {}
+    lifetimes = {"ephemeral_5m": "ephemeral_5m_input_tokens", "ephemeral_1h": "ephemeral_1h_input_tokens"}
+    if not isinstance(creation, dict) or not creation.keys() <= set(lifetimes.values()):
+        raise ValueError("expected supported Messages cache lifetimes")
+    reviewed = {key: value for key, value in document.items() if key != "usage"}
+    reviewed.update(input_accounting="uncached", input_tokens=usage.get("input_tokens"),
+                    output_tokens=usage.get("output_tokens"), cache_read_tokens=usage.get("cache_read_input_tokens"),
+                    cache_write_tokens=usage.get("cache_creation_input_tokens"),
+                    cache_write_buckets={name: creation.get(field) for name, field in lifetimes.items()})
+    return normalize_token_usage(reviewed)

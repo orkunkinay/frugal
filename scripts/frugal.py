@@ -95,6 +95,7 @@ def cli():
 
     import_tokens = commands.add_parser("import-token-usage", help="reconcile reviewed text inference token counters")
     import_tokens.add_argument("export")
+    import_tokens.add_argument("--format", choices=("reviewed", "anthropic-messages"), default="reviewed")
 
     coverage = commands.add_parser("reconcile-usage", help="audit usage by exact billing or observability scope")
     coverage.add_argument("manifest")
@@ -187,9 +188,10 @@ def run(args):
         importer = postgres_plan_measurement if args.measurement else summarize_postgres_plan
         return importer(load(args.export)), 0
     if args.command == "import-token-usage":
-        from engine.token_usage import normalize_token_usage
+        from engine.token_usage import normalize_anthropic_messages, normalize_token_usage
 
-        return normalize_token_usage(load(args.export)), 0
+        converter = normalize_anthropic_messages if args.format == "anthropic-messages" else normalize_token_usage
+        return converter(load(args.export)), 0
     if args.command == "reconcile-usage":
         from engine.reconciliation import reconcile, reconciled_measurement
 
