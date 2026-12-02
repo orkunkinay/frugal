@@ -584,6 +584,18 @@
         "analysis"
       ]
     },
+    "shared-async-transport-attempt-boundary": {
+      "conditions": "Select limits against successful recovery and product requirements. The prototype counts reservations before one SDK's in-process transport, and its shared state applies only within a single event loop. It does not measure provider billing.",
+      "evidence": "rsi/evidence/async-model-transport-attempt-boundary.json",
+      "lesson": "A request hook capped sustained model failure at four physical calls instead of nine. Recovery on the sixth request remained possible with a cap of six, but recovery on the seventh was withheld. Two async workers sharing a three-attempt scope used three requests in total.",
+      "status": "validated",
+      "tags": [
+        "ai",
+        "runtime",
+        "budget",
+        "reliability"
+      ]
+    },
     "shared-credit-marginal-spend": {
       "conditions": "Use the same account, billing period and currency. Supply only gross costs from other credit-eligible meters and keep the selected meter out. The calculation adds usage to just one meter. Price a joint change as a whole when meters compete for the same credit.",
       "evidence": "rsi/evidence/position-aware-marginal-credit-bounds.json",
