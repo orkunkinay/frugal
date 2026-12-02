@@ -313,18 +313,6 @@
         "caching"
       ]
     },
-    "messages-cache-meter-evidence": {
-      "conditions": "Use the reviewed final usage object for one model, account and rate class. Ordinary input excludes cache reads and writes for this response schema. Confirm pricing and tool charges independently.",
-      "evidence": "rsi/evidence/direct-messages-cache-meter-import.json",
-      "lesson": "The optional Messages converter matched manual token normalization for all eight valid cases. An explicit zero writes total resolved both known lifetimes to zero. A positive aggregate without a lifetime split stayed unknown in both billed buckets.",
-      "status": "validated",
-      "tags": [
-        "ai",
-        "measurement",
-        "billing",
-        "caching"
-      ]
-    },
     "object-residency-minimum-with-churn": {
       "conditions": "Use reviewed object cohorts, billable bytes and whole aligned days. A life-cycle quantity can span multiple invoices. Include account allowances, retrieval and operation charges for any monthly architecture comparison.",
       "evidence": "rsi/evidence/r2-infrequent-object-residency.json",
@@ -655,30 +643,6 @@
         "analysis"
       ]
     },
-    "unchanged-external-checkpoints": {
-      "conditions": "All checkpoints remain serialized with admissions. Use finalized cumulative usage from disjoint workloads. This reduces ledger statements in local SQLite tests; wall time varied and the change does not reduce lock count.",
-      "evidence": "rsi/evidence/repeat-external-budget-checkpoint.json",
-      "lesson": "Eighty identical SQLite checkpoints took one external row update instead of eighty. Already-known repeats under concurrent admissions took zero updates while the same eighteen admissions fit the ceiling. Fresh reports and freeze behavior were unchanged.",
-      "status": "validated",
-      "tags": [
-        "runtime",
-        "ledger",
-        "overhead",
-        "database"
-      ]
-    },
-    "unpriced-projected-usage-gates": {
-      "conditions": "All rules must use usage counters or derived quantities on both sides of any ratio. Monetary rules and explicit price overrides still require tariff data. Reported quantities retain model assumptions.",
-      "evidence": "rsi/evidence/meter-only-policy.json",
-      "lesson": "Request-only projected gates kept exact results with zero catalogue reads and zero quotes. An unsupported plan or missing catalogue no longer blocked them.",
-      "status": "validated",
-      "tags": [
-        "policy",
-        "regression",
-        "pricing",
-        "analysis"
-      ]
-    },
     "unqualified-model-retry-clamp": {
       "conditions": "Count transport attempts across layers and check permanent, transient, provider-stop and ambiguous cases. Preserve success and deadlines. Failed attempts and simulated work counts cannot establish billed model usage.",
       "evidence": "rsi/evidence/nested-model-retry-clamp.json",
@@ -718,19 +682,6 @@
         "runtime",
         "reliability",
         "regression"
-      ]
-    },
-    "windowed-probe-exploration": {
-      "conditions": "Use a current version authority. The bound holds per aligned local window only when charged validation costs are at most the reserved values and reload savings are at least the credited values. Check allowance effects, coordination, and latency outside this serial fixture.",
-      "evidence": "rsi/evidence/bounded-cache-probe-exploration.json",
-      "lesson": "Spending a small window reserve on version probes and crediting earned savings limited churn overhead to two synthetic units per window. All 80 generated cases matched the full-reload outputs and stayed inside the configured extra-cost bound under conservative prices. Mispricing raised actual overhead to eight against a reserve of two.",
-      "status": "validated",
-      "tags": [
-        "caching",
-        "overhead",
-        "budget",
-        "freshness",
-        "runtime"
       ]
     },
     "workload-counter-matching": {

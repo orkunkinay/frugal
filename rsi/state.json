@@ -253,29 +253,6 @@
       "status": "accepted",
       "suite": "bounded-joint-credit-frontier"
     },
-    "cache-absolute-age-cap": {
-      "baseline_commit": "9dedaa4ae510aeffdc0efafe61a57918c15dcb4d",
-      "estimate": {
-        "confidence": ".9",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".87",
-        "impact_usd": 68,
-        "implementation_usd": 9,
-        "information_usd": 13,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 27,
-        "tokens": 3500
-      },
-      "evidence": "rsi/evidence/cache-absolute-age-cap.json",
-      "evidence_sha256": "f847efbfb9f6c74925cba6baac0a9d3709554d50cc732641b2fb9921b7937e04",
-      "experiment_elapsed_ms": "11",
-      "hypothesis": "Combine idle expiry with an absolute maximum write age. Preserve freshness boundaries, compare origin work, and test that an expired old object is removed even when access renewed its idle deadline.",
-      "protocol_anchor": "735269403f19fc62b7246bb16f0f20b01b4f1cde",
-      "status": "accepted",
-      "suite": "cache-absolute-age-cap"
-    },
     "checked-frozen-worktrees": {
       "baseline_commit": "227f9e72daa1f1bf8c1e666d244f90f65fff644c",
       "estimate": {
@@ -800,29 +777,6 @@
       "status": "accepted",
       "suite": "position-aware-marginal-credit-bounds"
     },
-    "postgres-inclusive-function-time-additivity": {
-      "baseline_commit": "66d586df3668bbd91e36c946aa78d06673cff37d",
-      "estimate": {
-        "confidence": ".51",
-        "effort_usd": 2,
-        "experiment_usd": 0,
-        "generalisability": ".88",
-        "impact_usd": 66,
-        "implementation_usd": 5,
-        "information_usd": 35,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 47,
-        "tokens": 6000
-      },
-      "evidence": "rsi/evidence/postgres-inclusive-function-time-additivity.json",
-      "evidence_sha256": "7bcce6ec6417bc0e607672ca4d56e4dca6e5320458dbe3b36d0e49220ba8644b",
-      "experiment_elapsed_ms": "1065",
-      "hypothesis": "Determine whether the sum of native PostgreSQL inclusive function times is a reliable combined workload measure. Compare nested and sibling calls with guarded complete tracking and treat omitted functions or unavailable tracking explicitly.",
-      "protocol_anchor": "b64f31dcde6f92208dd3161748fbb029b54dd627",
-      "status": "rejected",
-      "suite": "postgres-inclusive-function-time-additivity"
-    },
     "postgres-self-time-meter-evidence": {
       "baseline_commit": "125685a0af694c5b8622ba0404d41fea7a6bf23b",
       "estimate": {
@@ -1075,29 +1029,6 @@
       "protocol_anchor": "c7cd86b14c0cff69e28423cb507d22499e06f027",
       "status": "accepted",
       "suite": "r2-storage-daily-peak-accounting"
-    },
-    "repeat-external-budget-checkpoint": {
-      "baseline_commit": "e4bcc1ffade1d2b466ba3958aca1ad6d16d38668",
-      "estimate": {
-        "confidence": ".92",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".9",
-        "impact_usd": 66,
-        "implementation_usd": 6,
-        "information_usd": 16,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 27,
-        "tokens": 3600
-      },
-      "evidence": "rsi/evidence/repeat-external-budget-checkpoint.json",
-      "evidence_sha256": "71fb26a420ec5e2aa9d63316e43d7ce52a6429473c9bec1527f501a849fd8475",
-      "experiment_elapsed_ms": "123",
-      "hypothesis": "Skip physical ledger updates for duplicate external cumulative budget observations while retaining the transaction lock. Verify monotonicity, actual freeze decisions, concurrent admissions and restart with repeat-heavy and all-fresh observations.",
-      "protocol_anchor": "ba32f173c07b5ab0cea0cd3717c68053beafc570",
-      "status": "accepted",
-      "suite": "repeat-external-budget-checkpoint"
     },
     "replay-fingerprint-export-continuity": {
       "baseline_commit": "63da7e8be7d38131c73a220decb87c6e9b090ebf",
