@@ -1,0 +1,285 @@
+{
+  "baseline_commit": "403d1c62b75175d17bb5c264b1db7cfb1e5cc44e",
+  "candidate_base": "f2851e145f178460340b667a15df40d2fb697c83",
+  "candidate_dirty": false,
+  "elapsed_ms": 22,
+  "passed": true,
+  "protocol_anchor": "8334dc15c7ec8764f7e365cd7783b4d14e674789",
+  "protocol_digest": "d2d010cfac42a32f377158f57f6c2efb8932e8f759a8525f902a6d0ac7a72107",
+  "rows": {
+    "denied": {
+      "coalesced": {
+        "count": 1,
+        "counts": {
+          "committed": 1,
+          "conflicts": 0,
+          "heads": 0,
+          "puts": 1
+        },
+        "denied": 8,
+        "divergent": 0,
+        "elapsed_ns": 885583,
+        "matches": true,
+        "objects": "bfcd9bbc0a9f13feeb69c313f12b1409ec171ae7bcdc3b9a27eb94eeed47a87e",
+        "responses": "41f1fbdd5599f276b88503494d785bd5437c776a706768ea5e1804bbcd2ba363",
+        "usd": "0.00"
+      },
+      "direct": {
+        "count": 1,
+        "counts": {
+          "committed": 1,
+          "conflicts": 7,
+          "heads": 7,
+          "puts": 8
+        },
+        "denied": 8,
+        "divergent": 0,
+        "elapsed_ns": 832667,
+        "matches": true,
+        "objects": "bfcd9bbc0a9f13feeb69c313f12b1409ec171ae7bcdc3b9a27eb94eeed47a87e",
+        "responses": "41f1fbdd5599f276b88503494d785bd5437c776a706768ea5e1804bbcd2ba363",
+        "usd": "0.00"
+      }
+    },
+    "partitioned": {
+      "coalesced": {
+        "count": 1,
+        "counts": {
+          "committed": 1,
+          "conflicts": 3,
+          "heads": 3,
+          "puts": 4
+        },
+        "denied": 0,
+        "divergent": 0,
+        "elapsed_ns": 786333,
+        "matches": true,
+        "objects": "bfcd9bbc0a9f13feeb69c313f12b1409ec171ae7bcdc3b9a27eb94eeed47a87e",
+        "responses": "9b54f4c9060a520925cd997e5bbb13be27e45933988ad67f9a0df0403ae0b7b4",
+        "usd": "0.00"
+      },
+      "direct": {
+        "count": 1,
+        "counts": {
+          "committed": 1,
+          "conflicts": 15,
+          "heads": 15,
+          "puts": 16
+        },
+        "denied": 0,
+        "divergent": 0,
+        "elapsed_ns": 775208,
+        "matches": true,
+        "objects": "bfcd9bbc0a9f13feeb69c313f12b1409ec171ae7bcdc3b9a27eb94eeed47a87e",
+        "responses": "9b54f4c9060a520925cd997e5bbb13be27e45933988ad67f9a0df0403ae0b7b4",
+        "usd": "4.50"
+      }
+    },
+    "payload-conflict": {
+      "coalesced": {
+        "count": 1,
+        "counts": {
+          "committed": 0,
+          "conflicts": 2,
+          "heads": 2,
+          "puts": 2
+        },
+        "denied": 0,
+        "divergent": 8,
+        "elapsed_ns": 879625,
+        "matches": true,
+        "objects": "bfcd9bbc0a9f13feeb69c313f12b1409ec171ae7bcdc3b9a27eb94eeed47a87e",
+        "responses": "81c90ae034a327cb986121ec34b3a28f065bce2dc9feb8bd02c2ab03d89cf4bf",
+        "usd": "0.00"
+      },
+      "direct": {
+        "count": 1,
+        "counts": {
+          "committed": 0,
+          "conflicts": 16,
+          "heads": 16,
+          "puts": 16
+        },
+        "denied": 0,
+        "divergent": 8,
+        "elapsed_ns": 780875,
+        "matches": true,
+        "objects": "bfcd9bbc0a9f13feeb69c313f12b1409ec171ae7bcdc3b9a27eb94eeed47a87e",
+        "responses": "81c90ae034a327cb986121ec34b3a28f065bce2dc9feb8bd02c2ab03d89cf4bf",
+        "usd": "0.00"
+      }
+    },
+    "preexisting": {
+      "coalesced": {
+        "count": 1,
+        "counts": {
+          "committed": 0,
+          "conflicts": 1,
+          "heads": 1,
+          "puts": 1
+        },
+        "denied": 0,
+        "divergent": 0,
+        "elapsed_ns": 822333,
+        "matches": true,
+        "objects": "bfcd9bbc0a9f13feeb69c313f12b1409ec171ae7bcdc3b9a27eb94eeed47a87e",
+        "responses": "9b54f4c9060a520925cd997e5bbb13be27e45933988ad67f9a0df0403ae0b7b4",
+        "usd": "0.36"
+      },
+      "direct": {
+        "count": 1,
+        "counts": {
+          "committed": 0,
+          "conflicts": 16,
+          "heads": 16,
+          "puts": 16
+        },
+        "denied": 0,
+        "divergent": 0,
+        "elapsed_ns": 890250,
+        "matches": true,
+        "objects": "bfcd9bbc0a9f13feeb69c313f12b1409ec171ae7bcdc3b9a27eb94eeed47a87e",
+        "responses": "9b54f4c9060a520925cd997e5bbb13be27e45933988ad67f9a0df0403ae0b7b4",
+        "usd": "5.22"
+      }
+    },
+    "same": {
+      "coalesced": {
+        "count": 1,
+        "counts": {
+          "committed": 1,
+          "conflicts": 0,
+          "heads": 0,
+          "puts": 1
+        },
+        "denied": 0,
+        "divergent": 0,
+        "elapsed_ns": 850250,
+        "matches": true,
+        "objects": "bfcd9bbc0a9f13feeb69c313f12b1409ec171ae7bcdc3b9a27eb94eeed47a87e",
+        "responses": "9b54f4c9060a520925cd997e5bbb13be27e45933988ad67f9a0df0403ae0b7b4",
+        "usd": "0.00"
+      },
+      "direct": {
+        "count": 1,
+        "counts": {
+          "committed": 1,
+          "conflicts": 15,
+          "heads": 15,
+          "puts": 16
+        },
+        "denied": 0,
+        "divergent": 0,
+        "elapsed_ns": 1060500,
+        "matches": true,
+        "objects": "bfcd9bbc0a9f13feeb69c313f12b1409ec171ae7bcdc3b9a27eb94eeed47a87e",
+        "responses": "9b54f4c9060a520925cd997e5bbb13be27e45933988ad67f9a0df0403ae0b7b4",
+        "usd": "4.50"
+      }
+    },
+    "two-scopes": {
+      "coalesced": {
+        "count": 2,
+        "counts": {
+          "committed": 2,
+          "conflicts": 0,
+          "heads": 0,
+          "puts": 2
+        },
+        "denied": 0,
+        "divergent": 0,
+        "elapsed_ns": 931458,
+        "matches": true,
+        "objects": "d5e16a73ddef76ddbb2e75ceee5a01e1c1425c4b9aef6854402d2596abda66c2",
+        "responses": "a6e5658510eef6e0406da16f45f05a45b18884768f882f420f9378923f9bca59",
+        "usd": "0.00"
+      },
+      "direct": {
+        "count": 2,
+        "counts": {
+          "committed": 2,
+          "conflicts": 14,
+          "heads": 14,
+          "puts": 16
+        },
+        "denied": 0,
+        "divergent": 0,
+        "elapsed_ns": 928583,
+        "matches": true,
+        "objects": "d5e16a73ddef76ddbb2e75ceee5a01e1c1425c4b9aef6854402d2596abda66c2",
+        "responses": "a6e5658510eef6e0406da16f45f05a45b18884768f882f420f9378923f9bca59",
+        "usd": "4.50"
+      }
+    },
+    "unique": {
+      "coalesced": {
+        "count": 16,
+        "counts": {
+          "committed": 16,
+          "conflicts": 0,
+          "heads": 0,
+          "puts": 16
+        },
+        "denied": 0,
+        "divergent": 0,
+        "elapsed_ns": 1029958,
+        "matches": true,
+        "objects": "586624d7c539611c49ebb659b0e8eea6c79140fa5eb0e84189c792f34ef505f1",
+        "responses": "9b54f4c9060a520925cd997e5bbb13be27e45933988ad67f9a0df0403ae0b7b4",
+        "usd": "4.50"
+      },
+      "direct": {
+        "count": 16,
+        "counts": {
+          "committed": 16,
+          "conflicts": 0,
+          "heads": 0,
+          "puts": 16
+        },
+        "denied": 0,
+        "divergent": 0,
+        "elapsed_ns": 856958,
+        "matches": true,
+        "objects": "586624d7c539611c49ebb659b0e8eea6c79140fa5eb0e84189c792f34ef505f1",
+        "responses": "9b54f4c9060a520925cd997e5bbb13be27e45933988ad67f9a0df0403ae0b7b4",
+        "usd": "4.50"
+      }
+    },
+    "within-allowance": {
+      "coalesced": {
+        "count": 1,
+        "counts": {
+          "committed": 1,
+          "conflicts": 0,
+          "heads": 0,
+          "puts": 1
+        },
+        "denied": 0,
+        "divergent": 0,
+        "elapsed_ns": 1015375,
+        "matches": true,
+        "objects": "bfcd9bbc0a9f13feeb69c313f12b1409ec171ae7bcdc3b9a27eb94eeed47a87e",
+        "responses": "9b54f4c9060a520925cd997e5bbb13be27e45933988ad67f9a0df0403ae0b7b4",
+        "usd": "0.00"
+      },
+      "direct": {
+        "count": 1,
+        "counts": {
+          "committed": 1,
+          "conflicts": 15,
+          "heads": 15,
+          "puts": 16
+        },
+        "denied": 0,
+        "divergent": 0,
+        "elapsed_ns": 993375,
+        "matches": true,
+        "objects": "bfcd9bbc0a9f13feeb69c313f12b1409ec171ae7bcdc3b9a27eb94eeed47a87e",
+        "responses": "9b54f4c9060a520925cd997e5bbb13be27e45933988ad67f9a0df0403ae0b7b4",
+        "usd": "0.00"
+      }
+    }
+  },
+  "suite": "r2-conditional-publish-attempt-cost",
+  "version": 1
+}

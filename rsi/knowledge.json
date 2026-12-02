@@ -144,6 +144,19 @@
         "architecture"
       ]
     },
+    "conditional-r2-write-effect-versus-attempts": {
+      "conditions": "The source documents billing for a failed authorized conditional PutObject. The fixture models immutable versions and local request joining. Keep scope and expected digest in the key, authorize first, and account for independent workers, receipt loss and external coordination separately.",
+      "evidence": "rsi/evidence/r2-conditional-publish-attempt-cost.json",
+      "lesson": "Sixteen concurrent callers produced one committed effect in both arms. Worker-local reuse used one attempt and no verification reads instead of 16 attempts and 15 reads. Four worker instances still made four attempts. Content conflicts and denials stayed intact.",
+      "status": "validated",
+      "tags": [
+        "cloudflare",
+        "r2",
+        "storage",
+        "runtime",
+        "pricing"
+      ]
+    },
     "deadline-aware-batch-formation": {
       "conditions": "Use FIFO jobs compatible with one worker group and caller-provided handoff wait limits. Treat the result as group formation only. Measure database service, queue backpressure and job execution separately.",
       "evidence": "rsi/evidence/deadline-aware-ledger-batch-replay.json",
