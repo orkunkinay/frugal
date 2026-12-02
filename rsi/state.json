@@ -1371,6 +1371,7 @@
       "suite": "vercel-beta-schedules"
     },
     "wrangler-observability-declaration-evidence": {
+      "baseline_commit": "1f9ee3691fbb3232ebccfcb5062d15874ecd1c6e",
       "estimate": {
         "confidence": ".94",
         "effort_usd": 4,
@@ -1384,8 +1385,12 @@
         "seconds": 58,
         "tokens": 7400
       },
+      "evidence": "rsi/evidence/wrangler-observability-declaration-evidence.json",
+      "evidence_sha256": "152e34d70cbb13d777b3b20922f2fcab16ca41a5f24cbdd2e0770f5b93401833",
+      "experiment_elapsed_ms": "11",
       "hypothesis": "Discover locally declared observability collection settings before making byte-cost recommendations. Verify root and environment boundaries, malformed values, explicit export, lack of deployment proof, and no secret identifiers or extra file reads.",
-      "status": "queued",
+      "protocol_anchor": "7edd8486444512008f2761222e2c505b7b1d7f7b",
+      "status": "accepted",
       "suite": "wrangler-observability-declaration-evidence"
     },
     "wrangler-r2-declaration-discovery": {

@@ -546,6 +546,18 @@
         "caching"
       ]
     },
+    "review-declared-workers-telemetry": {
+      "conditions": "Repository declarations do not establish the deployed environment, defaults, effective inheritance, or accepted bytes. Check export costs and preserve operational and security signals before changing sampling or persistence.",
+      "evidence": "rsi/evidence/wrangler-observability-declaration-evidence.json",
+      "lesson": "Wrangler JSON, JSONC, and TOML can expose independent log and trace controls in a local scan. All 14 fixtures preserved existing reads and graph evidence after removing the new details. Destination and environment names remained private.",
+      "status": "validated",
+      "tags": [
+        "cloudflare",
+        "observability",
+        "configuration",
+        "discovery"
+      ]
+    },
     "revoke-inherited-async-reservations": {
       "conditions": "Make task lifetime explicit and use structured concurrency where possible. A closed local allowance only prevents later reservations. Work sent before closure can still finish and must remain accounted for.",
       "evidence": "rsi/evidence/close-inherited-model-attempt-scope.json",

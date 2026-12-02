@@ -1,0 +1,452 @@
+{
+  "baseline_commit": "1f9ee3691fbb3232ebccfcb5062d15874ecd1c6e",
+  "candidate_base": "09c62c7e53ad31e2aabfa7f6dcc3509cad2a989a",
+  "candidate_dirty": false,
+  "elapsed_ms": 11,
+  "passed": true,
+  "protocol_anchor": "7edd8486444512008f2761222e2c505b7b1d7f7b",
+  "protocol_digest": "adfa40bed009dc9e3f2e22e7b1d093647ec1f0ed06d3af9c70512655615e13f1",
+  "rows": {
+    "broken": {
+      "brief": false,
+      "meters": [],
+      "overflow": null,
+      "prior": [
+        "f512f002c60c9e417e07b9802069dcabefa024b640988d442ce78e00c48fa1c4",
+        "f835fa38c777f17f94ff57423a0b21cbbcbdd8ee7747c67477ddd377116502d5"
+      ],
+      "private": true,
+      "provider": null,
+      "reads": [
+        [
+          "wrangler.jsonc"
+        ],
+        [
+          "wrangler.jsonc"
+        ]
+      ],
+      "rows": null
+    },
+    "capped": {
+      "brief": true,
+      "meters": [
+        "meter:cloudflare-observability/ingestion_gb",
+        "meter:cloudflare-observability/storage_gb_month"
+      ],
+      "overflow": 6,
+      "prior": [
+        "928634f507c21ca45878ea7bcd68f552985b211bce75827943d5c74e574bf2dc",
+        "f835fa38c777f17f94ff57423a0b21cbbcbdd8ee7747c67477ddd377116502d5"
+      ],
+      "private": true,
+      "provider": [
+        {
+          "kind": "observability-settings",
+          "line": 1,
+          "path": "wrangler.json"
+        }
+      ],
+      "reads": [
+        [
+          "wrangler.json"
+        ],
+        [
+          "wrangler.json"
+        ]
+      ],
+      "rows": {
+        "first": {
+          "enabled": true,
+          "path": "wrangler.json",
+          "scope": "environment"
+        },
+        "rows": 64
+      }
+    },
+    "comment-only": {
+      "brief": false,
+      "meters": [],
+      "overflow": null,
+      "prior": [
+        "f512f002c60c9e417e07b9802069dcabefa024b640988d442ce78e00c48fa1c4",
+        "f835fa38c777f17f94ff57423a0b21cbbcbdd8ee7747c67477ddd377116502d5"
+      ],
+      "private": true,
+      "provider": null,
+      "reads": [
+        [
+          "wrangler.jsonc"
+        ],
+        [
+          "wrangler.jsonc"
+        ]
+      ],
+      "rows": null
+    },
+    "empty": {
+      "brief": false,
+      "meters": [],
+      "overflow": null,
+      "prior": [
+        "928634f507c21ca45878ea7bcd68f552985b211bce75827943d5c74e574bf2dc",
+        "f835fa38c777f17f94ff57423a0b21cbbcbdd8ee7747c67477ddd377116502d5"
+      ],
+      "private": true,
+      "provider": null,
+      "reads": [
+        [
+          "wrangler.json"
+        ],
+        [
+          "wrangler.json"
+        ]
+      ],
+      "rows": null
+    },
+    "environment": {
+      "brief": true,
+      "meters": [
+        "meter:cloudflare-observability/ingestion_gb",
+        "meter:cloudflare-observability/storage_gb_month"
+      ],
+      "overflow": null,
+      "prior": [
+        "4f5c3c21b489ddd43cf5cdd5cc4d40394d285d8d5d2255210eecbc36af4cf419",
+        "f835fa38c777f17f94ff57423a0b21cbbcbdd8ee7747c67477ddd377116502d5"
+      ],
+      "private": true,
+      "provider": [
+        {
+          "kind": "observability-settings",
+          "line": 1,
+          "path": "worker/wrangler.jsonc"
+        }
+      ],
+      "reads": [
+        [
+          "worker/wrangler.jsonc"
+        ],
+        [
+          "worker/wrangler.jsonc"
+        ]
+      ],
+      "rows": [
+        {
+          "enabled": true,
+          "path": "worker/wrangler.jsonc",
+          "scope": "root"
+        },
+        {
+          "enabled": false,
+          "logs": {
+            "enabled": true,
+            "head_sampling_rate": "0"
+          },
+          "path": "worker/wrangler.jsonc",
+          "scope": "environment"
+        }
+      ]
+    },
+    "escaped": {
+      "brief": true,
+      "meters": [
+        "meter:cloudflare-observability/ingestion_gb",
+        "meter:cloudflare-observability/storage_gb_month"
+      ],
+      "overflow": null,
+      "prior": [
+        "928634f507c21ca45878ea7bcd68f552985b211bce75827943d5c74e574bf2dc",
+        "f835fa38c777f17f94ff57423a0b21cbbcbdd8ee7747c67477ddd377116502d5"
+      ],
+      "private": true,
+      "provider": [
+        {
+          "kind": "observability-settings",
+          "line": 1,
+          "path": "wrangler.json"
+        }
+      ],
+      "reads": [
+        [
+          "wrangler.json"
+        ],
+        [
+          "wrangler.json"
+        ]
+      ],
+      "rows": [
+        {
+          "enabled": false,
+          "path": "wrangler.json",
+          "scope": "root"
+        }
+      ]
+    },
+    "invalid": {
+      "brief": true,
+      "meters": [
+        "meter:cloudflare-observability/ingestion_gb",
+        "meter:cloudflare-observability/storage_gb_month"
+      ],
+      "overflow": null,
+      "prior": [
+        "928634f507c21ca45878ea7bcd68f552985b211bce75827943d5c74e574bf2dc",
+        "f835fa38c777f17f94ff57423a0b21cbbcbdd8ee7747c67477ddd377116502d5"
+      ],
+      "private": true,
+      "provider": [
+        {
+          "kind": "observability-settings",
+          "line": 1,
+          "path": "wrangler.json"
+        }
+      ],
+      "reads": [
+        [
+          "wrangler.json"
+        ],
+        [
+          "wrangler.json"
+        ]
+      ],
+      "rows": [
+        {
+          "logs": {
+            "enabled": true,
+            "unresolved_fields": [
+              "head_sampling_rate",
+              "persist"
+            ]
+          },
+          "path": "wrangler.json",
+          "scope": "root",
+          "traces": {
+            "unresolved_fields": [
+              "head_sampling_rate",
+              "destinations"
+            ]
+          },
+          "unresolved_fields": [
+            "enabled",
+            "head_sampling_rate"
+          ]
+        }
+      ]
+    },
+    "nested": {
+      "brief": true,
+      "meters": [
+        "meter:cloudflare-observability/ingestion_gb",
+        "meter:cloudflare-observability/storage_gb_month"
+      ],
+      "overflow": null,
+      "prior": [
+        "f352dcbb6572cb71e42c7c22e08f71ca0b3451a34458a224f5a47237e60e9ed9",
+        "f835fa38c777f17f94ff57423a0b21cbbcbdd8ee7747c67477ddd377116502d5"
+      ],
+      "private": true,
+      "provider": [
+        {
+          "kind": "observability-settings",
+          "line": 1,
+          "path": "wrangler.toml"
+        }
+      ],
+      "reads": [
+        [
+          "wrangler.toml"
+        ],
+        [
+          "wrangler.toml"
+        ]
+      ],
+      "rows": [
+        {
+          "enabled": true,
+          "logs": {
+            "enabled": true,
+            "export_configured": true,
+            "invocation_logs": false,
+            "persist": false
+          },
+          "path": "wrangler.toml",
+          "scope": "root",
+          "traces": {
+            "enabled": true,
+            "head_sampling_rate": "0.01",
+            "persist": true
+          }
+        }
+      ]
+    },
+    "non-finite": {
+      "brief": true,
+      "meters": [
+        "meter:cloudflare-observability/ingestion_gb",
+        "meter:cloudflare-observability/storage_gb_month"
+      ],
+      "overflow": null,
+      "prior": [
+        "f352dcbb6572cb71e42c7c22e08f71ca0b3451a34458a224f5a47237e60e9ed9",
+        "f835fa38c777f17f94ff57423a0b21cbbcbdd8ee7747c67477ddd377116502d5"
+      ],
+      "private": true,
+      "provider": [
+        {
+          "kind": "observability-settings",
+          "line": 1,
+          "path": "wrangler.toml"
+        }
+      ],
+      "reads": [
+        [
+          "wrangler.toml"
+        ],
+        [
+          "wrangler.toml"
+        ]
+      ],
+      "rows": [
+        {
+          "path": "wrangler.toml",
+          "scope": "root",
+          "unresolved_fields": [
+            "head_sampling_rate"
+          ]
+        }
+      ]
+    },
+    "ordinary": {
+      "brief": false,
+      "meters": [],
+      "overflow": null,
+      "prior": [
+        "f352dcbb6572cb71e42c7c22e08f71ca0b3451a34458a224f5a47237e60e9ed9",
+        "f835fa38c777f17f94ff57423a0b21cbbcbdd8ee7747c67477ddd377116502d5"
+      ],
+      "private": true,
+      "provider": null,
+      "reads": [
+        [
+          "wrangler.toml"
+        ],
+        [
+          "wrangler.toml"
+        ]
+      ],
+      "rows": null
+    },
+    "r2-together": {
+      "brief": true,
+      "meters": [
+        "meter:cloudflare-observability/ingestion_gb",
+        "meter:cloudflare-observability/storage_gb_month"
+      ],
+      "overflow": null,
+      "prior": [
+        "f3b12cc14c9869ff6d36ffc8fad2fa6c2d26e9ddf01009dc9aa9b1deb956cef1",
+        "2eff0fcbdd1e79e7f2462127199aca70e7f11d74432ab2c6b499023d0f8dfdf7"
+      ],
+      "private": true,
+      "provider": [
+        {
+          "kind": "observability-settings",
+          "line": 1,
+          "path": "wrangler.json"
+        }
+      ],
+      "reads": [
+        [
+          "wrangler.json"
+        ],
+        [
+          "wrangler.json"
+        ]
+      ],
+      "rows": [
+        {
+          "logs": {
+            "enabled": true
+          },
+          "path": "wrangler.json",
+          "scope": "root"
+        }
+      ]
+    },
+    "root": {
+      "brief": true,
+      "meters": [
+        "meter:cloudflare-observability/ingestion_gb",
+        "meter:cloudflare-observability/storage_gb_month"
+      ],
+      "overflow": null,
+      "prior": [
+        "928634f507c21ca45878ea7bcd68f552985b211bce75827943d5c74e574bf2dc",
+        "f835fa38c777f17f94ff57423a0b21cbbcbdd8ee7747c67477ddd377116502d5"
+      ],
+      "private": true,
+      "provider": [
+        {
+          "kind": "observability-settings",
+          "line": 1,
+          "path": "wrangler.json"
+        }
+      ],
+      "reads": [
+        [
+          "wrangler.json"
+        ],
+        [
+          "wrangler.json"
+        ]
+      ],
+      "rows": [
+        {
+          "enabled": true,
+          "head_sampling_rate": "0.25",
+          "path": "wrangler.json",
+          "scope": "root"
+        }
+      ]
+    },
+    "unrelated": {
+      "brief": false,
+      "meters": [],
+      "overflow": null,
+      "prior": [
+        "928634f507c21ca45878ea7bcd68f552985b211bce75827943d5c74e574bf2dc",
+        "f835fa38c777f17f94ff57423a0b21cbbcbdd8ee7747c67477ddd377116502d5"
+      ],
+      "private": true,
+      "provider": null,
+      "reads": [
+        [
+          "wrangler.json"
+        ],
+        [
+          "wrangler.json"
+        ]
+      ],
+      "rows": null
+    },
+    "wrong-file": {
+      "brief": false,
+      "meters": [],
+      "overflow": null,
+      "prior": [
+        "9595f772384741a8f9307309f65d754f698a277369ebf5d7176e830ce28eb2a9",
+        "73d770be9f718bd3f7a7739a2215b48d5a1e5fec9d68c1668cecb3b859d9ec1e"
+      ],
+      "private": true,
+      "provider": null,
+      "reads": [
+        [],
+        []
+      ],
+      "rows": null
+    }
+  },
+  "suite": "wrangler-observability-declaration-evidence",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
