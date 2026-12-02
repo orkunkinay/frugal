@@ -13,6 +13,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "prefix-only-compression-transfer": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "bounded-audit-history-frontier": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "offline-discovery-git-diff": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                   "benchmarks/rsi_local_audit_git.py"),
@@ -206,6 +207,8 @@ SUITES = {
     "incomplete-candidate-evidence": ("rsi/evidence-completeness-protocol-v1.json",
                                       "benchmarks/rsi_evidence_completeness.py"),
     "paired-net-value-scenarios": ("rsi/paired-net-value-protocol-v1.json", "benchmarks/rsi_paired_net_value.py"),
+    "prefix-only-compression-transfer": ("rsi/prefix-compression-protocol-v1.json",
+                                         "benchmarks/rsi_prefix_compression.py"),
     "bounded-audit-history-frontier": ("rsi/audit-history-frontier-protocol-v1.json",
                                        "benchmarks/rsi_audit_history_frontier.py"),
     "offline-discovery-git-diff": ("rsi/local-diff-git-protocol-v1.json", "benchmarks/rsi_local_diff_git.py"),
@@ -1198,6 +1201,27 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                          and (key in contract["invalid"] or (row["equals"] is True
                               and [row["values"], row["diag"]] == contract["expected"][key]))
                          for key, row in rows.items())
+        elif suite == "prefix-only-compression-transfer":
+            for name, row in rows.items():
+                old = reference[name]
+                if (old["prefix"] is not None or number(old["raw_bytes"]) != number(row["raw_bytes"])
+                        or any(value != old["full"][field] for field, value in row["full"].items() if field != "median_ns")
+                        or not all(result["stable"] is result["exact"] is result["allowed"] is True
+                                   and number(result["bytes"]) <= number(row["raw_bytes"])
+                                   and result["samples"] == contract["repetitions"] and number(result["median_ns"]) > 0
+                                   for result in (row["full"], row["prefix"]))):
+                    raise ValueError("invalid matched compression control")
+            calibration = [rows[name] for name in contract["calibration"]]
+            full_saved = sum(number(row["raw_bytes"]) - number(row["full"]["bytes"]) for row in calibration)
+            probe_saved = sum(number(row["raw_bytes"]) - number(row["prefix"]["bytes"]) for row in calibration)
+            full_work = sum(number(row["full"]["compressor_input_bytes"]) for row in calibration)
+            probe_work = sum(number(row["prefix"]["compressor_input_bytes"]) for row in calibration)
+            passed = (100 * probe_saved >= number(contract["training_retention_percent"]) * full_saved
+                      and 100 * probe_work <= number(contract["training_input_percent"]) * full_work
+                      and all(100 * (number(rows[name]["raw_bytes"]) - number(rows[name]["prefix"]["bytes"]))
+                              >= number(contract["holdout_retention_percent"])
+                              * (number(rows[name]["raw_bytes"]) - number(rows[name]["full"]["bytes"]))
+                              for name in contract["holdout"]))
         elif suite == "bounded-audit-history-frontier":
             passed = True
             for name, row in rows.items():
