@@ -1,0 +1,271 @@
+{
+  "baseline_commit": "94c1be294efa38935f9997df836e68228cce454d",
+  "candidate_base": "099adaa4663c0f5c34ad11985fadf143d2aa2657",
+  "candidate_dirty": false,
+  "elapsed_ms": 1589,
+  "passed": true,
+  "protocol_anchor": "7ab8b52a469191b0c58acf4f8a4151bf6598f554",
+  "protocol_digest": "ab1fb993fd813157322a709353535eaa5b784653065b1feb1fd5428f940d85d3",
+  "rows": {
+    "bad-digest": {
+      "available": true,
+      "counts": [
+        200,
+        200
+      ],
+      "export_status": 2,
+      "gate": null,
+      "legacy": [
+        "20000",
+        "200"
+      ],
+      "private": true
+    },
+    "changed-output": {
+      "available": true,
+      "counts": [
+        200,
+        200
+      ],
+      "coverage": "partial",
+      "export_status": 0,
+      "gate": [
+        1,
+        [
+          "pass"
+        ],
+        "different"
+      ],
+      "known_duration": true,
+      "legacy": [
+        "20000",
+        "200"
+      ],
+      "no_cost": true,
+      "private": true,
+      "values": [
+        "200",
+        "1",
+        "1"
+      ],
+      "version": 1,
+      "window": {
+        "end": "2026-10-01T10:00:01Z",
+        "start": "2026-10-01T10:00:00Z"
+      }
+    },
+    "cost-unavailable": {
+      "available": true,
+      "counts": [
+        200,
+        200
+      ],
+      "coverage": "partial",
+      "export_status": 0,
+      "gate": [
+        1,
+        [
+          "pass",
+          "unknown"
+        ],
+        "matched"
+      ],
+      "known_duration": true,
+      "legacy": [
+        "20000",
+        "200"
+      ],
+      "no_cost": true,
+      "private": true,
+      "values": [
+        "200",
+        "1",
+        "1"
+      ],
+      "version": 1,
+      "window": {
+        "end": "2026-10-01T10:00:01Z",
+        "start": "2026-10-01T10:00:00Z"
+      }
+    },
+    "different-workload": {
+      "available": true,
+      "counts": [
+        200,
+        200
+      ],
+      "coverage": "partial",
+      "export_status": 0,
+      "gate": [
+        2,
+        [],
+        null
+      ],
+      "known_duration": true,
+      "legacy": [
+        "20000",
+        "200"
+      ],
+      "no_cost": true,
+      "private": true,
+      "values": [
+        "200",
+        "1",
+        "1"
+      ],
+      "version": 1,
+      "window": {
+        "end": "2026-10-01T10:00:01Z",
+        "start": "2026-10-01T10:00:00Z"
+      }
+    },
+    "indexed": {
+      "available": true,
+      "counts": [
+        200,
+        200
+      ],
+      "coverage": "partial",
+      "export_status": 0,
+      "gate": [
+        0,
+        [
+          "pass"
+        ],
+        "matched"
+      ],
+      "known_duration": true,
+      "legacy": [
+        "20000",
+        "200"
+      ],
+      "no_cost": true,
+      "private": true,
+      "values": [
+        "200",
+        "1",
+        "1"
+      ],
+      "version": 1,
+      "window": {
+        "end": "2026-10-01T10:00:01Z",
+        "start": "2026-10-01T10:00:00Z"
+      }
+    },
+    "missing-output": {
+      "available": true,
+      "counts": [
+        200,
+        200
+      ],
+      "coverage": "partial",
+      "export_status": 0,
+      "gate": [
+        1,
+        [
+          "pass"
+        ],
+        "unknown"
+      ],
+      "known_duration": true,
+      "legacy": [
+        "20000",
+        "200"
+      ],
+      "no_cost": true,
+      "private": true,
+      "values": [
+        "200",
+        "1",
+        "1"
+      ],
+      "version": 1,
+      "window": {
+        "end": "2026-10-01T10:00:01Z",
+        "start": "2026-10-01T10:00:00Z"
+      }
+    },
+    "missing-scan": {
+      "available": true,
+      "counts": [
+        200,
+        200
+      ],
+      "coverage": "partial",
+      "export_status": 0,
+      "gate": [
+        1,
+        [
+          "unknown"
+        ],
+        "matched"
+      ],
+      "known_duration": true,
+      "legacy": [
+        "20000",
+        "200"
+      ],
+      "no_cost": true,
+      "private": true,
+      "values": [
+        null,
+        "1",
+        "1"
+      ],
+      "version": 1,
+      "window": {
+        "end": "2026-10-01T10:00:01Z",
+        "start": "2026-10-01T10:00:00Z"
+      }
+    },
+    "planned-only": {
+      "available": true,
+      "counts": [
+        200,
+        200
+      ],
+      "export_status": 2,
+      "gate": null,
+      "legacy": [
+        "20000",
+        "200"
+      ],
+      "private": true
+    },
+    "regression": {
+      "available": true,
+      "counts": [
+        200,
+        200
+      ],
+      "coverage": "partial",
+      "export_status": 0,
+      "gate": [
+        1,
+        [
+          "violation"
+        ],
+        "matched"
+      ],
+      "known_duration": true,
+      "legacy": [
+        "20000",
+        "200"
+      ],
+      "no_cost": true,
+      "private": true,
+      "values": [
+        "20000",
+        "1",
+        "0"
+      ],
+      "version": 1,
+      "window": {
+        "end": "2026-10-01T10:00:01Z",
+        "start": "2026-10-01T10:00:00Z"
+      }
+    }
+  },
+  "suite": "postgres-plan-policy-proxies",
+  "version": 1
+}

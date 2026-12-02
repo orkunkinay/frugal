@@ -754,6 +754,7 @@
       "suite": "postgres-execution-plan-evidence"
     },
     "postgres-plan-policy-proxies": {
+      "baseline_commit": "94c1be294efa38935f9997df836e68228cce454d",
       "estimate": {
         "confidence": ".9",
         "effort_usd": 1,
@@ -767,7 +768,29 @@
         "seconds": 28,
         "tokens": 3400
       },
+      "evidence": "rsi/evidence/postgres-plan-policy-proxies.json",
+      "evidence_sha256": "91cf395edc24d6e81c6e7ba2db8a70f17e36196adb2e2173eb8ae9c94164bf0d",
+      "experiment_elapsed_ms": "1589",
       "hypothesis": "Export observed plan work as partial measurement input to existing regression gates. A partial index should lower scan work for the same query output without turning plan estimates or absent costs into passing evidence.",
+      "protocol_anchor": "7ab8b52a469191b0c58acf4f8a4151bf6598f554",
+      "status": "accepted",
+      "suite": "postgres-plan-policy-proxies"
+    },
+    "postgres-read-only-index-benefit": {
+      "estimate": {
+        "confidence": ".83",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".9",
+        "impact_usd": 64,
+        "implementation_usd": 7,
+        "information_usd": 24,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 22,
+        "tokens": 3500
+      },
+      "hypothesis": "A partial index with a 100-fold reduction in observed scan visits is an unqualified improvement when the same table serves reads and writes. Test a matched read and write fixture with predicate-eligible and ineligible inserts and compare WAL and durable size.",
       "status": "queued",
       "suite": null
     },

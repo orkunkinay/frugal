@@ -406,6 +406,18 @@
         "sensitivity"
       ]
     },
+    "postgres-matched-scan-gates": {
+      "conditions": "Use executed plans in the same fixture and fingerprint the independent actual response. Keep environment, data, demand and permissions fixed. Measure write maintenance, storage and latency separately before recommending an index.",
+      "evidence": "rsi/evidence/postgres-plan-policy-proxies.json",
+      "lesson": "The existing measured policy gate caught an index-removal regression from 200 to 20,000 local scan visits while identical query output still matched. Missing observations or output evidence and absent cost failed their required checks.",
+      "status": "validated",
+      "tags": [
+        "database",
+        "measurement",
+        "quality",
+        "policy"
+      ]
+    },
     "priced-lagged-budget-headroom": {
       "conditions": "The modeled price applies the whole-cycle fixed fee and allowances to reported or estimated cumulative usage. It does not represent a current invoice. Budget headroom remains conditional on the supplied rate bands and complete billing scope.",
       "evidence": "rsi/evidence/priced-reporting-gap-headroom.json",
