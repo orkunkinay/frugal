@@ -575,6 +575,7 @@
       "suite": "interval-frontier"
     },
     "instance-local-coalescing": {
+      "baseline_commit": "de5bb070abd4bdf4af7df2cb53c534baad1d6d0f",
       "estimate": {
         "confidence": ".85",
         "effort_usd": 1,
@@ -588,9 +589,13 @@
         "seconds": 28,
         "tokens": 3500
       },
+      "evidence": "rsi/evidence/instance-local-coalescing.json",
+      "evidence_sha256": "371929dfce56da3bcba14439bf5465f00b6f68647ff400f48bb892f4dbed2007",
+      "experiment_elapsed_ms": "16",
       "hypothesis": "Measure how routing equivalent work to separate workers changes modeled coalescing savings. Keep global estimates visible and use real shared-state scope before drawing a conclusion.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "6368c8b1242a32351c9a7be46c8200d5d45e2287",
+      "status": "accepted",
+      "suite": "instance-local-coalescing"
     },
     "javascript-iteration-scope": {
       "baseline_commit": "2be6dfbe0c5e4a451793d5d74ee2c95a961a41ac",
@@ -1246,6 +1251,24 @@
       "protocol_anchor": "b63c597afc8319d279cac2f8187e8c90eda06d43",
       "status": "accepted",
       "suite": "traffic-mix-decomposition"
+    },
+    "transferable-coalescing-wait": {
+      "estimate": {
+        "confidence": ".48",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".92",
+        "impact_usd": 54,
+        "implementation_usd": 3,
+        "information_usd": 18,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 24,
+        "tokens": 3000
+      },
+      "hypothesis": "Test whether a wait chosen from a calibration trace still meets the same extra-latency budget on unseen timing and routing patterns. Compare a fixed wait equal to the allowed delay and preserve evidence of trade-offs even if transfer fails.",
+      "status": "queued",
+      "suite": null
     },
     "unused-loop-closure-signal": {
       "baseline_commit": "6f2129495f651574d796c901897bc9a52c7e9239",

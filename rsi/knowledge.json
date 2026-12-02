@@ -378,9 +378,9 @@
       ]
     },
     "overlapping-equivalent-origin-work": {
-      "conditions": "Use only independent, successful origin operations with an exact match for authorization, representation and revision. Compare matched traffic and record both resource use and wait times. Count every timeout fallback that starts, even when the shared result wins. Optimize the allowed extra wait against the exact replay and remeasure real timing and costs before deploying.",
-      "evidence": "rsi/evidence/coalescing-latency-constrained-selection.json",
-      "lesson": "A 12-request overlapping burst needed one origin start, and the disjoint control saved none. Joining a slow leader saved two starts while making two requests slower, one by 185 ms. A fixed 20 ms wait cap removed all savings in the slow-leader replay while retaining savings in an ordinary burst. An exhaustive comparison agreed on all 60 seeded traces. Prefer standalone when every feasible sharing policy launches the original amount of work.",
+      "conditions": "Use only independent, successful origin operations with an exact match for authorization, representation and revision. Compare matched traffic and record both resource use and wait times. Count every timeout fallback that starts, even when the shared result wins. Optimize the allowed extra wait against the exact replay and remeasure real timing and costs before deploying. Measure which workers can share state and price any cross-worker coordination separately.",
+      "evidence": "rsi/evidence/instance-local-coalescing.json",
+      "lesson": "A 12-request overlapping burst needed one origin start, and the disjoint control saved none. Joining a slow leader saved two starts while making two requests slower, one by 185 ms. A fixed 20 ms wait cap removed all savings in the slow-leader replay while retaining savings in an ordinary burst. An exhaustive comparison agreed on all 60 seeded traces. Prefer standalone when every feasible sharing policy launches the original amount of work. Four workers turned one modeled shared start into four. Variable leader duration also allowed the reverse at a latency cost.",
       "status": "validated",
       "tags": [
         "caching",
