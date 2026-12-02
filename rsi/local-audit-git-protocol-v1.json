@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "suites": {
+    "offline-audit-git-object-access": {
+      "scenarios": ["complete", "local-pins", "quick", "missing-pins", "batch-missing", "legacy-no-lazy-variable"],
+      "cold": ["missing-pins", "batch-missing", "legacy-no-lazy-variable"],
+      "quality": "Use real partial Git clones of a disposable file-transport fixture. The optimized audit must never start a transport or write fetched pack files. Complete and previously hydrated evidence and quick checks keep their results. Incomplete pins remain unverified, including when the modern no-lazy-fetch variable is removed from a Git subprocess."
+    }
+  }
+}
