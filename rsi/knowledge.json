@@ -506,6 +506,19 @@
         "analysis"
       ]
     },
+    "r2-index-demand-trigger": {
+      "conditions": "Use a bounded per-worker record with verified scope and revision. Tests used a sequential authoritative fixture. Two observations do not prove future reuse. Distributed publication, coordination, and worker resets need separate costs and quality controls.",
+      "evidence": "rsi/evidence/r2-list-index-demand-warmup.json",
+      "lesson": "Two-read warmup kept the $0.015 read-heavy projection and restored $4.50 for the update-heavy case by avoiding 13 speculative writes. Exactly two reads still wrote an unused index, and worker metadata eviction reduced reuse.",
+      "status": "validated",
+      "tags": [
+        "cloudflare",
+        "r2",
+        "storage",
+        "architecture",
+        "pricing"
+      ]
+    },
     "r2-list-on-read-versus-versioned-index": {
       "conditions": "The writer already has the source key set and the reader has a trusted current version after authorization. Publication writes and index storage are included in the example. Sequential local counts and monthly assumptions do not prove remote concurrency or bill savings.",
       "evidence": "rsi/evidence/r2-versioned-list-index-economics.json",
