@@ -1,0 +1,86 @@
+{
+  "candidate_base": "b64f31dcde6f92208dd3161748fbb029b54dd627",
+  "candidate_dirty": false,
+  "elapsed_ms": 1440,
+  "passed": null,
+  "protocol_anchor": "b64f31dcde6f92208dd3161748fbb029b54dd627",
+  "protocol_digest": "005cb1d32c6a972ec95e634b38321189502ef0044e89ae7d55f1d0ab85f3d603",
+  "rows": {
+    "mixed": {
+      "functions": {
+        "leaf": {
+          "calls": 192,
+          "inclusive_ms": "59.600204",
+          "self_ms": "59.600204"
+        },
+        "parent": {
+          "calls": 64,
+          "inclusive_ms": "39.860176",
+          "self_ms": "0.221057"
+        }
+      },
+      "inclusive_sum_ms": "99.460380",
+      "oracle": true,
+      "result": 4575840,
+      "self_sum_ms": "59.821261"
+    },
+    "nested": {
+      "functions": {
+        "leaf": {
+          "calls": 128,
+          "inclusive_ms": "28.333412",
+          "self_ms": "28.333412"
+        },
+        "parent": {
+          "calls": 64,
+          "inclusive_ms": "28.538957",
+          "self_ms": "0.205545"
+        }
+      },
+      "inclusive_sum_ms": "56.872369",
+      "oracle": true,
+      "result": 3050496,
+      "self_sum_ms": "28.538957"
+    },
+    "not-tracked": {
+      "functions": {},
+      "inclusive_sum_ms": null,
+      "oracle": true,
+      "result": 3050496,
+      "self_sum_ms": null
+    },
+    "omitted-child": {
+      "functions": {
+        "parent": {
+          "calls": 64,
+          "inclusive_ms": "27.653746",
+          "self_ms": "0.142451"
+        }
+      },
+      "inclusive_sum_ms": "27.653746",
+      "oracle": true,
+      "result": 3050496,
+      "self_sum_ms": "0.142451"
+    },
+    "top-level": {
+      "functions": {
+        "leaf": {
+          "calls": 64,
+          "inclusive_ms": "23.906163",
+          "self_ms": "23.906163"
+        },
+        "sibling": {
+          "calls": 64,
+          "inclusive_ms": "0.111409",
+          "self_ms": "0.111409"
+        }
+      },
+      "inclusive_sum_ms": "24.017572",
+      "oracle": true,
+      "result": 1529376,
+      "self_sum_ms": "24.017572"
+    }
+  },
+  "suite": "postgres-inclusive-function-time-additivity",
+  "version": 1
+}
