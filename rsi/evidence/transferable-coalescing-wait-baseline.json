@@ -1,0 +1,148 @@
+{
+  "candidate_base": "20672366d1eb0e6e6636ecbdf429f538cfb9f144",
+  "candidate_dirty": false,
+  "elapsed_ms": 1,
+  "passed": null,
+  "protocol_anchor": "20672366d1eb0e6e6636ecbdf429f538cfb9f144",
+  "protocol_digest": "d366942ed386783266eafd600e9851791c98e90a12b5a52bd56cd10cdeefa972",
+  "rows": {
+    "changed-burst": {
+      "calibration_origins": 1,
+      "candidate": {
+        "extra": 30,
+        "fallbacks": 3,
+        "origins": 4
+      },
+      "control": {
+        "extra": 4,
+        "fallbacks": 3,
+        "origins": 4
+      },
+      "limit": 4,
+      "selected_wait": 30,
+      "standalone": 4,
+      "verified": true
+    },
+    "disjoint": {
+      "calibration_origins": 5,
+      "candidate": {
+        "extra": 0,
+        "fallbacks": 0,
+        "origins": 5
+      },
+      "control": {
+        "extra": 0,
+        "fallbacks": 0,
+        "origins": 5
+      },
+      "limit": 5,
+      "selected_wait": null,
+      "standalone": 5,
+      "verified": true
+    },
+    "followers-faster": {
+      "calibration_origins": 1,
+      "candidate": {
+        "extra": 37,
+        "fallbacks": 0,
+        "origins": 1
+      },
+      "control": {
+        "extra": 5,
+        "fallbacks": 11,
+        "origins": 12
+      },
+      "limit": 5,
+      "selected_wait": 39,
+      "standalone": 12,
+      "verified": true
+    },
+    "leader-slows": {
+      "calibration_origins": 1,
+      "candidate": {
+        "extra": 39,
+        "fallbacks": 11,
+        "origins": 12
+      },
+      "control": {
+        "extra": 10,
+        "fallbacks": 11,
+        "origins": 12
+      },
+      "limit": 10,
+      "selected_wait": 39,
+      "standalone": 12,
+      "verified": true
+    },
+    "new-overlap": {
+      "calibration_origins": 3,
+      "candidate": {
+        "extra": 0,
+        "fallbacks": 0,
+        "origins": 3
+      },
+      "control": {
+        "extra": 0,
+        "fallbacks": 0,
+        "origins": 1
+      },
+      "limit": 15,
+      "selected_wait": null,
+      "standalone": 3,
+      "verified": true
+    },
+    "nonzero-safe": {
+      "calibration_origins": 2,
+      "candidate": {
+        "extra": 9,
+        "fallbacks": 1,
+        "origins": 2
+      },
+      "control": {
+        "extra": 9,
+        "fallbacks": 0,
+        "origins": 1
+      },
+      "limit": 12,
+      "selected_wait": 10,
+      "standalone": 3,
+      "verified": true
+    },
+    "stable-even": {
+      "calibration_origins": 1,
+      "candidate": {
+        "extra": 0,
+        "fallbacks": 0,
+        "origins": 1
+      },
+      "control": {
+        "extra": 0,
+        "fallbacks": 11,
+        "origins": 12
+      },
+      "limit": 0,
+      "selected_wait": 39,
+      "standalone": 12,
+      "verified": true
+    },
+    "worker-fragmentation": {
+      "calibration_origins": 1,
+      "candidate": {
+        "extra": 0,
+        "fallbacks": 0,
+        "origins": 4
+      },
+      "control": {
+        "extra": 0,
+        "fallbacks": 8,
+        "origins": 12
+      },
+      "limit": 0,
+      "selected_wait": 39,
+      "standalone": 12,
+      "verified": true
+    }
+  },
+  "suite": "transferable-coalescing-wait",
+  "version": 1
+}
