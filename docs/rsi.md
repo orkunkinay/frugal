@@ -626,6 +626,8 @@ A follow-up reference prototype tested overwrite, scope, expiry, retries and cor
 
 Two Supabase Log Drains with 100,000 events each needed two separately rounded packages. Pooling the counts would understate charges by $0.20. A drain left configured for 24 hours with zero events modeled $1.9728 at the posted hourly rate. The 12 controls took 1 ms. The profile keeps egress separate and preserves the posted decimal rate before invoice presentation or adjustments. [Drain pricing evidence](../rsi/evidence/supabase-drain-packaged-cost.json) · [Official rates](https://supabase.com/docs/guides/platform/manage-your-usage/log-drains)
 
+The matched two-destination model saved $20.026 per cycle with a synthetic $40 relay fee. With a $70 fee it cost $9.974 more. Pricing only the removed drain predicted savings in 52 of 90 generated cases where total costs tied or grew. The combined model matched all 90 independent calculations in 41 ms. This comparison includes both transfers and the relay itself. It does not establish that a shared relay meets delivery, latency or fault isolation requirements. [Fanout model evidence](../rsi/evidence/supabase-drain-fanout-total-cost.json)
+
 Structured Wrangler declarations identified all seven R2 examples and excluded ten unsupported or irrelevant cases. JSON, JSONC, TOML, named environments and separate workspace projects preserved ordinary Workers discovery and source read counts. The local suite took 11 ms. Config discoveries establish possible resources, with the deployed environment and actual usage requiring separate evidence. [Binding evidence](../rsi/evidence/wrangler-r2-declaration-discovery.json)
 
 The offline R2 Analytics importer groups reviewed action counts as Class A, Class B, free actions, or unclassified attempts. It kept a genuine zero, disclosed possible truncation and suppressed private unknown labels. In the mixed fixture it reported 23 Class A attempts and 25.5 Class B attempts from the adaptive export. All four billed operation quantities stayed unknown. Seventeen controls preserved the ordinary Workers import. The local suite took 1 ms. [Analytics import evidence](../rsi/evidence/r2-action-analytics-import.json) · [Cloudflare operations dataset](https://developers.cloudflare.com/r2/platform/metrics-analytics/#operations-dataset)
@@ -869,6 +871,7 @@ python3 benchmarks/rsi_queue_ack_isolation.py --anchor d168aff --baseline d30b21
 python3 benchmarks/rsi_queue_pointer_economics.py --anchor d78fba1 --baseline 6f152f8
 python3 benchmarks/rsi_queue_pointer_contract.py --anchor b16166a --baseline fe7d1e7
 python3 benchmarks/rsi_supabase_log_drain_pricing.py --anchor 95540b2 --baseline 71d2917
+python3 benchmarks/rsi_supabase_drain_fanout.py --anchor b648092 --baseline 6646edd
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
