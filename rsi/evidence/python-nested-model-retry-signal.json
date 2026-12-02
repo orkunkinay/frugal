@@ -1,0 +1,193 @@
+{
+  "baseline_commit": "91a49c837b68625409529dd16103540775d6a7fb",
+  "candidate_base": "f3d1ab1751199ca926489b2904d391e659dc3b9b",
+  "candidate_dirty": false,
+  "elapsed_ms": 11,
+  "passed": true,
+  "protocol_anchor": "b89dc3b1969cc4d94e6ebad508bcd89c9aa45270",
+  "protocol_digest": "1ad57f3de19bd6391bf9f3c98281ddb99afae7468c60ac6655468a3b70d688da",
+  "rows": {
+    "anthropic": {
+      "added": [
+        7
+      ],
+      "legacy": "8ee21b3e56a777feef1d0fdf14645d92b6287cf57e2b17ff02bfa4e6c21d3403",
+      "line": 7
+    },
+    "batch": {
+      "added": [],
+      "legacy": "ff52d6357bac0cdfd667af0d6c4ad744bc039c8ed9f9e21470ffd29320cb6440",
+      "line": 6
+    },
+    "breaks": {
+      "added": [],
+      "legacy": "bfab627c88ac6e34daae4b191becdedc8ff7066c7a8e4b98ad4b6ed5b6ff666e",
+      "line": 7
+    },
+    "client-patched": {
+      "added": [],
+      "legacy": "1ed760d97f2f2d1498868cd688edb7e2587191cc8b2bc6664392d868eeb800b4",
+      "line": 8
+    },
+    "default": {
+      "added": [
+        7
+      ],
+      "legacy": "8c9aa6364d7c18ef76b2310cfd738e3afe3cdf2d91ce71932432df3efded924c",
+      "line": 7
+    },
+    "descending": {
+      "added": [
+        7
+      ],
+      "legacy": "907445e2ed6c610ca0868967b7fc170f65edae1a6ee7ee4b6137bfe1166ef494",
+      "line": 7
+    },
+    "different-error": {
+      "added": [],
+      "legacy": "d1631ab817f4b75b967a78accdb12d4e80099e03b28ce693ffc72f3c07d358fd",
+      "line": 7
+    },
+    "different-receiver": {
+      "added": [],
+      "legacy": "32a5e63e66311a51edc1543504d0fa2b42ef7226fe4f5f53fe0af244c1ef6fdc",
+      "line": 7
+    },
+    "direct": {
+      "added": [],
+      "legacy": "0a9e1bf71d38bfe389182383dfbe7aab399fb2c94d585b64cec4acb6c2740573",
+      "line": 5
+    },
+    "error-shadow": {
+      "added": [],
+      "legacy": "ea995075b4f998395930586695ec224795d570ef2c63bbdd39c8a8057d495f1e",
+      "line": 8
+    },
+    "factory-shadow": {
+      "added": [],
+      "legacy": "6c113be268f420e5dc9eee804f061fb7c100cf6caac83d9540543b54ac99ac6d",
+      "line": 8
+    },
+    "fake-provider": {
+      "added": [],
+      "legacy": "08307f7d41a9496b0de8fdeace44d8cda52b4e28c8e29f9fd9a410636476884c",
+      "line": 7
+    },
+    "finally": {
+      "added": [],
+      "legacy": "885a106c29ef183d2caefae2cae5fcc500370a48e0f83bc9550343e587f428c2",
+      "line": 7
+    },
+    "infinite": {
+      "added": [
+        7
+      ],
+      "legacy": "140ba3b30c224867ada88b3f2eddac45e40c0841aed0e80e8401ec538d236bc7",
+      "line": 7
+    },
+    "module-patched": {
+      "added": [],
+      "legacy": "becf5f8c938a64e079133cf68eea84f2d9244f8865945508b8789366e5053567",
+      "line": 8
+    },
+    "override-off": {
+      "added": [],
+      "legacy": "30eae277b497e1510c45e00ff898d7af0a445ceaf53d8f730a65f924a0089395",
+      "line": 7
+    },
+    "override-on": {
+      "added": [
+        7
+      ],
+      "legacy": "6c4c4b751aa67850c77da2333843921461e12c689fbbc3bd018c2033f78b0d20",
+      "line": 7
+    },
+    "override-unknown": {
+      "added": [],
+      "legacy": "7d1b2a5ea36fbc442fabe98fd308326913cd0f1e007ad80fc8127440f134b11a",
+      "line": 7
+    },
+    "qualified": {
+      "added": [
+        7
+      ],
+      "legacy": "db681bcfd7547741e9a42d8d0812a2adec3bdee816e9e349302217f0dd18b8bf",
+      "line": 7
+    },
+    "raises": {
+      "added": [],
+      "legacy": "2789140bc8f6c8c1e6bd6a82189e2eaea8bbf921554313c8686b2f5fd64bbc30",
+      "line": 7
+    },
+    "range-shadow": {
+      "added": [],
+      "legacy": "c92176d2a3c3afc89368aa18c5f1d5cb43ebc07de571841daa1b9e08e541fece",
+      "line": 8
+    },
+    "range-unknown": {
+      "added": [],
+      "legacy": "dcdaff01e878d559eb7b75972b259519b3a15fa6c1e625067c61f3aa25d0a321",
+      "line": 7
+    },
+    "receiver-shadow": {
+      "added": [],
+      "legacy": "0771749102b76ca7c488921f3cb1e03cf027d2d60c229a2b8ff0efbbe8020127",
+      "line": 7
+    },
+    "returns-fallback": {
+      "added": [],
+      "legacy": "74cd84361b9f1a1567f23ad6c6030b02bcced26b8908c05b8b9e97724a85feb1",
+      "line": 7
+    },
+    "sdk-invalid": {
+      "added": [],
+      "legacy": "2f6d03944b0a61bb7e8a197b490ad92ad6b9969561400f7c37d27676c3d593fa",
+      "line": 7
+    },
+    "sdk-kwargs": {
+      "added": [],
+      "legacy": "c8d3ba3232f415660ac0de0ac04ea4d9a82f34a51bbf22c435c88dc730a55c28",
+      "line": 7
+    },
+    "sdk-off": {
+      "added": [],
+      "legacy": "8ee9022338b019ca73f5388375fe609ce029731c1dddb0682e1c26725672fa44",
+      "line": 7
+    },
+    "sdk-unknown": {
+      "added": [],
+      "legacy": "37b90dae742723413a8f028d0ec36079739efa90779d3c854cb0b29e0b6f752b",
+      "line": 7
+    },
+    "single": {
+      "added": [],
+      "legacy": "f839694f2c4f6fdb7dff23cbde1e634e5ccf358ec929da33b54a21043a2f9533",
+      "line": 7
+    },
+    "summary": {
+      "private": true,
+      "reads": 32,
+      "truncated": false
+    },
+    "untyped": {
+      "added": [
+        7
+      ],
+      "legacy": "a4397e9d0d0add0eaa16740e213c20bdd02093778b94517332d5158f409d265d",
+      "line": 7
+    },
+    "wildcard": {
+      "added": [],
+      "legacy": "1ad7f28f962b8991fd548b62198e2da16389783121e4c11723adb060fdf21dc7",
+      "line": 8
+    },
+    "wrong-provider": {
+      "added": [],
+      "legacy": "b216cd7a09c778fc79ad09e71c2b249c341e4f2d6c6dfb53b93dd64c14a81b82",
+      "line": 7
+    }
+  },
+  "suite": "python-nested-model-retry-signal",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

@@ -230,6 +230,18 @@
         "measurement"
       ]
     },
+    "explicit-python-model-retry-layers": {
+      "conditions": "Use the finding to check your installed SDK and physical attempts. The detector resolves direct module-scope SDK clients and specific loop and handler shapes. Preserve recovery and avoid treating attempts as billed tokens.",
+      "evidence": "rsi/evidence/python-nested-model-retry-signal.json",
+      "lesson": "The scan found seven directly bound model SDK calls under explicit Python retry loops. It left 25 negative controls alone, including disabled retries, shadowed names and one-shot handlers. It made the same 32 source reads and preserved existing reports.",
+      "status": "validated",
+      "tags": [
+        "ai",
+        "reliability",
+        "budget",
+        "analysis"
+      ]
+    },
     "explicit-recoverable-archival": {
       "conditions": "Archive only reviewed selections already held in Git history. The receipt identifies where to recover an entry. Summaries describe active state.",
       "evidence": "rsi/evidence/bounded-archive.json",

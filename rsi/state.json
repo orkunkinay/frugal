@@ -985,6 +985,7 @@
       "suite": "python-iteration-fanout"
     },
     "python-nested-model-retry-signal": {
+      "baseline_commit": "91a49c837b68625409529dd16103540775d6a7fb",
       "estimate": {
         "confidence": ".91",
         "effort_usd": 5,
@@ -998,8 +999,12 @@
         "seconds": 58,
         "tokens": 7900
       },
+      "evidence": "rsi/evidence/python-nested-model-retry-signal.json",
+      "evidence_sha256": "7609430260561fc07ab91f04d231c4b217c593245bc38523adf59ba05d90dfd5",
+      "experiment_elapsed_ms": "11",
       "hypothesis": "A narrowly bound Python SDK request inside an explicit application retry loop can surface physical attempt multiplication without guessing from generic loops or printing call arguments.",
-      "status": "queued",
+      "protocol_anchor": "b89dc3b1969cc4d94e6ebad508bcd89c9aa45270",
+      "status": "accepted",
       "suite": "python-nested-model-retry-signal"
     },
     "r2-action-analytics-import": {
