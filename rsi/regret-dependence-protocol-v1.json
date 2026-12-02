@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "suites": {
+    "scenario-regret-dependence": {
+      "scenarios": ["balanced", "new-reference", "constraints", "missing", "tie", "maximize", "single-feasible",
+                    "none-feasible", "revived", "shared-dominators", "wide", "seeded", "disabled", "without-metric", "bad-flag"],
+      "targets": {
+        "balanced": [["cache"], ["direct"], ["cache", "hybrid"], ["hybrid"]],
+        "new-reference": [null, null, ["hybrid"], null],
+        "revived": [null, null, ["cold", "peak"], null]
+      },
+      "errors": {"without-metric": "regret sensitivity requires a regret metric", "bad-flag": "regret sensitivity must be boolean"},
+      "quality": "Keep all original eligibility constraints and ranking unchanged. For each workload omission, recalculate only the regret from the remaining scenarios among the original efficient choices. For each sole scenario reference, test removing that alternative and recompute efficiency and ranking among remaining viable options. Match an independent enumerating oracle including alternatives newly efficient after removal. Show tied and empty results; keep disabled output byte-identical."
+    }
+  }
+}
