@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "suites": {
+    "bounded-cache-probe-exploration": {
+      "scenarios": ["stable", "churn", "recover", "expensive", "no-reserve", "free-probe", "conservative", "mispriced", "seeded"],
+      "trials": 80,
+      "beat_always": 10,
+      "min_saved": 10,
+      "outcomes": {
+        "stable": [[1, 10], -90, -27],
+        "churn": [[11, 6], 6, 2],
+        "recover": [[8, 7], -23, 2],
+        "expensive": [[11, 0], 0, 0],
+        "no-reserve": [[11, 0], 0, 0],
+        "free-probe": [[1, 10], -100, -30],
+        "conservative": [[11, 3], 3, 1],
+        "mispriced": [[11, 6], 24, 8]
+      }
+    }
+  }
+}

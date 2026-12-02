@@ -230,6 +230,24 @@
       "status": "accepted",
       "suite": "bounded-audit-history-frontier"
     },
+    "bounded-cache-probe-exploration": {
+      "estimate": {
+        "confidence": ".92",
+        "effort_usd": 4,
+        "experiment_usd": 0,
+        "generalisability": ".86",
+        "impact_usd": 72,
+        "implementation_usd": 14,
+        "information_usd": 48,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 55,
+        "tokens": 7800
+      },
+      "hypothesis": "Use a small per-window exploration reserve and credit only demonstrated avoided full reads. Preserve TTL behavior during churn while recovering version-check savings when demand stabilizes, and test violated price assumptions explicitly.",
+      "status": "queued",
+      "suite": "bounded-cache-probe-exploration"
+    },
     "bounded-cache-version-refresh": {
       "baseline_commit": "e2cacb832507ed8f5d6bb69f09ca261e1bb11a75",
       "estimate": {
