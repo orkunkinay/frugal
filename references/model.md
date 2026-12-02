@@ -86,6 +86,8 @@ All strategies receive the same requests. `conditional_after_render` and the ret
 
 For independent worker caches, supply `scope_ids` with one opaque integer per request and up to 64 distinct cache lifetimes. Use a new scope ID after a cold restart. In `scope_local`, each cache starts empty with its own copy of the selected capacity. Compare `sum_of_scope_capacities` with the shared option at the same total capacity. `sum_of_scope_peak_entries` adds individual peaks that may occur at different times. The same conditional responses transfer the same bytes in both models. [Worker routing controls](../rsi/evidence/worker-local-http-validator.json)
 
+For compression changes, compare encoded bytes, compressor work and client-decoded content across complete representative bodies. A 512-byte preview kept most savings on calibration bodies and missed more than 52 KB of savings when compression opportunity appeared later in held-out bodies. Check supported content encodings and costs at the boundary that actually compresses and transfers them. [Compression holdouts](../rsi/evidence/prefix-only-compression-transfer.json) · [HTTP content codings](https://www.rfc-editor.org/rfc/rfc9110.html#section-12.5.3)
+
 ### Test whether overlapping requests can share work
 
 Run `python3 scripts/frugal.py replay-coalescing examples/coalescing-trace.json`. The trace takes 1–20,000 rows of `[opaque_id, origin_bytes_or_null, arrival_ms, origin_duration_ms]` ordered by elapsed arrival time. Include work that would have gone to origin in both alternatives. A request joins an identical operation still in flight and receives its result at completion. A later request arriving at or after completion starts its own operation.

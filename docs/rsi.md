@@ -514,6 +514,10 @@ The offline replay matched three local HTTP cases and 120 seeded comparisons wit
 
 With one hot representation and 64 worker lifetimes, projected renders rose from one to 64 while transferred bytes remained identical. When worker isolation protected a hot key from other traffic, renders fell from 12 to nine at equal total capacity. The model matched 120 independently partitioned traces, and the 20,000-request control included all 64 scopes. The local suite took 26 ms. These are modeled effects of supplied routing, with no assumption about a provider's actual routing or concurrency. [Worker evidence](../rsi/evidence/worker-local-http-validator.json)
 
+### Rejected prediction from the start of a response
+
+Compressing a 512-byte prefix before deciding whether to compress the full body cut calibration compressor input from 403,219 to 138,072 bytes and retained 97.6% of calibration transfer savings. It lost all the savings when compressible content appeared later. The tail-heavy body went from 1,610 to 76,024 encoded bytes and the middle-heavy body from 5,619 to 57,620. All contents round-tripped and encoding eligibility stayed intact. Eight synthetic cases ran in 67 ms using Python 3.13.0 and zlib 1.2.12. The prefix rule remains a rejected benchmark prototype. [Compression evidence](../rsi/evidence/prefix-only-compression-transfer.json) · [HTTP encoding selection](https://www.rfc-editor.org/rfc/rfc9110.html#section-12.5.3)
+
 New paired benchmarks can share a runner that reads an explicit baseline revision and verifies the checkout at both boundaries. A fixture with an extra input used four Git subprocesses instead of six. Reverting a tracked edit during measurement and advancing HEAD both made a report ineligible. The harness also ignored a modified baseline copy and rejected absent committed inputs. All ten controls passed. [Evidence](../rsi/evidence/shared-frozen-benchmark-runner.json) · [Runner](../benchmarks/frozen.py)
 
 The recorder now checks that a shared-runner baseline is an unpaired report from the exact protocol and a clean revision between the anchor and the artifact commit. Eleven previously accepted mismatches were rejected. The clean and legacy controls both retained one verifier Git call once recent history was available. [Evidence](../rsi/evidence/paired-baseline-provenance.json)
@@ -693,6 +697,7 @@ python3 benchmarks/rsi_audit_blob_batch.py --anchor e0477c5 --baseline 66509c8
 python3 benchmarks/rsi_local_audit_git.py --anchor b72f789 --baseline beabded
 python3 benchmarks/rsi_local_diff_git.py --anchor 9546c74 --baseline d8f01eb
 python3 benchmarks/rsi_audit_history_frontier.py --anchor 0f039c8 --baseline ea9532d
+python3 benchmarks/rsi_prefix_compression.py --anchor d32f332 --baseline ed41ad4
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
