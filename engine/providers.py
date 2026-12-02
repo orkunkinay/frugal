@@ -12,6 +12,14 @@ class Provider:
     env_prefix: str | None = None
 
 
+WRANGLER_CONFIGS = ("wrangler.toml", "wrangler.json", "wrangler.jsonc")
+CLOUDFLARE_R2 = Provider("cloudflare-r2", (), (), (
+    "standard_storage_gb_month", "standard_class_a", "standard_class_b", "standard_retrieval_gb",
+    "infrequent_storage_gb_month", "infrequent_class_a", "infrequent_class_b", "infrequent_retrieval_gb",
+    "direct_egress_gb", "buckets",
+))
+
+
 PROVIDERS = (
     Provider("vercel", ("vercel.json",), ("@vercel/",), (
         "origin_gb", "invocations", "cpu_h", "memory_gb_h", "edge_requests", "cdn_gb",
@@ -19,9 +27,10 @@ PROVIDERS = (
     Provider("supabase", ("supabase/config.toml",), ("@supabase/", "supabase"), (
         "egress_gb", "cached_egress_gb", "compute_h",
     ), "SUPABASE"),
-    Provider("cloudflare", ("wrangler.toml", "wrangler.json", "wrangler.jsonc"),
+    Provider("cloudflare", WRANGLER_CONFIGS,
              ("@cloudflare/", "wrangler", "@opennextjs/cloudflare"),
              ("requests", "cpu_ms", "d1_rows_read", "d1_rows_written")),
+    CLOUDFLARE_R2,
     Provider("postgres", (), ("postgres", "pg", "psycopg", "psycopg2", "asyncpg"),
              ("db_queries", "db_rows", "db_egress")),
     Provider("ai-api", (), ("openai", "@ai-sdk/", "@anthropic-ai/", "anthropic"),

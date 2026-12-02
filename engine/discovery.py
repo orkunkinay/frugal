@@ -12,7 +12,7 @@ import stat
 import subprocess
 import tempfile
 
-from .providers import PROVIDERS, provider_for
+from .providers import CLOUDFLARE_R2, PROVIDERS, WRANGLER_CONFIGS, provider_for
 
 CODE = {".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx", ".py"}
 JS_CODE = CODE - {".py"}
@@ -894,6 +894,11 @@ def scan(root, base=None, *, focus=False, brief=None):
                                 custom_routing.add(path.parent)
                         except (ValueError, RecursionError):
                             pass
+        if path.name in WRANGLER_CONFIGS:
+            from .wrangler import declares_r2_binding
+
+            if declares_r2_binding(path.name, source):
+                signal(name, 1, CLOUDFLARE_R2, "r2-binding")
         if path.name == "package.json":
             try:
                 data = json.loads(source)

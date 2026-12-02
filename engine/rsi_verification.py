@@ -13,6 +13,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "wrangler-r2-declaration-discovery": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "cloudflare-r2-rounded-catalog": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                      "benchmarks/rsi_billing_increments.py"),
     "rounded-monthly-billable-quantities": ("benchmarks/frozen.py", "engine/git_evidence.py"),
@@ -230,6 +231,8 @@ SUITES = {
     "incomplete-candidate-evidence": ("rsi/evidence-completeness-protocol-v1.json",
                                       "benchmarks/rsi_evidence_completeness.py"),
     "paired-net-value-scenarios": ("rsi/paired-net-value-protocol-v1.json", "benchmarks/rsi_paired_net_value.py"),
+    "wrangler-r2-declaration-discovery": ("rsi/r2-binding-discovery-protocol-v1.json",
+                                         "benchmarks/rsi_r2_binding_discovery.py"),
     "cloudflare-r2-rounded-catalog": ("rsi/cloudflare-r2-price-protocol-v1.json",
                                      "benchmarks/rsi_cloudflare_r2_prices.py"),
     "rounded-monthly-billable-quantities": ("rsi/billing-increments-protocol-v1.json",
@@ -1238,6 +1241,16 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                          and (key in contract["invalid"] or (row["equals"] is True
                               and [row["values"], row["diag"]] == contract["expected"][key]))
                          for key, row in rows.items())
+        elif suite == "wrangler-r2-declaration-discovery":
+            passed = True
+            for name, row in rows.items():
+                old = reference[name]
+                paths = contract["positive"].get(name, [])
+                evidence = [dict(path=path, line=1, kind="r2-binding") for path in paths] if paths else None
+                passed &= (old["evidence"] is None and old["meter_count"] == 0 and row["evidence"] == evidence
+                           and row["brief"] is bool(paths) and row["private"] is True and row["claims"] == paths
+                           and row["legacy"] == old["legacy"] and row["reads"] == old["reads"]
+                           and row["meter_count"] == (contract["meter_count"] if paths else 0))
         elif suite == "cloudflare-r2-rounded-catalog":
             passed = rows["workers"] == reference["workers"] and rows["workers"]["total"] == "6.5"
             for name, row in rows.items():
