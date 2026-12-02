@@ -1,0 +1,26 @@
+{
+  "candidate_base": "952fe33bb51699424a30aa1263e1e9b4a348a6a7",
+  "candidate_dirty": false,
+  "elapsed_ms": 0,
+  "passed": null,
+  "protocol_anchor": "952fe33bb51699424a30aa1263e1e9b4a348a6a7",
+  "protocol_digest": "96d6965b81353a5f1cbdaf33cf6a38beb5b87ba9edb20bb7f1455d601372fff1",
+  "rows": {
+    "both-edge": null,
+    "catalog": {
+      "others": "eeabf807c459743658ba2024a16439ced3ed3543c23d125003aaff0121eb6843",
+      "profile": null,
+      "revision": "2026-12-02.2"
+    },
+    "operation-edge": null,
+    "pooled": null,
+    "published-large": null,
+    "published-small": null,
+    "queue-edge": null,
+    "stale": null,
+    "unknown-queues": null
+  },
+  "suite": "cloudflare-queues-monthly-pricing",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
