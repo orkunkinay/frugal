@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "async-worker-failure-contract-transfer": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                              "benchmarks/rsi_bounded_async_tasks.py"),
     "asyncio-eager-comprehension-signal": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "bounded-async-task-footprint": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "minimum-batch-wait-cap": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/rsi_deadline_batches.py"),
@@ -113,6 +115,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "async-worker-failure-contract-transfer": ("rsi/async-failure-contract-protocol-v1.json",
+                                               "benchmarks/rsi_async_failure_contract.py"),
     "asyncio-eager-comprehension-signal": ("rsi/async-gather-signal-protocol-v1.json", "benchmarks/rsi_async_gather_signal.py"),
     "bounded-async-task-footprint": ("rsi/async-task-footprint-protocol-v1.json", "benchmarks/rsi_bounded_async_tasks.py"),
     "minimum-batch-wait-cap": ("rsi/batch-wait-cap-protocol-v1.json", "benchmarks/rsi_batch_wait_cap.py"),
@@ -1095,6 +1099,15 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
             passed = all(row["lines"] == contract["lines"].get(key, []) and row["brief"] == row["lines"]
                          and row["path"] is True and row["sanitized"] is True and row["topic"] is (key in contract["lines"])
                          and row["other"] == reference[key]["other"] and not reference[key]["lines"] for key, row in rows.items())
+        elif suite == "async-worker-failure-contract-transfer":
+            if not (rows == reference and all(
+                    all(arm["remaining"] == 0 for arm in row.values()) for row in rows.values())
+                    and all(rows[key]["gather"] == rows[key]["workers"] for key in contract["controls"])
+                    and all(rows[key]["gather"]["status"] == "FixtureFailure"
+                            and len(rows[key]["gather"]["effects"]) == contract["jobs"] - 1
+                            for key in contract["failure"])):
+                raise ValueError("matched async behavior controls did not hold")
+            passed = all(rows[key]["gather"] == rows[key]["workers"] for key in contract["failure"])
         elif suite == "cache-retention-cost-inversion":
             matched = [rows[key] for key in contract["comparable_with_savings"]]
             passed = (rows == reference and all(row["correct"] is True for row in rows.values())
