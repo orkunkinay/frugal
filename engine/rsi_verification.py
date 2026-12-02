@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "scenario-regret-dependence": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                   "benchmarks/rsi_scenario_regret.py"),
     "scenario-regret-frontier": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "transferable-cache-scope-allocation": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "partitioned-cache-scope-replay": ("benchmarks/frozen.py", "engine/git_evidence.py"),
@@ -45,6 +47,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "scenario-regret-dependence": ("rsi/regret-dependence-protocol-v1.json", "benchmarks/rsi_regret_dependence.py"),
     "scenario-regret-frontier": ("rsi/scenario-regret-protocol-v1.json", "benchmarks/rsi_scenario_regret.py"),
     "transferable-cache-scope-allocation": ("rsi/cache-allocation-transfer-protocol-v1.json",
                                            "benchmarks/rsi_cache_allocation_transfer.py"),
@@ -580,6 +583,11 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
             passed = all(row["raw"] == reference[key]["raw"] and row["fixtures"] == (50 if key == "seeded" else 1)
                          and (row["error"] == contract["errors"][key] if key in contract["errors"] else
                               row["correct"] is True and row["winners"] == contract["winners"].get(key))
+                         for key, row in rows.items())
+        elif suite == "scenario-regret-dependence":
+            passed = all(row["raw"] == reference[key]["raw"] and row["fixtures"] == (50 if key == "seeded" else 1)
+                         and (row["error"] == contract["errors"][key] if key in contract["errors"] else
+                              row["correct"] is True and row["target"] == contract["targets"].get(key))
                          for key, row in rows.items())
         elif suite == "cache-retention-cost-inversion":
             matched = [rows[key] for key in contract["comparable_with_savings"]]

@@ -242,6 +242,11 @@ def frontier(document):
     if not objectives or any(direction not in {"min", "max"} for direction in objectives.values()):
         raise ValueError("objectives require min/max directions")
     regret_metric = document.get("regret_metric")
+    sensitivity = document.get("regret_sensitivity", False)
+    if type(sensitivity) is not bool:
+        raise ValueError("regret sensitivity must be boolean")
+    if sensitivity and regret_metric is None:
+        raise ValueError("regret sensitivity requires a regret metric")
     if "regret_metric" in document:
         if mode != "paired-scenarios":
             raise ValueError("regret requires paired scenarios")
@@ -287,16 +292,40 @@ def frontier(document):
         else:
             eligible[name] = tuple(bounds[metric] if direction == "min" else negate_interval(bounds[metric])
                                    for metric, direction in objectives.items())
-    efficient = sorted(name for name, vector in eligible.items()
-                       if not any(dominates(other, vector) for other in eligible.values()))
+    if sensitivity:
+        efficient, sole_dependents = single_dominator_frontier(eligible)
+    else:
+        efficient = sorted(name for name, vector in eligible.items()
+                           if not any(dominates(other, vector) for other in eligible.values()))
     result = dict(version=1, efficient=efficient, excluded=excluded, feasible=sorted(eligible))
     if report_uncertainty:
         result["uncertain"] = uncertain
     if regret_metric is not None:
         positions = {key: index for index, key in enumerate(objectives)}
         columns = {case: positions[f"{case}/{regret_metric}"] for case in document["scenarios"]}
-        result["regret"] = scenario_regret(regret_metric, regret_direction, columns, eligible, efficient)
+        regret = scenario_regret(regret_metric, regret_direction, columns, eligible, efficient)
+        if sensitivity:
+            regret["sensitivity"] = regret_dependence(regret, columns, eligible, efficient, sole_dependents)
+        result["regret"] = regret
     return result
+
+
+def single_dominator_frontier(eligible):
+    efficient, sole_dependents = [], {}
+    for name, vector in eligible.items():
+        dominators = (other for other, values in eligible.items() if dominates(values, vector))
+        first = next(dominators, None)
+        if first is None:
+            efficient.append(name)
+        elif next(dominators, None) is None:
+            # Removing one alternative can expose only options it alone dominates.
+            sole_dependents.setdefault(first, set()).add(name)
+    return sorted(efficient), sole_dependents
+
+
+def lowest_scores(scores):
+    minimum = min(scores.values(), default=None)
+    return sorted(name for name, score in scores.items() if score == minimum)
 
 
 def scenario_regret(metric, direction, columns, eligible, efficient):
@@ -315,9 +344,24 @@ def scenario_regret(metric, direction, columns, eligible, efficient):
                 by_option[name][case] = value - best
     report["alternatives"] = {name: dict(worst=max(cases.values()), by_scenario=cases)
                               for name, cases in by_option.items()}
-    minimum = min(report["alternatives"][name]["worst"] for name in efficient)
-    report["winners"] = [name for name in efficient if report["alternatives"][name]["worst"] == minimum]
+    report["winners"] = lowest_scores({name: report["alternatives"][name]["worst"] for name in efficient})
     return report
+
+
+def regret_dependence(regret, columns, eligible, efficient, sole_dependents):
+    by_scenario = {}
+    for omitted in columns:
+        scores = {name: max(value for case, value in regret["alternatives"][name]["by_scenario"].items()
+                            if case != omitted) for name in efficient}
+        by_scenario[omitted] = lowest_scores(scores)
+    by_reference = {}
+    references = {row["alternatives"][0] for row in regret["reference"].values() if len(row["alternatives"]) == 1}
+    for omitted in sorted(references):
+        remaining = {name: vector for name, vector in eligible.items() if name != omitted}
+        choices = (set(efficient) - {omitted}) | sole_dependents.get(omitted, set())
+        report = scenario_regret(regret["metric"], regret["direction"], columns, remaining, choices)
+        by_reference[omitted] = report["winners"]
+    return dict(scenarios_without=by_scenario, reference_options_without=by_reference)
 
 
 def pair_scenarios(document, objectives, limits, alternatives):
