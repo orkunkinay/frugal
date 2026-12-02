@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "suites": {
+    "identifying-meter-export-window": {
+      "scenarios": ["overlap", "gap", "exact", "zero-collapse", "conflict", "no-bridge", "surrounding",
+                    "outside-only", "without-evidence", "invalid-option", "outside-window", "legacy-sum",
+                    "no-options", "seeded"],
+      "seeded_trials": 80,
+      "minimum_informative": 30,
+      "errors": {"invalid-option": "measurement candidates require a nonnegative finite effort",
+                 "outside-window": "measurement candidate falls outside the eligible window"},
+      "targets": {
+        "overlap": [["overlap", -1, "80", "1/2"], ["left", 1, "50", "1"], ["right", 1, "30", "1"],
+                    ["target", 1, "0", "3"]],
+        "gap": [["missing", 1, "12", "1"], ["target", 1, "0", "2"]],
+        "exact": [], "zero-collapse": [], "conflict": [], "no-bridge": [],
+        "surrounding": [["future", -1, "70", "1"], ["target", 1, "0", "2"]],
+        "outside-only": [], "without-evidence": [["target", 1, "0", "3"]]
+      },
+      "quality": "Propose only caller-listed windows with a provable affine reconstruction of the requested total. Use actual finalized evidence, keep effort ranking stable, exclude unrelated and conflicting evidence, and preserve the ordinary report when suggestion fields are removed. Check all proposed formulas against enumerated matching assignments and retain any known incomplete search coverage."
+    }
+  }
+}
