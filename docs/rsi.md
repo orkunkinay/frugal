@@ -528,6 +528,8 @@ With three application attempts, the installed OpenAI Python SDK made nine trans
 
 The Python scan now flags seven confirmed shapes of layered retries in its fixtures. It reported zero findings for 25 negative controls, including disabled SDK retries, shadowed names, single attempts, and ordinary batch loops. The 32 source reads were unchanged, and private argument text stayed out of the report. The local suite took 11 ms. This signal identifies a possible attempt multiplier. The billing effect depends on actual failures and provider usage. [Static evidence](../rsi/evidence/python-nested-model-retry-signal.json)
 
+An outer-loop prototype reduced the provider-stop and long-delay scenarios from three transport attempts to one. It honored a valid delay that fit the caller's remaining time and withheld a retry whose requested wait would exceed that time. Moving all nine possible attempts into the SDK kept a recovery but stretched it from 3 to 15.5 virtual seconds. The outer guard still allowed a single SDK call to wait 10 seconds. Eleven controls took 571 ms of local time. The transport and clock were simulated, with no live calls or token charges. [Timing evidence](../rsi/evidence/model-retry-outer-provider-signals.json)
+
 ## Move response verification before expensive work
 
 In a 30-request local HTTP replay, conditional responses reduced body transfer from 73,530 to 2,451 bytes. Rendering before checking a digest still rendered 30 times. Preparing two language digests at publication reduced that warm workload to one serving render and two publication renders. The cold workload increased from 20 total renders to 60, and the workload with a change before every request increased from 15 to 45 without reducing transfer. Seven matched controls preserved the visible content, access denial, and response variants. The local suite took 279 ms. Counts exclude HTTP headers, transport, and hosting charges. The prerecording runner avoided the standard library’s automatic zero content length on an empty 304 response. [HTTP experiment](../rsi/evidence/conditional-payload-work-transfer.json) · [Conditional GET](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.2)
@@ -794,9 +796,12 @@ python3 benchmarks/rsi_contested_credit_decision.py --anchor 31d8f79 --baseline 
 python3 benchmarks/rsi_rounded_forecast_precision.py --anchor 02db5e6 --baseline b9e886b
 python3 benchmarks/rsi_model_retry_clamp.py --anchor 9a0db02 --baseline 9670b30
 python3 benchmarks/rsi_nested_retry_signal.py --anchor b89dc3b --baseline 91a49c8
+python3 benchmarks/rsi_retry_outer_policy.py --anchor 6b151ec --baseline 568ca04
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
+
+The model retry transport suites use OpenAI Python 3.61.0 and HTTPX2 2.17.0 in the selected test environment. The core skill and static scan use the standard library.
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
 2. Retrieve a few [lessons](../rsi/knowledge.json) by matching tags and read the attached evidence if it affects the decision. The shared state and memory each cap active entries at 64. Review stale lessons, consolidate overlap and move old detail into Git history. Keep confidential raw data outside the repository. Public evidence here contains local fixture summaries or previously sanitised counters.
