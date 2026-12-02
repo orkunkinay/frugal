@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "suites": {
+    "unreported-allowance-headroom": {
+      "scenarios": ["rising", "provisional", "stale-meter", "zero", "unknown-limit", "no-limit", "same-cutoff",
+                    "tiny", "priced", "events", "legacy", "before", "after"],
+      "targets": {
+        "rising": [2, "300", "350", ["500", "600", "700"], ["150", "50", "0"], ["0", "0", "50"]],
+        "provisional": [2, "300", "350", ["500", "600", "700"], ["150", "50", "0"], ["0", "0", "50"]],
+        "stale-meter": [3, null, null, null, null, null],
+        "zero": [2, "0", "650", ["0", "0", "0"], ["650", "650", "650"], ["0", "0", "0"]],
+        "unknown-limit": [2, "300", null, ["500", "600", "700"], [null, null, null], [null, null, null]],
+        "no-limit": [2],
+        "same-cutoff": [0, "300", "350", ["300", "300", "300"], ["350", "350", "350"], ["0", "0", "0"]],
+        "tiny": [1, "1/1000000000000000000000000000000", "1/1000000000000000000000000000000", ["1/500000000000000000000000000000", "1/500000000000000000000000000000", "1/500000000000000000000000000000"], ["0", "0", "0"], ["0", "0", "0"]],
+        "priced": [2, "300", "350", ["500", "600", "700"], ["150", "50", "0"], ["0", "0", "50"]],
+        "events": [2, "300", "350", ["500", "600", "700"], ["150", "50", "0"], ["0", "0", "50"]]
+      },
+      "errors": {"before": "headroom date must be within the unreported part of the cycle",
+                 "after": "headroom date must be within the unreported part of the cycle"},
+      "quality": "Estimate usage and remaining allowance through a chosen date using the existing ordinary forecast bands. Preserve measured confirmed headroom and keep unavailable inputs distinct from zero. Provisional snapshots and conditional events must not become ordinary measured observations. Preserve existing output and quote counts, including priced and conditional cases. Use exact arithmetic for a tiny unit and enforce the cycle horizon."
+    }
+  }
+}
