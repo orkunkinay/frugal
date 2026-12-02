@@ -50,13 +50,19 @@ Repository scans report an R2 binding when a Wrangler JSON, JSONC, or TOML file 
 
 Run `python3 scripts/frugal.py estimate examples/r2-workload.json --as-of 2026-12-02` with reviewed monthly quantities for one R2 billing account. The dated `cloudflare-r2` price profile includes Standard and Infrequent Access storage in GB-month, their separate Class A and B operation counts, storage retrieval, direct egress, and one shared bucket allowance. Standard allowances apply once per account. Direct R2 egress is free, while Infrequent Access retrieval and attached Workers can incur separate charges. [Official R2 rates](https://developers.cloudflare.com/r2/pricing/) · [Illustrative workload](../examples/r2-workload.json)
 
-Supply the provider's billed storage basis before Frugal rounds it. Infrequent Access has a 30-day minimum even for earlier deletion, movement, or replacement. Frugal prices reviewed GB-month and retrieval quantities and leaves object-lifecycle reconstruction to separate evidence. Obtain retrieved GB separately from request counts. Taxes, invoice rounding and adjacent products need their own inputs. [Storage duration and retrieval](https://developers.cloudflare.com/r2/pricing/#minimum-storage-duration)
+Supply the provider's billed storage basis before Frugal rounds it. Infrequent Access has a 30-day minimum even for earlier deletion, movement, or replacement. Obtain retrieved GB separately from request counts. Taxes, invoice rounding and adjacent products need their own inputs. [Storage duration and retrieval](https://developers.cloudflare.com/r2/pricing/#minimum-storage-duration)
 
 ### Replay Standard storage peaks
 
 `python3 scripts/frugal.py replay-r2-storage examples/r2-storage-trace.json` replays resident bytes for one locally named, reviewed storage scope. Provide 1–30 aligned days and ordered `[elapsed_seconds, resident_bytes]` readings from the start of the first day. Complete traces begin at zero seconds and record every state change. The tool sums daily peaks and divides by 30 days and one billion bytes. A shorter trace contributes to the modeled cycle quantity. Confirm the billing day alignment and aggregation scope before using the result in a price comparison.
 
 Use `coverage: "sampled"` for verified point readings. The largest sample each day contributes to a conditional lower bound, and days with no reading stay unknown. Periodic analytics observations can miss peaks. Use the complete replay's `storage_gb_month` in a Standard pricing scenario with matching account coverage. Its byte-seconds and average residency are available for other storage models. [R2 storage basis](https://developers.cloudflare.com/r2/pricing/#storage-usage) · [Storage analytics fields](https://developers.cloudflare.com/r2/platform/metrics-analytics/#storage-dataset)
+
+### Compare storage commitments by cohort
+
+`python3 scripts/frugal.py replay-r2-lifetimes examples/r2-storage-lifetimes.json` compares Standard and Infrequent Access lifetime storage. Group objects with matching `bytes_each` and residence in whole aligned billing `days`, and include the group's `count`. Mark finished lifetimes `closed: true`. Treat replacements as new lifetimes. Open cohorts have a storage floor and an interval for possible extra minimum-duration byte-days. Use a complete storage trace to examine changes within a day.
+
+Lifetime commitments can span invoices. Use the provider's reviewed allocation and the account's full usage to price an individual billing cycle. A daily storage footprint alone leaves object turnover unknown. [Object lifetime evidence](../rsi/evidence/r2-infrequent-object-residency.json) · [R2 minimum duration](https://developers.cloudflare.com/r2/pricing/#minimum-storage-duration)
 
 ### Import R2 operation analytics
 

@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "scope": "illustrative-infrequent-cohort",
+  "cohorts": [
+    {"count": 1000, "bytes_each": 1000000000, "days": 5, "closed": true}
+  ]
+}
