@@ -1,0 +1,135 @@
+{
+  "candidate_base": "73b69745dd14c0000b4ac69133ed3cdfb3d07df4",
+  "candidate_dirty": false,
+  "elapsed_ms": 16,
+  "passed": null,
+  "protocol_anchor": "73b69745dd14c0000b4ac69133ed3cdfb3d07df4",
+  "protocol_digest": "8e4729ebcd7ccbccb9daa8723b529c079fde3d4e58c4865413a26d64d55c19d9",
+  "rows": {
+    "already-exact": {
+      "available": false,
+      "control": "5431342eada14bbdf2b3818925f54190551b2131c5a29ae681db2ec47ca36af1",
+      "equal": true,
+      "error": null,
+      "exact": true,
+      "unchanged": true,
+      "values": null
+    },
+    "contradiction": {
+      "available": false,
+      "control": "be137881cf0277828cc960f665973bb52ee6092ff6d9bb4fad201c887cb62082",
+      "equal": true,
+      "error": null,
+      "exact": false,
+      "unchanged": true,
+      "values": null
+    },
+    "equal-effort": {
+      "available": false,
+      "control": "03e872c66a3face908f9d9ba1b0056888eb789e83c6c637aa51cc6f02621ddea",
+      "equal": true,
+      "error": null,
+      "exact": false,
+      "unchanged": true,
+      "values": null
+    },
+    "invalid-cap": {
+      "available": false,
+      "control": "763e28be343d421c75b56b238ae65d1cd24a217d9a1b8493662fe005efca7b80",
+      "equal": true,
+      "error": null,
+      "exact": false,
+      "unchanged": true,
+      "values": null
+    },
+    "invalid-options": {
+      "available": false,
+      "control": "df6ccc6e1bcaf156491406307aef109cc3a40861b57f538f33af9f764e5fa3ff",
+      "equal": true,
+      "error": null,
+      "exact": false,
+      "unchanged": true,
+      "values": null
+    },
+    "limited": {
+      "available": false,
+      "control": "763e28be343d421c75b56b238ae65d1cd24a217d9a1b8493662fe005efca7b80",
+      "equal": true,
+      "error": null,
+      "exact": false,
+      "unchanged": true,
+      "values": null
+    },
+    "no-plan": {
+      "available": false,
+      "control": "5c737698f801c809c1bf89c42286e2678a8befb16e722ddec70fe7064d698d73",
+      "equal": true,
+      "error": null,
+      "exact": false,
+      "unchanged": true,
+      "values": null
+    },
+    "not-requested": {
+      "available": false,
+      "control": "763e28be343d421c75b56b238ae65d1cd24a217d9a1b8493662fe005efca7b80",
+      "equal": true,
+      "error": null,
+      "exact": false,
+      "unchanged": true,
+      "values": null
+    },
+    "pair": {
+      "available": false,
+      "control": "763e28be343d421c75b56b238ae65d1cd24a217d9a1b8493662fe005efca7b80",
+      "equal": true,
+      "error": null,
+      "exact": false,
+      "unchanged": true,
+      "values": null
+    },
+    "seeded": {
+      "checked": 0,
+      "faults": 0,
+      "plans": 0,
+      "supported": 0
+    },
+    "stable-id": {
+      "available": false,
+      "control": "763e28be343d421c75b56b238ae65d1cd24a217d9a1b8493662fe005efca7b80",
+      "equal": true,
+      "error": null,
+      "exact": false,
+      "unchanged": true,
+      "values": null
+    },
+    "subtract": {
+      "available": false,
+      "control": "f83760491b6db448077cd799494fec1d902564b9e7d51a62dae42aca5377ac37",
+      "equal": true,
+      "error": null,
+      "exact": false,
+      "unchanged": true,
+      "values": null
+    },
+    "without-evidence": {
+      "available": false,
+      "control": "cefdd12cd336122de44b444e78fe8eb828be06c0c6d1c583960fe9d9ccd73aca",
+      "equal": true,
+      "error": null,
+      "exact": false,
+      "unchanged": true,
+      "values": null
+    },
+    "zero-effort": {
+      "available": false,
+      "control": "763e28be343d421c75b56b238ae65d1cd24a217d9a1b8493662fe005efca7b80",
+      "equal": true,
+      "error": null,
+      "exact": false,
+      "unchanged": true,
+      "values": null
+    }
+  },
+  "suite": "least-effort-meter-measurement-plan",
+  "version": 1
+}
