@@ -231,6 +231,7 @@
       "suite": "bounded-audit-history-frontier"
     },
     "bounded-cache-probe-exploration": {
+      "baseline_commit": "0c45464efa6f0aeb5125c6d237da05c3c5e5000c",
       "estimate": {
         "confidence": ".92",
         "effort_usd": 4,
@@ -244,8 +245,12 @@
         "seconds": 55,
         "tokens": 7800
       },
+      "evidence": "rsi/evidence/bounded-cache-probe-exploration.json",
+      "evidence_sha256": "c7d521bf4fb8f5f09f049e3a70e22d920ffd17a1dcfd4636bcf9c303b0bbbf11",
+      "experiment_elapsed_ms": "37",
       "hypothesis": "Use a small per-window exploration reserve and credit only demonstrated avoided full reads. Preserve TTL behavior during churn while recovering version-check savings when demand stabilizes, and test violated price assumptions explicitly.",
-      "status": "queued",
+      "protocol_anchor": "1fc2b0090f4c813f05a3b59e577eeae727290d62",
+      "status": "accepted",
       "suite": "bounded-cache-probe-exploration"
     },
     "bounded-cache-version-refresh": {

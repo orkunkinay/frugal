@@ -673,6 +673,19 @@
         "vercel-schedules"
       ]
     },
+    "windowed-probe-exploration": {
+      "conditions": "Use a current version authority. The bound holds per aligned local window only when charged validation costs are at most the reserved values and reload savings are at least the credited values. Check allowance effects, coordination, and latency outside this serial fixture.",
+      "evidence": "rsi/evidence/bounded-cache-probe-exploration.json",
+      "lesson": "Spending a small window reserve on version probes and crediting earned savings limited churn overhead to two synthetic units per window. All 80 generated cases matched the full-reload outputs and stayed inside the configured extra-cost bound under conservative prices. Mispricing raised actual overhead to eight against a reserve of two.",
+      "status": "validated",
+      "tags": [
+        "caching",
+        "overhead",
+        "budget",
+        "freshness",
+        "runtime"
+      ]
+    },
     "worker-local-digest-capacity": {
       "conditions": "Supply opaque process or cache lifetimes in request order. Scope-local digests start empty. Sum of peaks is an upper envelope rather than concurrent memory. Routing, authority costs, and parallel fills need comparable observations.",
       "evidence": "rsi/evidence/worker-local-http-validator.json",
