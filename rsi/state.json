@@ -1301,6 +1301,24 @@
       "status": "rejected",
       "suite": "transferable-cache-scope-allocation"
     },
+    "unknown-shared-meter-position": {
+      "estimate": {
+        "confidence": ".93",
+        "effort_usd": 5,
+        "experiment_usd": 0,
+        "generalisability": ".96",
+        "impact_usd": 155,
+        "implementation_usd": 12,
+        "information_usd": 48,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 54,
+        "tokens": 6900
+      },
+      "hypothesis": "One changed meter with a missing shared quantity can still permit a robust decision. Reuse exact marginal tariff bounds and test when the worst paid block can or cannot reverse other savings.",
+      "status": "queued",
+      "suite": "unknown-shared-meter-position"
+    },
     "vercel-beta-schedule-attribution": {
       "baseline_commit": "16065e8941c57d473c795e8b5252f9842cc5374f",
       "estimate": {

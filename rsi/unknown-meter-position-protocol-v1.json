@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "suites": {
+    "unknown-shared-meter-position": {
+      "scenarios": ["increase", "savings-overhang", "tie-or-savings", "always-increase", "reduce-weight", "same-local", "already-paid", "unsupported-finite-rate", "unsupported-credit", "ineligible-with-credit", "unpriced-unknown", "unmatched-local", "no-common-position", "two-meters", "stale", "generated"],
+      "quality": "Bound a signed change on a shared, continuously or incrementally priced meter with unknown nonnegative common usage. Keep total bills unknown and preserve existing exact and conditional outputs. Decline changed eligible usage with a shared credit, unknown local quantities, stale prices, and unpriced tails.",
+      "trials": 90,
+      "minimum_determinate": 30,
+      "new_bounds": ["increase", "savings-overhang", "tie-or-savings", "always-increase", "reduce-weight", "ineligible-with-credit", "two-meters"],
+      "expected": {
+        "increase": [0, 4, "undecided"],
+        "savings-overhang": [-5, -1, "lower"],
+        "tie-or-savings": [-4, 0, "undecided"],
+        "always-increase": [4, 4, "higher"],
+        "reduce-weight": [-4, 0, "undecided"],
+        "same-local": [-2, -2, "lower"],
+        "already-paid": null,
+        "unsupported-finite-rate": null,
+        "unsupported-credit": null,
+        "ineligible-with-credit": [-2, 2, "undecided"],
+        "unpriced-unknown": null,
+        "unmatched-local": null,
+        "no-common-position": null,
+        "two-meters": [-4, 4, "undecided"],
+        "stale": null
+      }
+    }
+  }
+}
