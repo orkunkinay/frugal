@@ -1,0 +1,126 @@
+{
+  "candidate_base": "02db5e6e79e71fbf9678b13c561cdba886be2560",
+  "candidate_dirty": false,
+  "elapsed_ms": 22,
+  "passed": null,
+  "protocol_anchor": "02db5e6e79e71fbf9678b13c561cdba886be2560",
+  "protocol_digest": "a483be8d75b8e45c38d8df7b0fa7b66c352b6f35257499718358dc97877f8405",
+  "rows": {
+    "below-boundary": {
+      "digest": "88fab5d93bc17c8999dd9ec56fd261fc19c7ce92c0a36878ad098dadfab25004",
+      "outcome": [
+        "0",
+        "beyond_cycle",
+        null,
+        "0",
+        "0",
+        null,
+        null
+      ]
+    },
+    "event": {
+      "digest": "26ca10fa4c62e39933784f296adf545e0b221b195c1adef66856e495ca95185f",
+      "outcome": [
+        "0",
+        "beyond_cycle",
+        null,
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "future": {
+      "digest": "5b47cde2ea028c754ef8c9effa890203ca3e9095e1d007b02e0ecf45b8380ef8",
+      "outcome": [
+        "0",
+        "beyond_cycle",
+        null,
+        "0",
+        "0",
+        null,
+        null
+      ]
+    },
+    "past-boundary": {
+      "digest": "7b149c8a25e5a54e1ddf45e9f4221b09fcf3b45b5a4f419cbd7bd94fb6224223",
+      "outcome": [
+        "0",
+        "beyond_cycle",
+        null,
+        "0",
+        "0",
+        null,
+        null
+      ]
+    },
+    "recurring-rate": {
+      "digest": "7db7dce11f328613843d577d0ceaa4c8990a8e52e20daca646fe63f31c8cc17f",
+      "outcome": [
+        "0",
+        "beyond_cycle",
+        null,
+        "0",
+        "0",
+        null,
+        null
+      ]
+    },
+    "replacement": {
+      "digest": "8101db48d5d2abe82b987f461dc12ef84d2d1ff59213a145f0feb7d89c3af29c",
+      "outcome": [
+        "2",
+        "reaches_limit",
+        3,
+        "0",
+        "2",
+        "0",
+        "0"
+      ]
+    },
+    "reported": {
+      "digest": "feebc0c23fe9ed4c361536c98edcf801284554d6be3601ce41e556324298260d",
+      "outcome": [
+        "20",
+        "reaches_limit",
+        1,
+        "0",
+        "0",
+        null,
+        null
+      ]
+    },
+    "seeded": {
+      "cases": 90,
+      "matched": 35,
+      "targets": "6823bf9a5159451be0027bcdfc525162797dc78f562b441cf2064220f39b8d13"
+    },
+    "terminal": {
+      "digest": "2abca42280b6229fbadb99a5bd426d3ab98e50eac13e8cb8413a21c247f7ce18",
+      "outcome": [
+        "0",
+        "beyond_cycle",
+        null,
+        "0",
+        "0",
+        null,
+        null
+      ]
+    },
+    "unrounded": {
+      "digest": "e8aa64a29fbcc1001d9ec05bec97b2cad9b4f736a66e22b926d0777abc951b56",
+      "outcome": [
+        "1",
+        "reaches_limit",
+        3,
+        "0",
+        "1",
+        "0",
+        "0"
+      ]
+    }
+  },
+  "suite": "rounded-forecast-billing-precision",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
