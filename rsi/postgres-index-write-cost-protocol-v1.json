@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "suites": {
+    "postgres-read-only-index-benefit": {
+      "scenarios": ["selective-read", "excluded-insert", "eligible-insert", "mixed-insert"],
+      "repetitions": 3,
+      "expected_counts": {"selective-read": 200, "excluded-insert": 200, "eligible-insert": 500, "mixed-insert": 560},
+      "inserted": {"selective-read": 0, "excluded-insert": 300, "eligible-insert": 300, "mixed-insert": 300},
+      "required_scan_reduction": 100,
+      "additional_index_bytes_limit": 0,
+      "quality": "Test the claim of an unqualified gain from a selective partial index. Compare identical ordinary logged tables, one indexed and one control. Require equal full data and answers, 100-fold improvement for reads, and no added WAL bytes, records or index storage across all workload cases. Record actual PostgreSQL readings from three alternating same-data runs. Leave timing and any interpretation of provider savings outside acceptance."
+    }
+  }
+}
