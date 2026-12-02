@@ -53,16 +53,39 @@ def observed_scan_rows(node, loops):
     return None if None in rows else sum(rows, ZERO) * loops
 
 
-def transaction_function_calls(raw):
-    if not isinstance(raw, dict) or set(raw) != {"basis", "counts"} or raw["basis"] != "transaction":
+def transaction_function_stats(raw):
+    required = {"basis", "counts"}
+    if (not isinstance(raw, dict) or not required <= raw.keys() <= required | {"self_ms", "inclusive_ms"}
+            or raw["basis"] != "transaction"):
         raise ValueError("expected transaction-scoped PostgreSQL function stats")
     counts = raw["counts"]
     if not isinstance(counts, dict) or not 1 <= len(counts) <= 32:
         raise ValueError("provide 1–32 reviewed PostgreSQL function counters")
-    result = {}
+    called = {}
     for alias, value in counts.items():
         identifier(f"function.{identifier(alias)}")
-        result[alias] = counter(value, count_of="function calls")
+        called[alias] = counter(value, count_of="function calls")
+    result = {"function_calls": called}
+    for field in ("self_ms", "inclusive_ms"):
+        if field not in raw:
+            continue
+        observed = raw[field]
+        if not isinstance(observed, dict) or not observed or observed.keys() - counts.keys():
+            raise ValueError("function timings must name declared counters")
+        timing = {}
+        for alias, value in observed.items():
+            if field == "self_ms":
+                identifier(f"function_self.{alias}")
+            amount = counter(value)
+            if called[alias] == ZERO and amount not in (None, ZERO):
+                raise ValueError("zero function calls cannot include positive timing")
+            timing[alias] = amount
+        result[f"function_{field}"] = timing
+    inclusive = result.get("function_inclusive_ms", {})
+    for alias, own in result.get("function_self_ms", {}).items():
+        total = inclusive.get(alias)
+        if own is not None and total is not None and own > total:
+            raise ValueError("function self time exceeds inclusive time")
     return result
 
 
@@ -83,7 +106,7 @@ def summarize_postgres_plan(document):
         if "function_stats" in document:
             if summary["mode"] != "executed":
                 raise ValueError("function stats require observed plan execution")
-            summary["function_calls"] = transaction_function_calls(document["function_stats"])
+            summary.update(transaction_function_stats(document["function_stats"]))
         return summary
 
 
@@ -103,6 +126,8 @@ def postgres_plan_measurement(document):
         values[name] = ("bytes" if name == "wal_bytes" else "count", value)
     for alias, value in summary.get("function_calls", {}).items():
         values[f"function.{alias}"] = ("count", value)
+    for alias, value in summary.get("function_self_ms", {}).items():
+        values[f"function_self.{alias}"] = ("ms", value)
     usage = {f"postgres/{name}": dict(unit=unit, value=None if value is None else number(value))
              for name, (unit, value) in values.items()}
     workload = identifier(document["workload"]) if document.get("workload") is not None else None

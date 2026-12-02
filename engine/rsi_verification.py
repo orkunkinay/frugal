@@ -13,6 +13,13 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "postgres-self-time-meter-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                          "benchmarks/rsi_postgres_function_evidence.py",
+                                          "benchmarks/rsi_postgres_inclusive_time.py",
+                                          "benchmarks/rsi_policy_invocations.py",
+                                          "benchmarks/fixtures/policy_invocations.py",
+                                          "benchmarks/rsi_supabase_exact_count.py",
+                                          "benchmarks/rsi_supabase_default_select.py"),
     "postgres-inclusive-function-time-additivity": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                                     "benchmarks/rsi_supabase_exact_count.py",
                                                     "benchmarks/rsi_supabase_default_select.py"),
@@ -220,6 +227,8 @@ SUITES = {
     "incomplete-candidate-evidence": ("rsi/evidence-completeness-protocol-v1.json",
                                       "benchmarks/rsi_evidence_completeness.py"),
     "paired-net-value-scenarios": ("rsi/paired-net-value-protocol-v1.json", "benchmarks/rsi_paired_net_value.py"),
+    "postgres-self-time-meter-evidence": ("rsi/postgres-self-time-protocol-v1.json",
+                                          "benchmarks/rsi_postgres_self_time.py"),
     "postgres-inclusive-function-time-additivity": ("rsi/postgres-inclusive-time-protocol-v1.json",
                                                     "benchmarks/rsi_postgres_inclusive_time.py"),
     "postgres-transaction-helper-evidence": ("rsi/postgres-function-evidence-protocol-v1.json",
@@ -1222,6 +1231,22 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                          and (key in contract["invalid"] or (row["equals"] is True
                               and [row["values"], row["diag"]] == contract["expected"][key]))
                          for key, row in rows.items())
+        elif suite == "postgres-self-time-meter-evidence":
+            expected_calls = {"parent": 64, "leaf": 128}
+            passed = rows["live"]["obtained"]["counts"] == reference["live"]["obtained"]["counts"] == expected_calls
+            for name, row in rows.items():
+                passed &= (row["private"] is row["unchanged"] is True
+                           and row["error"] == contract["errors"].get(name)
+                           and (name == "live" or row["legacy"] == reference[name]["legacy"]))
+                if row["error"] is None:
+                    data = row["obtained"] if name == "live" else contract["expected"][name]
+                    usage = {f"function.{key}": dict(unit="count", value=None if value is None else str(value))
+                             for key, value in data["counts"].items()}
+                    usage.update({f"function_self.{key}": dict(unit="ms", value=value)
+                                  for key, value in data.get("self_ms", {}).items()})
+                    passed &= (row["self_ms"] == data.get("self_ms") and row["inclusive_ms"] == data.get("inclusive_ms")
+                               and row["usage"] == usage and row["coverage"] == "partial"
+                               and row["gates"] == [contract["self_gate"][name], [False, "unknown"]])
         elif suite == "postgres-inclusive-function-time-additivity":
             for name, row in rows.items():
                 old = reference[name]
