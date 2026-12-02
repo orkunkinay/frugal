@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "suites": {
+    "supabase-drain-fanout-total-cost": {
+      "scenarios": ["cheap", "expensive", "break-even", "within-egress-inclusion", "unknown-egress-position", "unknown-relay", "one-hour", "stale", "changed-destinations", "seeded"],
+      "quality": "Compare two directly charged drains with one drain and a relay at matched destination counts. Preserve one org-level egress allowance, independent configured drain rates, and relay charges. Keep unknown relay usage and stale pricing unresolved.",
+      "trials": 90,
+      "minimum_reversals": 20,
+      "expected": {
+        "cheap": ["145.772", "125.746", "-20.026", "lower", null],
+        "expensive": ["145.772", "155.746", "9.974", "higher", null],
+        "break-even": ["145.772", "145.772", "0", "same", null],
+        "within-egress-inclusion": ["145.412", "125.566", "-19.846", "lower", null],
+        "unknown-egress-position": [null, null, null, "unknown", ["-20.026", "-19.846", "lower"]],
+        "unknown-relay": ["145.772", null, null, "unknown", null],
+        "one-hour": ["25.5644", "26.2822", "0.7178", "higher", null],
+        "stale": [null, null, null, "unknown", null],
+        "changed-destinations": "demand differs or is unavailable in a matched scenario"
+      }
+    }
+  }
+}
