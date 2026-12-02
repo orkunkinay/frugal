@@ -92,29 +92,6 @@
       "status": "accepted",
       "suite": "traffic-adjusted-attribution"
     },
-    "batch-budget-settlement": {
-      "baseline_commit": "64417c03b2f4fa89e03101de352c305d02c4d497",
-      "estimate": {
-        "confidence": ".87",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".84",
-        "impact_usd": 52,
-        "implementation_usd": 10,
-        "information_usd": 14,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 28,
-        "tokens": 3500
-      },
-      "evidence": "rsi/evidence/batch-budget-settlement.json",
-      "evidence_sha256": "42d97e787003ca1a84e0d8d73d96cb82497c94cd64c35520a7457396899dac1a",
-      "experiment_elapsed_ms": "263",
-      "hypothesis": "Let workers settle a bounded group of completed reservations in one transaction. Preserve idempotent settlement, refund arithmetic, overshoot freezes, cross-cycle isolation and concurrent ledger safety.",
-      "protocol_anchor": "13cc4bbe98e51de3199c547ba62d9762758ba132",
-      "status": "accepted",
-      "suite": "batch-budget-settlement"
-    },
     "batched-admission-history-lookup": {
       "baseline_commit": "d82b9e1d763be0fb24936de756ed96cd8f9bc9b7",
       "estimate": {
@@ -137,29 +114,6 @@
       "protocol_anchor": "ffb65a5b207fe3df867125ed2722ac76eba1da1f",
       "status": "accepted",
       "suite": "batched-admission-history-lookup"
-    },
-    "batched-admission-reservations": {
-      "baseline_commit": "cd63006845f45754017f72850b99f0006b3c6eba",
-      "estimate": {
-        "confidence": ".88",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".86",
-        "impact_usd": 42,
-        "implementation_usd": 9,
-        "information_usd": 10,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 30,
-        "tokens": 3400
-      },
-      "evidence": "rsi/evidence/batched-admissions.json",
-      "evidence_sha256": "5561d44476ac63a0c96e36a7ecc210b9c6d440c1e7fbb91559acc97e82ca3bb7",
-      "experiment_elapsed_ms": "118",
-      "hypothesis": "Use one transaction for small ordered groups of background admissions. Preserve each single-item decision, the shared ceilings, duplicate handling, and atomic rollback while measuring lock acquisitions and wall time.",
-      "protocol_anchor": "d2fa053e3ccfed064d5fdc3ae0db631f0af182e0",
-      "status": "accepted",
-      "suite": "batched-admissions"
     },
     "batched-ledger-lifecycle-overhead": {
       "baseline_commit": "6687a8200c19eba02f997042e345478afd4b5d4d",
@@ -247,29 +201,6 @@
       "protocol_anchor": "5a7b2ff43b271b9ee28f77f65ed619b56cfc3538",
       "status": "accepted",
       "suite": "bounded-physical-usage-gates"
-    },
-    "bounded-sqlite-replay-hints": {
-      "baseline_commit": "a900d3ab4d32d98db5645c756cb637c3fabf722f",
-      "estimate": {
-        "confidence": ".58",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".66",
-        "impact_usd": 29,
-        "implementation_usd": 6,
-        "information_usd": 11,
-        "risk": "medium",
-        "risk_usd": 2,
-        "seconds": 19,
-        "tokens": 1900
-      },
-      "evidence": "rsi/evidence/bounded-sqlite-hints.json",
-      "evidence_sha256": "45e7c619fa7144001601fbc036fa3422b8a9fb74f47dd4b711beb6b9b7a7d5ef",
-      "experiment_elapsed_ms": "572",
-      "hypothesis": "Use a bounded local hint to probe only known replays, then confirm decisions against the ledger and retain the regular write path on cache misses or stale hints.",
-      "protocol_anchor": "47d2b3ff691966b5d87cc73f8f0cd36d579b7b60",
-      "status": "accepted",
-      "suite": "bounded-sqlite-hints"
     },
     "cache-absolute-age-cap": {
       "baseline_commit": "9dedaa4ae510aeffdc0efafe61a57918c15dcb4d",
