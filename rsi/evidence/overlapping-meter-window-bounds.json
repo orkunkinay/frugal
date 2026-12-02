@@ -1,0 +1,254 @@
+{
+  "baseline_commit": "9d2d16ece37df6f14f4164bb283ed3f212f9aceb",
+  "candidate_base": "89cb0c3b8f49b5c8db1086e27179d80f1aa06600",
+  "candidate_dirty": false,
+  "elapsed_ms": 73,
+  "passed": true,
+  "protocol_anchor": "bc6afa21ecb71df39e34b47a90ea0381bd539929",
+  "protocol_digest": "eaa94246a968f3686d1fca290ca9ad6821743c7c326141116eee20ed65b178f1",
+  "rows": {
+    "cycle": {
+      "coverage": "partial",
+      "exact_value": null,
+      "excluded": {},
+      "ordinary": "07f8772c93166e799dea62b7d516c6de9d93de73e0bf3de561e3e6de8195fe61",
+      "sources": [
+        "slice-00",
+        "slice-01",
+        "slice-02",
+        "slice-03"
+      ],
+      "sum_status": "conflict",
+      "unchanged": true,
+      "value": [
+        "conflict",
+        null,
+        null
+      ]
+    },
+    "disjoint": {
+      "coverage": "complete",
+      "exact_value": "80",
+      "excluded": {},
+      "ordinary": "6528002c7af3fefec4045057936498efb4a16dcfd26146ded52397816f59bd9c",
+      "sources": [
+        "slice-00",
+        "slice-01"
+      ],
+      "sum_status": "matched",
+      "unchanged": true,
+      "value": [
+        "matched",
+        "80",
+        "80"
+      ]
+    },
+    "duplicate": {
+      "coverage": "complete",
+      "exact_value": "20",
+      "excluded": {},
+      "ordinary": "b85dc2abff8c0f31db459b71ba5d36c8fef8cd9fa9d466053e7f8159c778c52c",
+      "sources": [
+        "slice-00",
+        "slice-01"
+      ],
+      "sum_status": "conflict",
+      "unchanged": true,
+      "value": [
+        "matched",
+        "20",
+        "20"
+      ]
+    },
+    "fractional": {
+      "coverage": "complete",
+      "exact_value": "4/5",
+      "excluded": {},
+      "ordinary": "ab6fb506e0b03ea436b22b5929f4f110a84b179c482092b4c5b157a40ef99ec7",
+      "sources": [
+        "slice-00",
+        "slice-01",
+        "slice-02"
+      ],
+      "sum_status": "conflict",
+      "unchanged": true,
+      "value": [
+        "matched",
+        "4/5",
+        "4/5"
+      ]
+    },
+    "gap": {
+      "coverage": "partial",
+      "exact_value": null,
+      "excluded": {},
+      "ordinary": "2dfdcd9c934ea5b6f7a57e4636aba004cb8e038d26dfffa523c2ccffebe9ac8a",
+      "sources": [
+        "slice-00",
+        "slice-01"
+      ],
+      "sum_status": "incomplete-window",
+      "unchanged": true,
+      "value": [
+        "bounded",
+        "12",
+        null
+      ]
+    },
+    "impossible-subwindow": {
+      "coverage": "partial",
+      "exact_value": null,
+      "excluded": {},
+      "ordinary": "b85dc2abff8c0f31db459b71ba5d36c8fef8cd9fa9d466053e7f8159c778c52c",
+      "sources": [
+        "slice-00",
+        "slice-01"
+      ],
+      "sum_status": "conflict",
+      "unchanged": true,
+      "value": [
+        "conflict",
+        null,
+        null
+      ]
+    },
+    "max-meters": {
+      "available": true,
+      "correct": true,
+      "count": 100
+    },
+    "no-match": {
+      "coverage": "partial",
+      "exact_value": null,
+      "excluded": {
+        "slice-00": "unfinalized"
+      },
+      "ordinary": "8f5c52febdcabdaaca67c780e85d6f47a57d14f3093504fde345fb54cd69d310",
+      "sources": [],
+      "sum_status": "unavailable",
+      "unchanged": true,
+      "value": [
+        "unavailable",
+        null,
+        null
+      ]
+    },
+    "overlap-bounds": {
+      "coverage": "partial",
+      "exact_value": null,
+      "excluded": {},
+      "ordinary": "b85dc2abff8c0f31db459b71ba5d36c8fef8cd9fa9d466053e7f8159c778c52c",
+      "sources": [
+        "slice-00",
+        "slice-01"
+      ],
+      "sum_status": "conflict",
+      "unchanged": true,
+      "value": [
+        "bounded",
+        "50",
+        "80"
+      ]
+    },
+    "overlap-exact": {
+      "coverage": "complete",
+      "exact_value": "60",
+      "excluded": {},
+      "ordinary": "ab6fb506e0b03ea436b22b5929f4f110a84b179c482092b4c5b157a40ef99ec7",
+      "sources": [
+        "slice-00",
+        "slice-01",
+        "slice-02"
+      ],
+      "sum_status": "conflict",
+      "unchanged": true,
+      "value": [
+        "matched",
+        "60",
+        "60"
+      ]
+    },
+    "partial-zero": {
+      "coverage": "partial",
+      "exact_value": null,
+      "excluded": {},
+      "ordinary": "36ab7eb98e4a1666cdd78cd3c5e2c6fee11d8a4eb81bde29f44ac480d6dc41bf",
+      "sources": [
+        "slice-00"
+      ],
+      "sum_status": "incomplete-window",
+      "unchanged": true,
+      "value": [
+        "bounded",
+        "0",
+        null
+      ]
+    },
+    "precision": {
+      "coverage": "complete",
+      "exact_value": "5000000000000000000000000000000000000000000000000000000001/500000000000000000000000000000",
+      "excluded": {},
+      "ordinary": "ab6fb506e0b03ea436b22b5929f4f110a84b179c482092b4c5b157a40ef99ec7",
+      "sources": [
+        "slice-00",
+        "slice-01",
+        "slice-02"
+      ],
+      "sum_status": "conflict",
+      "unchanged": true,
+      "value": [
+        "matched",
+        "5000000000000000000000000000000000000000000000000000000001/500000000000000000000000000000",
+        "5000000000000000000000000000000000000000000000000000000001/500000000000000000000000000000"
+      ]
+    },
+    "scope": {
+      "coverage": "partial",
+      "exact_value": null,
+      "excluded": {
+        "slice-02": "scope",
+        "slice-03": "kind",
+        "slice-04": "unit",
+        "slice-05": "missing-value",
+        "slice-06": "unfinalized",
+        "slice-07": "window"
+      },
+      "ordinary": "e30f32f25a9a1d1c2515214d0e51135241e20a204133219e9946a736b1ffeba6",
+      "sources": [
+        "slice-00",
+        "slice-01"
+      ],
+      "sum_status": "conflict",
+      "unchanged": true,
+      "value": [
+        "bounded",
+        "50",
+        "80"
+      ]
+    },
+    "seeded": {
+      "feasible": 65,
+      "passed": 80,
+      "trials": 80
+    },
+    "zero-collapse": {
+      "coverage": "complete",
+      "exact_value": "0",
+      "excluded": {},
+      "ordinary": "b85dc2abff8c0f31db459b71ba5d36c8fef8cd9fa9d466053e7f8159c778c52c",
+      "sources": [
+        "slice-00",
+        "slice-01"
+      ],
+      "sum_status": "conflict",
+      "unchanged": true,
+      "value": [
+        "matched",
+        "0",
+        "0"
+      ]
+    }
+  },
+  "suite": "overlapping-meter-window-bounds",
+  "version": 1
+}

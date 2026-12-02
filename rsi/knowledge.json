@@ -1,5 +1,17 @@
 {
   "entries": {
+    "additive-window-reconciliation": {
+      "conditions": "Apply to finalized nonnegative additive quantities with the same scope, meter, unit and evidence kind. Check the reporting semantics and exact window before treating a bound as billing data. A gap can leave the upper bound unknown.",
+      "evidence": "rsi/evidence/overlapping-meter-window-bounds.json",
+      "lesson": "In a synthetic comparison, overlapping totals of 30 and 50 implied 50\u201380 over the full window, and an independently observed overlap of 20 resolved 60 exactly. All 80 seeded small traffic cases matched an exhaustive oracle.",
+      "status": "validated",
+      "tags": [
+        "measurement",
+        "billing",
+        "overhead",
+        "analysis"
+      ]
+    },
     "ambleout-matched-serving-replay": {
       "conditions": "The same request count is necessary for this gate. The replay uses archived local requests and a simulated CDN. It does not capture all costs or establish realized production savings.",
       "evidence": "rsi/evidence/ambleout-demand.json",

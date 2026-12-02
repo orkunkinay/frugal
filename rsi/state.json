@@ -344,6 +344,24 @@
       "status": "rejected",
       "suite": "regime-confirmation"
     },
+    "disjoint-window-solver-bypass": {
+      "estimate": {
+        "confidence": ".94",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".9",
+        "impact_usd": 29,
+        "implementation_usd": 5,
+        "information_usd": 14,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 21,
+        "tokens": 2500
+      },
+      "hypothesis": "The disjoint additive case can use an exact scan for total and coverage, avoiding the constraint graph while retaining equal results for gaps, overlapping input, contradictory evidence and existing exact or sum modes.",
+      "status": "queued",
+      "suite": null
+    },
     "duration-weighted-irregular-forecast": {
       "baseline_commit": "a60b8f8882a2b3d816d39000d584d3b9715a7ad9",
       "estimate": {
@@ -593,6 +611,7 @@
       "suite": "meter-coupling"
     },
     "overlapping-meter-window-bounds": {
+      "baseline_commit": "9d2d16ece37df6f14f4164bb283ed3f212f9aceb",
       "estimate": {
         "confidence": ".87",
         "effort_usd": 1,
@@ -606,9 +625,13 @@
         "seconds": 30,
         "tokens": 3950
       },
+      "evidence": "rsi/evidence/overlapping-meter-window-bounds.json",
+      "evidence_sha256": "933a3217fdae0b59e21e0c53b7b27009c0cc90da0e34e2cd9b6bc4011482fba4",
+      "experiment_elapsed_ms": "73",
       "hypothesis": "Consistent overlapping observations for the same nonnegative additive meter sometimes determine exact usage, or tight bounds, without a new provider export. Recover only what the windows imply and independently test contradictions, scope, completeness and no-double-counting.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "bc6afa21ecb71df39e34b47a90ea0381bd539929",
+      "status": "accepted",
+      "suite": "overlapping-meter-window-bounds"
     },
     "paced-workload-retry-hint": {
       "baseline_commit": "5ff41fbbcf0eaf2b4efddb2fda3d2910614e46bd",
