@@ -18,6 +18,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "shared-frozen-benchmark-runner": ("rsi/frozen-runner-protocol-v1.json", "benchmarks/rsi_frozen_runner.py"),
     "javascript-unbraced-loop-work": ("rsi/js-unbraced-protocol-v1.json", "benchmarks/rsi_js_unbraced.py"),
     "coalescing-wait-budget": ("rsi/coalescing-wait-protocol-v1.json", "benchmarks/rsi_coalescing_wait.py"),
     "coalescing-overlap-replay": ("rsi/coalescing-replay-protocol-v1.json", "benchmarks/rsi_coalescing_replay.py"),
@@ -169,6 +170,8 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
     protocol_path, runner = SUITES[suite]
     historical_baseline = HISTORICAL_BASELINES.get(suite)
     baseline = historical_baseline or entry.get("baseline_commit")
+    if "baseline_commit" in evidence and evidence["baseline_commit"] != baseline:
+        raise ValueError("report uses a different baseline revision")
     verify_revision(historical_baseline or anchor, None if historical_baseline else baseline,
                     evidence.get("candidate_base"), git, history)
     pinned_paths = (protocol_path, runner)
@@ -358,6 +361,12 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(bool(row["lines"]) and not reference[key]["lines"] for key, row in rows.items())
                       >= contract["minimum_new"])
+        elif suite == "shared-frozen-benchmark-runner":
+            passed = (all(row["observed"] == contract["expected"][key]
+                          and number(row["git_calls"]) <= number(contract["max_git_calls"])
+                          and (key not in contract["parity"] or row["body"] == reference[key]["body"])
+                          for key, row in rows.items())
+                      and number(rows["clean"]["git_calls"]) < number(reference["clean"]["git_calls"]))
         elif suite == "shared-static-route-traces":
             passed = all([row["source_reads"], row["edge_walks"]] == contract["effort"][key]
                          and (row["error"] == contract["invalid"][key] if key in contract["invalid"] else
