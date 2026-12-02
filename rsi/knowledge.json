@@ -261,6 +261,21 @@
         "budget"
       ]
     },
+    "distinguish-queue-analytics-from-billing": {
+      "conditions": "Use a reviewed ungrouped single-account Analytics export. The result is adaptive and cannot establish a billed quantity, absence, egress or a guaranteed lower bound. Confirm billing-cycle usage in the provider's Billable Usage view.",
+      "evidence": "rsi/evidence/cloudflare-queue-analytics-evidence.json",
+      "lesson": "The local queue importer preserved the 1.25 million operation estimate and 16 million bytes while leaving billing unknown. Explicit zero and fractional estimates remained distinct from missing fields or a generic row count.",
+      "requires_evidence_topics": [
+        "queues"
+      ],
+      "status": "validated",
+      "tags": [
+        "queues",
+        "cloudflare",
+        "billing",
+        "measurement"
+      ]
+    },
     "drain-relay-break-even-at-equal-destinations": {
       "conditions": "Confirm the same authorized target deliveries, use reviewed per-drain and organization egress, and include relay service and onward transfer. Test recoverability, freshness, egress failure isolation and duplicate handling before adopting the architecture.",
       "evidence": "rsi/evidence/supabase-drain-fanout-total-cost.json",

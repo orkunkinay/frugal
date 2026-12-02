@@ -1,0 +1,249 @@
+{
+  "baseline_commit": "59e5916f96f936d76ed3c02f7a3b3feb64525069",
+  "candidate_base": "514cd8c5da6374d238345bf0fbb95ceb388da7e4",
+  "candidate_dirty": false,
+  "elapsed_ms": 1,
+  "passed": true,
+  "protocol_anchor": "1b59a43b21af150b4679c233628612c401f63835",
+  "protocol_digest": "596c36206eb234218c8434f0a8cb56ee829197c4fd97b2a33168ed00dbb4c35a",
+  "rows": {
+    "bytes-and-count": {
+      "coverage": "partial",
+      "invoices": {
+        "account-alias/queues": {
+          "unit": "count",
+          "value": null
+        },
+        "account-alias/standard_operations": {
+          "unit": "count",
+          "value": null
+        }
+      },
+      "private": true,
+      "samples": [
+        null,
+        "16000000"
+      ],
+      "sampling": "adaptive",
+      "units": [
+        "count",
+        "bytes"
+      ]
+    },
+    "count-only": {
+      "error": "expected one ungrouped Cloudflare queue summary with sum",
+      "private": true
+    },
+    "dimensions-empty": {
+      "coverage": "partial",
+      "invoices": {
+        "account-alias/queues": {
+          "unit": "count",
+          "value": null
+        },
+        "account-alias/standard_operations": {
+          "unit": "count",
+          "value": null
+        }
+      },
+      "private": true,
+      "samples": [
+        "1250000",
+        "16000000"
+      ],
+      "sampling": "adaptive",
+      "units": [
+        "count",
+        "bytes"
+      ]
+    },
+    "empty": {
+      "coverage": "partial",
+      "invoices": {
+        "account-alias/queues": {
+          "unit": "count",
+          "value": null
+        },
+        "account-alias/standard_operations": {
+          "unit": "count",
+          "value": null
+        }
+      },
+      "private": true,
+      "samples": [
+        null,
+        null
+      ],
+      "sampling": "adaptive",
+      "units": [
+        "count",
+        "bytes"
+      ]
+    },
+    "fractional": {
+      "coverage": "partial",
+      "invoices": {
+        "account-alias/queues": {
+          "unit": "count",
+          "value": null
+        },
+        "account-alias/standard_operations": {
+          "unit": "count",
+          "value": null
+        }
+      },
+      "private": true,
+      "samples": [
+        "4.5",
+        "10.25"
+      ],
+      "sampling": "adaptive",
+      "units": [
+        "count",
+        "bytes"
+      ]
+    },
+    "grouped": {
+      "error": "expected one ungrouped Cloudflare queue summary with sum",
+      "private": true
+    },
+    "long-window": {
+      "coverage": "partial",
+      "invoices": {
+        "account-alias/queues": {
+          "unit": "count",
+          "value": null
+        },
+        "account-alias/standard_operations": {
+          "unit": "count",
+          "value": null
+        }
+      },
+      "private": true,
+      "samples": [
+        "1250000",
+        "16000000"
+      ],
+      "sampling": "adaptive",
+      "units": [
+        "count",
+        "bytes"
+      ]
+    },
+    "missing-bytes": {
+      "coverage": "partial",
+      "invoices": {
+        "account-alias/queues": {
+          "unit": "count",
+          "value": null
+        },
+        "account-alias/standard_operations": {
+          "unit": "count",
+          "value": null
+        }
+      },
+      "private": true,
+      "samples": [
+        "1250000",
+        null
+      ],
+      "sampling": "adaptive",
+      "units": [
+        "count",
+        "bytes"
+      ]
+    },
+    "missing-operations": {
+      "coverage": "partial",
+      "invoices": {
+        "account-alias/queues": {
+          "unit": "count",
+          "value": null
+        },
+        "account-alias/standard_operations": {
+          "unit": "count",
+          "value": null
+        }
+      },
+      "private": true,
+      "samples": [
+        null,
+        "16000000"
+      ],
+      "sampling": "adaptive",
+      "units": [
+        "count",
+        "bytes"
+      ]
+    },
+    "multiple": {
+      "error": "expected an export scoped to one Cloudflare account",
+      "private": true
+    },
+    "negative": {
+      "error": "decimal must be finite and within the supported range and precision",
+      "private": true
+    },
+    "nil-row": {
+      "error": "expected one ungrouped Cloudflare queue summary with sum",
+      "private": true
+    },
+    "ordinary": {
+      "coverage": "partial",
+      "invoices": {
+        "account-alias/queues": {
+          "unit": "count",
+          "value": null
+        },
+        "account-alias/standard_operations": {
+          "unit": "count",
+          "value": null
+        }
+      },
+      "private": true,
+      "samples": [
+        "1250000",
+        "16000000"
+      ],
+      "sampling": "adaptive",
+      "units": [
+        "count",
+        "bytes"
+      ]
+    },
+    "partial-error": {
+      "error": "Cloudflare Analytics response contains errors",
+      "private": true
+    },
+    "wrong-envelope": {
+      "error": "expected a reviewed Cloudflare queue analytics envelope",
+      "private": true
+    },
+    "zero": {
+      "coverage": "partial",
+      "invoices": {
+        "account-alias/queues": {
+          "unit": "count",
+          "value": null
+        },
+        "account-alias/standard_operations": {
+          "unit": "count",
+          "value": null
+        }
+      },
+      "private": true,
+      "samples": [
+        "0",
+        "0"
+      ],
+      "sampling": "adaptive",
+      "units": [
+        "count",
+        "bytes"
+      ]
+    }
+  },
+  "suite": "cloudflare-queue-analytics-evidence",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
