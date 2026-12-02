@@ -310,6 +310,18 @@
         "analysis"
       ]
     },
+    "locked-admission-history-batches": {
+      "conditions": "Load the keys after the existing transaction lock and update the local map only after a reservation insert. Keep caller order, clock decisions, same-key work identity and receipt visibility after commit.",
+      "evidence": "rsi/evidence/batched-admission-history-lookup.json",
+      "lesson": "Thirty-two fresh or repeated admissions used one history lookup per batch in both SQLite and PostgreSQL. Four replaying groups used four lookups instead of 32 and kept eight admissions plus 24 deduplicated requests.",
+      "status": "validated",
+      "tags": [
+        "runtime",
+        "database",
+        "overhead",
+        "reliability"
+      ]
+    },
     "measured-replay-output-match": {
       "conditions": "Trusted measured runs must hash comparable, deterministic output and share a workload ID. A digest covers only what the replay observed. Unknown and different output cannot use a numeric exception.",
       "evidence": "rsi/evidence/measured-output-match.json",

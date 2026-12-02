@@ -116,6 +116,7 @@
       "suite": "batch-budget-settlement"
     },
     "batched-admission-history-lookup": {
+      "baseline_commit": "d82b9e1d763be0fb24936de756ed96cd8f9bc9b7",
       "estimate": {
         "confidence": ".86",
         "effort_usd": 1,
@@ -129,9 +130,13 @@
         "seconds": 39,
         "tokens": 4700
       },
+      "evidence": "rsi/evidence/batched-admission-history-lookup.json",
+      "evidence_sha256": "05e3ea9cb912457cb07de546074f0b481a456131fcd5179f414415099313603f",
+      "experiment_elapsed_ms": "1170",
       "hypothesis": "One bounded idempotency lookup per locked admission batch can reduce ledger round trips. Preserve duplicate semantics, rollover, deferred retries, same-group insert visibility, cross-operation conflicts and atomic rollback in SQLite and the existing PostgreSQL adapter.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "ffb65a5b207fe3df867125ed2722ac76eba1da1f",
+      "status": "accepted",
+      "suite": "batched-admission-history-lookup"
     },
     "batched-admission-reservations": {
       "baseline_commit": "cd63006845f45754017f72850b99f0006b3c6eba",
@@ -155,6 +160,24 @@
       "protocol_anchor": "d2fa053e3ccfed064d5fdc3ae0db631f0af182e0",
       "status": "accepted",
       "suite": "batched-admissions"
+    },
+    "batched-settlement-receipt-lookup": {
+      "estimate": {
+        "confidence": ".87",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".84",
+        "impact_usd": 69,
+        "implementation_usd": 10,
+        "information_usd": 19,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 36,
+        "tokens": 4400
+      },
+      "hypothesis": "One bounded settlement receipt lookup per locked transaction can remove repeated ledger reads. Preserve per-cycle scope, replay conflicts, overdue outliers, state freezing, new receipts and rollbacks in SQLite and the existing PostgreSQL adapter.",
+      "status": "queued",
+      "suite": null
     },
     "bounded-physical-usage-gates": {
       "baseline_commit": "9b860f7a3a2d79b7afc279832525dffa0b7ed017",

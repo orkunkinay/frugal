@@ -1,0 +1,1307 @@
+{
+  "baseline_commit": "d82b9e1d763be0fb24936de756ed96cd8f9bc9b7",
+  "candidate_base": "269006e43457047612b0de54c35e0f2186f1256a",
+  "candidate_dirty": false,
+  "elapsed_ms": 1170,
+  "passed": true,
+  "protocol_anchor": "ffb65a5b207fe3df867125ed2722ac76eba1da1f",
+  "protocol_digest": "3f09c96db1b2c9572eb45c324877f22800cf9e91fb84df646cde6457d189bde2",
+  "rows": {
+    "postgres-concurrent": {
+      "contents": [
+        {
+          "units": 80
+        },
+        {
+          "units": 0
+        },
+        false,
+        8
+      ],
+      "elapsed_ns": 4073042,
+      "error": null,
+      "order": null,
+      "outcomes": {
+        "admitted": 8,
+        "duplicate": 24
+      },
+      "receipt_shape": true,
+      "stats": {
+        "lookups": 4,
+        "max_parameters": 8,
+        "reads": 1,
+        "transactions": 4,
+        "writes": 8
+      }
+    },
+    "postgres-conflict": {
+      "contents": [
+        {
+          "units": 0
+        },
+        {
+          "units": 0
+        },
+        false,
+        0
+      ],
+      "elapsed_ns": 1977125,
+      "error": "idempotency key belongs to a different operation",
+      "order": [],
+      "outcomes": {},
+      "receipt_shape": true,
+      "stats": {
+        "lookups": 1,
+        "max_parameters": 2,
+        "reads": 1,
+        "transactions": 1,
+        "writes": 1
+      }
+    },
+    "postgres-existing": {
+      "contents": [
+        {
+          "units": 320
+        },
+        {
+          "units": 0
+        },
+        false,
+        32
+      ],
+      "elapsed_ns": 1785833,
+      "error": null,
+      "order": [
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ]
+      ],
+      "outcomes": {
+        "duplicate": 32
+      },
+      "receipt_shape": true,
+      "stats": {
+        "lookups": 1,
+        "max_parameters": 32,
+        "reads": 0,
+        "transactions": 1,
+        "writes": 0
+      }
+    },
+    "postgres-fresh": {
+      "contents": [
+        {
+          "units": 320
+        },
+        {
+          "units": 0
+        },
+        false,
+        32
+      ],
+      "elapsed_ns": 4739708,
+      "error": null,
+      "order": [
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ]
+      ],
+      "outcomes": {
+        "admitted": 32
+      },
+      "receipt_shape": true,
+      "stats": {
+        "lookups": 1,
+        "max_parameters": 32,
+        "reads": 1,
+        "transactions": 1,
+        "writes": 32
+      }
+    },
+    "postgres-outside": {
+      "contents": [
+        {
+          "units": 10
+        },
+        {
+          "units": 0
+        },
+        false,
+        1
+      ],
+      "elapsed_ns": 1646125,
+      "error": null,
+      "order": [
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "outside-cycle",
+          null,
+          null
+        ]
+      ],
+      "outcomes": {
+        "duplicate": 1,
+        "outside-cycle": 1
+      },
+      "receipt_shape": true,
+      "stats": {
+        "lookups": 1,
+        "max_parameters": 2,
+        "reads": 0,
+        "transactions": 1,
+        "writes": 0
+      }
+    },
+    "postgres-retry-within": {
+      "contents": [
+        {
+          "units": 10
+        },
+        {
+          "units": 0
+        },
+        false,
+        1
+      ],
+      "elapsed_ns": 1942250,
+      "error": null,
+      "order": [
+        [
+          "deferred",
+          null,
+          104
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ]
+      ],
+      "outcomes": {
+        "admitted": 1,
+        "deferred": 1,
+        "duplicate": 1
+      },
+      "receipt_shape": true,
+      "stats": {
+        "lookups": 1,
+        "max_parameters": 1,
+        "reads": 1,
+        "transactions": 1,
+        "writes": 1
+      }
+    },
+    "postgres-same-batch": {
+      "contents": [
+        {
+          "units": 50
+        },
+        {
+          "units": 0
+        },
+        false,
+        5
+      ],
+      "elapsed_ns": 2206833,
+      "error": null,
+      "order": [
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ]
+      ],
+      "outcomes": {
+        "admitted": 5,
+        "duplicate": 5
+      },
+      "receipt_shape": true,
+      "stats": {
+        "lookups": 1,
+        "max_parameters": 5,
+        "reads": 1,
+        "transactions": 1,
+        "writes": 5
+      }
+    },
+    "postgres-single": {
+      "contents": [
+        {
+          "units": 10
+        },
+        {
+          "units": 0
+        },
+        false,
+        1
+      ],
+      "elapsed_ns": 3443375,
+      "error": null,
+      "order": [
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ]
+      ],
+      "outcomes": {
+        "admitted": 1,
+        "duplicate": 1
+      },
+      "receipt_shape": true,
+      "stats": {
+        "lookups": 2,
+        "max_parameters": 1,
+        "reads": 1,
+        "transactions": 2,
+        "writes": 1
+      }
+    },
+    "postgres-stored-conflict": {
+      "contents": [
+        {
+          "units": 10
+        },
+        {
+          "units": 0
+        },
+        false,
+        1
+      ],
+      "elapsed_ns": 1907167,
+      "error": "idempotency key belongs to a different operation",
+      "order": [],
+      "outcomes": {},
+      "receipt_shape": true,
+      "stats": {
+        "lookups": 1,
+        "max_parameters": 2,
+        "reads": 1,
+        "transactions": 1,
+        "writes": 1
+      }
+    },
+    "sqlite-concurrent": {
+      "contents": [
+        {
+          "units": 80
+        },
+        {
+          "units": 0
+        },
+        false,
+        8
+      ],
+      "elapsed_ns": 24516000,
+      "error": null,
+      "order": null,
+      "outcomes": {
+        "admitted": 8,
+        "duplicate": 24
+      },
+      "receipt_shape": true,
+      "stats": {
+        "lookups": 4,
+        "max_parameters": 8,
+        "reads": 1,
+        "transactions": 4,
+        "writes": 8
+      }
+    },
+    "sqlite-conflict": {
+      "contents": [
+        {
+          "units": 0
+        },
+        {
+          "units": 0
+        },
+        false,
+        0
+      ],
+      "elapsed_ns": 268250,
+      "error": "idempotency key belongs to a different operation",
+      "order": [],
+      "outcomes": {},
+      "receipt_shape": true,
+      "stats": {
+        "lookups": 1,
+        "max_parameters": 2,
+        "reads": 1,
+        "transactions": 1,
+        "writes": 1
+      }
+    },
+    "sqlite-existing": {
+      "contents": [
+        {
+          "units": 320
+        },
+        {
+          "units": 0
+        },
+        false,
+        32
+      ],
+      "elapsed_ns": 162334,
+      "error": null,
+      "order": [
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ]
+      ],
+      "outcomes": {
+        "duplicate": 32
+      },
+      "receipt_shape": true,
+      "stats": {
+        "lookups": 1,
+        "max_parameters": 32,
+        "reads": 0,
+        "transactions": 1,
+        "writes": 0
+      }
+    },
+    "sqlite-fresh": {
+      "contents": [
+        {
+          "units": 320
+        },
+        {
+          "units": 0
+        },
+        false,
+        32
+      ],
+      "elapsed_ns": 777875,
+      "error": null,
+      "order": [
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ]
+      ],
+      "outcomes": {
+        "admitted": 32
+      },
+      "receipt_shape": true,
+      "stats": {
+        "lookups": 1,
+        "max_parameters": 32,
+        "reads": 1,
+        "transactions": 1,
+        "writes": 32
+      }
+    },
+    "sqlite-outside": {
+      "contents": [
+        {
+          "units": 10
+        },
+        {
+          "units": 0
+        },
+        false,
+        1
+      ],
+      "elapsed_ns": 76792,
+      "error": null,
+      "order": [
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "outside-cycle",
+          null,
+          null
+        ]
+      ],
+      "outcomes": {
+        "duplicate": 1,
+        "outside-cycle": 1
+      },
+      "receipt_shape": true,
+      "stats": {
+        "lookups": 1,
+        "max_parameters": 2,
+        "reads": 0,
+        "transactions": 1,
+        "writes": 0
+      }
+    },
+    "sqlite-retry-within": {
+      "contents": [
+        {
+          "units": 10
+        },
+        {
+          "units": 0
+        },
+        false,
+        1
+      ],
+      "elapsed_ns": 377792,
+      "error": null,
+      "order": [
+        [
+          "deferred",
+          null,
+          104
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ]
+      ],
+      "outcomes": {
+        "admitted": 1,
+        "deferred": 1,
+        "duplicate": 1
+      },
+      "receipt_shape": true,
+      "stats": {
+        "lookups": 1,
+        "max_parameters": 1,
+        "reads": 1,
+        "transactions": 1,
+        "writes": 1
+      }
+    },
+    "sqlite-same-batch": {
+      "contents": [
+        {
+          "units": 50
+        },
+        {
+          "units": 0
+        },
+        false,
+        5
+      ],
+      "elapsed_ns": 427500,
+      "error": null,
+      "order": [
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ],
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ]
+      ],
+      "outcomes": {
+        "admitted": 5,
+        "duplicate": 5
+      },
+      "receipt_shape": true,
+      "stats": {
+        "lookups": 1,
+        "max_parameters": 5,
+        "reads": 1,
+        "transactions": 1,
+        "writes": 5
+      }
+    },
+    "sqlite-single": {
+      "contents": [
+        {
+          "units": 10
+        },
+        {
+          "units": 0
+        },
+        false,
+        1
+      ],
+      "elapsed_ns": 422000,
+      "error": null,
+      "order": [
+        [
+          "admitted",
+          "run",
+          null
+        ],
+        [
+          "duplicate",
+          "run",
+          null
+        ]
+      ],
+      "outcomes": {
+        "admitted": 1,
+        "duplicate": 1
+      },
+      "receipt_shape": true,
+      "stats": {
+        "lookups": 2,
+        "max_parameters": 1,
+        "reads": 1,
+        "transactions": 2,
+        "writes": 1
+      }
+    },
+    "sqlite-stored-conflict": {
+      "contents": [
+        {
+          "units": 10
+        },
+        {
+          "units": 0
+        },
+        false,
+        1
+      ],
+      "elapsed_ns": 230334,
+      "error": "idempotency key belongs to a different operation",
+      "order": [],
+      "outcomes": {},
+      "receipt_shape": true,
+      "stats": {
+        "lookups": 1,
+        "max_parameters": 2,
+        "reads": 1,
+        "transactions": 1,
+        "writes": 1
+      }
+    }
+  },
+  "suite": "batched-admission-history-lookup",
+  "version": 1
+}
