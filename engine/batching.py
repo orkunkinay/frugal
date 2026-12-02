@@ -1,6 +1,7 @@
 """Replay FIFO batch formation with an independent wait limit for each ready job."""
 
 from collections import Counter
+from itertools import islice
 
 from .data import versioned
 
@@ -38,11 +39,38 @@ def summarize_batches(jobs, cap, *, allow_wait):
                 total_wait_ms=sum(waits))
 
 
+def clipped_waits(jobs, maximum):
+    return [(ready, min(deadline, ready + maximum)) for ready, deadline in jobs]
+
+
+def target_replay(jobs, cap, wanted, immediate, delayed):
+    target = dict(groups=wanted, status="unreachable", minimum_wait_ms=None, replay=None)
+    if delayed["groups"] > wanted:
+        return target
+    if immediate["groups"] <= wanted:
+        return dict(target, status="reachable", minimum_wait_ms=0, replay=immediate)
+
+    low, high = 1, max(deadline - ready for ready, deadline in jobs)
+    while low < high:
+        middle = (low + high) // 2
+        schedule = batch_schedule(clipped_waits(jobs, middle), cap, allow_wait=True)
+        if sum(1 for _ in islice(schedule, wanted + 1)) <= wanted:
+            high = middle
+        else:
+            low = middle + 1
+    selected = summarize_batches(clipped_waits(jobs, low), cap, allow_wait=True)
+    return dict(target, status="reachable", minimum_wait_ms=low, replay=selected)
+
+
 def replay_batches(document):
     """Compare immediate handoff with bounded wait on one matched job trace."""
     versioned(document)
-    if set(document) != {"version", "batch_size", "jobs"}:
+    required = {"version", "batch_size", "jobs"}
+    if not required <= document.keys() <= required | {"target_groups"}:
         raise ValueError("batch replay requires batch size and ready job trace")
+    wanted = document.get("target_groups")
+    if "target_groups" in document and (type(wanted) is not int or not 0 <= wanted <= MAX_JOBS):
+        raise ValueError("target groups must be a whole number from 0 to 20,000")
     cap = document["batch_size"]
     if type(cap) is not int or not 1 <= cap <= MAX_BATCH_SIZE:
         raise ValueError("batch size must be a whole number from 1 to 32")
@@ -63,5 +91,8 @@ def replay_batches(document):
         previous = arrival
     immediate = summarize_batches(jobs, cap, allow_wait=False)
     delayed = summarize_batches(jobs, cap, allow_wait=True)
-    return dict(version=1, kind="simulation", jobs=len(jobs), batch_size=cap, immediate=immediate,
-                deadline_aware=delayed, groups_avoided=immediate["groups"] - delayed["groups"])
+    result = dict(version=1, kind="simulation", jobs=len(jobs), batch_size=cap, immediate=immediate,
+                  deadline_aware=delayed, groups_avoided=immediate["groups"] - delayed["groups"])
+    if wanted is not None:
+        result["target"] = target_replay(jobs, cap, wanted, immediate, delayed)
+    return result
