@@ -360,6 +360,8 @@ Five previously verified decisions are recoverable with `git show 3be6495:rsi/st
 
 New paired benchmarks can share a runner that reads an explicit baseline revision and verifies the checkout at both boundaries. A fixture with an extra input used four Git subprocesses instead of six. Reverting a tracked edit during measurement and advancing HEAD both made a report ineligible. The harness also ignored a modified baseline copy and rejected absent committed inputs. All ten controls passed. [Evidence](../rsi/evidence/shared-frozen-benchmark-runner.json) · [Runner](../benchmarks/frozen.py)
 
+The recorder now checks that a shared-runner baseline is an unpaired report from the exact protocol and a clean revision between the anchor and the artifact commit. Eleven previously accepted mismatches were rejected. The clean and legacy controls both retained one verifier Git call once recent history was available. [Evidence](../rsi/evidence/paired-baseline-provenance.json)
+
 ## Resume
 
 ```sh
@@ -461,6 +463,7 @@ python3 benchmarks/rsi_coalescing_wait.py --anchor 761b4b2
 python3 benchmarks/rsi_js_unbraced.py --anchor af0b2b0
 python3 benchmarks/rsi_frozen_runner.py --anchor 2757ba3
 python3 benchmarks/rsi_js_unused_closure.py --anchor 042ca16 --baseline 6f21294
+python3 benchmarks/rsi_paired_baseline.py --anchor 6920910 --baseline 60a8781
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
