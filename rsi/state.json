@@ -1031,6 +1031,7 @@
       "suite": "r2-action-analytics-import"
     },
     "r2-class-switch-shared-usage": {
+      "baseline_commit": "503ee03067a397cb1fa78b270593c6df9600c83b",
       "estimate": {
         "confidence": ".97",
         "effort_usd": 4,
@@ -1044,8 +1045,12 @@
         "seconds": 56,
         "tokens": 7800
       },
+      "evidence": "rsi/evidence/r2-class-switch-shared-usage.json",
+      "evidence_sha256": "0dd16b14d9369425b31e39f967baccf6befd90711251fb8ae312d0edb33fbdc0",
+      "experiment_elapsed_ms": "349",
       "hypothesis": "A lower Infrequent Access storage rate does not establish the cheaper architecture. Test monthly block position, shared allowances, returned bytes and matched demand using the existing comparison engine.",
-      "status": "queued",
+      "protocol_anchor": "21793504825d8632be20f3b1fb514588ed2e41aa",
+      "status": "accepted",
       "suite": "r2-class-switch-shared-usage"
     },
     "r2-conditional-publish-attempt-cost": {
