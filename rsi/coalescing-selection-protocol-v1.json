@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "suites": {
+    "coalescing-latency-constrained-selection": {
+      "scenarios": ["ordinary", "steady-burst", "slow-leader", "just-threshold", "tie-plateau",
+                    "no-overlap", "zero-duration", "explicit-wait", "unknown-bytes", "seeded",
+                    "negative-limit", "fractional-limit"],
+      "choices": {
+        "steady-burst": {"strategy": "bounded-wait", "wait": 39, "origins": 1, "extra": 0},
+        "slow-leader": {"strategy": "standalone", "wait": null, "origins": 3, "extra": 0},
+        "just-threshold": {"strategy": "bounded-wait", "wait": 10, "origins": 2, "extra": 10},
+        "tie-plateau": {"strategy": "bounded-wait", "wait": 10, "origins": 2, "extra": 10},
+        "no-overlap": {"strategy": "standalone", "wait": null, "origins": 3, "extra": 0},
+        "zero-duration": {"strategy": "bounded-wait", "wait": 10, "origins": 3, "extra": 0},
+        "explicit-wait": {"strategy": "bounded-wait", "wait": 10, "origins": 2, "extra": 10}
+      },
+      "errors": {
+        "negative-limit": "maximum added latency must be whole milliseconds within range",
+        "fractional-limit": "maximum added latency must be whole milliseconds within range"
+      },
+      "quality": "Minimize origin starts subject to the projected limit on extra response latency at fixed arrivals and service durations. Prefer the least wait that achieves the minimum, and choose standalone when no work is saved. Match an exhaustive independent replay of whole millisecond choices, preserve byte uncertainty and retain previous reports."
+    }
+  }
+}
