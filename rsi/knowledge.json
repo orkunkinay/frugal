@@ -132,18 +132,6 @@
         "measurement"
       ]
     },
-    "cache-invalidation-scope": {
-      "conditions": "Modeled origin counters are conditional on the supplied events. Compare fresh and served content separately. Distributed invalidation, delivery, security, TTL and provider purge costs remain application concerns.",
-      "evidence": "rsi/evidence/cache-invalidation.json",
-      "lesson": "Selective refresh needed 32 reads instead of 90 with identical fresh responses in one replay. Full-catalogue and all-cold controls saved zero. Wrong targets also used 32 reads but served three stale responses.",
-      "status": "validated",
-      "tags": [
-        "caching",
-        "architecture",
-        "data-freshness",
-        "bandwidth"
-      ]
-    },
     "cache-total-cost-inversion": {
       "conditions": "These are synthetic tariffs and identical request traces, with complete meter coverage by construction. Include real cache storage, lookups, writes, cleanup, allowance sharing and related services before using the comparison to choose an implementation.",
       "evidence": "rsi/evidence/cache-retention-cost-inversion.json",
@@ -427,18 +415,6 @@
         "measurement"
       ]
     },
-    "price-policy-selected-scenario": {
-      "conditions": "Only projected policy checks select one scenario. All scenario arithmetic is still validated, and full estimates still price every scenario. No actual hosted resource savings were measured.",
-      "evidence": "rsi/evidence/selected-policy-scenario.json",
-      "lesson": "A gate over two workloads with 20 named scenarios each needed two quotes instead of 42. All ten outputs matched, including aggregate overflow and unknown usage and invalid tariffs.",
-      "status": "validated",
-      "tags": [
-        "policy",
-        "regression",
-        "pricing",
-        "analysis"
-      ]
-    },
     "probe-before-every-admission": {
       "conditions": "Do not apply this read-first mechanism globally. An experiment must include fresh and contended traffic alongside retries and must use the persistent ledger as authority.",
       "evidence": "rsi/evidence/sqlite-replay-fast-path.json",
@@ -636,17 +612,6 @@
         "database",
         "supabase",
         "measurement"
-      ]
-    },
-    "trace-relative-python-modules": {
-      "conditions": "The scanner resolves explicit relative references when the corresponding source is already in the inventory. Absolute package roots and dynamic imports remain uncertain.",
-      "evidence": "rsi/evidence/python-relative-imports.json",
-      "lesson": "The four Python controls traced Postgres, Supabase and an AI SDK without extra source reads. Local provider-name collisions and out-of-scope imports produced no false service links.",
-      "status": "validated",
-      "tags": [
-        "analysis",
-        "architecture",
-        "database"
       ]
     },
     "trace-vercel-cron-declarations": {

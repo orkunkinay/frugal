@@ -413,29 +413,6 @@
       "status": "rejected",
       "suite": "regime-confirmation"
     },
-    "diff-entrypoint-impact": {
-      "baseline_commit": "1d0458498b5f4971e5613afc231d637ebada7c2d",
-      "estimate": {
-        "confidence": ".74",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".9",
-        "impact_usd": 37,
-        "implementation_usd": 6,
-        "information_usd": 8,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 23,
-        "tokens": 2400
-      },
-      "evidence": "rsi/evidence/diff-entrypoint-impact.json",
-      "evidence_sha256": "3f899403d236a769c86d5f0e41fd6c770e634f835de79cb3ff8281a5e23574f5",
-      "experiment_elapsed_ms": "416",
-      "hypothesis": "Map changed helpers to known entrypoints with a bounded reverse import traversal, surfacing direct changes, indirect evidence, and missing graph coverage.",
-      "protocol_anchor": "2fe13d401e8e7218e633394865ebb44d3137711e",
-      "status": "accepted",
-      "suite": "diff-entrypoint-impact"
-    },
     "duration-weighted-irregular-forecast": {
       "baseline_commit": "a60b8f8882a2b3d816d39000d584d3b9715a7ad9",
       "estimate": {
@@ -729,29 +706,6 @@
       "hypothesis": "A persistent full-repository index is worth its invalidation and maintenance overhead for typical one-off audits.",
       "status": "queued",
       "suite": null
-    },
-    "measured-output-match": {
-      "baseline_commit": "2f3b82d9c855262e57fb7fb756908f018f7e3e4a",
-      "estimate": {
-        "confidence": ".93",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".9",
-        "impact_usd": 43,
-        "implementation_usd": 8,
-        "information_usd": 11,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 28,
-        "tokens": 3200
-      },
-      "evidence": "rsi/evidence/measured-output-match.json",
-      "evidence_sha256": "cbb0dc77d12c03cd4fa0c039453add344f5b04fb655cbaefc0145b1e0e964bcb",
-      "experiment_elapsed_ms": "385",
-      "hypothesis": "Add an opt-in measured policy check that matches replay output fingerprints, so lower origin usage cannot overrule missing or changed content such as stale cache responses.",
-      "protocol_anchor": "9ca84d3d9d1361ce1deaa7c3a2180a0102d28f52",
-      "status": "accepted",
-      "suite": "measured-output-match"
     },
     "measured-workload-partition-gate": {
       "baseline_commit": "4646bb727ddd987e6322b3b3062a342288bea036",
@@ -1049,29 +1003,6 @@
       "protocol_anchor": "c0abc35a562a4558762130155ab6934a767803ec",
       "status": "accepted",
       "suite": "reuse-full-footprint-cache-capacities"
-    },
-    "reuse-static-scan-for-route-batch": {
-      "baseline_commit": "df118fcc871017756c6a0802f8abefd185459587",
-      "estimate": {
-        "confidence": ".94",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".95",
-        "impact_usd": 39,
-        "implementation_usd": 7,
-        "information_usd": 10,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 30,
-        "tokens": 3400
-      },
-      "evidence": "rsi/evidence/shared-static-route-traces.json",
-      "evidence_sha256": "377e5a4a39186a101f8874b48c272be9cf14478cb55d5cdca263d53e0ba11627",
-      "experiment_elapsed_ms": "67",
-      "hypothesis": "Trace several selected routes from one bounded repository scan and one graph index. Compare with single-route reports and measure repeated file reads and edge walks on representative fixtures.",
-      "protocol_anchor": "5792b943827b2ce3e295f61dd22ed503deb7ce92",
-      "status": "accepted",
-      "suite": "shared-static-route-traces"
     },
     "scan-driven-lesson-selection": {
       "baseline_commit": "e46946eb945c779df2851a67e11f89eb22ab0ffc",
