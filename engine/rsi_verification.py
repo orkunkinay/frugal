@@ -13,6 +13,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "cache-idle-expiry-replay": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "prompt-shortening-under-cache-threshold": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "reconcile-ai-token-meters": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "weighted-cache-object-admission": ("benchmarks/frozen.py", "engine/git_evidence.py"),
@@ -31,6 +32,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "cache-idle-expiry-replay": ("rsi/cache-idle-expiry-protocol-v1.json", "benchmarks/rsi_cache_idle_expiry.py"),
     "prompt-shortening-under-cache-threshold": ("rsi/prompt-shortening-protocol-v1.json",
                                                 "benchmarks/rsi_prompt_shortening.py"),
     "reconcile-ai-token-meters": ("rsi/token-reconciliation-protocol-v1.json", "benchmarks/rsi_token_usage.py"),
@@ -474,6 +476,11 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                       and all(rows[key]["direction"] in {"same", "lower"} for key in names)
                       and any(rows[key]["direction"] == "lower" for key in names)
                       and all(rows[key]["direction"] == "unknown" for key in ("missing-usage", "stale")))
+        elif suite == "cache-idle-expiry-replay":
+            passed = all(row["raw"] == reference[key]["raw"] and row["fixtures"] == (80 if key == "seeded" else 1)
+                         and (row["error"] == contract["errors"][key] if key in contract["errors"] else
+                              row["correct"] is True and row["target"] == contract["targets"].get(key))
+                         for key, row in rows.items())
         elif suite == "shared-static-route-traces":
             passed = all([row["source_reads"], row["edge_walks"]] == contract["effort"][key]
                          and (row["error"] == contract["invalid"][key] if key in contract["invalid"] else
