@@ -369,6 +369,7 @@
       "suite": "coalescing-wait-budget"
     },
     "conditional-reporting-gap-headroom": {
+      "baseline_commit": "23eb001342e9a0035d5aa2fa71c5062128608af4",
       "estimate": {
         "confidence": ".9",
         "effort_usd": 1,
@@ -382,9 +383,13 @@
         "seconds": 28,
         "tokens": 3800
       },
+      "evidence": "rsi/evidence/conditional-reporting-gap-headroom.json",
+      "evidence_sha256": "d74b1079f90af9710be43cc54deed998a66342055338fa9f07852147522e139f",
+      "experiment_elapsed_ms": "10",
       "hypothesis": "Project known event effects into the current reporting gap separately from ordinary rates. Clip event windows at the requested date, preserve all existing forecasts, and reuse identical cycle quotes when events do not change billable usage.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "d2bd259a441620cd3c0fb0f49f2b60599b9f3008",
+      "status": "accepted",
+      "suite": "conditional-reporting-gap-headroom"
     },
     "confirmed-regime-switch": {
       "estimate": {
@@ -1044,6 +1049,24 @@
       "protocol_anchor": "c0abc35a562a4558762130155ab6934a767803ec",
       "status": "accepted",
       "suite": "reuse-full-footprint-cache-capacities"
+    },
+    "reuse-identical-forecast-quotes": {
+      "estimate": {
+        "confidence": ".91",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".94",
+        "impact_usd": 64,
+        "implementation_usd": 8,
+        "information_usd": 17,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 27,
+        "tokens": 3650
+      },
+      "hypothesis": "Reuse a price quote when several requested forecast cases have identical billable quantities and units. Preserve byte-for-byte reports and private mutable quote structures, and measure quote counts and local time under simple, dense, and fully different pricing workloads.",
+      "status": "queued",
+      "suite": null
     },
     "scan-driven-lesson-selection": {
       "baseline_commit": "e46946eb945c779df2851a67e11f89eb22ab0ffc",

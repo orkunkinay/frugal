@@ -1,0 +1,119 @@
+{
+  "baseline_commit": "23eb001342e9a0035d5aa2fa71c5062128608af4",
+  "candidate_base": "5403b00ca213189f4048ea52936642857c1ffa4e",
+  "candidate_dirty": false,
+  "elapsed_ms": 10,
+  "passed": true,
+  "protocol_anchor": "d2bd259a441620cd3c0fb0f49f2b60599b9f3008",
+  "protocol_digest": "82886849f1947a253ef6c46dc78a54d62cf5ef2137c4b0835abedb48d3e1796e",
+  "rows": {
+    "after-horizon": {
+      "correct": true,
+      "extra": 0,
+      "observed": [
+        "600",
+        "7",
+        null,
+        0
+      ],
+      "raw": "9249259ba0872ece65edc1bc803608b74a1d5a133f3fdcf78f3e96624b63976c"
+    },
+    "cycle-end": {
+      "correct": true,
+      "extra": 0,
+      "observed": [
+        "2100",
+        "127",
+        "2026-12-08",
+        1
+      ],
+      "raw": "b17ea50e5465b28385e11928b90fa45a2326b781f03dda20e08b39c69915a28b"
+    },
+    "ends-early": {
+      "correct": true,
+      "extra": 0,
+      "observed": [
+        "500",
+        "5",
+        "2026-12-04",
+        1
+      ],
+      "raw": "8919488b21789a6e65b08d9c6485d82cab235332c2f407bc43a14e66a7a46674"
+    },
+    "invalid-overlap": {
+      "correct": true,
+      "extra": 0,
+      "observed": null,
+      "raw": "7c1c50433e30508cf6cea1afb8bc45a9386e7905ce273e280700e7a618cb76e9"
+    },
+    "no-events": {
+      "correct": true,
+      "extra": 0,
+      "observed": null,
+      "raw": "57fb6e97a938e765ea5a36d4db3af612ed21a31afe899b3e3d3bdbc7523e3789"
+    },
+    "no-headroom": {
+      "correct": true,
+      "extra": 0,
+      "observed": null,
+      "raw": "b17ea50e5465b28385e11928b90fa45a2326b781f03dda20e08b39c69915a28b"
+    },
+    "not-billable": {
+      "correct": true,
+      "extra": 0,
+      "observed": [
+        "220",
+        "7",
+        "2026-12-05",
+        1
+      ],
+      "raw": "2e1fb9e0b46f8ee4233bbaa6eefa7a4bc687984efc82b173aa6d00faf4ca246d"
+    },
+    "partial": {
+      "correct": true,
+      "extra": 0,
+      "observed": [
+        "750",
+        null,
+        "2026-12-05",
+        1
+      ],
+      "raw": "678de776adaf030a87bd88d437456fe0668a530d6637feee5ce2c9248516515c"
+    },
+    "promotion-clipped": {
+      "correct": true,
+      "extra": 1,
+      "observed": [
+        "750",
+        "19",
+        "2026-12-05",
+        1
+      ],
+      "raw": "b17ea50e5465b28385e11928b90fa45a2326b781f03dda20e08b39c69915a28b"
+    },
+    "same-rate": {
+      "correct": true,
+      "extra": 0,
+      "observed": [
+        "600",
+        "7",
+        "2026-12-05",
+        1
+      ],
+      "raw": "f0c8c57754bc1e581a3f49e44f3937fdf5e047a46b1f7221fc3dfb69fb1f10ea"
+    },
+    "usage-only": {
+      "correct": true,
+      "extra": 0,
+      "observed": [
+        "750",
+        null,
+        "2026-12-05",
+        1
+      ],
+      "raw": "b17ea50e5465b28385e11928b90fa45a2326b781f03dda20e08b39c69915a28b"
+    }
+  },
+  "suite": "conditional-reporting-gap-headroom",
+  "version": 1
+}

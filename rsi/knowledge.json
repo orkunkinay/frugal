@@ -295,6 +295,18 @@
         "javascript"
       ]
     },
+    "known-events-during-reporting-gap": {
+      "conditions": "Set event rates from independent planning evidence. Recent observations and ordinary scenarios remain separate. The report uses only event overlap with the requested gap and carries existing pricing uncertainty forward.",
+      "evidence": "rsi/evidence/conditional-reporting-gap-headroom.json",
+      "lesson": "Clipping a known scheduled promotion to the requested date raised the synthetic current estimate from 600 to 750 units and the price from $7 to $19. Distinct billable usage added one quote, while unchanged and cycle-end cases reused existing quotes.",
+      "status": "validated",
+      "tags": [
+        "forecast",
+        "budget",
+        "traffic",
+        "pricing"
+      ]
+    },
     "last-known-meter-reading": {
       "conditions": "When a meter is missing at the complete cutoff, use its historical reading to investigate reporting delays. Do not carry it into billing calculations.",
       "evidence": "rsi/evidence/stale-meter-observation.json",
