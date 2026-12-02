@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "suites": {
+    "batched-admission-history-lookup": {
+      "scenarios": ["sqlite-fresh", "sqlite-existing", "sqlite-same-batch", "sqlite-conflict",
+                    "sqlite-stored-conflict", "sqlite-outside", "sqlite-retry-within", "sqlite-single", "sqlite-concurrent",
+                    "postgres-fresh", "postgres-existing", "postgres-same-batch", "postgres-conflict",
+                    "postgres-stored-conflict", "postgres-outside", "postgres-retry-within", "postgres-single",
+                    "postgres-concurrent"],
+      "cases": {
+        "fresh": {"before": 32, "after": 1, "parameters": 32, "total": 320, "stored": 32, "outcomes": {"admitted": 32}},
+        "existing": {"before": 32, "after": 1, "parameters": 32, "total": 320, "stored": 32, "outcomes": {"duplicate": 32}},
+        "same-batch": {"before": 10, "after": 1, "parameters": 5, "total": 50, "stored": 5, "outcomes": {"admitted": 5, "duplicate": 5}},
+        "conflict": {"before": 2, "after": 1, "parameters": 2, "total": 0, "stored": 0, "outcomes": {}},
+        "stored-conflict": {"before": 2, "after": 1, "parameters": 2, "total": 10, "stored": 1, "outcomes": {}},
+        "outside": {"before": 2, "after": 1, "parameters": 2, "total": 10, "stored": 1, "outcomes": {"duplicate": 1, "outside-cycle": 1}},
+        "retry-within": {"before": 3, "after": 1, "parameters": 1, "total": 10, "stored": 1,
+                         "outcomes": {"deferred": 1, "admitted": 1, "duplicate": 1}},
+        "single": {"before": 2, "after": 2, "parameters": 1, "total": 10, "stored": 1, "outcomes": {"admitted": 1, "duplicate": 1}},
+        "concurrent": {"before": 32, "after": 4, "parameters": 8, "total": 80, "stored": 8, "outcomes": {"admitted": 8, "duplicate": 24}}
+      },
+      "errors": {"conflict": "idempotency key belongs to a different operation",
+                 "stored-conflict": "idempotency key belongs to a different operation"},
+      "quality": "Reduce only admission-history lookups within the existing ledger transaction. Preserve ordered outcomes, actual database totals, number of committed records, atomic rollback, same-batch inserts, runtime retry decisions and concurrent duplicate handling. Run both SQLite and local PostgreSQL through the ordinary governor APIs. Keep single-request work identical and report latency as diagnostic."
+    }
+  }
+}
