@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "suites": {
+    "ignore-infeasible-scheduling-options": {
+      "scenarios": ["time-trap", "context-trap", "short", "empty", "zero-token", "authorized-only", "boundary",
+                    "large", "seeded"],
+      "expected": {"time-trap": 18, "context-trap": 16, "short": 18, "empty": 0, "zero-token": 18,
+                   "authorized-only": 18, "boundary": 18},
+      "unchanged": ["short", "large"],
+      "quality": "Choose exact optimization when at most twelve valid experiments can individually fit the session. Check 60 synthetic queues against an independent exact reference, both limiting resources, zero context, authorization, an empty feasible set and the twelve-offer threshold. Keep the existing bounded algorithm for a genuinely large feasible queue, explore at most 4095 candidate groups, and retain all deferrals. Planning values are synthetic."
+    }
+  }
+}
