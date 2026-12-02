@@ -1,0 +1,124 @@
+{
+  "candidate_base": "8ad8db35dfe578c0233ecfaffb1fe38c992f9115",
+  "candidate_dirty": false,
+  "elapsed_ms": 153,
+  "passed": null,
+  "protocol_anchor": "8ad8db35dfe578c0233ecfaffb1fe38c992f9115",
+  "protocol_digest": "67db7bfcf2ab596a8919e4e4dd74d24ab28505afd48e74593689a4842c9f6679",
+  "rows": {
+    "churn": {
+      "fresh": {
+        "expected_headers": true,
+        "hashes": 0,
+        "publication_hashes": 0,
+        "publication_renders": 0,
+        "publications": 15,
+        "received_bytes": 37965,
+        "renders": 15,
+        "requests": 15,
+        "requests_denied": 0,
+        "served": 15,
+        "unchanged": 0,
+        "visible_digest": "fdb2d4d9d0364bad8e1286b25dfb72d686cab22056233cbf20cea13a1e93d4cb"
+      }
+    },
+    "cold": {
+      "fresh": {
+        "expected_headers": true,
+        "hashes": 0,
+        "publication_hashes": 0,
+        "publication_renders": 0,
+        "publications": 20,
+        "received_bytes": 40020,
+        "renders": 20,
+        "requests": 20,
+        "requests_denied": 0,
+        "served": 20,
+        "unchanged": 0,
+        "visible_digest": "b8c5d106595ec3c6d202b871ce9ebbec9dbde51cabe0de414e4d14650c1ebea0"
+      }
+    },
+    "metadata-gap": {
+      "fresh": {
+        "expected_headers": true,
+        "hashes": 0,
+        "publication_hashes": 0,
+        "publication_renders": 0,
+        "publications": 1,
+        "received_bytes": 12255,
+        "renders": 5,
+        "requests": 5,
+        "requests_denied": 0,
+        "served": 5,
+        "unchanged": 0,
+        "visible_digest": "78450ca6a1425af655cf65cf4cb6149a9e9857b81afc5ecf960c7292b8defc6d"
+      }
+    },
+    "revocation": {
+      "fresh": {
+        "expected_headers": true,
+        "hashes": 0,
+        "publication_hashes": 0,
+        "publication_renders": 0,
+        "publications": 1,
+        "received_bytes": 9804,
+        "renders": 4,
+        "requests": 5,
+        "requests_denied": 1,
+        "served": 4,
+        "unchanged": 0,
+        "visible_digest": "00a81f466761a61162799a8c23f6e290c1878c28053036fb68865dd2accfdcbd"
+      }
+    },
+    "updates": {
+      "fresh": {
+        "expected_headers": true,
+        "hashes": 0,
+        "publication_hashes": 0,
+        "publication_renders": 0,
+        "publications": 2,
+        "received_bytes": 29412,
+        "renders": 12,
+        "requests": 12,
+        "requests_denied": 0,
+        "served": 12,
+        "unchanged": 0,
+        "visible_digest": "5d94884fc600bfc32beae67916763f2194a25b2bbaf75453b41d505dad82f126"
+      }
+    },
+    "variants": {
+      "fresh": {
+        "expected_headers": true,
+        "hashes": 0,
+        "publication_hashes": 0,
+        "publication_renders": 0,
+        "publications": 1,
+        "received_bytes": 9804,
+        "renders": 4,
+        "requests": 4,
+        "requests_denied": 0,
+        "served": 4,
+        "unchanged": 0,
+        "visible_digest": "58a64a2868d4aa2bda156e1bfce47922138f5deac2e6c326ac845d906daaef38"
+      }
+    },
+    "warm": {
+      "fresh": {
+        "expected_headers": true,
+        "hashes": 0,
+        "publication_hashes": 0,
+        "publication_renders": 0,
+        "publications": 1,
+        "received_bytes": 73530,
+        "renders": 30,
+        "requests": 30,
+        "requests_denied": 0,
+        "served": 30,
+        "unchanged": 0,
+        "visible_digest": "d6b9b6dc79af9b924c0cc24f3fc75ccc4cb709e3a5db30632272696d62904f40"
+      }
+    }
+  },
+  "suite": "conditional-payload-work-transfer",
+  "version": 1
+}
