@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "suites": {
+    "supabase-head-projection-parity": {
+      "scenarios": ["head-only", "head-and-count", "head-first", "quoted", "head-false", "unknown-options",
+                    "override", "computed", "spread-after", "spread-before", "mutation", "mixed-line", "narrow",
+                    "foreign", "shadow", "implicit", "string-hint"],
+      "lines": {"head-only": [], "head-and-count": [], "head-first": [], "quoted": [], "head-false": [3],
+                "unknown-options": [3], "override": [3], "computed": [3], "spread-after": [3], "spread-before": [3],
+                "mutation": [3], "mixed-line": [3], "narrow": [], "foreign": [1], "shadow": [3], "implicit": [3],
+                "string-hint": [3]},
+      "quality": "Remove wide-row transfer findings only for unambiguous confirmed Supabase HEAD reads. Preserve known mutation returns, other SDKs, dynamic or overridden options, and a data-returning query on the same source line. Preserve existing non-projection findings and the normal scan. Compare a fixed local bodyless read to a mutation response independently of the static detector."
+    }
+  }
+}
