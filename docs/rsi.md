@@ -278,6 +278,8 @@ A sanitized plan import reported 20,000 observed scan visits and one output row 
 
 A partial index reduced the scan-visit proxy from 20,000 to 200 while both query results returned the same count of 200. The measured policy accepted the indexed plan and failed the reverse comparison. Changed or unavailable outputs, a different workload, invalid fingerprints, planned-only evidence, missing scan observations and absent costs could not satisfy their checks. Nine controls took 1.6 seconds in the recorded local run. [Policy evidence](../rsi/evidence/postgres-plan-policy-proxies.json)
 
+The same index also made some writes more expensive. In three alternating local comparisons, 100 qualifying inserts generated 13,100 to 13,910 write-ahead log bytes instead of 6,700. With 20 qualifying inserts in each batch of 100, the log grew to 7,980 bytes. When all inserts fell outside the index predicate, both versions generated 6,700 bytes and the indexed table still touched more buffers. Full table contents matched. The index occupied 16 to 32 KiB, and the tested read touched two shared buffers instead of 109. The 1.5-second suite rejected a workload-independent improvement. It measured resource use on local PostgreSQL, with no provider charges. [Matched write evidence](../rsi/evidence/postgres-read-only-index-benefit.json) · [PostgreSQL indexes](https://www.postgresql.org/docs/current/indexes-intro.html)
+
 ## Cache costs depend on the order of requests
 
 The warm estimate expected 40 origin reads across 1,000 requests after reuse. The cold replay needed all 1,000 at every tested capacity. At 20 cached objects, two traces with the same key frequencies needed 40 reads when grouped and 1,000 when cyclic. The capacity tool matched the independent replay in every valid case and rejected five invalid controls. Processing 20,000 requests at 16 sizes took 33.6 ms locally in the recorded run. These are modeled origin counters under a cold-start LRU policy. [Evidence](../rsi/evidence/cache-capacity-replay.json)
@@ -585,6 +587,7 @@ python3 benchmarks/rsi_supabase_embedded_projection.py --anchor 709fd5b --baseli
 python3 benchmarks/rsi_supabase_exact_count.py --anchor 2d1f1b2 --baseline 4cc4e24
 python3 benchmarks/rsi_postgres_plan.py --anchor 0a3c588 --baseline 0105e42
 python3 benchmarks/rsi_postgres_plan_policy.py --anchor 7ab8b52 --baseline 94c1be2
+python3 benchmarks/rsi_postgres_index_write_cost.py --anchor 05aae4f --baseline 6c38597
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
