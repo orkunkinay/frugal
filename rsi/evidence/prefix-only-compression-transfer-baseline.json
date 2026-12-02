@@ -1,0 +1,132 @@
+{
+  "candidate_base": "d32f33242436c68c942e5de05f7f116d65578796",
+  "candidate_dirty": false,
+  "elapsed_ms": 66,
+  "passed": null,
+  "protocol_anchor": "d32f33242436c68c942e5de05f7f116d65578796",
+  "protocol_digest": "b3be7af7617494650d55d5de82118d136fa03abed96554a15c920de616cbe6e6",
+  "rows": {
+    "encoded-text": {
+      "full": {
+        "allowed": true,
+        "bytes": 1334,
+        "compression_calls": 1,
+        "compressor_input_bytes": 4539,
+        "exact": true,
+        "gzip": true,
+        "median_ns": 29041,
+        "samples": 7,
+        "stable": true
+      },
+      "prefix": null,
+      "raw_bytes": 4539
+    },
+    "identity-only": {
+      "full": {
+        "allowed": true,
+        "bytes": 136491,
+        "compression_calls": 0,
+        "compressor_input_bytes": 0,
+        "exact": true,
+        "gzip": false,
+        "median_ns": 83,
+        "samples": 7,
+        "stable": true
+      },
+      "prefix": null,
+      "raw_bytes": 136491
+    },
+    "repetitive-middle": {
+      "full": {
+        "allowed": true,
+        "bytes": 5619,
+        "compression_calls": 1,
+        "compressor_input_bytes": 57620,
+        "exact": true,
+        "gzip": true,
+        "median_ns": 78333,
+        "samples": 7,
+        "stable": true
+      },
+      "prefix": null,
+      "raw_bytes": 57620
+    },
+    "repetitive-prefix": {
+      "full": {
+        "allowed": true,
+        "bytes": 131214,
+        "compression_calls": 1,
+        "compressor_input_bytes": 133472,
+        "exact": true,
+        "gzip": true,
+        "median_ns": 2114834,
+        "samples": 7,
+        "stable": true
+      },
+      "prefix": null,
+      "raw_bytes": 133472
+    },
+    "repetitive-tail": {
+      "full": {
+        "allowed": true,
+        "bytes": 1610,
+        "compression_calls": 1,
+        "compressor_input_bytes": 76024,
+        "exact": true,
+        "gzip": true,
+        "median_ns": 84083,
+        "samples": 7,
+        "stable": true
+      },
+      "prefix": null,
+      "raw_bytes": 76024
+    },
+    "short-text": {
+      "full": {
+        "allowed": true,
+        "bytes": 45,
+        "compression_calls": 1,
+        "compressor_input_bytes": 45,
+        "exact": true,
+        "gzip": false,
+        "median_ns": 5708,
+        "samples": 7,
+        "stable": true
+      },
+      "prefix": null,
+      "raw_bytes": 45
+    },
+    "structured-text": {
+      "full": {
+        "allowed": true,
+        "bytes": 4723,
+        "compression_calls": 1,
+        "compressor_input_bytes": 136491,
+        "exact": true,
+        "gzip": true,
+        "median_ns": 270375,
+        "samples": 7,
+        "stable": true
+      },
+      "prefix": null,
+      "raw_bytes": 136491
+    },
+    "uncompressible": {
+      "full": {
+        "allowed": true,
+        "bytes": 262144,
+        "compression_calls": 1,
+        "compressor_input_bytes": 262144,
+        "exact": true,
+        "gzip": false,
+        "median_ns": 5524250,
+        "samples": 7,
+        "stable": true
+      },
+      "prefix": null,
+      "raw_bytes": 262144
+    }
+  },
+  "suite": "prefix-only-compression-transfer",
+  "version": 1
+}
