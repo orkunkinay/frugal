@@ -27,7 +27,7 @@
     "architecture-regret-dependence": {
       "conditions": "Omission outputs test sensitivity. Keep credible scenarios, original hard constraints and fixed workload assumptions in the main result. Removing a reference option shows the choice among the remaining viable candidates. The cases are synthetic.",
       "evidence": "rsi/evidence/scenario-regret-dependence.json",
-      "lesson": "Removing a peak-cost reference restored the original hybrid winner. Omitting one modeled scenario changed the scoring winner among the same feasible shortlist. A candidate dominated by only one removed option can become feasible for comparison on the new frontier.",
+      "lesson": "Removing a peak-cost reference restored the original hybrid winner. Omitting one modeled scenario changed the scoring winner among the same feasible shortlist. A candidate dominated by only one removed option can become nondominated on the new frontier.",
       "status": "validated",
       "tags": [
         "architecture",
@@ -268,6 +268,18 @@
         "storage",
         "workload",
         "architecture"
+      ]
+    },
+    "inline-timer-network-attribution": {
+      "conditions": "Use the signal as static evidence, then measure requests under different tab and mount lifecycles. Named and overlong callbacks are outside the implemented window. First parameter defaults have a narrow no-forwarded-argument check.",
+      "evidence": "rsi/evidence/javascript-timer-callback-scope.json",
+      "lesson": "Scanning only the registered timer callback removed six false positives and recovered two missed callbacks containing earlier statements. The fixture with two timers now reports the actual recurring call at its timer.",
+      "status": "validated",
+      "tags": [
+        "analysis",
+        "traffic",
+        "overhead",
+        "reliability"
       ]
     },
     "irregular-duration-weighting": {

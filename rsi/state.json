@@ -643,7 +643,26 @@
       "status": "accepted",
       "suite": "javascript-iteration"
     },
+    "javascript-negative-source-fast-path": {
+      "estimate": {
+        "confidence": ".92",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".95",
+        "impact_usd": 62,
+        "implementation_usd": 8,
+        "information_usd": 13,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 27,
+        "tokens": 3600
+      },
+      "hypothesis": "Avoid regular-expression passes when JavaScript source lacks the literal marker required by each independent rule. Preserve complete scan and truncation results over positive and irrelevant code and measure both regex passes and total elapsed work on holdouts.",
+      "status": "queued",
+      "suite": null
+    },
     "javascript-timer-callback-scope": {
+      "baseline_commit": "feb2fdb5d99a1d12f356df5ef3e7d5b6b94b6014",
       "estimate": {
         "confidence": ".9",
         "effort_usd": 1,
@@ -657,9 +676,13 @@
         "seconds": 28,
         "tokens": 3800
       },
+      "evidence": "rsi/evidence/javascript-timer-callback-scope.json",
+      "evidence_sha256": "0e53a2997bad25737ee09c239979b7393c67828a8944aceda3f39f38c56ed2b1",
+      "experiment_elapsed_ms": "28",
       "hypothesis": "Locate recurring network calls only inside a bounded inline timer callback. Separate repeated callback work from one-time arguments or following statements, preserve normal scan output, and independently count operations with synthetic stub timers.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "2a71b89f9ae96a0572452d38cebb22e34860b4d0",
+      "status": "accepted",
+      "suite": "javascript-timer-callback-scope"
     },
     "javascript-unbraced-loop-work": {
       "baseline_commit": "40d45bdcd853aa9783b16d8ab8bdc16178f23142",
