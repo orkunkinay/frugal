@@ -162,6 +162,7 @@
       "suite": "bounded-cache-probe-exploration"
     },
     "bounded-empty-queue-polling": {
+      "baseline_commit": "5f61704102f7a2347a8e5d82c4b519c987f891cc",
       "estimate": {
         "confidence": ".95",
         "effort_usd": 4,
@@ -175,8 +176,12 @@
         "seconds": 59,
         "tokens": 7600
       },
+      "evidence": "rsi/evidence/bounded-empty-queue-polling.json",
+      "evidence_sha256": "ba1768e2ba5b879ce7dfb98bacd2ce86e6a7f815890a7b541c81c885b641b3f1",
+      "experiment_elapsed_ms": "7",
       "hypothesis": "Empty queue reads cost money while a longer polling interval can delay delivery. Compare bounded empty backoff with both an equally fast and equally capped fixed cadence, preserving exact receipts and reporting latency trade-offs.",
-      "status": "queued",
+      "protocol_anchor": "e49fa87bb94ac806bbec3694d40c3bfd02843c2b",
+      "status": "accepted",
       "suite": "bounded-empty-queue-polling"
     },
     "bounded-historical-rsi-lookup": {
