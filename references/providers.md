@@ -44,6 +44,12 @@ Use a reviewed, single-account `workersInvocationsAdaptive` GraphQL summary that
 
 For other exports, normalize one `usage` map as documented in [policy](policy.md). Write separate cumulative snapshots in [forecast format](model.md#billing-cycle-forecast) for complete-day projections. Diagnose static code and offline exports with local tools.
 
+### Price Cloudflare R2 storage
+
+Run `python3 scripts/frugal.py estimate examples/r2-workload.json --as-of 2026-12-02` with reviewed monthly quantities for one R2 billing account. The dated `cloudflare-r2` price profile includes Standard and Infrequent Access storage in GB-month, their separate Class A and B operation counts, storage retrieval, direct egress, and one shared bucket allowance. Standard allowances apply once per account. Direct R2 egress is free, while Infrequent Access retrieval and attached Workers can incur separate charges. [Official R2 rates](https://developers.cloudflare.com/r2/pricing/) · [Illustrative workload](../examples/r2-workload.json)
+
+Supply the provider's billed storage basis before Frugal rounds it. Infrequent Access has a 30-day minimum even for earlier deletion, movement, or replacement. Frugal prices reviewed GB-month and retrieval quantities and leaves object-lifecycle reconstruction to separate evidence. Obtain retrieved GB separately from request counts. Taxes, invoice rounding and adjacent products need their own inputs. [Storage duration and retrieval](https://developers.cloudflare.com/r2/pricing/#minimum-storage-duration)
+
 ## Review text inference token usage
 
 Run `python3 scripts/frugal.py import-token-usage examples/token-usage.json` with a reviewed summary for one model, billing rate class, and time window. Use local aliases in `account`, `scope`, `source`, and optional `workload`. Keep prompts, credentials and identifiers from individual requests out of the envelope.

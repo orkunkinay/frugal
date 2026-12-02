@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "scope": "illustrative-monthly-asset-storage",
+  "workload": "asset-storage",
+  "coverage": "partial",
+  "currency": "USD",
+  "accounts": {"assets": "cloudflare-r2"},
+  "variables": {
+    "storage": {"value": "10.01", "evidence": "assumed", "source": "Illustrative 30-day peak-storage average"},
+    "writes": {"value": 1000001, "evidence": "assumed", "source": "Illustrative monthly Class A requests"},
+    "reads": {"value": 10000001, "evidence": "assumed", "source": "Illustrative monthly Class B requests"}
+  },
+  "terms": [
+    {"meter": "assets/standard_storage_gb_month", "unit": "GB-month", "expression": "storage", "source": "Standard storage"},
+    {"meter": "assets/standard_class_a", "unit": "count", "expression": "writes", "source": "Standard Class A"},
+    {"meter": "assets/standard_class_b", "unit": "count", "expression": "reads", "source": "Standard Class B"}
+  ]
+}
