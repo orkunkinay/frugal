@@ -96,7 +96,7 @@ def cli():
     import_tokens = commands.add_parser("import-token-usage", help="reconcile reviewed text inference token counters")
     import_tokens.add_argument("export")
     import_tokens.add_argument("--format", choices=("reviewed", "anthropic-messages", "openai-responses"), default="reviewed")
-    import_tokens.add_argument("--bounds", action="store_true", help="derive individual input token bounds from reported totals")
+    import_tokens.add_argument("--bounds", action="store_true", help="derive missing token quantities and bounds from reported totals")
 
     coverage = commands.add_parser("reconcile-usage", help="audit usage by exact billing or observability scope")
     coverage.add_argument("manifest")

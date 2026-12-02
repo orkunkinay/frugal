@@ -13,6 +13,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "combined-response-token-residual": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "partial-token-quota-bounds": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "direct-responses-cache-meter-import": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                             "benchmarks/rsi_messages_token_import.py"),
@@ -192,6 +193,8 @@ SUITES = {
     "incomplete-candidate-evidence": ("rsi/evidence-completeness-protocol-v1.json",
                                       "benchmarks/rsi_evidence_completeness.py"),
     "paired-net-value-scenarios": ("rsi/paired-net-value-protocol-v1.json", "benchmarks/rsi_paired_net_value.py"),
+    "combined-response-token-residual": ("rsi/response-token-residual-protocol-v1.json",
+                                        "benchmarks/rsi_response_token_residual.py"),
     "partial-token-quota-bounds": ("rsi/partial-token-bounds-protocol-v1.json",
                                   "benchmarks/rsi_partial_token_bounds.py"),
     "cache-retention-cost-inversion": ("rsi/cache-retention-cost-protocol-v1.json",
@@ -1133,6 +1136,14 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                          and (key in contract["invalid"] or (row["equals"] is True
                               and [row["values"], row["diag"]] == contract["expected"][key]))
                          for key, row in rows.items())
+        elif suite == "combined-response-token-residual":
+            passed = (reference["seeded"]["matches"] == 0
+                      and rows["seeded"]["trials"] == rows["seeded"]["matches"] == contract["trials"]
+                      and all(item["ordinary"] == reference[key]["ordinary"] and item["unchanged"] is True
+                              and item["error"] == contract["errors"].get(key)
+                              and (key in contract["errors"] or (item["partial"] is True
+                                   and [item["counts"], item["derived"], item["bounded"]] == contract["expected"][key]))
+                              for key, item in rows.items() if key != "seeded"))
         elif suite == "partial-token-quota-bounds":
             seeded = rows["seeded"]
             passed = (reference["seeded"]["ran"] == 0

@@ -159,8 +159,21 @@ def normalize_openai_responses(document, *, include_bounds=False):
     known = (input_count or 0) + (output_count or 0)
     if aggregate is not None and (known > aggregate or (None not in (input_count, output_count) and known != aggregate)):
         raise ValueError("response token totals do not reconcile")
+    derived = None
+    if include_bounds and aggregate is not None:
+        if input_count is None and output_count is not None:
+            input_count = aggregate - output_count
+            derived = "input_tokens"
+        elif input_count is not None and output_count is None:
+            output_count = aggregate - input_count
+            derived = "output_tokens"
+        elif output_count is None and (token_count(outputs.get("reasoning_tokens")) or 0) > aggregate:
+            raise ValueError("reasoning tokens exceed the combined response total")
     reviewed.update(input_accounting="total", input_tokens=input_count, output_tokens=output_count,
                     cache_read_tokens=inputs.get("cached_tokens"), cache_write_tokens=inputs.get("cache_write_tokens"),
                     reasoning_tokens=outputs.get("reasoning_tokens"),
                     cache_write_buckets={name: creation.get(field) for name, field in lifetimes.items()})
-    return normalize_token_usage(reviewed, include_bounds=include_bounds)
+    result = normalize_token_usage(reviewed, include_bounds=include_bounds)
+    if derived is not None:
+        result["diagnostics"]["derived_response_token_subtotal"] = derived
+    return result
