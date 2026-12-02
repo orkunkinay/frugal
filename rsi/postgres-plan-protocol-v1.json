@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "suites": {
+    "postgres-execution-plan-evidence": {
+      "scenarios": ["loops", "parallel", "planned", "zero-loops", "incomplete", "unsupported", "empty", "fractional",
+                    "no-buffers", "bad-loops", "negative", "deep", "multiple", "database"],
+      "targets": {
+        "loops": ["executed", "17", "17", 0, "6", "20", ["100", "3"], ["3", "9"]],
+        "parallel": ["executed", "18", "18", 0, "9", "12", ["70", "0"], [null, null]],
+        "planned": ["planned", null, null, 0, null, "500", [null, null], [null, null]],
+        "zero-loops": ["executed", "0", "0", 0, "0", "1", [null, null], ["0", "0"]],
+        "incomplete": ["executed", null, "7", 0, "11", "20", [null, null], ["2", null]],
+        "unsupported": ["executed", null, "7", 1, "11", "20", [null, null], [null, null]],
+        "empty": ["executed", null, null, 0, "1", "1", [null, null], [null, null]],
+        "fractional": ["executed", "36/5", "36/5", 0, "36/5", "2", [null, null], ["4", "36/5"]],
+        "no-buffers": ["executed", "3", "3", 0, "3", "2", [null, null], [null, null]],
+        "database": ["executed", "20000", "20000", 0, "1", "1", null, [null, null]]
+      },
+      "errors": {"bad-loops": "plan loops and blocks require nonnegative whole counts", "negative": "invalid plan counter",
+                 "deep": "PostgreSQL plan exceeds the inspection limits", "multiple": "expected one PostgreSQL JSON statement plan"},
+      "quality": "Sanitize local EXPLAIN JSON into observed work proxies. Multiply per-loop scan counts, keep root buffer counters inclusive, exclude bitmap index candidate duplication and private fields, and preserve unknown counters. Validate bounds, malformed shape and a real disposable PostgreSQL scan. Leave planned metrics distinguishable from executed work and billing."
+    }
+  }
+}
