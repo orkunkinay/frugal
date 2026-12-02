@@ -37,6 +37,12 @@ RULES = {
                    "Batch lookups, bound per-item work, or use a joined query.",
                    "Batching changes failure granularity. Joins can increase returned rows.",
                    "Run the same request with 1, 10, and 100 items and count downstream calls."),
+    "eager-async-gather": ("medium", "medium", "medium",
+                          "An asyncio.gather call expands a comprehension of calls over a runtime collection.",
+                          "selected items × pending task overhead",
+                          "Measure pending tasks and consider a fixed worker pool for large collections.",
+                          "An active concurrency limit can coexist with many pending tasks. Preserve ordering, error and cancellation behavior.",
+                          "Replay the same jobs with equal active concurrency and compare live tasks, peak allocations and outputs."),
     "wildcard-select": ("medium", "medium", "low", "A query projects every column.",
                         "queries × rows × serialized bytes per row",
                         "Select fields required by the consumer and paginate when needed.",
@@ -623,14 +629,66 @@ def repeated_context(node, parents):
     return None
 
 
+def asyncio_gather_imports(tree):
+    modules, functions = set(), set()
+    for node in tree.body:
+        if isinstance(node, ast.Import):
+            modules.update(alias.asname or alias.name for alias in node.names if alias.name == "asyncio")
+        elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module == "asyncio":
+            functions.update(alias.asname or alias.name for alias in node.names if alias.name == "gather")
+    return modules, functions
+
+
+def binding_names(node):
+    if isinstance(node, ast.Import):
+        return tuple(alias.asname or alias.name.split(".")[0] for alias in node.names)
+    if isinstance(node, ast.ImportFrom):
+        return tuple(alias.asname or alias.name for alias in node.names)
+    if isinstance(node, ast.Name) and isinstance(node.ctx, (ast.Store, ast.Del)):
+        return (node.id,)
+    if isinstance(node, ast.arg):
+        return (node.arg,)
+    if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.ExceptHandler, ast.MatchAs, ast.MatchStar)):
+        return (node.name,)
+    if isinstance(node, ast.MatchMapping):
+        return (node.rest,)
+    if (isinstance(node, ast.Attribute) and node.attr == "gather" and isinstance(node.value, ast.Name)
+            and isinstance(node.ctx, (ast.Store, ast.Del))):
+        return (node.value.id,)
+    return ()
+
+
+def eager_gather(node, modules, functions):
+    function = node.func
+    if not ((isinstance(function, ast.Name) and function.id in functions)
+            or (isinstance(function, ast.Attribute) and function.attr == "gather"
+                and isinstance(function.value, ast.Name) and function.value.id in modules)):
+        return False
+    for argument in node.args:
+        if not isinstance(argument, ast.Starred) or not isinstance(argument.value, (ast.ListComp, ast.GeneratorExp)):
+            continue
+        comprehension = argument.value
+        if len(comprehension.generators) == 1 and isinstance(comprehension.elt, ast.Call):
+            generator = comprehension.generators[0]
+            if not generator.is_async and isinstance(generator.iter, (ast.Name, ast.Attribute)):
+                return True
+    return False
+
+
 def python_signals(source):
     tree = ast.parse(source)
     imports = []
     observations = []
     parents = {}
+    modules, functions = asyncio_gather_imports(tree) if "asyncio" in source else (set(), set())
+    binding_counts = dict.fromkeys(modules | functions | {"*"}, 0) if modules or functions else {}
     for parent in ast.walk(tree):
         for child in ast.iter_child_nodes(parent):
             parents[child] = parent
+        if binding_counts:
+            for name in binding_names(parent):
+                if name in binding_counts:
+                    binding_counts[name] += 1
         if isinstance(parent, ast.Import):
             imports.extend((alias.name.split(".")[0], parent.lineno) for alias in parent.names)
         if isinstance(parent, ast.ImportFrom):
@@ -643,8 +701,16 @@ def python_signals(source):
                 imports.extend((prefix + alias.name, parent.lineno) for alias in parent.names if alias.name != "*")
             elif parent.module:
                 imports.append((parent.module.split(".")[0], parent.lineno))
+    if binding_counts:
+        unambiguous = {name for name, count in binding_counts.items() if count == 1 and not binding_counts["*"]}
+        modules.intersection_update(unambiguous)
+        functions.intersection_update(unambiguous)
     for node in ast.walk(tree):
-        if not isinstance(node, ast.Call) or not isinstance(node.func, ast.Attribute):
+        if not isinstance(node, ast.Call):
+            continue
+        if (modules or functions) and eager_gather(node, modules, functions):
+            observations.append(("eager-async-gather", node.lineno))
+        if not isinstance(node.func, ast.Attribute):
             continue
         attr = node.func.attr
         if attr == "select" and any(isinstance(arg, ast.Constant) and arg.value == "*" for arg in node.args):

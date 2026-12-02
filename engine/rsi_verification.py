@@ -13,6 +13,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "asyncio-eager-comprehension-signal": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "bounded-async-task-footprint": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "minimum-batch-wait-cap": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/rsi_deadline_batches.py"),
     "deadline-aware-ledger-batch-replay": ("benchmarks/frozen.py", "engine/git_evidence.py"),
@@ -112,6 +113,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "asyncio-eager-comprehension-signal": ("rsi/async-gather-signal-protocol-v1.json", "benchmarks/rsi_async_gather_signal.py"),
     "bounded-async-task-footprint": ("rsi/async-task-footprint-protocol-v1.json", "benchmarks/rsi_bounded_async_tasks.py"),
     "minimum-batch-wait-cap": ("rsi/batch-wait-cap-protocol-v1.json", "benchmarks/rsi_batch_wait_cap.py"),
     "deadline-aware-ledger-batch-replay": ("rsi/deadline-batch-protocol-v1.json", "benchmarks/rsi_deadline_batches.py"),
@@ -1089,6 +1091,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                                    and number(row["median_ns"]) > 0 and number(row["median_bytes"]) > 0
                                    and row["time_samples"] == row["memory_samples"] == contract["repetitions"]
                                    for label, row in variants.items()))
+        elif suite == "asyncio-eager-comprehension-signal":
+            passed = all(row["lines"] == contract["lines"].get(key, []) and row["brief"] == row["lines"]
+                         and row["path"] is True and row["sanitized"] is True and row["topic"] is (key in contract["lines"])
+                         and row["other"] == reference[key]["other"] and not reference[key]["lines"] for key, row in rows.items())
         elif suite == "cache-retention-cost-inversion":
             matched = [rows[key] for key in contract["comparable_with_savings"]]
             passed = (rows == reference and all(row["correct"] is True for row in rows.values())

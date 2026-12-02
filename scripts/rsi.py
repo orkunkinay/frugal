@@ -205,6 +205,7 @@ PROVIDER_TOPICS = {
 }
 FINDING_TOPICS = {
     "loop-query": ("analysis", "database"), "wildcard-select": ("database", "bandwidth"),
+    "eager-async-gather": ("asyncio", "overhead"),
     "embedded-wildcard-select": ("database", "bandwidth"),
     "exact-row-count": ("database", "overhead"),
     "network-timer": ("traffic", "overhead"), "dynamic-page": ("caching", "architecture"),
