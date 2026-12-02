@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "suites": {
+    "unused-loop-closure-signal": {
+      "scenarios": [
+        "unused-expression", "unused-block", "unused-sibling", "unused-parameters", "unused-callback-block",
+        "direct-nearby", "used-inline", "used-alias", "escapes", "iife", "template-use", "escaped-identifier",
+        "direct-eval", "asi-follow-up", "comma-follow-up", "nested-iteration", "dead-call-chain", "hoisted-var", "quiet"
+      ],
+      "conservative": ["nested-iteration", "dead-call-chain", "hoisted-var"],
+      "minimum_removed": 5,
+      "quality": "Count actual local calls at two workload sizes. Remove unused local arrow findings only when evidence is complete. Preserve repeated operations, including direct or indirect references, immediately invoked expressions, dynamic references, following statements and nested independent findings. Keep known uncertain cases visible and bound inspection to existing scan windows."
+    }
+  }
+}
