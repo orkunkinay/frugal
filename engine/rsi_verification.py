@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "postgres-plan-policy-proxies": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                     "benchmarks/rsi_supabase_exact_count.py", "benchmarks/rsi_supabase_default_select.py"),
     "postgres-execution-plan-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                          "benchmarks/rsi_supabase_exact_count.py", "benchmarks/rsi_supabase_default_select.py"),
     "supabase-exact-count-cost-signal": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -69,6 +71,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "postgres-plan-policy-proxies": ("rsi/postgres-plan-policy-protocol-v1.json", "benchmarks/rsi_postgres_plan_policy.py"),
     "postgres-execution-plan-evidence": ("rsi/postgres-plan-protocol-v1.json", "benchmarks/rsi_postgres_plan.py"),
     "supabase-exact-count-cost-signal": ("rsi/supabase-exact-count-protocol-v1.json",
                                         "benchmarks/rsi_supabase_exact_count.py"),
@@ -746,6 +749,17 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                 row["available"] is True and row["unchanged"] is True and row["private"] is True
                 and row["actual_database_time"] is True and row["error"] == contract["errors"].get(key)
                 and row["values"] == contract["targets"].get(key) for key, row in rows.items()))
+        elif suite == "postgres-plan-policy-proxies":
+            passed = all(not reference[key]["available"] and row["available"] is True and row["private"] is True
+                         and row["legacy"] == reference[key]["legacy"] == ["20000", "200"]
+                         and row["counts"] == reference[key]["counts"] == [200, 200]
+                         and row["export_status"] == (2 if key in contract["invalid"] else 0)
+                         and row["gate"] == contract["targets"].get(key)
+                         and (key in contract["invalid"] or (row["coverage"] == "partial" and row["no_cost"] is True
+                              and row["version"] == 1 and row["window"] == contract["window"]
+                              and row["known_duration"] is True
+                              and row["values"][:2] == [contract["scan_values"].get(key, "200"), "1"]))
+                         for key, row in rows.items())
         elif suite == "cache-retention-cost-inversion":
             matched = [rows[key] for key in contract["comparable_with_savings"]]
             passed = (rows == reference and all(row["correct"] is True for row in rows.values())

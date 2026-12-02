@@ -2,7 +2,7 @@
 
 from decimal import Context, localcontext
 
-from .data import ZERO, number, versioned
+from .data import ZERO, identifier, number, output_hashes, utc_window, versioned
 
 SCAN_TYPES = frozenset({"Seq Scan", "Sample Scan", "Index Scan", "Index Only Scan", "Bitmap Heap Scan",
                         "Tid Scan", "Tid Range Scan"})
@@ -66,6 +66,30 @@ def summarize_postgres_plan(document):
     root = statement["Plan"]
     with localcontext(Context(prec=96)):
         return summarize_statement(root, statement, scope, source)
+
+
+def postgres_plan_measurement(document):
+    """Export executed plan counters for the existing measured policy gate."""
+    summary = summarize_postgres_plan(document)
+    if summary["mode"] != "executed":
+        raise ValueError("plan measurements require observed execution")
+    buffers = summary["execution_buffers"] or {}
+    values = {
+        "scan_row_visits_proxy": ("count", summary["row_visits_proxy"]),
+        "query_output_rows_proxy": ("count", summary["output_rows_proxy"]),
+        "execution_ms": ("ms", summary["execution_ms"]),
+        "shared_block_reads": ("count", buffers.get("shared_reads")),
+    }
+    usage = {f"postgres/{name}": dict(unit=unit, value=None if value is None else number(value))
+             for name, (unit, value) in values.items()}
+    workload = identifier(document["workload"]) if document.get("workload") is not None else None
+    result = dict(version=1, kind="measured", scope=summary["scope"], source=summary["source"],
+                  coverage="partial", workload=workload, usage=usage)
+    if "window" in document:
+        result["window"] = utc_window(document["window"])
+    if "output_sha256" in document:
+        result["output_sha256"] = output_hashes(document["output_sha256"])
+    return result
 
 
 def summarize_statement(root, statement, scope, source):

@@ -88,6 +88,7 @@ def cli():
 
     import_plan = commands.add_parser("import-postgres-plan", help="summarize an offline PostgreSQL JSON plan")
     import_plan.add_argument("export")
+    import_plan.add_argument("--measurement", action="store_true", help="export executed plan counters for measured checks")
 
     import_tokens = commands.add_parser("import-token-usage", help="reconcile reviewed text inference token counters")
     import_tokens.add_argument("export")
@@ -177,9 +178,10 @@ def run(args):
 
         return supabase_snapshot(load(args.export)), 0
     if args.command == "import-postgres-plan":
-        from engine.postgres_plan import summarize_postgres_plan
+        from engine.postgres_plan import postgres_plan_measurement, summarize_postgres_plan
 
-        return summarize_postgres_plan(load(args.export)), 0
+        importer = postgres_plan_measurement if args.measurement else summarize_postgres_plan
+        return importer(load(args.export)), 0
     if args.command == "import-token-usage":
         from engine.token_usage import normalize_token_usage
 
