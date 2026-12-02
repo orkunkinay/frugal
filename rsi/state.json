@@ -115,29 +115,6 @@
       "status": "accepted",
       "suite": "asyncio-eager-comprehension-signal"
     },
-    "attribution-traffic-normalization": {
-      "baseline_commit": "5ce7d52cbbdc951c73d28ff65eeb2f6a35bcf25d",
-      "estimate": {
-        "confidence": ".84",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".83",
-        "impact_usd": 68,
-        "implementation_usd": 10,
-        "information_usd": 15,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 30,
-        "tokens": 3500
-      },
-      "evidence": "rsi/evidence/traffic-adjusted-attribution.json",
-      "evidence_sha256": "ad9d040895872ca96c1c05c129689d5a57f69f9a55c3bed27ed604b3b4bc4e29",
-      "experiment_elapsed_ms": "11",
-      "hypothesis": "Compare route resource consumption per thousand observed project requests using independent same-scope exposure counts. Preserve gross usage and interval uncertainty, and distinguish traffic-scaled comparisons from deployment causality.",
-      "protocol_anchor": "6ada59d4a15f3b7bd5592fc11a32a6a87a798550",
-      "status": "accepted",
-      "suite": "traffic-adjusted-attribution"
-    },
     "batched-admission-history-lookup": {
       "baseline_commit": "d82b9e1d763be0fb24936de756ed96cd8f9bc9b7",
       "estimate": {
@@ -1168,29 +1145,6 @@
       "status": "accepted",
       "suite": "route-balanced-lesson-retrieval"
     },
-    "scenario-regret-frontier": {
-      "baseline_commit": "2fa603074cfbef438c3147fec379befc364d05df",
-      "estimate": {
-        "confidence": ".89",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".94",
-        "impact_usd": 72,
-        "implementation_usd": 10,
-        "information_usd": 18,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 28,
-        "tokens": 3900
-      },
-      "evidence": "rsi/evidence/scenario-regret-frontier.json",
-      "evidence_sha256": "b59577ade5fac46e7688013069b356b76601720e32470460a41212a8eaf5fad7",
-      "experiment_elapsed_ms": "6",
-      "hypothesis": "Annotate the paired frontier with worst-case opportunity loss on a declared objective across matched scenarios. Enforce quality constraints first, preserve Pareto evidence and verify exact comparisons under missing values, ties and rare costly regimes.",
-      "protocol_anchor": "8eb3229a4d349ea4a41f4358e725315f4b385ede",
-      "status": "accepted",
-      "suite": "scenario-regret-frontier"
-    },
     "sqlite-probe-wall-time": {
       "estimate": {
         "confidence": ".31",
@@ -1208,29 +1162,6 @@
       "hypothesis": "Investigate the elapsed cost of read probes before considering a runtime change. The hint prototype cut write locking but the recorded serial replay was slower.",
       "status": "queued",
       "suite": null
-    },
-    "sqlite-replay-fast-path": {
-      "baseline_commit": "1bfd33f1523ac28077839b5b80d3218888242b73",
-      "estimate": {
-        "confidence": ".51",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".62",
-        "impact_usd": 28,
-        "implementation_usd": 6,
-        "information_usd": 11,
-        "risk": "medium",
-        "risk_usd": 2,
-        "seconds": 20,
-        "tokens": 2000
-      },
-      "evidence": "rsi/evidence/sqlite-replay-fast-path.json",
-      "evidence_sha256": "ac58cdf0019103db540eace3446495cb51a1563e77f9aabcdf2325f51c2caffd",
-      "experiment_elapsed_ms": "353",
-      "hypothesis": "Check whether a read-first SQLite admission path saves ledger work in retry-heavy traffic without imposing appreciable overhead on fresh requests or changing reservation decisions.",
-      "protocol_anchor": "7037d616319a90094ae1900e0d20644af2490ccf",
-      "status": "rejected",
-      "suite": "sqlite-replay-fast-path"
     },
     "supabase-exact-count-cost-signal": {
       "baseline_commit": "4cc4e2487edae126695b2813e49e77358a7e54e7",
@@ -1300,29 +1231,6 @@
       "protocol_anchor": "fcd72bb099d8aaee99594308f46f495c211c45b7",
       "status": "accepted",
       "suite": "trace-specific-lesson-eligibility"
-    },
-    "traffic-mix-standardization": {
-      "baseline_commit": "5a09fd033ac1f5c8b276060c0e034537a3ba74eb",
-      "estimate": {
-        "confidence": ".73",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".93",
-        "impact_usd": 77,
-        "implementation_usd": 12,
-        "information_usd": 15,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 27,
-        "tokens": 3500
-      },
-      "evidence": "rsi/evidence/traffic-mix-decomposition.json",
-      "evidence_sha256": "97d48d97fcbcf5e1c6fca7eb10017ec6f0f308ad53c9afb390d0cf5b9290f435",
-      "experiment_elapsed_ms": "14",
-      "hypothesis": "Decompose a measured per-request change into workload composition and within-class resource intensity. Require exhaustively matched workload classes and expose incomplete comparability instead of inferring savings.",
-      "protocol_anchor": "b63c597afc8319d279cac2f8187e8c90eda06d43",
-      "status": "accepted",
-      "suite": "traffic-mix-decomposition"
     },
     "transferable-cache-scope-allocation": {
       "baseline_commit": "fe703fe4848633c2498bb414416dc4c7d58f8b80",
