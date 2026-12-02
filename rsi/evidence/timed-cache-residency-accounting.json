@@ -1,0 +1,129 @@
+{
+  "baseline_commit": "ec4c748bab8a80a4b7f9872f82bccedad68f3837",
+  "candidate_base": "0c0c3373a1bf7c010a3a30a5b4a1f452bfa3f9fd",
+  "candidate_dirty": false,
+  "elapsed_ms": 10,
+  "passed": true,
+  "protocol_anchor": "ab7d2e1e17758bb3f4ceed7616c045de5fe36dce",
+  "protocol_digest": "dc5428c1771b2d6f999f0dc6dc541345f6d58b68c818c1c84376231fa0d0f73d",
+  "rows": {
+    "bypassed": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "2ccaa3fbcc94f5cf7a0487215a9f4fe931b74c9aaada3574449f03a07a56e01b",
+      "target": [
+        0,
+        0
+      ]
+    },
+    "early-end": {
+      "correct": false,
+      "error": "cache residency horizon must end at or after the final request within range",
+      "fixtures": 1,
+      "raw": "fc5da1c31e973dabd1c86c277998bfc3bd074c1e1d7d5e7f9412b259bf330f3d",
+      "target": null
+    },
+    "fitting-capacities": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "85951720ce9d0bb86bc357359f9f5719dea24b221eb49519ecde7832a47daf37",
+      "target": null
+    },
+    "hard-age": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "d3f5623e0096cb62189776e562d641ba2e59babcc3cf910f865ae04fec4d1765",
+      "target": [
+        90,
+        140
+      ]
+    },
+    "huge-horizon": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "bc3ad966112f071cfb6a39ac95985d3a9bb3bbae74ddc15428159716c68c710a",
+      "target": [
+        15,
+        5000000000000
+      ]
+    },
+    "idle-renewal": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "57da118cf7b2d3c6b8bf1c4b409b86b50d88b28cba5a74bd3f3035d5e8d369ac",
+      "target": [
+        120,
+        140
+      ]
+    },
+    "invalidations": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "8a0a660f00c313d31a0efd6a290adc725c190d3bc5173cb19dd96c93515b859d",
+      "target": null
+    },
+    "long-gap": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "fc5da1c31e973dabd1c86c277998bfc3bd074c1e1d7d5e7f9412b259bf330f3d",
+      "target": [
+        40,
+        110
+      ]
+    },
+    "missing-timing": {
+      "correct": false,
+      "error": "cache residency requires timed byte capacities",
+      "fixtures": 1,
+      "raw": "bf6fbd32f8d82566441fd38a07ed2c5e6f7e3129b5ee4de1564a40b2498ac2d0",
+      "target": null
+    },
+    "object-capacity": {
+      "correct": false,
+      "error": "cache residency requires timed byte capacities",
+      "fixtures": 1,
+      "raw": "a967f36badd8c7dcbaf33ded45a120e603351386d4d6bdcbf95f555b58c38697",
+      "target": null
+    },
+    "ordinary": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "fc5da1c31e973dabd1c86c277998bfc3bd074c1e1d7d5e7f9412b259bf330f3d",
+      "target": null
+    },
+    "same-time": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "8e15ebc4ea8d49d085e3270f53eddaee79599b1252250db3bd592d8e651f5d5a",
+      "target": [
+        10,
+        10
+      ]
+    },
+    "seeded": {
+      "correct": true,
+      "error": null,
+      "fixtures": 60,
+      "raw": "ead1318944658412abad5cd4e6a05fd352647485439ca64ce909ac133c2c6e30",
+      "target": null
+    },
+    "unknown-origin": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "1b4fb47f5532621bd07dd4e80b23c4501133c0bbf4f11429b1f14bee38d95f06",
+      "target": null
+    }
+  },
+  "suite": "timed-cache-residency-accounting",
+  "version": 1
+}

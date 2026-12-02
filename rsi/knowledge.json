@@ -96,6 +96,18 @@
         "traffic"
       ]
     },
+    "cache-cleanup-residency": {
+      "conditions": "Start with an empty cache and specify the actual retention horizon. Include eviction and invalidation. Byte-seconds describe modeled occupancy. Verify what the provider measures and any added cleanup work before using them in a bill.",
+      "evidence": "rsi/evidence/timed-cache-residency-accounting.json",
+      "lesson": "On a sparse replay, eager cleanup used 40 byte-seconds versus 110 when entries were removed with the next request, with the same origin work. Timed data and an explicit idle horizon separate stored capacity from cumulative retention.",
+      "status": "validated",
+      "tags": [
+        "caching",
+        "storage",
+        "cost-model",
+        "architecture"
+      ]
+    },
     "cache-idle-age-separation": {
       "conditions": "Separate idle deadlines from the age since writing. Hold arrivals, invalidations and capacity fixed. Verify content correctness for the actual application. Enforce any absolute age separately from idle deadline.",
       "evidence": "rsi/evidence/cache-absolute-age-cap.json",

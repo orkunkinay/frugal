@@ -322,6 +322,24 @@
       "status": "accepted",
       "suite": "cache-invalidation"
     },
+    "cache-retention-cost-inversion": {
+      "estimate": {
+        "confidence": ".89",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".88",
+        "impact_usd": 77,
+        "implementation_usd": 7,
+        "information_usd": 14,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 25,
+        "tokens": 3500
+      },
+      "hypothesis": "Test whether fewer origin reads consistently imply a lower bill when identical request traces also incur cache storage. Quote both paths at matching demand and compare against independent arithmetic under eager and deferred cleanup, storage allowances, unknown transfer and stale rates.",
+      "status": "queued",
+      "suite": null
+    },
     "cloudflare-offline-analytics-evidence": {
       "baseline_commit": "96a37d7e53bab22ef8365b2575f7b9299e21d242",
       "estimate": {
@@ -1161,6 +1179,7 @@
       "suite": "timed-cache-replay"
     },
     "timed-cache-residency-accounting": {
+      "baseline_commit": "ec4c748bab8a80a4b7f9872f82bccedad68f3837",
       "estimate": {
         "confidence": ".88",
         "effort_usd": 1,
@@ -1174,9 +1193,13 @@
         "seconds": 28,
         "tokens": 3800
       },
+      "evidence": "rsi/evidence/timed-cache-residency-accounting.json",
+      "evidence_sha256": "57c71d570b4eef9728fc3b5e92e4f34fa65e6ceef9845112bb7a53826900d5a7",
+      "experiment_elapsed_ms": "10",
       "hypothesis": "Measure cache byte-seconds across a timed trace and compare eager expiry with request-triggered cleanup. Preserve origin work, avoid implying provider charges, and validate storage costs shifted by reuse.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "ab7d2e1e17758bb3f4ceed7616c045de5fe36dce",
+      "status": "accepted",
+      "suite": "timed-cache-residency-accounting"
     },
     "trace-batch-evidence-index": {
       "baseline_commit": "cd14f24e476d1e4d86dc5fc9f122f2ef3e05ec77",
