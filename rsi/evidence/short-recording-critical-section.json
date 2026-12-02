@@ -1,0 +1,133 @@
+{
+  "baseline_commit": "932a4d836ed3d376e87c5ee98a1c6a17dfc76269",
+  "candidate_base": "20f45c9554d19191e3a2b6fcc8ff2aec044d0cdf",
+  "candidate_dirty": false,
+  "elapsed_ms": 18,
+  "passed": true,
+  "protocol_anchor": "00e33d148304c6f47dee39817e85f67b5e080a87",
+  "protocol_digest": "e63fd009f089a3ab56fa3eab50b12c80713417068c988ef6750626d0e9553ff0",
+  "rows": {
+    "anchor-changed": {
+      "audit": {},
+      "checked_locked": 0,
+      "early": true,
+      "other_updated": false,
+      "results": [
+        "error: experiment changed during verification",
+        "mutated"
+      ],
+      "statuses": [
+        "queued",
+        "queued"
+      ],
+      "verdicts": 1
+    },
+    "artifact-changed": {
+      "audit": {},
+      "checked_locked": 0,
+      "early": true,
+      "other_updated": false,
+      "results": [
+        "error: report changed during verification",
+        "mutated"
+      ],
+      "statuses": [
+        "queued",
+        "queued"
+      ],
+      "verdicts": 1
+    },
+    "distinct": {
+      "audit": {},
+      "checked_locked": 0,
+      "early": true,
+      "other_updated": false,
+      "results": [
+        "accepted",
+        "accepted"
+      ],
+      "statuses": [
+        "accepted",
+        "accepted"
+      ],
+      "verdicts": 2
+    },
+    "duplicate": {
+      "audit": {},
+      "checked_locked": 0,
+      "early": true,
+      "other_updated": false,
+      "results": [
+        "error: this experiment already has a decision",
+        "accepted"
+      ],
+      "statuses": [
+        "accepted",
+        "queued"
+      ],
+      "verdicts": 2
+    },
+    "entry-changed": {
+      "audit": {},
+      "checked_locked": 0,
+      "early": true,
+      "other_updated": false,
+      "results": [
+        "error: experiment changed during verification",
+        "mutated"
+      ],
+      "statuses": [
+        "queued",
+        "queued"
+      ],
+      "verdicts": 1
+    },
+    "explicit-anchor": {
+      "audit": {},
+      "checked_locked": 0,
+      "early": true,
+      "other_updated": false,
+      "results": [
+        "accepted",
+        "mutated"
+      ],
+      "statuses": [
+        "accepted",
+        "queued"
+      ],
+      "verdicts": 1
+    },
+    "failed": {
+      "audit": {},
+      "checked_locked": 0,
+      "early": true,
+      "other_updated": false,
+      "results": [
+        "error: fixture verification failed",
+        "accepted"
+      ],
+      "statuses": [
+        "queued",
+        "accepted"
+      ],
+      "verdicts": 2
+    },
+    "other-entry": {
+      "audit": {},
+      "checked_locked": 0,
+      "early": true,
+      "other_updated": true,
+      "results": [
+        "accepted",
+        "mutated"
+      ],
+      "statuses": [
+        "accepted",
+        "queued"
+      ],
+      "verdicts": 1
+    }
+  },
+  "suite": "short-recording-critical-section",
+  "version": 1
+}

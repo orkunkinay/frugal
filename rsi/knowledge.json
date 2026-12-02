@@ -674,6 +674,18 @@
         "vercel-schedules"
       ]
     },
+    "verify-before-checkpoint-lock": {
+      "conditions": "Keep final rereads and compare-and-replace under the same checkpoint lock. Separate immutable validation work from shared state mutation. The timing comparison reflects artificial stalls rather than typical serial CLI performance.",
+      "evidence": "rsi/evidence/short-recording-critical-section.json",
+      "lesson": "Independent checkpoint writes completed while the first verifier was paused after verification moved outside the state lock. Duplicate decisions still committed once. Report bytes, entries and inherited anchors that changed during verification were caught.",
+      "status": "validated",
+      "tags": [
+        "overhead",
+        "runtime",
+        "reliability",
+        "regression"
+      ]
+    },
     "windowed-probe-exploration": {
       "conditions": "Use a current version authority. The bound holds per aligned local window only when charged validation costs are at most the reserved values and reload savings are at least the credited values. Check allowance effects, coordination, and latency outside this serial fixture.",
       "evidence": "rsi/evidence/bounded-cache-probe-exploration.json",

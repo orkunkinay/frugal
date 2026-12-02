@@ -1169,6 +1169,7 @@
       "suite": "rounded-monthly-billable-quantities"
     },
     "short-recording-critical-section": {
+      "baseline_commit": "932a4d836ed3d376e87c5ee98a1c6a17dfc76269",
       "estimate": {
         "confidence": ".94",
         "effort_usd": 4,
@@ -1182,8 +1183,12 @@
         "seconds": 55,
         "tokens": 7600
       },
+      "evidence": "rsi/evidence/short-recording-critical-section.json",
+      "evidence_sha256": "928a509d81dc25bdd34d8d216a3cbd77f444f21e16470d4e5df00830f7b8d261",
+      "experiment_elapsed_ms": "18",
       "hypothesis": "The recorder holds a write lock while doing independent verification. Verify outside that lock, then atomically recheck the relevant state and report before replacing the latest checkpoint.",
-      "status": "queued",
+      "protocol_anchor": "00e33d148304c6f47dee39817e85f67b5e080a87",
+      "status": "accepted",
       "suite": "short-recording-critical-section"
     },
     "sqlite-probe-wall-time": {
