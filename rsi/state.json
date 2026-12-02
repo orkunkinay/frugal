@@ -437,29 +437,6 @@
       "status": "accepted",
       "suite": "disjoint-window-solver-bypass"
     },
-    "duration-weighted-irregular-forecast": {
-      "baseline_commit": "a60b8f8882a2b3d816d39000d584d3b9715a7ad9",
-      "estimate": {
-        "confidence": ".55",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".82",
-        "impact_usd": 36,
-        "implementation_usd": 5,
-        "information_usd": 12,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 22,
-        "tokens": 2400
-      },
-      "evidence": "rsi/evidence/irregular-forecast-duration.json",
-      "evidence_sha256": "5b4ba728458ada573f7ea65350b4bf3d5e0355510e4df83918613212ab500179",
-      "experiment_elapsed_ms": "0",
-      "hypothesis": "Weight the recent interval median by reporting duration to reduce forecast error for irregular cumulative meter snapshots without losing sensitivity to sustained recent demand changes.",
-      "protocol_anchor": "f836cbb515bba8b5d57fd673ce4958cbfff69497",
-      "status": "rejected",
-      "suite": "irregular-forecast-duration"
-    },
     "exact-rank-tail-bound": {
       "baseline_commit": "dd05133d7584d0e7fd8399046ff904de5e0965bd",
       "estimate": {
@@ -1076,50 +1053,6 @@
       "status": "rejected",
       "suite": "reporting-gap-high-band-transfer"
     },
-    "responsive-forecast": {
-      "estimate": {
-        "confidence": ".55",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".8",
-        "impact_usd": 16,
-        "implementation_usd": 3,
-        "information_usd": 6,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 4,
-        "tokens": 400
-      },
-      "evidence": "rsi/evidence/forecast-short-window.json",
-      "evidence_sha256": "cc56969dbf8d21359705f9a6ef18c743de13d512ffa31aaa8bbc6d75cc913c53",
-      "experiment_elapsed_ms": "10",
-      "hypothesis": "A three-day mean reacts to demand shifts with no worse error on transient and weekly workloads.",
-      "status": "rejected",
-      "suite": "forecast"
-    },
-    "reuse-identical-forecast-quotes": {
-      "baseline_commit": "e348d995245e3444e06fb99b86c279417af5fdd5",
-      "estimate": {
-        "confidence": ".91",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".94",
-        "impact_usd": 64,
-        "implementation_usd": 8,
-        "information_usd": 17,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 27,
-        "tokens": 3650
-      },
-      "evidence": "rsi/evidence/reuse-identical-forecast-quotes.json",
-      "evidence_sha256": "98156e2d04f88956460baf842a311e782a252441715dac5855d939161cb3ebc4",
-      "experiment_elapsed_ms": "63",
-      "hypothesis": "Reuse a price quote when several requested forecast cases have identical billable quantities and units. Preserve byte-for-byte reports and private mutable quote structures, and measure quote counts and local time under simple, dense, and fully different pricing workloads.",
-      "protocol_anchor": "8830a04b2f59b24b763e7de34fb37fe4d8685526",
-      "status": "accepted",
-      "suite": "reuse-identical-forecast-quotes"
-    },
     "route-balanced-lesson-retrieval": {
       "baseline_commit": "74c633f4ab0fb33ca75dbd9b61c19b9d545ef9b5",
       "estimate": {
@@ -1142,29 +1075,6 @@
       "protocol_anchor": "686eeae468f15c655f93145afe9a45ca9e7206e3",
       "status": "accepted",
       "suite": "route-balanced-lesson-retrieval"
-    },
-    "scenario-regret-dependence": {
-      "baseline_commit": "da75af6a6e032885fbb4b54678ab636e2e63d520",
-      "estimate": {
-        "confidence": ".87",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".92",
-        "impact_usd": 59,
-        "implementation_usd": 9,
-        "information_usd": 21,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 28,
-        "tokens": 3800
-      },
-      "evidence": "rsi/evidence/scenario-regret-dependence.json",
-      "evidence_sha256": "4065e01439d1f6a75103fbea24b50f90971e407cd66431dc7afa40462e92325e",
-      "experiment_elapsed_ms": "19",
-      "hypothesis": "Measure which individual workload scenarios or reference alternatives change a worst-regret choice. Keep all original quality constraints and make influence visible without changing the official recommendation or suggesting that a scenario should be omitted.",
-      "protocol_anchor": "bd53c79177cbee1985e625e52107af34cb6610b4",
-      "status": "accepted",
-      "suite": "scenario-regret-dependence"
     },
     "scenario-regret-frontier": {
       "baseline_commit": "2fa603074cfbef438c3147fec379befc364d05df",

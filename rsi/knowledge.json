@@ -36,18 +36,6 @@
         "architecture"
       ]
     },
-    "architecture-regret-dependence": {
-      "conditions": "Omission outputs test sensitivity. Keep credible scenarios, original hard constraints and fixed workload assumptions in the main result. Removing a reference option shows the choice among the remaining viable candidates. The cases are synthetic.",
-      "evidence": "rsi/evidence/scenario-regret-dependence.json",
-      "lesson": "Removing a peak-cost reference restored the original hybrid winner. Omitting one modeled scenario changed the scoring winner among the same feasible shortlist. A candidate dominated by only one removed option can become nondominated on the new frontier.",
-      "status": "validated",
-      "tags": [
-        "architecture",
-        "cost-model",
-        "workload",
-        "experiments"
-      ]
-    },
     "async-default-failure-contract": {
       "conditions": "Check whether sibling tasks should continue, which effects may already commit, and which errors callers catch. An allocation improvement is usable only after preserving those requirements. Keep the test event loop alive to observe post-return effects.",
       "evidence": "rsi/evidence/async-worker-failure-contract-transfer.json",
@@ -285,18 +273,6 @@
         "storage",
         "workload",
         "architecture"
-      ]
-    },
-    "irregular-duration-weighting": {
-      "conditions": "Report uncertainty for uneven cumulative readings. A gap averages over unobserved demand, and neither weighting scheme can locate a change inside it.",
-      "evidence": "rsi/evidence/irregular-forecast-duration.json",
-      "lesson": "Duration weighting helped two cases and worsened four on a five-day holdout. It overemphasized one old 15-day interval after six days of ordinary demand and missed two sustained recent shifts.",
-      "status": "rejected",
-      "tags": [
-        "forecast",
-        "measurement",
-        "growth",
-        "traffic"
       ]
     },
     "known-events-during-reporting-gap": {
@@ -635,18 +611,6 @@
         "analysis"
       ]
     },
-    "share-identical-forecast-quotes": {
-      "conditions": "Share within one forecast at a fixed billing scope, pricing date and exact Decimal representation. Cases still have their own mutable quote structures. Distinct usage continues through the normal pricing path.",
-      "evidence": "rsi/evidence/reuse-identical-forecast-quotes.json",
-      "lesson": "Equal cycle usage bands used one quote instead of three, and an unchanged event used one instead of four. The wide equal fixture ran in 1.89 ms versus 3.16 ms locally. All eleven reports retained the same bytes and independent meter and diagnostics containers.",
-      "status": "validated",
-      "tags": [
-        "forecast",
-        "pricing",
-        "overhead",
-        "analysis"
-      ]
-    },
     "shared-route-lesson-bodies": {
       "conditions": "Use first-choice grouping for related routes with reusable evidence. The cap favors lessons shared by the most routes and does not claim support where the top lesson was omitted. Check whether the first choice is sufficiently specific.",
       "evidence": "rsi/evidence/route-balanced-lesson-retrieval.json",
@@ -657,18 +621,6 @@
         "overhead",
         "knowledge",
         "routing"
-      ]
-    },
-    "short-forecast-window": {
-      "conditions": "Before adopting a faster estimator, test continued shifts, transient activity, and periodic recovery independently.",
-      "evidence": "rsi/evidence/forecast-short-window.json",
-      "lesson": "A three-day moving mean improved sustained shifts but worsened a reverting spike and a weekly pattern.",
-      "status": "rejected",
-      "tags": [
-        "forecast",
-        "bandwidth",
-        "caching",
-        "growth"
       ]
     },
     "supabase-egress-inclusive-totals": {
