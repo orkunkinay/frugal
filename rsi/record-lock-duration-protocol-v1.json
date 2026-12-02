@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "suites": {
+    "short-recording-critical-section": {
+      "scenarios": ["distinct", "duplicate", "failed", "anchor-changed", "explicit-anchor", "entry-changed", "other-entry", "artifact-changed"],
+      "old": {
+        "distinct": {"results": ["accepted", "accepted"], "early": false, "checked_locked": 2, "verdicts": 2, "audit": {}, "statuses": ["accepted", "accepted"], "other_updated": false},
+        "duplicate": {"results": ["accepted", "error: this experiment already has a decision"], "early": false, "checked_locked": 1, "verdicts": 1, "audit": {}, "statuses": ["accepted", "queued"], "other_updated": false},
+        "failed": {"results": ["error: fixture verification failed", "accepted"], "early": false, "checked_locked": 2, "verdicts": 2, "audit": {}, "statuses": ["queued", "accepted"], "other_updated": false},
+        "anchor-changed": {"results": ["accepted", "unchanged"], "early": false, "checked_locked": 1, "verdicts": 1, "audit": {}, "statuses": ["accepted", "queued"], "other_updated": false},
+        "explicit-anchor": {"results": ["accepted", "unchanged"], "early": false, "checked_locked": 1, "verdicts": 1, "audit": {}, "statuses": ["accepted", "queued"], "other_updated": false},
+        "entry-changed": {"results": ["accepted", "unchanged"], "early": false, "checked_locked": 1, "verdicts": 1, "audit": {}, "statuses": ["accepted", "queued"], "other_updated": false},
+        "other-entry": {"results": ["accepted", "unchanged"], "early": false, "checked_locked": 1, "verdicts": 1, "audit": {}, "statuses": ["accepted", "queued"], "other_updated": false},
+        "artifact-changed": {"results": ["accepted", "mutated"], "early": true, "checked_locked": 1, "verdicts": 1, "audit": {"first": "checksum-mismatch"}, "statuses": ["accepted", "queued"], "other_updated": false}
+      },
+      "improved": {
+        "distinct": {"results": ["accepted", "accepted"], "early": true, "checked_locked": 0, "verdicts": 2, "audit": {}, "statuses": ["accepted", "accepted"], "other_updated": false},
+        "duplicate": {"results": ["error: this experiment already has a decision", "accepted"], "early": true, "checked_locked": 0, "verdicts": 2, "audit": {}, "statuses": ["accepted", "queued"], "other_updated": false},
+        "failed": {"results": ["error: fixture verification failed", "accepted"], "early": true, "checked_locked": 0, "verdicts": 2, "audit": {}, "statuses": ["queued", "accepted"], "other_updated": false},
+        "anchor-changed": {"results": ["error: experiment changed during verification", "mutated"], "early": true, "checked_locked": 0, "verdicts": 1, "audit": {}, "statuses": ["queued", "queued"], "other_updated": false},
+        "explicit-anchor": {"results": ["accepted", "mutated"], "early": true, "checked_locked": 0, "verdicts": 1, "audit": {}, "statuses": ["accepted", "queued"], "other_updated": false},
+        "entry-changed": {"results": ["error: experiment changed during verification", "mutated"], "early": true, "checked_locked": 0, "verdicts": 1, "audit": {}, "statuses": ["queued", "queued"], "other_updated": false},
+        "other-entry": {"results": ["accepted", "mutated"], "early": true, "checked_locked": 0, "verdicts": 1, "audit": {}, "statuses": ["accepted", "queued"], "other_updated": true},
+        "artifact-changed": {"results": ["error: report changed during verification", "mutated"], "early": true, "checked_locked": 0, "verdicts": 1, "audit": {}, "statuses": ["queued", "queued"], "other_updated": false}
+      }
+    }
+  }
+}

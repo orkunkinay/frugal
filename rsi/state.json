@@ -1168,6 +1168,24 @@
       "status": "accepted",
       "suite": "rounded-monthly-billable-quantities"
     },
+    "short-recording-critical-section": {
+      "estimate": {
+        "confidence": ".94",
+        "effort_usd": 4,
+        "experiment_usd": 0,
+        "generalisability": ".79",
+        "impact_usd": 58,
+        "implementation_usd": 14,
+        "information_usd": 39,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 55,
+        "tokens": 7600
+      },
+      "hypothesis": "The recorder holds a write lock while doing independent verification. Verify outside that lock, then atomically recheck the relevant state and report before replacing the latest checkpoint.",
+      "status": "queued",
+      "suite": "short-recording-critical-section"
+    },
     "sqlite-probe-wall-time": {
       "estimate": {
         "confidence": ".31",
