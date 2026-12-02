@@ -299,29 +299,6 @@
       "status": "accepted",
       "suite": "cache-invalidation"
     },
-    "checkpoint-lifecycle-controls": {
-      "baseline_commit": "63d6a0a4b563a037d26121498bb74cb58a5d2229",
-      "estimate": {
-        "confidence": ".9",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".87",
-        "impact_usd": 21,
-        "implementation_usd": 4,
-        "information_usd": 7,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 16,
-        "tokens": 1800
-      },
-      "evidence": "rsi/evidence/checkpoint-lifecycle.json",
-      "evidence_sha256": "8f8be0e6fb014a058769a156721d0cc538ac60c87744da49102cd9cc15fe234f",
-      "experiment_elapsed_ms": "331",
-      "hypothesis": "Close temporary checkpoints before replacement, prevent rejected archives from touching paths outside the checkout, and require committed archives to contain valid decision metadata.",
-      "protocol_anchor": "76063fe51fc7f059f8f6e64fdddde3652dff2452",
-      "status": "accepted",
-      "suite": "checkpoint-lifecycle"
-    },
     "cloudflare-offline-analytics-evidence": {
       "baseline_commit": "96a37d7e53bab22ef8365b2575f7b9299e21d242",
       "estimate": {
@@ -458,29 +435,6 @@
       "protocol_anchor": "933835a88c9611446e22479dc654b785bc6bcc7d",
       "status": "accepted",
       "suite": "decimal-input-bounds"
-    },
-    "deep-evidence-log-audit": {
-      "baseline_commit": "7ee9672a8a536e02a89c8789582befb71e473b8d",
-      "estimate": {
-        "confidence": ".92",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".89",
-        "impact_usd": 23,
-        "implementation_usd": 4,
-        "information_usd": 8,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 13,
-        "tokens": 1650
-      },
-      "evidence": "rsi/evidence/deep-log-audit.json",
-      "evidence_sha256": "dab717575d671b1d71032eeac64a922720790e3d40f24de524493af0e526f858",
-      "experiment_elapsed_ms": "905",
-      "hypothesis": "Optionally re-apply frozen acceptance checks to every recorded decision, catching changes to an artifact and its recorded checksum while retaining the cheap default recovery check.",
-      "protocol_anchor": "6ac3fb0d42f0f0607c52ab07a672abab811b08db",
-      "status": "accepted",
-      "suite": "deep-log-audit"
     },
     "diff-entrypoint-impact": {
       "baseline_commit": "1d0458498b5f4971e5613afc231d637ebada7c2d",
@@ -725,29 +679,6 @@
       "status": "queued",
       "suite": null
     },
-    "measurable-workload-match": {
-      "baseline_commit": "b468613401c49e7a8a61b1a7e829a9cf0b16dd2b",
-      "estimate": {
-        "confidence": ".82",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".92",
-        "impact_usd": 28,
-        "implementation_usd": 5,
-        "information_usd": 8,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 12,
-        "tokens": 1450
-      },
-      "evidence": "rsi/evidence/policy-demand-match.json",
-      "evidence_sha256": "d58f4c1603e89210dd10bf885466ea4896627f5aeab15c7a51abb9a8480bb139",
-      "experiment_elapsed_ms": "16",
-      "hypothesis": "Require selected workload counters to match before judging cost regressions, to catch misleading comparisons that currently share only an ID.",
-      "protocol_anchor": "ee855939d6f160850be89e9e7dc13f9aff9246ca",
-      "status": "accepted",
-      "suite": "policy-demand-match"
-    },
     "measured-output-match": {
       "baseline_commit": "2f3b82d9c855262e57fb7fb756908f018f7e3e4a",
       "estimate": {
@@ -931,29 +862,6 @@
       "protocol_anchor": "9a254ec48bc44124762892d91e1aa5ea8a5e3864",
       "status": "accepted",
       "suite": "net-value-precision"
-    },
-    "price-selected-policy-scenario": {
-      "baseline_commit": "086fbbe5807427c065e90cf39edf827029640714",
-      "estimate": {
-        "confidence": ".87",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".9",
-        "impact_usd": 24,
-        "implementation_usd": 4,
-        "information_usd": 8,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 25,
-        "tokens": 2600
-      },
-      "evidence": "rsi/evidence/selected-policy-scenario.json",
-      "evidence_sha256": "ab81558c3b1c035d9e2876ab3370689dc04ecc8afe00549e6bdabc8fa857d449",
-      "experiment_elapsed_ms": "40",
-      "hypothesis": "Give projected policy checks pricing work proportional to the analyses they report. Preserve existing workload validation and returned results while pricing only the selected scenario.",
-      "protocol_anchor": "67c214b62074b0388c13c9091f4c3799528c9a33",
-      "status": "accepted",
-      "suite": "selected-policy-scenario"
     },
     "python-comprehension-fanout": {
       "baseline_commit": "a2039de2034f5488cdd0d436e8f2ab0d150267aa",
@@ -1430,29 +1338,6 @@
       "protocol_anchor": "f92cb60daa86ca1338b4b0dac3f586a181bd6b4b",
       "status": "accepted",
       "suite": "vercel-group-attribution"
-    },
-    "weekday-aware-anomaly": {
-      "baseline_commit": "0136b7bc5362b9368615ed5e0319ab46304f463b",
-      "estimate": {
-        "confidence": ".68",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".86",
-        "impact_usd": 24,
-        "implementation_usd": 5,
-        "information_usd": 8,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 18,
-        "tokens": 2000
-      },
-      "evidence": "rsi/evidence/weekday-anomaly.json",
-      "evidence_sha256": "c9dfcc826227efb2e3e43fe6c157af8fad407be3f58f01ad8be437dea0448af1",
-      "experiment_elapsed_ms": "13",
-      "hypothesis": "Use held-out weekday evidence to explain regular peaks and retain an independent anomaly signal for genuine spikes.",
-      "protocol_anchor": "ec5c4b9360465b4e85eed47ceedc266128c3786b",
-      "status": "accepted",
-      "suite": "weekday-anomaly"
     }
   },
   "protocol_anchor": "6f9b9a5f0063cd519d3cbb89ae9b0370d0e06e36",
