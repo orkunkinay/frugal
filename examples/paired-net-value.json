@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "kind": "projected",
+  "currency": "USD",
+  "scope": "example-public-catalog",
+  "period": "one-month",
+  "scenarios": {
+    "quiet": {
+      "baseline": {"low": 100, "high": 100},
+      "candidate": {"low": 65, "high": 65},
+      "overhead": {
+        "operating": {"low": 8, "high": 8},
+        "experiment": {"low": 0, "high": 0},
+        "implementation": {"low": 5, "high": 5},
+        "maintenance": {"low": 2, "high": 2}
+      }
+    },
+    "busy": {
+      "baseline": {"low": 1000, "high": 1000},
+      "candidate": {"low": 730, "high": 730},
+      "overhead": {
+        "operating": {"low": 50, "high": 50},
+        "experiment": {"low": 0, "high": 0},
+        "implementation": {"low": 5, "high": 5},
+        "maintenance": {"low": 5, "high": 5}
+      }
+    }
+  }
+}

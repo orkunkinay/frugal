@@ -340,6 +340,8 @@ Five older decisions and five overlapping notes moved out of the active checkpoi
 
 A restricted decimal context could round away a one-cent gain. Even the default context rounded a 30-decimal margin to zero. A fixed local context kept net intervals and the stop decision consistent in all nine fixtures. Missing overhead still produced a request for more evidence. The deliberately extreme values test numerical boundaries. [Evidence](../rsi/evidence/net-value-precision.json)
 
+With two matched traffic scenarios, the projected net range was $20 to $210. Crossing the quiet and busy cost estimates had produced −$690 to $920. Mixed or unknown net outcomes still require evidence, and the legacy result is unchanged. Thirteen local controls took 1 ms in the recorded run. The range applies to the supplied scenarios and the synthetic amounts. [Paired evidence](../rsi/evidence/paired-net-value-scenarios.json)
+
 The shared input validator also used to round during its range check. It now preserves inputs at the signed limits and rejects values just outside them, including inputs with excessive exponents. All 15 controls agreed across three Decimal contexts. [Decimal input evidence](../rsi/evidence/decimal-input-bounds.json)
 
 The planner now keeps fractional time and token budgets exact and compares estimated value per unit of time as a rational number. It stopped selecting over-budget combinations in the restricted-context controls and selected the denser of two almost tied options. Equal priorities and paid deferrals kept their prior order. The median of nine ordinary in-process calls rose from 21.9 to 25.5 microseconds in the recorded run. [Planning evidence](../rsi/evidence/exact-planning-order.json)

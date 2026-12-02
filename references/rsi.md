@@ -10,6 +10,8 @@ Read this for ongoing optimisation or repeated investigations. For an ordinary a
 
 For a financial comparison, `python3 <skill-dir>/scripts/rsi.py value comparison.json` takes a version 1 document with `kind` (measured or projected), one `currency`, a common `scope` and `period`, and `baseline` and `candidate` intervals with `low` and `high`. In `overhead`, supply intervals or null for `operating`, `experiment`, `implementation`, and `maintenance`. Convert all four to the stated time horizon and avoid double counting. If you only measured resource units, keep the monetary inputs null until you can price them. Net value is indeterminate when required amounts are unknown.
 
+When both costs depend on the same traffic or pricing assumptions, use `scenarios` in place of the three top-level cost fields. Give each of up to 20 named scenarios its own `baseline`, `candidate`, and `overhead` for matched demand. Frugal calculates each pair before taking the overall range. Positive net value requires a positive lower bound in every supplied scenario. Unknown costs and mixed results leave the overall decision open. Include credible quiet and peak workloads and keep products and quality comparable within each pair. [Example](../examples/paired-net-value.json)
+
 With an existing scan or trace JSON file, use `retrieve --from-scan report.json --limit 3`. This selects topics from recognized provider and rule codes and reads only the saved report and memory. Add manual tags when the project context calls for them.
 
 A trace covering multiple routes supplies one combined set of topics and one shared lesson limit. Use individual trace reports when each route needs a separate investigation.
