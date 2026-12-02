@@ -1,0 +1,79 @@
+{
+  "candidate_base": "a3044bd4d13729c6610bb00a83b9998538e37dcb",
+  "candidate_dirty": false,
+  "elapsed_ms": 10,
+  "passed": null,
+  "protocol_anchor": "a3044bd4d13729c6610bb00a83b9998538e37dcb",
+  "protocol_digest": "ec2598da97dfc5907b4650982569599e6ccbe87305531262ba7ef3e1d061403a",
+  "rows": {
+    "both-uncached": {
+      "baseline": "109/5",
+      "candidate": "99/5",
+      "correct": true,
+      "delta": "-2",
+      "direction": "lower"
+    },
+    "equal-delta": {
+      "baseline": "89/25",
+      "candidate": "89/25",
+      "correct": true,
+      "delta": "0",
+      "direction": "same"
+    },
+    "fragmented": {
+      "baseline": "1626/25",
+      "candidate": "198/5",
+      "correct": true,
+      "delta": "-636/25",
+      "direction": "lower"
+    },
+    "mismatched-demand": {
+      "correct": true,
+      "error": "demand differs or is unavailable in a matched scenario"
+    },
+    "missing-usage": {
+      "baseline": "10954/625",
+      "candidate": null,
+      "correct": true,
+      "delta": null,
+      "direction": "unknown"
+    },
+    "one-off": {
+      "baseline": "813/250",
+      "candidate": "99/50",
+      "correct": true,
+      "delta": "-159/125",
+      "direction": "lower"
+    },
+    "shortened-restarts": {
+      "baseline": "7146/625",
+      "candidate": "15562/625",
+      "correct": true,
+      "delta": "8416/625",
+      "direction": "higher"
+    },
+    "stale": {
+      "baseline": null,
+      "candidate": null,
+      "correct": true,
+      "delta": null,
+      "direction": "unknown"
+    },
+    "stays-cacheable": {
+      "baseline": "8006/625",
+      "candidate": "6342/625",
+      "correct": true,
+      "delta": "-1664/625",
+      "direction": "lower"
+    },
+    "warm": {
+      "baseline": "6602/625",
+      "candidate": "198/5",
+      "correct": true,
+      "delta": "18148/625",
+      "direction": "higher"
+    }
+  },
+  "suite": "prompt-shortening-under-cache-threshold",
+  "version": 1
+}
