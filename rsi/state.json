@@ -574,6 +574,24 @@
       "status": "accepted",
       "suite": "interval-frontier"
     },
+    "incomplete-candidate-evidence": {
+      "estimate": {
+        "confidence": ".86",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".91",
+        "impact_usd": 58,
+        "implementation_usd": 9,
+        "information_usd": 20,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 28,
+        "tokens": 3700
+      },
+      "hypothesis": "Distinguish a rejected hypothesis from an inconclusive trial with explicitly unavailable required measurements. Apply the distinction from a pinned protocol, keep known quality failures as rejections, and verify durable decisions without weakening existing evidence checks.",
+      "status": "queued",
+      "suite": null
+    },
     "instance-local-coalescing": {
       "baseline_commit": "de5bb070abd4bdf4af7df2cb53c534baad1d6d0f",
       "estimate": {
@@ -777,6 +795,7 @@
       "suite": "paired-baseline-provenance"
     },
     "paired-net-value-scenarios": {
+      "baseline_commit": "08202bf53eb7ef0ad6571cc1a9cc6732fd4255bc",
       "estimate": {
         "confidence": ".87",
         "effort_usd": 1,
@@ -790,9 +809,13 @@
         "seconds": 25,
         "tokens": 3600
       },
+      "evidence": "rsi/evidence/paired-net-value-scenarios.json",
+      "evidence_sha256": "e885dae30977c9c0641b92f736e6d3be9add0fb606e02a010de5fcb2d53ef765",
+      "experiment_elapsed_ms": "1",
       "hypothesis": "Evaluate net value within matched traffic and cost scenarios so growth does not create impossible combinations of baseline and candidate costs. Preserve the unknown result when costs are missing and require positive net value across all modeled scenarios before claiming a robust candidate.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "2c6a13d856f4d07d0e8281e1598b15687b8bcfe4",
+      "status": "accepted",
+      "suite": "paired-net-value-scenarios"
     },
     "paired-scenario-frontier": {
       "baseline_commit": "5066051528cd09b13414b1002260c42d79767ffb",

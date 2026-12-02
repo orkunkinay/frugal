@@ -1,0 +1,202 @@
+{
+  "baseline_commit": "08202bf53eb7ef0ad6571cc1a9cc6732fd4255bc",
+  "candidate_base": "a1be24a84c63a2029e2697a10b2b9d50dca50dff",
+  "candidate_dirty": false,
+  "elapsed_ms": 1,
+  "passed": true,
+  "protocol_anchor": "2c6a13d856f4d07d0e8281e1598b15687b8bcfe4",
+  "protocol_digest": "5140f517fe9817ceb6abbafdf972b8f5242baf0e3569fc159968ce6826de21d5",
+  "rows": {
+    "empty": {
+      "correct": false,
+      "error": "paired net value requires 1\u201320 scenarios",
+      "legacy": "84742b26da84fc025a5aed452c95e60df4c3f9cecb9bc62cf8c51b3af115d65e",
+      "target": null
+    },
+    "exceeds-limit": {
+      "correct": false,
+      "error": "paired net value requires 1\u201320 scenarios",
+      "legacy": "84742b26da84fc025a5aed452c95e60df4c3f9cecb9bc62cf8c51b3af115d65e",
+      "target": null
+    },
+    "growth": {
+      "correct": true,
+      "error": null,
+      "legacy": "84742b26da84fc025a5aed452c95e60df4c3f9cecb9bc62cf8c51b3af115d65e",
+      "target": [
+        "candidate-positive",
+        [
+          "35",
+          "270"
+        ],
+        [
+          "15",
+          "60"
+        ],
+        [
+          "20",
+          "210"
+        ]
+      ]
+    },
+    "invalid-name": {
+      "correct": false,
+      "error": "invalid identifier",
+      "legacy": "84742b26da84fc025a5aed452c95e60df4c3f9cecb9bc62cf8c51b3af115d65e",
+      "target": null
+    },
+    "legacy": {
+      "correct": true,
+      "error": null,
+      "legacy": "84742b26da84fc025a5aed452c95e60df4c3f9cecb9bc62cf8c51b3af115d65e",
+      "target": [
+        "measure",
+        [
+          "-630",
+          "935"
+        ],
+        [
+          "15",
+          "60"
+        ],
+        [
+          "-690",
+          "920"
+        ]
+      ]
+    },
+    "measured": {
+      "correct": true,
+      "error": null,
+      "legacy": "2209548ab8e5c93f6c6de8f0c438f58b0208554dc728c5d00b65fdff02c7ca68",
+      "target": [
+        "candidate-positive",
+        [
+          "35",
+          "270"
+        ],
+        [
+          "15",
+          "60"
+        ],
+        [
+          "20",
+          "210"
+        ]
+      ]
+    },
+    "mixed": {
+      "correct": true,
+      "error": null,
+      "legacy": "84742b26da84fc025a5aed452c95e60df4c3f9cecb9bc62cf8c51b3af115d65e",
+      "target": [
+        "measure",
+        [
+          "25",
+          "35"
+        ],
+        [
+          "15",
+          "60"
+        ],
+        [
+          "-35",
+          "20"
+        ]
+      ]
+    },
+    "mixed-mode": {
+      "correct": false,
+      "error": "supply either a single cost interval or paired scenarios",
+      "legacy": "84742b26da84fc025a5aed452c95e60df4c3f9cecb9bc62cf8c51b3af115d65e",
+      "target": null
+    },
+    "near-zero": {
+      "correct": true,
+      "error": null,
+      "legacy": "84742b26da84fc025a5aed452c95e60df4c3f9cecb9bc62cf8c51b3af115d65e",
+      "target": [
+        "candidate-positive",
+        [
+          "1/1000000000000000000000000000000",
+          "1/1000000000000000000000000000000"
+        ],
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1/1000000000000000000000000000000",
+          "1/1000000000000000000000000000000"
+        ]
+      ]
+    },
+    "no-upside": {
+      "correct": true,
+      "error": null,
+      "legacy": "84742b26da84fc025a5aed452c95e60df4c3f9cecb9bc62cf8c51b3af115d65e",
+      "target": [
+        "stop",
+        [
+          "10",
+          "20"
+        ],
+        [
+          "10",
+          "30"
+        ],
+        [
+          "-10",
+          "0"
+        ]
+      ]
+    },
+    "ranges": {
+      "correct": true,
+      "error": null,
+      "legacy": "84742b26da84fc025a5aed452c95e60df4c3f9cecb9bc62cf8c51b3af115d65e",
+      "target": [
+        "candidate-positive",
+        [
+          "35",
+          "55"
+        ],
+        [
+          "15",
+          "18"
+        ],
+        [
+          "17",
+          "40"
+        ]
+      ]
+    },
+    "unknown-baseline": {
+      "correct": true,
+      "error": null,
+      "legacy": "84742b26da84fc025a5aed452c95e60df4c3f9cecb9bc62cf8c51b3af115d65e",
+      "target": [
+        "measure",
+        null,
+        null,
+        null
+      ]
+    },
+    "unknown-overhead": {
+      "correct": true,
+      "error": null,
+      "legacy": "84742b26da84fc025a5aed452c95e60df4c3f9cecb9bc62cf8c51b3af115d65e",
+      "target": [
+        "measure",
+        [
+          "35",
+          "270"
+        ],
+        null,
+        null
+      ]
+    }
+  },
+  "suite": "paired-net-value-scenarios",
+  "version": 1
+}

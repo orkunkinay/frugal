@@ -402,6 +402,18 @@
         "traffic"
       ]
     },
+    "paired-net-savings": {
+      "conditions": "Use the same scope, period, currency, and evidence kind across declared scenarios. Match demand, functionality and metering within each pair. The envelope covers supplied scenarios with no frequency assumptions or bounds on omitted workloads.",
+      "evidence": "rsi/evidence/paired-net-value-scenarios.json",
+      "lesson": "Paired quiet and busy costs identified $20\u2013$210 of projected net benefit where crossing independent cost extremes gave \u2212$690 to $920. Mixed signs or an unknown required cost still call for more evidence.",
+      "status": "validated",
+      "tags": [
+        "cost-model",
+        "planning",
+        "overhead",
+        "traffic"
+      ]
+    },
     "paired-workload-assumptions": {
       "conditions": "Choose two explicit, credible sensitivity ranges and evaluate their four combinations at the same pricing date. A numeric interaction applies to the selected ranges and available cost coverage. Evaluation reuse applies when the complete assumption point and decimal representations agree.",
       "evidence": "rsi/evidence/reuse-paired-evaluation-points.json",
