@@ -546,29 +546,6 @@
       "status": "accepted",
       "suite": "instance-local-coalescing"
     },
-    "javascript-timer-callback-scope": {
-      "baseline_commit": "feb2fdb5d99a1d12f356df5ef3e7d5b6b94b6014",
-      "estimate": {
-        "confidence": ".9",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".95",
-        "impact_usd": 68,
-        "implementation_usd": 9,
-        "information_usd": 15,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 28,
-        "tokens": 3800
-      },
-      "evidence": "rsi/evidence/javascript-timer-callback-scope.json",
-      "evidence_sha256": "0e53a2997bad25737ee09c239979b7393c67828a8944aceda3f39f38c56ed2b1",
-      "experiment_elapsed_ms": "28",
-      "hypothesis": "Locate recurring network calls only inside a bounded inline timer callback. Separate repeated callback work from one-time arguments or following statements, preserve normal scan output, and independently count operations with synthetic stub timers.",
-      "protocol_anchor": "2a71b89f9ae96a0572452d38cebb22e34860b4d0",
-      "status": "accepted",
-      "suite": "javascript-timer-callback-scope"
-    },
     "long-lived-index": {
       "estimate": {
         "confidence": ".2",
@@ -1068,29 +1045,6 @@
       "status": "accepted",
       "suite": "route-balanced-lesson-retrieval"
     },
-    "scan-driven-lesson-selection": {
-      "baseline_commit": "e46946eb945c779df2851a67e11f89eb22ab0ffc",
-      "estimate": {
-        "confidence": ".76",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".86",
-        "impact_usd": 23,
-        "implementation_usd": 5,
-        "information_usd": 8,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 16,
-        "tokens": 1650
-      },
-      "evidence": "rsi/evidence/guided-memory.json",
-      "evidence_sha256": "332c7f36e964e73c00572a70f19c748327421a1942c57bef200e40e0c896dd22",
-      "experiment_elapsed_ms": "14",
-      "hypothesis": "Use known provider and problem signals from an existing scan or trace to select a small, relevant memory handoff without rereading project source.",
-      "protocol_anchor": "42d613589e7b56a6c95cc5a376ca56aa735808cf",
-      "status": "accepted",
-      "suite": "guided-memory"
-    },
     "scenario-regret-dependence": {
       "baseline_commit": "da75af6a6e032885fbb4b54678ab636e2e63d520",
       "estimate": {
@@ -1136,29 +1090,6 @@
       "protocol_anchor": "8eb3229a4d349ea4a41f4358e725315f4b385ede",
       "status": "accepted",
       "suite": "scenario-regret-frontier"
-    },
-    "shared-frozen-benchmark-runner": {
-      "baseline_commit": "112bf7b00b4549fb4924928db5aa89c48fa9cd8d",
-      "estimate": {
-        "confidence": ".92",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".97",
-        "impact_usd": 78,
-        "implementation_usd": 10,
-        "information_usd": 13,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 28,
-        "tokens": 3650
-      },
-      "evidence": "rsi/evidence/shared-frozen-benchmark-runner.json",
-      "evidence_sha256": "e011059d06dab98a7487ce1866051ac0f09018650e1d4820f4285c2d6fd59dd2",
-      "experiment_elapsed_ms": "955",
-      "hypothesis": "Share the fixed protocol runner used by new local experiments. Reduce copied scaffolding and Git processes while checking that the candidate revision and tracked state stay stable across evaluation.",
-      "protocol_anchor": "2757ba3b5c342335cdc88ea972c45827f13c7725",
-      "status": "accepted",
-      "suite": "shared-frozen-benchmark-runner"
     },
     "sqlite-probe-wall-time": {
       "estimate": {

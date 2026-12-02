@@ -512,17 +512,6 @@
         "planning"
       ]
     },
-    "retrieve-from-scan-context": {
-      "conditions": "Use a saved scan or trace first. Topic mapping uses known provider and rule codes and returns bounded lessons with their evidence conditions. Explicit topics and narrow scheduled traces receive priority. Broad unprompted repository scans keep their ranking. For a batch trace, retrieve a single lesson set with the combined route topics and the common limit.",
-      "evidence": "rsi/evidence/batch-trace-guidance.json",
-      "lesson": "Seven controls surfaced relevant provider or failure lessons, left unknown inputs empty and preserved explicit manual tags without reopening source. Typed schedule summaries and trace links now select legacy or beta scheduling lessons without reopening source. Grouped lookups kept provider and schedule coverage and reduced a four-route fixture from 1,506 to 378 serialized bytes.",
-      "status": "validated",
-      "tags": [
-        "context",
-        "analysis",
-        "overhead"
-      ]
-    },
     "reuse-equivalent-cache-sizes": {
       "conditions": "Reuse outputs only when both eviction and varying physical oversize outcomes are impossible across the capacities.",
       "evidence": "rsi/evidence/reuse-full-footprint-cache-capacities.json",
@@ -617,17 +606,6 @@
         "analysis"
       ]
     },
-    "shared-frozen-benchmark-setup": {
-      "conditions": "Use an explicit baseline revision for new paired suites and pin the common runner and fixture dependencies. Preserve the original runner for archived evidence. The verifier requires matching clean baseline metadata and the earlier evaluation revision.",
-      "evidence": "rsi/evidence/paired-baseline-provenance.json",
-      "lesson": "A paired setup with a supplemental fixture went from six Git subprocesses to four. Start and end checks caught restored tracked edits and a changed HEAD. An edited checkout baseline never supplied the comparison. Eleven mismatches that used to pass now fail. Two genuine controls retained one Git call each on recent history.",
-      "status": "validated",
-      "tags": [
-        "overhead",
-        "git",
-        "benchmark"
-      ]
-    },
     "shared-route-lesson-bodies": {
       "conditions": "Use first-choice grouping for related routes with reusable evidence. The cap favors lessons shared by the most routes and does not claim support where the top lesson was omitted. Check whether the first choice is sufficiently specific.",
       "evidence": "rsi/evidence/route-balanced-lesson-retrieval.json",
@@ -650,18 +628,6 @@
         "bandwidth",
         "caching",
         "growth"
-      ]
-    },
-    "skip-marker-free-source-lexing": {
-      "conditions": "The scanner still inventories and reads candidate files. Its current ASCII prerequisites cannot be created by masking. A marker appearing in a comment or string may still trigger lexing, and dense files retain the full analysis.",
-      "evidence": "rsi/evidence/javascript-marker-free-files.json",
-      "lesson": "The file-level precheck skipped 80 of 82 lexical passes on mixed JavaScript. Eight large irrelevant modules kept the same graph and fell from 26.4 ms to 2.0 ms in the local run. Path-only middleware and schedule signals stayed visible.",
-      "status": "validated",
-      "tags": [
-        "analysis",
-        "overhead",
-        "experiments",
-        "javascript"
       ]
     },
     "supabase-egress-inclusive-totals": {
