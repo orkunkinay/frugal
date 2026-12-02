@@ -1,6 +1,7 @@
 """Test regressions with matched totals and changed or incomplete workload classes."""
 
 import hashlib
+import json
 from pathlib import Path
 import sys
 
@@ -76,7 +77,7 @@ def measure(contract):
             rows[name] = dict(error=str(error), cap=None, observed=None, digest=None)
             continue
         cap, growth = result["checks"]
-        rows[name] = dict(error=None, cap=cap, observed=[growth["status"],
+        rows[name] = dict(error=None, cap=json.loads(as_json(cap)), observed=[growth["status"],
                                                          result.get("partition_match", {}).get("status"),
                                                          result["pass_"]],
                           digest=hashlib.sha256(as_json(result).encode()).hexdigest())
