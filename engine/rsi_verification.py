@@ -13,6 +13,9 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "bounded-first-read-http-validator": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                          "benchmarks/fixtures/conditional_payload.py",
+                                          "benchmarks/rsi_conditional_payload.py"),
     "conditional-payload-work-transfer": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "combined-response-token-residual": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "partial-token-quota-bounds": ("benchmarks/frozen.py", "engine/git_evidence.py"),
@@ -194,6 +197,8 @@ SUITES = {
     "incomplete-candidate-evidence": ("rsi/evidence-completeness-protocol-v1.json",
                                       "benchmarks/rsi_evidence_completeness.py"),
     "paired-net-value-scenarios": ("rsi/paired-net-value-protocol-v1.json", "benchmarks/rsi_paired_net_value.py"),
+    "bounded-first-read-http-validator": ("rsi/lazy-http-validator-protocol-v1.json",
+                                          "benchmarks/rsi_lazy_http_validator.py"),
     "conditional-payload-work-transfer": ("rsi/conditional-payload-protocol-v1.json",
                                           "benchmarks/rsi_conditional_payload.py"),
     "combined-response-token-residual": ("rsi/response-token-residual-protocol-v1.json",
@@ -1139,6 +1144,17 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                          and (key in contract["invalid"] or (row["equals"] is True
                               and [row["values"], row["diag"]] == contract["expected"][key]))
                          for key, row in rows.items())
+        elif suite == "bounded-first-read-http-validator":
+            passed = True
+            for key, row in rows.items():
+                late, early, retained = (row[arm] for arm in ("late", "early", "retained"))
+                passed &= (set(row) == {"late", "early", "retained"} and reference[key] == dict(late=late, early=early)
+                           and retained["expected_headers"] is True
+                           and all(retained[field] == late[field] == early[field] for field in contract["parity"])
+                           and retained["publication_renders"] == retained["publication_hashes"] == 0
+                           and [retained[field] for field in ("renders", "hashes")] == contract["counts"][key]
+                           and [retained["metadata"][field] for field in contract["metadata"]] == contract["targets"][key]
+                           and retained["metadata"]["peak"] <= contract["capacities"].get(key, 8))
         elif suite == "conditional-payload-work-transfer":
             passed = True
             for key, row in rows.items():
