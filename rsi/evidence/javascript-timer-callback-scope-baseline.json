@@ -1,10 +1,10 @@
 {
-  "candidate_base": "bd97881d39c5cb681770161a9315ded4668667a3",
+  "candidate_base": "2a71b89f9ae96a0572452d38cebb22e34860b4d0",
   "candidate_dirty": false,
-  "elapsed_ms": 39,
+  "elapsed_ms": 41,
   "passed": null,
-  "protocol_anchor": "bd97881d39c5cb681770161a9315ded4668667a3",
-  "protocol_digest": "b9cd0eba78f09a987393bd91c1e4bc59ed80b674e4bded09745a25abbc839ebb",
+  "protocol_anchor": "2a71b89f9ae96a0572452d38cebb22e34860b4d0",
+  "protocol_digest": "38123b228ffa04f9607d941d1cd2ca74d40f7c61411a495a09a473485c137b22",
   "rows": {
     "async-block": {
       "calls": [
@@ -44,6 +44,18 @@
       "calls": [
         2,
         5
+      ],
+      "lines": [
+        1
+      ],
+      "other": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "reference": "6e6a1e970b1b1fe75c0fd11056534831417df9f881b9fd89c100e6675da70664",
+      "truncated": false
+    },
+    "forwarded-parameter": {
+      "calls": [
+        0,
+        0
       ],
       "lines": [
         1
