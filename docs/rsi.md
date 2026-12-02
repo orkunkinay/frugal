@@ -586,6 +586,8 @@ Pricing rounded forecasts after display rounding hid a billed block and delayed 
 
 The dated R2 profile reproduced Cloudflare's $14.85 Standard, $29.90 Infrequent Access, and $104.40 asset-hosting estimates using the usage quantities in its tables. At the same operation count, a counterfactual using one million retrieved GB instead of the table's 1,000 GB came to $10,019.90. Twelve controls covered free allowances, shared buckets, rounding, missing quantities, stale prices, and the unchanged Workers quote. These are modeled examples, with the Infrequent Access minimum supplied as a reviewed storage quantity. [R2 profile evidence](../rsi/evidence/cloudflare-r2-rounded-catalog.json) · [Provider examples](https://developers.cloudflare.com/r2/pricing/#r2-billing-examples)
 
+Two one-hour Standard storage traces had identical byte-seconds. One spanned a single billing day and the other spanned two. Their peak-based quantities were 15 and 30 GB-months, with dated modeled prices of $0.075 and $0.30. The time-average estimate had put both within the free allowance. Ninety independent hourly traces matched the interval sweep, and sampled coverage preserved missing days and an unknown total. Thirteen controls took 18 ms. [Daily peak evidence](../rsi/evidence/r2-storage-daily-peak-accounting.json)
+
 Structured Wrangler declarations identified all seven R2 examples and excluded ten unsupported or irrelevant cases. JSON, JSONC, TOML, named environments and separate workspace projects preserved ordinary Workers discovery and source read counts. The local suite took 11 ms. Config discoveries establish possible resources, with the deployed environment and actual usage requiring separate evidence. [Binding evidence](../rsi/evidence/wrangler-r2-declaration-discovery.json)
 
 The offline R2 Analytics importer groups reviewed action counts as Class A, Class B, free actions, or unclassified attempts. It kept a genuine zero, disclosed possible truncation and suppressed private unknown labels. In the mixed fixture it reported 23 Class A attempts and 25.5 Class B attempts from the adaptive export. All four billed operation quantities stayed unknown. Seventeen controls preserved the ordinary Workers import. The local suite took 1 ms. [Analytics import evidence](../rsi/evidence/r2-action-analytics-import.json) · [Cloudflare operations dataset](https://developers.cloudflare.com/r2/platform/metrics-analytics/#operations-dataset)
@@ -809,6 +811,7 @@ python3 benchmarks/rsi_model_attempt_boundary.py --anchor 0f7e3e6 --baseline d8d
 python3 benchmarks/rsi_async_attempt_scope_exit.py --anchor 4abc7f9 --baseline 53c1dbd
 python3 benchmarks/rsi_model_operation_deadline.py --anchor e7af33a --baseline 1f558b7
 python3 benchmarks/rsi_transport_deadline.py --anchor 10eccb0 --baseline 0fd7654
+python3 benchmarks/rsi_r2_daily_storage_peak.py --anchor c7cd86b --baseline 5d5080d
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.

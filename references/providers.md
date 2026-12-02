@@ -52,6 +52,12 @@ Run `python3 scripts/frugal.py estimate examples/r2-workload.json --as-of 2026-1
 
 Supply the provider's billed storage basis before Frugal rounds it. Infrequent Access has a 30-day minimum even for earlier deletion, movement, or replacement. Frugal prices reviewed GB-month and retrieval quantities and leaves object-lifecycle reconstruction to separate evidence. Obtain retrieved GB separately from request counts. Taxes, invoice rounding and adjacent products need their own inputs. [Storage duration and retrieval](https://developers.cloudflare.com/r2/pricing/#minimum-storage-duration)
 
+### Replay Standard storage peaks
+
+`python3 scripts/frugal.py replay-r2-storage examples/r2-storage-trace.json` replays resident bytes for one locally named, reviewed storage scope. Provide 1–30 aligned days and ordered `[elapsed_seconds, resident_bytes]` readings from the start of the first day. Complete traces begin at zero seconds and record every state change. The tool sums daily peaks and divides by 30 days and one billion bytes. A shorter trace contributes to the modeled cycle quantity. Confirm the billing day alignment and aggregation scope before using the result in a price comparison.
+
+Use `coverage: "sampled"` for verified point readings. The largest sample each day contributes to a conditional lower bound, and days with no reading stay unknown. Periodic analytics observations can miss peaks. Use the complete replay's `storage_gb_month` in a Standard pricing scenario with matching account coverage. Its byte-seconds and average residency are available for other storage models. [R2 storage basis](https://developers.cloudflare.com/r2/pricing/#storage-usage) · [Storage analytics fields](https://developers.cloudflare.com/r2/platform/metrics-analytics/#storage-dataset)
+
 ### Import R2 operation analytics
 
 Run `python3 scripts/frugal.py import-r2-operations examples/r2-actions.json` on one reviewed account or bucket export from `r2OperationsAdaptiveGroups`. Request only `sum { requests }` and `dimensions { actionType }`. Supply the query's actual `group_limit`, a UTC window of up to 31 days, and local account and scope aliases. Keep credentials, provider account IDs, bucket names and object keys out of the file. [Cloudflare operation query](https://developers.cloudflare.com/r2/platform/metrics-analytics/#operations) · [Synthetic export](../examples/r2-actions.json)

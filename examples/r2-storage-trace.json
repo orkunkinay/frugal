@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "scope": "illustrative-standard-bucket",
+  "coverage": "complete",
+  "days": 30,
+  "readings": [[0, 0], [1800, 450000000000], [5400, 0]]
+}
