@@ -1206,7 +1206,26 @@
       "status": "rejected",
       "suite": "sqlite-replay-fast-path"
     },
+    "supabase-head-projection-parity": {
+      "estimate": {
+        "confidence": ".91",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".88",
+        "impact_usd": 59,
+        "implementation_usd": 7,
+        "information_usd": 18,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 26,
+        "tokens": 3650
+      },
+      "hypothesis": "Withhold wide-row transfer findings for unambiguous Supabase read queries that ask for HEAD only. Preserve wildcard findings when the head option could be overridden, or when the mutation query builder does not use that option.",
+      "status": "queued",
+      "suite": null
+    },
     "supabase-implicit-column-projection": {
+      "baseline_commit": "3eed9d703d3a1e705a4be58ba82d4663b6d85aae",
       "estimate": {
         "confidence": ".9",
         "effort_usd": 1,
@@ -1220,9 +1239,13 @@
         "seconds": 28,
         "tokens": 3900
       },
+      "evidence": "rsi/evidence/supabase-implicit-column-projection.json",
+      "evidence_sha256": "f79bf5ce7e357d2b2327e8cfe0a081ba43611d6aee71857394c82328c1ac34ba",
+      "experiment_elapsed_ms": "39",
       "hypothesis": "Detect no-argument Supabase selects using conservative evidence of the client binding and the raw argument. Preserve existing findings, and use narrow selection, browser methods, shadowing and mutation-chain controls to test precision.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "cd14ae6a8cfc5969e47c155d9f990b712d5b55f0",
+      "status": "accepted",
+      "suite": "supabase-implicit-column-projection"
     },
     "timed-cache-residency-accounting": {
       "baseline_commit": "ec4c748bab8a80a4b7f9872f82bccedad68f3837",

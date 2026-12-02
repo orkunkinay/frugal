@@ -650,6 +650,18 @@
         "javascript"
       ]
     },
+    "supabase-default-row-projection": {
+      "conditions": "Trace direct SDK factory imports and unambiguous const clients in the same module. Verify the needed columns against consumers and independently measure real response size. Wrapper clients, dynamic bindings and large complex chains may need a separate review.",
+      "evidence": "rsi/evidence/supabase-implicit-column-projection.json",
+      "lesson": "The scanner found eight omitted Supabase projections while retaining narrow, count-only and shadowing controls. A synthetic row with 4,096 metadata bytes serialized to 4,137 bytes under the default projection and ten bytes for the ID only.",
+      "status": "validated",
+      "tags": [
+        "supabase",
+        "database",
+        "bandwidth",
+        "analysis"
+      ]
+    },
     "supabase-egress-inclusive-totals": {
       "conditions": "Split only matched totals and cached values in GB. The Usage dashboard includes cached egress in its combined total. Keep tariff and invoice coverage separate.",
       "evidence": "rsi/evidence/supabase-egress-split.json",
