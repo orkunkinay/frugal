@@ -48,6 +48,8 @@ The same timeline can now be priced. In the synthetic tariff, reported usage pri
 
 Across sixty withheld synthetic windows, there were 27 budget crossings. Reported usage caught none, the expected band caught 17, and the high band caught 19. The expected and high bands raised four and five false alerts respectively. An unannounced promotion cost $17 with both forecasts at $9. These rates estimate budget risk and leave enforcement to independent evidence. The local suite took 16 ms. [Transfer evidence](../rsi/evidence/reporting-gap-high-band-transfer.json)
 
+A planned event can now be evaluated separately inside the reporting gap. In the synthetic promotion case one overlapping day changed the estimate from 600 to 750 units and from $7 to $19. Only a distinct billable usage required an additional quote. All eleven controls preserved the ordinary and full-cycle outputs, including overlapping-window rejection. The recorded suite took 10 ms. [Conditional evidence](../rsi/evidence/conditional-reporting-gap-headroom.json)
+
 ## Archived billing coverage
 
 The reconciliation pass retained the archived **586,959 observed invocations** and left billed origin transfer and database egress unknown for that exact window. The other four cases used synthetic controls for compatible bills, a different window, duplicate reports and incompatible units. The result clarifies available evidence and cannot establish production savings. [Evidence](../rsi/evidence/usage-coverage.json)
@@ -561,6 +563,7 @@ python3 benchmarks/rsi_external_read_hint.py --anchor 6bf1f88 --baseline 3fcea87
 python3 benchmarks/rsi_unreported_headroom.py --anchor 1868ec4 --baseline e94d7bf
 python3 benchmarks/rsi_priced_headroom.py --anchor bf891f2 --baseline 6dfc50c
 python3 benchmarks/rsi_reporting_gap_transfer.py --anchor 8c35f3b --baseline 58cca44
+python3 benchmarks/rsi_conditional_headroom.py --anchor d2bd259 --baseline 23eb001
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
