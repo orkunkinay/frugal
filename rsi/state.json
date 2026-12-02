@@ -323,6 +323,7 @@
       "suite": "cloudflare-r2-rounded-catalog"
     },
     "conditional-shared-usage-delta": {
+      "baseline_commit": "994a1838142067220793c0bad9c3829e02d5b68d",
       "estimate": {
         "confidence": ".94",
         "effort_usd": 5,
@@ -336,8 +337,12 @@
         "seconds": 59,
         "tokens": 7900
       },
+      "evidence": "rsi/evidence/conditional-shared-usage-delta.json",
+      "evidence_sha256": "7b6687177e7d184ba15345f2f863f9204fb33d2d80aa2ca2368e770013828fda",
+      "experiment_elapsed_ms": "41",
       "hypothesis": "A demonstrably unchanged but unmeasured bill line need not hide the difference between two architectures. Check whether shared credit can change its sign, and leave unrelated unknowns or mismatched usage unresolved.",
-      "status": "queued",
+      "protocol_anchor": "b409a64d05764ca02b02af6932adab606f9892c8",
+      "status": "accepted",
       "suite": "conditional-shared-usage-delta"
     },
     "continuous-marginal-meter-bounds": {

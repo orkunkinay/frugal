@@ -122,6 +122,18 @@
         "quality"
       ]
     },
+    "compare-unknown-common-costs": {
+      "conditions": "Use complete models with matched scope, workload demand and billing profiles. The missing fee or shared usage must be common. Keep bill totals unknown. Shared eligible credit can leave the preferred architecture unresolved.",
+      "evidence": "rsi/evidence/conditional-shared-usage-delta.json",
+      "lesson": "Explicitly common unknown charges produced correct cost difference ranges in 100 synthetic comparisons where both bills remained unknown. A difference was actionable in 92. In the matched R2 example an unchanged missing Class B reading preserved a modeled saving of $4.85.",
+      "status": "validated",
+      "tags": [
+        "architecture",
+        "billing",
+        "uncertainty",
+        "model"
+      ]
+    },
     "compression-prefix-transfer": {
       "conditions": "The initial prefix can differ from the whole representation. These local gzip level-one results use synthetic public bodies and separate encoding compatibility, output equality, CPU proxies and encoded size.",
       "evidence": "rsi/evidence/prefix-only-compression-transfer.json",
