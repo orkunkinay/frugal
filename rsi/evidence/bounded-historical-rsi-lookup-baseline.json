@@ -1,0 +1,103 @@
+{
+  "candidate_base": "007a27c03fdd673ccb593aca4f37de1f561ada53",
+  "candidate_dirty": false,
+  "elapsed_ms": 720,
+  "passed": null,
+  "protocol_anchor": "007a27c03fdd673ccb593aca4f37de1f561ada53",
+  "protocol_digest": "71bb0335968bc10ad61ce97ff77f24257fdd3aea1c8cde8cfd28c89f0564fd3d",
+  "rows": {
+    "absent": {
+      "lookup": null,
+      "manual": {
+        "calls": 6,
+        "message": null,
+        "record_status": null,
+        "revision_valid": false,
+        "status": "unavailable"
+      }
+    },
+    "active": {
+      "lookup": null,
+      "manual": {
+        "calls": 0,
+        "message": "active edits",
+        "record_status": "accepted",
+        "revision_valid": false,
+        "status": "active"
+      }
+    },
+    "byte-limit": {
+      "lookup": null,
+      "manual": {
+        "calls": 6,
+        "message": "older research",
+        "record_status": "accepted",
+        "revision_valid": true,
+        "status": "historical"
+      }
+    },
+    "lesson": {
+      "lookup": null,
+      "manual": {
+        "calls": 3,
+        "message": "old lesson",
+        "record_status": "conditional",
+        "revision_valid": true,
+        "status": "historical"
+      }
+    },
+    "limit": {
+      "lookup": null,
+      "manual": {
+        "calls": 3,
+        "message": null,
+        "record_status": null,
+        "revision_valid": false,
+        "status": "unavailable"
+      }
+    },
+    "older": {
+      "lookup": null,
+      "manual": {
+        "calls": 6,
+        "message": "older research",
+        "record_status": "accepted",
+        "revision_valid": true,
+        "status": "historical"
+      }
+    },
+    "previously-queued": {
+      "lookup": null,
+      "manual": {
+        "calls": 6,
+        "message": null,
+        "record_status": null,
+        "revision_valid": false,
+        "status": "unavailable"
+      }
+    },
+    "queued": {
+      "lookup": null,
+      "manual": {
+        "calls": 0,
+        "message": "future trial",
+        "record_status": "queued",
+        "revision_valid": false,
+        "status": "active"
+      }
+    },
+    "recent": {
+      "lookup": null,
+      "manual": {
+        "calls": 5,
+        "message": "latest outcome",
+        "record_status": "rejected",
+        "revision_valid": true,
+        "status": "historical"
+      }
+    }
+  },
+  "suite": "bounded-historical-rsi-lookup",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
