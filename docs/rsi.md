@@ -250,6 +250,8 @@ The timer detector now checks the registered inline callback. It removed six fal
 
 Necessary literal checks cut regex passes from 1,200 to 400 on the mostly irrelevant full scan and from 1,255 to 449 on the mixed scan. All fourteen full and brief reports matched exactly. Across three alternating runs, median full scan time fell from 57.5 to 12.3 ms for irrelevant files and 56.4 to 11.1 ms for mixed files. The dense full scan rose from 50.5 to 55.5 ms and its brief scan held near 34 ms. [Matcher evidence](../rsi/evidence/javascript-negative-source-fast-path.json) · [Alternating local timings](../rsi/evidence/javascript-negative-source-fast-path-timing.json)
 
+The file-level precheck kept all sixteen full and brief reports byte-identical. A mixed scan masked two files instead of 82, and eight large files without supported markers fell from 26.4 to 2.0 ms in the recorded local run. The dense scan kept all sixteen masking passes and took 49.0 versus 44.8 ms in that run. Frugal still reads candidate files and retains path-based middleware, schedule and graph signals. [File precheck evidence](../rsi/evidence/javascript-marker-free-files.json)
+
 ## Cache costs depend on the order of requests
 
 The warm estimate expected 40 origin reads across 1,000 requests after reuse. The cold replay needed all 1,000 at every tested capacity. At 20 cached objects, two traces with the same key frequencies needed 40 reads when grouped and 1,000 when cyclic. The capacity tool matched the independent replay in every valid case and rejected five invalid controls. Processing 20,000 requests at 16 sizes took 33.6 ms locally in the recorded run. These are modeled origin counters under a cold-start LRU policy. [Evidence](../rsi/evidence/cache-capacity-replay.json)
@@ -543,6 +545,7 @@ python3 benchmarks/rsi_scenario_regret.py --anchor 8eb3229 --baseline 2fa6030
 python3 benchmarks/rsi_regret_dependence.py --anchor bd53c79 --baseline da75af6
 python3 benchmarks/rsi_js_timer_scope.py --anchor 2a71b89 --baseline feb2fdb
 python3 benchmarks/rsi_js_scan_anchors.py --anchor ef171da --baseline aabbfa6
+python3 benchmarks/rsi_js_file_precheck.py --anchor c89d7e2 --baseline b28a5c0
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
