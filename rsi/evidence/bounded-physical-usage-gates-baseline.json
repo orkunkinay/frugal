@@ -1,0 +1,353 @@
+{
+  "candidate_base": "5a7b2ff43b271b9ee28f77f65ed619b56cfc3538",
+  "candidate_dirty": false,
+  "elapsed_ms": 26,
+  "passed": null,
+  "protocol_anchor": "5a7b2ff43b271b9ee28f77f65ed619b56cfc3538",
+  "protocol_digest": "8775820b73f338da5ee374366349ac7f40d8c964d6964f17f9d772007412836a",
+  "rows": {
+    "bad-range": {
+      "bounds": null,
+      "digest": "a8aa0125b09f048d5526d6836d66d612c2a8d6eae0d27698d2c1c2f81d70c606",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "unknown",
+        false,
+        null
+      ]
+    },
+    "cap-exact-limit": {
+      "bounds": null,
+      "digest": "a8aa0125b09f048d5526d6836d66d612c2a8d6eae0d27698d2c1c2f81d70c606",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "unknown",
+        false,
+        null
+      ]
+    },
+    "cap-fail": {
+      "bounds": null,
+      "digest": "a8aa0125b09f048d5526d6836d66d612c2a8d6eae0d27698d2c1c2f81d70c606",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "unknown",
+        false,
+        null
+      ]
+    },
+    "cap-lower-violation": {
+      "bounds": null,
+      "digest": "a8aa0125b09f048d5526d6836d66d612c2a8d6eae0d27698d2c1c2f81d70c606",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "unknown",
+        false,
+        null
+      ]
+    },
+    "cap-pass": {
+      "bounds": null,
+      "digest": "a8aa0125b09f048d5526d6836d66d612c2a8d6eae0d27698d2c1c2f81d70c606",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "unknown",
+        false,
+        null
+      ]
+    },
+    "cap-straddle": {
+      "bounds": null,
+      "digest": "a8aa0125b09f048d5526d6836d66d612c2a8d6eae0d27698d2c1c2f81d70c606",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "unknown",
+        false,
+        null
+      ]
+    },
+    "cap-without-upper": {
+      "bounds": null,
+      "digest": "a8aa0125b09f048d5526d6836d66d612c2a8d6eae0d27698d2c1c2f81d70c606",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "unknown",
+        false,
+        null
+      ]
+    },
+    "cost": {
+      "bounds": null,
+      "digest": "57448e62d218911aff60a036733779501bfa9fff1a7929877aaab1229f240ece",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "unknown",
+        false,
+        null
+      ]
+    },
+    "default": {
+      "bounds": null,
+      "digest": "a8aa0125b09f048d5526d6836d66d612c2a8d6eae0d27698d2c1c2f81d70c606",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "unknown",
+        false,
+        null
+      ]
+    },
+    "empty-low": {
+      "bounds": null,
+      "digest": "a8aa0125b09f048d5526d6836d66d612c2a8d6eae0d27698d2c1c2f81d70c606",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "unknown",
+        false,
+        null
+      ]
+    },
+    "exact-conflict": {
+      "bounds": null,
+      "digest": "6438f1a8e52a9e0714237e9e18f6d556c5a11feaab4412d2bf7a51ad1533c0c4",
+      "error": null,
+      "exact_missing": false,
+      "unchanged": true,
+      "verdict": [
+        "pass",
+        true,
+        null
+      ]
+    },
+    "exception-covered": {
+      "bounds": null,
+      "digest": "a8aa0125b09f048d5526d6836d66d612c2a8d6eae0d27698d2c1c2f81d70c606",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "unknown",
+        false,
+        null
+      ]
+    },
+    "exception-expired": {
+      "bounds": null,
+      "digest": "a8aa0125b09f048d5526d6836d66d612c2a8d6eae0d27698d2c1c2f81d70c606",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "unknown",
+        false,
+        null
+      ]
+    },
+    "exception-straddle": {
+      "bounds": null,
+      "digest": "a8aa0125b09f048d5526d6836d66d612c2a8d6eae0d27698d2c1c2f81d70c606",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "unknown",
+        false,
+        null
+      ]
+    },
+    "invalid-option": {
+      "bounds": null,
+      "digest": "a8aa0125b09f048d5526d6836d66d612c2a8d6eae0d27698d2c1c2f81d70c606",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "unknown",
+        false,
+        null
+      ]
+    },
+    "min-fail": {
+      "bounds": null,
+      "digest": "a8aa0125b09f048d5526d6836d66d612c2a8d6eae0d27698d2c1c2f81d70c606",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "unknown",
+        false,
+        null
+      ]
+    },
+    "min-straddle": {
+      "bounds": null,
+      "digest": "a8aa0125b09f048d5526d6836d66d612c2a8d6eae0d27698d2c1c2f81d70c606",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "unknown",
+        false,
+        null
+      ]
+    },
+    "min-without-upper": {
+      "bounds": null,
+      "digest": "a8aa0125b09f048d5526d6836d66d612c2a8d6eae0d27698d2c1c2f81d70c606",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "unknown",
+        false,
+        null
+      ]
+    },
+    "missing-results": {
+      "bounds": null,
+      "digest": "dbad29a1f619bb82708027278f9b9583600b2b2da550c52570e06437e127fb64",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "unknown",
+        false,
+        null
+      ]
+    },
+    "opt-out": {
+      "bounds": null,
+      "digest": "a8aa0125b09f048d5526d6836d66d612c2a8d6eae0d27698d2c1c2f81d70c606",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "unknown",
+        false,
+        null
+      ]
+    },
+    "precision": {
+      "bounds": null,
+      "digest": "a8aa0125b09f048d5526d6836d66d612c2a8d6eae0d27698d2c1c2f81d70c606",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "unknown",
+        false,
+        null
+      ]
+    },
+    "projected": {
+      "bounds": null,
+      "digest": "65fa3be8f534354b927713325c71f1501a81634051a79bd950debc3e65115660",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "unknown",
+        false,
+        null
+      ]
+    },
+    "ratio": {
+      "bounds": null,
+      "digest": "a8aa0125b09f048d5526d6836d66d612c2a8d6eae0d27698d2c1c2f81d70c606",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "unknown",
+        false,
+        null
+      ]
+    },
+    "regression": {
+      "bounds": null,
+      "digest": "a8aa0125b09f048d5526d6836d66d612c2a8d6eae0d27698d2c1c2f81d70c606",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "unknown",
+        false,
+        null
+      ]
+    },
+    "reserve-straddle": {
+      "bounds": null,
+      "digest": "4410de2dc32912b33e82aeb98e56d823137dbfc349c97a67cf0f7289c721247a",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "unknown",
+        false,
+        null
+      ]
+    },
+    "seeded": {
+      "correct": 34,
+      "trials": 100,
+      "used": 0
+    },
+    "undeclared": {
+      "bounds": null,
+      "digest": "a8aa0125b09f048d5526d6836d66d612c2a8d6eae0d27698d2c1c2f81d70c606",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "unknown",
+        false,
+        null
+      ]
+    },
+    "unit-mismatch": {
+      "bounds": null,
+      "digest": "a8aa0125b09f048d5526d6836d66d612c2a8d6eae0d27698d2c1c2f81d70c606",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "unknown",
+        false,
+        null
+      ]
+    },
+    "verified-results": {
+      "bounds": null,
+      "digest": "6bb454d46a7447975cf15c207fa6ce0aff931dc8dbf6744f1e4dfea363cb706d",
+      "error": null,
+      "exact_missing": true,
+      "unchanged": true,
+      "verdict": [
+        "unknown",
+        false,
+        null
+      ]
+    }
+  },
+  "suite": "bounded-physical-usage-gates",
+  "version": 1
+}
