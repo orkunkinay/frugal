@@ -475,6 +475,18 @@
         "bandwidth"
       ]
     },
+    "r2-standard-storage-daily-peaks": {
+      "conditions": "Use aligned billing days and a verified Standard storage scope. Samples alone provide a conditional lower bound. Minimum Infrequent Access residence, retention requirements, object operations and invoice coverage need their own evidence.",
+      "evidence": "rsi/evidence/r2-storage-daily-peak-accounting.json",
+      "lesson": "Two one-hour storage bursts had identical byte-seconds but gave 15 and 30 GB-months under daily peaks. Under the dated R2 rates those layouts priced at $0.075 and $0.30, while time averages indicated zero. Ninety oracle cases matched.",
+      "status": "validated",
+      "tags": [
+        "storage",
+        "billing",
+        "pricing",
+        "cloudflare"
+      ]
+    },
     "refine-contested-budget-decisions": {
       "conditions": "Escalate computation only when a feasible lower result and safe upper result straddle the budget. Keep a separate cap on pair expansions and scored partial states. Correlated workload routes still require reviewed joint evidence.",
       "evidence": "rsi/evidence/decision-led-joint-credit-refinement.json",

@@ -1,0 +1,142 @@
+{
+  "baseline_commit": "5d5080d3912b2fb80b1d65b9799b084f23525721",
+  "candidate_base": "1e0ba5f8b765bd199f7b14089334dcb0873aac96",
+  "candidate_dirty": false,
+  "elapsed_ms": 18,
+  "passed": true,
+  "protocol_anchor": "c7cd86b14c0cff69e28423cb507d22499e06f027",
+  "protocol_digest": "ad12ce61e3df143e54d838bf9f2bf9487f2a28eca381cc711be8b3494875f6e7",
+  "rows": {
+    "boundary": {
+      "resident_cost": null,
+      "result": {
+        "daily": [
+          0,
+          1000000000
+        ],
+        "floor": null,
+        "peak_sum": "1000000000",
+        "price": null,
+        "seconds": 86400000000000,
+        "storage": "0.033333333333333333333333333334"
+      }
+    },
+    "burst": {
+      "resident_cost": "0",
+      "result": {
+        "daily": [
+          450000000000,
+          0,
+          0
+        ],
+        "floor": null,
+        "peak_sum": "450000000000",
+        "price": "0.075",
+        "seconds": 1620000000000000,
+        "storage": "15"
+      }
+    },
+    "duplicate": {
+      "resident_cost": null,
+      "result": {
+        "error": "storage offsets must increase within the observation window"
+      }
+    },
+    "fractional-bytes": {
+      "resident_cost": null,
+      "result": {
+        "error": "storage readings require whole bytes"
+      }
+    },
+    "infrequent": {
+      "resident_cost": null,
+      "result": {
+        "error": "storage replay supports Standard storage"
+      }
+    },
+    "missing-opening": {
+      "resident_cost": null,
+      "result": {
+        "error": "a complete storage replay requires an opening reading"
+      }
+    },
+    "outside": {
+      "resident_cost": null,
+      "result": {
+        "error": "storage offsets must increase within the observation window"
+      }
+    },
+    "sampled": {
+      "resident_cost": null,
+      "result": {
+        "daily": [
+          3000000000,
+          null,
+          6000000000
+        ],
+        "floor": "0.3",
+        "peak_sum": "9000000000",
+        "price": null,
+        "seconds": null,
+        "storage": null
+      }
+    },
+    "seeded": {
+      "cases": 90,
+      "digest": "db4be6467c60d170c211b5126dfdb0aa7089a4a29a8210e95f82a2e81f3d9685",
+      "matched": 90
+    },
+    "steady": {
+      "resident_cost": "0.06",
+      "result": {
+        "daily": [
+          14000000000,
+          14000000000,
+          14000000000
+        ],
+        "floor": null,
+        "peak_sum": "420000000000",
+        "price": "0.06",
+        "seconds": 36288000000000000,
+        "storage": "14"
+      }
+    },
+    "straddle": {
+      "resident_cost": "0",
+      "result": {
+        "daily": [
+          450000000000,
+          450000000000,
+          0
+        ],
+        "floor": null,
+        "peak_sum": "900000000000",
+        "price": "0.3",
+        "seconds": 1620000000000000,
+        "storage": "30"
+      }
+    },
+    "too-many": {
+      "resident_cost": null,
+      "result": {
+        "error": "provide 1\u201320,000 storage readings"
+      }
+    },
+    "zero": {
+      "resident_cost": null,
+      "result": {
+        "daily": [
+          0
+        ],
+        "floor": null,
+        "peak_sum": "0",
+        "price": null,
+        "seconds": 0,
+        "storage": "0"
+      }
+    }
+  },
+  "suite": "r2-storage-daily-peak-accounting",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
