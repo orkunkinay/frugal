@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "joint-increment-shared-credit": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                      "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "checked-frozen-worktrees": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "short-recording-critical-section": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "position-aware-marginal-credit-bounds": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -180,6 +182,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "joint-increment-shared-credit": ("rsi/joint-credit-protocol-v1.json",
+                                      "benchmarks/rsi_joint_marginal_credit.py"),
     "checked-frozen-worktrees": ("rsi/checked-worktree-protocol-v1.json",
                                  "benchmarks/rsi_checked_worktree.py"),
     "short-recording-critical-section": ("rsi/record-lock-duration-protocol-v1.json",
@@ -823,6 +827,17 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "joint-increment-shared-credit":
+            row, old = rows["seeded"], reference["seeded"]
+            passed = (all(reference[key]["bounds"] is None and rows[key]["actual"] == actual
+                          and rows[key]["bounds"] == bounds and all(rows[key][field] == reference[key][field]
+                                                                  for field in ("actual", "naive"))
+                          for key, (actual, bounds) in contract["expected"].items())
+                      and rows["shared"]["naive"] == [0, 0]
+                      and row["cases"] == row["exact_min"] == row["safe"] == contract["trials"]
+                      and row["oracle"] == old["oracle"]
+                      and row["naive_misses"] == old["naive_misses"] >= contract["naive_misses"]
+                      and contract["minimum_exact_upper"] <= row["exact_max"] < row["cases"])
         elif suite == "checked-frozen-worktrees":
             def checkout_scope_matches(name, old_dirty, new_dirty):
                 before, after = reference[name], rows[name]
