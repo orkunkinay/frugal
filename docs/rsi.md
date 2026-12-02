@@ -260,6 +260,8 @@ When several capacities can hold every admitted object, Frugal can reuse one rep
 
 On a sparse trace, expiring entries at their deadlines retained 40 byte-seconds versus 110 for request-triggered cleanup, with identical origin work. Sixty seeded traces matched a per-second reference, and a trillion-second gap exercised exact interval arithmetic without replaying each second. The complete local suite took 10 ms in the recorded run. These are occupancy estimates. Actual charges depend on the provider's tariff and cleanup behavior. [Residency evidence](../rsi/evidence/timed-cache-residency-accounting.json)
 
+An end-to-end comparison rejected using origin read counts alone to predict costs. Halving reads put the same trace at $3.50 with eager expiry and $5.00 with later cleanup, versus $4.00 without cache. Lookup and write charges moved the eager version to $4.50. Included storage changed the deferred version to $2.75. Ten controls matched their frozen expectations, including a mixed workload, unavailable transfer, stale rates and mismatched demand. The 2 ms local experiment used synthetic tariffs. [Cost evidence](../rsi/evidence/cache-retention-cost-inversion.json)
+
 ## Measure overlapping work and its latency cost
 
 Sharing a twelve-request burst reduced modeled origin starts from twelve to one. The disjoint trace avoided none. Sharing a slow first response saved two origin starts, but two users waited longer and the largest delay was 185 ms. The seven valid cases and 120 seeded cases matched the independent scheduler. A 20,000-request local input took 14 ms. Use this to compare only work the application has verified can share a result. [Overlap evidence](../rsi/evidence/coalescing-overlap-replay.json)
