@@ -92,6 +92,8 @@ Tasks can inherit a reference to an operation's shared allowance. Revoke that al
 
 For a cooperative async client, an operation deadline can cancel a pending SDK retry wait. Keep physical attempt accounting since cancellation can arrive after a request was sent. In the cancellation-suppression control, a custom mock transport returned from cancellation and the SDK made an additional attempt. [Operation deadline experiment](../rsi/evidence/async-model-operation-deadline.json) · [Python async timeouts](https://docs.python.org/3/library/asyncio-task.html#timeouts)
 
+The next prototype checked the current monotonic deadline before each HTTP transport reservation. It stopped the extra attempt after suppressed cancellation and respected an explicitly extended deadline. Retain accounting for requests already sent and verify every transport you use. [Transport deadline evidence](../rsi/evidence/monotonic-model-transport-deadline.json)
+
 ## Supabase dashboard egress
 
 For a static projection review, Frugal can detect empty `.select()` calls on read and common mutation chains when it can follow a direct SDK client in the same file. Module-level `const` bindings from supported named SDK imports or aliases provide the evidence. Dynamic clients, wrappers and complex syntax need separate review. Match columns to consumers and measure response bytes under the same rows and permissions. [Select API](https://supabase.com/docs/reference/javascript/select) · [Mutation response API](https://supabase.com/docs/reference/javascript/using-modifiers-select)

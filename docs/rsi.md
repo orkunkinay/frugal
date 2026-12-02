@@ -536,6 +536,8 @@ Resetting the owner's context alone let a detached child use the inherited allow
 
 A cooperative operation deadline stopped a pending SDK retry, reducing the local mock trace from two physical attempts to one. Ordinary success, manual cancellation and a fresh follow-up retained their outcomes. A custom transport that swallowed cancellation still made another attempt, even though the caller ultimately saw a timeout. Seven controls took 3.57 s. These are scheduled local boundaries, with no measurements of remote cancellation or fees. [Operation deadline evidence](../rsi/evidence/async-model-operation-deadline.json)
 
+Reading the current deadline in the request hook blocked the extra attempt after cancellation was suppressed. It also refused requests with deadlines already past before the timeout callback could run. Extending the deadline still permitted a request, and the eight unaffected controls matched. Eleven local controls took 452 ms. This covers the tested request hook and event loop. [Transport deadline evidence](../rsi/evidence/monotonic-model-transport-deadline.json)
+
 ## Move response verification before expensive work
 
 In a 30-request local HTTP replay, conditional responses reduced body transfer from 73,530 to 2,451 bytes. Rendering before checking a digest still rendered 30 times. Preparing two language digests at publication reduced that warm workload to one serving render and two publication renders. The cold workload increased from 20 total renders to 60, and the workload with a change before every request increased from 15 to 45 without reducing transfer. Seven matched controls preserved the visible content, access denial, and response variants. The local suite took 279 ms. Counts exclude HTTP headers, transport, and hosting charges. The prerecording runner avoided the standard library’s automatic zero content length on an empty 304 response. [HTTP experiment](../rsi/evidence/conditional-payload-work-transfer.json) · [Conditional GET](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.2)
@@ -806,6 +808,7 @@ python3 benchmarks/rsi_retry_outer_policy.py --anchor 6b151ec --baseline 568ca04
 python3 benchmarks/rsi_model_attempt_boundary.py --anchor 0f7e3e6 --baseline d8ddeea
 python3 benchmarks/rsi_async_attempt_scope_exit.py --anchor 4abc7f9 --baseline 53c1dbd
 python3 benchmarks/rsi_model_operation_deadline.py --anchor e7af33a --baseline 1f558b7
+python3 benchmarks/rsi_transport_deadline.py --anchor 10eccb0 --baseline 0fd7654
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
