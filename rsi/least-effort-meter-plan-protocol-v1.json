@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "suites": {
+    "least-effort-meter-measurement-plan": {
+      "scenarios": ["pair", "subtract", "equal-effort", "stable-id", "limited", "no-plan", "without-evidence",
+                    "zero-effort", "already-exact", "contradiction", "invalid-cap", "invalid-options", "not-requested", "seeded"],
+      "seeded_trials": 80,
+      "minimum_plans": 22,
+      "targets": {
+        "pair": ["2", "12", [["gap", 1], ["left", 1]]],
+        "subtract": ["2", "80", [["first", -1], ["second", -1]]],
+        "equal-effort": ["2", "0", [["target", 1]]],
+        "stable-id": ["2", "12", [["alt_gap", 1], ["left", 1]]],
+        "limited": ["9", "0", [["target", 1]]],
+        "without-evidence": ["2", "0", [["first", 1], ["last", 1]]],
+        "zero-effort": ["0", "12", [["extra_gap", 1], ["left", 1]]]
+      },
+      "errors": {"invalid-cap": "choose 1–16 additional measurement windows",
+                 "invalid-options": "measurement plan requires candidate windows"},
+      "quality": "For explicitly reviewed options, minimize additive collection effort subject to the requested count and prefer fewer requests on equal effort. Recover the target through exact observed relationships with signed terms. Unnecessary reads, conflicts and unreachable plans yield none. Verify against exhaustive option subsets and ground-truth synthetic readings. Preserve all ordinary and single-window outputs."
+    }
+  }
+}
