@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "postgres-read-only-index-benefit": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                         "benchmarks/rsi_supabase_exact_count.py", "benchmarks/rsi_supabase_default_select.py"),
     "postgres-plan-policy-proxies": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                      "benchmarks/rsi_supabase_exact_count.py", "benchmarks/rsi_supabase_default_select.py"),
     "postgres-execution-plan-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -71,6 +73,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "postgres-read-only-index-benefit": ("rsi/postgres-index-write-cost-protocol-v1.json",
+                                         "benchmarks/rsi_postgres_index_write_cost.py"),
     "postgres-plan-policy-proxies": ("rsi/postgres-plan-policy-protocol-v1.json", "benchmarks/rsi_postgres_plan_policy.py"),
     "postgres-execution-plan-evidence": ("rsi/postgres-plan-protocol-v1.json", "benchmarks/rsi_postgres_plan.py"),
     "supabase-exact-count-cost-signal": ("rsi/supabase-exact-count-protocol-v1.json",
@@ -760,6 +764,23 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                               and row["known_duration"] is True
                               and row["values"][:2] == [contract["scan_values"].get(key, "200"), "1"]))
                          for key, row in rows.items())
+        elif suite == "postgres-read-only-index-benefit":
+            passed = True
+            for key, row in rows.items():
+                prior = reference[key]
+                control, indexed = (row["samples"][side] for side in ("control", "indexed"))
+                if (row["contents_equal"] is not True or prior["contents_equal"] is not True
+                        or row["count_results"] != prior["count_results"]
+                        or row["count_results"] != [contract["expected_counts"][key]] * 2
+                        or row["inserted"] != prior["inserted"] or row["inserted"] != contract["inserted"][key]
+                        or len(control) != len(indexed) or len(control) != contract["repetitions"]):
+                    raise ValueError("index trial did not preserve the frozen workload and output")
+                passed &= number(row["index_bytes"]) <= contract["additional_index_bytes_limit"]
+                for original, trial in zip(control, indexed, strict=True):
+                    for field in ("wal_records", "wal_bytes"):
+                        passed &= number(trial[field]) <= number(original[field])
+                    if key == "selective-read":
+                        passed &= number(trial["visits"]) * contract["required_scan_reduction"] <= number(original["visits"])
         elif suite == "cache-retention-cost-inversion":
             matched = [rows[key] for key in contract["comparable_with_savings"]]
             passed = (rows == reference and all(row["correct"] is True for row in rows.values())
