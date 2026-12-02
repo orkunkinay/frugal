@@ -892,6 +892,7 @@
       "suite": "paired-sensitivity-interactions"
     },
     "partitioned-cache-scope-replay": {
+      "baseline_commit": "6ef8c73427df2cd43829a7772d0791fea464c19e",
       "estimate": {
         "confidence": ".87",
         "effort_usd": 1,
@@ -905,9 +906,13 @@
         "seconds": 28,
         "tokens": 3800
       },
+      "evidence": "rsi/evidence/partitioned-cache-scope-replay.json",
+      "evidence_sha256": "87127a805a8326800bd812f87e065568d203f36254e22da79c1bfedfdaa06bfc",
+      "experiment_elapsed_ms": "72",
       "hypothesis": "Replay independent cache scopes against the same ordered demand and compare them with one shared cache at equal total capacity. Test scope-local cleanup and invalidation, duplicate warmup and isolation from unrelated churn, and preserve deliberately unknown transfer.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "2585b128256e19459c399aa497bf5f04b591d599",
+      "status": "accepted",
+      "suite": "partitioned-cache-scope-replay"
     },
     "prompt-shortening-under-cache-threshold": {
       "baseline_commit": "edf02b636f2bb989c517ed061c4a85f37e4cffad",
@@ -1246,6 +1251,24 @@
       "protocol_anchor": "b63c597afc8319d279cac2f8187e8c90eda06d43",
       "status": "accepted",
       "suite": "traffic-mix-decomposition"
+    },
+    "transferable-cache-scope-allocation": {
+      "estimate": {
+        "confidence": ".88",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".92",
+        "impact_usd": 60,
+        "implementation_usd": 8,
+        "information_usd": 18,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 28,
+        "tokens": 3800
+      },
+      "hypothesis": "Test whether a cache capacity split optimized for a calibration window retains its savings on unseen demand and storage cost changes. Compare equal total capacity, take full system effects into account, and check an equal-split baseline and a held-out exact oracle.",
+      "status": "queued",
+      "suite": null
     },
     "transferable-coalescing-wait": {
       "baseline_commit": "809bb3899a676d336137c503bc52e72e10f95749",

@@ -234,6 +234,18 @@
         "quality"
       ]
     },
+    "independent-cache-scope-economics": {
+      "conditions": "Use actual routing to opaque cache scopes and preserve the same offered requests. Configure local invalidations when observed. Total cache capacity is capacity per scope times observed scopes. The sum of individual peaks is an upper bound on simultaneous usage. These traces model no coordination bill or production outcome.",
+      "evidence": "rsi/evidence/partitioned-cache-scope-replay.json",
+      "lesson": "At equal total cache size, two scopes doubled a warm origin read from one to two in one case and cut ten reads to six in a mixed-churn case. Request-triggered cleanup retained 60 versus 40 byte-seconds on a different scoped trace.",
+      "status": "validated",
+      "tags": [
+        "caching",
+        "storage",
+        "workload",
+        "architecture"
+      ]
+    },
     "irregular-duration-weighting": {
       "conditions": "Report uncertainty for uneven cumulative readings. A gap averages over unobserved demand, and neither weighting scheme can locate a change inside it.",
       "evidence": "rsi/evidence/irregular-forecast-duration.json",

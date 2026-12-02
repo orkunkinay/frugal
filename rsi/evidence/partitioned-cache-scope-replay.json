@@ -1,0 +1,133 @@
+{
+  "baseline_commit": "6ef8c73427df2cd43829a7772d0791fea464c19e",
+  "candidate_base": "07af954f0a5ce1b423a75485e127d6d3c90e1516",
+  "candidate_dirty": false,
+  "elapsed_ms": 72,
+  "passed": true,
+  "protocol_anchor": "2585b128256e19459c399aa497bf5f04b591d599",
+  "protocol_digest": "5ee4934c46e2a067a38135b4e679e0ab181464172408b279d1ff46972b6342b9",
+  "rows": {
+    "age": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "401200b9d89df1214409fa67c8209d12483f52aba925eede5ba9dffb3ef5ed07",
+      "target": [
+        6,
+        5
+      ]
+    },
+    "bad-id": {
+      "correct": false,
+      "error": "cache scope IDs must be opaque nonnegative 32-bit integers",
+      "fixtures": 1,
+      "raw": "1d04261f5cb28bdf0eee541b836cf6276dfd9bf16a4a236ded3f69259288448f",
+      "target": null
+    },
+    "cleanup": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "8c58d5842acb4fcc26f12a0f046b5bc1d013ed46d7c0c41ea8a49f4f681ef838",
+      "target": [
+        2,
+        2,
+        40,
+        60,
+        24,
+        24
+      ]
+    },
+    "clear": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "41bdc01dea85a3fc8681af53fbc40d99167f4a803db4a4268df747bf75be2cca",
+      "target": [
+        2,
+        3
+      ]
+    },
+    "duplicated-warmup": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "1d04261f5cb28bdf0eee541b836cf6276dfd9bf16a4a236ded3f69259288448f",
+      "target": [
+        1,
+        2
+      ]
+    },
+    "isolated-churn": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "1f7f94a511e44b4b15c76b17b3306972b1489c5773ed11be9937ac8ae08bacf3",
+      "target": [
+        10,
+        6
+      ]
+    },
+    "length": {
+      "correct": false,
+      "error": "provide one cache scope ID per request",
+      "fixtures": 1,
+      "raw": "1d04261f5cb28bdf0eee541b836cf6276dfd9bf16a4a236ded3f69259288448f",
+      "target": null
+    },
+    "scale": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "37730f3b526694cb7fc9fdb90fd35f9692318cd20a4bcbe28703ee9b0894d42b",
+      "target": null
+    },
+    "seeded": {
+      "correct": true,
+      "error": null,
+      "fixtures": 60,
+      "raw": "376ea1d872145300fa8d8c83ad30b639c79a68b7a87d314cc033676095d00245",
+      "target": null
+    },
+    "selective": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "41bdc01dea85a3fc8681af53fbc40d99167f4a803db4a4268df747bf75be2cca",
+      "target": [
+        2,
+        3
+      ]
+    },
+    "single": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "bf9a2207eefdcd2fea1d042d9878c5ae68816245295c584d90d4db5881d13043",
+      "target": null
+    },
+    "too-many": {
+      "correct": false,
+      "error": "cache replay accepts up to 64 cache scopes",
+      "fixtures": 1,
+      "raw": "37730f3b526694cb7fc9fdb90fd35f9692318cd20a4bcbe28703ee9b0894d42b",
+      "target": null
+    },
+    "unknown": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "1d04261f5cb28bdf0eee541b836cf6276dfd9bf16a4a236ded3f69259288448f",
+      "target": null
+    },
+    "untimed-objects": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "2241c1bb34edfce60541109f42e6d880ddb7aa9e4a2fa300f54b918dff2dd0d7",
+      "target": null
+    }
+  },
+  "suite": "partitioned-cache-scope-replay",
+  "version": 1
+}
