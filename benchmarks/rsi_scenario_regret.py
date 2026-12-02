@@ -60,7 +60,9 @@ def fixtures(name):
             yield document(trial, direction="min" if index % 2 else "max", max_latency=rd.randrange(2, 12))
         return
     doc = document(costs, **args)
-    if name == "legacy":
+    if name == "missing":
+        del doc["objectives"]["latency"]
+    elif name == "legacy":
         del doc["regret_metric"]
     elif name == "unknown-objective":
         doc["regret_metric"] = "unknown"
@@ -86,7 +88,8 @@ def reference(doc):
         ranking["alternatives"][key] = dict(worst=max(regrets.values()), by_scenario=regrets)
     optimum = min(row["worst"] for row in ranking["alternatives"].values())
     vectors = {key: tuple(item for case in SCENARIOS for item in (
-        Fraction(row[case]["cost"]) * (1 if direction == "min" else -1), row[case]["latency"]))
+        [Fraction(row[case]["cost"]) * (1 if direction == "min" else -1)] +
+        ([row[case]["latency"]] if "latency" in doc["objectives"] else [])))
         for key, row in feasible.items()}
     ranking["winners"] = sorted(key for key, regret in ranking["alternatives"].items() if regret["worst"] == optimum
                                 and not any(other != vectors[key] and all(
@@ -111,7 +114,8 @@ def measure(contract):
                 error, correct = str(problem), False
                 continue
             regret = actual.pop("regret", None)
-            correct &= before == actual and regret == (None if name == "legacy" else reference(doc))
+            correct &= before == actual and (regret is None if name == "legacy" else
+                                             regret is not None and regret == reference(doc))
             if regret is not None and name != "seeded":
                 winners = regret["winners"]
         rows[name] = dict(raw=raw.hexdigest(), fixtures=count, correct=correct, error=error, winners=winners)
