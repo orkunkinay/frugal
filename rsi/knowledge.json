@@ -418,6 +418,18 @@
         "policy"
       ]
     },
+    "postgres-wal-policy-checks": {
+      "conditions": "Use comparable execution captures on logged tables. Keep checkpoint behavior and workload matched, and use independent output evidence. Plan-node generation counters exclude provider charges and may omit work outside the root node.",
+      "evidence": "rsi/evidence/postgres-plan-write-evidence.json",
+      "lesson": "An existing measured check now catches rising root WAL bytes while the durable output fingerprint still matches. The local indexed write generated 13,100 bytes versus 6,700, and an unavailable counter blocked its required check.",
+      "status": "validated",
+      "tags": [
+        "database",
+        "measurement",
+        "storage",
+        "policy"
+      ]
+    },
     "priced-lagged-budget-headroom": {
       "conditions": "The modeled price applies the whole-cycle fixed fee and allowances to reported or estimated cumulative usage. It does not represent a current invoice. Budget headroom remains conditional on the supplied rate bands and complete billing scope.",
       "evidence": "rsi/evidence/priced-reporting-gap-headroom.json",

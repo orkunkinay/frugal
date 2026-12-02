@@ -1,0 +1,228 @@
+{
+  "baseline_commit": "cfd52e50fa522ba22e1c4744ce8061c4e7c3f424",
+  "candidate_base": "1334b22f2753a246d5437845dc2a11b409f86917",
+  "candidate_dirty": false,
+  "elapsed_ms": 978,
+  "passed": true,
+  "protocol_anchor": "0394e25412d6e3532d5d57e0ebc1c106f2f8776d",
+  "protocol_digest": "402e558ae878c134b2676fa53d2af448da1ca2422738bd93ea0098c0bd7fa727",
+  "rows": {
+    "absent": {
+      "error": null,
+      "export_error": null,
+      "fields": null,
+      "gate": [
+        false,
+        "unknown",
+        null
+      ],
+      "legacy": [
+        "0",
+        null
+      ],
+      "mode": "executed",
+      "private": true,
+      "unchanged": true,
+      "usage": {}
+    },
+    "fractional": {
+      "error": "plan WAL counters require nonnegative whole counts",
+      "private": true,
+      "unchanged": true
+    },
+    "local-indexed": {
+      "error": null,
+      "export_error": null,
+      "fields": {
+        "wal_bytes": "13100",
+        "wal_full_page_images": "0",
+        "wal_records": "200"
+      },
+      "gate": [
+        false,
+        "violation",
+        "matched"
+      ],
+      "legacy": [
+        "0",
+        null
+      ],
+      "mode": "executed",
+      "private": true,
+      "raw": [
+        "200",
+        "13100",
+        "0"
+      ],
+      "unchanged": true,
+      "usage": {
+        "wal_bytes": {
+          "unit": "bytes",
+          "value": "13100"
+        },
+        "wal_full_page_images": {
+          "unit": "count",
+          "value": "0"
+        },
+        "wal_records": {
+          "unit": "count",
+          "value": "200"
+        }
+      }
+    },
+    "local-unindexed": {
+      "error": null,
+      "export_error": null,
+      "fields": {
+        "wal_bytes": "6700",
+        "wal_full_page_images": "0",
+        "wal_records": "100"
+      },
+      "gate": [
+        true,
+        "pass",
+        "matched"
+      ],
+      "legacy": [
+        "0",
+        null
+      ],
+      "mode": "executed",
+      "private": true,
+      "raw": [
+        "100",
+        "6700",
+        "0"
+      ],
+      "unchanged": true,
+      "usage": {
+        "wal_bytes": {
+          "unit": "bytes",
+          "value": "6700"
+        },
+        "wal_full_page_images": {
+          "unit": "count",
+          "value": "0"
+        },
+        "wal_records": {
+          "unit": "count",
+          "value": "100"
+        }
+      }
+    },
+    "negative": {
+      "error": "invalid plan counter",
+      "private": true,
+      "unchanged": true
+    },
+    "partial": {
+      "error": null,
+      "export_error": null,
+      "fields": {
+        "wal_bytes": "42",
+        "wal_full_page_images": null,
+        "wal_records": null
+      },
+      "gate": null,
+      "legacy": [
+        "0",
+        null
+      ],
+      "mode": "executed",
+      "private": true,
+      "unchanged": true,
+      "usage": {
+        "wal_bytes": {
+          "unit": "bytes",
+          "value": "42"
+        },
+        "wal_full_page_images": {
+          "unit": "count",
+          "value": null
+        },
+        "wal_records": {
+          "unit": "count",
+          "value": null
+        }
+      }
+    },
+    "planned": {
+      "error": null,
+      "export_error": "plan measurements require observed execution",
+      "fields": null,
+      "gate": null,
+      "legacy": [
+        null,
+        null
+      ],
+      "mode": "planned",
+      "private": true,
+      "unchanged": true,
+      "usage": null
+    },
+    "root": {
+      "error": null,
+      "export_error": null,
+      "fields": {
+        "wal_bytes": "1024",
+        "wal_full_page_images": "2",
+        "wal_records": "8"
+      },
+      "gate": null,
+      "legacy": [
+        "0",
+        null
+      ],
+      "mode": "executed",
+      "private": true,
+      "unchanged": true,
+      "usage": {
+        "wal_bytes": {
+          "unit": "bytes",
+          "value": "1024"
+        },
+        "wal_full_page_images": {
+          "unit": "count",
+          "value": "2"
+        },
+        "wal_records": {
+          "unit": "count",
+          "value": "8"
+        }
+      }
+    },
+    "zero": {
+      "error": null,
+      "export_error": null,
+      "fields": {
+        "wal_bytes": "0",
+        "wal_full_page_images": "0",
+        "wal_records": "0"
+      },
+      "gate": null,
+      "legacy": [
+        "0",
+        null
+      ],
+      "mode": "executed",
+      "private": true,
+      "unchanged": true,
+      "usage": {
+        "wal_bytes": {
+          "unit": "bytes",
+          "value": "0"
+        },
+        "wal_full_page_images": {
+          "unit": "count",
+          "value": "0"
+        },
+        "wal_records": {
+          "unit": "count",
+          "value": "0"
+        }
+      }
+    }
+  },
+  "suite": "postgres-plan-write-evidence",
+  "version": 1
+}
