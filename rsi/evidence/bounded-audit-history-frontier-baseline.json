@@ -1,0 +1,196 @@
+{
+  "candidate_base": "0f039c84132eb852e6c973775a47ee0666d7153d",
+  "candidate_dirty": false,
+  "elapsed_ms": 3079,
+  "passed": null,
+  "protocol_anchor": "0f039c84132eb852e6c973775a47ee0666d7153d",
+  "protocol_digest": "b3da28c5cfd44d92ca5cbc2f025e88ba4e3421a83e5c77d2f5180628eedc4cdd",
+  "rows": {
+    "full": {
+      "calls": {
+        "blobs": 2,
+        "extension_rows": 0,
+        "extensions": 0,
+        "frontier_tips": 0,
+        "initial": 1,
+        "initial_rows": 512,
+        "native": 21
+      },
+      "elapsed_us": 360878,
+      "result": {
+        "checked": 61,
+        "issues": {},
+        "pass_": true,
+        "version": 1
+      }
+    },
+    "malformed-extension": {
+      "calls": {
+        "blobs": 2,
+        "extension_rows": 0,
+        "extensions": 0,
+        "frontier_tips": 0,
+        "initial": 1,
+        "initial_rows": 512,
+        "native": 21
+      },
+      "elapsed_us": 177791,
+      "result": {
+        "checked": 61,
+        "issues": {},
+        "pass_": true,
+        "version": 1
+      }
+    },
+    "one-old": {
+      "calls": {
+        "blobs": 2,
+        "extension_rows": 0,
+        "extensions": 0,
+        "frontier_tips": 0,
+        "initial": 1,
+        "initial_rows": 512,
+        "native": 3
+      },
+      "elapsed_us": 50317,
+      "result": {
+        "checked": 9,
+        "issues": {},
+        "pass_": true,
+        "version": 1
+      }
+    },
+    "quick": {
+      "calls": {
+        "blobs": 0,
+        "extension_rows": 0,
+        "extensions": 0,
+        "frontier_tips": 0,
+        "initial": 0,
+        "initial_rows": 0,
+        "native": 0
+      },
+      "elapsed_us": 4697,
+      "result": {
+        "checked": 61,
+        "issues": {},
+        "pass_": true,
+        "version": 1
+      }
+    },
+    "recent": {
+      "calls": {
+        "blobs": 2,
+        "extension_rows": 0,
+        "extensions": 0,
+        "frontier_tips": 0,
+        "initial": 1,
+        "initial_rows": 512,
+        "native": 0
+      },
+      "elapsed_us": 34828,
+      "result": {
+        "checked": 8,
+        "issues": {},
+        "pass_": true,
+        "version": 1
+      }
+    },
+    "reversed-candidate": {
+      "calls": {
+        "blobs": 2,
+        "extension_rows": 0,
+        "extensions": 0,
+        "frontier_tips": 0,
+        "initial": 1,
+        "initial_rows": 512,
+        "native": 22
+      },
+      "elapsed_us": 189459,
+      "result": {
+        "checked": 61,
+        "issues": {
+          "offline-discovery-git-diff": "frozen-check-failed"
+        },
+        "pass_": false,
+        "version": 1
+      }
+    },
+    "short-graph": {
+      "calls": {
+        "blobs": 2,
+        "extension_rows": 0,
+        "extensions": 0,
+        "frontier_tips": 0,
+        "initial": 1,
+        "initial_rows": 1,
+        "native": 342
+      },
+      "elapsed_us": 1846163,
+      "result": {
+        "checked": 61,
+        "issues": {},
+        "pass_": true,
+        "version": 1
+      }
+    },
+    "small": {
+      "calls": {
+        "blobs": 1,
+        "extension_rows": 0,
+        "extensions": 0,
+        "frontier_tips": 0,
+        "initial": 0,
+        "initial_rows": 0,
+        "native": 6
+      },
+      "elapsed_us": 33277,
+      "result": {
+        "checked": 1,
+        "issues": {},
+        "pass_": true,
+        "version": 1
+      }
+    },
+    "tree-candidate": {
+      "calls": {
+        "blobs": 2,
+        "extension_rows": 0,
+        "extensions": 0,
+        "frontier_tips": 0,
+        "initial": 1,
+        "initial_rows": 512,
+        "native": 22
+      },
+      "elapsed_us": 200343,
+      "result": {
+        "checked": 61,
+        "issues": {
+          "offline-discovery-git-diff": "frozen-check-failed"
+        },
+        "pass_": false,
+        "version": 1
+      }
+    },
+    "unavailable-extension": {
+      "calls": {
+        "blobs": 2,
+        "extension_rows": 0,
+        "extensions": 0,
+        "frontier_tips": 0,
+        "initial": 1,
+        "initial_rows": 512,
+        "native": 21
+      },
+      "elapsed_us": 165864,
+      "result": {
+        "checked": 61,
+        "issues": {},
+        "pass_": true,
+        "version": 1
+      }
+    }
+  },
+  "suite": "bounded-audit-history-frontier",
+  "version": 1
+}
