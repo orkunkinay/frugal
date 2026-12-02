@@ -1,0 +1,63 @@
+{
+  "candidate_base": "21793504825d8632be20f3b1fb514588ed2e41aa",
+  "candidate_dirty": false,
+  "elapsed_ms": 162,
+  "passed": null,
+  "protocol_anchor": "21793504825d8632be20f3b1fb514588ed2e41aa",
+  "protocol_digest": "22f27ea602b7020cb9fd1f0e91258d471044c7a0a4a769503c39dbb04c1c62fc",
+  "rows": {
+    "changed-demand": {
+      "combined": null,
+      "storage_only": "-5"
+    },
+    "fresh": {
+      "combined": null,
+      "storage_only": "-5"
+    },
+    "full-a-block": {
+      "combined": null,
+      "storage_only": "-5"
+    },
+    "full-standard-block": {
+      "combined": null,
+      "storage_only": "-5"
+    },
+    "more-standard-storage": {
+      "combined": null,
+      "storage_only": "-5"
+    },
+    "paid-a": {
+      "combined": null,
+      "storage_only": "-5"
+    },
+    "read-block": {
+      "combined": null,
+      "storage_only": "-5"
+    },
+    "retrieval-edge": {
+      "combined": null,
+      "storage_only": "-5"
+    },
+    "retrieval-tie": {
+      "combined": null,
+      "storage_only": "-5"
+    },
+    "seeded": {
+      "cases": 90,
+      "exact": 0,
+      "naive_misses": 67,
+      "targets": "e5da102f9d7a2a89fbae68d2d3307650e6fe5806559fa58be087b1ff9d61b7b6"
+    },
+    "stale": {
+      "combined": null,
+      "storage_only": "-5"
+    },
+    "unknown": {
+      "combined": null,
+      "storage_only": "-5"
+    }
+  },
+  "suite": "r2-class-switch-shared-usage",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
