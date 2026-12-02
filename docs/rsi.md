@@ -564,6 +564,8 @@ Quoting two $8 changes separately reused the same $10 credit and predicted zero 
 
 A bounded search tightened the $10 conservative upper bound to an attainable $3 in a finite independent case. Across 120 generated cases it matched enumeration and processed 42 frontier pairs, compared with 3,016 possible complete combinations. It needed no pair search in 111 cases where a feasible choice reached the upper bound already. A deliberately large frontier hit the work cutoff and retained an upper bound of 3,190 against the enumerated maximum of 1,595. Eleven controls took 31 ms. This is a local prototype for finite independent usage states. [Bounded frontier evidence](../rsi/evidence/bounded-joint-credit-frontier.json)
 
+Refinement ran only when the first bounds straddled a budget limit. It resolved 20 of 24 open decisions and left four unknown. It used zero extra search in the other 56 cases. Under the same large fixture, an extra budget of 512 pair expansions and score evaluations narrowed the possible maximum from 0–3,190 to 1,591–1,599 in 510 counted operations. The decision stayed unknown at a limit of 1,595. Eight controls took 160 ms, including exhaustive reference calculations. [Conditional refinement evidence](../rsi/evidence/decision-led-joint-credit-refinement.json)
+
 The dated R2 profile reproduced Cloudflare's $14.85 Standard, $29.90 Infrequent Access, and $104.40 asset-hosting estimates using the usage quantities in its tables. At the same operation count, a counterfactual using one million retrieved GB instead of the table's 1,000 GB came to $10,019.90. Twelve controls covered free allowances, shared buckets, rounding, missing quantities, stale prices, and the unchanged Workers quote. These are modeled examples, with the Infrequent Access minimum supplied as a reviewed storage quantity. [R2 profile evidence](../rsi/evidence/cloudflare-r2-rounded-catalog.json) · [Provider examples](https://developers.cloudflare.com/r2/pricing/#r2-billing-examples)
 
 Structured Wrangler declarations identified all seven R2 examples and excluded ten unsupported or irrelevant cases. JSON, JSONC, TOML, named environments and separate workspace projects preserved ordinary Workers discovery and source read counts. The local suite took 11 ms. Config discoveries establish possible resources, with the deployed environment and actual usage requiring separate evidence. [Binding evidence](../rsi/evidence/wrangler-r2-declaration-discovery.json)
@@ -780,6 +782,7 @@ python3 benchmarks/rsi_record_lock_duration.py --anchor 00e33d1 --baseline 932a4
 python3 benchmarks/rsi_checked_worktree.py --anchor 8a51f88 --baseline 227f9e7
 python3 benchmarks/rsi_joint_marginal_credit.py --anchor 04fa211 --baseline c5b0413
 python3 benchmarks/rsi_joint_credit_frontier.py --anchor 629f6d3 --baseline d7b8d9a
+python3 benchmarks/rsi_contested_credit_decision.py --anchor 31d8f79 --baseline 0870c19
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
