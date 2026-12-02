@@ -132,6 +132,18 @@
         "architecture"
       ]
     },
+    "calibrated-cache-capacity-transfer": {
+      "conditions": "Use disjoint holdouts with explicit routing and storage prices. The synthetic tariff covers modeled origin and storage only. No allocation was deployed. Compare candidate splits at equal configured capacity and leave economics unknown when relevant prices are missing.",
+      "evidence": "rsi/evidence/transferable-cache-scope-allocation.json",
+      "lesson": "The calibrated 4-to-2 split cut a matched stable synthetic workload from $13 to $3. Reuse moving between scopes reversed the result and higher storage pricing raised the split to $56.50 versus $49 when evenly allocated.",
+      "status": "rejected",
+      "tags": [
+        "caching",
+        "storage",
+        "architecture",
+        "workload"
+      ]
+    },
     "calibrated-coalescing-transfer": {
       "conditions": "Treat a selected wait as trace-specific. Replay unseen workloads and worker placement. A fixed wait at the allowance caps added delay only in the fixed-duration model.",
       "evidence": "rsi/evidence/transferable-coalescing-wait.json",

@@ -1,0 +1,112 @@
+{
+  "baseline_commit": "fe703fe4848633c2498bb414416dc4c7d58f8b80",
+  "candidate_base": "46ebb9ed5ce7e75a814273e03478316343440b9d",
+  "candidate_dirty": false,
+  "elapsed_ms": 1,
+  "passed": false,
+  "protocol_anchor": "3826886f89a17a3b32d14f47468d4a9862a6ca66",
+  "protocol_digest": "096e8febdf5b4f0f7153e72c217ac1236027f41ec5766c08b93bb8455193a8c3",
+  "rows": {
+    "invalidation": {
+      "correct": true,
+      "direction": "lower",
+      "observed": [
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        "13",
+        "4",
+        "4"
+      ]
+    },
+    "new-keys": {
+      "correct": true,
+      "direction": "same",
+      "observed": [
+        [
+          4,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        "13",
+        "13",
+        "13"
+      ]
+    },
+    "scope-shift": {
+      "correct": true,
+      "direction": "higher",
+      "observed": [
+        [
+          4,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        "3",
+        "13",
+        "3"
+      ]
+    },
+    "stable": {
+      "correct": true,
+      "direction": "lower",
+      "observed": [
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        "13",
+        "3",
+        "3"
+      ]
+    },
+    "storage-repriced": {
+      "correct": true,
+      "direction": "higher",
+      "observed": [
+        [
+          4,
+          2
+        ],
+        [
+          1,
+          5
+        ],
+        "49",
+        "113/2",
+        "31"
+      ]
+    },
+    "unpriced-storage": {
+      "correct": true,
+      "direction": "unknown",
+      "observed": [
+        [
+          4,
+          2
+        ],
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  },
+  "suite": "transferable-cache-scope-allocation",
+  "version": 1
+}

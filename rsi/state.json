@@ -1096,6 +1096,24 @@
       "status": "accepted",
       "suite": "guided-memory"
     },
+    "scenario-regret-frontier": {
+      "estimate": {
+        "confidence": ".89",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".94",
+        "impact_usd": 72,
+        "implementation_usd": 10,
+        "information_usd": 18,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 28,
+        "tokens": 3900
+      },
+      "hypothesis": "Annotate the paired frontier with worst-case opportunity loss on a declared objective across matched scenarios. Enforce quality constraints first, preserve Pareto evidence and verify exact comparisons under missing values, ties and rare costly regimes.",
+      "status": "queued",
+      "suite": null
+    },
     "shared-frozen-benchmark-runner": {
       "baseline_commit": "112bf7b00b4549fb4924928db5aa89c48fa9cd8d",
       "estimate": {
@@ -1253,6 +1271,7 @@
       "suite": "traffic-mix-decomposition"
     },
     "transferable-cache-scope-allocation": {
+      "baseline_commit": "fe703fe4848633c2498bb414416dc4c7d58f8b80",
       "estimate": {
         "confidence": ".88",
         "effort_usd": 1,
@@ -1266,9 +1285,13 @@
         "seconds": 28,
         "tokens": 3800
       },
+      "evidence": "rsi/evidence/transferable-cache-scope-allocation.json",
+      "evidence_sha256": "99cf3e9476fbd922c03047872b41df8e560930b5de3eab98ea3d4f3fb55e926a",
+      "experiment_elapsed_ms": "1",
       "hypothesis": "Test whether a cache capacity split optimized for a calibration window retains its savings on unseen demand and storage cost changes. Compare equal total capacity, take full system effects into account, and check an equal-split baseline and a held-out exact oracle.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "3826886f89a17a3b32d14f47468d4a9862a6ca66",
+      "status": "rejected",
+      "suite": "transferable-cache-scope-allocation"
     },
     "transferable-coalescing-wait": {
       "baseline_commit": "809bb3899a676d336137c503bc52e72e10f95749",
