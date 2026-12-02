@@ -1051,6 +1051,7 @@
       "suite": "guided-memory"
     },
     "shared-frozen-benchmark-runner": {
+      "baseline_commit": "112bf7b00b4549fb4924928db5aa89c48fa9cd8d",
       "estimate": {
         "confidence": ".92",
         "effort_usd": 1,
@@ -1064,9 +1065,13 @@
         "seconds": 28,
         "tokens": 3650
       },
+      "evidence": "rsi/evidence/shared-frozen-benchmark-runner.json",
+      "evidence_sha256": "e011059d06dab98a7487ce1866051ac0f09018650e1d4820f4285c2d6fd59dd2",
+      "experiment_elapsed_ms": "955",
       "hypothesis": "Share the fixed protocol runner used by new local experiments. Reduce copied scaffolding and Git processes while checking that the candidate revision and tracked state stay stable across evaluation.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "2757ba3b5c342335cdc88ea972c45827f13c7725",
+      "status": "accepted",
+      "suite": "shared-frozen-benchmark-runner"
     },
     "single-date-projected-gate": {
       "baseline_commit": "a0cf7fd4d14b6cf19f26d65cac93795319432c42",

@@ -1,0 +1,103 @@
+{
+  "candidate_base": "ff024ea5cf33f4910ae5407379235ffe67f354b9",
+  "candidate_dirty": false,
+  "elapsed_ms": 955,
+  "passed": true,
+  "protocol_anchor": "2757ba3b5c342335cdc88ea972c45827f13c7725",
+  "protocol_digest": "5895cc743200b46050025141dec748088c3ff43cacc796bbfc93d8a9f5161452",
+  "rows": {
+    "advanced": {
+      "body": "cad3d8984531cd6deedb1a8f975d6c361da12867adb1021fba032ee4e14df16b",
+      "git_calls": 4,
+      "observed": {
+        "dirty": true,
+        "executed": true,
+        "original_revision": true,
+        "passed": true
+      }
+    },
+    "baseline": {
+      "body": "f3539a111ecc2cfce8c25062146dc2b4b4c44f7810cf50f1b0bc01953378b799",
+      "git_calls": 4,
+      "observed": {
+        "dirty": false,
+        "executed": true,
+        "original_revision": true,
+        "passed": null
+      }
+    },
+    "baseline-edited": {
+      "body": "cad3d8984531cd6deedb1a8f975d6c361da12867adb1021fba032ee4e14df16b",
+      "git_calls": 4,
+      "observed": {
+        "dirty": true,
+        "executed": true,
+        "original_revision": true,
+        "passed": true
+      }
+    },
+    "baseline-missing": {
+      "git_calls": 3,
+      "observed": {
+        "error": "missing frozen input",
+        "executed": false
+      }
+    },
+    "clean": {
+      "body": "cad3d8984531cd6deedb1a8f975d6c361da12867adb1021fba032ee4e14df16b",
+      "git_calls": 4,
+      "observed": {
+        "dirty": false,
+        "executed": true,
+        "original_revision": true,
+        "passed": true
+      }
+    },
+    "input-changed": {
+      "git_calls": 3,
+      "observed": {
+        "error": "different frozen input",
+        "executed": false
+      }
+    },
+    "protocol-changed": {
+      "git_calls": 3,
+      "observed": {
+        "error": "different frozen input",
+        "executed": false
+      }
+    },
+    "rejected": {
+      "body": "57a860e4da4ef20dc8250439102406d39fe6a45bca8eb668477c898ed8cb8afb",
+      "git_calls": 4,
+      "observed": {
+        "dirty": false,
+        "executed": true,
+        "original_revision": true,
+        "passed": false
+      }
+    },
+    "restored": {
+      "body": "cad3d8984531cd6deedb1a8f975d6c361da12867adb1021fba032ee4e14df16b",
+      "git_calls": 4,
+      "observed": {
+        "dirty": true,
+        "executed": true,
+        "original_revision": true,
+        "passed": true
+      }
+    },
+    "untracked": {
+      "body": "cad3d8984531cd6deedb1a8f975d6c361da12867adb1021fba032ee4e14df16b",
+      "git_calls": 4,
+      "observed": {
+        "dirty": false,
+        "executed": true,
+        "original_revision": true,
+        "passed": true
+      }
+    }
+  },
+  "suite": "shared-frozen-benchmark-runner",
+  "version": 1
+}

@@ -585,6 +585,17 @@
         "architecture"
       ]
     },
+    "shared-frozen-benchmark-setup": {
+      "conditions": "Use an explicit baseline revision for new paired suites and pin the common runner and fixture dependencies. Preserve the original runner for archived evidence.",
+      "evidence": "rsi/evidence/shared-frozen-benchmark-runner.json",
+      "lesson": "A paired setup with a supplemental fixture went from six Git subprocesses to four. Start and end checks caught restored tracked edits and a changed HEAD. An edited checkout baseline never supplied the comparison.",
+      "status": "validated",
+      "tags": [
+        "overhead",
+        "git",
+        "benchmark"
+      ]
+    },
     "short-forecast-window": {
       "conditions": "Before adopting a faster estimator, test continued shifts, transient activity, and periodic recovery independently.",
       "evidence": "rsi/evidence/forecast-short-window.json",
