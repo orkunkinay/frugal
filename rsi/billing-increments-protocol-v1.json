@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "suites": {
+    "rounded-monthly-billable-quantities": {
+      "scenarios": ["legacy", "unused", "exact-allowance", "fraction-over", "whole-block", "operations", "marginal",
+                    "rounded-beyond-cap", "unavailable", "precise-excess", "precise-increment", "precise-exact",
+                    "credit", "zero-increment", "capped-free-only", "seeded"],
+      "trials": 120,
+      "targets": {
+        "legacy": ["4.2", "0", "2.1", "absent", "4.2", "0"],
+        "unused": ["0", "0.001", "0", "0", "0", "0"],
+        "exact-allowance": ["0", "0", "0", "0", "0", "0"],
+        "fraction-over": ["2", "0", "0.1", "1", "2", "0"],
+        "whole-block": ["2", "0", "1", "1", "2", "0"],
+        "operations": ["4.5", "0", "1", "1000000", "4.5", "0"],
+        "marginal": ["7", "0", "4.1", "6", "7", "0"],
+        "rounded-beyond-cap": [null, "0", "4.1", "6", null, "0"],
+        "unavailable": [null, null, null, null, null, "0"],
+        "precise-excess": ["2", "0", "0.000000000000000000000000000001", "1", "2", "0"],
+        "precise-increment": ["0.056", "0", "0.021000000000000000000000000001", "0.028", "0.056", "0"],
+        "precise-exact": ["0.042", "0", "0.021", "0.021", "0.042", "0"],
+        "credit": ["2", "0", "0.001", "1", "1", "1"]
+      },
+      "errors": {"zero-increment": "billing increment must be positive",
+                 "capped-free-only": "billing increment requires explicit price tiers"},
+      "quality": "Round the positive post-allowance quantity once before pricing. Preserve raw usage, remaining allowances, unrounded excess, marginal boundaries and credits. Distinguish unavailable observations and unsupported caps, verify exact decimal boundaries through 30 places, and retain serialized quotes for legacy prices."
+    }
+  }
+}
