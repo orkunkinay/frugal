@@ -50,6 +50,8 @@ Across sixty withheld synthetic windows, there were 27 budget crossings. Reporte
 
 A planned event can now be evaluated separately inside the reporting gap. In the synthetic promotion case one overlapping day changed the estimate from 600 to 750 units and from $7 to $19. Only a distinct billable usage required an additional quote. All eleven controls preserved the ordinary and full-cycle outputs, including overlapping-window rejection. The recorded suite took 10 ms. [Conditional evidence](../rsi/evidence/conditional-reporting-gap-headroom.json)
 
+Forecasts with equal priced quantities now reuse one quote across three ordinary bands. An unchanged event used one quote instead of four. All eleven serialized reports matched, and nested meter and diagnostics edits stayed local to each case. The recorded 80-meter steady forecast went from 3.16 to 1.89 ms. The previous budget-crossing and headroom experiments fix their earlier absolute quote counts. Use their original candidate revisions to reproduce those counts. [Quote reuse evidence](../rsi/evidence/reuse-identical-forecast-quotes.json)
+
 ## Archived billing coverage
 
 The reconciliation pass retained the archived **586,959 observed invocations** and left billed origin transfer and database egress unknown for that exact window. The other four cases used synthetic controls for compatible bills, a different window, duplicate reports and incompatible units. The result clarifies available evidence and cannot establish production savings. [Evidence](../rsi/evidence/usage-coverage.json)
@@ -564,6 +566,7 @@ python3 benchmarks/rsi_unreported_headroom.py --anchor 1868ec4 --baseline e94d7b
 python3 benchmarks/rsi_priced_headroom.py --anchor bf891f2 --baseline 6dfc50c
 python3 benchmarks/rsi_reporting_gap_transfer.py --anchor 8c35f3b --baseline 58cca44
 python3 benchmarks/rsi_conditional_headroom.py --anchor d2bd259 --baseline 23eb001
+python3 benchmarks/rsi_reuse_forecast_quotes.py --anchor 8830a04 --baseline e348d99
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
