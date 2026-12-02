@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "suites": {
+    "bounded-multi-order-scheduling": {
+      "scenarios": ["small", "single-choice", "context-pressure", "zero-token", "full-queue", "ordinary", "holdout"],
+      "expected": {"single-choice": 60, "context-pressure": 40, "zero-token": 60},
+      "gain_cases": 8,
+      "quality": "Never replace a larger feasible queue's current plan with a lower estimated value. Preserve existing short-queue output. Compare exact optimum on integer time, context and choice bounds using an independent dynamic program. Vary budget pressure and available trial count, gain on both named limiting cases and at least eight of forty holdout fixtures, and use no combination search on feasible large queues. Record median planning effort separately."
+    }
+  }
+}
