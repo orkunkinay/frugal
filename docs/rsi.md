@@ -456,6 +456,8 @@ The case study now describes equal request counts and complete response accounti
 
 An opt-in workload fingerprint checks whether the supplied replay inputs agree before comparing measured growth. Equal request and category counts previously let both a reordered stream and a changed filter pass. The fingerprint blocks these cases and a numeric exception for mismatched inputs. Absolute limits still evaluate and the old policy output remains unchanged when the gate is disabled. All 20 synthetic controls took 1 ms. The archived Ambleout replays lack input fingerprints. [Evidence](../rsi/evidence/measured-workload-fingerprint-gate.json) · [Policy](../references/policy.md)
 
+The offline reconciliation and PostgreSQL evidence commands now carry a reviewed input digest into measuring mode. Both commands previously dropped the field. All 12 CLI controls passed in 1.45 s on the local machine. Plain summaries and older snapshots were unchanged, and private source fields stayed out of exports. [CLI evidence](../rsi/evidence/replay-fingerprint-export-continuity.json)
+
 ## Enforce exact policy boundaries
 
 Six synthetic per-operation, growth, reserve or exception decisions previously rounded past an exact boundary. The gate now rejects them while preserving display values. Ordinary limits, missing evidence, zero inputs and valid exceptions matched the earlier outputs. [Evidence](../rsi/evidence/exact-policy-boundary.json)
@@ -747,6 +749,8 @@ python3 benchmarks/rsi_r2_listing_economics.py --anchor 9e0d0b3 --baseline 548a5
 python3 benchmarks/rsi_r2_index_warmup.py --anchor e5cc3e0 --baseline 023f82c
 python3 benchmarks/rsi_r2_publish_contention.py --anchor 8334dc1 --baseline 403d1c6
 python3 benchmarks/rsi_ambleout_response_coverage.py --anchor 34acf5b --baseline 354e003
+python3 benchmarks/rsi_workload_digest.py --anchor bc20a0a --baseline 078454c
+python3 benchmarks/rsi_workload_digest_exports.py --anchor d198f56 --baseline 63da7e8
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
