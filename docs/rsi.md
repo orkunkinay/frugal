@@ -44,6 +44,8 @@ Frugal now ignores snapshots marked provisional. In the delayed-feed fixture, fo
 
 After a two-day reporting gap, the allowance fixture went from 350 units confirmed remaining to 50 estimated remaining at the expected rate. The high scenario exceeded the allowance by 50 units. Thirteen local controls verified provisional and missing data, a real zero, calendar limits, precision and unchanged quote counts. The recorded suite took 4 ms. [Headroom evidence](../rsi/evidence/unreported-allowance-headroom.json)
 
+The same timeline can now be priced. In the synthetic tariff, reported usage priced at $5, expected current usage at $7, and the high case at $15 against a $10 budget. Fifteen controls verified tiers, credits, stale or missing prices, and exact reuse for equal usage. The new output needed zero extra quotes when all bands matched an existing quote and four when every new usage scenario differed. The recorded local suite took 7 ms. [Priced headroom evidence](../rsi/evidence/priced-reporting-gap-headroom.json)
+
 ## Archived billing coverage
 
 The reconciliation pass retained the archived **586,959 observed invocations** and left billed origin transfer and database egress unknown for that exact window. The other four cases used synthetic controls for compatible bills, a different window, duplicate reports and incompatible units. The result clarifies available evidence and cannot establish production savings. [Evidence](../rsi/evidence/usage-coverage.json)
@@ -555,6 +557,7 @@ python3 benchmarks/rsi_js_file_precheck.py --anchor c89d7e2 --baseline b28a5c0
 python3 benchmarks/rsi_external_checkpoint.py --anchor ba32f17 --baseline e4bcc1f
 python3 benchmarks/rsi_external_read_hint.py --anchor 6bf1f88 --baseline 3fcea87
 python3 benchmarks/rsi_unreported_headroom.py --anchor 1868ec4 --baseline e94d7bf
+python3 benchmarks/rsi_priced_headroom.py --anchor bf891f2 --baseline 6dfc50c
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
