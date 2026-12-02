@@ -12,7 +12,7 @@
       "targets": {
         "actual-legacy": ["legacy-trigger"], "actual-beta": ["beta-trigger"], "actual-plain": ["database-scan"],
         "actual-batch": ["beta-trigger", "database-scan", "legacy-trigger"],
-        "explicit-provider": ["legacy-trigger", "host-configuration"], "explicit-exact": ["beta-trigger"],
+        "explicit-provider": ["legacy-trigger", "host-configuration"], "explicit-exact": ["beta-rejected"],
         "malformed-signal": ["host-configuration"], "reject-beta": ["beta-rejected"], "reject-plain": [],
         "confirmed-supabase": ["database-projection"], "ordinary-postgres": ["database-scan"],
         "any-prerequisite": ["stale-cache"], "unknown": [],

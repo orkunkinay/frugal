@@ -54,7 +54,7 @@ def measure(contract):
         "reject-plain": (plain, [], ("rejected",), False, 1),
         "confirmed-supabase": (supabase, [], (), False, 1),
         "ordinary-postgres": (postgres, [], (), False, 2),
-        "any-prerequisite": (dict(cache, findings=[{"rule": "cache-bypass"}]), [], ("rejected",), False, 1),
+        "any-prerequisite": (dict(cache, findings=[{"rule": "dynamic-page"}]), [], ("rejected",), False, 1),
         "unknown": (unknown, [], (), False, 1),
         "broad": (reported, [], (), False, 3),
         "broad-batch": (actual, [], (), False, 3),
