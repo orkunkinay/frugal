@@ -1,0 +1,82 @@
+{
+  "candidate_base": "3872b7b7e9e5a582352a6f183d879dcb68a8ec02",
+  "candidate_dirty": false,
+  "elapsed_ms": 2,
+  "passed": null,
+  "protocol_anchor": "3872b7b7e9e5a582352a6f183d879dcb68a8ec02",
+  "protocol_digest": "a8ec0fb688eb36bf5c8f93aba0c546e26f8f4fb30e5d8c18ea45dfb5212aa4d3",
+  "rows": {
+    "above-edge": {
+      "aggregate_average": 3,
+      "operations": null
+    },
+    "average-of-distribution": {
+      "aggregate_average": 6,
+      "operations": null
+    },
+    "batch-retry-and-poll": {
+      "aggregate_average": 83,
+      "operations": null
+    },
+    "clipped-to-limit": {
+      "aggregate_average": 6,
+      "operations": null
+    },
+    "covered-edge": {
+      "aggregate_average": 3,
+      "operations": null
+    },
+    "expired-unread": {
+      "aggregate_average": 40,
+      "operations": null
+    },
+    "fractional": {
+      "aggregate_average": null,
+      "operations": null
+    },
+    "missing-empty": {
+      "aggregate_average": 3,
+      "operations": null
+    },
+    "partial": {
+      "aggregate_average": 3,
+      "operations": null
+    },
+    "reversed": {
+      "aggregate_average": 30,
+      "operations": null
+    },
+    "seeded": {
+      "cases": 100,
+      "matched": 0,
+      "targets": "c15147ac5e97b689e2b4850d0beeb990788a34b6a310362c114eae4f8f428373"
+    },
+    "strict-distribution": {
+      "aggregate_average": 6,
+      "operations": null
+    },
+    "too-large": {
+      "aggregate_average": 6,
+      "operations": null
+    },
+    "uncertain-edge": {
+      "aggregate_average": 3,
+      "operations": null
+    },
+    "unknown-metadata": {
+      "aggregate_average": 3,
+      "operations": null
+    },
+    "unknown-zero-actions": {
+      "aggregate_average": 0,
+      "operations": null
+    },
+    "zero-size": {
+      "aggregate_average": 3,
+      "operations": null
+    }
+  },
+  "suite": "queue-per-message-chunk-accounting",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
