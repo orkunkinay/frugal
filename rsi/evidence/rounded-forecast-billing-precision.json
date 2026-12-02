@@ -1,0 +1,127 @@
+{
+  "baseline_commit": "b9e886b9dda869449eb1d8850f314d1fa4b5b71e",
+  "candidate_base": "a2b570e05a83bffead53ab700f87653edc751ad1",
+  "candidate_dirty": false,
+  "elapsed_ms": 37,
+  "passed": true,
+  "protocol_anchor": "02db5e6e79e71fbf9678b13c561cdba886be2560",
+  "protocol_digest": "a483be8d75b8e45c38d8df7b0fa7b66c352b6f35257499718358dc97877f8405",
+  "rows": {
+    "below-boundary": {
+      "digest": "a139dbfcf9a3f5857d8695ac38f492ff50efabdc4e865104b5c9b85798a53eea",
+      "outcome": [
+        "0",
+        "beyond_cycle",
+        null,
+        "0",
+        "0",
+        null,
+        null
+      ]
+    },
+    "event": {
+      "digest": "428f41e75b0db5518cab660fdf1e26317c98703eb50292498a3e9da9ae0ebca7",
+      "outcome": [
+        "0",
+        "beyond_cycle",
+        null,
+        "0",
+        "0",
+        "2",
+        "2"
+      ]
+    },
+    "future": {
+      "digest": "942ef1c840e2662bb7779972bf3a529753831a00c8b178d845eabf12605c1a81",
+      "outcome": [
+        "2",
+        "reaches_limit",
+        3,
+        "0",
+        "0",
+        null,
+        null
+      ]
+    },
+    "past-boundary": {
+      "digest": "60789929251c8b8f4af84f8836591a2e376ee6c2cd36d13e256c65b08e2d9eac",
+      "outcome": [
+        "2",
+        "reaches_limit",
+        4,
+        "0",
+        "0",
+        null,
+        null
+      ]
+    },
+    "recurring-rate": {
+      "digest": "d6aa9a325c7748d46d95ee23078c80511eb0cc43fb03522e5a2f03d48501f00f",
+      "outcome": [
+        "0",
+        "beyond_cycle",
+        null,
+        "0",
+        "0",
+        null,
+        null
+      ]
+    },
+    "replacement": {
+      "digest": "8e23adc20ba21c3cc3d5452744d4f2f79624e688327f063d27be95b5179ea7db",
+      "outcome": [
+        "2",
+        "reaches_limit",
+        3,
+        "0",
+        "2",
+        "0",
+        "0"
+      ]
+    },
+    "reported": {
+      "digest": "3ff03e1b534520347f6f88a79cb150ffe2e05eba127d5088fd3a3ea6b46b6780",
+      "outcome": [
+        "22",
+        "reaches_limit",
+        0,
+        "2",
+        "2",
+        null,
+        null
+      ]
+    },
+    "seeded": {
+      "cases": 90,
+      "matched": 90,
+      "targets": "6823bf9a5159451be0027bcdfc525162797dc78f562b441cf2064220f39b8d13"
+    },
+    "terminal": {
+      "digest": "c1594b3bbe6d2e73264410e307e02885982a55c8ca7922433cc382fff3968ca3",
+      "outcome": [
+        "2",
+        "reaches_limit",
+        0,
+        "2",
+        "2",
+        null,
+        null
+      ]
+    },
+    "unrounded": {
+      "digest": "e8aa64a29fbcc1001d9ec05bec97b2cad9b4f736a66e22b926d0777abc951b56",
+      "outcome": [
+        "1",
+        "reaches_limit",
+        3,
+        "0",
+        "1",
+        "0",
+        "0"
+      ]
+    }
+  },
+  "suite": "rounded-forecast-billing-precision",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

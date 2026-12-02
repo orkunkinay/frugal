@@ -277,6 +277,18 @@
         "overhead"
       ]
     },
+    "forecast-rounded-billing-thresholds": {
+      "conditions": "Use current provider rates in the correct billing cycle and meter units. Preserve the full tariff position until computing billed blocks. These precision controls intentionally use small synthetic quantities and do not imply that provider usage is observed at that precision.",
+      "evidence": "rsi/evidence/rounded-forecast-billing-precision.json",
+      "lesson": "Rounding forecast display quantities before billing hid priced blocks and moved one budget crossing from day zero to day one. Exact measured inputs and rational rates matched 90 of 90 independent calculations, up from 35.",
+      "status": "validated",
+      "tags": [
+        "billing",
+        "pricing",
+        "budget",
+        "forecast"
+      ]
+    },
     "immutable-audit-blob-reuse": {
       "conditions": "Only immutable blobs are shared during a deep audit. Working files and ancestry still undergo individual validation. Size checks and a four-mebibyte prefetch cap limit bulk reads, with individual reads for cache misses or unavailable Git batch commands.",
       "evidence": "rsi/evidence/audit-shared-pinned-blobs.json",
