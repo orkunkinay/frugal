@@ -191,6 +191,18 @@
         "quality"
       ]
     },
+    "disjoint-additive-fast-path": {
+      "conditions": "Use the simple sum and coverage logic for disjoint windows. Keep the constraint solver when any eligible window overlaps another. Preserve missing uppers and the report's decimal formatting.",
+      "evidence": "rsi/evidence/disjoint-window-solver-bypass.json",
+      "lesson": "The 100-meter local fixture kept the same report and cut graph solver calls from 200 to zero. Local median time dropped from 43.9 ms to 4.3 ms across eleven measurements per revision.",
+      "status": "validated",
+      "tags": [
+        "measurement",
+        "overhead",
+        "performance",
+        "billing"
+      ]
+    },
     "event-conditioned-forecast": {
       "conditions": "Use only as an explicit scenario and retain the default. Independently check whether and when the change occurred.",
       "evidence": "rsi/evidence/event-forecast.json",

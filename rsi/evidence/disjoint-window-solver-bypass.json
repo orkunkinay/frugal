@@ -1,0 +1,117 @@
+{
+  "baseline_commit": "fe22f6a4f72ad6a75c4622e1e918341272398a76",
+  "candidate_base": "8f940068b2a9737c5bcb82514270c6ea10ae67ae",
+  "candidate_dirty": false,
+  "elapsed_ms": 56,
+  "passed": true,
+  "protocol_anchor": "6013d19dae1db72c64345760c711f7bbae5bd94c",
+  "protocol_digest": "dd474a94115739b61e4dfbba5e2e6efc57621e477eae8c0959694c9790bbdd41",
+  "rows": {
+    "all-zero": {
+      "digest": "c786a8bda7f3cf2665bc52a2c732c7b5c52d661d13dbe25ac66c4f2e8a77e190",
+      "graph_calls": 0,
+      "median_ns": 7791,
+      "meters": 1,
+      "sample_count": 11,
+      "status": "matched"
+    },
+    "cycle": {
+      "digest": "1fb9da88fdf748cb707cc9fe91b39c32b74ff5c8f9a1444a784875c9cc55791a",
+      "graph_calls": 1,
+      "median_ns": 17583,
+      "meters": 1,
+      "sample_count": 11,
+      "status": "conflict"
+    },
+    "disjoint": {
+      "digest": "cc05b4ef2816e1fc770acc707c9ff67f1b489f159f8e72ca6366896bd205eb3d",
+      "graph_calls": 0,
+      "median_ns": 7875,
+      "meters": 1,
+      "sample_count": 11,
+      "status": "matched"
+    },
+    "duplicate": {
+      "digest": "85fad92886c9c51faecff9ce58bd05bf49501714634863b90b3ea89a26b3ffc4",
+      "graph_calls": 2,
+      "median_ns": 10750,
+      "meters": 1,
+      "sample_count": 11,
+      "status": "matched"
+    },
+    "exact-legacy": {
+      "digest": "4121d09862895573f79154bb2352256327693f92bb41e0ee2ce583cfc4afe648",
+      "graph_calls": 0,
+      "median_ns": 4458,
+      "meters": 1,
+      "sample_count": 11,
+      "status": "matched"
+    },
+    "gap": {
+      "digest": "df6ccc6e1bcaf156491406307aef109cc3a40861b57f538f33af9f764e5fa3ff",
+      "graph_calls": 0,
+      "median_ns": 6958,
+      "meters": 1,
+      "sample_count": 11,
+      "status": "bounded"
+    },
+    "many-meters": {
+      "digest": "65bbab8d8196a87e615028af38c56a60db533f7bf7e22afb7e4056e80f25f1db",
+      "graph_calls": 0,
+      "median_ns": 4277833,
+      "meters": 100,
+      "sample_count": 11,
+      "status": "matched"
+    },
+    "overlap-bounds": {
+      "digest": "bc3bbad28d041de5e894019ba7c6583c058aa2ec929691d8e9360537e6fde4c1",
+      "graph_calls": 2,
+      "median_ns": 10625,
+      "meters": 1,
+      "sample_count": 11,
+      "status": "bounded"
+    },
+    "overlap-exact": {
+      "digest": "f5923dd6ab31873250616c251a075b2d9b8752b9585e5fd1158c72c06b17920b",
+      "graph_calls": 2,
+      "median_ns": 15792,
+      "meters": 1,
+      "sample_count": 11,
+      "status": "matched"
+    },
+    "padded-gap": {
+      "digest": "4bc8b69b506fe874597a0712ad9982126603c3bddc0f3642dce4c4ce51d3c887",
+      "graph_calls": 0,
+      "median_ns": 9958,
+      "meters": 1,
+      "sample_count": 11,
+      "status": "bounded"
+    },
+    "padded-zero": {
+      "digest": "36a9acc6a31d7bf17ec4c57f6ab2608152f0ab486f8bfe04846aca794f1ff2a4",
+      "graph_calls": 0,
+      "median_ns": 11750,
+      "meters": 1,
+      "sample_count": 11,
+      "status": "matched"
+    },
+    "precision": {
+      "digest": "c6185a7b094312fbe1a0acaad571e14c2eb9502df50c55bc654f26e0c032fc93",
+      "graph_calls": 2,
+      "median_ns": 16833,
+      "meters": 1,
+      "sample_count": 11,
+      "status": "matched"
+    },
+    "sum-legacy": {
+      "digest": "6528002c7af3fefec4045057936498efb4a16dcfd26146ded52397816f59bd9c",
+      "graph_calls": 0,
+      "median_ns": 8791,
+      "meters": 1,
+      "sample_count": 11,
+      "status": "matched"
+    }
+  },
+  "suite": "disjoint-window-solver-bypass",
+  "version": 1
+}

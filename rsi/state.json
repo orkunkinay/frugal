@@ -345,6 +345,7 @@
       "suite": "regime-confirmation"
     },
     "disjoint-window-solver-bypass": {
+      "baseline_commit": "fe22f6a4f72ad6a75c4622e1e918341272398a76",
       "estimate": {
         "confidence": ".94",
         "effort_usd": 1,
@@ -358,9 +359,13 @@
         "seconds": 21,
         "tokens": 2500
       },
+      "evidence": "rsi/evidence/disjoint-window-solver-bypass.json",
+      "evidence_sha256": "3b1497e4b18c26fb1a8234d12243f10578726591a8295348f6574e8191a1a47e",
+      "experiment_elapsed_ms": "56",
       "hypothesis": "The disjoint additive case can use an exact scan for total and coverage, avoiding the constraint graph while retaining equal results for gaps, overlapping input, contradictory evidence and existing exact or sum modes.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "6013d19dae1db72c64345760c711f7bbae5bd94c",
+      "status": "accepted",
+      "suite": "disjoint-window-solver-bypass"
     },
     "duration-weighted-irregular-forecast": {
       "baseline_commit": "a60b8f8882a2b3d816d39000d584d3b9715a7ad9",
@@ -1200,6 +1205,24 @@
       "protocol_anchor": "2d1f1b2286b9a18365c9b186aa264fc15d07877e",
       "status": "accepted",
       "suite": "supabase-exact-count-cost-signal"
+    },
+    "surrounding-window-meter-evidence": {
+      "estimate": {
+        "confidence": ".88",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".91",
+        "impact_usd": 57,
+        "implementation_usd": 9,
+        "information_usd": 19,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 28,
+        "tokens": 3700
+      },
+      "hypothesis": "Comparable finalized reports from an explicitly bounded surrounding period can improve measurement of a smaller target window without prorating usage. An enclosing total and adjacent readings should isolate target consumption while hidden gaps and conflicting readings remain unresolved.",
+      "status": "queued",
+      "suite": null
     },
     "timed-cache-residency-accounting": {
       "baseline_commit": "ec4c748bab8a80a4b7f9872f82bccedad68f3837",
