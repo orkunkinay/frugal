@@ -110,7 +110,7 @@ def measure(contract):
                 path = root / key
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(source)
-            rows[name] = {scope: evaluate(root, brief) for scope, brief in (("full", None), ("brief", 64))}
+            rows[name] = {scope: evaluate(root, brief) for scope, brief in (("full", None), ("brief", 20))}
     return rows
 
 
