@@ -13,6 +13,9 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "batched-settlement-receipt-lookup": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                         "benchmarks/rsi_batch_history.py", "benchmarks/rsi_supabase_exact_count.py",
+                                         "benchmarks/rsi_supabase_default_select.py"),
     "batched-admission-history-lookup": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                           "benchmarks/rsi_supabase_exact_count.py", "benchmarks/rsi_supabase_default_select.py"),
     "decision-first-usage-collection": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -97,6 +100,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "batched-settlement-receipt-lookup": ("rsi/batch-receipt-lookup-protocol-v1.json", "benchmarks/rsi_batch_receipt_lookup.py"),
     "batched-admission-history-lookup": ("rsi/batch-history-protocol-v1.json", "benchmarks/rsi_batch_history.py"),
     "decision-first-usage-collection": ("rsi/decision-first-collection-protocol-v1.json",
                                         "benchmarks/rsi_decision_first_collection.py"),
@@ -971,6 +975,19 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                            and row["stats"]["lookups"] == rules["after"] and row["stats"]["max_parameters"] == rules["parameters"]
                            and all(row["stats"][metric] == prior["stats"][metric]
                                    for metric in ("transactions", "writes", "reads")))
+        elif suite == "batched-settlement-receipt-lookup":
+            passed = True
+            for key, row in rows.items():
+                prior = reference[key]
+                name = key.split("-", 1)[1]
+                rules = contract["cases"][name]
+                expected = [{"units": rules["units"]}, {"units": 0}, rules["frozen"], *rules["counts"]]
+                passed &= (row["contents"] == prior["contents"] == expected and row["state"] == prior["state"]
+                           and row["error"] == prior["error"] == contract["errors"].get(name)
+                           and prior["stats"]["receipt_reads"] == rules["before"]
+                           and row["stats"]["receipt_reads"] == rules["after"] and row["stats"]["tokens"] == rules["tokens"]
+                           and all(row["stats"][metric] == prior["stats"][metric] for metric in
+                                   ("transactions", "reads", "receipt_writes", "cycle_writes")))
         elif suite == "cache-retention-cost-inversion":
             matched = [rows[key] for key in contract["comparable_with_savings"]]
             passed = (rows == reference and all(row["correct"] is True for row in rows.values())

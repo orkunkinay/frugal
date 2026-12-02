@@ -311,11 +311,20 @@ class Governor:
 
     def _settle_prepared(self, settlements):
         with self.transaction() as execute:
+            receipts = None
+            if len(settlements) > 1:
+                tokens = tuple(dict.fromkeys(token for token, _ in settlements))
+                placeholders = ", ".join("?" for _ in tokens)
+                existing = execute(
+                    f"SELECT token, reserved, actual FROM frugal_admissions WHERE cycle = ? AND token IN ({placeholders})",
+                    (self.start, *tokens))
+                receipts = {token: (reserved, actual) for token, reserved, actual in existing.fetchall()}
             total = None
             frozen = False
             for token, usage in settlements:
-                row = execute("SELECT reserved, actual FROM frugal_admissions WHERE cycle = ? AND token = ?",
-                              (self.start, token)).fetchone()
+                row = (receipts.get(token) if receipts is not None else
+                       execute("SELECT reserved, actual FROM frugal_admissions WHERE cycle = ? AND token = ?",
+                               (self.start, token)).fetchone())
                 if row is None:
                     raise ValueError("unknown receipt for this cycle")
                 if row[1] is not None:
@@ -328,7 +337,10 @@ class Governor:
                 for key, used in usage.items():
                     total[key] += used - reserved[key]
                     frozen = frozen or used > reserved[key]
-                execute("UPDATE frugal_admissions SET actual = ? WHERE token = ?", (compact(usage), token))
+                actual = compact(usage)
+                execute("UPDATE frugal_admissions SET actual = ? WHERE token = ?", (actual, token))
+                if receipts is not None:
+                    receipts[token] = (row[0], actual)
             if total is not None:
                 execute("UPDATE frugal_cycles SET total = ?, frozen = ? WHERE start = ?",
                         (compact(total), int(frozen), self.start))
