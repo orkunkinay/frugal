@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "suites": {
+    "timed-cache-residency-accounting": {
+      "scenarios": ["ordinary", "long-gap", "idle-renewal", "hard-age", "same-time", "invalidations",
+                    "unknown-origin", "bypassed", "huge-horizon", "seeded", "missing-timing",
+                    "object-capacity", "early-end"],
+      "targets": {
+        "long-gap": [40, 110],
+        "idle-renewal": [120, 140],
+        "hard-age": [90, 140],
+        "same-time": [10, 10],
+        "bypassed": [0, 0],
+        "huge-horizon": [15, 5000000000000]
+      },
+      "errors": {
+        "missing-timing": "cache residency requires timed byte capacities",
+        "object-capacity": "cache residency requires timed byte capacities",
+        "early-end": "cache residency horizon must end at or after the final request within range"
+      },
+      "quality": "Compare actual modeled retained byte-seconds under request-triggered cleanup and eager expiration with identical arrival work. Include eviction, invalidation, expiry, unknown transfer and an explicit idle end horizon. Match an independent per-second occupancy reference on small traces and exact arithmetic for a very large horizon. Preserve all prior metrics."
+    }
+  }
+}
