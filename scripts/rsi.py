@@ -265,7 +265,36 @@ def _net_value(document):
     kind = document["kind"]
     if kind not in {"measured", "projected"} or not document["scope"] or not document["period"]:
         raise ValueError("record the evidence kind, common scope and time horizon")
+    metadata = dict(currency=currency, kind=kind, scope=document["scope"], period=document["period"])
+    if "scenarios" not in document:
+        return dict(metadata, **value_bounds(document))
+    if {"baseline", "candidate", "overhead"} & document.keys():
+        raise ValueError("supply either a single cost interval or paired scenarios")
+    scenarios = document["scenarios"]
+    if not isinstance(scenarios, dict) or not 1 <= len(scenarios) <= 20:
+        raise ValueError("paired net value requires 1–20 scenarios")
+    rows = {}
+    for name, item in scenarios.items():
+        if not isinstance(item, dict) or set(item) != {"baseline", "candidate", "overhead"}:
+            raise ValueError("each scenario requires baseline, candidate and overhead")
+        rows[identifier(name)] = value_bounds(item)
+    aggregate = {field: envelope([row[field] for row in rows.values()]) for field in ("gross", "overhead", "net")}
+    return dict(metadata, **aggregate, decision=value_decision(aggregate["net"]), scenarios=rows)
 
+
+def envelope(bounds):
+    if any(bound is None for bound in bounds):
+        return None
+    return dict(low=min(bound["low"] for bound in bounds), high=max(bound["high"] for bound in bounds))
+
+
+def value_decision(net):
+    if net is None:
+        return "measure"
+    return "candidate-positive" if net["low"] > ZERO else "stop" if net["high"] <= ZERO else "measure"
+
+
+def value_bounds(document):
     def interval(value):
         if value is None:
             return None
@@ -280,8 +309,7 @@ def _net_value(document):
         raise ValueError("explicitly include all overhead components; use null for unknown")
     costs = [interval(overhead[key]) for key in sorted(components)]
     before, after = interval(document["baseline"]), interval(document["candidate"])
-    result = dict(currency=currency, kind=kind, scope=document["scope"], period=document["period"],
-                  gross=None, overhead=None, net=None, decision="measure")
+    result = dict(gross=None, overhead=None, net=None, decision="measure")
     if before is None or after is None:
         return result
     gross = before[0] - after[1], before[1] - after[0]
@@ -292,7 +320,7 @@ def _net_value(document):
     net = gross[0] - burden[1], gross[1] - burden[0]
     result["overhead"] = dict(zip(("low", "high"), burden))
     result["net"] = dict(zip(("low", "high"), net))
-    result["decision"] = "candidate-positive" if net[0] > ZERO else "stop" if net[1] <= ZERO else "measure"
+    result["decision"] = value_decision(result["net"])
     return result
 
 
