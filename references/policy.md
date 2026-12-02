@@ -21,6 +21,8 @@ Create output digests in a trusted application test for the same workload ID and
 
 For a PostgreSQL query replay, export each executed plan with `import-postgres-plan --measurement`. For example, a `max_increase` of zero on `postgres/scan_row_visits_proxy` with unit `count` checks for higher approximate scan work. Add `match_outputs` for independently fingerprinted result values. Test write costs and latency separately and keep the replay environment comparable. [Export format](providers.md#postgresql-query-plan-evidence)
 
+For write replays with WAL instrumentation, check `postgres/wal_bytes` with unit `bytes` against a matched baseline. This captures extra log generation even when the stored result is identical. If your acceptance also depends on an index's size or long-term maintenance, measure those with a separate workload.
+
 ```sh
 python3 scripts/frugal.py scan . --base origin/main
 python3 scripts/frugal.py check frugal.json candidate.json --kind measured --baseline baseline.json

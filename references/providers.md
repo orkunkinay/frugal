@@ -74,6 +74,8 @@ Planned output rows are estimates. For supported executed scan nodes, the row-vi
 
 Add `--measurement` to export an executed plan as a partial measured snapshot for `frugal check --kind measured`. Available metrics are `postgres/scan_row_visits_proxy`, `postgres/query_output_rows_proxy` and `postgres/shared_block_reads` in `count`, and `postgres/execution_ms` in `ms`. Supply the same reviewed `workload` alias for baseline and candidate. Optional `window` and `output_sha256` follow the [policy format](policy.md). Capture the fingerprint from the actual application response under a known test contract. The number of result rows alone cannot prove equivalent output.
 
+When an executed capture includes root write-ahead log (WAL) counters, the summary includes `execution_wal`. Measured exports include `postgres/wal_bytes` in `bytes`, and `postgres/wal_records` and `postgres/wal_full_page_images` in `count`. These count log data generated during the measured execution node. Keep checkpoints and data comparable. Provider charges, commit and flush behavior, and log data outside the root need separate evidence. Capture writes only in a disposable or explicitly approved environment. [PostgreSQL EXPLAIN options](https://www.postgresql.org/docs/current/sql-explain.html)
+
 ## Add or update a provider
 
 1. Add config or SDK signals in `engine/providers.py` and a positive and negative fixture. Keep the detector evidentiary.
