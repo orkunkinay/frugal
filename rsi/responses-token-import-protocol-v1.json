@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "suites": {
+    "direct-responses-cache-meter-import": {
+      "scenarios": ["complete", "legacy-no-write", "explicit-zero", "aggregate-only", "one-lifetime", "derived-aggregate",
+                    "missing-read", "missing-output", "null-breakdowns", "too-much-cache", "too-much-reasoning",
+                    "wrong-total", "fractional-total", "unknown-lifetime", "unreviewed-body", "unreviewed-output"],
+      "invalid": ["too-much-cache", "too-much-reasoning", "wrong-total", "fractional-total", "unknown-lifetime",
+                  "unreviewed-body", "unreviewed-output"],
+      "expected": {
+        "complete": [[2000, 2000, 1000, 2000, 400], [7000, 3000, 80, [], false]],
+        "legacy-no-write": [[null, 1500, null, null, 900], [5000, null, 200, [], false]],
+        "explicit-zero": [[30, 0, 0, 0, 0], [30, 0, 0, ["ttl_12h", "ttl_30m"], false]],
+        "aggregate-only": [[70, 20, null, null, 8], [100, 10, null, [], false]],
+        "one-lifetime": [[45, 10, 9, 6, 3], [70, 15, null, ["ttl_30m"], false]],
+        "derived-aggregate": [[49, 5, 7, 9, 4], [70, 16, 1, [], true]],
+        "missing-read": [[null, null, null, null, 5], [70, 10, 2, [], false]],
+        "missing-output": [[69, 1, 0, 0, null], [70, 0, null, ["ttl_12h", "ttl_30m"], false]],
+        "null-breakdowns": [[null, null, null, null, 4], [70, null, null, [], false]]
+      },
+      "quality": "Map finalized text response usage into disjoint ordinary, read, short-write, long-write and output token meters. Validate complete redundant totals and reason counts, preserve unknowns from older or partial response records, and refuse unreviewed source fields. The result must match the existing manual converter with no inference calls or billed prices."
+    }
+  }
+}
