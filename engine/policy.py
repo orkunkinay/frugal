@@ -60,6 +60,34 @@ def match_workload(metrics, candidate, baseline):
     return matches
 
 
+def match_workload_partition(specification, candidate, baseline):
+    if not isinstance(specification, dict) or set(specification) != {"total", "classes", "unit"}:
+        raise ValueError("partition matching requires a total, classes and unit")
+    total, classes, unit = (specification[key] for key in ("total", "classes", "unit"))
+    if (not isinstance(classes, list) or not 1 <= len(classes) <= 15
+            or any(not isinstance(key, str) or not key for key in (total, *classes))
+            or len({total, *classes}) != len(classes) + 1):
+        raise ValueError("partition matching requires a total and 1–15 distinct workload classes")
+    readings = match_workload(dict.fromkeys((total, *classes), unit), candidate, baseline)
+
+    def coverage(side):
+        values = [item[side] for item in readings.values()]
+        if None in values:
+            return "unknown"
+        if any(value != value.to_integral_value() for value in values):
+            return "inconsistent"
+        return "reconciled" if int(values[0]) == sum(map(int, values[1:])) else "inconsistent"
+
+    left, right = coverage("baseline"), coverage("observed")
+    if "inconsistent" in (left, right):
+        status = "inconsistent"
+    elif "unknown" in (left, right):
+        status = "unknown"
+    else:
+        status = "matched" if all(item["status"] == "matched" for item in readings.values()) else "different"
+    return dict(status=status, baseline_coverage=left, candidate_coverage=right, total=total, meters=readings)
+
+
 def match_observation_windows(mode, candidate, baseline):
     if mode not in {"exact", "duration"} or candidate["kind"] != "measured":
         raise ValueError("window matching requires measured exact or duration comparisons")
@@ -125,6 +153,7 @@ def _check(policy, candidate, baseline, as_of):
     matches = None
     match_failure = None
     window_match = None
+    partition_match = None
     if ("match" in policy or "match_window" in policy) and not any(rule["op"] in REGRESSION_OPERATORS for rule in constraints):
         raise ValueError("matching evidence requires a regression constraint")
     if "match" in policy:
@@ -134,6 +163,13 @@ def _check(policy, candidate, baseline, as_of):
             match_failure = "unmatched-workload"
         elif "unknown" in statuses:
             match_failure = "unknown-workload"
+    if "match_partition" in policy:
+        if candidate["kind"] != "measured" or not any(rule["op"] in REGRESSION_OPERATORS for rule in constraints):
+            raise ValueError("partition matching requires measured regression checks")
+        partition_match = match_workload_partition(policy["match_partition"], candidate, baseline)
+        match_failure = match_failure or {"different": "unmatched-workload-partition",
+                                          "unknown": "unknown-workload-partition",
+                                          "inconsistent": "invalid-workload-partition"}.get(partition_match["status"])
     if "match_window" in policy:
         window_match = match_observation_windows(policy["match_window"], candidate, baseline)
         match_failure = {"different": "window-mismatch", "unknown": "unknown-window"}.get(window_match["status"], match_failure)
@@ -187,6 +223,8 @@ def _check(policy, candidate, baseline, as_of):
                    pass_=all(item["status"] in {"pass", "exception"} for item in checks))
     if matches is not None:
         outcome["match"] = matches
+    if partition_match is not None:
+        outcome["partition_match"] = partition_match
     if window_match is not None:
         outcome["window_match"] = window_match
     if outputs is not None:

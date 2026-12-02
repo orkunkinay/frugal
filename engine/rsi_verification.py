@@ -13,6 +13,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "measured-workload-partition-gate": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "transferable-coalescing-wait": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/rsi_coalescing_wait.py"),
     "instance-local-coalescing": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                   "benchmarks/rsi_coalescing_replay.py", "benchmarks/rsi_coalescing_selection.py",
@@ -26,6 +27,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "measured-workload-partition-gate": ("rsi/measured-partition-protocol-v1.json",
+                                         "benchmarks/rsi_workload_partition.py"),
     "transferable-coalescing-wait": ("rsi/coalescing-transfer-protocol-v1.json",
                                     "benchmarks/rsi_coalescing_transfer.py"),
     "instance-local-coalescing": ("rsi/coalescing-workers-protocol-v1.json", "benchmarks/rsi_coalescing_workers.py"),
@@ -436,6 +439,11 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "measured-workload-partition-gate":
+            passed = all(row["error"] == contract["errors"][key] if key in contract["errors"] else
+                         row["cap"] == reference[key]["cap"] and row["observed"] == contract["expected"][key]
+                         and (key != "ordinary" or row["digest"] == reference[key]["digest"])
+                         for key, row in rows.items())
         elif suite == "shared-static-route-traces":
             passed = all([row["source_reads"], row["edge_walks"]] == contract["effort"][key]
                          and (row["error"] == contract["invalid"][key] if key in contract["invalid"] else
