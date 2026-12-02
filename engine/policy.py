@@ -4,7 +4,9 @@ from datetime import date
 from decimal import Context, localcontext
 from fractions import Fraction
 
-from .data import ZERO, calendar_date, identifier, number, output_hashes, utc_window, versioned, window_seconds
+from .data import (
+    ZERO, calendar_date, identifier, number, output_hashes, utc_window, versioned, window_seconds, workload_digest,
+)
 
 REGRESSION_OPERATORS = {"max_growth_percent", "max_increase"}
 
@@ -157,6 +159,19 @@ def _check(policy, candidate, baseline, as_of):
     if baseline and (baseline["kind"], baseline["scope"], baseline.get("workload")) != (
             candidate["kind"], candidate["scope"], candidate.get("workload")):
         raise ValueError("baseline and candidate must share evidence kind, scope, and workload")
+    require_digest = policy.get("match_workload_digest", False)
+    if type(require_digest) is not bool:
+        raise ValueError("match_workload_digest must be a boolean")
+    digest_match = None
+    if require_digest:
+        if candidate["kind"] != "measured" or not candidate.get("workload"):
+            raise ValueError("workload digest matching requires measured samples and a comparable workload id")
+        before_digest = workload_digest(baseline.get("workload_sha256")) if baseline is not None else None
+        after_digest = workload_digest(candidate.get("workload_sha256"))
+        if before_digest is None or after_digest is None:
+            digest_match = "unknown"
+        else:
+            digest_match = "matched" if before_digest == after_digest else "different"
     outputs = match_outputs(policy["match_outputs"], candidate, baseline) if "match_outputs" in policy else None
     constraints = policy["constraints"]
     if not constraints:
@@ -177,7 +192,8 @@ def _check(policy, candidate, baseline, as_of):
     match_failure = None
     window_match = None
     partition_match = None
-    if ("match" in policy or "match_window" in policy) and not any(rule["op"] in REGRESSION_OPERATORS for rule in constraints):
+    if (require_digest or "match" in policy or "match_window" in policy) and not any(
+            rule["op"] in REGRESSION_OPERATORS for rule in constraints):
         raise ValueError("matching evidence requires a regression constraint")
     if "match" in policy:
         matches = match_workload(policy["match"], candidate, baseline)
@@ -196,6 +212,9 @@ def _check(policy, candidate, baseline, as_of):
     if "match_window" in policy:
         window_match = match_observation_windows(policy["match_window"], candidate, baseline)
         match_failure = {"different": "window-mismatch", "unknown": "unknown-window"}.get(window_match["status"], match_failure)
+    if digest_match is not None:
+        match_failure = match_failure or {"different": "unmatched-workload-digest",
+                                          "unknown": "unknown-workload-digest"}.get(digest_match)
 
     checks = []
     for rule, rule_id in zip(constraints, ids):
@@ -258,6 +277,8 @@ def _check(policy, candidate, baseline, as_of):
         outcome["partition_match"] = partition_match
     if window_match is not None:
         outcome["window_match"] = window_match
+    if digest_match is not None:
+        outcome["workload_digest_match"] = digest_match
     if outputs is not None:
         outcome["output_match"] = outputs
         outcome["pass_"] &= all(status == "matched" for status in outputs.values())

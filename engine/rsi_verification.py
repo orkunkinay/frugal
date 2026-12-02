@@ -13,6 +13,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "measured-workload-fingerprint-gate": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "ambleout-classified-replay-coverage": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                            "benchmarks/fixtures/ambleout/replay.json"),
     "r2-conditional-publish-attempt-cost": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -167,6 +168,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "measured-workload-fingerprint-gate": ("rsi/workload-digest-protocol-v1.json",
+                                          "benchmarks/rsi_workload_digest.py"),
     "direct-responses-cache-meter-import": ("rsi/responses-token-import-protocol-v1.json",
                                             "benchmarks/rsi_responses_token_import.py"),
     "direct-messages-cache-meter-import": ("rsi/messages-token-import-protocol-v1.json",
@@ -784,6 +787,15 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "measured-workload-fingerprint-gate":
+            passed = (all(rows[name] == {"error": error} for name, error in contract["errors"].items())
+                      and all([rows[name]["statuses"], rows[name]["pass_"], rows[name]["match"],
+                               rows[name]["digest_kept"]] == expected
+                              and rows[name]["report_private"] is True
+                              for name, expected in contract["expected"].items())
+                      and all(rows[name] == reference[name] for name in ("ordinary", "disabled"))
+                      and all(reference[name]["pass_"] is True and reference[name]["match"] is None
+                              for name in contract["false_savings_controls"]))
         elif suite == "measured-workload-partition-gate":
             passed = all(row["error"] == contract["errors"][key] if key in contract["errors"] else
                          row["cap"] == reference[key]["cap"] and row["observed"] == contract["expected"][key]

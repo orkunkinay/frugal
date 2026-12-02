@@ -5,7 +5,7 @@ from decimal import localcontext
 from statistics import median
 
 from .cost import pricing_date, quote
-from .data import ZERO, calendar_date, currency_code, number, output_hashes, utc_window, versioned
+from .data import ZERO, calendar_date, currency_code, number, output_hashes, utc_window, versioned, workload_digest
 
 
 def metrics(data):
@@ -54,6 +54,8 @@ def measurement(value):
                                  modeled_total=number(value["cost"]["value"]), stale=[])
     if "output_sha256" in value:
         output["output_sha256"] = output_hashes(value["output_sha256"])
+    if "workload_sha256" in value:
+        output["workload_sha256"] = workload_digest(value["workload_sha256"])
     return output
 
 

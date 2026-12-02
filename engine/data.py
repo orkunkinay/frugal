@@ -79,6 +79,12 @@ def output_hashes(value):
     return dict(value)
 
 
+def workload_digest(value):
+    if value is not None and not is_hex_digest(value, 64):
+        raise ValueError("workload fingerprint requires a lowercase SHA-256 digest or null")
+    return value
+
+
 def calendar_date(value):
     if not isinstance(value, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
         raise ValueError("expected date in YYYY-MM-DD format")
