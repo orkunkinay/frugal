@@ -483,6 +483,7 @@
       "suite": "interval-frontier"
     },
     "identifying-meter-export-window": {
+      "baseline_commit": "3f60c18d78e5087b8cbe6fd9d077321494baad6e",
       "estimate": {
         "confidence": ".84",
         "effort_usd": 1,
@@ -496,9 +497,13 @@
         "seconds": 34,
         "tokens": 4450
       },
+      "evidence": "rsi/evidence/identifying-meter-export-window.json",
+      "evidence_sha256": "51daaa2bfdf06142fbf3d56481b4d1d8d831833ed89047a8106f8b17b69cbc11",
+      "experiment_elapsed_ms": "11",
       "hypothesis": "When existing exports only bound usage, graph connectivity can identify a single available additional window that would determine the target. Rank caller-supplied options by reviewed effort, and prove the formula against every feasible outcome before recommending a new export.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "7462abf5ba632360b76f92cff0ededc44dca9c8e",
+      "status": "accepted",
+      "suite": "identifying-meter-export-window"
     },
     "ignore-infeasible-scheduling-options": {
       "baseline_commit": "c3d0ec147563df3563e3ddf95c1b6c6dfb9e9c1b",
@@ -568,6 +573,24 @@
       "protocol_anchor": "6368c8b1242a32351c9a7be46c8200d5d45e2287",
       "status": "accepted",
       "suite": "instance-local-coalescing"
+    },
+    "least-effort-meter-measurement-plan": {
+      "estimate": {
+        "confidence": ".83",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".9",
+        "impact_usd": 63,
+        "implementation_usd": 13,
+        "information_usd": 23,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 43,
+        "tokens": 5100
+      },
+      "hypothesis": "Two or more small authorized reports can determine a target at lower reviewed effort than a single full export. Find the least-effort combination under an explicit cap and verify the signed formula and selected effort with independent enumeration.",
+      "status": "queued",
+      "suite": null
     },
     "long-lived-index": {
       "estimate": {

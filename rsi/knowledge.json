@@ -249,6 +249,18 @@
         "risk"
       ]
     },
+    "identifying-usage-exports": {
+      "conditions": "List only available windows with comparable reviewed effort and matching usage definitions. The suggestion is a sufficient equality relationship for one additional reading. Missing suggestions may still leave other ways to collect or narrow evidence.",
+      "evidence": "rsi/evidence/identifying-meter-export-window.json",
+      "lesson": "Existing totals of 30 and 50 let one additional overlap reading resolve the full total as 80 minus that reading. A hole between disjoint reports resolved as 12 plus the missing interval. Across 80 synthetic trials, 127 suggested formulas matched 1,913 feasible assignments.",
+      "status": "validated",
+      "tags": [
+        "measurement",
+        "billing",
+        "overhead",
+        "analysis"
+      ]
+    },
     "independent-cache-scope-economics": {
       "conditions": "Use actual routing to opaque cache scopes and preserve the same offered requests. Configure local invalidations when observed. Total cache capacity is capacity per scope times observed scopes. The sum of individual peaks is an upper bound on simultaneous usage. These traces model no coordination bill or production outcome.",
       "evidence": "rsi/evidence/partitioned-cache-scope-replay.json",
