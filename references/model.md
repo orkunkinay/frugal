@@ -90,6 +90,8 @@ Supply two workload models with the same scope, workload ID, currency and scenar
 
 Each delta is candidate minus baseline. A total stays unknown when coverage is partial, a charge is unavailable or pricing is stale. Meter lines show both sides and distinguish a missing entry from an explicit zero. Vary reuse and demand across representative scenarios before drawing a break-even conclusion. Use the [net-value calculation](rsi.md) to account for migration and operating effort.
 
+For text inference, model regular input, cache reads, cache writes and output separately. Shortening a prefix can cross a provider's cache eligibility threshold. With the same modeled demand, this saved money on a one-off or fragmented workload and increased the cost of a frequently reused prefix. Verify actual token categories, reuse and output quality before changing a prompt. [Local pricing experiment](../rsi/evidence/prompt-shortening-under-cache-threshold.json) · [Provider example of the cache eligibility crossover](https://developers.openai.com/api/docs/guides/prompt-caching)
+
 
 Use `--shared-usage common.json` when other projects or features consume the same account allowance. The version 1 file contains the comparison `scope`, an `evidence` label (`measured`, `inferred`, or `assumed`), a `source`, and a `usage` map of account-qualified meters to `unit` and `value`. Supply only unchanged usage in the same cycle and accounts. Frugal adds it to both bills before pricing and keeps matched application demand separate. A missing shared quantity keeps the affected bill unknown.
 
