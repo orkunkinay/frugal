@@ -37,8 +37,50 @@ def sum_window(fragments, target):
         return "matched", sum((value for _, _, value in fragments), ZERO)
 
 
+def shortest_constraints(edges, count, source):
+    distances = [None] * count
+    distances[source] = ZERO
+    for _ in range(count):
+        changed = False
+        for start, end, weight in edges:
+            previous = distances[start]
+            if previous is None:
+                continue
+            bound = previous + weight
+            if distances[end] is None or bound < distances[end]:
+                distances[end] = bound
+                changed = True
+        if not changed:
+            return distances
+    return None
+
+
+def interval_window(fragments, target):
+    """Find compatible bounds on the difference between the two cumulative endpoints."""
+    endpoints = {target["start"], target["end"]}
+    for start, end, _ in fragments:
+        endpoints.update((start, end))
+    positions = {stamp: index for index, stamp in enumerate(sorted(endpoints))}
+    last = len(positions) - 1
+    # Cumulative use never decreases. An observed window constrains its difference in both directions.
+    edges = [(index, index - 1, ZERO) for index in range(last, 0, -1)]
+    with localcontext() as context:
+        context.prec = 96
+        for start, end, value in sorted(fragments):
+            left, right = positions[start], positions[end]
+            edges.extend(((left, right, value), (right, left, -value)))
+        # Every position is reachable from the end, so this pass detects any contradiction.
+        backward = shortest_constraints(edges, len(positions), last)
+        if backward is None:
+            return "conflict", None, None
+        low = ZERO - backward[0]
+        high = shortest_constraints(edges, len(positions), 0)[last]
+    bounds = dict(low=low, high=high)
+    return ("matched", low, bounds) if low == high else ("bounded", None, bounds)
+
+
 def reconcile(document):
-    """Match evidence without summing overlapping or differently scoped reports."""
+    """Match exact evidence or infer additive totals within the same scope."""
     versioned(document)
     required, raw = document["required"], document["snapshots"]
     scope, target = document["scope"], utc_window(document["window"])
@@ -49,8 +91,8 @@ def reconcile(document):
     for key, requirement in sorted(required.items()):
         kind, unit = requirement["kind"], requirement["unit"]
         aggregation = requirement.get("aggregation", "exact")
-        if aggregation not in {"exact", "sum"}:
-            raise ValueError("meter aggregation must be exact or sum")
+        if aggregation not in {"exact", "sum", "intervals"}:
+            raise ValueError("meter aggregation must be exact, sum or intervals")
         if kind not in KINDS or not isinstance(unit, str) or not unit:
             raise ValueError("required meter needs an evidence kind and unit")
         found, excluded = {}, {}
@@ -72,13 +114,16 @@ def reconcile(document):
                 excluded[name] = "unit"
             elif evidence["value"] is None:
                 excluded[name] = "missing-value"
-            elif aggregation == "sum" and not snapshot["complete"]:
+            elif aggregation != "exact" and not snapshot["complete"]:
                 excluded[name] = "unfinalized"
             else:
                 found[name] = (interval["start"], interval["end"], evidence["value"])
         status = "unavailable"
         value = None
-        if aggregation == "sum" and found:
+        bounds = None
+        if aggregation == "intervals" and found:
+            status, value, bounds = interval_window(found.values(), target)
+        elif aggregation == "sum" and found:
             status, value = sum_window(found.values(), target)
         elif len(found) == 1:
             status, value = "matched", next(iter(found.values()))[2]
@@ -88,7 +133,9 @@ def reconcile(document):
             status = "incompatible-unit"
         meters[key] = dict(kind=kind, unit=unit, status=status, value=value,
                            sources=sorted(found), excluded=excluded)
-        if aggregation == "sum":
+        if aggregation != "exact":
             meters[key]["aggregation"] = aggregation
+        if aggregation == "intervals":
+            meters[key]["bounds"] = bounds
     complete = all(item["status"] == "matched" for item in meters.values())
     return dict(version=1, scope=scope, window=target, coverage="complete" if complete else "partial", meters=meters)

@@ -13,6 +13,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "overlapping-meter-window-bounds": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "trace-specific-lesson-eligibility": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                            "benchmarks/rsi_route_memory.py", "benchmarks/rsi_batch_trace.py"),
     "route-balanced-lesson-retrieval": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/rsi_batch_trace.py"),
@@ -79,6 +80,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "overlapping-meter-window-bounds": ("rsi/meter-window-bounds-protocol-v1.json", "benchmarks/rsi_meter_window_bounds.py"),
     "trace-specific-lesson-eligibility": ("rsi/trace-lesson-topics-protocol-v1.json", "benchmarks/rsi_trace_lesson_topics.py"),
     "route-balanced-lesson-retrieval": ("rsi/route-memory-protocol-v1.json", "benchmarks/rsi_route_memory.py"),
     "postgres-plan-write-evidence": ("rsi/postgres-plan-wal-protocol-v1.json", "benchmarks/rsi_postgres_plan_wal.py"),
@@ -836,6 +838,20 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                               and row["assignments"] == contract["assignments"].get(key)
                               and (key not in contract["unchanged"] or row["digest"] == reference[key]["digest"])))
                          for key, row in rows.items())
+        elif suite == "overlapping-meter-window-bounds":
+            seeded = rows["seeded"]
+            passed = all(row["ordinary"] == reference[key]["ordinary"] and row["sum_status"] == reference[key]["sum_status"]
+                         and reference[key]["value"] is None and row["unchanged"] is True and row["value"] == expected
+                         and row["coverage"] == ("complete" if expected[0] == "matched" else "partial")
+                         and row["exact_value"] == (expected[1] if expected[0] == "matched" else None)
+                         for key, expected in contract["targets"].items() for row in [rows[key]])
+            passed &= (rows["scope"]["sources"] == contract["scope_sources"]
+                       and rows["scope"]["excluded"] == contract["scope_excluded"]
+                       and seeded["feasible"] == reference["seeded"]["feasible"]
+                       and seeded["trials"] == seeded["passed"] == contract["seeded_trials"]
+                       and reference["seeded"]["trials"] == reference["seeded"]["passed"] == 0
+                       and rows["max-meters"] == {"available": True, "count": 100, "correct": True}
+                       and reference["max-meters"]["available"] is False)
         elif suite == "cache-retention-cost-inversion":
             matched = [rows[key] for key in contract["comparable_with_savings"]]
             passed = (rows == reference and all(row["correct"] is True for row in rows.values())
