@@ -731,29 +731,6 @@
       "status": "rejected",
       "suite": "nested-model-retry-clamp"
     },
-    "offline-audit-git-object-access": {
-      "baseline_commit": "beabded81a046e79b2604f608c8062a7702a8a44",
-      "estimate": {
-        "confidence": ".94",
-        "effort_usd": 2,
-        "experiment_usd": 0,
-        "generalisability": ".85",
-        "impact_usd": 68,
-        "implementation_usd": 6,
-        "information_usd": 21,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 47,
-        "tokens": 6200
-      },
-      "evidence": "rsi/evidence/offline-audit-git-object-access.json",
-      "evidence_sha256": "e4f40fcb9795edd472fa8ca313810ea62a1e4a372cf0356532dcd22cf59324dd",
-      "experiment_elapsed_ms": "357",
-      "hypothesis": "Audit commands can trigger implicit lazy fetches on partial Git clones. Prevent transport in read-only verification, preserve complete local evidence, and report missing pins without downloading them.",
-      "protocol_anchor": "b72f789222a76e1a2eb7c24f8bd7d1142765bf50",
-      "status": "accepted",
-      "suite": "offline-audit-git-object-access"
-    },
     "offline-http-validator-replay": {
       "baseline_commit": "20458e72cc8c9a13f2a7c9c7c441f195c430d089",
       "estimate": {
@@ -891,29 +868,6 @@
       "protocol_anchor": "0394e25412d6e3532d5d57e0ebc1c106f2f8776d",
       "status": "accepted",
       "suite": "postgres-plan-write-evidence"
-    },
-    "postgres-read-only-index-benefit": {
-      "baseline_commit": "6c385979b542d5b2b7b52ac113cc64b5647a622f",
-      "estimate": {
-        "confidence": ".83",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".9",
-        "impact_usd": 64,
-        "implementation_usd": 7,
-        "information_usd": 24,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 22,
-        "tokens": 3500
-      },
-      "evidence": "rsi/evidence/postgres-read-only-index-benefit.json",
-      "evidence_sha256": "19abaec8eb3f516880ec363983e410fc450c00835a8020e5a608727738d2aa8b",
-      "experiment_elapsed_ms": "1549",
-      "hypothesis": "A partial index with a 100-fold reduction in observed scan visits is an unqualified improvement when the same table serves reads and writes. Test a matched read and write fixture with predicate-eligible and ineligible inserts and compare WAL and durable size.",
-      "protocol_anchor": "05aae4ff3d15a42f2c8c6aa7f0880d4820803d92",
-      "status": "rejected",
-      "suite": "postgres-read-only-index-benefit"
     },
     "postgres-self-time-meter-evidence": {
       "baseline_commit": "125685a0af694c5b8622ba0404d41fea7a6bf23b",
@@ -1121,29 +1075,6 @@
       "protocol_anchor": "e5cc3e0f9cdbf31a4b422aff1e5be406b9efd103",
       "status": "accepted",
       "suite": "r2-list-index-demand-warmup"
-    },
-    "r2-versioned-list-index-economics": {
-      "baseline_commit": "548a57c06bc656f81c24e1250bff899d76b73336",
-      "estimate": {
-        "confidence": ".89",
-        "effort_usd": 3,
-        "experiment_usd": 0,
-        "generalisability": ".9",
-        "impact_usd": 86,
-        "implementation_usd": 14,
-        "information_usd": 30,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 55,
-        "tokens": 7600
-      },
-      "evidence": "rsi/evidence/r2-versioned-list-index-economics.json",
-      "evidence_sha256": "d2cb9c4e3cceddc5f47e3d1e6ade99bd56df9aba2d0b04304a471efe1d5b9d21",
-      "experiment_elapsed_ms": "2",
-      "hypothesis": "Moving frequent multi-page R2 listings to a versioned index can shift Class A list calls to Class B reads. Test exact visibility and stale fallback, and price independent workload sizes including additional publication and storage costs.",
-      "protocol_anchor": "9e0d0b368a5e225c2b7bad5b7ef32cee4631a9d8",
-      "status": "accepted",
-      "suite": "r2-versioned-list-index-economics"
     },
     "repeat-external-budget-checkpoint": {
       "baseline_commit": "e4bcc1ffade1d2b466ba3958aca1ad6d16d38668",

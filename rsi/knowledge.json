@@ -350,18 +350,6 @@
         "analysis"
       ]
     },
-    "offline-git-evidence-boundaries": {
-      "conditions": "Deep audit needs the pinned Git objects locally. Git versions without lazy-fetch suppression may still attempt a child fetch, but the transport allowlist blocks access. Complete local and previously hydrated evidence retain their verdicts.",
-      "evidence": "rsi/evidence/offline-audit-git-object-access.json",
-      "lesson": "Cold partial clones fetched two objects in the old audit. Offline verification left them unverified without starting a transport or retaining a pack. The quick checksum and complete local evidence cases stayed the same.",
-      "status": "validated",
-      "tags": [
-        "benchmark",
-        "overhead",
-        "git",
-        "measurement"
-      ]
-    },
     "offline-revalidation-work-evidence": {
       "conditions": "Use ordered authorized requests and independently established matches for exact representations. Digests are initially cold, filled promptly and kept per scope. The replay uses modeled work counts and response body bytes, excluding calls to obtain versions or infrastructure fees.",
       "evidence": "rsi/evidence/offline-http-validator-replay.json",
@@ -399,18 +387,6 @@
         "runtime",
         "reliability",
         "overhead"
-      ]
-    },
-    "postgres-index-maintenance-cost": {
-      "conditions": "Use durable logged tables. Match read and write mix, data, checkpoint state and output. Partial index maintenance depends on its predicate, write mix and page splits. WAL generation is local resource evidence, separate from invoices.",
-      "evidence": "rsi/evidence/postgres-read-only-index-benefit.json",
-      "lesson": "The same partial index reduced the read's scan work and increased write-ahead log bytes for qualifying inserts. Excluded inserts kept their WAL bytes but touched more shared blocks. Full table contents and query counts matched.",
-      "status": "validated",
-      "tags": [
-        "database",
-        "measurement",
-        "storage",
-        "tradeoffs"
       ]
     },
     "postgres-wal-policy-checks": {
@@ -477,19 +453,6 @@
       "conditions": "Use a bounded per-worker record with verified scope and revision. Tests used a sequential authoritative fixture. Two observations do not prove future reuse. Distributed publication, coordination, and worker resets need separate costs and quality controls.",
       "evidence": "rsi/evidence/r2-list-index-demand-warmup.json",
       "lesson": "Two-read warmup kept the $0.015 read-heavy projection and restored $4.50 for the update-heavy case by avoiding 13 speculative writes. Exactly two reads still wrote an unused index, and worker metadata eviction reduced reuse.",
-      "status": "validated",
-      "tags": [
-        "cloudflare",
-        "r2",
-        "storage",
-        "architecture",
-        "pricing"
-      ]
-    },
-    "r2-list-on-read-versus-versioned-index": {
-      "conditions": "The writer already has the source key set and the reader has a trusted current version after authorization. Publication writes and index storage are included in the example. Sequential local counts and monthly assumptions do not prove remote concurrency or bill savings.",
-      "evidence": "rsi/evidence/r2-versioned-list-index-economics.json",
-      "lesson": "In the read-heavy fixture, an index changed 60 list calls to 20 gets and one publication. The modeled month fell from $22.50 to $0.015. It doubled the expense in an update-heavy case and saved zero within the allowances. Stale access fell back to listing.",
       "status": "validated",
       "tags": [
         "cloudflare",
