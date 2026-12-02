@@ -603,6 +603,18 @@
         "budget"
       ]
     },
+    "share-identical-forecast-quotes": {
+      "conditions": "Share within one forecast at a fixed billing scope, pricing date and exact Decimal representation. Cases still have their own mutable quote structures. Distinct usage continues through the normal pricing path.",
+      "evidence": "rsi/evidence/reuse-identical-forecast-quotes.json",
+      "lesson": "Equal cycle usage bands used one quote instead of three, and an unchanged event used one instead of four. The wide equal fixture ran in 1.89 ms versus 3.16 ms locally. All eleven reports retained the same bytes and independent meter and diagnostics containers.",
+      "status": "validated",
+      "tags": [
+        "forecast",
+        "pricing",
+        "overhead",
+        "analysis"
+      ]
+    },
     "shared-frozen-benchmark-setup": {
       "conditions": "Use an explicit baseline revision for new paired suites and pin the common runner and fixture dependencies. Preserve the original runner for archived evidence. The verifier requires matching clean baseline metadata and the earlier evaluation revision.",
       "evidence": "rsi/evidence/paired-baseline-provenance.json",

@@ -1051,6 +1051,7 @@
       "suite": "reuse-full-footprint-cache-capacities"
     },
     "reuse-identical-forecast-quotes": {
+      "baseline_commit": "e348d995245e3444e06fb99b86c279417af5fdd5",
       "estimate": {
         "confidence": ".91",
         "effort_usd": 1,
@@ -1064,9 +1065,13 @@
         "seconds": 27,
         "tokens": 3650
       },
+      "evidence": "rsi/evidence/reuse-identical-forecast-quotes.json",
+      "evidence_sha256": "98156e2d04f88956460baf842a311e782a252441715dac5855d939161cb3ebc4",
+      "experiment_elapsed_ms": "63",
       "hypothesis": "Reuse a price quote when several requested forecast cases have identical billable quantities and units. Preserve byte-for-byte reports and private mutable quote structures, and measure quote counts and local time under simple, dense, and fully different pricing workloads.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "8830a04b2f59b24b763e7de34fb37fe4d8685526",
+      "status": "accepted",
+      "suite": "reuse-identical-forecast-quotes"
     },
     "scan-driven-lesson-selection": {
       "baseline_commit": "e46946eb945c779df2851a67e11f89eb22ab0ffc",
@@ -1200,6 +1205,24 @@
       "protocol_anchor": "7037d616319a90094ae1900e0d20644af2490ccf",
       "status": "rejected",
       "suite": "sqlite-replay-fast-path"
+    },
+    "supabase-implicit-column-projection": {
+      "estimate": {
+        "confidence": ".9",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".88",
+        "impact_usd": 77,
+        "implementation_usd": 9,
+        "information_usd": 15,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 28,
+        "tokens": 3900
+      },
+      "hypothesis": "Detect no-argument Supabase selects using conservative evidence of the client binding and the raw argument. Preserve existing findings, and use narrow selection, browser methods, shadowing and mutation-chain controls to test precision.",
+      "status": "queued",
+      "suite": null
     },
     "timed-cache-residency-accounting": {
       "baseline_commit": "ec4c748bab8a80a4b7f9872f82bccedad68f3837",
