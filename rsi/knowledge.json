@@ -396,17 +396,6 @@
         "latency"
       ]
     },
-    "pacing-aware-optional-retry": {
-      "conditions": "Opt in only for optional jobs whose deadline and freshness permit delay. The hint uses fixed local ledger totals, and every retry must call admit again.",
-      "evidence": "rsi/evidence/paced-retry.json",
-      "lesson": "Paced retry hints reduced a 51-attempt byte-limited workload and a 41-attempt spending-limited workload to two attempts each. Eligibility times and ledger results matched. Competing work can still delay a job.",
-      "status": "validated",
-      "tags": [
-        "governor",
-        "reliability",
-        "overhead"
-      ]
-    },
     "paired-net-savings": {
       "conditions": "Use the same scope, period, currency, and evidence kind across declared scenarios. Match demand, functionality and metering within each pair. The envelope covers supplied scenarios with no frequency assumptions or bounds on omitted workloads.",
       "evidence": "rsi/evidence/paired-net-value-scenarios.json",
@@ -417,18 +406,6 @@
         "planning",
         "overhead",
         "traffic"
-      ]
-    },
-    "paired-workload-assumptions": {
-      "conditions": "Choose two explicit, credible sensitivity ranges and evaluate their four combinations at the same pricing date. A numeric interaction applies to the selected ranges and available cost coverage. Evaluation reuse applies when the complete assumption point and decimal representations agree.",
-      "evidence": "rsi/evidence/reuse-paired-evaluation-points.json",
-      "lesson": "In local fixtures independent changes missed a four-dollar joint increase when crossing either an allowance or a pricing tier. Constant billing made eight unbilled pairs reuse one quote. Repeated points in the eight-pair workload used 18 equation evaluations instead of 51 and 18 quotes instead of 34.",
-      "status": "validated",
-      "tags": [
-        "pricing",
-        "simulation",
-        "growth",
-        "sensitivity"
       ]
     },
     "postgres-index-maintenance-cost": {
@@ -536,17 +513,6 @@
         "policy",
         "billing",
         "overhead"
-      ]
-    },
-    "regime-confirmation": {
-      "conditions": "Use separately verified change evidence or report conditional scenarios. Treat recent rates alone as weak evidence for the cause or duration of a shift.",
-      "evidence": "rsi/evidence/regime-confirmation.json",
-      "lesson": "Three consecutive outliers improved sustained demand changes, but mistook a three-day burst for a persistent change.",
-      "status": "rejected",
-      "tags": [
-        "forecast",
-        "growth",
-        "traffic"
       ]
     },
     "reporting-lag-allowance-headroom": {

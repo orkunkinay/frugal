@@ -363,28 +363,6 @@
       "status": "accepted",
       "suite": "conditional-reporting-gap-headroom"
     },
-    "confirmed-regime-switch": {
-      "estimate": {
-        "confidence": ".55",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".8",
-        "impact_usd": 23,
-        "implementation_usd": 3,
-        "information_usd": 8,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 10,
-        "tokens": 1000
-      },
-      "evidence": "rsi/evidence/regime-confirmation.json",
-      "evidence_sha256": "9768386bead98c61cc9c6c432de49639b073bf8efb32f2fa4c1fde338e8b4d8f",
-      "experiment_elapsed_ms": "14",
-      "hypothesis": "Require independent signals or consecutive evidence before changing a default forecast; test weekly recovery and one-off bursts.",
-      "protocol_anchor": "c8951ef558571f032dbf4a1fff53251c66f2488f",
-      "status": "rejected",
-      "suite": "regime-confirmation"
-    },
     "decision-first-usage-collection": {
       "baseline_commit": "38b92d921c3515aac946f8be30cfec4f4e3e3e3a",
       "estimate": {
@@ -702,29 +680,6 @@
       "status": "accepted",
       "suite": "measured-workload-partition-gate"
     },
-    "meter-coupling": {
-      "baseline_commit": "4a87e94976874de54f4fbfaa398b90815e884bae",
-      "estimate": {
-        "confidence": ".55",
-        "effort_usd": 4,
-        "experiment_usd": 0,
-        "generalisability": ".8",
-        "impact_usd": 40,
-        "implementation_usd": 8,
-        "information_usd": 10,
-        "risk": "medium",
-        "risk_usd": 2,
-        "seconds": 12,
-        "tokens": 1200
-      },
-      "evidence": "rsi/evidence/meter-coupling.json",
-      "evidence_sha256": "bca9c2a4dbe81e04d4f9445e6ca13af578b9b32a8044cbd9fb9cfdc696cf53e0",
-      "experiment_elapsed_ms": "11",
-      "hypothesis": "Account for origin, database and cache work together before selecting a reuse strategy; separate cold and repeat demand.",
-      "protocol_anchor": "c8951ef558571f032dbf4a1fff53251c66f2488f",
-      "status": "accepted",
-      "suite": "meter-coupling"
-    },
     "overlapping-meter-window-bounds": {
       "baseline_commit": "9d2d16ece37df6f14f4164bb283ed3f212f9aceb",
       "estimate": {
@@ -747,29 +702,6 @@
       "protocol_anchor": "bc6afa21ecb71df39e34b47a90ea0381bd539929",
       "status": "accepted",
       "suite": "overlapping-meter-window-bounds"
-    },
-    "paced-workload-retry-hint": {
-      "baseline_commit": "5ff41fbbcf0eaf2b4efddb2fda3d2910614e46bd",
-      "estimate": {
-        "confidence": ".72",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".87",
-        "impact_usd": 38,
-        "implementation_usd": 7,
-        "information_usd": 9,
-        "risk": "medium",
-        "risk_usd": 2,
-        "seconds": 23,
-        "tokens": 2400
-      },
-      "evidence": "rsi/evidence/paced-retry.json",
-      "evidence_sha256": "c80f81630d911c45c218a457411be00fed5517224bd5df0732e41c20fd96d16e",
-      "experiment_elapsed_ms": "79",
-      "hypothesis": "Use a bounded conditional hint to delay retry of optional work until pacing can admit it, without changing admission decisions or promising a refund or retry time for essential work.",
-      "protocol_anchor": "ef57fc335aa34f4b10f6355ad7dae1b00d4252df",
-      "status": "accepted",
-      "suite": "paced-retry"
     },
     "paired-net-value-scenarios": {
       "baseline_commit": "08202bf53eb7ef0ad6571cc1a9cc6732fd4255bc",
