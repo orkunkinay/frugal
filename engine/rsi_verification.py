@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "site-relevant-price-provenance": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                       "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "cloudflare-queue-action-attribution": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                             "benchmarks/frozen_checked.py", "engine/git_access.py",
                                             "benchmarks/rsi_queue_analytics_import.py"),
@@ -269,6 +271,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "site-relevant-price-provenance": ("rsi/site-price-provenance-protocol-v1.json",
+                                       "benchmarks/rsi_site_price_provenance.py"),
     "cloudflare-queue-action-attribution": ("rsi/queue-action-attribution-protocol-v1.json",
                                             "benchmarks/rsi_queue_action_attribution.py"),
     "cloudflare-queue-analytics-evidence": ("rsi/queue-analytics-import-protocol-v1.json",
@@ -983,6 +987,11 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "site-relevant-price-provenance":
+            passed = all(rows[name]["accepted"] is expected
+                         and reference[name]["accepted"] is contract["baseline"][name]
+                         and rows[name]["runnable"] == reference[name]["runnable"]
+                         for name, expected in contract["expected"].items())
         elif suite == "cloudflare-queue-action-attribution":
             passed = rows["ordinary"] == reference["ordinary"]
             for name, expected in contract["expected"].items():

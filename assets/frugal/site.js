@@ -36,7 +36,7 @@ function setupMenu() {
   });
 }
 
-// Workers Paid snapshot from pricing/catalog.json, revision 2026-12-02.4.
+// Workers Paid snapshot from pricing/catalog.json, cloudflare-workers-paid retrieved 2026-11-30.
 const pricing = {
   fixed: 5,
   requestsIncluded: 10_000_000,

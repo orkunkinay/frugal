@@ -1,5 +1,7 @@
 """Check published file paths and the site's archived-data fallback."""
 
+from datetime import date
+from decimal import Decimal
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -87,16 +89,21 @@ class WebsiteTests(unittest.TestCase):
 
     def test_pricing_example_matches_the_catalog_snapshot(self):
         book = json.loads((ROOT / "pricing/catalog.json").read_text(encoding="utf-8"))
-        worker = book["profiles"]["cloudflare-workers-paid"]
+        profile = "cloudflare-workers-paid"
+        worker = book["profiles"][profile]
         script = (ROOT / "assets/frugal/site.js").read_text(encoding="utf-8")
-        self.assertIn(f'revision {book["revision"]}', script)
+        retrieved = worker["retrieved"]
+        calendar_date = date.fromisoformat(retrieved)
+        visible_date = f"{calendar_date.day} {calendar_date:%B %Y}"
+        self.assertIn(f"{profile} retrieved {retrieved}", script)
+        self.assertIn(f'<time id="sim-price-date" datetime="{retrieved}">{visible_date}</time>', self.html)
         keys = [("requests", "requestsIncluded", "requestRate"), ("cpu_ms", "millisecondsIncluded", "millisecondRate")]
-        self.assertEqual(float(re.search(r"fixed: (\d+)", script)[1]), worker["fixed"])
+        self.assertEqual(Decimal(re.search(r"fixed: (\d+(?:\.\d+)?),", script)[1]), Decimal(str(worker["fixed"])))
         for meter, included, rate in keys:
             entry = worker["meters"][meter]
             value = int(re.search(rf"{included}: ([\d_]+)", script)[1].replace("_", ""))
             match = re.search(rf"{rate}: ([\d.]+) / ([\d_]+)", script)
             tier = entry["tiers"][0]
             self.assertEqual(value, entry["included"])
-            self.assertEqual(float(match[1]), float(tier["price"]))
+            self.assertEqual(Decimal(match[1]), Decimal(str(tier["price"])))
             self.assertEqual(int(match[2].replace("_", "")), tier["per"])
