@@ -13,6 +13,11 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "postgres-transaction-helper-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                             "benchmarks/rsi_policy_invocations.py",
+                                             "benchmarks/fixtures/policy_invocations.py",
+                                             "benchmarks/rsi_supabase_exact_count.py",
+                                             "benchmarks/rsi_supabase_default_select.py"),
     "rls-statement-invariant-helper-work": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                           "benchmarks/rsi_supabase_exact_count.py",
                                           "benchmarks/rsi_supabase_default_select.py"),
@@ -212,6 +217,8 @@ SUITES = {
     "incomplete-candidate-evidence": ("rsi/evidence-completeness-protocol-v1.json",
                                       "benchmarks/rsi_evidence_completeness.py"),
     "paired-net-value-scenarios": ("rsi/paired-net-value-protocol-v1.json", "benchmarks/rsi_paired_net_value.py"),
+    "postgres-transaction-helper-evidence": ("rsi/postgres-function-evidence-protocol-v1.json",
+                                             "benchmarks/rsi_postgres_function_evidence.py"),
     "rls-statement-invariant-helper-work": ("rsi/policy-invocations-protocol-v1.json",
                                           "benchmarks/rsi_policy_invocations.py"),
     "versioned-compression-verdict-reuse": ("rsi/compression-verdicts-protocol-v1.json",
@@ -1210,6 +1217,20 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                          and (key in contract["invalid"] or (row["equals"] is True
                               and [row["values"], row["diag"]] == contract["expected"][key]))
                          for key, row in rows.items())
+        elif suite == "postgres-transaction-helper-evidence":
+            passed = (number(rows["live-reverse"]["obtained"]) >= number(contract["minimum_direct"])
+                      and rows["live-improved"]["obtained"] == rows["changed-output"]["obtained"] == "1")
+            for name, row in rows.items():
+                old = reference[name]
+                passed &= (row["unchanged"] is row["private"] is True and old["counts"] is None
+                           and row["error"] == contract["errors"].get(name))
+                if row["error"] is None:
+                    counts = ({"policy-identity": row["obtained"]} if name in contract["live"]
+                              else contract["counts"].get(name))
+                    usage = {} if counts is None else {field: dict(unit="count", value=value)
+                                                       for field, value in counts.items()}
+                    passed &= (row["legacy"] == old["legacy"] and row["counts"] == counts and row["usage"] == usage
+                               and row["gate"] == contract["gates"].get(name))
         elif suite == "rls-statement-invariant-helper-work":
             passed = True
             for name, row in rows.items():

@@ -53,6 +53,19 @@ def observed_scan_rows(node, loops):
     return None if None in rows else sum(rows, ZERO) * loops
 
 
+def transaction_function_calls(raw):
+    if not isinstance(raw, dict) or set(raw) != {"basis", "counts"} or raw["basis"] != "transaction":
+        raise ValueError("expected transaction-scoped PostgreSQL function stats")
+    counts = raw["counts"]
+    if not isinstance(counts, dict) or not 1 <= len(counts) <= 32:
+        raise ValueError("provide 1–32 reviewed PostgreSQL function counters")
+    result = {}
+    for alias, value in counts.items():
+        identifier(f"function.{identifier(alias)}")
+        result[alias] = counter(value, count_of="function calls")
+    return result
+
+
 def summarize_postgres_plan(document):
     """Report measured proxies separately from planned row estimates."""
     versioned(document)
@@ -66,7 +79,12 @@ def summarize_postgres_plan(document):
     statement = plans[0]
     root = statement["Plan"]
     with localcontext(Context(prec=96)):
-        return summarize_statement(root, statement, scope, source)
+        summary = summarize_statement(root, statement, scope, source)
+        if "function_stats" in document:
+            if summary["mode"] != "executed":
+                raise ValueError("function stats require observed plan execution")
+            summary["function_calls"] = transaction_function_calls(document["function_stats"])
+        return summary
 
 
 def postgres_plan_measurement(document):
@@ -83,6 +101,8 @@ def postgres_plan_measurement(document):
     }
     for name, value in summary.get("execution_wal", {}).items():
         values[name] = ("bytes" if name == "wal_bytes" else "count", value)
+    for alias, value in summary.get("function_calls", {}).items():
+        values[f"function.{alias}"] = ("count", value)
     usage = {f"postgres/{name}": dict(unit=unit, value=None if value is None else number(value))
              for name, (unit, value) in values.items()}
     workload = identifier(document["workload"]) if document.get("workload") is not None else None
