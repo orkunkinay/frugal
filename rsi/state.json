@@ -230,6 +230,24 @@
       "status": "accepted",
       "suite": "byte-capacity-cache-replay"
     },
+    "cache-absolute-age-cap": {
+      "estimate": {
+        "confidence": ".9",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".87",
+        "impact_usd": 68,
+        "implementation_usd": 9,
+        "information_usd": 13,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 27,
+        "tokens": 3500
+      },
+      "hypothesis": "Combine idle expiry with an absolute maximum write age. Preserve freshness boundaries, compare origin work, and test that an expired old object is removed even when access renewed its idle deadline.",
+      "status": "queued",
+      "suite": null
+    },
     "cache-capacity-replay": {
       "baseline_commit": "72e15c3579dfb17a0ef6c5b0208d04fa8c157e9d",
       "estimate": {
@@ -254,6 +272,7 @@
       "suite": "cache-capacity-replay"
     },
     "cache-idle-expiry-replay": {
+      "baseline_commit": "8179b8012c428349e128e65f1882164a008537af",
       "estimate": {
         "confidence": ".9",
         "effort_usd": 1,
@@ -267,9 +286,13 @@
         "seconds": 26,
         "tokens": 3500
       },
+      "evidence": "rsi/evidence/cache-idle-expiry-replay.json",
+      "evidence_sha256": "6234698dde102ef3712fcaa70995d185caa311cb7edb7b247a98d04fecc9920f",
+      "experiment_elapsed_ms": "17",
       "hypothesis": "Compare write-based and idle expiry on the same cache trace. Track the age since the cached object was written and show when fewer refreshes raise the maximum age delivered.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "7e6bfbebb396f70c0c9cc8adf058a749179228a7",
+      "status": "accepted",
+      "suite": "cache-idle-expiry-replay"
     },
     "cache-invalidation-replay": {
       "baseline_commit": "4e542c99845e27f49de9f07fdb4d7f4a68defac5",

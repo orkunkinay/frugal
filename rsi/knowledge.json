@@ -96,6 +96,18 @@
         "traffic"
       ]
     },
+    "cache-idle-age-separation": {
+      "conditions": "Separate idle deadlines from the age since writing. Hold arrivals, invalidations and capacity fixed. Verify content correctness for the actual application.",
+      "evidence": "rsi/evidence/cache-idle-expiry-replay.json",
+      "lesson": "Idle expiry cut three origin reads to one on the hot trace and served a hit 12 seconds after its write. A deliberate invalidation reset its age.",
+      "status": "validated",
+      "tags": [
+        "caching",
+        "freshness",
+        "latency",
+        "measurement"
+      ]
+    },
     "cache-invalidation-scope": {
       "conditions": "Modeled origin counters are conditional on the supplied events. Compare fresh and served content separately. Distributed invalidation, delivery, security, TTL and provider purge costs remain application concerns.",
       "evidence": "rsi/evidence/cache-invalidation.json",

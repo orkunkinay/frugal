@@ -1,0 +1,117 @@
+{
+  "baseline_commit": "8179b8012c428349e128e65f1882164a008537af",
+  "candidate_base": "b3b61373251cc563d389ce811c0ddaba1dfc52ea",
+  "candidate_dirty": false,
+  "elapsed_ms": 17,
+  "passed": true,
+  "protocol_anchor": "7e6bfbebb396f70c0c9cc8adf058a749179228a7",
+  "protocol_digest": "8957da2a6187c23f5c10b6b211100efa99f4a4edd9806443c9c6d946db7ce932",
+  "rows": {
+    "admission": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "6034b50e25c21f088bf21dce3a5f718bcf96170a77ad95242fa8641686955ef1",
+      "target": null
+    },
+    "byte-weighted": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "8e37139a037a4746a442b9e278f79f16af04dbec29ce8b0a6d05d68d1a25a3fc",
+      "target": null
+    },
+    "exact-boundary": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "c6429d13831e9a16364610b89302e8dd8d14241d4b068d91b115da519e667ccf",
+      "target": [
+        2,
+        2,
+        4
+      ]
+    },
+    "explicit-write": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "26f8a9d1545685726d173f530a2f46365762331959f8415049decce7602de4ee",
+      "target": null
+    },
+    "hot": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "26f8a9d1545685726d173f530a2f46365762331959f8415049decce7602de4ee",
+      "target": [
+        3,
+        1,
+        12
+      ]
+    },
+    "invalid-basis": {
+      "correct": false,
+      "error": "cache expiry basis must be write or access",
+      "fixtures": 1,
+      "raw": "26f8a9d1545685726d173f530a2f46365762331959f8415049decce7602de4ee",
+      "target": null
+    },
+    "missing-ttl": {
+      "correct": false,
+      "error": "cache expiry basis requires a TTL",
+      "fixtures": 1,
+      "raw": "f4c9928f934de66c86b17471a961dd50395610dc8f44a24a8857a45b2dacd1af",
+      "target": null
+    },
+    "no-hits": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "170da231b2f562a6be68ef48e56cd8616686243d2ac95863dd18c1d10e97d163",
+      "target": [
+        3,
+        3,
+        null
+      ]
+    },
+    "ordinary": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "26f8a9d1545685726d173f530a2f46365762331959f8415049decce7602de4ee",
+      "target": null
+    },
+    "reset-by-invalidation": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "5c6254816710cdec88388e0d9fe2e4e3e676c17702acbefcbf5222235af01028",
+      "target": [
+        3,
+        2,
+        6
+      ]
+    },
+    "same-time-hits": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "5831a4db9e81c156ad2b0c31aede3ac90e57f0d64e54ebb0d72c0bd3b1f000d6",
+      "target": [
+        1,
+        1,
+        0
+      ]
+    },
+    "seeded": {
+      "correct": true,
+      "error": null,
+      "fixtures": 80,
+      "raw": "3ea2c9966975d3f2685e4716ac6a63249bb82765ac349c7436d60f07a641d3d1",
+      "target": null
+    }
+  },
+  "suite": "cache-idle-expiry-replay",
+  "version": 1
+}
