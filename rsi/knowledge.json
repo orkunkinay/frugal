@@ -277,6 +277,18 @@
         "quality"
       ]
     },
+    "finite-shared-credit-frontier": {
+      "conditions": "Use only when each meter has a finite set of feasible starting states and the choices are independent. Carry the prior envelope if the search cannot finish. Preserve explicit correlated scenarios and use whole-bill comparisons for concrete changes.",
+      "evidence": "rsi/evidence/bounded-joint-credit-frontier.json",
+      "lesson": "A bounded frontier reduced a conservative $10 upper bound to the attainable $3 maximum. All 120 generated cases matched enumeration, and 111 needed no pair search. An adversarial case exhausted its pair limit and retained a conservative upper result.",
+      "status": "validated",
+      "tags": [
+        "billing",
+        "budget",
+        "analysis",
+        "overhead"
+      ]
+    },
     "first-read-http-validator-economics": {
       "conditions": "One worker, authorized requests, complete non-reused representation versions, no remote lookup, and separate variants. Misses, eviction and missing versions fall back to rendering. A cache hit does not skip the handler, and metadata costs and load must be measured for real deployments.",
       "evidence": "rsi/evidence/bounded-first-read-http-validator.json",

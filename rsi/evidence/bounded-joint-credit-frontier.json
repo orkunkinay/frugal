@@ -1,0 +1,143 @@
+{
+  "baseline_commit": "d7b8d9a57efbf6c4dd08af9394b36beb861b9424",
+  "candidate_base": "8770eef297ce950aac7c379072d9af78b01701cd",
+  "candidate_dirty": false,
+  "elapsed_ms": 31,
+  "passed": true,
+  "protocol_anchor": "629f6d3038d16caee482304cc4b28b5ffc8eeab8",
+  "protocol_digest": "eb7123d962c9198719b3f4c54a2532f5bf90ac1cff10c461cfa8384530104fad",
+  "rows": {
+    "cutoff": {
+      "cap": 256,
+      "combinations": 4096,
+      "old": 3190,
+      "result": {
+        "exact": false,
+        "pairs": 254,
+        "upper": 3190,
+        "witness": 0
+      },
+      "target": 1595
+    },
+    "dominated": {
+      "cap": 64,
+      "combinations": 15625,
+      "old": 30,
+      "result": {
+        "exact": true,
+        "pairs": 0,
+        "upper": 30,
+        "witness": 30
+      },
+      "target": 30
+    },
+    "finite-other": {
+      "cap": 64,
+      "combinations": 1,
+      "old": 5,
+      "result": {
+        "exact": true,
+        "pairs": 0,
+        "upper": 5,
+        "witness": 5
+      },
+      "target": 5
+    },
+    "loose-upper": {
+      "cap": 64,
+      "combinations": 3,
+      "old": 10,
+      "result": {
+        "exact": true,
+        "pairs": 4,
+        "upper": 3,
+        "witness": 3
+      },
+      "target": 3
+    },
+    "mixed": {
+      "cap": 64,
+      "combinations": 1,
+      "old": 6,
+      "result": {
+        "exact": true,
+        "pairs": 0,
+        "upper": 6,
+        "witness": 6
+      },
+      "target": 6
+    },
+    "no-addition": {
+      "cap": 64,
+      "combinations": 1,
+      "old": 4,
+      "result": {
+        "exact": true,
+        "pairs": 0,
+        "upper": 4,
+        "witness": 4
+      },
+      "target": 4
+    },
+    "no-credit": {
+      "cap": 64,
+      "combinations": 4,
+      "old": 7,
+      "result": {
+        "exact": true,
+        "pairs": 0,
+        "upper": 7,
+        "witness": 7
+      },
+      "target": 7
+    },
+    "seeded": {
+      "cases": 120,
+      "combinations": 3016,
+      "loose": 9,
+      "matched": 120,
+      "processed_pairs": 42,
+      "targets": "0e88d00fe6c5bf6a94764727b620ab34bf674f1868ac84043d465609e35b95ba",
+      "zero_search": 111
+    },
+    "shared": {
+      "cap": 64,
+      "combinations": 1,
+      "old": 6,
+      "result": {
+        "exact": true,
+        "pairs": 0,
+        "upper": 6,
+        "witness": 6
+      },
+      "target": 6
+    },
+    "unbounded-other": {
+      "cap": 64,
+      "combinations": 1,
+      "old": 6,
+      "result": {
+        "exact": true,
+        "pairs": 0,
+        "upper": 6,
+        "witness": 6
+      },
+      "target": 6
+    },
+    "within-cap": {
+      "cap": 256,
+      "combinations": 128,
+      "old": 104,
+      "result": {
+        "exact": true,
+        "pairs": 254,
+        "upper": 52,
+        "witness": 52
+      },
+      "target": 52
+    }
+  },
+  "suite": "bounded-joint-credit-frontier",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

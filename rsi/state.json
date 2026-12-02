@@ -277,6 +277,7 @@
       "suite": "bounded-first-read-http-validator"
     },
     "bounded-joint-credit-frontier": {
+      "baseline_commit": "d7b8d9a57efbf6c4dd08af9394b36beb861b9424",
       "estimate": {
         "confidence": ".91",
         "effort_usd": 5,
@@ -290,8 +291,12 @@
         "seconds": 58,
         "tokens": 7700
       },
+      "evidence": "rsi/evidence/bounded-joint-credit-frontier.json",
+      "evidence_sha256": "3f5f43d2083f66274c6c03b9552d2451bff22a4e2cd79383af6f332dc6e795cf",
+      "experiment_elapsed_ms": "31",
       "hypothesis": "A grouped upper bill can be loosened by incompatible per-meter maxima. For finite feasible states, retain only nondominated pairs of gross increase and final eligible charge. Stop at a fixed work limit and keep the conservative envelope when exact search is incomplete.",
-      "status": "queued",
+      "protocol_anchor": "629f6d3038d16caee482304cc4b28b5ffc8eeab8",
+      "status": "accepted",
       "suite": "bounded-joint-credit-frontier"
     },
     "cache-absolute-age-cap": {
