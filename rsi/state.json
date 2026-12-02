@@ -115,29 +115,6 @@
       "status": "accepted",
       "suite": "async-model-operation-deadline"
     },
-    "async-model-transport-attempt-boundary": {
-      "baseline_commit": "d8ddeea7b01f3e1c4ffc338c75804dff603ca48a",
-      "estimate": {
-        "confidence": ".9",
-        "effort_usd": 5,
-        "experiment_usd": 0,
-        "generalisability": ".83",
-        "impact_usd": 154,
-        "implementation_usd": 20,
-        "information_usd": 54,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 58,
-        "tokens": 7800
-      },
-      "evidence": "rsi/evidence/async-model-transport-attempt-boundary.json",
-      "evidence_sha256": "d46b26541d9ff9294f104b528662550a831737e61b6d72b1cbc33881d887b030",
-      "experiment_elapsed_ms": "3141",
-      "hypothesis": "A budget enforced before transport can cap physical SDK and application retries across one operation. Verify distinct and shared async scopes, local exception propagation and legitimate recovery boundaries with a mock transport.",
-      "protocol_anchor": "0f7e3e6c7f033996e3ac42fa11a4a723b1c1820c",
-      "status": "accepted",
-      "suite": "async-model-transport-attempt-boundary"
-    },
     "batched-ledger-lifecycle-overhead": {
       "baseline_commit": "6687a8200c19eba02f997042e345478afd4b5d4d",
       "estimate": {
@@ -368,29 +345,6 @@
       "status": "accepted",
       "suite": "cloudflare-queues-monthly-pricing"
     },
-    "cloudflare-r2-rounded-catalog": {
-      "baseline_commit": "8ef26f0e58f7997183af4646ad716bff89d93478",
-      "estimate": {
-        "confidence": ".96",
-        "effort_usd": 3,
-        "experiment_usd": 0,
-        "generalisability": ".9",
-        "impact_usd": 89,
-        "implementation_usd": 13,
-        "information_usd": 28,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 54,
-        "tokens": 7300
-      },
-      "evidence": "rsi/evidence/cloudflare-r2-rounded-catalog.json",
-      "evidence_sha256": "b421c43a0b0074daafb6645631d4b25083d86ef23004cc4447acb742cafea7a7",
-      "experiment_elapsed_ms": "1",
-      "hypothesis": "A dated Cloudflare R2 profile can reproduce three published costs from reviewed monthly meters while preserving free direct egress, separately billed retrieval, storage minimums already reflected in the input, and unknown adjacent product costs.",
-      "protocol_anchor": "b78d377442e2c88a80b354f20671a4400750d1e8",
-      "status": "accepted",
-      "suite": "cloudflare-r2-rounded-catalog"
-    },
     "conditional-shared-usage-delta": {
       "baseline_commit": "994a1838142067220793c0bad9c3829e02d5b68d",
       "estimate": {
@@ -551,29 +505,6 @@
       "protocol_anchor": "de5f5a905467b35b48a7b3907edf2e7889ee7453",
       "status": "accepted",
       "suite": "guided-metered-product-lesson-scope"
-    },
-    "incomplete-candidate-evidence": {
-      "baseline_commit": "d93522d215acd11e91fac0574b46dfa926ec15bf",
-      "estimate": {
-        "confidence": ".86",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".91",
-        "impact_usd": 58,
-        "implementation_usd": 9,
-        "information_usd": 20,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 28,
-        "tokens": 3700
-      },
-      "evidence": "rsi/evidence/incomplete-candidate-evidence.json",
-      "evidence_sha256": "501497a7f1a3c6962bdad03464c7a6a251f9307ec54dc6c471f94ea490675391",
-      "experiment_elapsed_ms": "727",
-      "hypothesis": "Distinguish a rejected hypothesis from an inconclusive trial with explicitly unavailable required measurements. Apply the distinction from a pinned protocol, keep known quality failures as rejections, and verify durable decisions without weakening existing evidence checks.",
-      "protocol_anchor": "2e3b12df3f63d3fc3ead5193e50cd0b830a3f537",
-      "status": "accepted",
-      "suite": "incomplete-candidate-evidence"
     },
     "joint-increment-shared-credit": {
       "baseline_commit": "c5b0413b5fae23b300d2f00bfc2279ac79ad2a53",
@@ -753,29 +684,6 @@
       "protocol_anchor": "f78a94420c3ce48020573d890198136a18837e09",
       "status": "accepted",
       "suite": "observability-retention-peak-replay"
-    },
-    "offline-http-validator-replay": {
-      "baseline_commit": "20458e72cc8c9a13f2a7c9c7c441f195c430d089",
-      "estimate": {
-        "confidence": ".9",
-        "effort_usd": 3,
-        "experiment_usd": 0,
-        "generalisability": ".86",
-        "impact_usd": 75,
-        "implementation_usd": 11,
-        "information_usd": 24,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 50,
-        "tokens": 7000
-      },
-      "evidence": "rsi/evidence/offline-http-validator-replay.json",
-      "evidence_sha256": "5efde5db200aa4275c4dbc0719fa0d1efdb81d44117142341ee960a5c1288f69",
-      "experiment_elapsed_ms": "53",
-      "hypothesis": "A small sanitized trace can identify when digest-only retention avoids renders and when churn undoes the benefit. Count matched bytes saved directly even if unrelated response sizes are missing, and validate projected render counts against the HTTP experiments.",
-      "protocol_anchor": "af9298ccfedf4e74c39e24635837133648acf060",
-      "status": "accepted",
-      "suite": "offline-http-validator-replay"
     },
     "outcome-aware-optional-telemetry": {
       "baseline_commit": "028b3f5082bc1ebc739c4960fb260feb5c8c4224",

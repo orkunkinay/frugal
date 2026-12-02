@@ -420,19 +420,6 @@
         "storage"
       ]
     },
-    "offline-revalidation-work-evidence": {
-      "conditions": "Use ordered authorized requests and independently established matches for exact representations. Digests are initially cold, filled promptly and kept per scope. The replay uses modeled work counts and response body bytes, excluding calls to obtain versions or infrastructure fees.",
-      "evidence": "rsi/evidence/offline-http-validator-replay.json",
-      "lesson": "Three replays matched local HTTP render, hash, response and transfer counters. All 120 seeded controls matched an independent oracle. An exact avoided transfer of 100 bytes remained known even when a response sent by both strategies had unknown size.",
-      "status": "validated",
-      "tags": [
-        "cache",
-        "bandwidth",
-        "rendering",
-        "architecture",
-        "measurement"
-      ]
-    },
     "origin-reuse": {
       "conditions": "Validate regeneration cost, filters, search indexing, and Supabase transfer separately. Production savings remain unmeasured.",
       "evidence": "docs/ambleout.md",
@@ -505,22 +492,6 @@
         "r2"
       ]
     },
-    "r2-operations-and-retrieval-evidence": {
-      "conditions": "Use one alias per R2 billing account. Review storage quantities including applicable minimum retention, and provide retrieved bytes separately from operation counts. Workers and other attached services are separately metered.",
-      "evidence": "rsi/evidence/cloudflare-r2-rounded-catalog.json",
-      "lesson": "The dated profile reproduced published Standard, Infrequent Access and asset-hosting examples. A million actual retrieved gigabytes raised the archive example from $29.90 to $10,019.90, even with the same requests. Free direct egress and retrieval billing are distinct.",
-      "requires_evidence_topics": [
-        "r2"
-      ],
-      "status": "validated",
-      "tags": [
-        "cloudflare",
-        "r2",
-        "storage",
-        "pricing",
-        "bandwidth"
-      ]
-    },
     "r2-standard-storage-daily-peaks": {
       "conditions": "Use aligned billing days and a verified Standard storage scope. Samples alone provide a conditional lower bound. Minimum Infrequent Access residence, retention requirements, object operations and invoice coverage need their own evidence.",
       "evidence": "rsi/evidence/r2-storage-daily-peak-accounting.json",
@@ -574,18 +545,6 @@
         "queues",
         "architecture",
         "reliability"
-      ]
-    },
-    "required-observation-availability": {
-      "conditions": "A frozen paired protocol must name its required observation and quality fields. Declare unavailable data explicitly. Qualified historical decisions continue to use their prior rules. To repeat an inconclusive trial, plan a separately recorded follow-up with evidence for the missing observation.",
-      "evidence": "rsi/evidence/incomplete-candidate-evidence.json",
-      "lesson": "A required measurement declared unavailable can produce an inconclusive decision after protocol and revision checks. A known candidate quality failure still rejects. Sixteen controls exercised clean recording, invalid input, archival and independently verified reconsideration of a saved label.",
-      "status": "validated",
-      "tags": [
-        "evidence",
-        "experiments",
-        "correctness",
-        "planning"
       ]
     },
     "review-declared-queue-delivery-controls": {
@@ -643,18 +602,6 @@
         "sampling",
         "quality",
         "overhead"
-      ]
-    },
-    "shared-async-transport-attempt-boundary": {
-      "conditions": "Select limits against successful recovery and product requirements. The prototype counts reservations before one SDK's in-process transport, and its shared state applies only within a single event loop. It does not measure provider billing.",
-      "evidence": "rsi/evidence/async-model-transport-attempt-boundary.json",
-      "lesson": "A request hook capped sustained model failure at four physical calls instead of nine. Recovery on the sixth request remained possible with a cap of six, but recovery on the seventh was withheld. Two async workers sharing a three-attempt scope used three requests in total.",
-      "status": "validated",
-      "tags": [
-        "ai",
-        "runtime",
-        "budget",
-        "reliability"
       ]
     },
     "shared-credit-marginal-spend": {
