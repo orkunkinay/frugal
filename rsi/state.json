@@ -253,29 +253,6 @@
       "status": "accepted",
       "suite": "bounded-cache-version-refresh"
     },
-    "bounded-first-read-http-validator": {
-      "baseline_commit": "8b3fe7987bb78893ff30e3ce77427d5c600a08ac",
-      "estimate": {
-        "confidence": ".85",
-        "effort_usd": 3,
-        "experiment_usd": 0,
-        "generalisability": ".87",
-        "impact_usd": 73,
-        "implementation_usd": 10,
-        "information_usd": 25,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 48,
-        "tokens": 6500
-      },
-      "evidence": "rsi/evidence/bounded-first-read-http-validator.json",
-      "evidence_sha256": "ba42e098b686a477677fe1f84b85ee685df41d287dfee37956dfbbaed3b23d8f",
-      "experiment_elapsed_ms": "437",
-      "hypothesis": "When authorization already supplies an authoritative representation version, remember a bounded set of verified digests on first read. Compare the new metadata cost with warm, cold, changing, and churned revalidation, without rendering unused publication variants.",
-      "protocol_anchor": "61a45df99e3076f6bdc490ee0fff3adadbced541",
-      "status": "accepted",
-      "suite": "bounded-first-read-http-validator"
-    },
     "bounded-joint-credit-frontier": {
       "baseline_commit": "d7b8d9a57efbf6c4dd08af9394b36beb861b9424",
       "estimate": {
@@ -413,29 +390,6 @@
       "protocol_anchor": "5b43b59e92de6f58aaa6606fdf877d6760ce9d5f",
       "status": "accepted",
       "suite": "combined-response-token-residual"
-    },
-    "conditional-payload-work-transfer": {
-      "baseline_commit": "03b1134ee33b27e2f127a23d9baf8aa7676de056",
-      "estimate": {
-        "confidence": ".81",
-        "effort_usd": 4,
-        "experiment_usd": 0,
-        "generalisability": ".9",
-        "impact_usd": 83,
-        "implementation_usd": 14,
-        "information_usd": 37,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 50,
-        "tokens": 6700
-      },
-      "evidence": "rsi/evidence/conditional-payload-work-transfer.json",
-      "evidence_sha256": "a494069aa5504dc2b60a54d3f0d5bb78a01673eb0e7d8ffaaf076aad300384a8",
-      "experiment_elapsed_ms": "279",
-      "hypothesis": "Revalidating after serializing may reduce transfer but retain all render work. Digest checks moved to publication can reduce serving work, with measurable extra publication work where reuse is insufficient.",
-      "protocol_anchor": "8ad8db35dfe578c0233ecfaffb1fe38c992f9115",
-      "status": "accepted",
-      "suite": "conditional-payload-work-transfer"
     },
     "continuous-marginal-meter-bounds": {
       "baseline_commit": "9ad931419bdd51a8b76eec406c380870ce685b0f",
@@ -1301,29 +1255,6 @@
       "status": "accepted",
       "suite": "supabase-exact-count-cost-signal"
     },
-    "trace-specific-lesson-eligibility": {
-      "baseline_commit": "2a85ee487d955024f3ab9868960dedd336f54762",
-      "estimate": {
-        "confidence": ".86",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".84",
-        "impact_usd": 45,
-        "implementation_usd": 6,
-        "information_usd": 16,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 27,
-        "tokens": 3410
-      },
-      "evidence": "rsi/evidence/trace-specific-lesson-eligibility.json",
-      "evidence_sha256": "37780d4ab3f02c062256917e52cf63054c7b39c1ba80c167e8bfbf883858998e",
-      "experiment_elapsed_ms": "6",
-      "hypothesis": "Require narrow topic evidence for lessons that assume a particular trigger or provider path during scoped route retrieval. A generic Vercel hosting tag should not select Beta Schedules or Cron advice for a route without a matching trace signal.",
-      "protocol_anchor": "fcd72bb099d8aaee99594308f46f495c211c45b7",
-      "status": "accepted",
-      "suite": "trace-specific-lesson-eligibility"
-    },
     "transferable-cache-scope-allocation": {
       "baseline_commit": "fe703fe4848633c2498bb414416dc4c7d58f8b80",
       "estimate": {
@@ -1392,29 +1323,6 @@
       "protocol_anchor": "91a872d9b2edca3369968fadf7244cdab8d92829",
       "status": "accepted",
       "suite": "versioned-compression-verdict-reuse"
-    },
-    "weighted-cache-object-admission": {
-      "baseline_commit": "c4ef18b8a9e45bedf00d2ca6d337b90081b6a40c",
-      "estimate": {
-        "confidence": ".86",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".91",
-        "impact_usd": 62,
-        "implementation_usd": 7,
-        "information_usd": 14,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 26,
-        "tokens": 3450
-      },
-      "evidence": "rsi/evidence/weighted-cache-object-admission.json",
-      "evidence_sha256": "ada431b600f822f32568451873306c47d298037f3bce3ed815123fe9ef34bbd5",
-      "experiment_elapsed_ms": "8",
-      "hypothesis": "Separate the cache budget from a maximum admitted object footprint. Verify when bypassing large objects saves origin work, when it increases it, and when origin reads and transfer tell different stories.",
-      "protocol_anchor": "e1c16dc198a1ab63c243c26e8b4317ea8d19d70e",
-      "status": "accepted",
-      "suite": "weighted-cache-object-admission"
     },
     "wrangler-r2-declaration-discovery": {
       "baseline_commit": "9013b4173b1f2395213388cd27cbe13a5154b037",

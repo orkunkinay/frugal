@@ -182,18 +182,6 @@
         "concurrency"
       ]
     },
-    "conditional-http-work-transfer": {
-      "conditions": "A 304 still reaches this handler. The publication variant needs authoritative per-representation digests and permission checks before reuse. Count all publication variants, cache metadata, and provider charges separately.",
-      "evidence": "rsi/evidence/conditional-payload-work-transfer.json",
-      "lesson": "Serving-time and publish-time digest checks both cut a warm local HTTP replay from 73,530 body bytes to 2,451 with 30 requests. The warm replay needed 30 total renders late and 3 early, while the cold replay needed 20 versus 60. All client-visible content and denials matched.",
-      "status": "validated",
-      "tags": [
-        "cache",
-        "bandwidth",
-        "rendering",
-        "architecture"
-      ]
-    },
     "conditional-r2-write-effect-versus-attempts": {
       "conditions": "The source documents billing for a failed authorized conditional PutObject. The fixture models immutable versions and local request joining. Keep scope and expected digest in the key, authorize first, and account for independent workers, receipt loss and external coordination separately.",
       "evidence": "rsi/evidence/r2-conditional-publish-attempt-cost.json",
@@ -286,19 +274,6 @@
         "billing",
         "budget",
         "analysis",
-        "overhead"
-      ]
-    },
-    "first-read-http-validator-economics": {
-      "conditions": "One worker, authorized requests, complete non-reused representation versions, no remote lookup, and separate variants. Misses, eviction and missing versions fall back to rendering. A cache hit does not skip the handler, and metadata costs and load must be measured for real deployments.",
-      "evidence": "rsi/evidence/bounded-first-read-http-validator.json",
-      "lesson": "Remembering just the first digest cut 30 warm renders to one with no publication renders. Wide cold demand and two-slot cyclic churn added metadata operations without reducing renders. Eight matched HTTP variants retained client-visible results and identical transfer.",
-      "status": "validated",
-      "tags": [
-        "cache",
-        "bandwidth",
-        "rendering",
-        "architecture",
         "overhead"
       ]
     },
@@ -593,18 +568,6 @@
         "pricing",
         "storage",
         "allowance",
-        "analysis"
-      ]
-    },
-    "scoped-topic-prerequisites": {
-      "conditions": "A scoped trace cannot prove a trigger is absent. Apply prerequisite tags only to lessons that need scoped evidence, and use an explicit narrow topic when separate evidence supports it.",
-      "evidence": "rsi/evidence/trace-specific-lesson-eligibility.json",
-      "lesson": "The unscheduled Vercel fixture stopped receiving Beta Schedules advice after requiring the narrow matching topic. Legacy, Beta and plain routes selected separate relevant lessons, and the general catalogue and manual search stayed unchanged.",
-      "status": "validated",
-      "tags": [
-        "knowledge",
-        "routing",
-        "scheduling",
         "analysis"
       ]
     },
