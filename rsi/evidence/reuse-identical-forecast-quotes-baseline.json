@@ -1,0 +1,89 @@
+{
+  "candidate_base": "8830a04b2f59b24b763e7de34fb37fe4d8685526",
+  "candidate_dirty": false,
+  "elapsed_ms": 74,
+  "passed": null,
+  "protocol_anchor": "8830a04b2f59b24b763e7de34fb37fe4d8685526",
+  "protocol_digest": "83dc81292fc759af719540074876d1546e31120b46abffa739a1ed10a87f3bd7",
+  "rows": {
+    "budget-crossing": {
+      "calls": 7,
+      "digest": "f96a298f64bde383da4e928394575aeb5a17edfc76b4d51c02688f5b742ed59e",
+      "error": null,
+      "independent": true,
+      "median_us": 114.5
+    },
+    "changed-event": {
+      "calls": 4,
+      "digest": "4d8798356a0095218813e788a10af7257e0fdc17096da133dcee8efd455e9959",
+      "error": null,
+      "independent": true,
+      "median_us": 71.7
+    },
+    "headroom": {
+      "calls": 4,
+      "digest": "98c2fb51018d40dc0ce60827bb5506f2f01d61750369ff2a1272c760635db148",
+      "error": null,
+      "independent": true,
+      "median_us": 83.8
+    },
+    "missing-meter": {
+      "calls": 3,
+      "digest": "59a2afd7c5808cfe82419f471ee1c518880bfe661e263d96ba10ecce6dcbb4e1",
+      "error": null,
+      "independent": true,
+      "median_us": 55.6
+    },
+    "same-rate-event": {
+      "calls": 4,
+      "digest": "537e2d4057c01dff3a9c668387033c376a3ef552856162b2c4546bb608a524d3",
+      "error": null,
+      "independent": true,
+      "median_us": 71.5
+    },
+    "stale": {
+      "calls": 3,
+      "digest": "698256539d082a1e4beec1e1a8207da1bc0c73e9324d074d04663ce56d8b6ffb",
+      "error": null,
+      "independent": true,
+      "median_us": 54.7
+    },
+    "steady": {
+      "calls": 3,
+      "digest": "4200a35c73acf4e90f275a5f5af8cd4f84deaa225569ce815594a7dc8276c8b8",
+      "error": null,
+      "independent": true,
+      "median_us": 66.8
+    },
+    "unit-mismatch": {
+      "calls": 0,
+      "digest": "64b662464d65098d474762b830ea1f67488f5af9b51b9a55e1378179bb378120",
+      "error": "forecast meter unit differs from billing scope",
+      "independent": true,
+      "median_us": 16.7
+    },
+    "unpriced": {
+      "calls": 0,
+      "digest": "76e4fa0fe039bda3014e0b94f8972a16f6a6d935956bc5a434d2d7f41b66b9b5",
+      "error": null,
+      "independent": true,
+      "median_us": 12.5
+    },
+    "wide-distinct": {
+      "calls": 3,
+      "digest": "97acd88bc87df329331f434e1b703176d6ffa63b6652bad0b5b9b28063e631f0",
+      "error": null,
+      "independent": true,
+      "median_us": 2912.8
+    },
+    "wide-steady": {
+      "calls": 3,
+      "digest": "a3beca6cb569856cacb35fc896532c73ca7acbc91154ea4d268cf7af9c191f46",
+      "error": null,
+      "independent": true,
+      "median_us": 3155.2
+    }
+  },
+  "suite": "reuse-identical-forecast-quotes",
+  "version": 1
+}
