@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "suites": {
+    "prompt-shortening-under-cache-threshold": {
+      "scenarios": ["warm", "fragmented", "one-off", "stays-cacheable", "both-uncached",
+                    "equal-delta", "shortened-restarts", "missing-usage", "stale", "mismatched-demand"],
+      "comparable": ["warm", "fragmented", "one-off", "stays-cacheable", "both-uncached", "equal-delta",
+                     "shortened-restarts"],
+      "quality": "Accept the claim that a shorter reusable prompt always reduces or preserves cost only if no matched, priced workload becomes more expensive and at least one improves. Compare identical request volume, suffix and output assumptions. Verify quoted costs with independent arithmetic and leave missing counters, stale prices and mismatched demand unavailable."
+    }
+  }
+}
