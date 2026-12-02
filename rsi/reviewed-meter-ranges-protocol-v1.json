@@ -12,7 +12,7 @@
         "known-crossing": {"bounds": [4, 4, "higher"]},
         "through-crossing": {"bounds": [0, 4, "undecided"]},
         "closed-exact": {"bounds": [0, 0, "same"]},
-        "closed-just-above": {"bounds": [0, 0, "same"]},
+        "closed-just-above": {"bounds": [4, 4, "higher"]},
         "open-lower-floor": {"bounds": [2, 2, "higher"]},
         "finite-covered": {"bounds": [0, 0, "same"]},
         "finite-too-wide": {"bounds": null},

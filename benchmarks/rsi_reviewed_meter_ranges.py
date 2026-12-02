@@ -41,8 +41,6 @@ def reviewed_fixture(name):
         low = high = 10
     elif name == "closed-just-above":
         low = high = "10.000000000000000000000000000001"
-        before = workload(0, 0, 1)
-        after = workload(0, 0, 2)
     elif name == "open-lower-floor":
         plans["meters"]["shared"] = dict(unit="count", included=5, tiers=[dict(up_to=None, price=2)])
         low, high = 10, None
