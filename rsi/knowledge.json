@@ -60,18 +60,6 @@
         "overhead"
       ]
     },
-    "bounded-git-ancestry-audit": {
-      "conditions": "Only positive paths from the bounded Git history replace calls. Missing objects and incomplete proof use native validation. Single-record verification and quick audits do not build the graph.",
-      "evidence": "rsi/evidence/bounded-audit-ancestry.json",
-      "lesson": "A 61-decision audit needed 62 Git subprocesses instead of 242. Rehashed tree, missing and reversed candidates still failed, including when native fallback was needed.",
-      "status": "validated",
-      "tags": [
-        "git",
-        "evidence",
-        "overhead",
-        "analysis"
-      ]
-    },
     "bounded-rank-alternatives": {
       "conditions": "Time, context and trial-count budgets remain hard limits. Larger queues still use heuristics and may miss optimal plans. Small feasible queues retain exact search. The synthetic changes are scheduling evidence without observed dollar savings.",
       "evidence": "rsi/evidence/bounded-multi-order-scheduling.json",
@@ -94,18 +82,6 @@
         "measurement",
         "traffic",
         "bandwidth"
-      ]
-    },
-    "cache-capacity-trace-order": {
-      "conditions": "Bounded cold-start LRU replay assumes caller-reviewed cache eligibility and ordered requests. No TTL, invalidations, cache sharing or provider-specific accounting was tested. Privacy requires mapping actual keys to opaque IDs locally. Use a timed replay when gaps can exceed the freshness window. Capacity in bytes needs the stored footprint separately from origin transfer. Bypass for large objects can make hit rates nonmonotone. Compare both read count and transfer before changing admission.",
-      "evidence": "rsi/evidence/weighted-cache-object-admission.json",
-      "lesson": "Cold traffic required 1,000 origin reads at every tested size versus 40 under the recycled warm estimate. Two traces with the same key frequencies and capacities differed from 40 to 1,000 origin reads just because request order changed. A two-slot timed cache needed six reads instead of two when requests were separated by expiry. Timely removal also preserved a fresh entry in another fixture. On one trace, permitting an oversized object at the larger byte capacity raised origin reads from four to eight. In one admission replay, one fewer origin read almost doubled transferred bytes.",
-      "status": "validated",
-      "tags": [
-        "caching",
-        "bandwidth",
-        "forecasts",
-        "traffic"
       ]
     },
     "cache-cleanup-residency": {
@@ -564,17 +540,6 @@
         "storage",
         "database",
         "freshness"
-      ]
-    },
-    "route-static-cost-evidence": {
-      "conditions": "Use resolved import paths to narrow investigation. Imports and possible hosting establish potential meters. Group paths in one trace command to share the scan and edge index. Frugal indexes evidence only for larger inventories.",
-      "evidence": "rsi/evidence/trace-evidence-sharing.json",
-      "lesson": "Large route batches share evidence lookup while preserving each report. Field reads fell from 96,403 to 6,173 for sparse evidence and from 240,308 to 13,214 for dense evidence. The two Ambleout archives used the small-inventory path.",
-      "status": "validated",
-      "tags": [
-        "analysis",
-        "architecture",
-        "vercel"
       ]
     },
     "separate-workload-regimes": {
