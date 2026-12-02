@@ -89,6 +89,9 @@ def cli():
     import_cloudflare = commands.add_parser("import-cloudflare", help="normalize offline Workers Analytics estimates")
     import_cloudflare.add_argument("export")
 
+    import_r2 = commands.add_parser("import-r2-operations", help="classify offline Cloudflare R2 action estimates")
+    import_r2.add_argument("export")
+
     import_supabase = commands.add_parser("import-supabase", help="split reviewed Supabase dashboard egress")
     import_supabase.add_argument("export")
 
@@ -182,6 +185,10 @@ def run(args):
         from engine.imports import cloudflare_snapshot
 
         return cloudflare_snapshot(load(args.export)), 0
+    if args.command == "import-r2-operations":
+        from engine.r2 import operations_snapshot
+
+        return operations_snapshot(load(args.export)), 0
     if args.command == "import-supabase":
         from engine.imports import supabase_snapshot
 

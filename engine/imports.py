@@ -281,19 +281,22 @@ def compare_vercel_attribution(document):
         return result
 
 
+def cloudflare_export_rows(response, dataset):
+    if response.get("errors") not in (None, []):
+        raise ValueError("Cloudflare Analytics response contains errors")
+    accounts = response["data"]["viewer"]["accounts"]
+    if not isinstance(accounts, list) or len(accounts) != 1:
+        raise ValueError("expected an export scoped to one Cloudflare account")
+    return accounts[0][dataset]
+
+
 def cloudflare_snapshot(document):
     """Normalize a reviewed single-account, ungrouped Workers Analytics export."""
     versioned(document)
     account = identifier(document["account"])
     scope = identifier(document["scope"])
     period = utc_window(document["window"])
-    response = document["response"]
-    if response.get("errors") not in (None, []):
-        raise ValueError("Cloudflare Analytics response contains errors")
-    accounts = response["data"]["viewer"]["accounts"]
-    if not isinstance(accounts, list) or len(accounts) != 1:
-        raise ValueError("expected an export scoped to one Cloudflare account")
-    rows = accounts[0]["workersInvocationsAdaptive"]
+    rows = cloudflare_export_rows(document["response"], "workersInvocationsAdaptive")
     if not isinstance(rows, list) or len(rows) > 1 or (rows and rows[0].get("dimensions") not in (None, {})):
         raise ValueError("expected one ungrouped Cloudflare Workers summary")
     amounts = rows[0]["sum"] if rows else {}

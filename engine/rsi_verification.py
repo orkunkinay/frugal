@@ -13,6 +13,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "r2-action-analytics-import": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "wrangler-r2-declaration-discovery": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "cloudflare-r2-rounded-catalog": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                      "benchmarks/rsi_billing_increments.py"),
@@ -231,6 +232,8 @@ SUITES = {
     "incomplete-candidate-evidence": ("rsi/evidence-completeness-protocol-v1.json",
                                       "benchmarks/rsi_evidence_completeness.py"),
     "paired-net-value-scenarios": ("rsi/paired-net-value-protocol-v1.json", "benchmarks/rsi_paired_net_value.py"),
+    "r2-action-analytics-import": ("rsi/r2-operation-analytics-protocol-v1.json",
+                                  "benchmarks/rsi_r2_operations_import.py"),
     "wrangler-r2-declaration-discovery": ("rsi/r2-binding-discovery-protocol-v1.json",
                                          "benchmarks/rsi_r2_binding_discovery.py"),
     "cloudflare-r2-rounded-catalog": ("rsi/cloudflare-r2-price-protocol-v1.json",
@@ -1241,6 +1244,18 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                          and (key in contract["invalid"] or (row["equals"] is True
                               and [row["values"], row["diag"]] == contract["expected"][key]))
                          for key, row in rows.items())
+        elif suite == "r2-action-analytics-import":
+            passed = rows["workers"] == reference["workers"]
+            for name, row in rows.items():
+                if name == "workers":
+                    continue
+                passed &= (reference[name] == {"available": False} and row["available"] is True
+                           and row["private"] is row["unchanged"] is True
+                           and row["error"] == contract["errors"].get(name))
+                if row["error"] is None:
+                    passed &= (row["scoped"] is row["partial"] is True
+                               and [row["totals"], row["truncated"], row["unclassified"], row["missing"],
+                                    row["operations"]] == contract["expected"][name])
         elif suite == "wrangler-r2-declaration-discovery":
             passed = True
             for name, row in rows.items():
