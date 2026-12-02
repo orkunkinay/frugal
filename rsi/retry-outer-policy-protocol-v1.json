@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "suites": {
+    "model-retry-outer-provider-signals": {
+      "versions": {"openai": "3.61.0", "httpx2": "2.17.0"},
+      "scenarios": ["sustained", "recovery", "regular", "provider-stop", "long-delay", "short-delay",
+                    "dated-delay", "past-deadline", "inner-deadline", "invalid-delay", "connection"],
+      "guarded": {
+        "sustained": [9, 4500, "http-500"],
+        "recovery": [6, 3000, "resp_fixture"],
+        "regular": [3, 1500, "resp_fixture"],
+        "provider-stop": [1, 0, "http-500"],
+        "long-delay": [1, 0, "http-500"],
+        "short-delay": [4, 3500, "resp_fixture"],
+        "dated-delay": [4, 4000, "resp_fixture"],
+        "past-deadline": [3, 1500, "http-500"],
+        "inner-deadline": [2, 10000, "resp_fixture"],
+        "invalid-delay": [4, 1500, "resp_fixture"],
+        "connection": [5, 2000, "resp_fixture"]
+      }
+    }
+  }
+}

@@ -616,6 +616,24 @@
       "status": "accepted",
       "suite": "measured-workload-partition-gate"
     },
+    "model-retry-outer-provider-signals": {
+      "estimate": {
+        "confidence": ".89",
+        "effort_usd": 5,
+        "experiment_usd": 0,
+        "generalisability": ".85",
+        "impact_usd": 145,
+        "implementation_usd": 20,
+        "information_usd": 56,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 58,
+        "tokens": 7900
+      },
+      "hypothesis": "Guarding the application layer against provider stop and delay signals should avoid redundant attempts while preserving existing recoveries. Compare it with moving every attempt into the SDK and track virtual delays as a quality control.",
+      "status": "queued",
+      "suite": "model-retry-outer-provider-signals"
+    },
     "nested-model-retry-clamp": {
       "baseline_commit": "9670b30689d5e4724b081cc02123f019e0811d9f",
       "estimate": {
