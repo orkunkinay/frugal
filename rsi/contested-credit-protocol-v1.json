@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "suites": {
+    "decision-led-joint-credit-refinement": {
+      "scenarios": ["admit", "deny", "unknown", "obvious-admit", "obvious-deny", "no-budget", "short-proof", "seeded"],
+      "trials": 80,
+      "minimum_resolved": 6,
+      "expected": {
+        "admit": [1591, 1599, "within", false],
+        "deny": [1591, 1599, "exceeds", false],
+        "unknown": [1591, 1599, "unknown", false],
+        "obvious-admit": [0, 3190, "within", true],
+        "obvious-deny": [10, 3200, "exceeds", true],
+        "no-budget": [0, 3190, "unknown", true],
+        "short-proof": [52, 52, "within", false]
+      }
+    }
+  }
+}
