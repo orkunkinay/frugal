@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "suites": {
+    "deadline-aware-ledger-batch-replay": {
+      "scenarios": ["bursty", "sparse", "urgent", "ready-burst", "included-at-deadline", "one-item", "empty",
+                    "large-gap", "bad-order", "negative-delay", "boolean-time", "bad-cap", "oversize", "max-jobs", "seeded"],
+      "seeded_trials": 100,
+      "errors": {
+        "bad-order": "job ready times must be nondecreasing elapsed milliseconds",
+        "negative-delay": "job wait must be a bounded whole number of milliseconds",
+        "boolean-time": "job ready times must be nondecreasing elapsed milliseconds",
+        "bad-cap": "batch size must be a whole number from 1 to 32",
+        "oversize": "replay at most 20,000 ready jobs"
+      },
+      "targets": {
+        "bursty": [[8, 0, 0, 0, 1], [2, 3, 3, 12, 4]],
+        "sparse": [[3, 0, 0, 0, 1], [3, 5, 5, 15, 1]],
+        "urgent": [[5, 0, 0, 0, 1], [2, 3, 3, 5, 3]],
+        "ready-burst": [[3, 0, 0, 0, 3], [3, 20, 20, 20, 3]],
+        "included-at-deadline": [[3, 0, 0, 0, 2], [2, 2, 2, 2, 3]],
+        "one-item": [[3, 0, 0, 0, 1], [3, 0, 0, 0, 1]],
+        "empty": [[0, 0, 0, 0, 0], [0, 0, 0, 0, 0]],
+        "large-gap": [[2, 0, 0, 0, 1], [2, 2, 2, 3, 1]],
+        "max-jobs": [[20000, 0, 0, 0, 1], [625, 31, 30, 310000, 32]]
+      },
+      "quality": "Preserve FIFO, every ready job, capacity, and each caller-specified maximum group formation delay. Compare immediate batching on the same readiness trace. The delayed replay must reach the minimum possible FIFO batch count against an independent oracle. Include sparse and preformed cases where waiting saves no groups. Keep the report bounded and distinguish simulated wait from measured ledger or end-to-end latency."
+    }
+  }
+}
