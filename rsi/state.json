@@ -685,6 +685,24 @@
       "status": "rejected",
       "suite": "nested-model-retry-clamp"
     },
+    "observability-retention-peak-replay": {
+      "estimate": {
+        "confidence": ".96",
+        "effort_usd": 4,
+        "experiment_usd": 0,
+        "generalisability": ".96",
+        "impact_usd": 160,
+        "implementation_usd": 10,
+        "information_usd": 49,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 50,
+        "tokens": 6800
+      },
+      "hypothesis": "Equal accepted log bytes can cause different storage costs when retention crosses a billing boundary. Reuse daily peak logic and test both cohorts accepted before a cycle and the exact instant one batch expires as another arrives.",
+      "status": "queued",
+      "suite": "observability-retention-peak-replay"
+    },
     "offline-http-validator-replay": {
       "baseline_commit": "20458e72cc8c9a13f2a7c9c7c441f195c430d089",
       "estimate": {

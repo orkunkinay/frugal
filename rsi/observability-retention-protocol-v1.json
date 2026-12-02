@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "suites": {
+    "observability-retention-peak-replay": {
+      "scenarios": [
+        "early",
+        "late",
+        "next",
+        "transition",
+        "simultaneous",
+        "delayed",
+        "exit-boundary",
+        "uncovered",
+        "thirty-one",
+        "inverted",
+        "early-visibility",
+        "fractional-bytes",
+        "non-aligned",
+        "too-many",
+        "empty",
+        "seeded"
+      ],
+      "trials": 90,
+      "expected": {
+        "early": {
+          "ingestion": "120",
+          "storage": "28",
+          "accepted": "120000000000",
+          "stored_peak_sum": "840000000000",
+          "cost": "19.3",
+          "floor": null,
+          "ingested_floor": null
+        },
+        "late": {
+          "ingestion": "120",
+          "storage": "8",
+          "accepted": "120000000000",
+          "stored_peak_sum": "240000000000",
+          "cost": "17.5",
+          "floor": null,
+          "ingested_floor": null
+        },
+        "next": {
+          "ingestion": "0",
+          "storage": "20",
+          "accepted": "0",
+          "stored_peak_sum": "600000000000",
+          "cost": "1",
+          "floor": null,
+          "ingested_floor": null
+        },
+        "transition": {
+          "ingestion": "0",
+          "storage": "12",
+          "accepted": "0",
+          "stored_peak_sum": "360000000000",
+          "cost": "0.2",
+          "floor": null,
+          "ingested_floor": null
+        },
+        "simultaneous": {
+          "ingestion": "130",
+          "storage": "4.333333333333333333333333333334",
+          "accepted": "130000000000",
+          "stored_peak_sum": "130000000000",
+          "cost": "20",
+          "floor": null,
+          "ingested_floor": null
+        },
+        "delayed": {
+          "ingestion": "30",
+          "storage": "3",
+          "accepted": "30000000000",
+          "stored_peak_sum": "90000000000",
+          "cost": "0",
+          "floor": null,
+          "ingested_floor": null
+        },
+        "exit-boundary": {
+          "ingestion": "0",
+          "storage": "0",
+          "accepted": "0",
+          "stored_peak_sum": "0",
+          "cost": "0",
+          "floor": null,
+          "ingested_floor": null
+        },
+        "uncovered": {
+          "ingestion": null,
+          "storage": null,
+          "accepted": "120000000000",
+          "stored_peak_sum": "840000000000",
+          "cost": null,
+          "floor": "28",
+          "ingested_floor": "120"
+        },
+        "thirty-one": {
+          "ingestion": "0",
+          "storage": "62",
+          "accepted": "0",
+          "stored_peak_sum": "1860000000000",
+          "cost": "5.2",
+          "floor": null,
+          "ingested_floor": null
+        },
+        "inverted": {
+          "error": "cohorts require ordered ingestion and queryable times"
+        },
+        "early-visibility": {
+          "error": "cohorts require ordered ingestion and queryable times"
+        },
+        "fractional-bytes": {
+          "error": "observability sizes require whole bytes"
+        },
+        "non-aligned": {
+          "error": "replay requires 1\u201331 whole aligned UTC days"
+        },
+        "too-many": {
+          "error": "provide at most 20,000 observability cohorts"
+        },
+        "empty": {
+          "ingestion": "0",
+          "storage": "0",
+          "accepted": "0",
+          "stored_peak_sum": "0",
+          "cost": "0",
+          "floor": null,
+          "ingested_floor": null
+        }
+      },
+      "quality": "Reconcile complete and known-partial ingested bytes and daily peak queryable storage as distinct meters. Preserve preceding-cycle storage, half-open windows and same-time expiries without charging pre-window ingestion or inventing coverage. Match distinct timing cases with the same accepted bytes against the dated official tariff."
+    }
+  }
+}
