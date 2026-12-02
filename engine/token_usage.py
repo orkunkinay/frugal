@@ -79,26 +79,55 @@ def normalize_token_usage(document):
     return result
 
 
-def normalize_anthropic_messages(document):
-    """Read a reviewed Messages usage object with separate cache lifetimes."""
+def reviewed_provider_usage(document, fields):
     versioned(document)
     required = {"version", "scope", "source", "account", "usage"}
     if not required <= document.keys() <= required | {"workload", "window"}:
-        raise ValueError("expected a reviewed Messages usage envelope")
+        raise ValueError("expected a reviewed provider token usage envelope")
     usage = document["usage"]
-    counters = {"input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens",
-                "cache_creation"}
-    if not isinstance(usage, dict) or not usage or not usage.keys() <= counters:
-        raise ValueError("expected only supported Messages token counters")
-    creation = usage.get("cache_creation")
-    if creation is None:
-        creation = {}
+    if not isinstance(usage, dict) or not usage or not usage.keys() <= fields:
+        raise ValueError("expected only supported provider token counters")
+    return {key: value for key, value in document.items() if key != "usage"}, usage
+
+
+def usage_details(value, allowed, label):
+    if value is None:
+        return {}
+    if not isinstance(value, dict) or not value.keys() <= allowed:
+        raise ValueError(f"expected supported {label}")
+    return value
+
+
+def normalize_anthropic_messages(document):
+    """Read a reviewed Messages usage object with separate cache lifetimes."""
+    reviewed, usage = reviewed_provider_usage(
+        document, {"input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens",
+                   "cache_creation"})
     lifetimes = {"ephemeral_5m": "ephemeral_5m_input_tokens", "ephemeral_1h": "ephemeral_1h_input_tokens"}
-    if not isinstance(creation, dict) or not creation.keys() <= set(lifetimes.values()):
-        raise ValueError("expected supported Messages cache lifetimes")
-    reviewed = {key: value for key, value in document.items() if key != "usage"}
+    creation = usage_details(usage.get("cache_creation"), set(lifetimes.values()), "Messages cache lifetimes")
     reviewed.update(input_accounting="uncached", input_tokens=usage.get("input_tokens"),
                     output_tokens=usage.get("output_tokens"), cache_read_tokens=usage.get("cache_read_input_tokens"),
                     cache_write_tokens=usage.get("cache_creation_input_tokens"),
+                    cache_write_buckets={name: creation.get(field) for name, field in lifetimes.items()})
+    return normalize_token_usage(reviewed)
+
+
+def normalize_openai_responses(document):
+    """Read reviewed inclusive Responses usage and disjoint billed token classes."""
+    reviewed, usage = reviewed_provider_usage(
+        document, {"input_tokens", "output_tokens", "input_tokens_details", "output_tokens_details", "total_tokens"})
+    inputs = usage_details(usage.get("input_tokens_details"),
+                           {"cached_tokens", "cache_write_tokens", "cache_write_tokens_details"}, "Responses input details")
+    outputs = usage_details(usage.get("output_tokens_details"), {"reasoning_tokens"}, "Responses output details")
+    lifetimes = {"ttl_30m": "ttl_30m_tokens", "ttl_12h": "ttl_12h_tokens"}
+    creation = usage_details(inputs.get("cache_write_tokens_details"), set(lifetimes.values()), "Responses cache lifetimes")
+    input_count, output_count, aggregate = (token_count(usage.get(field)) for field in
+                                            ("input_tokens", "output_tokens", "total_tokens"))
+    known = (input_count or 0) + (output_count or 0)
+    if aggregate is not None and (known > aggregate or (None not in (input_count, output_count) and known != aggregate)):
+        raise ValueError("response token totals do not reconcile")
+    reviewed.update(input_accounting="total", input_tokens=input_count, output_tokens=output_count,
+                    cache_read_tokens=inputs.get("cached_tokens"), cache_write_tokens=inputs.get("cache_write_tokens"),
+                    reasoning_tokens=outputs.get("reasoning_tokens"),
                     cache_write_buckets={name: creation.get(field) for name, field in lifetimes.items()})
     return normalize_token_usage(reviewed)

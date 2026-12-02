@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "direct-responses-cache-meter-import": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                            "benchmarks/rsi_messages_token_import.py"),
     "direct-messages-cache-meter-import": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "async-worker-failure-contract-transfer": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                               "benchmarks/rsi_bounded_async_tasks.py"),
@@ -116,6 +118,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "direct-responses-cache-meter-import": ("rsi/responses-token-import-protocol-v1.json",
+                                            "benchmarks/rsi_responses_token_import.py"),
     "direct-messages-cache-meter-import": ("rsi/messages-token-import-protocol-v1.json",
                                           "benchmarks/rsi_messages_token_import.py"),
     "async-worker-failure-contract-transfer": ("rsi/async-failure-contract-protocol-v1.json",
@@ -1118,6 +1122,13 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                          and (key in contract["invalid"] or (row["match"] is True and row["scoped"] is True
                               and row["counters"] == contract["targets"][key][0]
                               and row["diagnostics"] == contract["targets"][key][1]))
+                         for key, row in rows.items())
+        elif suite == "direct-responses-cache-meter-import":
+            passed = all(row["available"] is True and reference[key]["available"] is False
+                         and row["manual"] == reference[key]["manual"] and row["private"] is True
+                         and row["code"] == (2 if key in contract["invalid"] else 0)
+                         and (key in contract["invalid"] or (row["equals"] is True
+                              and [row["values"], row["diag"]] == contract["expected"][key]))
                          for key, row in rows.items())
         elif suite == "cache-retention-cost-inversion":
             matched = [rows[key] for key in contract["comparable_with_savings"]]
