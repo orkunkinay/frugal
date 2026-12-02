@@ -546,6 +546,8 @@ In a local listing experiment, a versioned index replaced 60 list calls with 20 
 
 Waiting for two authorized reads of the same version kept the scaled read-heavy result at $0.015 and brought the update-heavy projection back from $9 to the direct value of $4.50. The one-read case avoided the eager index's storage charge. Two reads still wrote an index that nobody used, and evicting the local version hint restored direct work. All eight cases matched results and permissions. The local suite took 5 ms. [Demand warmup evidence](../rsi/evidence/r2-list-index-demand-warmup.json)
 
+Provider-atomic conditional writes can leave duplicate operation charges. In the local concurrency fixture, sixteen callers committed one object in both arms. Worker-local joining reduced 16 attempted writes and 15 verification reads to one attempt and zero reads. Dividing the same callers across four worker instances left four attempts and three verification reads. Unique objects saved no operations. The eight controls preserved payload conflicts and permissions. The suite took 22 ms, and projected charges use the dated R2 tariff with no live calls. [Contention evidence](../rsi/evidence/r2-conditional-publish-attempt-cost.json) · [Conditional write semantics](https://developers.cloudflare.com/r2/reference/consistency/#conditional-writes) · [Billing for failed requests](https://developers.cloudflare.com/r2/pricing/#will-i-be-charged-for-failed-requests-to-my-r2-bucket)
+
 New paired benchmarks can share a runner that reads an explicit baseline revision and verifies the checkout at both boundaries. A fixture with an extra input used four Git subprocesses instead of six. Reverting a tracked edit during measurement and advancing HEAD both made a report ineligible. The harness also ignored a modified baseline copy and rejected absent committed inputs. All ten controls passed. [Evidence](../rsi/evidence/shared-frozen-benchmark-runner.json) · [Runner](../benchmarks/frozen.py)
 
 The recorder now checks that a shared-runner baseline is an unpaired report from the exact protocol and a clean revision between the anchor and the artifact commit. Eleven previously accepted mismatches were rejected. The clean and legacy controls both retained one verifier Git call once recent history was available. [Evidence](../rsi/evidence/paired-baseline-provenance.json)
@@ -737,6 +739,7 @@ python3 benchmarks/rsi_r2_binding_discovery.py --anchor a3a9880 --baseline 9013b
 python3 benchmarks/rsi_r2_operations_import.py --anchor 8a2347d --baseline 9a9f7a7
 python3 benchmarks/rsi_r2_listing_economics.py --anchor 9e0d0b3 --baseline 548a57c
 python3 benchmarks/rsi_r2_index_warmup.py --anchor e5cc3e0 --baseline 023f82c
+python3 benchmarks/rsi_r2_publish_contention.py --anchor 8334dc1 --baseline 403d1c6
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.

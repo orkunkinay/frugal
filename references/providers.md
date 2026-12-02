@@ -62,6 +62,8 @@ Count list pages separately from successful application reads. A versioned index
 
 Test an optional delay before publishing an index. The local two-read policy avoided eager writes on versions seen once, and it still produced an unused index on a two-read workload. Include cold starts, cache eviction, authoritative version lookup, concurrent publication and the monthly billing increments when deciding whether to adopt it. [Warmup controls](../rsi/evidence/r2-list-index-demand-warmup.json)
 
+Count attempted conditional writes and any verification reads even when only one writer can commit. Cloudflare bills an authorized `PutObject` that fails its precondition as Class A. A process can join identical pending work after authorization. Independent workers can still issue separate attempts. Keep the scope, immutable version and expected payload digest in any reuse key. [Local contention study](../rsi/evidence/r2-conditional-publish-attempt-cost.json) · [R2 failed-request billing](https://developers.cloudflare.com/r2/pricing/#will-i-be-charged-for-failed-requests-to-my-r2-bucket)
+
 ## Review text inference token usage
 
 Run `python3 scripts/frugal.py import-token-usage examples/token-usage.json` with a reviewed summary for one model, billing rate class, and time window. Use local aliases in `account`, `scope`, `source`, and optional `workload`. Keep prompts, credentials and identifiers from individual requests out of the envelope.
