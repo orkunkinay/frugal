@@ -1,0 +1,102 @@
+{
+  "candidate_base": "1e7762ec736a2b8a7fd00905c5d11fc2b76e14aa",
+  "candidate_dirty": false,
+  "elapsed_ms": 2,
+  "passed": null,
+  "protocol_anchor": "1e7762ec736a2b8a7fd00905c5d11fc2b76e14aa",
+  "protocol_digest": "468bc2242e7305568d76385654b028f99bc12e4682b00cf0b5d61cc37aca4f04",
+  "rows": {
+    "all-complete": {
+      "available": false,
+      "decisions": null,
+      "derived": null,
+      "error": null,
+      "meters": null,
+      "ordinary": "196c3e036fdf3614306fb495193fad691cbcde12f1469d7c84015ee2f97115c0",
+      "unchanged": true,
+      "write_total": null
+    },
+    "empty-input": {
+      "available": false,
+      "decisions": null,
+      "derived": null,
+      "error": null,
+      "meters": null,
+      "ordinary": "88b588fef171ccfd6d0b755b5613f843108fc3252738fb66a04cafc6a8fdc380",
+      "unchanged": true,
+      "write_total": null
+    },
+    "exhausted-lower-writes": {
+      "available": false,
+      "decisions": null,
+      "derived": null,
+      "error": null,
+      "meters": null,
+      "ordinary": "149002c9921ba10876cdae320b9edcb6b1f3fefeb5afca0f0d6efe1872c09f6d",
+      "unchanged": true,
+      "write_total": null
+    },
+    "exhausted-read": {
+      "available": false,
+      "decisions": null,
+      "derived": null,
+      "error": null,
+      "meters": null,
+      "ordinary": "867e95058d9c062db5660630227b30d9c0a680064a60b100896ed2c69008a9b2",
+      "unchanged": true,
+      "write_total": null
+    },
+    "known-write-split": {
+      "available": false,
+      "decisions": null,
+      "derived": null,
+      "error": null,
+      "meters": null,
+      "ordinary": "a60aeb7792114cae79b664153dc25ac619827eaa5f81fd7a4fea118dd61d3c0b",
+      "unchanged": true,
+      "write_total": null
+    },
+    "lower-exceeds-total": {
+      "available": false,
+      "error": "cache input exceeds the reported input total",
+      "unchanged": true
+    },
+    "seeded": {
+      "correct": 0,
+      "ran": 0,
+      "trials": 100
+    },
+    "shared-remainder": {
+      "available": false,
+      "decisions": null,
+      "derived": null,
+      "error": null,
+      "meters": null,
+      "ordinary": "7c355fa294ca8b1faacd934f8335643c5969cbcf5b0024cacbf3787229d8382b",
+      "unchanged": true,
+      "write_total": null
+    },
+    "state-unknown": {
+      "available": false,
+      "decisions": null,
+      "derived": null,
+      "error": null,
+      "meters": null,
+      "ordinary": "19de631f60662693c90ff3082f77b6e4062af4e4dcf12f77f3ef4eafbc5172aa",
+      "unchanged": true,
+      "write_total": null
+    },
+    "write-split-only": {
+      "available": false,
+      "decisions": null,
+      "derived": null,
+      "error": null,
+      "meters": null,
+      "ordinary": "16fcda08b0aa5c4f89a5e6155cfa295020dd0d61bf49ecbd0ae263df13b2998f",
+      "unchanged": true,
+      "write_total": null
+    }
+  },
+  "suite": "partial-token-quota-bounds",
+  "version": 1
+}
