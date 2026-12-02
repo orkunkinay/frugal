@@ -266,6 +266,8 @@ On a sparse trace, expiring entries at their deadlines retained 40 byte-seconds 
 
 An end-to-end comparison rejected using origin read counts alone to predict costs. Halving reads put the same trace at $3.50 with eager expiry and $5.00 with later cleanup, versus $4.00 without cache. Lookup and write charges moved the eager version to $4.50. Included storage changed the deferred version to $2.75. Ten controls matched their frozen expectations, including a mixed workload, unavailable transfer, stale rates and mismatched demand. The 2 ms local experiment used synthetic tariffs. [Cost evidence](../rsi/evidence/cache-retention-cost-inversion.json)
 
+With the same total cache capacity, two independent scopes needed two origin reads instead of one for a shared hot key. In a mixed trace, isolation protected hot keys from unrelated churn and cut reads from ten to six. Local request-triggered cleanup retained 60 versus 40 byte-seconds in a sparse workload. Fourteen controls included sixty seeded compositions and a 64-scope trace, and the recorded local suite took 72 ms. The replay uses assumed routing, one shared clock, and no inter-cache coordination charges. [Scope evidence](../rsi/evidence/partitioned-cache-scope-replay.json)
+
 ## Measure overlapping work and its latency cost
 
 Sharing a twelve-request burst reduced modeled origin starts from twelve to one. The disjoint trace avoided none. Sharing a slow first response saved two origin starts, but two users waited longer and the largest delay was 185 ms. The seven valid cases and 120 seeded cases matched the independent scheduler. A 20,000-request local input took 14 ms. Use this to compare only work the application has verified can share a result. [Overlap evidence](../rsi/evidence/coalescing-overlap-replay.json)
@@ -525,6 +527,7 @@ python3 benchmarks/rsi_paired_net_value.py --anchor 2c6a13d --baseline 08202bf
 python3 benchmarks/rsi_evidence_completeness.py --anchor 2e3b12d --baseline d93522d
 python3 benchmarks/rsi_feasible_scheduler.py --anchor dcadd23 --baseline c3d0ec1
 python3 benchmarks/rsi_multi_order_scheduler.py --anchor 45f4eec --baseline 2e321ab
+python3 benchmarks/rsi_partitioned_cache.py --anchor 2585b12 --baseline 6ef8c73
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
