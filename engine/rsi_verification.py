@@ -13,6 +13,9 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "cloudflare-queue-action-attribution": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                            "benchmarks/frozen_checked.py", "engine/git_access.py",
+                                            "benchmarks/rsi_queue_analytics_import.py"),
     "cloudflare-queue-analytics-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                            "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "wrangler-queue-declaration-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -266,6 +269,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "cloudflare-queue-action-attribution": ("rsi/queue-action-attribution-protocol-v1.json",
+                                            "benchmarks/rsi_queue_action_attribution.py"),
     "cloudflare-queue-analytics-evidence": ("rsi/queue-analytics-import-protocol-v1.json",
                                            "benchmarks/rsi_queue_analytics_import.py"),
     "wrangler-queue-declaration-evidence": ("rsi/wrangler-queue-discovery-protocol-v1.json",
@@ -978,6 +983,22 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "cloudflare-queue-action-attribution":
+            passed = rows["ordinary"] == reference["ordinary"]
+            for name, expected in contract["expected"].items():
+                row = rows[name]
+                passed &= row["private"] is True
+                if isinstance(expected, str):
+                    passed &= row.get("error") == expected
+                elif expected is None:
+                    passed &= row["unchanged"] is True and row["result"] is None
+                else:
+                    result = row["result"]
+                    statuses = [[status, number(subtotal) if subtotal is not None else None,
+                                 number(change, signed=True) if change is not None else None]
+                                for status, subtotal, change in result["statuses"]]
+                    passed &= (row["unchanged"] is True and "error" in reference[name]
+                               and dict(result, statuses=statuses) == expected)
         elif suite == "cloudflare-queue-analytics-evidence":
             passed = True
             for name, expected in contract["expected"].items():
