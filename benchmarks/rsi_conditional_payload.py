@@ -78,7 +78,8 @@ def experiment(events, strategy_type=None, arm=None):
         if status != "304 Not Modified":
             response_headers.append(("Content-Length", str(len(body))))
         start_response(status, response_headers)
-        return [body]
+        # A sized one-item response adds Content-Length: 0 to a bodyless 304.
+        return iter((body,))
 
     with make_server("127.0.0.1", 0, serve, handler_class=QuietHandler) as server:
         thread = Thread(target=server.serve_forever, kwargs={"poll_interval": .01}, daemon=True)
