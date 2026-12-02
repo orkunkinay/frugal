@@ -759,6 +759,18 @@
         "measurement"
       ]
     },
+    "worker-local-digest-capacity": {
+      "conditions": "Supply opaque process or cache lifetimes in request order. Scope-local digests start empty. Sum of peaks is an upper envelope rather than concurrent memory. Routing, authority costs, and parallel fills need comparable observations.",
+      "evidence": "rsi/evidence/worker-local-http-validator.json",
+      "lesson": "Distributing one hot key across 64 cache lifetimes increased projected renders from 1 to 64 at the same client transfer. Isolation protected a hot key from unrelated churn at equal total capacity, cutting renders from 12 to 9. All 120 seeded worker assignments matched the independent model.",
+      "status": "validated",
+      "tags": [
+        "cache",
+        "bandwidth",
+        "architecture",
+        "overhead"
+      ]
+    },
     "workload-counter-matching": {
       "conditions": "Pick counters that represent the same demand, such as sessions or successful operations. Match is exact and checks only declared counters, so use matched test seeds, traffic mix, window, and cache state too. When request mix matters, require an independently counted total and a disjoint partition of raw demand classes.",
       "evidence": "rsi/evidence/measured-workload-partition-gate.json",

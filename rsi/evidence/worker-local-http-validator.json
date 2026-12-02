@@ -1,0 +1,155 @@
+{
+  "baseline_commit": "a92b34a7ddfb71128e528cf200e8cf419a9647d2",
+  "candidate_base": "a07d4f20e5604610b995ab7415352e646a8edc67",
+  "candidate_dirty": false,
+  "elapsed_ms": 26,
+  "passed": true,
+  "protocol_anchor": "05e075ae6b24fddd51e5f463ec28f8556e339eef",
+  "protocol_digest": "49948b9458cdf32b006bde74c20b76955a7c2fa3ef820a1735347d419e862b89",
+  "rows": {
+    "fanout": {
+      "error": null,
+      "example": [
+        4,
+        [
+          12,
+          4,
+          4
+        ],
+        [
+          12,
+          1,
+          1
+        ]
+      ],
+      "oracle": true,
+      "ordinary": "1ea4b0f9e0e862fbc2f31eb02c35f214d79e9e8294657f60c6851be8bea2b277",
+      "unchanged": true
+    },
+    "gap": {
+      "error": null,
+      "example": [
+        2,
+        [
+          5,
+          3,
+          3
+        ],
+        [
+          5,
+          2,
+          2
+        ]
+      ],
+      "oracle": true,
+      "ordinary": "3fe23e64f9158b5027621dcd93a621568aae1a6dc95a618975b783699022176b",
+      "unchanged": true
+    },
+    "invalid": 7,
+    "isolation": {
+      "error": null,
+      "example": [
+        2,
+        [
+          12,
+          9,
+          9
+        ],
+        [
+          12,
+          12,
+          12
+        ]
+      ],
+      "oracle": true,
+      "ordinary": "c3403dd9f696500bd77cc3434dc1c3b47f2f6b71047e13f0b90498629ffeadf9",
+      "unchanged": true
+    },
+    "one": {
+      "error": null,
+      "example": [
+        1,
+        [
+          6,
+          3,
+          3
+        ],
+        [
+          6,
+          3,
+          3
+        ]
+      ],
+      "oracle": true,
+      "ordinary": "f079e032fa45172c05c1a9e68ed525944655377bc965f7a66909f9087c02b71e",
+      "unchanged": true
+    },
+    "opaque": {
+      "error": null,
+      "example": [
+        2,
+        [
+          2,
+          2,
+          2
+        ],
+        [
+          2,
+          1,
+          1
+        ]
+      ],
+      "oracle": true,
+      "ordinary": "55b82d576a783e8de390d2efd8460c2f0c6d2d7bc004032b72ce9b0fc7d9a54a",
+      "unchanged": true
+    },
+    "restart": {
+      "error": null,
+      "example": [
+        3,
+        [
+          5,
+          3,
+          3
+        ],
+        [
+          5,
+          1,
+          1
+        ]
+      ],
+      "oracle": true,
+      "ordinary": "57715ff5f17fc833763cbbded90958dbe730b4fcd905e583956d9ba93c9163e4",
+      "unchanged": true
+    },
+    "seeded": {
+      "matches": 120,
+      "seen": 120,
+      "trials": 120
+    },
+    "stress": [
+      64,
+      1,
+      64,
+      64,
+      200000
+    ],
+    "zero": {
+      "error": null,
+      "example": [
+        2,
+        [
+          2
+        ],
+        [
+          2
+        ]
+      ],
+      "oracle": true,
+      "ordinary": "b2e5b474d70d338e8c2440cc99323e7d0626efab7d1aece969de7f8546566c58",
+      "unchanged": true
+    }
+  },
+  "suite": "worker-local-http-validator",
+  "version": 1
+}

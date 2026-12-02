@@ -1440,6 +1440,7 @@
       "suite": "weighted-cache-object-admission"
     },
     "worker-local-http-validator": {
+      "baseline_commit": "a92b34a7ddfb71128e528cf200e8cf419a9647d2",
       "estimate": {
         "confidence": ".88",
         "effort_usd": 2,
@@ -1453,9 +1454,13 @@
         "seconds": 46,
         "tokens": 6200
       },
+      "evidence": "rsi/evidence/worker-local-http-validator.json",
+      "evidence_sha256": "32ffbf856a0f9b2f7ac612ea592a58433865fb7784717fc36ff6008227667dd6",
+      "experiment_elapsed_ms": "26",
       "hypothesis": "A shared digest replay can hide repeated warmup when a deployment routes traffic across independent workers. Explicit worker lifetimes can expose duplicated work, and a partitioned trace can also show when isolation protects hot representations.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "05e075ae6b24fddd51e5f463ec28f8556e339eef",
+      "status": "accepted",
+      "suite": "worker-local-http-validator"
     }
   },
   "protocol_anchor": "6f9b9a5f0063cd519d3cbb89ae9b0370d0e06e36",
