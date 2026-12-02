@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "scope": "local-text-replay",
+  "source": "reviewed-response",
+  "account": "text-model",
+  "usage": {
+    "input_tokens": 7000,
+    "input_tokens_details": {
+      "cached_tokens": 2000,
+      "cache_write_tokens": 3000,
+      "cache_write_tokens_details": {
+        "ttl_30m_tokens": 1000,
+        "ttl_12h_tokens": 2000
+      }
+    },
+    "output_tokens": 400,
+    "output_tokens_details": {"reasoning_tokens": 80},
+    "total_tokens": 7400
+  }
+}
