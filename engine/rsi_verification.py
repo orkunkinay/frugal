@@ -13,12 +13,14 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "paired-baseline-provenance": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "unused-loop-closure-signal": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/rsi_js_iteration.py"),
     "javascript-unbraced-loop-work": ("benchmarks/rsi_js_iteration.py",),
     "ambleout-archived-routes": ("benchmarks/fixtures/ambleout/vercel.json",
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "paired-baseline-provenance": ("rsi/paired-baseline-protocol-v1.json", "benchmarks/rsi_paired_baseline.py"),
     "unused-loop-closure-signal": ("rsi/js-unused-closure-protocol-v1.json", "benchmarks/rsi_js_unused_closure.py"),
     "shared-frozen-benchmark-runner": ("rsi/frozen-runner-protocol-v1.json", "benchmarks/rsi_frozen_runner.py"),
     "javascript-unbraced-loop-work": ("rsi/js-unbraced-protocol-v1.json", "benchmarks/rsi_js_unbraced.py"),
@@ -162,6 +164,22 @@ def verify_revision(anchor, baseline, candidate, git, history=None):
         git("merge-base", "--is-ancestor", parent, candidate)
 
 
+def verify_paired_baseline(report, suite, anchor, digest, baseline, scenarios, git, history):
+    versioned(report)
+    if (report["suite"] != suite or report["protocol_anchor"] != anchor or report["protocol_digest"] != digest
+            or report["candidate_dirty"] is not False or report["passed"] is not None
+            or "baseline_commit" in report or not isinstance(report["rows"], dict)
+            or report["rows"].keys() != scenarios):
+        raise ValueError("expected an unpaired clean baseline for the frozen experiment")
+    measured = commit_hash(report["candidate_base"])
+    try:
+        verify_revision(anchor, None, measured, git, history)
+        if not has_ancestor(history, measured, baseline):
+            git("merge-base", "--is-ancestor", measured, baseline)
+    except SubprocessError:
+        raise ValueError("baseline measurement revision is outside its recorded history") from None
+
+
 def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
     versioned(evidence)
     entry = entry or {}
@@ -172,12 +190,13 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
     protocol_path, runner = SUITES[suite]
     historical_baseline = HISTORICAL_BASELINES.get(suite)
     baseline = historical_baseline or entry.get("baseline_commit")
-    if "baseline_commit" in evidence and evidence["baseline_commit"] != baseline:
+    inputs = FROZEN_INPUTS.get(suite, ())
+    paired_runner = "benchmarks/frozen.py" in inputs
+    if (paired_runner or "baseline_commit" in evidence) and evidence.get("baseline_commit") != baseline:
         raise ValueError("report uses a different baseline revision")
     verify_revision(historical_baseline or anchor, None if historical_baseline else baseline,
                     evidence.get("candidate_base"), git, history)
     pinned_paths = (protocol_path, runner)
-    inputs = FROZEN_INPUTS.get(suite, ())
     revisions = [f"{anchor}:{path}" for path in (*pinned_paths, *inputs)]
     if suite not in BASELINE_FREE_SUITES:
         baseline = commit_hash(baseline)
@@ -202,6 +221,9 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
     baseline_report = json.loads(baseline_blobs[0]) if baseline_blobs else None
     if historical_baseline and baseline_report["protocol_anchor"] != anchor:
         raise ValueError("historical baseline uses a different protocol anchor")
+    if paired_runner:
+        verify_paired_baseline(baseline_report, suite, anchor, evidence["protocol_digest"], baseline,
+                               set(contract["scenarios"]), git, history)
     reference = baseline_report["rows"] if baseline_report is not None else None
     if suite == "diff-scan":
         passed = all(row["quality_passed"] is True
@@ -375,8 +397,13 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                               if row["calls"][1] > row["calls"][0] or key in contract["conservative"]
                               else not row["lines"])
                          for key, row in rows.items())
-            passed &= sum(bool(reference[key]["lines"]) and not row["lines"] for key, row in rows.items()
-                          ) >= contract["minimum_removed"]
+            removed = sum(bool(reference[key]["lines"]) and not row["lines"] for key, row in rows.items())
+            passed &= removed >= contract["minimum_removed"]
+        elif suite == "paired-baseline-provenance":
+            passed = (all(row["accepted"] is (key in contract["accepted"]) for key, row in rows.items())
+                      and all(number(rows[key]["git_calls"]) <= number(reference[key]["git_calls"])
+                              for key in contract["accepted"])
+                      and any(row["accepted"] and not rows[key]["accepted"] for key, row in reference.items()))
         elif suite == "shared-static-route-traces":
             passed = all([row["source_reads"], row["edge_walks"]] == contract["effort"][key]
                          and (row["error"] == contract["invalid"][key] if key in contract["invalid"] else
