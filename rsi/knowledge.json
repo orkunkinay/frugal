@@ -61,6 +61,19 @@
         "performance"
       ]
     },
+    "authoritative-version-refresh": {
+      "conditions": "Use only when the version source covers the exact authorized representation and reflects writes under the required consistency contract. On unavailable evidence, reload from the authoritative origin. Include metadata reads and writes, invalidation delivery, concurrency and shifted storage charges.",
+      "evidence": "rsi/evidence/bounded-cache-version-refresh.json",
+      "lesson": "Under the same three-second expiry, a stable replay needed one full read and five version reads instead of six full reads. Modeled cost fell from $6.20 to $1.70. In churn or the high probe price control, checking raised cost. All 60 strong-source holdouts preserved responses and needed fewer full reads.",
+      "status": "validated",
+      "tags": [
+        "caching",
+        "freshness",
+        "bandwidth",
+        "overhead",
+        "storage"
+      ]
+    },
     "batched-ledger-lifecycle-overhead": {
       "conditions": "Use comparable already-ready workloads and count full admission and settlement. Include network trips and lock latency when measuring in deployment. Query work can fall when committed row counts and disk time do not.",
       "evidence": "rsi/evidence/batched-ledger-lifecycle-overhead.json",
@@ -274,6 +287,18 @@
         "overhead",
         "git",
         "measurement"
+      ]
+    },
+    "lagging-cache-refresh-authority": {
+      "conditions": "A numerically equal version from an eventually consistent source cannot prove the expiry deadline was satisfied. Establish the validation source's consistency and failure semantics before using it to extend expiry.",
+      "evidence": "rsi/evidence/bounded-cache-version-refresh.json",
+      "lesson": "An expired cache entry compared equal to one lagging version read. The prototype served five stale responses with up to four seconds of exposure versus two with up to one second under full reload. Lower cost in this case fails the freshness comparison.",
+      "status": "rejected",
+      "tags": [
+        "caching",
+        "freshness",
+        "reliability",
+        "storage"
       ]
     },
     "measured-replay-output-match": {

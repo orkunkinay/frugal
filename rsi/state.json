@@ -231,6 +231,7 @@
       "suite": "bounded-audit-history-frontier"
     },
     "bounded-cache-version-refresh": {
+      "baseline_commit": "e2cacb832507ed8f5d6bb69f09ca261e1bb11a75",
       "estimate": {
         "confidence": ".9",
         "effort_usd": 3,
@@ -244,8 +245,12 @@
         "seconds": 55,
         "tokens": 7600
       },
+      "evidence": "rsi/evidence/bounded-cache-version-refresh.json",
+      "evidence_sha256": "cb4b49134c57d073dde32744fb48b82164dedc7767a446eacc35e84f1861b7e3",
+      "experiment_elapsed_ms": "13",
       "hypothesis": "At a fixed freshness deadline, cheap independent validation can avoid downloading unchanged representations even with duplicate or absent notices. Test matched responses, source uncertainty, and cases where probe charges outweigh full reads.",
-      "status": "queued",
+      "protocol_anchor": "e750d4f664be306783f2989078fb88c7b8949ecf",
+      "status": "accepted",
       "suite": "bounded-cache-version-refresh"
     },
     "bounded-first-read-http-validator": {
