@@ -551,7 +551,26 @@
       "status": "accepted",
       "suite": "interval-frontier"
     },
+    "ignore-infeasible-scheduling-options": {
+      "estimate": {
+        "confidence": ".92",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".93",
+        "impact_usd": 47,
+        "implementation_usd": 5,
+        "information_usd": 14,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 24,
+        "tokens": 3400
+      },
+      "hypothesis": "Decide whether exact scheduling is affordable based on the experiments that can individually fit the current time and context budgets. Test whether over-budget options can accidentally switch a small feasible subset to greedy selection while keeping large feasible queues bounded.",
+      "status": "queued",
+      "suite": null
+    },
     "incomplete-candidate-evidence": {
+      "baseline_commit": "d93522d215acd11e91fac0574b46dfa926ec15bf",
       "estimate": {
         "confidence": ".86",
         "effort_usd": 1,
@@ -565,9 +584,13 @@
         "seconds": 28,
         "tokens": 3700
       },
+      "evidence": "rsi/evidence/incomplete-candidate-evidence.json",
+      "evidence_sha256": "501497a7f1a3c6962bdad03464c7a6a251f9307ec54dc6c471f94ea490675391",
+      "experiment_elapsed_ms": "727",
       "hypothesis": "Distinguish a rejected hypothesis from an inconclusive trial with explicitly unavailable required measurements. Apply the distinction from a pinned protocol, keep known quality failures as rejections, and verify durable decisions without weakening existing evidence checks.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "2e3b12df3f63d3fc3ead5193e50cd0b830a3f537",
+      "status": "accepted",
+      "suite": "incomplete-candidate-evidence"
     },
     "instance-local-coalescing": {
       "baseline_commit": "de5bb070abd4bdf4af7df2cb53c534baad1d6d0f",

@@ -484,6 +484,18 @@
         "traffic"
       ]
     },
+    "required-observation-availability": {
+      "conditions": "A frozen paired protocol must name its required observation and quality fields. Declare unavailable data explicitly. Qualified historical decisions continue to use their prior rules. To repeat an inconclusive trial, plan a separately recorded follow-up with evidence for the missing observation.",
+      "evidence": "rsi/evidence/incomplete-candidate-evidence.json",
+      "lesson": "A required measurement declared unavailable can produce an inconclusive decision after protocol and revision checks. A known candidate quality failure still rejects. Sixteen controls exercised clean recording, invalid input, archival and independently verified reconsideration of a saved label.",
+      "status": "validated",
+      "tags": [
+        "evidence",
+        "experiments",
+        "correctness",
+        "planning"
+      ]
+    },
     "retrieve-from-scan-context": {
       "conditions": "Use a saved scan or trace first. Topic mapping uses known provider and rule codes and returns bounded lessons with their evidence conditions. Explicit topics and narrow scheduled traces receive priority. Broad unprompted repository scans keep their ranking. For a batch trace, retrieve a single lesson set with the combined route topics and the common limit.",
       "evidence": "rsi/evidence/batch-trace-guidance.json",

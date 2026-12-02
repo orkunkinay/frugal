@@ -1,0 +1,95 @@
+{
+  "baseline_commit": "d93522d215acd11e91fac0574b46dfa926ec15bf",
+  "candidate_base": "6a4e9fa944430f3091e24d8606a33191ee314b3d",
+  "candidate_dirty": false,
+  "elapsed_ms": 727,
+  "passed": true,
+  "protocol_anchor": "2e3b12df3f63d3fc3ead5193e50cd0b830a3f537",
+  "protocol_digest": "a9a041910af48b77a101893f3d0bba9aeb0a968dd9563222acbaac521f70dad0",
+  "rows": {
+    "absent-observation": {
+      "status": "invalid",
+      "unchanged": true
+    },
+    "archive-inconclusive": {
+      "archived": true,
+      "checked": 1,
+      "deep": true,
+      "shallow": true,
+      "status": "inconclusive"
+    },
+    "audit-relabel": {
+      "checked": 1,
+      "deep": true,
+      "mismatch": "frozen-check-failed",
+      "shallow": true,
+      "status": "inconclusive"
+    },
+    "bad-control-quality": {
+      "status": "invalid",
+      "unchanged": true
+    },
+    "bad-numeric": {
+      "status": "invalid",
+      "unchanged": true
+    },
+    "dirty": {
+      "status": "invalid",
+      "unchanged": true
+    },
+    "dropped-scenario": {
+      "status": "invalid",
+      "unchanged": true
+    },
+    "positive": {
+      "checked": 1,
+      "deep": true,
+      "shallow": true,
+      "status": "accepted"
+    },
+    "quality-fail-with-missing": {
+      "checked": 1,
+      "deep": true,
+      "shallow": true,
+      "status": "rejected"
+    },
+    "quality-type": {
+      "status": "invalid",
+      "unchanged": true
+    },
+    "rejected": {
+      "checked": 1,
+      "deep": true,
+      "shallow": true,
+      "status": "rejected"
+    },
+    "unavailable-baseline": {
+      "checked": 1,
+      "deep": true,
+      "shallow": true,
+      "status": "inconclusive"
+    },
+    "unavailable-candidate": {
+      "checked": 1,
+      "deep": true,
+      "shallow": true,
+      "status": "inconclusive"
+    },
+    "unavailable-claimed-pass": {
+      "status": "invalid",
+      "unchanged": true
+    },
+    "unknown-quality": {
+      "checked": 1,
+      "deep": true,
+      "shallow": true,
+      "status": "inconclusive"
+    },
+    "unknown-requirement": {
+      "status": "invalid",
+      "unchanged": true
+    }
+  },
+  "suite": "incomplete-candidate-evidence",
+  "version": 1
+}
