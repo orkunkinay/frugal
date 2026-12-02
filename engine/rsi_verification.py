@@ -13,6 +13,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "cache-absolute-age-cap": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "cache-idle-expiry-replay": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "prompt-shortening-under-cache-threshold": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "reconcile-ai-token-meters": ("benchmarks/frozen.py", "engine/git_evidence.py"),
@@ -32,6 +33,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "cache-absolute-age-cap": ("rsi/cache-age-cap-protocol-v1.json", "benchmarks/rsi_cache_age_cap.py"),
     "cache-idle-expiry-replay": ("rsi/cache-idle-expiry-protocol-v1.json", "benchmarks/rsi_cache_idle_expiry.py"),
     "prompt-shortening-under-cache-threshold": ("rsi/prompt-shortening-protocol-v1.json",
                                                 "benchmarks/rsi_prompt_shortening.py"),
@@ -477,6 +479,11 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                       and any(rows[key]["direction"] == "lower" for key in names)
                       and all(rows[key]["direction"] == "unknown" for key in ("missing-usage", "stale")))
         elif suite == "cache-idle-expiry-replay":
+            passed = all(row["raw"] == reference[key]["raw"] and row["fixtures"] == (80 if key == "seeded" else 1)
+                         and (row["error"] == contract["errors"][key] if key in contract["errors"] else
+                              row["correct"] is True and row["target"] == contract["targets"].get(key))
+                         for key, row in rows.items())
+        elif suite == "cache-absolute-age-cap":
             passed = all(row["raw"] == reference[key]["raw"] and row["fixtures"] == (80 if key == "seeded" else 1)
                          and (row["error"] == contract["errors"][key] if key in contract["errors"] else
                               row["correct"] is True and row["target"] == contract["targets"].get(key))

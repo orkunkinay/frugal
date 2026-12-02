@@ -16,7 +16,7 @@ def replay_cache(document):
     """Return aggregate origin work for one ordered trace and several capacities."""
     versioned(document)
     required = {"version", "strategy", "capacities", "requests"}
-    optional = {"invalidations", "ttl_seconds", "ttl_basis", "capacity_unit", "max_object_bytes"}
+    optional = {"invalidations", "ttl_seconds", "ttl_basis", "capacity_unit", "max_object_bytes", "max_write_age_seconds"}
     if not required <= document.keys() <= required | optional or document["strategy"] != "lru":
         raise ValueError("cache replay requires a versioned LRU trace and capacities")
     unit = document.get("capacity_unit", "objects")
@@ -38,6 +38,12 @@ def replay_cache(document):
     if "ttl_basis" in document and ttl is None:
         raise ValueError("cache expiry basis requires a TTL")
     idle = basis == "access"
+    max_write_age = document.get("max_write_age_seconds")
+    if "max_write_age_seconds" in document:
+        if not idle:
+            raise ValueError("maximum write age requires access-based expiry")
+        if type(max_write_age) is not int or not 1 <= max_write_age <= MAX_SECONDS:
+            raise ValueError("maximum write age must be a positive whole number of seconds within range")
     capacities = document["capacities"]
     maximum = MAX_CACHE_BYTES if weighted else MAX_REQUESTS
     if (not isinstance(capacities, list) or not 1 <= len(capacities) <= MAX_CAPACITIES
@@ -84,7 +90,8 @@ def replay_cache(document):
         if weighted:
             report["capacity_unit"] = unit
         report["capacities"] = [replay_weighted_capacity(footprint_rows, events, size, ttl, max_object,
-                                                        idle=idle, report_footprint=weighted) for size in capacities]
+                                                        idle=idle, report_footprint=weighted,
+                                                        max_write_age=max_write_age) for size in capacities]
         if max_object is not None:
             report["max_object_bytes"] = max_object
         if ttl is not None:
@@ -99,6 +106,8 @@ def replay_cache(document):
         report["invalidations"] = len(invalidations)
     if "ttl_basis" in document:
         report["ttl_basis"] = basis
+    if max_write_age is not None:
+        report["max_write_age_seconds"] = max_write_age
     return report
 
 
@@ -218,15 +227,26 @@ def replay_timed_capacity(trace, events, capacity, ttl):
     return result
 
 
-def replay_weighted_capacity(trace, events, capacity, ttl, max_object=None, *, idle=False, report_footprint=True):
+def replay_weighted_capacity(trace, events, capacity, ttl, max_object=None, *, idle=False, report_footprint=True,
+                             max_write_age=None):
     recent = OrderedDict()
     expires = OrderedDict()
     written = {} if idle else None
     max_age = None
     requests = known = unknown = expired = discarded = oversized = occupied = peak = 0
-    admission_bypasses = 0
+    admission_bypasses = expired_by_age = 0
     cutoff = MAX_RESPONSE_BYTES if max_object is None else max_object
     for index, (key, size, second, footprint) in enumerate(trace):
+        # Hits reorder idle deadlines and keep the original write ordering.
+        while max_write_age is not None and written:
+            first = next(iter(written))
+            deadline = written[first] + max_write_age
+            if deadline > second:
+                break
+            expired_by_age += deadline <= expires.pop(first)
+            del written[first]
+            occupied -= recent.pop(first)
+            expired += 1
         while expires:
             first = next(iter(expires))
             if expires[first] > second:
@@ -293,6 +313,8 @@ def replay_weighted_capacity(trace, events, capacity, ttl, max_object=None, *, i
         result["admission_bypasses"] = admission_bypasses
     if ttl is not None:
         result["expired_cached_entries"] = expired
+    if max_write_age is not None:
+        result["expired_by_write_age"] = expired_by_age
     if events:
         result["discarded_cached_entries"] = discarded
     return result
