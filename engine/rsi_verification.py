@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "wrangler-observability-declaration-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                                    "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "observability-retention-peak-replay": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                             "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "cloudflare-observability-byte-pricing": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -234,6 +236,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "wrangler-observability-declaration-evidence": ("rsi/wrangler-observability-protocol-v1.json",
+                                                    "benchmarks/rsi_wrangler_observability.py"),
     "observability-retention-peak-replay": ("rsi/observability-retention-protocol-v1.json",
                                             "benchmarks/rsi_observability_retention.py"),
     "cloudflare-observability-byte-pricing": ("rsi/cloudflare-observability-pricing-protocol-v1.json",
@@ -918,6 +922,16 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "wrangler-observability-declaration-evidence":
+            passed = True
+            for name, target in contract["expected"].items():
+                row, old = rows[name], reference[name]
+                provider = [dict(path=target["path"], line=1, kind="observability-settings")] if target else None
+                passed &= (old["rows"] is None and row["rows"] == (target["rows"] if target else None)
+                           and row["overflow"] == (contract["overflow"] if name == "capped" else None)
+                           and row["private"] is True and row["reads"] == old["reads"] and row["prior"] == old["prior"]
+                           and row["provider"] == provider and row["brief"] is bool(target)
+                           and row["meters"] == (contract["meters"] if target else []))
         elif suite == "observability-retention-peak-replay":
             row, old = rows["seeded"], reference["seeded"]
             passed = (all(rows[name]["result"] == expected and reference[name]["result"] is None

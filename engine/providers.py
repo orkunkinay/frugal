@@ -18,6 +18,7 @@ CLOUDFLARE_R2 = Provider("cloudflare-r2", (), (), (
     "infrequent_storage_gb_month", "infrequent_class_a", "infrequent_class_b", "infrequent_retrieval_gb",
     "direct_egress_gb", "buckets",
 ))
+CLOUDFLARE_OBSERVABILITY = Provider("cloudflare-observability", (), (), ("ingestion_gb", "storage_gb_month"))
 
 
 PROVIDERS = (
@@ -31,6 +32,7 @@ PROVIDERS = (
              ("@cloudflare/", "wrangler", "@opennextjs/cloudflare"),
              ("requests", "cpu_ms", "d1_rows_read", "d1_rows_written")),
     CLOUDFLARE_R2,
+    CLOUDFLARE_OBSERVABILITY,
     Provider("postgres", (), ("postgres", "pg", "psycopg", "psycopg2", "asyncpg"),
              ("db_queries", "db_rows", "db_egress")),
     Provider("ai-api", (), ("openai", "@ai-sdk/", "@anthropic-ai/", "anthropic"),
