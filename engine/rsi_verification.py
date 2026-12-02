@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "bounded-serialized-lesson-context": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                          "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "site-relevant-price-provenance": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                        "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "cloudflare-queue-action-attribution": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -271,6 +273,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "bounded-serialized-lesson-context": ("rsi/lesson-byte-budget-protocol-v1.json",
+                                          "benchmarks/rsi_lesson_byte_budget.py"),
     "site-relevant-price-provenance": ("rsi/site-price-provenance-protocol-v1.json",
                                        "benchmarks/rsi_site_price_provenance.py"),
     "cloudflare-queue-action-attribution": ("rsi/queue-action-attribution-protocol-v1.json",
@@ -987,6 +991,20 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "bounded-serialized-lesson-context":
+            passed = True
+            for name, expected in contract["expected"].items():
+                row = rows[name]
+                if isinstance(expected, str):
+                    passed &= row.get("error") == expected
+                else:
+                    passed &= ([row["ids"], row["routes"]] == expected
+                               and (row["budget"] is None or row["bytes"] <= row["budget"]))
+            row, old = rows["seeded"], reference["seeded"]
+            passed &= (rows["ordinary"] == reference["ordinary"] and rows["ordinary"]["serializations"] == 0
+                       and rows["unicode-exact"]["bytes"] == rows["unicode-exact"]["budget"]
+                       and row["cases"] == row["exact"] == row["bounded"] == contract["trials"]
+                       and row["targets"] == old["targets"] and contract["minimum_fewer"] <= row["fewer"] <= row["cases"])
         elif suite == "site-relevant-price-provenance":
             passed = all(rows[name]["accepted"] is expected
                          and reference[name]["accepted"] is contract["baseline"][name]

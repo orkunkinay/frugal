@@ -5,7 +5,7 @@ import argparse
 from contextlib import contextmanager
 from decimal import Context, Decimal, localcontext
 import hashlib
-from itertools import combinations
+from itertools import combinations, islice
 import os
 from pathlib import Path
 import stat
@@ -170,7 +170,29 @@ def select_experiments(ranked, seconds, tokens, limit, short_queue):
     return selected
 
 
-def retrieve(knowledge, tags, limit, *, statuses=(), preferred=(), trace_scoped=False, evidence_scoped=False):
+def fit_lessons(ordered, limit, budget):
+    if budget is None:
+        return list(islice(ordered, limit))
+    if type(budget) is not int or budget < 2:
+        raise ValueError("lesson byte budget must be a whole number of at least 2")
+    result = []
+    remaining = budget - 2
+    for lesson in ordered:
+        if not remaining:
+            break
+        # A single-entry ASCII JSON list includes two bytes for its outer brackets.
+        # In the full list, newline and separator lengths keep this weight additive.
+        weight = len(as_json([lesson])) - 2
+        if weight <= remaining:
+            result.append(lesson)
+            remaining -= weight
+        if len(result) == limit:
+            break
+    return result
+
+
+def retrieve(knowledge, tags, limit, *, statuses=(), preferred=(), trace_scoped=False,
+             evidence_scoped=False, lesson_bytes=None):
     if not 1 <= limit <= 10:
         raise ValueError("limit must be 1–10")
     tags = {identifier(tag) for tag in tags}
@@ -208,7 +230,8 @@ def retrieve(knowledge, tags, limit, *, statuses=(), preferred=(), trace_scoped=
         overlap = tags.intersection(item["tags"])
         if overlap:
             matches.append((-len(preferred & overlap), -len(overlap), name, item))
-    return [dict(id=name, **item) for _, _, name, item in sorted(matches)[:limit]]
+    ordered = (dict(id=name, **item) for _, _, name, item in sorted(matches))
+    return fit_lessons(ordered, limit, lesson_bytes)
 
 
 PROVIDER_TOPICS = {
@@ -284,7 +307,7 @@ def scan_topics(report):
     return topics, schedules
 
 
-def retrieve_from_scan(knowledge, report, tags, limit, *, statuses=(), per_trace=False):
+def retrieve_from_scan(knowledge, report, tags, limit, *, statuses=(), per_trace=False, lesson_bytes=None):
     versioned(report)
     scope = report.get("scope")
     if per_trace and scope != "static-imports-batch":
@@ -305,7 +328,7 @@ def retrieve_from_scan(knowledge, report, tags, limit, *, statuses=(), per_trace
             if per_trace:
                 trace_topics[entrypoint] = (unit_topics, unit_schedules)
         if per_trace:
-            return retrieve_trace_bundle(knowledge, trace_topics, tags, limit, statuses, topics)
+            return retrieve_trace_bundle(knowledge, trace_topics, tags, limit, statuses, topics, lesson_bytes)
     else:
         topics, schedules = scan_topics(report)
     topics.update(tags)
@@ -316,10 +339,11 @@ def retrieve_from_scan(knowledge, report, tags, limit, *, statuses=(), per_trace
         preferred.update(schedules)
     return dict(tags=sorted(topics),
                 lessons=retrieve(knowledge, topics, limit, statuses=statuses, preferred=preferred,
-                                 trace_scoped=scope == "static-imports", evidence_scoped=True))
+                                 trace_scoped=scope == "static-imports", evidence_scoped=True,
+                                 lesson_bytes=lesson_bytes))
 
 
-def retrieve_trace_bundle(knowledge, trace_topics, tags, limit, statuses, topics):
+def retrieve_trace_bundle(knowledge, trace_topics, tags, limit, statuses, topics, lesson_bytes=None):
     if not 1 <= limit <= 10:
         raise ValueError("limit must be 1–10")
     explicit = set(tags)
@@ -334,7 +358,7 @@ def retrieve_trace_bundle(knowledge, trace_topics, tags, limit, statuses, topics
         signature = (frozenset(unit_topics | explicit), frozenset(preferred))
         if signature not in ranked:
             answers = retrieve(knowledge, signature[0], 1, statuses=statuses, preferred=signature[1],
-                               trace_scoped=True, evidence_scoped=True)
+                               trace_scoped=True, evidence_scoped=True, lesson_bytes=lesson_bytes)
             ranked[signature] = answers[0] if answers else None
         winner = ranked[signature]
         choices[route] = winner["id"] if winner is not None else None
@@ -342,9 +366,10 @@ def retrieve_trace_bundle(knowledge, trace_topics, tags, limit, statuses, topics
             key = winner["id"]
             lessons[key] = winner
             support[key] = support.get(key, 0) + 1
-    selected = sorted(support, key=lambda key: (-support[key], key))[:limit]
-    included = set(selected)
-    return dict(tags=sorted(topics | explicit), lessons=[lessons[key] for key in selected],
+    ordered = (lessons[key] for key in sorted(support, key=lambda key: (-support[key], key)))
+    selected = fit_lessons(ordered, limit, lesson_bytes)
+    included = {row["id"] for row in selected}
+    return dict(tags=sorted(topics | explicit), lessons=selected,
                 trace_lessons={route: key if key in included else None for route, key in choices.items()})
 
 
@@ -659,6 +684,7 @@ def main():
     memory.add_argument("--from-scan", type=Path, help="choose topics from a saved scan or trace")
     memory.add_argument("--per-trace", action="store_true", help="bundle first-choice lessons from a batch trace")
     memory.add_argument("--limit", type=int, default=3)
+    memory.add_argument("--lesson-bytes", type=int, help="cap the standalone serialized lesson list")
     memory.add_argument("--status", action="append", choices=LESSON_STATUSES, default=[],
                         help="include lessons of this status; repeat to combine statuses")
     evaluation = commands.add_parser("record")
@@ -694,9 +720,9 @@ def main():
             knowledge = load(ROOT / "rsi/knowledge.json")
             if args.from_scan is not None:
                 result = retrieve_from_scan(knowledge, load(args.from_scan), args.tags, args.limit,
-                                            statuses=args.status, per_trace=args.per_trace)
+                                            statuses=args.status, per_trace=args.per_trace, lesson_bytes=args.lesson_bytes)
             else:
-                result = retrieve(knowledge, args.tags, args.limit, statuses=args.status)
+                result = retrieve(knowledge, args.tags, args.limit, statuses=args.status, lesson_bytes=args.lesson_bytes)
         elif args.command == "record":
             result = record(args.state, args.id, args.report)
         elif args.command == "audit":
