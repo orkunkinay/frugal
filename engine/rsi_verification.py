@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "offline-http-validator-replay": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                      "rsi/evidence/bounded-first-read-http-validator.json"),
     "bounded-first-read-http-validator": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                           "benchmarks/fixtures/conditional_payload.py",
                                           "benchmarks/rsi_conditional_payload.py"),
@@ -197,6 +199,8 @@ SUITES = {
     "incomplete-candidate-evidence": ("rsi/evidence-completeness-protocol-v1.json",
                                       "benchmarks/rsi_evidence_completeness.py"),
     "paired-net-value-scenarios": ("rsi/paired-net-value-protocol-v1.json", "benchmarks/rsi_paired_net_value.py"),
+    "offline-http-validator-replay": ("rsi/http-validator-replay-protocol-v1.json",
+                                      "benchmarks/rsi_http_validator_replay.py"),
     "bounded-first-read-http-validator": ("rsi/lazy-http-validator-protocol-v1.json",
                                           "benchmarks/rsi_lazy_http_validator.py"),
     "conditional-payload-work-transfer": ("rsi/conditional-payload-protocol-v1.json",
@@ -1144,6 +1148,12 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                          and (key in contract["invalid"] or (row["equals"] is True
                               and [row["values"], row["diag"]] == contract["expected"][key]))
                          for key, row in rows.items())
+        elif suite == "offline-http-validator-replay":
+            passed = (all(item is None for item in reference.values())
+                      and rows["seeded"]["trials"] == rows["seeded"]["matches"] == contract["trials"]
+                      and rows["invalid"] == contract["invalid"] and rows["stress"] == contract["stress"]
+                      and all(rows[key] == dict(same=True, oracle=True, http=True if key in contract["http"] else None,
+                                                summary=value) for key, value in contract["examples"].items()))
         elif suite == "bounded-first-read-http-validator":
             passed = True
             for key, row in rows.items():

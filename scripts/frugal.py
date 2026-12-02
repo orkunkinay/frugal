@@ -47,6 +47,9 @@ def cli():
     cache = commands.add_parser("replay-cache", help="model origin work at different LRU cache sizes")
     cache.add_argument("trace")
 
+    revalidation = commands.add_parser("replay-revalidation", help="compare payload transfer and work behind conditional responses")
+    revalidation.add_argument("trace")
+
     coalescing = commands.add_parser("replay-coalescing", help="compare sharing overlapping origin work with standalone requests")
     coalescing.add_argument("trace")
 
@@ -235,6 +238,10 @@ def run(args):
         from engine.cache_replay import replay_cache
 
         return replay_cache(load(args.trace)), 0
+    if args.command == "replay-revalidation":
+        from engine.http_revalidation import replay_revalidation
+
+        return replay_revalidation(load(args.trace)), 0
     if args.command == "replay-coalescing":
         from engine.coalescing import replay_coalescing
 
