@@ -76,6 +76,8 @@ An optional policy field now checks selected demand counters before applying reg
 
 The archived Ambleout human replay and both replays that ignored `robots.txt` passed the matched-request origin gate. The crawler that followed `robots.txt` made 1,500 requests before and 1,209 after. Frugal still reports the raw counts and withholds the like-for-like verdict. [Replay evidence](../rsi/evidence/ambleout-demand.json)
 
+An opt-in measured partition check caught apparent savings when the total stayed at 100 requests and the heavier class fell from 30 requests to 10. It also blocked incomplete, overlapping, fractional or wrong-unit counts. All seventeen controls kept the absolute cap results and a comparable approved increase still passed. [Partition evidence](../rsi/evidence/measured-workload-partition-gate.json)
+
 ## Graph-free brief scans
 
 Brief scans retain their ranked findings and coverage fields while skipping local import resolution, TypeScript alias parsing, and graph construction. All five brief and full output pairs matched their previous reports exactly. On the TypeScript fixture the brief scan made zero local import resolutions instead of 70, read 72 files instead of 73, and took a local median of 2.64 ms instead of 4.33 ms. The docs-only control saved no work and ran slightly slower in the recorded timing. [Evidence](../rsi/evidence/brief-graph-effort.json)
@@ -477,6 +479,7 @@ python3 benchmarks/rsi_paired_baseline.py --anchor 6920910 --baseline 60a8781
 python3 benchmarks/rsi_coalescing_selection.py --anchor 1ab1599 --baseline 7dbc88c
 python3 benchmarks/rsi_coalescing_workers.py --anchor 6368c8b --baseline de5bb07
 python3 benchmarks/rsi_coalescing_transfer.py --anchor 2067236 --baseline 809bb38
+python3 benchmarks/rsi_workload_partition.py --anchor a18536f --baseline 4646bb7
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
