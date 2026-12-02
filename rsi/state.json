@@ -161,6 +161,24 @@
       "status": "accepted",
       "suite": "batched-admissions"
     },
+    "batched-ledger-lifecycle-overhead": {
+      "estimate": {
+        "confidence": ".88",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".9",
+        "impact_usd": 62,
+        "implementation_usd": 8,
+        "information_usd": 23,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 49,
+        "tokens": 4600
+      },
+      "hypothesis": "Together the grouped reads and writes materially reduce end-to-end local ledger work at matched workloads. Compare the previous and current runtimes in alternating repeated fresh and replay runs, keeping actual PostgreSQL clock queries and ordinary single-request controls.",
+      "status": "queued",
+      "suite": null
+    },
     "batched-settlement-receipt-lookup": {
       "baseline_commit": "66f689d3c53833de353f78ba823fd43319d44032",
       "estimate": {
@@ -506,6 +524,7 @@
       "suite": "interval-frontier"
     },
     "grouped-admission-reservation-writes": {
+      "baseline_commit": "bece4906118f705d62468840a7bdf877efc2058a",
       "estimate": {
         "confidence": ".83",
         "effort_usd": 1,
@@ -519,9 +538,13 @@
         "seconds": 38,
         "tokens": 4700
       },
+      "evidence": "rsi/evidence/grouped-admission-reservation-writes.json",
+      "evidence_sha256": "b3c9a57aa36ce5db69b1885542afe0c52664a2a3af8ad6c62c3f3396756bea82",
+      "experiment_elapsed_ms": "1437",
       "hypothesis": "Persist validated reservation rows in one bounded insert before updating the cycle. Preserve fresh and repeated decisions, each operation\u2019s concurrent slots, fallback order, the same ledger cap and whole-group rollback after a write failure.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "f04db0208c108d811aeb39ed765ca4386bb83e2d",
+      "status": "accepted",
+      "suite": "grouped-admission-reservation-writes"
     },
     "grouped-settlement-receipt-writes": {
       "baseline_commit": "ec78c4b04d9b5f398352c62773fb9092500f9fb9",

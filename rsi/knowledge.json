@@ -202,6 +202,18 @@
         "quality"
       ]
     },
+    "grouped-durable-reservation-writes": {
+      "conditions": "Track staged effects within the same locked group, count in-flight slots locally after each new reservation, and dispatch only after commit. Measure actual database clock, network, lock and storage overhead independently.",
+      "evidence": "rsi/evidence/grouped-admission-reservation-writes.json",
+      "lesson": "Thirty-two durable reservations were inserted with one statement instead of 32. SQLite and PostgreSQL kept ordered fallback and concurrency decisions. A forced cycle write failure left zero durable reservations and admitted the same four keys after reopening.",
+      "status": "validated",
+      "tags": [
+        "runtime",
+        "database",
+        "overhead",
+        "reliability"
+      ]
+    },
     "grouped-durable-settlement-writes": {
       "conditions": "Keep staged usage visible to same-batch replay checks, hold the dedicated ledger lock, and commit the receipt update and shared total together. Query count savings do not imply fewer durable row updates.",
       "evidence": "rsi/evidence/grouped-settlement-receipt-writes.json",
