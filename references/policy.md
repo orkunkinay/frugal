@@ -27,10 +27,13 @@ For a PostgreSQL query replay, export each executed plan with `import-postgres-p
 
 For write replays with WAL instrumentation, check `postgres/wal_bytes` with unit `bytes` against a matched baseline. This captures extra log generation even when the stored result is identical. If your acceptance also depends on an index's size or long-term maintenance, measure those with a separate workload.
 
+For telemetry changes, compare emitted bytes while checking response and required diagnostic fingerprints independently. The example replays the same incoming workload and preserves request summaries, identified failure details, and audit records while reducing optional log output. Choose a trusted collector at the relevant measurement stage. A valid result still depends on the collector reporting uncompressed ingestion and network transfer as distinct measurements. [Example policy](../examples/telemetry-policy.json) · [Measured fixture](../rsi/evidence/measured-telemetry-quality-policy.json)
+
 ```sh
 python3 scripts/frugal.py scan . --base origin/main
 python3 scripts/frugal.py check frugal.json candidate.json --kind measured --baseline baseline.json
 python3 scripts/frugal.py check frugal.json model.json --kind projected --scenario worst
+python3 scripts/frugal.py check examples/telemetry-policy.json examples/telemetry-candidate.json --kind measured --baseline examples/telemetry-baseline.json
 ```
 
 For saved usage exports, create the candidate directly with `python3 scripts/frugal.py reconcile-usage manifest.json --measurement > candidate.json`. Rules can check exact observations or opt in to bounded usage. Keep a separate invoice snapshot for monetary checks.

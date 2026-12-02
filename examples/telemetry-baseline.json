@@ -1,0 +1,25 @@
+{
+  "output_sha256": {
+    "diagnostics": "a5c399585c5cf4f52ac86ef24a5d4a0a4973f341226423fb0dc87f613ae1ca9e",
+    "responses": "e249988df341ff6926b4a75706b9a50577979609edea093a806fd717fe8db1df"
+  },
+  "scope": "illustrative-telemetry",
+  "source": "controlled local replay",
+  "usage": {
+    "log_bytes": {
+      "unit": "bytes",
+      "value": 19437
+    },
+    "requests": {
+      "unit": "count",
+      "value": 30
+    }
+  },
+  "version": 1,
+  "window": {
+    "end": "2026-12-02T00:01:00Z",
+    "start": "2026-12-02T00:00:00Z"
+  },
+  "workload": "order-detail",
+  "workload_sha256": "454bf66f76921e4bb5679d1307d3030fc0972f7ba9ecd76d57215604893aa7ea"
+}
