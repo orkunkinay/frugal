@@ -13,6 +13,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "continuous-marginal-meter-bounds": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "bounded-cache-probe-exploration": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                        "benchmarks/fixtures/cache_version_refresh.py",
                                        "benchmarks/rsi_cache_version_refresh.py"),
@@ -173,6 +174,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "continuous-marginal-meter-bounds": ("rsi/marginal-meter-protocol-v1.json",
+                                        "benchmarks/rsi_marginal_meter_price.py"),
     "bounded-cache-probe-exploration": ("rsi/cache-probe-budget-protocol-v1.json",
                                         "benchmarks/rsi_cache_probe_budget.py"),
     "bounded-cache-version-refresh": ("rsi/cache-version-refresh-protocol-v1.json",
@@ -798,6 +801,13 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "continuous-marginal-meter-bounds":
+            row, old = rows["seeded"], reference["seeded"]
+            passed = (all(reference[name]["candidate"] is None and rows[name]["endpoint"] == reference[name]["endpoint"]
+                          and [rows[name]["candidate"], rows[name]["reason"]] == expected
+                          for name, expected in contract["expected"].items())
+                      and row["cases"] == row["matched"] == contract["trials"] and row["extremes"] == old["extremes"]
+                      and row["endpoint_misses"] == old["endpoint_misses"] >= contract["minimum_endpoint_misses"])
         elif suite == "bounded-cache-probe-exploration":
             def probe_budget_outcome(name, target):
                 row, old = rows[name], reference[name]

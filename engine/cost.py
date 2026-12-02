@@ -31,44 +31,63 @@ def charge_meter(rate, usage):
         return calculate_meter(rate, usage)
 
 
+def billing_increment(rate):
+    if "billing_increment" not in rate:
+        return None
+    if "tiers" not in rate:
+        raise ValueError("billing increment requires explicit price tiers")
+    increment = number(rate["billing_increment"])
+    if not increment:
+        raise ValueError("billing increment must be positive")
+    return increment
+
+
+def round_billable_excess(excess, increment):
+    used, fraction = excess.as_integer_ratio()
+    block, scale = increment.as_integer_ratio()
+    blocks, tail = divmod(used * scale, fraction * block)
+    return increment * (blocks + (tail != 0))
+
+
+def marginal_tiers(tiers):
+    if not isinstance(tiers, list) or not tiers:
+        raise ValueError("tiers must be a nonempty array")
+    previous = ZERO
+    for index, tier in enumerate(tiers):
+        price = number(tier["price"])
+        per = number(tier.get("per", 1))
+        if not per:
+            raise ValueError("rate denominator must be positive")
+        boundary = tier["up_to"]
+        if boundary is None:
+            if index != len(tiers) - 1:
+                raise ValueError("unlimited tier must be last")
+        else:
+            boundary = number(boundary)
+            if boundary <= previous:
+                raise ValueError("tier boundaries must increase")
+            previous = boundary
+        yield boundary, price, per
+
+
 def calculate_meter(rate, usage):
     allowance = number(rate.get("included", 0))
     remaining = max(ZERO, allowance - usage) if "included" in rate else None
     actual_excess = excess = max(ZERO, usage - allowance)
     billable = None
-    if "billing_increment" in rate:
-        if "tiers" not in rate:
-            raise ValueError("billing increment requires explicit price tiers")
-        increment = number(rate["billing_increment"])
-        if not increment:
-            raise ValueError("billing increment must be positive")
-        used, fraction = excess.as_integer_ratio()
-        block, scale = increment.as_integer_ratio()
-        blocks, tail = divmod(used * scale, fraction * block)
-        billable = excess = increment * (blocks + (tail != 0))
+    increment = billing_increment(rate)
+    if increment is not None:
+        billable = excess = round_billable_excess(excess, increment)
     if "tiers" not in rate:
         return (None if excess or "included" not in rate else ZERO), remaining, actual_excess, billable
 
-    tiers = rate["tiers"]
-    if not isinstance(tiers, list) or not tiers:
-        raise ValueError("tiers must be a nonempty array")
     cost = ZERO
     previous = ZERO
-    for index, tier in enumerate(tiers):
-        up_to = tier["up_to"]
-        price = number(tier["price"])
-        per = number(tier.get("per", 1))
-        if not per:
-            raise ValueError("rate denominator must be positive")
-        if up_to is None:
-            if index != len(tiers) - 1:
-                raise ValueError("unlimited tier must be last")
+    for boundary, price, per in marginal_tiers(rate["tiers"]):
+        if boundary is None:
             cost += excess * price / per
             excess = ZERO
             continue
-        boundary = number(up_to)
-        if boundary <= previous:
-            raise ValueError("tier boundaries must increase")
         units = min(excess, boundary - previous)
         cost += units * price / per
         excess -= units

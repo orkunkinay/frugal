@@ -44,6 +44,9 @@ def cli():
     projection = commands.add_parser("forecast", help="project cumulative measurements")
     projection.add_argument("series")
 
+    marginal = commands.add_parser("marginal-price", help="bound the price of adding usage within a billing cycle")
+    marginal.add_argument("request")
+
     cache = commands.add_parser("replay-cache", help="model origin work at different LRU cache sizes")
     cache.add_argument("trace")
 
@@ -70,7 +73,7 @@ def cli():
     paired.add_argument("--shared-usage", help="unchanged usage sharing billing allowances with both variants")
     paired.add_argument("--demand", action="append", required=True, help="matching usage metric; repeat as needed")
 
-    for command in (estimates, projection, gate, paired):
+    for command in (estimates, projection, gate, paired, marginal):
         command.add_argument("--pricing", help="JSON price profile overrides")
         command.add_argument("--as-of", help="evaluate pricing and exception age on YYYY-MM-DD")
 
@@ -241,6 +244,10 @@ def run(args):
         series = versioned(load(args.series))
         profiles = pricing_profiles(args.pricing) if "accounts" in series or args.pricing else None
         return forecast(series, profiles, args.as_of), 0
+    if args.command == "marginal-price":
+        from engine.marginal import marginal_quote
+
+        return marginal_quote(load(args.request), pricing_profiles(args.pricing), args.as_of), 0
     if args.command == "replay-cache":
         from engine.cache_replay import replay_cache
 
