@@ -1,7 +1,7 @@
 """Strict structured inputs and exact decimal serialization."""
 
 from datetime import date, datetime
-from decimal import Decimal, InvalidOperation
+from decimal import Context, Decimal, InvalidOperation, localcontext
 import json
 from pathlib import Path
 import re
@@ -61,6 +61,14 @@ def number(value, *, signed=False):
             amount.as_tuple().exponent < -30 or (amount < 0 and not signed)):
         raise ValueError("decimal must be finite and within the supported range and precision")
     return amount
+
+
+def decimal_bound(value, *, upper=False):
+    """Convert a rational endpoint outward at the supported decimal precision."""
+    scale = 30
+    mantissa, remainder = divmod(value.numerator * 10**scale, value.denominator)
+    with localcontext(Context(prec=160)):
+        return Decimal(mantissa + (upper and remainder != 0)).scaleb(-scale).normalize()
 
 
 def identifier(value):

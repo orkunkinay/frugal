@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "rounded-forecast-billing-precision": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                          "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "decision-led-joint-credit-refinement": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                              "benchmarks/frozen_checked.py", "engine/git_access.py",
                                              "benchmarks/fixtures/joint_credit_envelope.py",
@@ -191,6 +193,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "rounded-forecast-billing-precision": ("rsi/rounded-forecast-protocol-v1.json",
+                                          "benchmarks/rsi_rounded_forecast_precision.py"),
     "decision-led-joint-credit-refinement": ("rsi/contested-credit-protocol-v1.json",
                                              "benchmarks/rsi_contested_credit_decision.py"),
     "bounded-joint-credit-frontier": ("rsi/joint-credit-frontier-protocol-v1.json",
@@ -840,6 +844,12 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "rounded-forecast-billing-precision":
+            row, old = rows["seeded"], reference["seeded"]
+            passed = (all(rows[name]["outcome"] == expected for name, expected in contract["expected"].items())
+                      and rows["unrounded"] == reference["unrounded"]
+                      and row["cases"] == row["matched"] == contract["trials"] and row["targets"] == old["targets"]
+                      and row["matched"] - old["matched"] >= contract["minimum_fixes"])
         elif suite == "decision-led-joint-credit-refinement":
             def refined_credit_decision(name, expected):
                 row, old = rows[name], reference[name]

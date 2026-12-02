@@ -1,12 +1,11 @@
 """Bound the price of adding usage to one meter within a billing cycle."""
 
 from bisect import bisect_right
-from decimal import Context, Decimal, localcontext
 from fractions import Fraction
 from math import ceil, floor
 
 from .cost import billing_increment, marginal_tiers, quote, round_billable_excess
-from .data import identifier, number, versioned
+from .data import decimal_bound, identifier, number, versioned
 
 
 def charge_curve(rate, allowance):
@@ -128,13 +127,6 @@ def price_bounds(rate, low, high, quantity, most_credit, least_credit):
     return gross, (with_most_credit[0], with_least_credit[1]), None
 
 
-def decimal_money(value, *, upper=False):
-    """Keep interval endpoints conservative at the input format's decimal precision."""
-    scaled, remainder = divmod(value.numerator * 10**30, value.denominator)
-    with localcontext(Context(prec=160)):
-        return Decimal(scaled + (upper and remainder != 0)).scaleb(-30).normalize()
-
-
 def numeric_bounds(bounds, label):
     if not isinstance(bounds, dict) or bounds.keys() != {"low", "high"}:
         raise ValueError(f"marginal pricing requires a lower and upper {label} bound")
@@ -148,7 +140,7 @@ def numeric_bounds(bounds, label):
 def serialize_bounds(bounds):
     if bounds is None:
         return dict(low=None, high=None)
-    return dict(low=decimal_money(bounds[0]), high=decimal_money(bounds[1], upper=True))
+    return dict(low=decimal_bound(bounds[0]), high=decimal_bound(bounds[1], upper=True))
 
 
 def marginal_quote(document, profiles, as_of=None):

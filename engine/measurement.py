@@ -1,11 +1,16 @@
 """Normalize observed counters and project an explicit billing cycle."""
 
 from collections import defaultdict
-from decimal import localcontext
+from decimal import Decimal, localcontext
+from fractions import Fraction
 from statistics import median
 
 from .cost import pricing_date, quote
-from .data import ZERO, calendar_date, currency_code, number, output_hashes, utc_window, versioned, workload_digest
+from .data import (
+    ZERO, calendar_date, currency_code, decimal_bound, number, output_hashes, utc_window, versioned, workload_digest,
+)
+
+FORECAST_QUANTUM = Decimal("1e-18")
 
 
 def metrics(data):
@@ -65,6 +70,40 @@ def forecast(series, profiles=None, as_of=None):
         return _forecast(versioned(series), profiles, as_of)
 
 
+def rounded_billing_meters(profiles, accounts, billable):
+    meters = set()
+    for key in billable:
+        account, _, meter = key.partition("/")
+        profile = profiles.get(accounts.get(account), {})
+        rate = profile.get("meters", {}).get(meter, {})
+        if "billing_increment" in rate:
+            meters.add(key)
+    return meters
+
+
+def projection_amount(current, rate, days):
+    if isinstance(rate, Fraction):
+        return Fraction(current) + rate * days
+    return current + rate * days
+
+
+def priced_quantity(amount):
+    # Every supported billing block boundary is representable at 30 decimal places.
+    # An upward conversion preserves its correct side even for repeating rates.
+    return decimal_bound(amount, upper=True) if isinstance(amount, Fraction) else amount.quantize(FORECAST_QUANTUM)
+
+
+def exact_billing_rates(observations, start):
+    points = observations[-8:]
+    if len(points) < 8:
+        points = [(start, None, ZERO), *points]
+    recent = [(Fraction(amount) - Fraction(prior)) / (day - previous).days
+              for (previous, _, prior), (day, _, amount) in zip(points, points[1:])]
+    current_day, _, current = points[-1]
+    lifetime = Fraction(current) / (current_day - start).days
+    return dict(low=min(lifetime, *recent), expected=median(recent), high=max(lifetime, *recent))
+
+
 def _forecast(series, profiles, as_of):
     start = calendar_date(series["start"])
     end = calendar_date(series["end"])
@@ -110,6 +149,12 @@ def _forecast(series, profiles, as_of):
     meter_results = {}
     projected = {label: {} for label in ("low", "expected", "high")}
     limits = metrics(series.get("limits", {}))
+    keys, rounded, forecast_rates = {}, set(), {}
+    if profiles is not None and "accounts" in series:
+        keys = series["billable_meters"]
+        if not isinstance(keys, dict) or not keys:
+            raise ValueError("expected billable meters mapped to units")
+        rounded = rounded_billing_meters(profiles, series["accounts"], keys)
     for key in sorted(set(history) | set(limits)):
         observations = history[key]
         limit = limits.get(key)
@@ -124,15 +169,17 @@ def _forecast(series, profiles, as_of):
         for day, _, amount in observations:
             if amount < prior_total:
                 raise ValueError("cumulative usage fell; use a single cycle and consistent source")
-            intervals.append(((day - prior_day).days, (amount - prior_total) / (day - prior_day).days))
+            elapsed = (day - prior_day).days
+            intervals.append((elapsed, (amount - prior_total) / elapsed))
             prior_day, prior_total = day, amount
         lifetime = current / (latest - start).days
         observed_rates = [rate for _, rate in intervals[-7:]]
         expected = median(observed_rates)
         rates = dict(low=min(lifetime, *observed_rates), expected=expected, high=max(lifetime, *observed_rates))
-        for label, rate in rates.items():
-            value = current + rate * (end - cutoff).days
-            projected[label][key] = dict(unit=unit, value=value.quantize(number("1e-18")))
+        forecast_rates[key] = exact_billing_rates(observations, start) if key in rounded else rates
+        for label, rate in forecast_rates[key].items():
+            value = projection_amount(current, rate, (end - cutoff).days)
+            projected[label][key] = dict(unit=unit, value=priced_quantity(value))
         anomaly = None
         historical = intervals[-8:-1]
         if len(historical) >= 4 and all(days == intervals[-1][0] for days, _ in historical):
@@ -151,11 +198,8 @@ def _forecast(series, profiles, as_of):
 
     bills = {}
     budget = None
-    if profiles is not None and "accounts" in series:
+    if keys:
         priced_on = pricing_date(as_of)
-        keys = series["billable_meters"]
-        if not isinstance(keys, dict) or not keys:
-            raise ValueError("expected billable meters mapped to units")
         price_cache = {}
 
         def forecast_quote(usage):
@@ -184,7 +228,7 @@ def _forecast(series, profiles, as_of):
                     status = "beyond_cycle"
                     if bill["modeled_total"] >= cap:
                         status = "reaches_limit"
-                        rates = tuple(meter_results[key]["rate_per_day"][label] for key in keys)
+                        rates = tuple(forecast_rates[key][label] for key in keys)
                         if rates not in crossings:
                             crossings[rates] = days_to_budget(series, profiles, priced_on, keys, meter_results,
                                                               rates, cap, (end - cutoff).days)
@@ -199,25 +243,26 @@ def _forecast(series, profiles, as_of):
         result["cycle"]["provisional_points"] = provisional_count
         result["cycle"]["latest_report_through"] = previous
     if "events" in series:
-        usage, windows = project_events(series["events"], meter_results, projected["expected"], cutoff, end)
+        usage, windows = project_events(series["events"], meter_results, projected["expected"],
+                                        cutoff, end, forecast_rates)
         price = None
         if bills:
             price = forecast_quote(usage)
         result["conditional"] = dict(kind="projected", events=windows, usage=usage, pricing=price)
     if headroom_at is not None:
-        headroom = allowance_headroom(meter_results, limits, cutoff, headroom_at)
+        headroom = allowance_headroom(meter_results, limits, cutoff, headroom_at, forecast_rates)
         result["headroom"] = headroom
         cycle_event = result.get("conditional")
         if cycle_event is not None:
             days = headroom["lag_days"]
-            quantum = number("1e-18")
-            known = {key: dict(unit=meter["unit"], value=(meter["current"] +
-                         meter["rate_per_day"]["expected"] * days).quantize(quantum))
+            known = {key: dict(unit=meter["unit"], value=priced_quantity(
+                         projection_amount(meter["current"], forecast_rates[key]["expected"], days)))
                      for key, meter in meter_results.items() if meter.get("current") is not None}
-            usage, applied = apply_event_rates(cycle_event["events"], meter_results, known, cutoff, headroom_at)
+            usage, applied = apply_event_rates(cycle_event["events"], meter_results, known,
+                                               cutoff, headroom_at, forecast_rates)
             headroom["conditional"] = dict(kind="projected", events=applied, usage=usage)
         if headroom_cost:
-            headroom["cost"] = budget_headroom(series, profiles, priced_on if bills else None, result)
+            headroom["cost"] = budget_headroom(series, profiles, priced_on if bills else None, result, forecast_rates)
     if weekday:
         from .seasonal import weekday_projection
 
@@ -225,7 +270,7 @@ def _forecast(series, profiles, as_of):
     return result
 
 
-def allowance_headroom(meters, limits, cutoff, through):
+def allowance_headroom(meters, limits, cutoff, through, forecast_rates):
     lag = (through - cutoff).days
     rows = {}
     for name, limit in sorted(limits.items()):
@@ -234,8 +279,10 @@ def allowance_headroom(meters, limits, cutoff, through):
         cases = None
         if current is not None:
             cases = {}
-            for label, rate in meter["rate_per_day"].items():
-                estimated = current + rate * lag
+            for label, rate in forecast_rates[name].items():
+                estimated = projection_amount(current, rate, lag)
+                if isinstance(estimated, Fraction):
+                    estimated = priced_quantity(estimated)
                 remaining = None if cap is None else cap - estimated
                 cases[label] = dict(estimated_usage=estimated,
                                     remaining=None if remaining is None else max(ZERO, remaining),
@@ -252,7 +299,7 @@ def headroom_cost_case(total, cap, blocker=None):
                 excess=None if gap is None else max(ZERO, -gap), blockers=[blocker] if blocker else [])
 
 
-def budget_headroom(series, profiles, priced_on, report):
+def budget_headroom(series, profiles, priced_on, report, forecast_rates):
     cap = number(series["budget"]) if "budget" in series else None
     currency = series.get("currency")
     keys = series.get("billable_meters", {})
@@ -278,14 +325,13 @@ def budget_headroom(series, profiles, priced_on, report):
         cycle_event = report.get("conditional")
         if cycle_event is not None and cycle_event["pricing"] is not None:
             quotes[tuple(cycle_event["usage"][key]["value"] for key in keys)] = cycle_event["pricing"]
-        quantum = number("1e-18")
         days = headroom["lag_days"]
         for label in labels:
             if label == "conditional":
                 amounts = tuple(event["usage"][key]["value"] for key in keys)
             else:
-                amounts = tuple((meters[key]["current"] +
-                                meters[key]["rate_per_day"].get(label, ZERO) * days).quantize(quantum) for key in keys)
+                amounts = tuple(priced_quantity(projection_amount(meters[key]["current"],
+                    forecast_rates[key].get(label, forecast_rates[key]["expected"] * 0), days)) for key in keys)
             if amounts not in quotes:
                 usage = {key: dict(value=value, unit=keys[key]) for key, value in zip(keys, amounts, strict=True)}
                 quotes[amounts] = quote(profiles, series["accounts"], usage, currency, priced_on)
@@ -318,7 +364,7 @@ def days_to_budget(series, profiles, as_of, units, meters, rates, cap, days):
     lo, hi = 0, days
     while lo < hi:
         middle = (lo + hi) // 2
-        usage = {key: dict(unit=unit, value=(meters[key]["current"] + rate * middle).quantize(number("1e-18")))
+        usage = {key: dict(unit=unit, value=priced_quantity(projection_amount(meters[key]["current"], rate, middle)))
                  for (key, unit), rate in zip(units.items(), rates)}
         bill = quote(profiles, series["accounts"], usage, series["currency"], as_of)
         if bill["modeled_total"] >= cap:
@@ -328,7 +374,7 @@ def days_to_budget(series, profiles, as_of, units, meters, rates, cap, days):
     return lo
 
 
-def project_events(events, meters, expected, cutoff, end):
+def project_events(events, meters, expected, cutoff, end, forecast_rates):
     """Replace expected daily increments for bounded future windows."""
     if not isinstance(events, list) or not 1 <= len(events) <= 20:
         raise ValueError("conditional forecast requires 1–20 events")
@@ -353,10 +399,10 @@ def project_events(events, meters, expected, cutoff, end):
                 raise ValueError("event windows for a meter must not overlap")
             previous = until
             windows.append(window)
-    return apply_event_rates(windows, meters, expected, cutoff, end)
+    return apply_event_rates(windows, meters, expected, cutoff, end, forecast_rates)
 
 
-def apply_event_rates(windows, meters, expected, cutoff, through):
+def apply_event_rates(windows, meters, expected, cutoff, through, forecast_rates):
     amounts, applied = {}, []
     for window in windows:
         start, stop = window["start"], min(window["end"], through)
@@ -364,13 +410,13 @@ def apply_event_rates(windows, meters, expected, cutoff, through):
             continue
         key = window["meter"]
         meter = meters[key]
-        daily = meter["rate_per_day"]["expected"]
+        daily = forecast_rates[key]["expected"]
         if key not in amounts:
-            amounts[key] = meter["current"] + daily * (through - cutoff).days
-        amounts[key] += (window["rate_per_day"] - daily) * (stop - start).days
+            amounts[key] = projection_amount(meter["current"], daily, (through - cutoff).days)
+        event_rate = Fraction(window["rate_per_day"]) if isinstance(daily, Fraction) else window["rate_per_day"]
+        amounts[key] += (event_rate - daily) * (stop - start).days
         applied.append(dict(window, end=stop))
     usage = dict(expected)
-    quantum = number("1e-18")
     for key, amount in amounts.items():
-        usage[key] = dict(unit=meters[key]["unit"], value=amount.quantize(quantum))
+        usage[key] = dict(unit=meters[key]["unit"], value=priced_quantity(amount))
     return usage, applied
