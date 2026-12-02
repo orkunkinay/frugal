@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "suites": {
+    "conditional-reporting-gap-headroom": {
+      "scenarios": ["promotion-clipped", "ends-early", "after-horizon", "cycle-end", "not-billable", "same-rate",
+                    "usage-only", "partial", "no-headroom", "no-events", "invalid-overlap"],
+      "targets": {
+        "promotion-clipped": ["750", "19", "2026-12-05", 1],
+        "ends-early": ["500", "5", "2026-12-04", 1],
+        "after-horizon": ["600", "7", null, 0],
+        "cycle-end": ["2100", "127", "2026-12-08", 1],
+        "not-billable": ["220", "7", "2026-12-05", 1],
+        "same-rate": ["600", "7", "2026-12-05", 1],
+        "usage-only": ["750", null, "2026-12-05", 1],
+        "partial": ["750", null, "2026-12-05", 1]
+      },
+      "extra_quotes": {"promotion-clipped": 1, "ends-early": 0, "after-horizon": 0, "cycle-end": 0,
+                       "not-billable": 0, "same-rate": 0, "usage-only": 0, "partial": 0,
+                       "no-headroom": 0, "no-events": 0, "invalid-overlap": 0},
+      "quality": "Apply only validated event intervals that fall inside the requested gap. Keep ordinary usage, tariffs, budget decisions and the complete-cycle event forecast identical. Compare clipped effects and fees against exact fixtures. Reuse ordinary and complete-cycle quotes with identical meter quantities. Actual usage remains unobserved."
+    }
+  }
+}
