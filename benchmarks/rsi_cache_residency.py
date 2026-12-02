@@ -39,6 +39,8 @@ def fixtures(name):
         doc["max_object_bytes"] = 4
     elif name == "huge-horizon":
         doc.update(requests=[[1, 2, 0, 5]], residency_end_seconds=10**12)
+    elif name == "fitting-capacities":
+        doc["capacities"] = [15, 20]
     elif name == "missing-timing":
         doc.pop("ttl_seconds")
         doc["requests"] = [[key, size, footprint] for key, size, _, footprint in doc["requests"]]
@@ -113,6 +115,12 @@ def measure(contract):
                 correct &= report == before
                 continue
             correct &= report.pop("residency_end_seconds", None) == doc["residency_end_seconds"]
+            if name == "fitting-capacities":
+                first, other = [row["residency"] for row in report["capacities"]]
+                saved = first["eager_expiry_byte_seconds"]
+                first["eager_expiry_byte_seconds"] = -1
+                correct &= other["eager_expiry_byte_seconds"] >= 0
+                first["eager_expiry_byte_seconds"] = saved
             for row in report["capacities"]:
                 data = row.pop("residency", {})
                 values = [data.get("eager_expiry_byte_seconds"), data.get("request_cleanup_byte_seconds")]
