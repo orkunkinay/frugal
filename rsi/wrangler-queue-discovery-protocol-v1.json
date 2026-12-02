@@ -76,6 +76,9 @@
                 }
               ]
             }
+          ],
+          "selected": [
+            "a-r2"
           ]
         },
         "defaults-unresolved": {

@@ -112,7 +112,7 @@ def compare(rows, baseline, contract):
                 and row["omitted"] == (target.get("omitted") if target else None)
                 and row["provider"] == providers and row["brief"] == bool(target)
                 and row["meters"] == (contract["meters"] if target else [])
-                and row["selected"] == (["d-queue"] if target else old["selected"])
+                and row["selected"] == (target.get("selected", ["d-queue"]) if target else old["selected"])
                 and row["reads"] == old["reads"] and row["existing"] == old["existing"]
                 and row["private"]):
             return False
