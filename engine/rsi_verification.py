@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "versioned-compression-verdict-reuse": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                           "benchmarks/rsi_prefix_compression.py"),
     "prefix-only-compression-transfer": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "bounded-audit-history-frontier": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "offline-discovery-git-diff": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -207,6 +209,8 @@ SUITES = {
     "incomplete-candidate-evidence": ("rsi/evidence-completeness-protocol-v1.json",
                                       "benchmarks/rsi_evidence_completeness.py"),
     "paired-net-value-scenarios": ("rsi/paired-net-value-protocol-v1.json", "benchmarks/rsi_paired_net_value.py"),
+    "versioned-compression-verdict-reuse": ("rsi/compression-verdicts-protocol-v1.json",
+                                           "benchmarks/rsi_compression_verdicts.py"),
     "prefix-only-compression-transfer": ("rsi/prefix-compression-protocol-v1.json",
                                          "benchmarks/rsi_prefix_compression.py"),
     "bounded-audit-history-frontier": ("rsi/audit-history-frontier-protocol-v1.json",
@@ -1201,6 +1205,23 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                          and (key in contract["invalid"] or (row["equals"] is True
                               and [row["values"], row["diag"]] == contract["expected"][key]))
                          for key, row in rows.items())
+        elif suite == "versioned-compression-verdict-reuse":
+            passed = True
+            for name, row in rows.items():
+                fresh, memo = row["fresh"], row["memo"]
+                retained = memo["retention"]
+                entries, stored_bytes = contract["budgets"][name]
+                passed &= (reference[name]["memo"] is None
+                           and all(value == reference[name]["fresh"][field]
+                                   for field, value in fresh.items() if field != "elapsed_ns")
+                           and all(memo[field] == fresh[field] for field in contract["parity"])
+                           and memo["requests"] == memo["exact"] == memo["permitted"]
+                           and number(memo["compressor_input_bytes"]) <= number(fresh["compressor_input_bytes"])
+                           and number(memo["elapsed_ns"]) > 0 and number(fresh["elapsed_ns"]) > 0
+                           and [fresh["compression_calls"], memo["compression_calls"]] == contract["calls"][name]
+                           and [retained[field] for field in contract["counters"]] == contract["expected"][name]
+                           and number(retained["entries"]) <= number(entries)
+                           and number(retained["bytes"]) <= number(stored_bytes))
         elif suite == "prefix-only-compression-transfer":
             for name, row in rows.items():
                 old = reference[name]
