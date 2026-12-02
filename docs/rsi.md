@@ -400,6 +400,8 @@ New paired benchmarks can share a runner that reads an explicit baseline revisio
 
 The recorder now checks that a shared-runner baseline is an unpaired report from the exact protocol and a clean revision between the anchor and the artifact commit. Eleven previously accepted mismatches were rejected. The clean and legacy controls both retained one verifier Git call once recent history was available. [Evidence](../rsi/evidence/paired-baseline-provenance.json)
 
+Frozen paired protocols can declare `required_evidence` by scenario. Each named row lists `measurements` and `quality_checks`; the paired reports provide numeric observations, boolean checks, or explicit `null` values. When evidence is unavailable, a clean report with `passed: false` records an inconclusive decision. A known candidate quality failure records a rejection. Sixteen controls verified explicit gaps, malformed or incomplete records, archival and deep audit. The pinned local run took 727 ms, including temporary state writes and Git calls. [Availability evidence](../rsi/evidence/incomplete-candidate-evidence.json)
+
 ## Resume
 
 ```sh
@@ -513,6 +515,10 @@ python3 benchmarks/rsi_prompt_shortening.py --anchor a3044bd --baseline edf02b6
 python3 benchmarks/rsi_cache_idle_expiry.py --anchor 7e6bfbe --baseline 8179b80
 python3 benchmarks/rsi_cache_age_cap.py --anchor 7352694 --baseline 9dedaa4
 python3 benchmarks/rsi_cache_fit_sharing.py --anchor c0abc35 --baseline 514be0c
+python3 benchmarks/rsi_cache_residency.py --anchor ab7d2e1 --baseline ec4c748
+python3 benchmarks/rsi_cache_retention_cost.py --anchor 38cf3bd --baseline 3c8dd44
+python3 benchmarks/rsi_paired_net_value.py --anchor 2c6a13d --baseline 08202bf
+python3 benchmarks/rsi_evidence_completeness.py --anchor 2e3b12d --baseline d93522d
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
