@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "suites": {
+    "grouped-settlement-receipt-writes": {
+      "scenarios": ["sqlite-fresh", "sqlite-existing", "sqlite-same-batch", "sqlite-conflict", "sqlite-stored-conflict",
+                    "sqlite-outside", "sqlite-unknown", "sqlite-overrun-refund", "sqlite-concurrent", "sqlite-single",
+                    "sqlite-mixed", "sqlite-write-failure",
+                    "postgres-fresh", "postgres-existing", "postgres-same-batch", "postgres-conflict", "postgres-stored-conflict",
+                    "postgres-outside", "postgres-unknown", "postgres-overrun-refund", "postgres-concurrent", "postgres-single",
+                    "postgres-mixed", "postgres-write-failure"],
+      "cases": {
+        "fresh": {"before": 32, "after": 1}, "existing": {"before": 0, "after": 0},
+        "same-batch": {"before": 5, "after": 1}, "conflict": {"before": 1, "after": 0},
+        "stored-conflict": {"before": 1, "after": 0}, "outside": {"before": 1, "after": 0},
+        "unknown": {"before": 1, "after": 0}, "overrun-refund": {"before": 2, "after": 1},
+        "concurrent": {"before": 8, "after": 1}, "single": {"before": 1, "after": 1},
+        "mixed": {"before": 4, "after": 1}, "write-failure": {"before": 6, "after": 1}
+      },
+      "errors": {"conflict": "receipt already settled with different actual usage",
+                 "stored-conflict": "receipt already settled with different actual usage",
+                 "outside": "unknown receipt for this cycle", "unknown": "unknown receipt for this cycle",
+                 "write-failure": "fixture cycle update failure"},
+      "targeted": {
+        "mixed": [{"units": 39, "bytes": 147}, {"units": 0, "bytes": 0}, false, 6, 6],
+        "write-failure": [{"units": 60, "bytes": 600}, {"units": 0, "bytes": 0}, false, 6, 0]
+      },
+      "quality": "Write changed receipts in one bounded statement after validating the locked ordered group. Preserve exact per-receipt durable results, totals, freezes, history reads, single behavior and current-cycle scope. Inject a failure after receipt updates and before the cycle update and confirm rollback after reopening. Distinguish SQL statement counts from row writes, storage and provider costs."
+    }
+  }
+}
