@@ -36,6 +36,7 @@ def fixture(root, name):
 
 
 def stress(name, root):
+    root = root.resolve()
     path, artifacts = fixture(root, name)
     original_lock = rsi.writable_state
     thread = local()
