@@ -536,6 +536,18 @@
         "regression"
       ]
     },
+    "revoke-inherited-async-reservations": {
+      "conditions": "Make task lifetime explicit and use structured concurrency where possible. A closed local allowance only prevents later reservations. Work sent before closure can still finish and must remain accounted for.",
+      "evidence": "rsi/evidence/close-inherited-model-attempt-scope.json",
+      "lesson": "Resetting an async scope left its original allowance usable in a detached child. Closing the shared object blocked late requests after exit or cancellation and blocked one retry after an in-flight failure. A new funded operation still completed.",
+      "status": "validated",
+      "tags": [
+        "ai",
+        "runtime",
+        "reliability",
+        "budget"
+      ]
+    },
     "round-monthly-billable-excess-once": {
       "conditions": "Specify the increment only where the tariff rounds the monthly post-allowance meter. Combine all applicable usage sharing the account first. Raw usage, rounded units and known costs remain distinct.",
       "evidence": "rsi/evidence/rounded-monthly-billable-quantities.json",
