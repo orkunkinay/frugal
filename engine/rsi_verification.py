@@ -13,6 +13,9 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "bounded-joint-credit-frontier": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
+                                     "engine/git_access.py", "benchmarks/fixtures/joint_credit_envelope.py",
+                                     "benchmarks/rsi_joint_marginal_credit.py"),
     "joint-increment-shared-credit": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                       "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "checked-frozen-worktrees": ("benchmarks/frozen.py", "engine/git_evidence.py"),
@@ -182,6 +185,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "bounded-joint-credit-frontier": ("rsi/joint-credit-frontier-protocol-v1.json",
+                                     "benchmarks/rsi_joint_credit_frontier.py"),
     "joint-increment-shared-credit": ("rsi/joint-credit-protocol-v1.json",
                                       "benchmarks/rsi_joint_marginal_credit.py"),
     "checked-frozen-worktrees": ("rsi/checked-worktree-protocol-v1.json",
@@ -827,6 +832,23 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "bounded-joint-credit-frontier":
+            def bounded_maximum(name, upper, exact):
+                row, old = rows[name], reference[name]
+                result = row["result"]
+                return (old["result"] is None and all(row[key] == old[key] for key in
+                                                     ("target", "old", "combinations", "cap"))
+                        and result is not None and [result["upper"], result["exact"]] == [upper, exact]
+                        and 0 <= result["pairs"] <= row["cap"]
+                        and result["witness"] <= row["target"] <= result["upper"]
+                        and (not exact or result["witness"] == upper)
+                        and (name not in contract["without_search"] or result["pairs"] == 0))
+            row, old = rows["seeded"], reference["seeded"]
+            passed = (all(bounded_maximum(name, *expected) for name, expected in contract["expected"].items())
+                      and row["cases"] == row["matched"] == contract["trials"]
+                      and row["targets"] == old["targets"] and row["loose"] == old["loose"] >= contract["minimum_loose"]
+                      and row["zero_search"] >= contract["minimum_without_search"]
+                      and row["combinations"] == old["combinations"] > row["processed_pairs"] > 0)
         elif suite == "joint-increment-shared-credit":
             row, old = rows["seeded"], reference["seeded"]
             passed = (all(reference[key]["bounds"] is None and rows[key]["actual"] == actual
