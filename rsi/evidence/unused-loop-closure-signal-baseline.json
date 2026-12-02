@@ -1,0 +1,219 @@
+{
+  "candidate_base": "042ca16fa54b332502bbbfb26b10794b4f38b118",
+  "candidate_dirty": false,
+  "elapsed_ms": 41,
+  "passed": null,
+  "protocol_anchor": "042ca16fa54b332502bbbfb26b10794b4f38b118",
+  "protocol_digest": "d626e07949a7c3d79da3563d8eb3ebf71ed18c0594565255c89ca02252791945",
+  "rows": {
+    "asi-follow-up": {
+      "calls": [
+        2,
+        5
+      ],
+      "files": 1,
+      "lines": [
+        1
+      ],
+      "truncated": false
+    },
+    "comma-follow-up": {
+      "calls": [
+        2,
+        5
+      ],
+      "files": 1,
+      "lines": [
+        1
+      ],
+      "truncated": false
+    },
+    "dead-call-chain": {
+      "calls": [
+        0,
+        0
+      ],
+      "files": 1,
+      "lines": [
+        1
+      ],
+      "truncated": false
+    },
+    "direct-eval": {
+      "calls": [
+        2,
+        5
+      ],
+      "files": 1,
+      "lines": [
+        1
+      ],
+      "truncated": false
+    },
+    "direct-nearby": {
+      "calls": [
+        2,
+        5
+      ],
+      "files": 1,
+      "lines": [
+        1
+      ],
+      "truncated": false
+    },
+    "escaped-identifier": {
+      "calls": [
+        2,
+        5
+      ],
+      "files": 1,
+      "lines": [
+        1
+      ],
+      "truncated": false
+    },
+    "escapes": {
+      "calls": [
+        2,
+        5
+      ],
+      "files": 1,
+      "lines": [
+        2
+      ],
+      "truncated": false
+    },
+    "hoisted-var": {
+      "calls": [
+        0,
+        0
+      ],
+      "files": 1,
+      "lines": [
+        1
+      ],
+      "truncated": false
+    },
+    "iife": {
+      "calls": [
+        2,
+        5
+      ],
+      "files": 1,
+      "lines": [
+        1
+      ],
+      "truncated": false
+    },
+    "nested-iteration": {
+      "calls": [
+        0,
+        0
+      ],
+      "files": 1,
+      "lines": [
+        1
+      ],
+      "truncated": false
+    },
+    "quiet": {
+      "calls": [
+        0,
+        0
+      ],
+      "files": 1,
+      "lines": [],
+      "truncated": false
+    },
+    "template-use": {
+      "calls": [
+        2,
+        5
+      ],
+      "files": 1,
+      "lines": [
+        1
+      ],
+      "truncated": false
+    },
+    "unused-block": {
+      "calls": [
+        0,
+        0
+      ],
+      "files": 1,
+      "lines": [
+        1
+      ],
+      "truncated": false
+    },
+    "unused-callback-block": {
+      "calls": [
+        0,
+        0
+      ],
+      "files": 1,
+      "lines": [
+        1
+      ],
+      "truncated": false
+    },
+    "unused-expression": {
+      "calls": [
+        0,
+        0
+      ],
+      "files": 1,
+      "lines": [
+        1
+      ],
+      "truncated": false
+    },
+    "unused-parameters": {
+      "calls": [
+        0,
+        0
+      ],
+      "files": 1,
+      "lines": [
+        1
+      ],
+      "truncated": false
+    },
+    "unused-sibling": {
+      "calls": [
+        0,
+        0
+      ],
+      "files": 1,
+      "lines": [
+        1
+      ],
+      "truncated": false
+    },
+    "used-alias": {
+      "calls": [
+        2,
+        5
+      ],
+      "files": 1,
+      "lines": [
+        1
+      ],
+      "truncated": false
+    },
+    "used-inline": {
+      "calls": [
+        2,
+        5
+      ],
+      "files": 1,
+      "lines": [
+        1
+      ],
+      "truncated": false
+    }
+  },
+  "suite": "unused-loop-closure-signal",
+  "version": 1
+}
