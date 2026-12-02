@@ -618,6 +618,18 @@
         "analysis"
       ]
     },
+    "snapshot-mutable-diagnostic-data-at-source": {
+      "conditions": "Use only short, immutable field projections and preserve per-request order. Overflow emits older records synchronously and limits potential savings. Sink durability, process crashes and provider filtering need separate checks.",
+      "evidence": "rsi/evidence/bounded-telemetry-snapshot-buffer.json",
+      "lesson": "Late evaluation of live mutable state gave incorrect timelines in 42 generated cases. Immutable projections preserved expected bytes in all 100 within the chosen cap and skipped serialization in 43. A healthy seven-stage fixture with capacity three still emitted four oldest snapshots.",
+      "status": "validated",
+      "tags": [
+        "observability",
+        "sampling",
+        "quality",
+        "overhead"
+      ]
+    },
     "statement-invariant-rls-measurement": {
       "conditions": "Only consider a trusted stable helper whose value is independent of each row. Use real restricted roles and test missing identity, prepared plan reuse, and row-dependent rules. Counts were measured in a controlled PostgreSQL fixture.",
       "evidence": "rsi/evidence/rls-statement-invariant-helper-work.json",

@@ -254,6 +254,7 @@
       "suite": "bounded-joint-credit-frontier"
     },
     "bounded-telemetry-snapshot-buffer": {
+      "baseline_commit": "791209662a4b02b853144599770da041419bb28b",
       "estimate": {
         "confidence": ".94",
         "effort_usd": 4,
@@ -267,8 +268,12 @@
         "seconds": 59,
         "tokens": 7800
       },
+      "evidence": "rsi/evidence/bounded-telemetry-snapshot-buffer.json",
+      "evidence_sha256": "edf4c1352f21e680c3004b5b3c7b2c64407b689caa0544f3f7bc1b6dcf7e8b6b",
+      "experiment_elapsed_ms": "8",
       "hypothesis": "Lazy logging can corrupt diagnosis when a closure reads mutable request or retry state at completion. Test a bounded immutable projection that defers serialization, retains exact critical chronology, and spills under pressure.",
-      "status": "queued",
+      "protocol_anchor": "8fac84cb113650f1462fee2655b67daddbedefbc",
+      "status": "accepted",
       "suite": "bounded-telemetry-snapshot-buffer"
     },
     "checked-frozen-worktrees": {

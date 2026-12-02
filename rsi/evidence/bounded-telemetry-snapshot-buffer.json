@@ -1,0 +1,142 @@
+{
+  "baseline_commit": "791209662a4b02b853144599770da041419bb28b",
+  "candidate_base": "37fbce0a017402c5a17350e63cbcbe7f9ce51dc0",
+  "candidate_dirty": false,
+  "elapsed_ms": 8,
+  "passed": true,
+  "protocol_anchor": "8fac84cb113650f1462fee2655b67daddbedefbc",
+  "protocol_digest": "718a0eab3d2b18895b738dedf0edc2479bb450e177afe33009ef3cfa441fd7e6",
+  "rows": {
+    "at-cap": {
+      "late": null,
+      "limit": 3,
+      "required": false,
+      "result": {
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "match": true,
+        "peak": 3,
+        "retained": 0
+      },
+      "stages": 3
+    },
+    "empty": {
+      "late": null,
+      "limit": 3,
+      "required": false,
+      "result": {
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "match": true,
+        "peak": 0,
+        "retained": 0
+      },
+      "stages": 0
+    },
+    "healthy": {
+      "late": null,
+      "limit": 8,
+      "required": false,
+      "result": {
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "match": true,
+        "peak": 4,
+        "retained": 0
+      },
+      "stages": 4
+    },
+    "isolation": [
+      [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          14
+        ]
+      ],
+      [
+        [
+          0,
+          1,
+          7
+        ],
+        [
+          1,
+          3,
+          21
+        ]
+      ]
+    ],
+    "mutated-critical": {
+      "late": false,
+      "limit": 8,
+      "required": true,
+      "result": {
+        "digest": "7f57fe252c6185c9dfbf4b91ac639e4820ed16ed176f592a8be6323e9b32cf22",
+        "match": true,
+        "peak": 4,
+        "retained": 4
+      },
+      "stages": 4
+    },
+    "over-cap-critical": {
+      "late": false,
+      "limit": 3,
+      "required": true,
+      "result": {
+        "digest": "ec694d0d236b35f4e3650fce00799cb69f20a85c2081e4c0aefdaa68591db314",
+        "match": true,
+        "peak": 3,
+        "retained": 7
+      },
+      "stages": 7
+    },
+    "over-cap-healthy": {
+      "late": null,
+      "limit": 3,
+      "required": false,
+      "result": {
+        "digest": "7f57fe252c6185c9dfbf4b91ac639e4820ed16ed176f592a8be6323e9b32cf22",
+        "match": true,
+        "peak": 3,
+        "retained": 4
+      },
+      "stages": 7
+    },
+    "seeded": {
+      "avoided": 43,
+      "cases": 100,
+      "incorrect_late": 42,
+      "matches": 100
+    },
+    "static-critical": {
+      "late": true,
+      "limit": 3,
+      "required": true,
+      "result": {
+        "digest": "7e5081bf26558c9d7652974d108af96ba3fb4544ff00d54ecafca0feea9170cb",
+        "match": true,
+        "peak": 3,
+        "retained": 3
+      },
+      "stages": 3
+    },
+    "zero-cap": {
+      "late": null,
+      "limit": 0,
+      "required": false,
+      "result": {
+        "digest": "65fa141f28ddc6e7278057cec5f05527d49190fe322b6b29f2cc157310581fdc",
+        "match": true,
+        "peak": 0,
+        "retained": 3
+      },
+      "stages": 3
+    }
+  },
+  "suite": "bounded-telemetry-snapshot-buffer",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
