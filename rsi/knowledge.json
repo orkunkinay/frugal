@@ -493,6 +493,18 @@
         "regression"
       ]
     },
+    "reviewed-token-counts": {
+      "conditions": "Verify the export meaning for one model and billing rate class. Keep cache-write rates disjoint, preserve unknown counts, and keep output subcategories outside billable totals.",
+      "evidence": "rsi/evidence/reconcile-ai-token-meters.json",
+      "lesson": "Inclusive and exclusive input reports both produced the same $40 synthetic quote. The adapter derived a uniquely missing write bucket and withheld prices for unresolved reports.",
+      "status": "validated",
+      "tags": [
+        "ai",
+        "measurement",
+        "pricing",
+        "caching"
+      ]
+    },
     "revision-lookup-penalty": {
       "conditions": "Include lookup cost and authority freshness. Direct reads remain a strong baseline for cold or high-churn demand. This prototype is not production cache infrastructure.",
       "evidence": "rsi/evidence/revision-reuse.json",

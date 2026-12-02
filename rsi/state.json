@@ -799,6 +799,24 @@
       "status": "accepted",
       "suite": "paired-sensitivity-interactions"
     },
+    "prompt-shortening-under-cache-threshold": {
+      "estimate": {
+        "confidence": ".43",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".83",
+        "impact_usd": 58,
+        "implementation_usd": 5,
+        "information_usd": 18,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 25,
+        "tokens": 3250
+      },
+      "hypothesis": "Test the assumption that a shorter reusable prompt prefix always costs less. Use identical demand and output assumptions across warm, fragmented, and one-off workloads when shortening crosses a cacheability threshold.",
+      "status": "queued",
+      "suite": null
+    },
     "python-comprehension-fanout": {
       "baseline_commit": "a2039de2034f5488cdd0d436e8f2ab0d150267aa",
       "estimate": {
@@ -823,6 +841,7 @@
       "suite": "python-iteration-fanout"
     },
     "reconcile-ai-token-meters": {
+      "baseline_commit": "8c1b5f22b5a2b9d69ef01d55ea7d905ba0c6661e",
       "estimate": {
         "confidence": ".88",
         "effort_usd": 1,
@@ -836,9 +855,13 @@
         "seconds": 28,
         "tokens": 3700
       },
+      "evidence": "rsi/evidence/reconcile-ai-token-meters.json",
+      "evidence_sha256": "31b09df9e9391790b868793f15bef4cd5a518edf5c111eef553e2a37e8408ece",
+      "experiment_elapsed_ms": "1",
       "hypothesis": "Normalize reviewed AI token counts for one billing rate class. Separate regular input, cache reads and cache writes without double counting reported totals or output subcategories. Preserve unknown evidence and validate the bill with local override profiles.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "396628d174341a9a248a2bb7307cc78ab8d66578",
+      "status": "accepted",
+      "suite": "reconcile-ai-token-meters"
     },
     "responsive-forecast": {
       "estimate": {

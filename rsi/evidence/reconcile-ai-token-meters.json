@@ -1,0 +1,150 @@
+{
+  "baseline_commit": "8c1b5f22b5a2b9d69ef01d55ea7d905ba0c6661e",
+  "candidate_base": "4c246e84525dc83da59d2bff41d20b3bd86128fe",
+  "candidate_dirty": false,
+  "elapsed_ms": 1,
+  "passed": true,
+  "protocol_anchor": "396628d174341a9a248a2bb7307cc78ab8d66578",
+  "protocol_digest": "15cf82566d801bf2fe4cb63316d0fdebad5c349b79c0b5aff2e2fd5598935543",
+  "rows": {
+    "exclusive": {
+      "adapter": true,
+      "observed": [
+        1000,
+        12000,
+        7000,
+        2000,
+        "40",
+        [],
+        false
+      ]
+    },
+    "fractional": {
+      "adapter": true,
+      "error": "token counters must be whole numbers"
+    },
+    "inclusive": {
+      "adapter": true,
+      "observed": [
+        1000,
+        12000,
+        7000,
+        2000,
+        "40",
+        [],
+        false
+      ]
+    },
+    "input-overflow": {
+      "adapter": true,
+      "error": "cache input exceeds the reported input total"
+    },
+    "known-zero": {
+      "adapter": true,
+      "observed": [
+        0,
+        0,
+        0,
+        0,
+        "0",
+        [
+          "long",
+          "short"
+        ],
+        false
+      ]
+    },
+    "missing-output": {
+      "adapter": true,
+      "observed": [
+        1000,
+        12000,
+        7000,
+        null,
+        null,
+        [],
+        false
+      ]
+    },
+    "missing-parts": {
+      "adapter": true,
+      "observed": [
+        1000,
+        12000,
+        7000,
+        2000,
+        null,
+        [],
+        false
+      ]
+    },
+    "missing-read": {
+      "adapter": true,
+      "observed": [
+        null,
+        12000,
+        7000,
+        2000,
+        null,
+        [],
+        false
+      ]
+    },
+    "missing-write-total": {
+      "adapter": true,
+      "observed": [
+        1000,
+        12000,
+        7000,
+        2000,
+        "40",
+        [],
+        true
+      ]
+    },
+    "one-missing-write": {
+      "adapter": true,
+      "observed": [
+        1000,
+        12000,
+        7000,
+        2000,
+        "40",
+        [
+          "long"
+        ],
+        false
+      ]
+    },
+    "output-overflow": {
+      "adapter": true,
+      "error": "reasoning tokens exceed the reported output total"
+    },
+    "single-write-rate": {
+      "adapter": true,
+      "observed": [
+        1000,
+        12000,
+        7000,
+        2000,
+        "32",
+        [],
+        false
+      ]
+    },
+    "unexpected-field": {
+      "adapter": true,
+      "error": "expected a reviewed token-usage envelope"
+    },
+    "write-overflow": {
+      "adapter": true,
+      "error": "cache write parts do not reconcile with their total"
+    },
+    "wrong-accounting": {
+      "adapter": true,
+      "error": "input accounting must be total or uncached"
+    }
+  },
+  "suite": "reconcile-ai-token-meters",
+  "version": 1
+}
