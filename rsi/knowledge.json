@@ -85,6 +85,18 @@
         "performance"
       ]
     },
+    "bounded-ancestry-frontier-reuse": {
+      "conditions": "Only expand a full local 512-commit walk for several missing pins. Use its boundary parents, at most 32 tips and 1,536 additional commits. Native verification still checks unproven ancestry and non-commit data. Timing varied and no monetary cost was measured.",
+      "evidence": "rsi/evidence/bounded-audit-history-frontier.json",
+      "lesson": "A single walk from the cut frontier removed 21 native commands from a 61-decision audit. The frozen run was slower; six alternating repeats had medians of 244 and 114 milliseconds. Ten controls preserved every decision, including the rejected tree and reversed revision.",
+      "status": "validated",
+      "tags": [
+        "benchmark",
+        "overhead",
+        "git",
+        "measurement"
+      ]
+    },
     "bounded-input-token-counts": {
       "conditions": "All terms must be disjoint nonnegative whole token counts from the same reviewed scope. Upper bounds apply individually. Missing tariffs and complete billing evidence remain unresolved.",
       "evidence": "rsi/evidence/partial-token-quota-bounds.json",

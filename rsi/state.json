@@ -231,6 +231,7 @@
       "suite": "bounded-async-task-footprint"
     },
     "bounded-audit-history-frontier": {
+      "baseline_commit": "ea9532d2856b67bc1c04c83e8a65afa4eecaff8c",
       "estimate": {
         "confidence": ".92",
         "effort_usd": 2,
@@ -244,9 +245,13 @@
         "seconds": 51,
         "tokens": 7200
       },
+      "evidence": "rsi/evidence/bounded-audit-history-frontier.json",
+      "evidence_sha256": "b576d2936cd1dd23c73b4a9560b8eceffdf942f81a6613d0708549500939e031",
+      "experiment_elapsed_ms": "5263",
       "hypothesis": "After batching frozen blobs, older valid commits still cause repeated native ancestry checks. Walk just the cut parents of a full local history window when several pinned refs are missing, replacing repeated proof subprocesses without weakening rejection.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "0f039c84132eb852e6c973775a47ee0666d7153d",
+      "status": "accepted",
+      "suite": "bounded-audit-history-frontier"
     },
     "bounded-first-read-http-validator": {
       "baseline_commit": "8b3fe7987bb78893ff30e3ce77427d5c600a08ac",

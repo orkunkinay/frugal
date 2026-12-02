@@ -1,0 +1,30 @@
+{
+  "all_audits_passed": true,
+  "baseline": "ea9532d2856b67bc1c04c83e8a65afa4eecaff8c",
+  "candidate": "99cde38873f985bf67fc2e55697d15113820b634",
+  "median_us": {
+    "baseline": "243547.5",
+    "candidate": "113580"
+  },
+  "observations_us": {
+    "baseline": [
+      804117,
+      224028,
+      237511,
+      367834,
+      249584,
+      208945
+    ],
+    "candidate": [
+      1229217,
+      109597,
+      137573,
+      117563,
+      100696,
+      94262
+    ]
+  },
+  "suite": "bounded-audit-history-frontier",
+  "version": 1,
+  "work": "full scenario on the same pinned 61-decision snapshot; six alternating pairs, separate Python processes"
+}
