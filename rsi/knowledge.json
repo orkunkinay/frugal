@@ -179,18 +179,6 @@
         "quality"
       ]
     },
-    "embedded-row-projection-multiplier": {
-      "conditions": "The detector covers one bounded literal selector on a traced client. Verify actual relationship cardinality, consumers, and access checks. Computed expressions, complex escaping and ambiguous body options require a separate review.",
-      "evidence": "rsi/evidence/supabase-embedded-wildcard-projection.json",
-      "lesson": "An embedded wildcard appeared in eight supported Supabase shapes. A synthetic nested response dropped from 2,092 to 31 bytes for one related row, and from 16,603 to 115 for eight related rows with the same useful IDs.",
-      "status": "validated",
-      "tags": [
-        "supabase",
-        "database",
-        "bandwidth",
-        "analysis"
-      ]
-    },
     "event-conditioned-forecast": {
       "conditions": "Use only as an explicit scenario and retain the default. Independently check whether and when the change occurred.",
       "evidence": "rsi/evidence/event-forecast.json",
@@ -650,30 +638,6 @@
         "overhead",
         "experiments",
         "javascript"
-      ]
-    },
-    "supabase-bodyless-query-projection": {
-      "conditions": "The simplification covers literal head: true with optional recognized count and no overriding expression. A HEAD read can still consume database resources. Check row and network costs independently.",
-      "evidence": "rsi/evidence/supabase-head-projection-parity.json",
-      "lesson": "Four confirmed HEAD reads now avoid a wide-row transfer finding. A real data-returning query on the same line, uncertain options, and mutation returns retain it. In the local mock the HEAD row body was zero bytes and the equivalent GET and PATCH bodies were 2,079 bytes.",
-      "status": "validated",
-      "tags": [
-        "supabase",
-        "database",
-        "bandwidth",
-        "analysis"
-      ]
-    },
-    "supabase-default-row-projection": {
-      "conditions": "Trace direct SDK factory imports and unambiguous const clients in the same module. Verify the needed columns against consumers and independently measure real response size. Wrapper clients, dynamic bindings and large complex chains may need a separate review.",
-      "evidence": "rsi/evidence/supabase-implicit-column-projection.json",
-      "lesson": "The scanner found eight omitted Supabase projections while retaining narrow, count-only and shadowing controls. A synthetic row with 4,096 metadata bytes serialized to 4,137 bytes under the default projection and ten bytes for the ID only.",
-      "status": "validated",
-      "tags": [
-        "supabase",
-        "database",
-        "bandwidth",
-        "analysis"
       ]
     },
     "supabase-egress-inclusive-totals": {

@@ -1155,29 +1155,6 @@
       "status": "rejected",
       "suite": "sqlite-replay-fast-path"
     },
-    "supabase-embedded-wildcard-projection": {
-      "baseline_commit": "f0a082f757bd93ffbce11fb26428264af56699be",
-      "estimate": {
-        "confidence": ".89",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".86",
-        "impact_usd": 72,
-        "implementation_usd": 9,
-        "information_usd": 18,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 28,
-        "tokens": 3850
-      },
-      "evidence": "rsi/evidence/supabase-embedded-wildcard-projection.json",
-      "evidence_sha256": "e7d2b2d61f81114bdf261ed0de9260502256df42c2a487e034519439b9f9d9c9",
-      "experiment_elapsed_ms": "46",
-      "hypothesis": "Detect wide embedded Supabase relationships in literal projections and distinguish their multiplicative payload from narrow, empty and aggregate embeds. Reuse traced SDK bindings and validate quoted, dynamic and bodyless cases conservatively.",
-      "protocol_anchor": "709fd5b70894302d0d1ad5f923d0b64a5777f734",
-      "status": "accepted",
-      "suite": "supabase-embedded-wildcard-projection"
-    },
     "supabase-exact-count-cost-signal": {
       "baseline_commit": "4cc4e2487edae126695b2813e49e77358a7e54e7",
       "estimate": {
@@ -1200,52 +1177,6 @@
       "protocol_anchor": "2d1f1b2286b9a18365c9b186aa264fc15d07877e",
       "status": "accepted",
       "suite": "supabase-exact-count-cost-signal"
-    },
-    "supabase-head-projection-parity": {
-      "baseline_commit": "363fb501dc087dfb310d7db4434a8c92745ce985",
-      "estimate": {
-        "confidence": ".91",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".88",
-        "impact_usd": 59,
-        "implementation_usd": 7,
-        "information_usd": 18,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 26,
-        "tokens": 3650
-      },
-      "evidence": "rsi/evidence/supabase-head-projection-parity.json",
-      "evidence_sha256": "04486bf084bcb323f61b63bd9408c16a3074a5a51ca74446eaae90458b08373d",
-      "experiment_elapsed_ms": "42",
-      "hypothesis": "Withhold wide-row transfer findings for unambiguous Supabase read queries that ask for HEAD only. Preserve wildcard findings when the head option could be overridden, or when the mutation query builder does not use that option.",
-      "protocol_anchor": "1e9a9895f2c0f86b80e7dbfb66d538b5b51f181b",
-      "status": "accepted",
-      "suite": "supabase-head-projection-parity"
-    },
-    "supabase-implicit-column-projection": {
-      "baseline_commit": "3eed9d703d3a1e705a4be58ba82d4663b6d85aae",
-      "estimate": {
-        "confidence": ".9",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".88",
-        "impact_usd": 77,
-        "implementation_usd": 9,
-        "information_usd": 15,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 28,
-        "tokens": 3900
-      },
-      "evidence": "rsi/evidence/supabase-implicit-column-projection.json",
-      "evidence_sha256": "f79bf5ce7e357d2b2327e8cfe0a081ba43611d6aee71857394c82328c1ac34ba",
-      "experiment_elapsed_ms": "39",
-      "hypothesis": "Detect no-argument Supabase selects using conservative evidence of the client binding and the raw argument. Preserve existing findings, and use narrow selection, browser methods, shadowing and mutation-chain controls to test precision.",
-      "protocol_anchor": "cd14ae6a8cfc5969e47c155d9f990b712d5b55f0",
-      "status": "accepted",
-      "suite": "supabase-implicit-column-projection"
     },
     "timed-cache-residency-accounting": {
       "baseline_commit": "ec4c748bab8a80a4b7f9872f82bccedad68f3837",
