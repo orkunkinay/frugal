@@ -1,0 +1,88 @@
+{
+  "candidate_base": "c35e0b403f91ce3f1c1fc7d31c512613553c898d",
+  "candidate_dirty": false,
+  "elapsed_ms": 4,
+  "passed": null,
+  "protocol_anchor": "c35e0b403f91ce3f1c1fc7d31c512613553c898d",
+  "protocol_digest": "5261eb3f9b74993549ca1bfb968fcaf7870c1e310154167e9cd5e13615654060",
+  "rows": {
+    "bad-capacity": {
+      "correct": false,
+      "digest": null,
+      "error": "cache replay requires a versioned LRU trace and capacities",
+      "origins": null
+    },
+    "bad-unit": {
+      "correct": false,
+      "digest": null,
+      "error": "cache replay requires a versioned LRU trace and capacities",
+      "origins": null
+    },
+    "bounded": {
+      "correct": false,
+      "digest": null,
+      "error": "cache replay requires a versioned LRU trace and capacities",
+      "origins": null
+    },
+    "bypass-reversal": {
+      "correct": false,
+      "digest": null,
+      "error": "cache replay requires a versioned LRU trace and capacities",
+      "origins": null
+    },
+    "cleanup-events": {
+      "correct": false,
+      "digest": null,
+      "error": "cache replay requires a versioned LRU trace and capacities",
+      "origins": null
+    },
+    "expiry-frees": {
+      "correct": false,
+      "digest": null,
+      "error": "cache replay requires a versioned LRU trace and capacities",
+      "origins": null
+    },
+    "footprint-change": {
+      "correct": false,
+      "digest": null,
+      "error": "cache replay requires a versioned LRU trace and capacities",
+      "origins": null
+    },
+    "missing-weight": {
+      "correct": false,
+      "digest": null,
+      "error": "cache replay requires a versioned LRU trace and capacities",
+      "origins": null
+    },
+    "ordinary": {
+      "correct": true,
+      "digest": "f5af0af5a9dc8023a6454c1262ae1355453e25e7ad8fba7d35df37b999731d3f",
+      "error": null,
+      "origins": [
+        3,
+        2,
+        2
+      ]
+    },
+    "unknown-origin": {
+      "correct": false,
+      "digest": null,
+      "error": "cache replay requires a versioned LRU trace and capacities",
+      "origins": null
+    },
+    "unknown-weight": {
+      "correct": false,
+      "digest": null,
+      "error": "cache replay requires a versioned LRU trace and capacities",
+      "origins": null
+    },
+    "weighted": {
+      "correct": false,
+      "digest": null,
+      "error": "cache replay requires a versioned LRU trace and capacities",
+      "origins": null
+    }
+  },
+  "suite": "byte-capacity-cache-replay",
+  "version": 1
+}
