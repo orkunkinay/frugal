@@ -162,6 +162,7 @@
       "suite": "batched-admissions"
     },
     "batched-ledger-lifecycle-overhead": {
+      "baseline_commit": "6687a8200c19eba02f997042e345478afd4b5d4d",
       "estimate": {
         "confidence": ".88",
         "effort_usd": 1,
@@ -175,9 +176,13 @@
         "seconds": 49,
         "tokens": 4600
       },
+      "evidence": "rsi/evidence/batched-ledger-lifecycle-overhead.json",
+      "evidence_sha256": "b94f486cf98d4a1fcc42b04c1a0236ff29614f4be5f3789c6246bd90a8afe591",
+      "experiment_elapsed_ms": "10141",
       "hypothesis": "Together the grouped reads and writes materially reduce end-to-end local ledger work at matched workloads. Compare the previous and current runtimes in alternating repeated fresh and replay runs, keeping actual PostgreSQL clock queries and ordinary single-request controls.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "2f5403ef8e3384611a6af9e9172333fad4cbc556",
+      "status": "accepted",
+      "suite": "batched-ledger-lifecycle-overhead"
     },
     "batched-settlement-receipt-lookup": {
       "baseline_commit": "66f689d3c53833de353f78ba823fd43319d44032",
@@ -362,6 +367,24 @@
       "protocol_anchor": "d2bd259a441620cd3c0fb0f49f2b60599b9f3008",
       "status": "accepted",
       "suite": "conditional-reporting-gap-headroom"
+    },
+    "deadline-aware-ledger-batch-replay": {
+      "estimate": {
+        "confidence": ".86",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".9",
+        "impact_usd": 65,
+        "implementation_usd": 12,
+        "information_usd": 22,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 38,
+        "tokens": 4750
+      },
+      "hypothesis": "An offline replay can show the fewest FIFO batch handoffs under individual job delay limits. Validate a greedy maximal-prefix rule against exhaustive small cases and show where extra wait cannot save transactions.",
+      "status": "queued",
+      "suite": null
     },
     "decision-first-usage-collection": {
       "baseline_commit": "38b92d921c3515aac946f8be30cfec4f4e3e3e3a",

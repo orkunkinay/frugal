@@ -1,0 +1,509 @@
+{
+  "baseline_commit": "6687a8200c19eba02f997042e345478afd4b5d4d",
+  "candidate_base": "4c14b9a6104e16760467c67586729f4f03cba115",
+  "candidate_dirty": false,
+  "elapsed_ms": 10141,
+  "passed": true,
+  "protocol_anchor": "2f5403ef8e3384611a6af9e9172333fad4cbc556",
+  "protocol_digest": "21eeef0966cba6e79f8678198c1ff8edc1df121e15abc8def6dd861c3514c264",
+  "rows": {
+    "postgres-fresh-current-group": {
+      "contents": [
+        {
+          "units": 192
+        },
+        {
+          "units": 0
+        },
+        false,
+        48
+      ],
+      "counts": {
+        "database_clocks": 48,
+        "statements": 72,
+        "transactions": 6
+      },
+      "digest": "fced0fdbdd55b7f756e4edb970f9e7a85f8e304dbfbe87ce785df8b404318fc8",
+      "median_ns": 16364541,
+      "observed_ns": [
+        16364541,
+        16047666,
+        17192000,
+        16614334,
+        13748833
+      ],
+      "outcomes": {
+        "admitted": 48
+      },
+      "receipts": 48,
+      "settled": 48
+    },
+    "postgres-fresh-current-single": {
+      "contents": [
+        {
+          "units": 192
+        },
+        {
+          "units": 0
+        },
+        false,
+        48
+      ],
+      "counts": {
+        "database_clocks": 48,
+        "statements": 432,
+        "transactions": 96
+      },
+      "digest": "fced0fdbdd55b7f756e4edb970f9e7a85f8e304dbfbe87ce785df8b404318fc8",
+      "median_ns": 209195375,
+      "observed_ns": [
+        237336125,
+        190717417,
+        224229625,
+        209195375,
+        193359792
+      ],
+      "outcomes": {
+        "admitted": 48
+      },
+      "receipts": 48,
+      "settled": 48
+    },
+    "postgres-fresh-prior-group": {
+      "contents": [
+        {
+          "units": 192
+        },
+        {
+          "units": 0
+        },
+        false,
+        48
+      ],
+      "counts": {
+        "database_clocks": 48,
+        "statements": 252,
+        "transactions": 6
+      },
+      "digest": "fced0fdbdd55b7f756e4edb970f9e7a85f8e304dbfbe87ce785df8b404318fc8",
+      "median_ns": 20534833,
+      "observed_ns": [
+        20534833,
+        20591292,
+        21462541,
+        19523875,
+        18271750
+      ],
+      "outcomes": {
+        "admitted": 48
+      },
+      "receipts": 48,
+      "settled": 48
+    },
+    "postgres-fresh-prior-single": {
+      "contents": [
+        {
+          "units": 192
+        },
+        {
+          "units": 0
+        },
+        false,
+        48
+      ],
+      "counts": {
+        "database_clocks": 48,
+        "statements": 432,
+        "transactions": 96
+      },
+      "digest": "fced0fdbdd55b7f756e4edb970f9e7a85f8e304dbfbe87ce785df8b404318fc8",
+      "median_ns": 229792500,
+      "observed_ns": [
+        248804500,
+        217470875,
+        227191833,
+        239095708,
+        229792500
+      ],
+      "outcomes": {
+        "admitted": 48
+      },
+      "receipts": 48,
+      "settled": 48
+    },
+    "postgres-replay-current-group": {
+      "contents": [
+        {
+          "units": 192
+        },
+        {
+          "units": 0
+        },
+        false,
+        48
+      ],
+      "counts": {
+        "database_clocks": 0,
+        "statements": 6,
+        "transactions": 6
+      },
+      "digest": "fced0fdbdd55b7f756e4edb970f9e7a85f8e304dbfbe87ce785df8b404318fc8",
+      "median_ns": 9606083,
+      "observed_ns": [
+        9528167,
+        8512541,
+        12159292,
+        9606083,
+        9944041
+      ],
+      "outcomes": {
+        "duplicate": 48
+      },
+      "receipts": 48,
+      "settled": 48
+    },
+    "postgres-replay-current-single": {
+      "contents": [
+        {
+          "units": 192
+        },
+        {
+          "units": 0
+        },
+        false,
+        48
+      ],
+      "counts": {
+        "database_clocks": 0,
+        "statements": 96,
+        "transactions": 96
+      },
+      "digest": "fced0fdbdd55b7f756e4edb970f9e7a85f8e304dbfbe87ce785df8b404318fc8",
+      "median_ns": 154194333,
+      "observed_ns": [
+        155478500,
+        138892833,
+        154194333,
+        136620250,
+        160758250
+      ],
+      "outcomes": {
+        "duplicate": 48
+      },
+      "receipts": 48,
+      "settled": 48
+    },
+    "postgres-replay-prior-group": {
+      "contents": [
+        {
+          "units": 192
+        },
+        {
+          "units": 0
+        },
+        false,
+        48
+      ],
+      "counts": {
+        "database_clocks": 0,
+        "statements": 96,
+        "transactions": 6
+      },
+      "digest": "fced0fdbdd55b7f756e4edb970f9e7a85f8e304dbfbe87ce785df8b404318fc8",
+      "median_ns": 12948875,
+      "observed_ns": [
+        13390584,
+        11331416,
+        12948875,
+        12946542,
+        14873459
+      ],
+      "outcomes": {
+        "duplicate": 48
+      },
+      "receipts": 48,
+      "settled": 48
+    },
+    "postgres-replay-prior-single": {
+      "contents": [
+        {
+          "units": 192
+        },
+        {
+          "units": 0
+        },
+        false,
+        48
+      ],
+      "counts": {
+        "database_clocks": 0,
+        "statements": 96,
+        "transactions": 96
+      },
+      "digest": "fced0fdbdd55b7f756e4edb970f9e7a85f8e304dbfbe87ce785df8b404318fc8",
+      "median_ns": 152246500,
+      "observed_ns": [
+        147938375,
+        152246500,
+        144901292,
+        154624625,
+        174393250
+      ],
+      "outcomes": {
+        "duplicate": 48
+      },
+      "receipts": 48,
+      "settled": 48
+    },
+    "sqlite-fresh-current-group": {
+      "contents": [
+        {
+          "units": 192
+        },
+        {
+          "units": 0
+        },
+        false,
+        48
+      ],
+      "counts": {
+        "database_clocks": 0,
+        "statements": 24,
+        "transactions": 6
+      },
+      "digest": "fced0fdbdd55b7f756e4edb970f9e7a85f8e304dbfbe87ce785df8b404318fc8",
+      "median_ns": 2824292,
+      "observed_ns": [
+        3417125,
+        2943084,
+        2788750,
+        2539000,
+        2824292
+      ],
+      "outcomes": {
+        "admitted": 48
+      },
+      "receipts": 48,
+      "settled": 48
+    },
+    "sqlite-fresh-current-single": {
+      "contents": [
+        {
+          "units": 192
+        },
+        {
+          "units": 0
+        },
+        false,
+        48
+      ],
+      "counts": {
+        "database_clocks": 0,
+        "statements": 384,
+        "transactions": 96
+      },
+      "digest": "fced0fdbdd55b7f756e4edb970f9e7a85f8e304dbfbe87ce785df8b404318fc8",
+      "median_ns": 32400667,
+      "observed_ns": [
+        40397167,
+        36289584,
+        30892041,
+        30368375,
+        32400667
+      ],
+      "outcomes": {
+        "admitted": 48
+      },
+      "receipts": 48,
+      "settled": 48
+    },
+    "sqlite-fresh-prior-group": {
+      "contents": [
+        {
+          "units": 192
+        },
+        {
+          "units": 0
+        },
+        false,
+        48
+      ],
+      "counts": {
+        "database_clocks": 0,
+        "statements": 204,
+        "transactions": 6
+      },
+      "digest": "fced0fdbdd55b7f756e4edb970f9e7a85f8e304dbfbe87ce785df8b404318fc8",
+      "median_ns": 2867750,
+      "observed_ns": [
+        2725917,
+        2867750,
+        11756583,
+        2595083,
+        3409500
+      ],
+      "outcomes": {
+        "admitted": 48
+      },
+      "receipts": 48,
+      "settled": 48
+    },
+    "sqlite-fresh-prior-single": {
+      "contents": [
+        {
+          "units": 192
+        },
+        {
+          "units": 0
+        },
+        false,
+        48
+      ],
+      "counts": {
+        "database_clocks": 0,
+        "statements": 384,
+        "transactions": 96
+      },
+      "digest": "fced0fdbdd55b7f756e4edb970f9e7a85f8e304dbfbe87ce785df8b404318fc8",
+      "median_ns": 33447500,
+      "observed_ns": [
+        37773542,
+        36943125,
+        33447500,
+        29280375,
+        28866250
+      ],
+      "outcomes": {
+        "admitted": 48
+      },
+      "receipts": 48,
+      "settled": 48
+    },
+    "sqlite-replay-current-group": {
+      "contents": [
+        {
+          "units": 192
+        },
+        {
+          "units": 0
+        },
+        false,
+        48
+      ],
+      "counts": {
+        "database_clocks": 0,
+        "statements": 6,
+        "transactions": 6
+      },
+      "digest": "fced0fdbdd55b7f756e4edb970f9e7a85f8e304dbfbe87ce785df8b404318fc8",
+      "median_ns": 648000,
+      "observed_ns": [
+        699458,
+        676333,
+        645958,
+        630875,
+        648000
+      ],
+      "outcomes": {
+        "duplicate": 48
+      },
+      "receipts": 48,
+      "settled": 48
+    },
+    "sqlite-replay-current-single": {
+      "contents": [
+        {
+          "units": 192
+        },
+        {
+          "units": 0
+        },
+        false,
+        48
+      ],
+      "counts": {
+        "database_clocks": 0,
+        "statements": 96,
+        "transactions": 96
+      },
+      "digest": "fced0fdbdd55b7f756e4edb970f9e7a85f8e304dbfbe87ce785df8b404318fc8",
+      "median_ns": 6812042,
+      "observed_ns": [
+        6812042,
+        7791167,
+        6306959,
+        6388667,
+        7251459
+      ],
+      "outcomes": {
+        "duplicate": 48
+      },
+      "receipts": 48,
+      "settled": 48
+    },
+    "sqlite-replay-prior-group": {
+      "contents": [
+        {
+          "units": 192
+        },
+        {
+          "units": 0
+        },
+        false,
+        48
+      ],
+      "counts": {
+        "database_clocks": 0,
+        "statements": 96,
+        "transactions": 6
+      },
+      "digest": "fced0fdbdd55b7f756e4edb970f9e7a85f8e304dbfbe87ce785df8b404318fc8",
+      "median_ns": 670250,
+      "observed_ns": [
+        833500,
+        670250,
+        663333,
+        704958,
+        664208
+      ],
+      "outcomes": {
+        "duplicate": 48
+      },
+      "receipts": 48,
+      "settled": 48
+    },
+    "sqlite-replay-prior-single": {
+      "contents": [
+        {
+          "units": 192
+        },
+        {
+          "units": 0
+        },
+        false,
+        48
+      ],
+      "counts": {
+        "database_clocks": 0,
+        "statements": 96,
+        "transactions": 96
+      },
+      "digest": "fced0fdbdd55b7f756e4edb970f9e7a85f8e304dbfbe87ce785df8b404318fc8",
+      "median_ns": 6439000,
+      "observed_ns": [
+        6822291,
+        6439000,
+        6479375,
+        6278000,
+        6259917
+      ],
+      "outcomes": {
+        "duplicate": 48
+      },
+      "receipts": 48,
+      "settled": 48
+    }
+  },
+  "suite": "batched-ledger-lifecycle-overhead",
+  "version": 1
+}

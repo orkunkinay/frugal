@@ -72,6 +72,18 @@
         "overhead"
       ]
     },
+    "batched-ledger-lifecycle-overhead": {
+      "conditions": "Use comparable already-ready workloads and count full admission and settlement. Include network trips and lock latency when measuring in deployment. Query work can fall when committed row counts and disk time do not.",
+      "evidence": "rsi/evidence/batched-ledger-lifecycle-overhead.json",
+      "lesson": "For 48 fresh jobs in groups of 16, SQL body statements dropped from 252 to 72 on PostgreSQL and from 204 to 24 on SQLite. PostgreSQL kept all 48 database clock reads. Local medians improved modestly on PostgreSQL and were almost flat on SQLite.",
+      "status": "validated",
+      "tags": [
+        "runtime",
+        "database",
+        "overhead",
+        "performance"
+      ]
+    },
     "bounded-admission-groups": {
       "conditions": "Submit ordered groups of at most 32 already-ready background jobs. Larger transactions can hold the ledger lock longer. Within the transaction the single locked budget snapshot can be reused. Jobs and effects need durable state and idempotency. In-flight counts are local to the locked transaction.",
       "evidence": "rsi/evidence/batch-in-flight-counts.json",
