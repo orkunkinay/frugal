@@ -1076,6 +1076,24 @@
       "status": "accepted",
       "suite": "r2-list-index-demand-warmup"
     },
+    "r2-storage-daily-peak-accounting": {
+      "estimate": {
+        "confidence": ".96",
+        "effort_usd": 5,
+        "experiment_usd": 0,
+        "generalisability": ".83",
+        "impact_usd": 182,
+        "implementation_usd": 17,
+        "information_usd": 52,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 58,
+        "tokens": 7900
+      },
+      "hypothesis": "A time-weighted residency estimate can hide daily-peak storage charges. Replay reviewed Standard storage state changes, preserve sampled lower bounds, and compare exact day partitions against an independent enumeration and pinned prices.",
+      "status": "queued",
+      "suite": "r2-storage-daily-peak-accounting"
+    },
     "repeat-external-budget-checkpoint": {
       "baseline_commit": "e4bcc1ffade1d2b466ba3958aca1ad6d16d38668",
       "estimate": {

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "suites": {
+    "r2-storage-daily-peak-accounting": {
+      "scenarios": ["steady", "burst", "straddle", "boundary", "sampled", "zero", "duplicate",
+                    "outside", "missing-opening", "fractional-bytes", "infrequent", "too-many", "seeded"],
+      "trials": 90,
+      "expected": {
+        "steady": {"daily": [14000000000, 14000000000, 14000000000], "peak_sum": "420000000000", "storage": "14", "floor": null, "seconds": 36288000000000000, "price": "0.06"},
+        "burst": {"daily": [450000000000, 0, 0], "peak_sum": "450000000000", "storage": "15", "floor": null, "seconds": 1620000000000000, "price": "0.075"},
+        "straddle": {"daily": [450000000000, 450000000000, 0], "peak_sum": "900000000000", "storage": "30", "floor": null, "seconds": 1620000000000000, "price": "0.3"},
+        "boundary": {"daily": [0, 1000000000], "peak_sum": "1000000000", "storage": "0.033333333333333333333333333334", "floor": null, "seconds": 86400000000000, "price": null},
+        "sampled": {"daily": [3000000000, null, 6000000000], "peak_sum": "9000000000", "storage": null, "floor": "0.3", "seconds": null, "price": null},
+        "zero": {"daily": [0], "peak_sum": "0", "storage": "0", "floor": null, "seconds": 0, "price": null}
+      },
+      "errors": {
+        "duplicate": "storage offsets must increase within the observation window",
+        "outside": "storage offsets must increase within the observation window",
+        "missing-opening": "a complete storage replay requires an opening reading",
+        "fractional-bytes": "storage readings require whole bytes",
+        "infrequent": "storage replay supports Standard storage",
+        "too-many": "provide 1–20,000 storage readings"
+      }
+    }
+  }
+}
