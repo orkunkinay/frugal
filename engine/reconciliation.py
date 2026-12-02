@@ -289,6 +289,7 @@ def reconciled_measurement(document):
                     source="offline usage reconciliation", workload=workload, usage=usage)
     if bounds:
         snapshot["usage_bounds"] = bounds
-    if "output_sha256" in document:
-        snapshot["output_sha256"] = document["output_sha256"]
+    for field in ("output_sha256", "workload_sha256"):
+        if field in document:
+            snapshot[field] = document[field]
     return dict(version=1, **measurement(snapshot))

@@ -2,7 +2,7 @@
 
 from decimal import Context, localcontext
 
-from .data import ZERO, identifier, number, output_hashes, utc_window, versioned
+from .data import ZERO, identifier, number, output_hashes, utc_window, versioned, workload_digest
 
 SCAN_TYPES = frozenset({"Seq Scan", "Sample Scan", "Index Scan", "Index Only Scan", "Bitmap Heap Scan",
                         "Tid Scan", "Tid Range Scan"})
@@ -137,6 +137,8 @@ def postgres_plan_measurement(document):
         result["window"] = utc_window(document["window"])
     if "output_sha256" in document:
         result["output_sha256"] = output_hashes(document["output_sha256"])
+    if "workload_sha256" in document:
+        result["workload_sha256"] = workload_digest(document["workload_sha256"])
     return result
 
 

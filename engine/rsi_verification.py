@@ -13,6 +13,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "replay-fingerprint-export-continuity": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "measured-workload-fingerprint-gate": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "ambleout-classified-replay-coverage": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                            "benchmarks/fixtures/ambleout/replay.json"),
@@ -168,6 +169,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "replay-fingerprint-export-continuity": ("rsi/workload-digest-exports-protocol-v1.json",
+                                            "benchmarks/rsi_workload_digest_exports.py"),
     "measured-workload-fingerprint-gate": ("rsi/workload-digest-protocol-v1.json",
                                           "benchmarks/rsi_workload_digest.py"),
     "direct-responses-cache-meter-import": ("rsi/responses-token-import-protocol-v1.json",
@@ -787,6 +790,20 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "replay-fingerprint-export-continuity":
+            def exported_fingerprint_ok(name, row):
+                condition = name.split("/", 1)[1]
+                old = reference[name]
+                if row["private"] is not True:
+                    return False
+                if condition == "invalid":
+                    return row == dict(code=2, private=True, rejected=True) and old["code"] == 0
+                if condition in ("absent", "summary"):
+                    return row == old
+                return (row["code"] == 0 and row["legacy"] == old["legacy"]
+                        and [row["field"], row["match"], row["check"], row["status"]] == contract["expected"][condition]
+                        and old["status"] == "unknown-workload-digest")
+            passed = all(exported_fingerprint_ok(name, row) for name, row in rows.items())
         elif suite == "measured-workload-fingerprint-gate":
             passed = (all(rows[name] == {"error": error} for name, error in contract["errors"].items())
                       and all([rows[name]["statuses"], rows[name]["pass_"], rows[name]["match"],
