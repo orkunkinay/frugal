@@ -86,6 +86,8 @@ When an executed capture includes root write-ahead log (WAL) counters, the summa
 
 For slow Supabase row-access policies, inspect the provider advisor and compare matched allowed and denied reads. PostgreSQL can evaluate a stable, row-independent caller helper once per statement. Wrapping a helper that depends on the row leaves it correlated. Check the plan, tracked function calls, missing identity and caller changes in prepared statements before changing a policy. [Supabase advisor](https://supabase.com/docs/guides/observability/advisors?lint=0003_auth_rls_initplan) · [Local policy evidence](../rsi/evidence/rls-statement-invariant-helper-work.json)
 
+Add `"function_stats": {"basis": "transaction", "counts": {"policy-identity": 1}}` to an executed plan envelope. Review counts from `pg_stat_xact_user_functions` for the same isolated transaction after the matched operation. Use aliases up to 55 characters and `null` for untracked work. These counts can include planning and other function work in the transaction, so keep setup and measurement boundaries comparable. The measured export adds `postgres/function.policy-identity` in `count` to the existing plan metrics. Pair it with actual output fingerprints for policy regression tests. [Example](../examples/postgres-functions.json) · [PostgreSQL transaction statistics](https://www.postgresql.org/docs/14/monitoring-stats.html)
+
 ## Add or update a provider
 
 1. Add config or SDK signals in `engine/providers.py` and a positive and negative fixture. Keep the detector evidentiary.

@@ -524,6 +524,8 @@ The follow-up retained the exact compression result for each version after its f
 
 A row-independent access helper fell from 20,001 tracked calls to one on 20,000 rows in local PostgreSQL. The same prepared read produced distinct correct row sets with two identities, using two helper calls in total. A guest role remained denied after switching roles. The correlated helper still ran 20,000 times, and its correlated plan took 6.77 ms versus 5.87 ms in the recorded run. The ten-control suite took 1.47 seconds. These are fixture measurements under restricted database roles, with no live policy changes. [Matched policy evidence](../rsi/evidence/rls-statement-invariant-helper-work.json) · [Supabase policy guidance](https://supabase.com/docs/guides/database/postgres/row-level-security#call-functions-with-select)
 
+Executed-plan imports now accept reviewed transaction function counts for measured policies. The 20,001-to-one comparison passed, while the reverse comparison violated the cap. A smaller count with a different result fingerprint stayed rejected. Sixteen cases kept missing counts unknown, preserved a measured zero and validated the existing plan counters and output shape. The recorded local suite took 1.32 seconds. [Measured policy evidence](../rsi/evidence/postgres-transaction-helper-evidence.json) · [Importer workflow](../references/providers.md#postgresql-query-plan-evidence)
+
 New paired benchmarks can share a runner that reads an explicit baseline revision and verifies the checkout at both boundaries. A fixture with an extra input used four Git subprocesses instead of six. Reverting a tracked edit during measurement and advancing HEAD both made a report ineligible. The harness also ignored a modified baseline copy and rejected absent committed inputs. All ten controls passed. [Evidence](../rsi/evidence/shared-frozen-benchmark-runner.json) · [Runner](../benchmarks/frozen.py)
 
 The recorder now checks that a shared-runner baseline is an unpaired report from the exact protocol and a clean revision between the anchor and the artifact commit. Eleven previously accepted mismatches were rejected. The clean and legacy controls both retained one verifier Git call once recent history was available. [Evidence](../rsi/evidence/paired-baseline-provenance.json)
@@ -706,6 +708,7 @@ python3 benchmarks/rsi_audit_history_frontier.py --anchor 0f039c8 --baseline ea9
 python3 benchmarks/rsi_prefix_compression.py --anchor d32f332 --baseline ed41ad4
 python3 benchmarks/rsi_compression_verdicts.py --anchor 91a872d --baseline 750dd9b
 python3 benchmarks/rsi_policy_invocations.py --anchor 3fd2bd7 --baseline 37e5e0d
+python3 benchmarks/rsi_postgres_function_evidence.py --anchor b619871 --baseline 7c06187
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
