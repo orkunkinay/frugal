@@ -258,6 +258,8 @@ A ten-second write-age bound reduced the hot trace's oldest hit from twelve seco
 
 When several capacities can hold every admitted object, Frugal can reuse one replay. The byte bound also rules out changes in physical oversize classification. The largest fixture used one replay instead of sixteen at 20,000 requests, with the same serialized data. Local elapsed time in that comparison fell from 80.0 to 8.7 ms. Smaller cases had mixed timings, and 300 generated traces matched separate capacity runs. [Reuse evidence](../rsi/evidence/reuse-full-footprint-cache-capacities.json)
 
+On a sparse trace, expiring entries at their deadlines retained 40 byte-seconds versus 110 for request-triggered cleanup, with identical origin work. Sixty seeded traces matched a per-second reference, and a trillion-second gap exercised exact interval arithmetic without replaying each second. The complete local suite took 10 ms in the recorded run. These are occupancy estimates. Actual charges depend on the provider's tariff and cleanup behavior. [Residency evidence](../rsi/evidence/timed-cache-residency-accounting.json)
+
 ## Measure overlapping work and its latency cost
 
 Sharing a twelve-request burst reduced modeled origin starts from twelve to one. The disjoint trace avoided none. Sharing a slow first response saved two origin starts, but two users waited longer and the largest delay was 185 ms. The seven valid cases and 120 seeded cases matched the independent scheduler. A 20,000-request local input took 14 ms. Use this to compare only work the application has verified can share a result. [Overlap evidence](../rsi/evidence/coalescing-overlap-replay.json)
