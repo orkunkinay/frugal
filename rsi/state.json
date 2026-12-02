@@ -778,6 +778,7 @@
       "suite": "paired-net-value-scenarios"
     },
     "partial-token-quota-bounds": {
+      "baseline_commit": "1ec6298019f831c34ab3141d65b5b3c23ae9f153",
       "estimate": {
         "confidence": ".88",
         "effort_usd": 1,
@@ -791,9 +792,13 @@
         "seconds": 35,
         "tokens": 4450
       },
+      "evidence": "rsi/evidence/partial-token-quota-bounds.json",
+      "evidence_sha256": "c09b5bfde9465d87c2c3b92b6e479368e5098afdb672969beb1db51c0ba437eb",
+      "experiment_elapsed_ms": "3",
       "hypothesis": "Partial text token records can still prove exact zeros or finite per-meter bounds from reviewed inclusive totals and nonnegative disjoint classes. Feed those into existing usage gates without presenting correlated maxima as a bill.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "1e7762ec736a2b8a7fd00905c5d11fc2b76e14aa",
+      "status": "accepted",
+      "suite": "partial-token-quota-bounds"
     },
     "partitioned-cache-scope-replay": {
       "baseline_commit": "6ef8c73427df2cd43829a7772d0791fea464c19e",

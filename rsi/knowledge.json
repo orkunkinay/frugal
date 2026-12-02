@@ -97,6 +97,18 @@
         "performance"
       ]
     },
+    "bounded-input-token-counts": {
+      "conditions": "All terms must be disjoint nonnegative whole token counts from the same reviewed scope. Upper bounds apply individually. Missing tariffs and complete billing evidence remain unresolved.",
+      "evidence": "rsi/evidence/partial-token-quota-bounds.json",
+      "lesson": "One hundred exhaustive assignments matched exact zeros and maximum possible individual token counts. A 0\u201360 count passed a cap of 60 and left 59 unknown when the policy explicitly allowed bounded evidence.",
+      "status": "validated",
+      "tags": [
+        "inference",
+        "measurement",
+        "policy",
+        "ai"
+      ]
+    },
     "calibrated-cache-capacity-transfer": {
       "conditions": "Use disjoint holdouts with explicit routing and storage prices. The synthetic tariff covers modeled origin and storage only. No allocation was deployed. Compare candidate splits at equal configured capacity and leave economics unknown when relevant prices are missing.",
       "evidence": "rsi/evidence/transferable-cache-scope-allocation.json",
