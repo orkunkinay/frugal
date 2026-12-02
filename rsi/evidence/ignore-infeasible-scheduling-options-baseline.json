@@ -1,0 +1,91 @@
+{
+  "candidate_base": "dcadd23015081c266d1aae2ef291710e0403699d",
+  "candidate_dirty": false,
+  "elapsed_ms": 25,
+  "passed": null,
+  "protocol_anchor": "dcadd23015081c266d1aae2ef291710e0403699d",
+  "protocol_digest": "78b519d517e7d12b71884a92788ba35499b5e158812ff52ba039d2bb8417698b",
+  "rows": {
+    "authorized-only": {
+      "correct": false,
+      "groups": 0,
+      "ids": [
+        "h00"
+      ],
+      "mode": "greedy",
+      "value": 12
+    },
+    "boundary": {
+      "correct": false,
+      "groups": 0,
+      "ids": [
+        "h00"
+      ],
+      "mode": "greedy",
+      "value": 12
+    },
+    "context-trap": {
+      "correct": false,
+      "groups": 0,
+      "ids": [
+        "h00"
+      ],
+      "mode": "greedy",
+      "value": 6
+    },
+    "empty": {
+      "correct": false,
+      "groups": 0,
+      "ids": [],
+      "mode": "greedy",
+      "value": 0
+    },
+    "large": {
+      "correct": true,
+      "groups": 0,
+      "ids": [
+        "h60",
+        "h50",
+        "h30"
+      ],
+      "mode": "greedy",
+      "value": 143
+    },
+    "seeded": {
+      "correct": 0,
+      "count": 60,
+      "groups": 0,
+      "value": 1790
+    },
+    "short": {
+      "correct": true,
+      "groups": 7,
+      "ids": [
+        "h01",
+        "h02"
+      ],
+      "mode": "bounded-exact",
+      "value": 18
+    },
+    "time-trap": {
+      "correct": false,
+      "groups": 0,
+      "ids": [
+        "h00"
+      ],
+      "mode": "greedy",
+      "value": 12
+    },
+    "zero-token": {
+      "correct": false,
+      "groups": 0,
+      "ids": [
+        "h00"
+      ],
+      "mode": "greedy",
+      "value": 12
+    }
+  },
+  "suite": "ignore-infeasible-scheduling-options",
+  "version": 1
+}
