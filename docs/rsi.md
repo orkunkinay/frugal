@@ -488,6 +488,8 @@ Two reviewed input conventions produced the same synthetic $40 quote for the sam
 
 Shortening a 1,024-token prefix to 900 tokens saved $25.44 in the synthetic fragmented workload and added $29.04 in the warm workload. The workload and output assumptions stayed the same. The shorter prefix no longer qualified for the modeled cache in either case. Missing usage and expired prices yielded unknown bills, and changed request counts were refused. No model requests were made. [Matched pricing evidence](../rsi/evidence/prompt-shortening-under-cache-threshold.json)
 
+A direct Messages import produced byte-identical results to manual normalization for all eight valid cases. In the documented usage example, 2,048 uncached tokens, 1,800 cache reads and 248 cache writes gave 4,096 total input tokens. The importer preserves separate write lifetimes. A zero total resolved both lifetime meters to zero, and a positive total without a breakdown left both unknown. Seven invalid cases failed without disclosing private content. The CLI suite took 1.1 seconds locally. [Direct usage evidence](../rsi/evidence/direct-messages-cache-meter-import.json) · [Messages cache counts](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)
+
 New paired benchmarks can share a runner that reads an explicit baseline revision and verifies the checkout at both boundaries. A fixture with an extra input used four Git subprocesses instead of six. Reverting a tracked edit during measurement and advancing HEAD both made a report ineligible. The harness also ignored a modified baseline copy and rejected absent committed inputs. All ten controls passed. [Evidence](../rsi/evidence/shared-frozen-benchmark-runner.json) · [Runner](../benchmarks/frozen.py)
 
 The recorder now checks that a shared-runner baseline is an unpaired report from the exact protocol and a clean revision between the anchor and the artifact commit. Eleven previously accepted mismatches were rejected. The clean and legacy controls both retained one verifier Git call once recent history was available. [Evidence](../rsi/evidence/paired-baseline-provenance.json)
@@ -655,6 +657,7 @@ python3 benchmarks/rsi_batch_wait_cap.py --anchor 00b5c5a --baseline b071414
 python3 benchmarks/rsi_bounded_async_tasks.py --anchor 712d499 --baseline d1d83de
 python3 benchmarks/rsi_async_gather_signal.py --anchor 6ffbdb2 --baseline b0697c7
 python3 benchmarks/rsi_async_failure_contract.py --anchor cf2ee89 --baseline f561b41
+python3 benchmarks/rsi_messages_token_import.py --anchor 722edd4 --baseline 3b90b8e
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
