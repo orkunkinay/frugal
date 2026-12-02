@@ -593,6 +593,24 @@
       "status": "queued",
       "suite": null
     },
+    "measured-telemetry-quality-policy": {
+      "estimate": {
+        "confidence": ".97",
+        "effort_usd": 4,
+        "experiment_usd": 0,
+        "generalisability": ".97",
+        "impact_usd": 170,
+        "implementation_usd": 7,
+        "information_usd": 47,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 55,
+        "tokens": 6800
+      },
+      "hypothesis": "Reusing the measured policy gate may prevent false telemetry savings without new runtime requirements. Exercise equal demand, protected diagnostics, approved spending and a deliberately incorrect egress-versus-ingestion measurement.",
+      "status": "queued",
+      "suite": "measured-telemetry-quality-policy"
+    },
     "measured-workload-fingerprint-gate": {
       "baseline_commit": "078454c061967544695f86bcde135be51ea6e19b",
       "estimate": {

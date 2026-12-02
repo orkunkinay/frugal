@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "suites": {
+    "measured-telemetry-quality-policy": {
+      "scenarios": ["safe", "head", "approval-head", "missing-audit", "changed-workload", "missing-digest", "changed-window", "wider-detail", "wrong-measurement-boundary", "empty"],
+      "quality": "Using existing policy checks, preserve required diagnostic bytes and response identity before interpreting observed telemetry reductions. A cost exception cannot compensate for lost diagnostics. Deliberately test incorrect meter input and report that the policy accepts the incorrect evidence boundary.",
+      "expected": {
+        "safe": [true, true, "matched", "matched"],
+        "head": [true, false, "matched", "different"],
+        "approval-head": [true, false, "matched", "different"],
+        "missing-audit": [true, false, "matched", "different"],
+        "changed-workload": [true, false, "different", "matched"],
+        "missing-digest": [true, false, "matched", "unknown"],
+        "changed-window": [true, false, "matched", "matched"],
+        "wider-detail": [false, false, "matched", "matched"],
+        "wrong-measurement-boundary": [true, true, "matched", "matched"],
+        "empty": [true, true, "matched", "matched"]
+      }
+    }
+  }
+}
