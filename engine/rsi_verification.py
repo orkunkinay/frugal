@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "decision-aware-billing-block-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                              "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "reviewed-shared-meter-ranges": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                     "benchmarks/frozen_checked.py", "engine/git_access.py",
                                     "benchmarks/rsi_shared_unknown_delta.py",
@@ -226,6 +228,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "decision-aware-billing-block-evidence": ("rsi/block-decision-question-protocol-v1.json",
+                                              "benchmarks/rsi_block_decision_question.py"),
     "reviewed-shared-meter-ranges": ("rsi/reviewed-meter-ranges-protocol-v1.json",
                                     "benchmarks/rsi_reviewed_meter_ranges.py"),
     "unknown-shared-meter-position": ("rsi/unknown-meter-position-protocol-v1.json",
@@ -902,6 +906,23 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "decision-aware-billing-block-evidence":
+            def summarize_block(row):
+                if row is None or "error" in row:
+                    return row
+                query = row["query"]
+                return [*(row[key] for key in ("low", "high", "worst_case_gain_ceiling")),
+                        None if query is None else [query[key] for key in
+                        ("base_variant", "minimum_headroom", "if_enough", "if_short")]]
+
+            row, old = rows["generated"], reference["generated"]
+            passed = (all(reference[name] is None and summarize_block(rows[name]) == expected
+                          for name, expected in contract["expected"].items())
+                      and row["cases"] == row["correct"] == contract["trials"]
+                      and row["positions"] == old["positions"] and row["targets"] == old["targets"]
+                      and row["raw_required"] == old["raw_required"] == row["requested"] == row["exact_queries"]
+                      and contract["minimum_questions"] <= row["exact_queries"] <= row["cases"]
+                      and old["requested"] == 0)
         elif suite == "reviewed-shared-meter-ranges":
             def limits(value):
                 if value is None:
