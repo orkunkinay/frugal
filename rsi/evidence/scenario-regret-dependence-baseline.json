@@ -1,0 +1,117 @@
+{
+  "candidate_base": "bd53c79177cbee1985e625e52107af34cb6610b4",
+  "candidate_dirty": false,
+  "elapsed_ms": 12,
+  "passed": null,
+  "protocol_anchor": "bd53c79177cbee1985e625e52107af34cb6610b4",
+  "protocol_digest": "c87619fa54a90805b525c103cba92dbabd1b10eb55cbeedd3b8710b15d3a3ece",
+  "rows": {
+    "bad-flag": {
+      "correct": false,
+      "error": null,
+      "fixtures": 1,
+      "raw": "caf3431a9520bdf84d7504956ec70ba9b980f463494cc4c6b847c4b3700444de",
+      "target": null
+    },
+    "balanced": {
+      "correct": false,
+      "error": null,
+      "fixtures": 1,
+      "raw": "caf3431a9520bdf84d7504956ec70ba9b980f463494cc4c6b847c4b3700444de",
+      "target": null
+    },
+    "constraints": {
+      "correct": false,
+      "error": null,
+      "fixtures": 1,
+      "raw": "2ffbc84ae365e08a499d5216e22d70489a9a70174fa8a15c4f962a7ee23302c4",
+      "target": null
+    },
+    "disabled": {
+      "correct": true,
+      "error": null,
+      "fixtures": 1,
+      "raw": "caf3431a9520bdf84d7504956ec70ba9b980f463494cc4c6b847c4b3700444de",
+      "target": null
+    },
+    "maximize": {
+      "correct": false,
+      "error": null,
+      "fixtures": 1,
+      "raw": "a05b17837863993acc033cfb45a8473938dff1bd06c310b8ac27413c9b1a2761",
+      "target": null
+    },
+    "missing": {
+      "correct": false,
+      "error": null,
+      "fixtures": 1,
+      "raw": "8f7732c9d185fcf07c88c631538e2514fc8125cdc95a04ff224ad2b8911e215f",
+      "target": null
+    },
+    "new-reference": {
+      "correct": false,
+      "error": null,
+      "fixtures": 1,
+      "raw": "7d587f539cddf37a182dc1e41b6b63f9384cb4c793a65388f81afe7b6c8e7ad5",
+      "target": null
+    },
+    "none-feasible": {
+      "correct": false,
+      "error": null,
+      "fixtures": 1,
+      "raw": "d07f5ee93b2604517d71a1956b1e3773db693808bfc3ce2210f709ae78fd874d",
+      "target": null
+    },
+    "revived": {
+      "correct": false,
+      "error": null,
+      "fixtures": 1,
+      "raw": "11102b07841d928ade9fd360b06a8b275c571c0335c80847e4c26b4670a0aa77",
+      "target": null
+    },
+    "seeded": {
+      "correct": false,
+      "error": null,
+      "fixtures": 50,
+      "raw": "a429dc29dc0c41ffa2e4a96368d4e7ed835c1797925df0ab206befb3b47df081",
+      "target": null
+    },
+    "shared-dominators": {
+      "correct": false,
+      "error": null,
+      "fixtures": 1,
+      "raw": "da3debfc10e04f79711bf921518e38e6ea74504beb47ad3a0f9281130ad094ca",
+      "target": null
+    },
+    "single-feasible": {
+      "correct": false,
+      "error": null,
+      "fixtures": 1,
+      "raw": "8a3fd4c7bd4033f6c866519853cb714c48209a873ac129850dafa1371197e7a1",
+      "target": null
+    },
+    "tie": {
+      "correct": false,
+      "error": null,
+      "fixtures": 1,
+      "raw": "499eca730990aa08aa9109ce45df8ae3e316d20e6a5c663b1ec66ddeb1183686",
+      "target": null
+    },
+    "wide": {
+      "correct": false,
+      "error": null,
+      "fixtures": 1,
+      "raw": "a7d62ea363d132501f378b3201d5f9ba05446d396a56cbf5517b41bbf027b129",
+      "target": null
+    },
+    "without-metric": {
+      "correct": false,
+      "error": null,
+      "fixtures": 1,
+      "raw": "574db2e91c00a479fad8cb3b24295477af31a4f32d832efadfdf10d9df030f10",
+      "target": null
+    }
+  },
+  "suite": "scenario-regret-dependence",
+  "version": 1
+}
