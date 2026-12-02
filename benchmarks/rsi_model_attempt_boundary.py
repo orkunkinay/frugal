@@ -66,10 +66,10 @@ async def observed(name, factory):
     def enter(cap):
         return boundary.scope(cap) if boundary is not None and cap is not None else nullcontext()
 
-    async with httpx2.AsyncClient(transport=httpx2.MockTransport(handle), trust_env=False,
-                                 event_hooks={"request": [reserve]}) as http:
-        async with openai.AsyncOpenAI(base_url="http://frugal-fixture.invalid/v1", api_key="fixture-only",
-                                      http_client=http) as client, patch.object(_base_client.anyio, "sleep", yield_turn):
+    with patch.object(_base_client.anyio, "sleep", yield_turn):
+        async with httpx2.AsyncClient(transport=httpx2.MockTransport(handle), trust_env=False,
+                                     event_hooks={"request": [reserve]}) as http, openai.AsyncOpenAI(
+                base_url="http://frugal-fixture.invalid/v1", api_key="fixture-only", http_client=http) as client:
             async def call(job, cap):
                 with enter(cap):
                     for _ in range(3):
