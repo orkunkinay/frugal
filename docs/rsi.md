@@ -362,6 +362,8 @@ With the same three-second deadline, the version-check prototype reduced full re
 
 When an invalidation was missing, the current version source matched the full-reload replay's two stale responses and one second of exposure. A source that returned one outdated version increased that to five responses and four seconds. Reload on an unavailable version and rely on equality only when the source provides the required consistency. The experiment ran serially and used synthetic rates. [Message order and duplicate delivery](https://docs.aws.amazon.com/AmazonS3/latest/userguide/notification-how-to-event-types-and-destinations.html) · [HTTP cache validation](https://www.rfc-editor.org/rfc/rfc9111.html#section-4.3)
 
+A second prototype used a small reserve for optional version checks in each aligned window. Each check draws its upper estimated charge. A confirmed reuse credits the lower estimated cost of the avoided full read. During churn, extra cost fell from ten to six synthetic units across three windows, with two as the worst window's increase. The budgeted version kept the stable replay's entire saving and recovered only part of the saving after churn ended. Across 80 generated cases, responses matched and extra cost stayed within the bound in every window when prices were conservative. Thirty-six cases cost less than full reloads. One deliberately understated probe price raised the actual extra cost to eight units in a window with a reserve of two. Nine controls took 37 ms. [Budget evidence](../rsi/evidence/bounded-cache-probe-exploration.json)
+
 ## One date for quotes and policy exceptions
 
 A projected regression went unknown when identical tariffs were read on both sides of midnight. A separate check also denied an exception that was valid when the check began. The same local date now applies to both quotes and the exception. All six controls matched their stable-clock reports, including an already-stale price. [Evidence](../rsi/evidence/policy-clock.json)
@@ -756,6 +758,7 @@ python3 benchmarks/rsi_ambleout_response_coverage.py --anchor 34acf5b --baseline
 python3 benchmarks/rsi_workload_digest.py --anchor bc20a0a --baseline 078454c
 python3 benchmarks/rsi_workload_digest_exports.py --anchor d198f56 --baseline 63da7e8
 python3 benchmarks/rsi_cache_version_refresh.py --anchor e750d4f --baseline e2cacb8
+python3 benchmarks/rsi_cache_probe_budget.py --anchor 1fc2b00 --baseline 0c45464
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
