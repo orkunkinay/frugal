@@ -1,0 +1,231 @@
+{
+  "candidate_base": "c2ba28e936791fc36e6d0078e3b3a8d8fe230c69",
+  "candidate_dirty": false,
+  "elapsed_ms": 150,
+  "passed": null,
+  "protocol_anchor": "c2ba28e936791fc36e6d0078e3b3a8d8fe230c69",
+  "protocol_digest": "dbb21d69d8de9f6a32d21450d000b05b7ee4a879b1ead3a80a6edeca53bc8e13",
+  "rows": {
+    "bad-shape": {
+      "bounds": [
+        "0",
+        "4",
+        "undecided"
+      ],
+      "conditional_key": true,
+      "delta": null,
+      "echoed": false,
+      "totals": [
+        null,
+        null
+      ]
+    },
+    "closed-exact": {
+      "bounds": [
+        "0",
+        "4",
+        "undecided"
+      ],
+      "conditional_key": true,
+      "delta": null,
+      "echoed": false,
+      "totals": [
+        null,
+        null
+      ]
+    },
+    "closed-just-above": {
+      "bounds": [
+        "0",
+        "4",
+        "undecided"
+      ],
+      "conditional_key": true,
+      "delta": null,
+      "echoed": false,
+      "totals": [
+        null,
+        null
+      ]
+    },
+    "covered": {
+      "bounds": [
+        "0",
+        "4",
+        "undecided"
+      ],
+      "conditional_key": true,
+      "delta": null,
+      "echoed": false,
+      "totals": [
+        null,
+        null
+      ]
+    },
+    "explicit-credit": {
+      "bounds": null,
+      "conditional_key": true,
+      "delta": null,
+      "echoed": false,
+      "totals": [
+        null,
+        null
+      ]
+    },
+    "finite-covered": {
+      "bounds": null,
+      "conditional_key": true,
+      "delta": null,
+      "echoed": false,
+      "totals": [
+        null,
+        null
+      ]
+    },
+    "finite-maximum": {
+      "bounds": null,
+      "conditional_key": true,
+      "delta": null,
+      "echoed": false,
+      "totals": [
+        null,
+        null
+      ]
+    },
+    "finite-too-wide": {
+      "bounds": null,
+      "conditional_key": true,
+      "delta": null,
+      "echoed": false,
+      "totals": [
+        null,
+        null
+      ]
+    },
+    "generated": {
+      "cases": 100,
+      "controlled": 100,
+      "matched": 24,
+      "narrowed": 0,
+      "new_decision": 0,
+      "targets": "d4de1ed3ab9e87e20151b14e2df560acadd373df561afac9a868043cee7d4e56"
+    },
+    "known-crossing": {
+      "bounds": [
+        "0",
+        "4",
+        "undecided"
+      ],
+      "conditional_key": true,
+      "delta": null,
+      "echoed": false,
+      "totals": [
+        null,
+        null
+      ]
+    },
+    "known-meter": {
+      "bounds": null,
+      "conditional_key": true,
+      "delta": "0",
+      "echoed": false,
+      "totals": [
+        "6",
+        "6"
+      ]
+    },
+    "missing-meter": {
+      "bounds": [
+        "0",
+        "4",
+        "undecided"
+      ],
+      "conditional_key": true,
+      "delta": null,
+      "echoed": false,
+      "totals": [
+        null,
+        null
+      ]
+    },
+    "negative": {
+      "bounds": [
+        "0",
+        "4",
+        "undecided"
+      ],
+      "conditional_key": true,
+      "delta": null,
+      "echoed": false,
+      "totals": [
+        null,
+        null
+      ]
+    },
+    "open-lower-floor": {
+      "bounds": [
+        "0",
+        "2",
+        "undecided"
+      ],
+      "conditional_key": true,
+      "delta": null,
+      "echoed": false,
+      "totals": [
+        null,
+        null
+      ]
+    },
+    "partial": {
+      "bounds": null,
+      "conditional_key": true,
+      "delta": null,
+      "echoed": false,
+      "totals": [
+        null,
+        null
+      ]
+    },
+    "reverse-range": {
+      "bounds": [
+        "0",
+        "4",
+        "undecided"
+      ],
+      "conditional_key": true,
+      "delta": null,
+      "echoed": false,
+      "totals": [
+        null,
+        null
+      ]
+    },
+    "stale": {
+      "bounds": null,
+      "conditional_key": true,
+      "delta": null,
+      "echoed": false,
+      "totals": [
+        null,
+        null
+      ]
+    },
+    "through-crossing": {
+      "bounds": [
+        "0",
+        "4",
+        "undecided"
+      ],
+      "conditional_key": true,
+      "delta": null,
+      "echoed": false,
+      "totals": [
+        null,
+        null
+      ]
+    }
+  },
+  "suite": "reviewed-shared-meter-ranges",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
