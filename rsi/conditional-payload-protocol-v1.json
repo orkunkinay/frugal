@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "suites": {
+    "conditional-payload-work-transfer": {
+      "scenarios": ["warm", "churn", "cold", "variants", "revocation", "metadata-gap", "updates"],
+      "counts": ["renders", "publication_renders", "hashes", "publication_hashes", "unchanged", "served"],
+      "targets": {
+        "warm": {"fresh": [30, 0, 0, 0, 0, 30], "late": [30, 0, 30, 0, 29, 1], "early": [1, 2, 0, 2, 29, 1]},
+        "churn": {"fresh": [15, 0, 0, 0, 0, 15], "late": [15, 0, 15, 0, 0, 15], "early": [15, 30, 0, 30, 0, 15]},
+        "cold": {"fresh": [20, 0, 0, 0, 0, 20], "late": [20, 0, 20, 0, 0, 20], "early": [20, 40, 0, 40, 0, 20]},
+        "variants": {"fresh": [4, 0, 0, 0, 0, 4], "late": [4, 0, 4, 0, 2, 2], "early": [2, 2, 0, 2, 2, 2]},
+        "revocation": {"fresh": [4, 0, 0, 0, 0, 4], "late": [4, 0, 4, 0, 2, 2], "early": [2, 2, 0, 2, 2, 2]},
+        "metadata-gap": {"fresh": [5, 0, 0, 0, 0, 5], "late": [5, 0, 5, 0, 4, 1], "early": [3, 2, 2, 2, 4, 1]},
+        "updates": {"fresh": [12, 0, 0, 0, 0, 12], "late": [12, 0, 12, 0, 10, 2], "early": [2, 4, 0, 4, 10, 2]}
+      },
+      "shrinks": ["warm", "variants", "revocation", "metadata-gap", "updates"],
+      "quality": "Measure HTTP response body bytes received by the local client and count render and hash calls at the serving and publication stages. Match all visible responses and denials with identical demand, preserve language variants and private revalidation semantics, and show the additional work in cold or frequently changed workloads. No live infrastructure or general HTTP handling claims."
+    }
+  }
+}

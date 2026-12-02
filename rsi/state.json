@@ -322,6 +322,24 @@
       "status": "accepted",
       "suite": "combined-response-token-residual"
     },
+    "conditional-payload-work-transfer": {
+      "estimate": {
+        "confidence": ".81",
+        "effort_usd": 4,
+        "experiment_usd": 0,
+        "generalisability": ".9",
+        "impact_usd": 83,
+        "implementation_usd": 14,
+        "information_usd": 37,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 50,
+        "tokens": 6700
+      },
+      "hypothesis": "Revalidating after serializing may reduce transfer but retain all render work. Digest checks moved to publication can reduce serving work, with measurable extra publication work where reuse is insufficient.",
+      "status": "queued",
+      "suite": null
+    },
     "conditional-reporting-gap-headroom": {
       "baseline_commit": "23eb001342e9a0035d5aa2fa71c5062128608af4",
       "estimate": {
