@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "suites": {
+    "decision-aware-billing-block-evidence": {
+      "scenarios": ["ready", "expensive-evidence", "cheap-evidence", "reverse", "whole-block", "whole-plus-partial", "weak-dominance", "equal", "credit-coupled", "out-of-allowance", "inside-allowance", "tiered", "invalid-effort", "generated"],
+      "quality": "For a flat rounded tariff above its included allowance, prove that an exact comparison needs at most a binary answer about already paid headroom. Check cost changes over integer and fractional positions, reject unsupported interactions, and withhold the question when its effort meets or exceeds the worst-case regret avoided.",
+      "trials": 100,
+      "minimum_questions": 35,
+      "expected": {
+        "ready": ["-4.85", "4.15", "4.15", ["baseline", "1000", "-4.85", "4.15"]],
+        "expensive-evidence": ["-4.85", "4.15", "4.15", null],
+        "cheap-evidence": ["-4.85", "4.15", "4.15", ["baseline", "1000", "-4.85", "4.15"]],
+        "reverse": ["-4.15", "4.85", "4.15", ["candidate", "1000", "4.85", "-4.15"]],
+        "whole-block": ["4.15", "4.15", "0", null],
+        "whole-plus-partial": ["-4.85", "4.15", "4.15", ["baseline", "1000", "-4.85", "4.15"]],
+        "weak-dominance": ["-9", "0", "0", null],
+        "equal": ["0", "0", "0", null],
+        "credit-coupled": null,
+        "out-of-allowance": ["-2", "2", "2", ["baseline", "1", "-2", "2"]],
+        "inside-allowance": null,
+        "tiered": null,
+        "invalid-effort": {"error": "decimal must be finite and within the supported range and precision"}
+      }
+    }
+  }
+}
