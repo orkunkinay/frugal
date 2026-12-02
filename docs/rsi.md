@@ -620,6 +620,8 @@ Two fixtures had the same message count and an average payload of 64 KB. The uni
 
 Acknowledging each message after its durable effect reduced a late failure from 20 to 12 billed reads and 40 to 32 total queue operations. Both arms still took two worker invocations. A fault after the effect committed produced the same final state using an idempotent store. All 100 seeded comparisons preserved completed effects, and 88 reduced billed reads. The six controls and seeded cases took 26 ms. This models one transient fault per batch with a local queue and store. [Acknowledgement evidence](../rsi/evidence/queue-durable-per-message-ack.json) · [Cloudflare acknowledgement behavior](https://developers.cloudflare.com/queues/configuration/batching-retries/#explicit-acknowledgement-and-retries)
 
+Replacing large queue payloads with object references saved a modeled $2.40 on queue operations in the matched two-million-message fixture. New R2 writes turned that into $2.10 extra across the two products. Reusing existing objects kept the $2.40 saving, or a range of $1.68 to $2.40 when shared read usage was unknown. A queue-only estimate missed 31 of 90 ties or increases. The combined model matched all 90 independent calculations in 39 ms. The experiment fixes deliveries and payload demand and assumes a supplied storage footprint. It does not measure retrieval latency, durability or workload correctness. [Cross-product pricing evidence](../rsi/evidence/queue-payload-reference-total-cost.json)
+
 Structured Wrangler declarations identified all seven R2 examples and excluded ten unsupported or irrelevant cases. JSON, JSONC, TOML, named environments and separate workspace projects preserved ordinary Workers discovery and source read counts. The local suite took 11 ms. Config discoveries establish possible resources, with the deployed environment and actual usage requiring separate evidence. [Binding evidence](../rsi/evidence/wrangler-r2-declaration-discovery.json)
 
 The offline R2 Analytics importer groups reviewed action counts as Class A, Class B, free actions, or unclassified attempts. It kept a genuine zero, disclosed possible truncation and suppressed private unknown labels. In the mixed fixture it reported 23 Class A attempts and 25.5 Class B attempts from the adaptive export. All four billed operation quantities stayed unknown. Seventeen controls preserved the ordinary Workers import. The local suite took 1 ms. [Analytics import evidence](../rsi/evidence/r2-action-analytics-import.json) · [Cloudflare operations dataset](https://developers.cloudflare.com/r2/platform/metrics-analytics/#operations-dataset)
@@ -860,6 +862,7 @@ python3 benchmarks/rsi_telemetry_policy_gate.py --anchor c0dec63 --baseline 2ba0
 python3 benchmarks/rsi_cloudflare_queues_pricing.py --anchor 952fe33 --baseline 7165cca
 python3 benchmarks/rsi_queue_message_chunks.py --anchor 3872b7b --baseline a37083d
 python3 benchmarks/rsi_queue_ack_isolation.py --anchor d168aff --baseline d30b21c
+python3 benchmarks/rsi_queue_pointer_economics.py --anchor d78fba1 --baseline 6f152f8
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
