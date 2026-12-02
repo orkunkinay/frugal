@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "suites": {
+    "bounded-first-read-http-validator": {
+      "scenarios": ["warm", "churn", "cold", "variants", "revocation", "metadata-gap", "turnover", "partial-locality"],
+      "capacities": {"turnover": 2, "partial-locality": 2},
+      "parity": ["visible_digest", "received_bytes", "served", "unchanged", "requests", "requests_denied", "publications"],
+      "metadata": ["probes", "hits", "writes", "evicted", "peak"],
+      "counts": {
+        "warm": [1, 1], "churn": [15, 15], "cold": [20, 20], "variants": [2, 2],
+        "revocation": [2, 1], "metadata-gap": [3, 3], "turnover": [12, 12], "partial-locality": [4, 4]
+      },
+      "targets": {
+        "warm": [30, 29, 1, 0, 1], "churn": [15, 0, 15, 7, 8], "cold": [20, 0, 20, 12, 8],
+        "variants": [4, 2, 2, 0, 2], "revocation": [4, 3, 1, 0, 1], "metadata-gap": [3, 2, 1, 0, 1],
+        "turnover": [12, 0, 12, 10, 2], "partial-locality": [7, 3, 4, 2, 2]
+      },
+      "quality": "Use the same HTTP and authorization boundary as the previous trial. Keep client-visible results, denied requests, 304 counts and actual response-body transfer unchanged. Verify exact work at serving and publication, strict metadata capacity, and fallback when authority is unavailable. Record additional metadata operations even where the variant saves no render work."
+    }
+  }
+}
