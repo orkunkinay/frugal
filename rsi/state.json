@@ -299,52 +299,6 @@
       "status": "accepted",
       "suite": "coalescing-latency-constrained-selection"
     },
-    "coalescing-overlap-replay": {
-      "baseline_commit": "4131acfd6e5b96946d19d11ba886a5fb8b93a593",
-      "estimate": {
-        "confidence": ".79",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".9",
-        "impact_usd": 61,
-        "implementation_usd": 11,
-        "information_usd": 15,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 29,
-        "tokens": 3650
-      },
-      "evidence": "rsi/evidence/coalescing-overlap-replay.json",
-      "evidence_sha256": "dc7c8c6a9efe6e7a80162bd6b9ade3192302a2a3d3a1d6697c52129776063132",
-      "experiment_elapsed_ms": "24",
-      "hypothesis": "Compare standalone and coalesced work for a bounded timed trace of equivalent origin operations. Distinguish work avoided from response delays and include zero-overlap controls that yield no savings.",
-      "protocol_anchor": "b4470a8372403e6fca2388bda32879f82723ff64",
-      "status": "accepted",
-      "suite": "coalescing-overlap-replay"
-    },
-    "coalescing-wait-budget": {
-      "baseline_commit": "cb6f7f104dea2b4295a71ada5c5b2a27cc01de6d",
-      "estimate": {
-        "confidence": ".78",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".85",
-        "impact_usd": 63,
-        "implementation_usd": 11,
-        "information_usd": 14,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 27,
-        "tokens": 3480
-      },
-      "evidence": "rsi/evidence/coalescing-wait-budget.json",
-      "evidence_sha256": "ad451a4f986c60d89a0f2f67f7144693a097c02e3d9b1aa542a73beff1c5ec73",
-      "experiment_elapsed_ms": "27",
-      "hypothesis": "Simulate starting standalone fallback only after a fixed shared-wait limit. Count every launched fallback, even if it loses, and find where a modeled latency bound erases the resource savings.",
-      "protocol_anchor": "761b4b2f6d5ad9318c755f58fa9f6cf8c6c8c6d6",
-      "status": "accepted",
-      "suite": "coalescing-wait-budget"
-    },
     "conditional-reporting-gap-headroom": {
       "baseline_commit": "23eb001342e9a0035d5aa2fa71c5062128608af4",
       "estimate": {
@@ -1339,29 +1293,6 @@
       "protocol_anchor": "3826886f89a17a3b32d14f47468d4a9862a6ca66",
       "status": "rejected",
       "suite": "transferable-cache-scope-allocation"
-    },
-    "transferable-coalescing-wait": {
-      "baseline_commit": "809bb3899a676d336137c503bc52e72e10f95749",
-      "estimate": {
-        "confidence": ".48",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".92",
-        "impact_usd": 54,
-        "implementation_usd": 3,
-        "information_usd": 18,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 24,
-        "tokens": 3000
-      },
-      "evidence": "rsi/evidence/transferable-coalescing-wait.json",
-      "evidence_sha256": "e29d7e5378570a727248621e240e555bb6b72608355f1e6518dd9e4946522019",
-      "experiment_elapsed_ms": "1",
-      "hypothesis": "Test whether a wait chosen from a calibration trace still meets the same extra-latency budget on unseen timing and routing patterns. Compare a fixed wait equal to the allowed delay and preserve evidence of trade-offs even if transfer fails.",
-      "protocol_anchor": "20672366d1eb0e6e6636ecbdf429f538cfb9f144",
-      "status": "rejected",
-      "suite": "transferable-coalescing-wait"
     },
     "unreported-allowance-headroom": {
       "baseline_commit": "e94d7bf4ee972e9892723513cc4eba2c537dc4bf",

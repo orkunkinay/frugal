@@ -109,30 +109,6 @@
         "workload"
       ]
     },
-    "calibrated-coalescing-transfer": {
-      "conditions": "Treat a selected wait as trace-specific. Replay unseen workloads and worker placement. A fixed wait at the allowance caps added delay only in the fixed-duration model.",
-      "evidence": "rsi/evidence/transferable-coalescing-wait.json",
-      "lesson": "Three of eight holdouts exceeded their delay allowances when transferring a calibration choice. One still saved eleven calls while adding 37 ms against a 5 ms limit.",
-      "status": "rejected",
-      "tags": [
-        "caching",
-        "latency",
-        "traffic",
-        "experiment"
-      ]
-    },
-    "coalesced-version-authority": {
-      "conditions": "Keep explicit batch scope and immutable snapshot semantics. Any remote implementation needs measured latency, a trusted authority and safe freshness policy.",
-      "evidence": "rsi/evidence/bounded-authority.json",
-      "lesson": "Warm synthetic replay required eight origin reads plus 30 batch authority calls instead of 240 direct reads. On cold demand the authority calls were pure overhead.",
-      "status": "validated",
-      "tags": [
-        "caching",
-        "database",
-        "freshness",
-        "storage"
-      ]
-    },
     "concurrent-immutable-reuse": {
       "conditions": "Here each authorization and latest-version lookup still runs before reuse. The prototype assumes authorization at request entry, immutable reads and a process-local cache. Treat it as unverified for production costs, durable revocation guarantees and multiple workers.",
       "evidence": "rsi/evidence/concurrent-revision.json",
@@ -419,18 +395,6 @@
         "caching",
         "crawlers",
         "architecture"
-      ]
-    },
-    "overlapping-equivalent-origin-work": {
-      "conditions": "Use only independent, successful origin operations with an exact match for authorization, representation and revision. Compare matched traffic and record both resource use and wait times. Count every timeout fallback that starts, even when the shared result wins. Optimize the allowed extra wait against the exact replay and remeasure real timing and costs before deploying. Measure which workers can share state and price any cross-worker coordination separately.",
-      "evidence": "rsi/evidence/instance-local-coalescing.json",
-      "lesson": "A 12-request overlapping burst needed one origin start, and the disjoint control saved none. Joining a slow leader saved two starts while making two requests slower, one by 185 ms. A fixed 20 ms wait cap removed all savings in the slow-leader replay while retaining savings in an ordinary burst. An exhaustive comparison agreed on all 60 seeded traces. Prefer standalone when every feasible sharing policy launches the original amount of work. Four workers turned one modeled shared start into four. Variable leader duration also allowed the reverse at a latency cost.",
-      "status": "validated",
-      "tags": [
-        "caching",
-        "traffic",
-        "runtime",
-        "latency"
       ]
     },
     "paired-net-savings": {
