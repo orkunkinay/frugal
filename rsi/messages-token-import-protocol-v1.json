@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "suites": {
+    "direct-messages-cache-meter-import": {
+      "scenarios": ["provider-example", "zero-without-details", "missing-details", "missing-lifetime", "derived-total",
+                    "null-details", "only-input", "only-output", "inconsistent-write", "fractional",
+                    "unsupported-lifetime", "invalid-breakdown", "empty", "unreviewed-body", "unreviewed-envelope"],
+      "invalid": ["inconsistent-write", "fractional", "unsupported-lifetime", "invalid-breakdown", "empty",
+                  "unreviewed-body", "unreviewed-envelope"],
+      "targets": {
+        "provider-example": [[2048, 1800, 148, 100, 503], [4096, 248, [], false]],
+        "zero-without-details": [[10, 0, 0, 0, 0], [10, 0, ["ephemeral_1h", "ephemeral_5m"], false]],
+        "missing-details": [[30, 0, null, null, 4], [40, 10, [], false]],
+        "missing-lifetime": [[30, 10, 9, 6, 4], [55, 15, ["ephemeral_5m"], false]],
+        "derived-total": [[30, 1, 9, 6, 4], [46, 15, [], true]],
+        "null-details": [[20, 5, null, null, 2], [34, 9, [], false]],
+        "only-input": [[4, null, null, null, null], [null, null, [], false]],
+        "only-output": [[null, null, null, null, 7], [null, null, [], false]]
+      },
+      "quality": "Map a reviewed Messages usage object to the same existing measured token shape as manual normalization. Include independently checked exclusive input, cached reads, separate cache-write lifetimes and output, retain explicit zero and unknown, refuse ambiguous cache breakdowns and raw content, preserve the ordinary converter, and produce no bill or external API requests."
+    }
+  }
+}
