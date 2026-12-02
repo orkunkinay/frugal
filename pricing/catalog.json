@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": "2026-12-02.2",
+  "revision": "2026-12-02.3",
   "profiles": {
     "vercel-hobby": {
       "currency": "USD",
@@ -229,6 +229,47 @@
             {
               "up_to": null,
               "price": "0.10"
+            }
+          ]
+        }
+      }
+    },
+    "cloudflare-queues-paid": {
+      "currency": "USD",
+      "retrieved": "2026-12-02",
+      "valid_days": 60,
+      "fixed": 0,
+      "sources": [
+        "https://developers.cloudflare.com/queues/platform/pricing/"
+      ],
+      "meters": {
+        "standard_operations": {
+          "unit": "count",
+          "included": 1000000,
+          "tiers": [
+            {
+              "up_to": null,
+              "price": "0.40",
+              "per": 1000000
+            }
+          ]
+        },
+        "queues": {
+          "unit": "count",
+          "included": 10000,
+          "tiers": [
+            {
+              "up_to": null,
+              "price": "0.10"
+            }
+          ]
+        },
+        "direct_egress_gb": {
+          "unit": "GB",
+          "tiers": [
+            {
+              "up_to": null,
+              "price": 0
             }
           ]
         }

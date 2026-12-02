@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "cloudflare-queues-monthly-pricing": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                          "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "measured-telemetry-quality-policy": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                           "benchmarks/frozen_checked.py", "engine/git_access.py",
                                           "benchmarks/rsi_outcome_telemetry.py",
@@ -244,6 +246,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "cloudflare-queues-monthly-pricing": ("rsi/cloudflare-queues-pricing-protocol-v1.json",
+                                          "benchmarks/rsi_cloudflare_queues_pricing.py"),
     "measured-telemetry-quality-policy": ("rsi/telemetry-policy-gate-protocol-v1.json",
                                           "benchmarks/rsi_telemetry_policy_gate.py"),
     "bounded-telemetry-snapshot-buffer": ("rsi/telemetry-snapshot-protocol-v1.json",
@@ -936,6 +940,13 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "cloudflare-queues-monthly-pricing":
+            row, old = rows["catalog"], reference["catalog"]
+            passed = (all(rows[name] == expected and reference[name] is None
+                          for name, expected in contract["expected"].items())
+                      and old["profile"] is None and row["others"] == old["others"]
+                      and row["revision"] != old["revision"] and row["profile"]["retrieved"] == "2026-12-02"
+                      and row["profile"]["sources"] == contract["sources"])
         elif suite == "measured-telemetry-quality-policy":
             passed = True
             for name, expected in contract["expected"].items():
