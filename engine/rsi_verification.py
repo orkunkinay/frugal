@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "r2-conditional-publish-attempt-cost": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                           "benchmarks/fixtures/concurrent_revision.py"),
     "r2-list-index-demand-warmup": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                     "benchmarks/rsi_r2_listing_economics.py",
                                     "benchmarks/fixtures/r2_listing_index.py"),
@@ -236,6 +238,8 @@ SUITES = {
     "incomplete-candidate-evidence": ("rsi/evidence-completeness-protocol-v1.json",
                                       "benchmarks/rsi_evidence_completeness.py"),
     "paired-net-value-scenarios": ("rsi/paired-net-value-protocol-v1.json", "benchmarks/rsi_paired_net_value.py"),
+    "r2-conditional-publish-attempt-cost": ("rsi/r2-publish-contention-protocol-v1.json",
+                                           "benchmarks/rsi_r2_publish_contention.py"),
     "r2-list-index-demand-warmup": ("rsi/r2-index-warmup-protocol-v1.json",
                                     "benchmarks/rsi_r2_index_warmup.py"),
     "r2-versioned-list-index-economics": ("rsi/r2-listing-economics-protocol-v1.json",
@@ -1252,6 +1256,19 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                          and (key in contract["invalid"] or (row["equals"] is True
                               and [row["values"], row["diag"]] == contract["expected"][key]))
                          for key, row in rows.items())
+        elif suite == "r2-conditional-publish-attempt-cost":
+            passed = True
+            for name, pair in rows.items():
+                direct, coalesced = pair["direct"], pair["coalesced"]
+                passed &= (reference[name]["coalesced"] is None
+                           and all(value == reference[name]["direct"][key]
+                                   for key, value in direct.items() if key != "elapsed_ns")
+                           and direct["matches"] is coalesced["matches"] is True
+                           and all(direct[field] == coalesced[field] for field in contract["parity"])
+                           and [[arm["counts"][key] for key in contract["metrics"]] for arm in (direct, coalesced)]
+                           == contract["work"][name]
+                           and [arm["usd"] for arm in (direct, coalesced)] == contract["usd"][name]
+                           and all(number(arm["elapsed_ns"]) > 0 for arm in (direct, coalesced)))
         elif suite == "r2-list-index-demand-warmup":
             passed = True
             for name, row in rows.items():
