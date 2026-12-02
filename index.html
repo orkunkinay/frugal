@@ -182,10 +182,10 @@
           </div>
         </section>
         <div class="replay">
-          <div class="replay-header"><div><h3>Same visit. Less work.</h3></div>
+          <div class="replay-header"><div><h3>Less work at the main server.</h3></div>
             <label class="case-picker" hidden>Replay scenario<select id="case-scenario"><option value="human visitors (40 sessions)">40 human sessions</option><option value="crawler that obeys robots.txt">Crawler following site rules</option><option value="crawler that ignores robots.txt">Crawler ignoring site rules</option><option value="crawler that ignores robots.txt, repeat visit">Returning crawler ignoring rules</option></select></label>
           </div>
-          <p id="case-summary" role="status">The same 561 requests were replayed against each version.</p>
+          <p id="case-summary" role="status">Each version received 561 requests. The replay counted every response.</p>
           <div class="replay-grid">
             <div class="replay-metric"><h4>Data from the main server</h4><div class="pair"><strong id="case-mb-before">28.70 MB</strong><span aria-label="to">→</span><strong id="case-mb-after">0.63 MB</strong></div><div class="bar-track" aria-hidden="true"><span class="bar repeat"></span></div><div class="bar-track" aria-hidden="true"><span class="bar reuse" id="case-mb-bar" style="--scale:0.022"></span></div></div>
             <div class="replay-metric"><h4>Server runs</h4><div class="pair"><strong id="case-runs-before">480</strong><span aria-label="to">→</span><strong id="case-runs-after">9</strong></div><div class="bar-track" aria-hidden="true"><span class="bar repeat"></span></div><div class="bar-track" aria-hidden="true"><span class="bar reuse" id="case-runs-bar" style="--scale:0.0188"></span></div></div>

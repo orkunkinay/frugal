@@ -450,6 +450,10 @@ The planner now keeps fractional time and token budgets exact and compares estim
 
 The three documented listing routes explained 563,882 of 586,959 observed runs and 18.307 GB of 19.558 GB in their historical window. That left 23,077 invocations and 1.251 GB outside the listed routes. The six replays covered smaller ranked lists, missing totals, overlapping counters and mismatched windows. This adds an independently reproducible arithmetic check to the existing case study. [Evidence](../rsi/evidence/ambleout-archived-routes.json) · [Case study](ambleout.md#evidence-from-production)
 
+Origin invocations plus simulated cache hits account for every archived response in each Ambleout workload. The source replay drops HTTP errors other than 404 before counting either category. A synthetic candidate that dropped 61 responses had passed the numeric cost gate before the response-accounting check. The new gate rejects it and preserves all four archived outcomes. Nine controls took 2 ms. The archive still lacks per-request identity and status. [Coverage evidence](../rsi/evidence/ambleout-classified-replay-coverage.json)
+
+The case study now describes equal request counts and complete response accounting. Local HTTP checks verified the `/frugal/` page, script, and benchmark data. Scripted checks covered the human and unmatched crawler summaries. The AgentLane bridge was unavailable for visual review.
+
 ## Enforce exact policy boundaries
 
 Six synthetic per-operation, growth, reserve or exception decisions previously rounded past an exact boundary. The gate now rejects them while preserving display values. Ordinary limits, missing evidence, zero inputs and valid exceptions matched the earlier outputs. [Evidence](../rsi/evidence/exact-policy-boundary.json)
@@ -740,6 +744,7 @@ python3 benchmarks/rsi_r2_operations_import.py --anchor 8a2347d --baseline 9a9f7
 python3 benchmarks/rsi_r2_listing_economics.py --anchor 9e0d0b3 --baseline 548a57c
 python3 benchmarks/rsi_r2_index_warmup.py --anchor e5cc3e0 --baseline 023f82c
 python3 benchmarks/rsi_r2_publish_contention.py --anchor 8334dc1 --baseline 403d1c6
+python3 benchmarks/rsi_ambleout_response_coverage.py --anchor 34acf5b --baseline 354e003
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.

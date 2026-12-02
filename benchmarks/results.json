@@ -91,7 +91,11 @@
           "requests": 1500
         },
         "before_policy": false,
-        "equal_request_count": true
+        "equal_request_count": true,
+        "response_accounting": {
+          "baseline_skipped": "0",
+          "candidate_skipped": "0"
+        }
       },
       "crawler that ignores robots.txt, repeat visit": {
         "after": {
@@ -108,7 +112,11 @@
           "requests": 1500
         },
         "before_policy": false,
-        "equal_request_count": true
+        "equal_request_count": true,
+        "response_accounting": {
+          "baseline_skipped": "0",
+          "candidate_skipped": "0"
+        }
       },
       "crawler that obeys robots.txt": {
         "after": {
@@ -125,7 +133,11 @@
           "requests": 1500
         },
         "before_policy": false,
-        "equal_request_count": false
+        "equal_request_count": false,
+        "response_accounting": {
+          "baseline_skipped": "0",
+          "candidate_skipped": "0"
+        }
       },
       "human visitors (40 sessions)": {
         "after": {
@@ -142,7 +154,11 @@
           "requests": 561
         },
         "before_policy": false,
-        "equal_request_count": true
+        "equal_request_count": true,
+        "response_accounting": {
+          "baseline_skipped": "0",
+          "candidate_skipped": "0"
+        }
       }
     }
   },

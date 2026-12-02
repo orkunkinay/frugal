@@ -182,7 +182,7 @@ function setupReplay(replay) {
   const select = byId("case-scenario");
 
   function update() {
-    const { before, after, equal_request_count: equalRequests } = replay[select.value];
+    const { before, after, equal_request_count: equalRequests, response_accounting: accounting } = replay[select.value];
     for (const [variant, result] of [["before", before], ["after", after]]) {
       const hits = 100 * result.cdnHits / result.requests;
       byId(`case-mb-${variant}`).textContent = `${number(result.fotBytes / 1_000_000, 2)} MB`;
@@ -192,8 +192,9 @@ function setupReplay(replay) {
     }
     bar("case-mb-bar", 100 * after.fotBytes / before.fotBytes);
     bar("case-runs-bar", 100 * after.invocations / before.invocations);
+    const accounted = [accounting?.baseline_skipped, accounting?.candidate_skipped].every((value) => value === "0" || value === 0);
     byId("case-summary").textContent = equalRequests
-      ? `The same ${integer.format(before.requests)} requests were replayed against each version.`
+      ? `Each version received ${integer.format(before.requests)} requests.${accounted ? " The replay counted every response." : ""}`
       : `The crawler made ${integer.format(before.requests)} requests before and ${integer.format(after.requests)} after. The new version exposed fewer crawlable links, so Frugal showed the counts without treating them as a like-for-like comparison.`;
   }
 
