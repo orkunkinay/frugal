@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "suites": {
+    "byte-capacity-cache-replay": {
+      "scenarios": ["ordinary", "weighted", "bypass-reversal", "footprint-change", "expiry-frees",
+                    "cleanup-events", "unknown-origin", "bounded", "bad-unit", "bad-capacity", "missing-weight", "unknown-weight"],
+      "origin_targets": {"bypass-reversal": [4, 8], "footprint-change": [2], "expiry-frees": [3]},
+      "errors": {
+        "bad-unit": "cache capacities must use objects or bytes",
+        "bad-capacity": "select 1–16 strictly increasing byte capacities within range",
+        "missing-weight": "byte-capacity requests need a known stored footprint",
+        "unknown-weight": "stored footprint must be a positive integer within range"
+      },
+      "quality": "Model demand and origin transfer independently of stored footprint. Track exact occupancy, preserve hot entries when bypassing oversize objects, apply the existing TTL and invalidation order, and preserve unknown origin bytes. Match an independent list-based reference and leave existing object-count reports identical."
+    }
+  }
+}
