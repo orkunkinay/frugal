@@ -374,6 +374,8 @@ A full lifecycle comparison of 48 jobs in groups of 16 included five alternating
 
 The batch replay compares grouping work and waiting for the same ready jobs. Eight arrivals in two bursts needed two groups instead of eight, with at most 3 ms of simulated grouping delay. Sparse arrivals still needed three groups and each waited 5 ms. A ready burst gained no groups from waiting for its final partial group. The 43 ms local suite matched the minimum FIFO group count in all 100 enumerated cases and handled a 20,000-job trace. The wait measures batch formation alone. [Batch delay evidence](../rsi/evidence/deadline-aware-ledger-batch-replay.json)
 
+A group-count target now finds the least global wait on the same trace. The two-group burst needed just 3 ms, and an already-ready trace met its target with zero delay. The sparse two-group goal stayed unreachable. All 90 small cases matched exhaustive search. The trillion-millisecond span used 42 schedule evaluations, and the local suite took 61 ms including the 20,000-job case. [Minimum wait evidence](../rsi/evidence/minimum-batch-wait-cap.json)
+
 In-flight limits also share their reads within a locked admission group. A backlog of 32 attempts used one count instead of 32 and admitted the same two jobs. A mixed-operation fixture used three counts instead of 22. Counts reset every transaction, so a settlement released capacity for the next group. The ten SQLite controls preserved decisions, and three local PostgreSQL workers admitted exactly seven while the budget allowed ten. [SQLite evidence](../rsi/evidence/batch-in-flight-counts.json) · [PostgreSQL evidence](../benchmarks/postgres-in-flight-results.json)
 
 A subsequent 32-item group used one budget-row read and one write, down from 32 of each. Nine controls preserved decisions, receipts, cycle boundaries, settlement and rollback. Duplicate-only and expired groups still make no budget-row query. [Budget query evidence](../rsi/evidence/batch-budget-state.json)
@@ -643,6 +645,7 @@ python3 benchmarks/rsi_grouped_receipt_writes.py --anchor 82b2e45 --baseline ec7
 python3 benchmarks/rsi_grouped_admission_writes.py --anchor f04db02 --baseline bece490
 python3 benchmarks/rsi_ledger_lifecycle.py --anchor 2f5403e --baseline 6687a82
 python3 benchmarks/rsi_deadline_batches.py --anchor c5351b7 --baseline b34a1a8
+python3 benchmarks/rsi_batch_wait_cap.py --anchor 00b5c5a --baseline b071414
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
