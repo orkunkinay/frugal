@@ -1,0 +1,135 @@
+{
+  "baseline_commit": "7165cca24da3f5dd44a96f0b2d67672bbcc94a65",
+  "candidate_base": "784cdfa51578c05cfd225d36ef714f42f64eef23",
+  "candidate_dirty": false,
+  "elapsed_ms": 1,
+  "passed": true,
+  "protocol_anchor": "952fe33bb51699424a30aa1263e1e9b4a348a6a7",
+  "protocol_digest": "96d6965b81353a5f1cbdaf33cf6a38beb5b87ba9edb20bb7f1455d601372fff1",
+  "rows": {
+    "both-edge": [
+      "0.1000004",
+      "0.1000004",
+      [],
+      [],
+      "0",
+      "0",
+      "0"
+    ],
+    "catalog": {
+      "others": "eeabf807c459743658ba2024a16439ced3ed3543c23d125003aaff0121eb6843",
+      "profile": {
+        "currency": "USD",
+        "fixed": 0,
+        "meters": {
+          "direct_egress_gb": {
+            "tiers": [
+              {
+                "price": 0,
+                "up_to": null
+              }
+            ],
+            "unit": "GB"
+          },
+          "queues": {
+            "included": 10000,
+            "tiers": [
+              {
+                "price": "0.10",
+                "up_to": null
+              }
+            ],
+            "unit": "count"
+          },
+          "standard_operations": {
+            "included": 1000000,
+            "tiers": [
+              {
+                "per": 1000000,
+                "price": "0.40",
+                "up_to": null
+              }
+            ],
+            "unit": "count"
+          }
+        },
+        "retrieved": "2026-12-02",
+        "sources": [
+          "https://developers.cloudflare.com/queues/platform/pricing/"
+        ],
+        "valid_days": 60
+      },
+      "revision": "2026-12-02.3"
+    },
+    "operation-edge": [
+      "0.0000004",
+      "0.0000004",
+      [],
+      [],
+      "0",
+      "0",
+      "0"
+    ],
+    "pooled": [
+      "0.2",
+      "0.2",
+      [],
+      [],
+      "0",
+      "0",
+      "0"
+    ],
+    "published-large": [
+      "239.6",
+      "239.6",
+      [],
+      [],
+      "0",
+      "0",
+      "0"
+    ],
+    "published-small": [
+      "35.6",
+      "35.6",
+      [],
+      [],
+      "0",
+      "0",
+      "0"
+    ],
+    "queue-edge": [
+      "0.1",
+      "0.1",
+      [],
+      [],
+      "0",
+      "0",
+      "0"
+    ],
+    "stale": [
+      "0",
+      "0",
+      [],
+      [
+        "queue"
+      ],
+      "0",
+      "0",
+      "0"
+    ],
+    "unknown-queues": [
+      null,
+      "0.2",
+      [
+        "queue/queues"
+      ],
+      [],
+      "0",
+      null,
+      "0"
+    ]
+  },
+  "suite": "cloudflare-queues-monthly-pricing",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

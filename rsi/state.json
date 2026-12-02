@@ -346,6 +346,7 @@
       "suite": "cloudflare-observability-byte-pricing"
     },
     "cloudflare-queues-monthly-pricing": {
+      "baseline_commit": "7165cca24da3f5dd44a96f0b2d67672bbcc94a65",
       "estimate": {
         "confidence": ".98",
         "effort_usd": 4,
@@ -359,8 +360,12 @@
         "seconds": 47,
         "tokens": 5500
       },
+      "evidence": "rsi/evidence/cloudflare-queues-monthly-pricing.json",
+      "evidence_sha256": "ac60b5c6f23fd1d25c071f3c05637001802510631b2a091757dbe27fa4ed43e6",
+      "experiment_elapsed_ms": "1",
       "hypothesis": "Cloudflare Queues operations and per-account queue-count charges can be quoted from reviewed quantities, separately from Workers compute. Verify provider examples and shared allowances before attempting lifecycle inference.",
-      "status": "queued",
+      "protocol_anchor": "952fe33bb51699424a30aa1263e1e9b4a348a6a7",
+      "status": "accepted",
       "suite": "cloudflare-queues-monthly-pricing"
     },
     "cloudflare-r2-rounded-catalog": {

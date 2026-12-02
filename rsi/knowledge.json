@@ -158,6 +158,18 @@
         "storage"
       ]
     },
+    "cloudflare-queues-operation-and-queue-pools": {
+      "conditions": "Use reviewed account-wide billable operation and queue counts. The profile covers Workers Paid queue charges separately from Worker execution and downstream services. Direct queue egress is zero under the dated tariff. Daily Free limits need separate modeling.",
+      "evidence": "rsi/evidence/cloudflare-queues-monthly-pricing.json",
+      "lesson": "The Paid queue profile matched the $35.60 and $239.60 official examples, counted account allowances once, and preserved unknown total when the queue count was missing. Message batches and message counts alone cannot establish billable operations.",
+      "status": "validated",
+      "tags": [
+        "cloudflare",
+        "queues",
+        "billing",
+        "background-jobs"
+      ]
+    },
     "compare-telemetry-with-protected-diagnostics": {
       "conditions": "Use trusted test-runner bytes at the bill-relevant stage and independently verify the scope and stage of each metric. An output fingerprint can establish invariant records but cannot authenticate resource meter inputs.",
       "evidence": "rsi/evidence/measured-telemetry-quality-policy.json",
