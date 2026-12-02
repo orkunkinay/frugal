@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "queue-durable-per-message-ack": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                     "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "queue-per-message-chunk-accounting": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                            "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "cloudflare-queues-monthly-pricing": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -248,6 +250,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "queue-durable-per-message-ack": ("rsi/queue-ack-isolation-protocol-v1.json",
+                                     "benchmarks/rsi_queue_ack_isolation.py"),
     "queue-per-message-chunk-accounting": ("rsi/queue-message-chunks-protocol-v1.json",
                                            "benchmarks/rsi_queue_message_chunks.py"),
     "cloudflare-queues-monthly-pricing": ("rsi/cloudflare-queues-pricing-protocol-v1.json",
@@ -944,6 +948,22 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "queue-durable-per-message-ack":
+            passed = True
+            for name, expected in contract["expected"].items():
+                row, prior = rows[name], reference[name]
+                whole, individual = row["whole"], row["individual"]
+                passed &= (prior["individual"] is None and whole == prior["whole"]
+                           and whole["completed"] is True and individual["completed"] is True
+                           and individual["final_state"] == whole["final_state"]
+                           and individual["invocations"] == whole["invocations"]
+                           and [whole["billed_reads"], individual["billed_reads"], whole["queue_operations"],
+                                individual["queue_operations"], whole["handler_calls"],
+                                individual["handler_calls"]] == expected)
+            row, old = rows["seeded"], reference["seeded"]
+            passed &= (row["cases"] == row["matched"] == contract["trials"] and old["matched"] == 0
+                       and row["targets"] == old["targets"]
+                       and contract["minimum_reductions"] <= row["reduced"] <= row["cases"])
         elif suite == "queue-per-message-chunk-accounting":
             row, old = rows["seeded"], reference["seeded"]
             passed = (all(rows[name]["operations"] == expected and reference[name]["operations"] is None
