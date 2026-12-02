@@ -237,18 +237,6 @@
         "architecture"
       ]
     },
-    "inline-timer-network-attribution": {
-      "conditions": "Use the signal as static evidence, then measure requests under different tab and mount lifecycles. Named and overlong callbacks are outside the implemented window. First parameter defaults have a narrow no-forwarded-argument check.",
-      "evidence": "rsi/evidence/javascript-timer-callback-scope.json",
-      "lesson": "Scanning only the registered timer callback removed six false positives and recovered two missed callbacks containing earlier statements. The fixture with two timers now reports the actual recurring call at its timer.",
-      "status": "validated",
-      "tags": [
-        "analysis",
-        "traffic",
-        "overhead",
-        "reliability"
-      ]
-    },
     "irregular-duration-weighting": {
       "conditions": "Report uncertainty for uneven cumulative readings. A gap averages over unobserved demand, and neither weighting scheme can locate a change inside it.",
       "evidence": "rsi/evidence/irregular-forecast-duration.json",
@@ -259,18 +247,6 @@
         "measurement",
         "growth",
         "traffic"
-      ]
-    },
-    "javascript-repeated-query-scope": {
-      "conditions": "A bounded lexical scan recognizes braced for loops and inline map or forEach callbacks. It cannot determine whether a nested deferred closure executes. An unbraced loop looks only for a direct call at its statement start. Complete local arrow definitions with no visible reference can be skipped. Compound flow, aliases and deeper call chains still need a real counter.",
-      "evidence": "rsi/evidence/unused-loop-closure-signal.json",
-      "lesson": "Counted JavaScript replays found all eight repeated-query cases instead of three. False positives fell from five to one. A query in an uncalled closure is still flagged. This detected seven additional direct loops without adding false alarms in the fourteen-case test. A nineteen-case replay removed five false positives from unused closures, and preserved all ten cases with repeated calls.",
-      "status": "validated",
-      "tags": [
-        "analysis",
-        "database",
-        "request-amplification",
-        "javascript"
       ]
     },
     "known-events-during-reporting-gap": {
@@ -295,18 +271,6 @@
         "forecast",
         "measurement",
         "delay"
-      ]
-    },
-    "literal-gated-javascript-scans": {
-      "conditions": "Each literal gate must follow from every supported regex branch. Preserve marker counts at bounded scanning caps before using evidence absence. Use repeatable effort counts alongside alternating local timings.",
-      "evidence": "rsi/evidence/javascript-negative-source-fast-path.json",
-      "lesson": "Necessary literal prechecks cut compiled regex passes from 1,200 to 400 on the sparse full scan and kept identical reports. The dense fixture retained all passes and had mixed wall-time results.",
-      "status": "validated",
-      "tags": [
-        "analysis",
-        "overhead",
-        "experiments",
-        "javascript"
       ]
     },
     "measured-replay-output-match": {

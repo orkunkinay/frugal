@@ -505,52 +505,6 @@
       "status": "accepted",
       "suite": "instance-local-coalescing"
     },
-    "javascript-marker-free-files": {
-      "baseline_commit": "b28a5c0ae3cdeaf8658d359351d82aafb2660eb1",
-      "estimate": {
-        "confidence": ".91",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".94",
-        "impact_usd": 63,
-        "implementation_usd": 6,
-        "information_usd": 16,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 26,
-        "tokens": 3500
-      },
-      "evidence": "rsi/evidence/javascript-marker-free-files.json",
-      "evidence_sha256": "6dd6d9879ba2581d46eaefa3ad648a4e4b75bbbafdd694fe70cf98b7cbd59669",
-      "experiment_elapsed_ms": "782",
-      "hypothesis": "Avoid lexing and masking JavaScript files with no literal needed by any supported analysis. Preserve path-only middleware and graph signals, all source and truncation coverage, and demonstrate that any further time saving exceeds the cost of the file-level check.",
-      "protocol_anchor": "c89d7e2229e03efaff559249e4af3d75af0748c3",
-      "status": "accepted",
-      "suite": "javascript-marker-free-files"
-    },
-    "javascript-negative-source-fast-path": {
-      "baseline_commit": "aabbfa65b974c3b20b86919e1488390fd8c9f06f",
-      "estimate": {
-        "confidence": ".92",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".95",
-        "impact_usd": 62,
-        "implementation_usd": 8,
-        "information_usd": 13,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 27,
-        "tokens": 3600
-      },
-      "evidence": "rsi/evidence/javascript-negative-source-fast-path.json",
-      "evidence_sha256": "1f48174b2c397a3fc93f3c7a25a26dd17528ce5c3726523183c76b38fc93b6bd",
-      "experiment_elapsed_ms": "902",
-      "hypothesis": "Avoid regular-expression passes when JavaScript source lacks the literal marker required by each independent rule. Preserve complete scan and truncation results over positive and irrelevant code and measure both regex passes and total elapsed work on holdouts.",
-      "protocol_anchor": "ef171da89e60fc57198d541f466b7fdbb0c8634f",
-      "status": "accepted",
-      "suite": "javascript-negative-source-fast-path"
-    },
     "javascript-timer-callback-scope": {
       "baseline_commit": "feb2fdb5d99a1d12f356df5ef3e7d5b6b94b6014",
       "estimate": {
@@ -1361,29 +1315,6 @@
       "protocol_anchor": "1868ec46e99326b9bf2342b7ef3c66c0d3a2599c",
       "status": "accepted",
       "suite": "unreported-allowance-headroom"
-    },
-    "unused-loop-closure-signal": {
-      "baseline_commit": "6f2129495f651574d796c901897bc9a52c7e9239",
-      "estimate": {
-        "confidence": ".68",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".84",
-        "impact_usd": 40,
-        "implementation_usd": 9,
-        "information_usd": 12,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 24,
-        "tokens": 3200
-      },
-      "evidence": "rsi/evidence/unused-loop-closure-signal.json",
-      "evidence_sha256": "7910499ceae9ecfb54898ac6199241af2adc818f4e1142ac670227422faa67b0",
-      "experiment_elapsed_ms": "155",
-      "hypothesis": "Avoid treating work in an uncalled local loop closure as repeated execution. Verify immediate invocation, escaping calls, guarded uses and direct provider calls before claiming fewer false positives.",
-      "protocol_anchor": "042ca16fa54b332502bbbfb26b10794b4f38b118",
-      "status": "accepted",
-      "suite": "unused-loop-closure-signal"
     },
     "validated-weekday-forecast": {
       "baseline_commit": "1f03baacb6b8f06cc61b4cb2e307cfb7f42d6797",
