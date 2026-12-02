@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "suites": {
+    "reconciled-usage-policy-export": {
+      "scenarios": ["exact-pass", "exact-fail", "range-pass", "range-unknown", "range-fail", "conflict", "unavailable",
+                    "unbounded", "cost", "match-output", "without-workload", "invalid-workload", "invalid-output",
+                    "outside-number-range"],
+      "invalid": ["invalid-workload", "invalid-output", "outside-number-range"],
+      "gates": {
+        "exact-pass": [0, ["pass"], null], "exact-fail": [1, ["violation"], null],
+        "range-pass": [0, ["pass"], null], "range-unknown": [1, ["unknown"], null],
+        "range-fail": [1, ["violation"], null], "conflict": [1, ["unknown"], null],
+        "unavailable": [1, ["unknown"], null], "unbounded": [1, ["unknown"], null],
+        "cost": [1, ["pass", "unknown"], null], "match-output": [0, ["pass"], "matched"],
+        "without-workload": [1, ["violation"], null]
+      },
+      "values": {
+        "exact-pass": ["50", null], "exact-fail": ["50", null],
+        "range-pass": [null, {"low": "30", "high": "70"}], "range-unknown": [null, {"low": "30", "high": "70"}],
+        "range-fail": [null, {"low": "30", "high": "70"}], "conflict": [null, null],
+        "unavailable": [null, null], "unbounded": [null, {"low": "12", "high": null}],
+        "cost": ["50", null], "match-output": ["50", null], "without-workload": ["60", null]
+      },
+      "quality": "Export local reconciliation as partial measured usage without manually copying values. Preserve the ordinary audit byte for byte. Keep inconsistent or unavailable counts unknown, preserve true ranges and optional independent fingerprints, and refuse invalid aliases, malformed digests or amounts outside the existing measurement range. Full meter matching must not claim complete billing or pass a monetary cap."
+    }
+  }
+}
