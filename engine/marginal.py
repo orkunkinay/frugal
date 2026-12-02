@@ -34,8 +34,22 @@ def charge_curve(rate, allowance):
             return totals[index]
         return totals[index] + slopes[index] * (value - starts[index])
 
+    def after_credit(remaining):
+        if not remaining:
+            return charge, starts
+        index = bisect_right(totals, remaining) - 1
+        crossings = starts
+        if index < len(slopes) and slopes[index]:
+            threshold = starts[index] + (remaining - totals[index]) / slopes[index]
+            crossings = [*starts, threshold]
+
+        def clipped(value):
+            return max(0, charge(value) - remaining)
+
+        return clipped, crossings
+
     ceiling = starts[-1] if len(slopes) < len(starts) else None
-    return starts, ceiling, charge
+    return ceiling, after_credit
 
 
 def difference_bounds(charge, breaks, low, high, quantity, *, integral=False):
@@ -83,24 +97,35 @@ def rounded_difference_bounds(charge, breaks, allowance, increment, low, high, q
     return min(bounds), max(bounds)
 
 
-def gross_bounds(rate, low, high, quantity):
+def price_bounds(rate, low, high, quantity, most_credit, least_credit):
     if "included" not in rate and "tiers" not in rate and "billing_increment" not in rate:
-        return None, "unpriced-quantity"
+        return None, None, "unpriced-quantity"
     allowance = Fraction(number(rate.get("included", 0)))
     raw_increment = billing_increment(rate)
-    breaks, ceiling, charge = charge_curve(rate, allowance)
-    if ceiling is not None and high is None:
-        return None, "unpriced-quantity"
-    if raw_increment is None:
-        if ceiling is not None and high + quantity > ceiling:
-            return None, "unpriced-quantity"
-        return difference_bounds(charge, breaks, low, high, quantity), None
-    increment = Fraction(raw_increment)
+    block = None if raw_increment is None else Fraction(raw_increment)
+    ceiling, after_credit = charge_curve(rate, allowance)
     if ceiling is not None:
-        maximum = allowance + round_billable_excess(max(0, high + quantity - allowance), increment)
+        if high is None:
+            return None, None, "unpriced-quantity"
+        maximum = high + quantity
+        if block is not None:
+            maximum = allowance + round_billable_excess(max(0, maximum - allowance), block)
         if maximum > ceiling:
-            return None, "unpriced-quantity"
-    return rounded_difference_bounds(charge, breaks, allowance, increment, low, high, quantity), None
+            return None, None, "unpriced-quantity"
+
+    def interval(credit):
+        charge, breaks = after_credit(credit)
+        if block is None:
+            return difference_bounds(charge, breaks, low, high, quantity)
+        return rounded_difference_bounds(charge, breaks, allowance, block, low, high, quantity)
+
+    gross = interval(0)
+    with_most_credit = interval(most_credit) if most_credit else gross
+    if least_credit == most_credit:
+        with_least_credit = with_most_credit
+    else:
+        with_least_credit = interval(least_credit) if least_credit else gross
+    return gross, (with_most_credit[0], with_least_credit[1]), None
 
 
 def decimal_money(value, *, upper=False):
@@ -110,19 +135,31 @@ def decimal_money(value, *, upper=False):
         return Decimal(scaled + (upper and remainder != 0)).scaleb(-30).normalize()
 
 
+def numeric_bounds(bounds, label):
+    if not isinstance(bounds, dict) or bounds.keys() != {"low", "high"}:
+        raise ValueError(f"marginal pricing requires a lower and upper {label} bound")
+    low = Fraction(number(bounds["low"]))
+    high = None if bounds["high"] is None else Fraction(number(bounds["high"]))
+    if high is not None and high < low:
+        raise ValueError(f"marginal pricing requires ordered {label} bounds")
+    return low, high
+
+
+def serialize_bounds(bounds):
+    if bounds is None:
+        return dict(low=None, high=None)
+    return dict(low=decimal_money(bounds[0]), high=decimal_money(bounds[1], upper=True))
+
+
 def marginal_quote(document, profiles, as_of=None):
     versioned(document)
     profile_name, meter = identifier(document["profile"]), identifier(document["meter"])
     unit = document["unit"]
     if not isinstance(unit, str) or not unit:
         raise ValueError("marginal pricing requires a unit")
-    current = document["current"]
-    if not isinstance(current, dict) or current.keys() != {"low", "high"}:
-        raise ValueError("marginal pricing requires a lower and upper usage bound")
-    low = Fraction(number(current["low"]))
-    high = None if current["high"] is None else Fraction(number(current["high"]))
-    if high is not None and high < low:
-        raise ValueError("marginal pricing requires ordered usage bounds")
+    low, high = numeric_bounds(document["current"], "usage")
+    other_low, other_high = numeric_bounds(document.get("other_eligible_gross", {"low": 0, "high": None}),
+                                           "other eligible charge")
     quantity = number(document["quantity"])
     profile = profiles[profile_name]
     currency = profile["currency"]
@@ -131,20 +168,18 @@ def marginal_quote(document, profiles, as_of=None):
     if rate is not None and unit != rate["unit"]:
         raise ValueError("usage unit does not match price book unit")
     if not quantity:
-        bounds, reason = (Fraction(0), Fraction(0)), None
+        gross = net = (0, 0)
+        reason = None
     elif metadata["stale"]:
-        bounds, reason = None, "stale-pricing"
+        gross, net, reason = None, None, "stale-pricing"
     elif rate is None:
-        bounds, reason = None, "unpriced-meter"
+        gross, net, reason = None, None, "unpriced-meter"
     else:
-        bounds, reason = gross_bounds(rate, low, high, Fraction(quantity))
-    gross, net = dict(low=None, high=None), dict(low=None, high=None)
-    if bounds is not None:
-        lower, upper = bounds
-        credit = Fraction(number(profile.get("credit", 0))) if rate and rate.get("credit_eligible") else 0
-        gross = dict(low=decimal_money(lower), high=decimal_money(upper, upper=True))
-        net = dict(low=decimal_money(max(Fraction(0), lower - credit)), high=gross["high"])
+        credit = Fraction(number(profile.get("credit", 0))) if rate.get("credit_eligible") else 0
+        most = max(0, credit - other_low)
+        least = 0 if other_high is None else max(0, credit - other_high)
+        gross, net, reason = price_bounds(rate, low, high, Fraction(quantity), most, least)
     return dict(version=1, kind="projected", profile=profile_name, meter=meter, unit=unit,
                 currency=currency, quantity=quantity, as_of=metadata["as_of"],
-                sources=profile["sources"], gross=gross, net=net,
-                status="priced" if bounds is not None else "unknown", reason=reason)
+                sources=profile["sources"], gross=serialize_bounds(gross), net=serialize_bounds(net),
+                status="priced" if gross is not None else "unknown", reason=reason)

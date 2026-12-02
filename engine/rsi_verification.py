@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "position-aware-marginal-credit-bounds": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                              "benchmarks/rsi_marginal_meter_price.py"),
     "rounded-marginal-meter-bounds": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                      "benchmarks/rsi_marginal_meter_price.py"),
     "continuous-marginal-meter-bounds": ("benchmarks/frozen.py", "engine/git_evidence.py"),
@@ -176,6 +178,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "position-aware-marginal-credit-bounds": ("rsi/marginal-credit-protocol-v1.json",
+                                              "benchmarks/rsi_marginal_credit_bounds.py"),
     "rounded-marginal-meter-bounds": ("rsi/rounded-marginal-protocol-v1.json",
                                      "benchmarks/rsi_rounded_marginal_price.py"),
     "continuous-marginal-meter-bounds": ("rsi/marginal-meter-protocol-v1.json",
@@ -805,6 +809,14 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "position-aware-marginal-credit-bounds":
+            row, old = rows["seeded"], reference["seeded"]
+            passed = (all([rows[name]["net"], rows[name]["error"]] == expected
+                          and (rows[name]["error"] is not None or rows[name]["gross"] == reference[name]["gross"])
+                          for name, expected in contract["expected"].items())
+                      and row["cases"] == row["gross_matches"] == row["net_matches"] == contract["trials"]
+                      and row["targets"] == old["targets"] and row["gross_matches"] == old["gross_matches"]
+                      and old["net_matches"] < row["net_matches"] and row["tightens"] >= contract["minimum_tighter"])
         elif suite == "rounded-marginal-meter-bounds":
             row, old = rows["seeded"], reference["seeded"]
             passed = (all([rows[name]["gross"], rows[name]["reason"]] == expected
