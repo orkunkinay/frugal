@@ -322,6 +322,24 @@
       "status": "accepted",
       "suite": "close-inherited-model-attempt-scope"
     },
+    "cloudflare-observability-byte-pricing": {
+      "estimate": {
+        "confidence": ".98",
+        "effort_usd": 4,
+        "experiment_usd": 0,
+        "generalisability": ".96",
+        "impact_usd": 200,
+        "implementation_usd": 6,
+        "information_usd": 40,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 45,
+        "tokens": 4700
+      },
+      "hypothesis": "Cloudflare Observability moved from Workers log event counts to pooled byte ingestion and daily-peak storage for applicable plans. Verify the effective tariff and avoid applying included quantities separately to each dataset.",
+      "status": "queued",
+      "suite": "cloudflare-observability-byte-pricing"
+    },
     "cloudflare-r2-rounded-catalog": {
       "baseline_commit": "8ef26f0e58f7997183af4646ad716bff89d93478",
       "estimate": {

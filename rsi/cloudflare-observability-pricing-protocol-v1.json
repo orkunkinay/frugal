@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "suites": {
+    "cloudflare-observability-byte-pricing": {
+      "scenarios": ["published", "same-events-small", "storage-only", "ingestion-only", "fractional", "both-at-allowance", "missing-ingestion", "event-count-only", "before-switch", "expired", "pooled", "catalog"],
+      "quality": "Match the current official account-wide byte-and-storage tariff, preserve independently included quantities and stale or missing evidence, and apply allowances once across datasets without altering other profiles.",
+      "sources": ["https://developers.cloudflare.com/observability/pricing/"],
+      "expected": {
+        "published": ["7", "7", [], []],
+        "same-events-small": ["0", "0", [], []],
+        "storage-only": ["0.05", "0.05", [], []],
+        "ingestion-only": ["6.25", "6.25", [], []],
+        "fractional": ["0.035", "0.035", [], []],
+        "both-at-allowance": ["0", "0", [], []],
+        "missing-ingestion": [null, "0.75", ["logs/ingestion_gb"], []],
+        "event-count-only": [null, "0", ["logs/event_count", "logs/ingestion_gb", "logs/storage_gb_month"], []],
+        "before-switch": ["7", "7", [], ["logs"]],
+        "expired": ["7", "7", [], ["logs"]],
+        "pooled": ["7", "7", [], []]
+      }
+    }
+  }
+}
