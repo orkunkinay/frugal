@@ -962,6 +962,7 @@
       "suite": "queue-durable-per-message-ack"
     },
     "queue-payload-reference-total-cost": {
+      "baseline_commit": "6f152f8d64414974d7359323af6c5a9f8e797395",
       "estimate": {
         "confidence": ".96",
         "effort_usd": 4,
@@ -975,8 +976,12 @@
         "seconds": 58,
         "tokens": 7900
       },
+      "evidence": "rsi/evidence/queue-payload-reference-total-cost.json",
+      "evidence_sha256": "868b935b5fcd024ab682609f8da8e63a4cae3247c63fadf4fe6e180c760a8253",
+      "experiment_elapsed_ms": "39",
       "hypothesis": "Replacing large queue messages with R2 references can reduce queue operations yet increase total expenditure. Test fresh storage, existing object reuse, retries, and uncertainty after shared allowances are applied.",
-      "status": "queued",
+      "protocol_anchor": "d78fba19c3eded04c1cbae28e9a2ca459de3ba7c",
+      "status": "accepted",
       "suite": "queue-payload-reference-total-cost"
     },
     "queue-per-message-chunk-accounting": {

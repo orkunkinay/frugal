@@ -447,6 +447,18 @@
         "uncertainty"
       ]
     },
+    "queue-offload-costs-follow-the-payload": {
+      "conditions": "Use equal logical delivery counts and payload bytes. Include retries, extra object writes and storage, shared R2 usage, and any downstream charges. Separately test immutable content, authorization, retention through retry horizons and failure recovery before implementation.",
+      "evidence": "rsi/evidence/queue-payload-reference-total-cost.json",
+      "lesson": "The same modeled queue savings of $2.40 became $2.10 extra when offloading required new R2 writes, or remained $2.40 saved when existing objects fit the allowances. An unmeasured shared read position still bounded the existing-object saving between $1.68 and $2.40.",
+      "status": "validated",
+      "tags": [
+        "cloudflare",
+        "queues",
+        "architecture",
+        "billing"
+      ]
+    },
     "r2-attempted-actions-and-pricing-scope": {
       "conditions": "Use one reviewed GraphQL summary grouped only by actionType and an explicit group limit. Observed attempts can be sampled, truncated or unclassified. Billing exemptions and storage classes still need separate evidence.",
       "evidence": "rsi/evidence/r2-action-analytics-import.json",

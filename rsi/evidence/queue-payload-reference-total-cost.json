@@ -1,0 +1,128 @@
+{
+  "baseline_commit": "6f152f8d64414974d7359323af6c5a9f8e797395",
+  "candidate_base": "4cce7cfebb3129fcb5d673a491ad33fff712f2be",
+  "candidate_dirty": false,
+  "elapsed_ms": 39,
+  "passed": true,
+  "protocol_anchor": "d78fba19c3eded04c1cbae28e9a2ca459de3ba7c",
+  "protocol_digest": "7c9d55721ed3acf7b7cd37efbf535efa76d38f64b36bee3ebb77017f51705d81",
+  "rows": {
+    "changed-demand": {
+      "combined": "demand differs or is unavailable in a matched scenario",
+      "queue_only": "-2.4"
+    },
+    "existing": {
+      "combined": [
+        "4.4",
+        "2",
+        "-2.4",
+        "lower",
+        null
+      ],
+      "queue_only": "-2.4"
+    },
+    "fresh": {
+      "combined": [
+        "4.4",
+        "6.5",
+        "2.1",
+        "higher",
+        null
+      ],
+      "queue_only": "-2.4"
+    },
+    "paid-reads": {
+      "combined": [
+        "4.4",
+        "2.72",
+        "-1.68",
+        "lower",
+        null
+      ],
+      "queue_only": "-2.4"
+    },
+    "retried": {
+      "combined": [
+        "18.8",
+        "12.8",
+        "-6",
+        "lower",
+        null
+      ],
+      "queue_only": "-9.6"
+    },
+    "seeded": {
+      "cases": 90,
+      "matched": 90,
+      "misleading": 31,
+      "targets": "43670f4c603e682472807168710d756b19738eda8ecc7a0b2ee4239065086309"
+    },
+    "sized-retention": {
+      "combined": [
+        "2",
+        "0.83",
+        "-1.17",
+        "lower",
+        null
+      ],
+      "queue_only": "-1.2"
+    },
+    "small-existing": {
+      "combined": [
+        "2",
+        "2",
+        "0",
+        "same",
+        null
+      ],
+      "queue_only": "0"
+    },
+    "small-fresh": {
+      "combined": [
+        "2",
+        "6.5",
+        "4.5",
+        "higher",
+        null
+      ],
+      "queue_only": "0"
+    },
+    "stale": {
+      "combined": [
+        null,
+        null,
+        null,
+        "unknown",
+        null
+      ],
+      "queue_only": "-2.4"
+    },
+    "unknown-read-position": {
+      "combined": [
+        null,
+        null,
+        null,
+        "unknown",
+        [
+          "-2.4",
+          "-1.68",
+          "lower"
+        ]
+      ],
+      "queue_only": "-2.4"
+    },
+    "unknown-writes": {
+      "combined": [
+        "4.4",
+        null,
+        null,
+        "unknown",
+        null
+      ],
+      "queue_only": "-2.4"
+    }
+  },
+  "suite": "queue-payload-reference-total-cost",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
