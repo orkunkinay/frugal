@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "suites": {
+    "async-worker-failure-contract-transfer": {
+      "scenarios": ["success", "cancel", "first-failure", "after-effect"],
+      "jobs": 8,
+      "limit": 2,
+      "fixtures": {
+        "success": {}, "cancel": {"cancel": true}, "first-failure": {"failed_item": 0}, "after-effect": {"failed_item": 1}
+      },
+      "controls": ["success", "cancel"],
+      "failure": ["first-failure", "after-effect"],
+      "quality": "A general replacement must preserve default gather behavior, including caller-facing exception shape, already completed work, subsequent effects, and explicit cancellation. Hold sibling work until after the initial call returns and finish it in the same event loop if it remains scheduled. Confirm deterministic control parity and task cleanup before drawing a failure decision."
+    }
+  }
+}
