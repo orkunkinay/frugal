@@ -1,0 +1,87 @@
+{
+  "baseline_commit": "d8f01ebe41cd8c79fb418382ce4779dce2bef314",
+  "candidate_base": "d46eb6213c8ce782222a0ff11e88e8d5d559d900",
+  "candidate_dirty": false,
+  "elapsed_ms": 734,
+  "passed": true,
+  "protocol_anchor": "9546c74af3fe44a60917b5619241b9e816a3623f",
+  "protocol_digest": "2391ece434ed1c8433a3a79dbb337517cd758ad6cd69b18fa75b67479975a3a6",
+  "rows": {
+    "blob-filter": {
+      "changes": [
+        "README.md",
+        "app/new.py",
+        "app/route.py"
+      ],
+      "error": null,
+      "git_started": true,
+      "pack_growth": 0,
+      "transports": 0
+    },
+    "broad": {
+      "changes": [
+        null,
+        3
+      ],
+      "error": null,
+      "git_started": false,
+      "pack_growth": 0,
+      "transports": 0
+    },
+    "complete": {
+      "changes": [
+        "README.md",
+        "app/new.py",
+        "app/route.py"
+      ],
+      "error": null,
+      "git_started": true,
+      "pack_growth": 0,
+      "transports": 0
+    },
+    "hydrated": {
+      "changes": [
+        "README.md",
+        "app/new.py",
+        "app/route.py"
+      ],
+      "error": null,
+      "git_started": true,
+      "pack_growth": 0,
+      "transports": 0
+    },
+    "legacy-no-lazy-variable": {
+      "changes": null,
+      "error": "could not read the Git diff locally; make the base tree available locally",
+      "git_started": true,
+      "pack_growth": 0,
+      "transports": 0
+    },
+    "nested": {
+      "changes": [
+        "new.py",
+        "route.py"
+      ],
+      "error": null,
+      "git_started": true,
+      "pack_growth": 0,
+      "transports": 0
+    },
+    "tree-filter": {
+      "changes": null,
+      "error": "could not read the Git diff locally; make the base tree available locally",
+      "git_started": true,
+      "pack_growth": 0,
+      "transports": 0
+    },
+    "unknown-ref": {
+      "changes": null,
+      "error": "expected a Git repository and a valid base commit",
+      "git_started": true,
+      "pack_growth": 0,
+      "transports": 0
+    }
+  },
+  "suite": "offline-discovery-git-diff",
+  "version": 1
+}

@@ -801,6 +801,7 @@
       "suite": "offline-audit-git-object-access"
     },
     "offline-discovery-git-diff": {
+      "baseline_commit": "d8f01ebe41cd8c79fb418382ce4779dce2bef314",
       "estimate": {
         "confidence": ".94",
         "effort_usd": 2,
@@ -814,9 +815,13 @@
         "seconds": 46,
         "tokens": 6300
       },
+      "evidence": "rsi/evidence/offline-discovery-git-diff.json",
+      "evidence_sha256": "7ab40bbc93133ab5e589e130f32a101c86b15fb20fe2ddb4a3fb1221dc9733f9",
+      "experiment_elapsed_ms": "734",
       "hypothesis": "A focused diff scan can silently retrieve an older tree in a partial clone. Keep diff inventory local while preserving complete, hydrated, blob-filtered and nested scans, and surface missing base data explicitly.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "9546c74af3fe44a60917b5619241b9e816a3623f",
+      "status": "accepted",
+      "suite": "offline-discovery-git-diff"
     },
     "offline-http-validator-replay": {
       "baseline_commit": "20458e72cc8c9a13f2a7c9c7c441f195c430d089",

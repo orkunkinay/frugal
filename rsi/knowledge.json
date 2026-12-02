@@ -407,6 +407,17 @@
         "overhead"
       ]
     },
+    "offline-diff-base-tree": {
+      "conditions": "Name-only diff still needs the old tree locally. Ordinary scans without a base can use current files even when a historical tree is unavailable. A diff inventory is never silently broadened.",
+      "evidence": "rsi/evidence/offline-discovery-git-diff.json",
+      "lesson": "The old scanner fetched a missing historical tree in a tree-filtered partial clone. The new focused scan reports locally missing data and causes no transport or object-store growth. Complete, blob-filtered, hydrated and nested change lists stayed the same.",
+      "status": "validated",
+      "tags": [
+        "analysis",
+        "git",
+        "overhead"
+      ]
+    },
     "offline-git-evidence-boundaries": {
       "conditions": "Deep audit needs the pinned Git objects locally. Git versions without lazy-fetch suppression may still attempt a child fetch, but the transport allowlist blocks access. Complete local and previously hydrated evidence retain their verdicts.",
       "evidence": "rsi/evidence/offline-audit-git-object-access.json",
