@@ -227,6 +227,18 @@
         "architecture"
       ]
     },
+    "explicit-postgres-self-time-meters": {
+      "conditions": "Use PostgreSQL transaction stats recorded beside the same executed plan. Self time measures elapsed work in tracked functions, not full statement CPU or a billed meter. Overlapping inclusive values stay diagnostic.",
+      "evidence": "rsi/evidence/postgres-self-time-meter-evidence.json",
+      "lesson": "Fourteen controls covered exact self time, unknown timing, invalid aliases, distinct count meters, actual nested helper observations and an absolute measured time gate. Inclusive totals could not satisfy that gate.",
+      "status": "validated",
+      "tags": [
+        "postgresql",
+        "database",
+        "policy",
+        "measurement"
+      ]
+    },
     "explicit-recoverable-archival": {
       "conditions": "Archive only reviewed selections already held in Git history. The receipt identifies where to recover an entry. Summaries describe active state.",
       "evidence": "rsi/evidence/bounded-archive.json",

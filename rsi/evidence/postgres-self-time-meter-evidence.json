@@ -1,0 +1,321 @@
+{
+  "baseline_commit": "125685a0af694c5b8622ba0404d41fea7a6bf23b",
+  "candidate_base": "002833490dc0c2309938d54819b0b021ab78a8a8",
+  "candidate_dirty": false,
+  "elapsed_ms": 1632,
+  "passed": true,
+  "protocol_anchor": "accf9b08f36455859294f8d271fe0c927c0b12d5",
+  "protocol_digest": "3edbe1a3ec7ec594bfa3e3a2f5f0cfb92c5e279ef9338c54ed7a30f6d56d9c65",
+  "rows": {
+    "alias-separation": {
+      "coverage": "partial",
+      "error": null,
+      "gates": [
+        [
+          true,
+          "pass"
+        ],
+        [
+          false,
+          "unknown"
+        ]
+      ],
+      "inclusive_ms": null,
+      "legacy": "8232eaee9a6bebc2755263c82e8075108e5c4b830245f7c70f73aed50f9d6eb3",
+      "private": true,
+      "self_ms": {
+        "policy-helper": "1"
+      },
+      "unchanged": true,
+      "usage": {
+        "function.policy-helper": {
+          "unit": "count",
+          "value": "12"
+        },
+        "function.policy-helper.self_ms": {
+          "unit": "count",
+          "value": "4"
+        },
+        "function_self.policy-helper": {
+          "unit": "ms",
+          "value": "1"
+        }
+      }
+    },
+    "both": {
+      "coverage": "partial",
+      "error": null,
+      "gates": [
+        [
+          true,
+          "pass"
+        ],
+        [
+          false,
+          "unknown"
+        ]
+      ],
+      "inclusive_ms": {
+        "policy-helper": "8"
+      },
+      "legacy": "ed61aafc658d6daa91e2c9c1898b61dc196f17caa18a2e47c6712c0301d7f44b",
+      "private": true,
+      "self_ms": {
+        "policy-helper": "1.7"
+      },
+      "unchanged": true,
+      "usage": {
+        "function.policy-helper": {
+          "unit": "count",
+          "value": "12"
+        },
+        "function_self.policy-helper": {
+          "unit": "ms",
+          "value": "1.7"
+        }
+      }
+    },
+    "count-unknown": {
+      "coverage": "partial",
+      "error": null,
+      "gates": [
+        [
+          true,
+          "pass"
+        ],
+        [
+          false,
+          "unknown"
+        ]
+      ],
+      "inclusive_ms": null,
+      "legacy": "5513fce48048c29e3a93597903b6178d871a5ea65efa75ac0799f7be73059af4",
+      "private": true,
+      "self_ms": {
+        "policy-helper": "3.9"
+      },
+      "unchanged": true,
+      "usage": {
+        "function.policy-helper": {
+          "unit": "count",
+          "value": null
+        },
+        "function_self.policy-helper": {
+          "unit": "ms",
+          "value": "3.9"
+        }
+      }
+    },
+    "counts-only": {
+      "coverage": "partial",
+      "error": null,
+      "gates": [
+        [
+          false,
+          "unknown"
+        ],
+        [
+          false,
+          "unknown"
+        ]
+      ],
+      "inclusive_ms": null,
+      "legacy": "ed61aafc658d6daa91e2c9c1898b61dc196f17caa18a2e47c6712c0301d7f44b",
+      "private": true,
+      "self_ms": null,
+      "unchanged": true,
+      "usage": {
+        "function.policy-helper": {
+          "unit": "count",
+          "value": "12"
+        }
+      }
+    },
+    "inclusive-only": {
+      "coverage": "partial",
+      "error": null,
+      "gates": [
+        [
+          false,
+          "unknown"
+        ],
+        [
+          false,
+          "unknown"
+        ]
+      ],
+      "inclusive_ms": {
+        "policy-helper": "8"
+      },
+      "legacy": "ed61aafc658d6daa91e2c9c1898b61dc196f17caa18a2e47c6712c0301d7f44b",
+      "private": true,
+      "self_ms": null,
+      "unchanged": true,
+      "usage": {
+        "function.policy-helper": {
+          "unit": "count",
+          "value": "12"
+        }
+      }
+    },
+    "inconsistent": {
+      "error": "function self time exceeds inclusive time",
+      "legacy": "ed61aafc658d6daa91e2c9c1898b61dc196f17caa18a2e47c6712c0301d7f44b",
+      "private": true,
+      "unchanged": true
+    },
+    "invalid-shape": {
+      "error": "function timings must name declared counters",
+      "legacy": "ed61aafc658d6daa91e2c9c1898b61dc196f17caa18a2e47c6712c0301d7f44b",
+      "private": true,
+      "unchanged": true
+    },
+    "live": {
+      "coverage": "partial",
+      "error": null,
+      "gates": [
+        [
+          true,
+          "pass"
+        ],
+        [
+          false,
+          "unknown"
+        ]
+      ],
+      "inclusive_ms": {
+        "leaf": "21.492707",
+        "parent": "21.783881"
+      },
+      "legacy": "8f9c61c92bfd625ea166c1b4c12c1bc590816ac86a5246196c70106fc499da61",
+      "obtained": {
+        "counts": {
+          "leaf": 128,
+          "parent": 64
+        },
+        "inclusive_ms": {
+          "leaf": "21.492707",
+          "parent": "21.783881"
+        },
+        "self_ms": {
+          "leaf": "21.492707",
+          "parent": "0.291174"
+        }
+      },
+      "private": true,
+      "self_ms": {
+        "leaf": "21.492707",
+        "parent": "0.291174"
+      },
+      "unchanged": true,
+      "usage": {
+        "function.leaf": {
+          "unit": "count",
+          "value": "128"
+        },
+        "function.parent": {
+          "unit": "count",
+          "value": "64"
+        },
+        "function_self.leaf": {
+          "unit": "ms",
+          "value": "21.492707"
+        },
+        "function_self.parent": {
+          "unit": "ms",
+          "value": "0.291174"
+        }
+      }
+    },
+    "negative": {
+      "error": "invalid plan counter",
+      "legacy": "ed61aafc658d6daa91e2c9c1898b61dc196f17caa18a2e47c6712c0301d7f44b",
+      "private": true,
+      "unchanged": true
+    },
+    "time-alias-length": {
+      "error": "invalid identifier",
+      "legacy": "4851bc5fee5a1523819916883a52d3177a0ecf7beb20775a603e0298168a95b2",
+      "private": true,
+      "unchanged": true
+    },
+    "time-on-zero": {
+      "error": "zero function calls cannot include positive timing",
+      "legacy": "b7e1a32f91f13f36453b7d57fbefb4b1c093077ee775ae07f62f109619fe324f",
+      "private": true,
+      "unchanged": true
+    },
+    "unavailable": {
+      "coverage": "partial",
+      "error": null,
+      "gates": [
+        [
+          false,
+          "unknown"
+        ],
+        [
+          false,
+          "unknown"
+        ]
+      ],
+      "inclusive_ms": {
+        "policy-helper": "2"
+      },
+      "legacy": "ed61aafc658d6daa91e2c9c1898b61dc196f17caa18a2e47c6712c0301d7f44b",
+      "private": true,
+      "self_ms": {
+        "policy-helper": null
+      },
+      "unchanged": true,
+      "usage": {
+        "function.policy-helper": {
+          "unit": "count",
+          "value": "12"
+        },
+        "function_self.policy-helper": {
+          "unit": "ms",
+          "value": null
+        }
+      }
+    },
+    "unexpected-alias": {
+      "error": "function timings must name declared counters",
+      "legacy": "ed61aafc658d6daa91e2c9c1898b61dc196f17caa18a2e47c6712c0301d7f44b",
+      "private": true,
+      "unchanged": true
+    },
+    "zero": {
+      "coverage": "partial",
+      "error": null,
+      "gates": [
+        [
+          true,
+          "pass"
+        ],
+        [
+          false,
+          "unknown"
+        ]
+      ],
+      "inclusive_ms": null,
+      "legacy": "b7e1a32f91f13f36453b7d57fbefb4b1c093077ee775ae07f62f109619fe324f",
+      "private": true,
+      "self_ms": {
+        "policy-helper": "0"
+      },
+      "unchanged": true,
+      "usage": {
+        "function.policy-helper": {
+          "unit": "count",
+          "value": "0"
+        },
+        "function_self.policy-helper": {
+          "unit": "ms",
+          "value": "0"
+        }
+      }
+    }
+  },
+  "suite": "postgres-self-time-meter-evidence",
+  "version": 1
+}
