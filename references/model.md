@@ -9,6 +9,8 @@ Express billable resource demand as a product of activity, multiplicity, and uni
 - AI usage = attempts × input or output tokens per attempt. Track model, tool calls, caching and cancellation separately.
 - Scheduled job usage = firing count × expected attempts × measured units per attempt. Check overlap, batch sizes and queues.
 
+For a Python `asyncio.gather` that expands a runtime collection, measure scheduled tasks and active work separately. A semaphore can cap active operations while pending tasks still grow with the collection. Measure memory and preserve ordering, failure, and cancellation behavior before adopting a fixed worker pool. [Local task and memory comparison](../rsi/evidence/bounded-async-task-footprint.json)
+
 Use [the workload example](../examples/workload.json) as a template. Version 1 fields:
 
 | Field | Meaning |
