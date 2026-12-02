@@ -538,6 +538,8 @@ A priced meter can now round its monthly post-allowance quantity once before mar
 
 The dated R2 profile reproduced Cloudflare's $14.85 Standard, $29.90 Infrequent Access, and $104.40 asset-hosting estimates using the usage quantities in its tables. At the same operation count, a counterfactual using one million retrieved GB instead of the table's 1,000 GB came to $10,019.90. Twelve controls covered free allowances, shared buckets, rounding, missing quantities, stale prices, and the unchanged Workers quote. These are modeled examples, with the Infrequent Access minimum supplied as a reviewed storage quantity. [R2 profile evidence](../rsi/evidence/cloudflare-r2-rounded-catalog.json) · [Provider examples](https://developers.cloudflare.com/r2/pricing/#r2-billing-examples)
 
+Structured Wrangler declarations identified all seven R2 examples and excluded ten unsupported or irrelevant cases. JSON, JSONC, TOML, named environments and separate workspace projects preserved ordinary Workers discovery and source read counts. The local suite took 11 ms. Config discoveries establish possible resources, with the deployed environment and actual usage requiring separate evidence. [Binding evidence](../rsi/evidence/wrangler-r2-declaration-discovery.json)
+
 New paired benchmarks can share a runner that reads an explicit baseline revision and verifies the checkout at both boundaries. A fixture with an extra input used four Git subprocesses instead of six. Reverting a tracked edit during measurement and advancing HEAD both made a report ineligible. The harness also ignored a modified baseline copy and rejected absent committed inputs. All ten controls passed. [Evidence](../rsi/evidence/shared-frozen-benchmark-runner.json) · [Runner](../benchmarks/frozen.py)
 
 The recorder now checks that a shared-runner baseline is an unpaired report from the exact protocol and a clean revision between the anchor and the artifact commit. Eleven previously accepted mismatches were rejected. The clean and legacy controls both retained one verifier Git call once recent history was available. [Evidence](../rsi/evidence/paired-baseline-provenance.json)
@@ -725,6 +727,7 @@ python3 benchmarks/rsi_postgres_inclusive_time.py --anchor b64f31d --baseline 66
 python3 benchmarks/rsi_postgres_self_time.py --anchor accf9b0 --baseline 125685a
 python3 benchmarks/rsi_billing_increments.py --anchor 9f85068 --baseline 9e8beac
 python3 benchmarks/rsi_cloudflare_r2_prices.py --anchor b78d377 --baseline 8ef26f0
+python3 benchmarks/rsi_r2_binding_discovery.py --anchor a3a9880 --baseline 9013b41
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
