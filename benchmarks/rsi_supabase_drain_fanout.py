@@ -45,6 +45,8 @@ def fixture(name):
 
 
 def show(value):
+    if isinstance(value, Fraction):
+        value = Decimal(value.numerator) / Decimal(value.denominator)
     return None if value is None else format(Decimal(value).normalize(), "f")
 
 
@@ -73,7 +75,9 @@ def oracle(document):
     cost = drain_cost(document)
     single = document["one_copy_gb"]
     other = document["extra_egress"]
-    egress = lambda value: max(0, value - 250) * Fraction(".09")
+    def egress(value):
+        return max(0, value - 250) * Fraction(".09")
+
     left = 25 + 2 * cost + egress(other + 2 * single)
     right = 25 + cost + egress(other + single) + Fraction(document["relay_fee"]) + 2 * single * Fraction(".09")
     return left, right
