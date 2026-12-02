@@ -1,0 +1,29 @@
+{
+  "candidate_base": "95540b2de29af90df9a597c61e22b9ea35abd3ec",
+  "candidate_dirty": false,
+  "elapsed_ms": 0,
+  "passed": null,
+  "protocol_anchor": "95540b2de29af90df9a597c61e22b9ea35abd3ec",
+  "protocol_digest": "e5f2eba1c2520c1a760f5759bf06ecb7951c0c0b1c5fb0f08fa0d0eb16ac00e3",
+  "rows": {
+    "catalog": {
+      "others": "73a586220b1a6a1b45678c9c8ca76f2f335b1b43ecba3e560148b8da370d4a60",
+      "profile": null,
+      "revision": "2026-12-02.3"
+    },
+    "egress-separate": null,
+    "empty": null,
+    "event-edge": null,
+    "event-edge-plus-one": null,
+    "fractional-hour": null,
+    "full-cycle": null,
+    "pooled-incorrectly": null,
+    "separate-drains": null,
+    "single-day": null,
+    "stale": null,
+    "unknown-events": null
+  },
+  "suite": "supabase-drain-packaged-cost",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
