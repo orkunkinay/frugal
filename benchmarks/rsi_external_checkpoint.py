@@ -47,7 +47,7 @@ def config(start=0, end=100, external=0):
 
 def stored(engine):
     with engine.transaction() as execute:
-        return engine.state(execute)
+        return list(engine.state(execute))
 
 
 def serial(engine, values):
