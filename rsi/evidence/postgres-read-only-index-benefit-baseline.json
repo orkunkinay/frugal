@@ -1,0 +1,264 @@
+{
+  "candidate_base": "05aae4ff3d15a42f2c8c6aa7f0880d4820803d92",
+  "candidate_dirty": false,
+  "elapsed_ms": 1518,
+  "passed": null,
+  "protocol_anchor": "05aae4ff3d15a42f2c8c6aa7f0880d4820803d92",
+  "protocol_digest": "2ee646540d17ae7086d1c0da2a615370ce3a79c2b78dfe87e08110ef75a62244",
+  "rows": {
+    "eligible-insert": {
+      "contents_equal": true,
+      "count_results": [
+        500,
+        500
+      ],
+      "index_bytes": 32768,
+      "inserted": 300,
+      "samples": {
+        "control": [
+          {
+            "execution_ms": "0.160",
+            "full_page_images": 0,
+            "shared_blocks": 103,
+            "visits": null,
+            "wal_bytes": 6700,
+            "wal_records": 100
+          },
+          {
+            "execution_ms": "0.114",
+            "full_page_images": 0,
+            "shared_blocks": 101,
+            "visits": null,
+            "wal_bytes": 6700,
+            "wal_records": 100
+          },
+          {
+            "execution_ms": "0.153",
+            "full_page_images": 0,
+            "shared_blocks": 103,
+            "visits": null,
+            "wal_bytes": 6700,
+            "wal_records": 100
+          }
+        ],
+        "indexed": [
+          {
+            "execution_ms": "0.233",
+            "full_page_images": 0,
+            "shared_blocks": 234,
+            "visits": null,
+            "wal_bytes": 13100,
+            "wal_records": 200
+          },
+          {
+            "execution_ms": "0.178",
+            "full_page_images": 0,
+            "shared_blocks": 232,
+            "visits": null,
+            "wal_bytes": 13100,
+            "wal_records": 200
+          },
+          {
+            "execution_ms": "0.294",
+            "full_page_images": 0,
+            "shared_blocks": 329,
+            "visits": null,
+            "wal_bytes": 13910,
+            "wal_records": 201
+          }
+        ]
+      }
+    },
+    "excluded-insert": {
+      "contents_equal": true,
+      "count_results": [
+        200,
+        200
+      ],
+      "index_bytes": 16384,
+      "inserted": 300,
+      "samples": {
+        "control": [
+          {
+            "execution_ms": "0.140",
+            "full_page_images": 0,
+            "shared_blocks": 104,
+            "visits": null,
+            "wal_bytes": 6700,
+            "wal_records": 100
+          },
+          {
+            "execution_ms": "0.142",
+            "full_page_images": 0,
+            "shared_blocks": 112,
+            "visits": null,
+            "wal_bytes": 6700,
+            "wal_records": 100
+          },
+          {
+            "execution_ms": "0.117",
+            "full_page_images": 0,
+            "shared_blocks": 101,
+            "visits": null,
+            "wal_bytes": 6700,
+            "wal_records": 100
+          }
+        ],
+        "indexed": [
+          {
+            "execution_ms": "0.172",
+            "full_page_images": 0,
+            "shared_blocks": 134,
+            "visits": null,
+            "wal_bytes": 6700,
+            "wal_records": 100
+          },
+          {
+            "execution_ms": "0.185",
+            "full_page_images": 0,
+            "shared_blocks": 142,
+            "visits": null,
+            "wal_bytes": 6700,
+            "wal_records": 100
+          },
+          {
+            "execution_ms": "0.185",
+            "full_page_images": 0,
+            "shared_blocks": 131,
+            "visits": null,
+            "wal_bytes": 6700,
+            "wal_records": 100
+          }
+        ]
+      }
+    },
+    "mixed-insert": {
+      "contents_equal": true,
+      "count_results": [
+        560,
+        560
+      ],
+      "index_bytes": 32768,
+      "inserted": 300,
+      "samples": {
+        "control": [
+          {
+            "execution_ms": "0.145",
+            "full_page_images": 0,
+            "shared_blocks": 101,
+            "visits": null,
+            "wal_bytes": 6700,
+            "wal_records": 100
+          },
+          {
+            "execution_ms": "0.160",
+            "full_page_images": 0,
+            "shared_blocks": 103,
+            "visits": null,
+            "wal_bytes": 6700,
+            "wal_records": 100
+          },
+          {
+            "execution_ms": "0.128",
+            "full_page_images": 0,
+            "shared_blocks": 101,
+            "visits": null,
+            "wal_bytes": 6700,
+            "wal_records": 100
+          }
+        ],
+        "indexed": [
+          {
+            "execution_ms": "0.185",
+            "full_page_images": 0,
+            "shared_blocks": 172,
+            "visits": null,
+            "wal_bytes": 7980,
+            "wal_records": 120
+          },
+          {
+            "execution_ms": "0.242",
+            "full_page_images": 0,
+            "shared_blocks": 174,
+            "visits": null,
+            "wal_bytes": 7980,
+            "wal_records": 120
+          },
+          {
+            "execution_ms": "0.176",
+            "full_page_images": 0,
+            "shared_blocks": 172,
+            "visits": null,
+            "wal_bytes": 7980,
+            "wal_records": 120
+          }
+        ]
+      }
+    },
+    "selective-read": {
+      "contents_equal": true,
+      "count_results": [
+        200,
+        200
+      ],
+      "index_bytes": 16384,
+      "inserted": 0,
+      "samples": {
+        "control": [
+          {
+            "execution_ms": "0.547",
+            "full_page_images": 0,
+            "shared_blocks": 109,
+            "visits": 20000,
+            "wal_bytes": 0,
+            "wal_records": 0
+          },
+          {
+            "execution_ms": "0.533",
+            "full_page_images": 0,
+            "shared_blocks": 109,
+            "visits": 20000,
+            "wal_bytes": 0,
+            "wal_records": 0
+          },
+          {
+            "execution_ms": "0.517",
+            "full_page_images": 0,
+            "shared_blocks": 109,
+            "visits": 20000,
+            "wal_bytes": 0,
+            "wal_records": 0
+          }
+        ],
+        "indexed": [
+          {
+            "execution_ms": "0.065",
+            "full_page_images": 0,
+            "shared_blocks": 2,
+            "visits": 200,
+            "wal_bytes": 0,
+            "wal_records": 0
+          },
+          {
+            "execution_ms": "0.070",
+            "full_page_images": 0,
+            "shared_blocks": 2,
+            "visits": 200,
+            "wal_bytes": 0,
+            "wal_records": 0
+          },
+          {
+            "execution_ms": "0.060",
+            "full_page_images": 0,
+            "shared_blocks": 2,
+            "visits": 200,
+            "wal_bytes": 0,
+            "wal_records": 0
+          }
+        ]
+      }
+    }
+  },
+  "suite": "postgres-read-only-index-benefit",
+  "version": 1
+}
