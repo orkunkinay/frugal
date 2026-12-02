@@ -169,6 +169,18 @@
         "billing"
       ]
     },
+    "eager-gather-source-evidence": {
+      "conditions": "The scanner follows direct module imports and one synchronous comprehension over a named collection. Confirm real collection size, memory and failure semantics before changing how it launches work.",
+      "evidence": "rsi/evidence/asyncio-eager-comprehension-signal.json",
+      "lesson": "Five clear asyncio gather expansions were detected across 22 local code cases. The signal excluded fixed or sliced inputs, shadowed and patched imports, opaque tasks, and unrelated libraries while preserving all previous findings.",
+      "status": "validated",
+      "tags": [
+        "analysis",
+        "asyncio",
+        "overhead",
+        "runtime"
+      ]
+    },
     "event-conditioned-forecast": {
       "conditions": "Use only as an explicit scenario and retain the default. Independently check whether and when the change occurred.",
       "evidence": "rsi/evidence/event-forecast.json",

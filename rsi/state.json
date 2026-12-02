@@ -69,7 +69,26 @@
       "status": "accepted",
       "suite": "ambleout-route-graph"
     },
+    "async-worker-failure-contract-transfer": {
+      "estimate": {
+        "confidence": ".73",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".9",
+        "impact_usd": 63,
+        "implementation_usd": 6,
+        "information_usd": 23,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 26,
+        "tokens": 3350
+      },
+      "hypothesis": "The bounded TaskGroup iterator can replace default asyncio.gather even when per-item failures are not caught. Verify caller-facing exception shape, already completed effects, remaining work and external cancellation using controlled local task arrivals.",
+      "status": "queued",
+      "suite": null
+    },
     "asyncio-eager-comprehension-signal": {
+      "baseline_commit": "b0697c70fd7f3786c3ffc429a6920a55d9846041",
       "estimate": {
         "confidence": ".85",
         "effort_usd": 1,
@@ -83,9 +102,13 @@
         "seconds": 36,
         "tokens": 4650
       },
+      "evidence": "rsi/evidence/asyncio-eager-comprehension-signal.json",
+      "evidence_sha256": "0c5d935a1fb35fdb76b39e9ad74074436acd5e32a448d5aafae7059093391f30",
+      "experiment_elapsed_ms": "8",
       "hypothesis": "Recognize clear eager asyncio.gather expansion over runtime-sized input without treating import shadows, fixed short call lists, other libraries or prebuilt task collections as the same evidence. Preserve existing repeated-work findings.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "6ffbdb2ba54d6af005eaf82d0228257fe7305c75",
+      "status": "accepted",
+      "suite": "asyncio-eager-comprehension-signal"
     },
     "attribution-traffic-normalization": {
       "baseline_commit": "5ce7d52cbbdc951c73d28ff65eeb2f6a35bcf25d",
