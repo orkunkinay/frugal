@@ -1,0 +1,61 @@
+{
+  "candidate_base": "4abc7f92ed80d0174bae64044b69ad881fdadbc0",
+  "candidate_dirty": false,
+  "elapsed_ms": 2988,
+  "passed": null,
+  "protocol_anchor": "4abc7f92ed80d0174bae64044b69ad881fdadbc0",
+  "protocol_digest": "6e5643a8d564bca1b4a55c3e7eb0da045144e4aa7537e98e6c25c6de99b4aa1b",
+  "rows": {
+    "fresh-operation": {
+      "hook_entries": 2,
+      "outcomes": {
+        "fresh": "ok",
+        "inherited": "ok"
+      },
+      "physical": {
+        "fresh": 1,
+        "inherited": 1
+      }
+    },
+    "in-flight": {
+      "hook_entries": 2,
+      "outcomes": {
+        "inherited": "ok"
+      },
+      "physical": {
+        "inherited": 2
+      }
+    },
+    "normal": {
+      "hook_entries": 1,
+      "outcomes": {
+        "normal": "ok"
+      },
+      "physical": {
+        "normal": 1
+      }
+    },
+    "owner-cancel": {
+      "hook_entries": 1,
+      "outcomes": {
+        "inherited": "ok",
+        "owner": "cancelled"
+      },
+      "physical": {
+        "inherited": 1
+      }
+    },
+    "owner-exit": {
+      "hook_entries": 1,
+      "outcomes": {
+        "inherited": "ok"
+      },
+      "physical": {
+        "inherited": 1
+      }
+    }
+  },
+  "suite": "close-inherited-model-attempt-scope",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
