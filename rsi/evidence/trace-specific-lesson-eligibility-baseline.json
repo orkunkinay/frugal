@@ -1,0 +1,272 @@
+{
+  "candidate_base": "fcd72bb099d8aaee99594308f46f495c211c45b7",
+  "candidate_dirty": false,
+  "elapsed_ms": 24,
+  "passed": null,
+  "protocol_anchor": "fcd72bb099d8aaee99594308f46f495c211c45b7",
+  "protocol_digest": "0a199f54ca6403a0695568501ed386b26c14c5d01b63841dde67e89a2df5ab1f",
+  "rows": {
+    "actual-batch": {
+      "assignments": {
+        "api/private.ts": "beta-trigger",
+        "app/api/route-0/route.ts": "legacy-trigger",
+        "app/api/route-1/route.ts": "beta-rejected"
+      },
+      "available": false,
+      "digest": "8e506991850007744267655bb9b4053957378711916f624c384d17c3ecc80ab2",
+      "error": null,
+      "private": true,
+      "tags": [
+        "database",
+        "legacy-cron",
+        "scheduling",
+        "vercel",
+        "vercel-schedules"
+      ],
+      "targets": [
+        "beta-rejected",
+        "beta-trigger",
+        "legacy-trigger"
+      ]
+    },
+    "actual-beta": {
+      "assignments": null,
+      "available": false,
+      "digest": "9925786d231fbc0b14edfeecc86b106fc479e4ac3fcb712d2e9654676054dea6",
+      "error": null,
+      "private": true,
+      "tags": [
+        "database",
+        "scheduling",
+        "vercel",
+        "vercel-schedules"
+      ],
+      "targets": [
+        "beta-trigger"
+      ]
+    },
+    "actual-legacy": {
+      "assignments": null,
+      "available": false,
+      "digest": "67a9c8c6af58859c6cd601d3b57757309106cd3833808f4e846715087a703df0",
+      "error": null,
+      "private": true,
+      "tags": [
+        "database",
+        "legacy-cron",
+        "scheduling",
+        "vercel"
+      ],
+      "targets": [
+        "legacy-trigger"
+      ]
+    },
+    "actual-plain": {
+      "assignments": null,
+      "available": false,
+      "digest": "5e08d7ef0fc05c37ce6416784648ce5c99924a83d932a59160a06ecef2071d8c",
+      "error": null,
+      "private": true,
+      "tags": [
+        "database",
+        "vercel"
+      ],
+      "targets": [
+        "beta-rejected"
+      ]
+    },
+    "any-prerequisite": {
+      "assignments": null,
+      "available": false,
+      "digest": "1539b944455efb2ee891c4d657e6ad36ef6cea8491360c6d04db4f5c6e9fb7dd",
+      "error": null,
+      "private": true,
+      "tags": [
+        "architecture",
+        "caching"
+      ],
+      "targets": [
+        "stale-cache"
+      ]
+    },
+    "broad": {
+      "assignments": null,
+      "available": false,
+      "digest": "b18b93f91d2b422b40da482a7d3862743455e1399a73d6b4b8bdaee5f3d809a0",
+      "error": null,
+      "private": true,
+      "tags": [
+        "vercel"
+      ],
+      "targets": [
+        "beta-rejected",
+        "beta-trigger",
+        "host-configuration"
+      ]
+    },
+    "broad-batch": {
+      "assignments": null,
+      "available": false,
+      "digest": "92bcf324b873b745b9d263065e57d26b5d1aeb370c3c343727a229cc8ba64737",
+      "error": null,
+      "private": true,
+      "tags": [
+        "database",
+        "legacy-cron",
+        "scheduling",
+        "vercel",
+        "vercel-schedules"
+      ],
+      "targets": [
+        "beta-trigger",
+        "legacy-trigger",
+        "beta-rejected"
+      ]
+    },
+    "confirmed-supabase": {
+      "assignments": null,
+      "available": false,
+      "digest": "65ccad2abd8a213d4452588c80bcfd8aeea351d1192a75773a427cfa029f44f0",
+      "error": null,
+      "private": true,
+      "tags": [
+        "bandwidth",
+        "database",
+        "supabase"
+      ],
+      "targets": [
+        "database-projection"
+      ]
+    },
+    "explicit-exact": {
+      "assignments": null,
+      "available": false,
+      "digest": "433abad1618a222fe31f0171dbfdf7693aaf2911ed03e8ae7544b8cd4f557f53",
+      "error": null,
+      "private": true,
+      "tags": [
+        "database",
+        "vercel",
+        "vercel-schedules"
+      ],
+      "targets": [
+        "beta-rejected"
+      ]
+    },
+    "explicit-provider": {
+      "assignments": null,
+      "available": false,
+      "digest": "3bca7798ea326722bb9d90dd6fad01ec4cef800e00899525c3ee61ddeeece349",
+      "error": null,
+      "private": true,
+      "tags": [
+        "database",
+        "legacy-cron",
+        "scheduling",
+        "vercel"
+      ],
+      "targets": [
+        "legacy-trigger",
+        "beta-trigger"
+      ]
+    },
+    "invalid-annotation": {
+      "assignments": null,
+      "available": false,
+      "digest": "5e08d7ef0fc05c37ce6416784648ce5c99924a83d932a59160a06ecef2071d8c",
+      "error": null,
+      "private": null,
+      "tags": [
+        "database",
+        "vercel"
+      ],
+      "targets": [
+        "beta-rejected"
+      ]
+    },
+    "malformed-signal": {
+      "assignments": null,
+      "available": false,
+      "digest": "df00b83d76581b28212a7ea842641f0afd257b97eed4db93a14c2f0f667d1d6a",
+      "error": null,
+      "private": true,
+      "tags": [
+        "vercel"
+      ],
+      "targets": [
+        "beta-rejected",
+        "beta-trigger"
+      ]
+    },
+    "manual": {
+      "assignments": null,
+      "available": false,
+      "digest": "df00b83d76581b28212a7ea842641f0afd257b97eed4db93a14c2f0f667d1d6a",
+      "error": null,
+      "private": true,
+      "tags": [
+        "vercel"
+      ],
+      "targets": [
+        "beta-rejected",
+        "beta-trigger"
+      ]
+    },
+    "ordinary-postgres": {
+      "assignments": null,
+      "available": false,
+      "digest": "5d8bf04ba6fd52a2880a5e2da9f6cf0dd31e3ce25b0a7cd49daae33ceb0fa0ae",
+      "error": null,
+      "private": true,
+      "tags": [
+        "analysis",
+        "database"
+      ],
+      "targets": [
+        "database-scan",
+        "database-projection"
+      ]
+    },
+    "reject-beta": {
+      "assignments": null,
+      "available": false,
+      "digest": "4956175a667ba9fa05687253e97dc15ff879c9bf337fabe9c6db31db6f14e439",
+      "error": null,
+      "private": true,
+      "tags": [
+        "database",
+        "scheduling",
+        "vercel",
+        "vercel-schedules"
+      ],
+      "targets": [
+        "beta-rejected"
+      ]
+    },
+    "reject-plain": {
+      "assignments": null,
+      "available": false,
+      "digest": "5e08d7ef0fc05c37ce6416784648ce5c99924a83d932a59160a06ecef2071d8c",
+      "error": null,
+      "private": true,
+      "tags": [
+        "database",
+        "vercel"
+      ],
+      "targets": [
+        "beta-rejected"
+      ]
+    },
+    "unknown": {
+      "assignments": null,
+      "available": false,
+      "digest": "53f6b499c933a71221d0688432cdf9ebf895d18d727bfdc45961747a5f13e75b",
+      "error": null,
+      "private": true,
+      "tags": [],
+      "targets": []
+    }
+  },
+  "suite": "trace-specific-lesson-eligibility",
+  "version": 1
+}
