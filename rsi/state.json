@@ -276,29 +276,6 @@
       "status": "accepted",
       "suite": "checked-frozen-worktrees"
     },
-    "close-inherited-model-attempt-scope": {
-      "baseline_commit": "53c1dbdfcebf3f65340f199b68670a6e4be047fe",
-      "estimate": {
-        "confidence": ".97",
-        "effort_usd": 4,
-        "experiment_usd": 0,
-        "generalisability": ".81",
-        "impact_usd": 173,
-        "implementation_usd": 12,
-        "information_usd": 58,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 55,
-        "tokens": 7350
-      },
-      "evidence": "rsi/evidence/close-inherited-model-attempt-scope.json",
-      "evidence_sha256": "82eb59fae88f1955056f8c49fc0105d566f206947e476cb47f7eaa6cf8786251",
-      "experiment_elapsed_ms": "3436",
-      "hypothesis": "An async child retains the attempt allowance even after its owner's context resets. Revoke inherited future attempts on owner exit or cancellation while preserving already-started work and separately funded operations.",
-      "protocol_anchor": "4abc7f92ed80d0174bae64044b69ad881fdadbc0",
-      "status": "accepted",
-      "suite": "close-inherited-model-attempt-scope"
-    },
     "cloudflare-observability-byte-pricing": {
       "baseline_commit": "506a22436bde17cbafc16bac1b71f087ad384e6f",
       "estimate": {
@@ -800,29 +777,6 @@
       "status": "accepted",
       "suite": "overlapping-meter-window-bounds"
     },
-    "partial-token-quota-bounds": {
-      "baseline_commit": "1ec6298019f831c34ab3141d65b5b3c23ae9f153",
-      "estimate": {
-        "confidence": ".88",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".9",
-        "impact_usd": 71,
-        "implementation_usd": 11,
-        "information_usd": 24,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 35,
-        "tokens": 4450
-      },
-      "evidence": "rsi/evidence/partial-token-quota-bounds.json",
-      "evidence_sha256": "c09b5bfde9465d87c2c3b92b6e479368e5098afdb672969beb1db51c0ba437eb",
-      "experiment_elapsed_ms": "3",
-      "hypothesis": "Partial text token records can still prove exact zeros or finite per-meter bounds from reviewed inclusive totals and nonnegative disjoint classes. Feed those into existing usage gates without presenting correlated maxima as a bill.",
-      "protocol_anchor": "1e7762ec736a2b8a7fd00905c5d11fc2b76e14aa",
-      "status": "accepted",
-      "suite": "partial-token-quota-bounds"
-    },
     "position-aware-marginal-credit-bounds": {
       "baseline_commit": "828dd77c73328f05a34de182e8d7e2040343fccb",
       "estimate": {
@@ -845,29 +799,6 @@
       "protocol_anchor": "4247151cbfbb458650dcc99d198c00c4b17326da",
       "status": "accepted",
       "suite": "position-aware-marginal-credit-bounds"
-    },
-    "priced-reporting-gap-headroom": {
-      "baseline_commit": "6dfc50c935e802b4e926f6008b92c0523ec615b4",
-      "estimate": {
-        "confidence": ".89",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".94",
-        "impact_usd": 79,
-        "implementation_usd": 10,
-        "information_usd": 16,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 28,
-        "tokens": 3800
-      },
-      "evidence": "rsi/evidence/priced-reporting-gap-headroom.json",
-      "evidence_sha256": "71ab26c996de497918dfe498f2b657445d755a6c1c3ccd3ba7c63be5ac4cbaca",
-      "experiment_elapsed_ms": "7",
-      "hypothesis": "Compare the same billing cycle at reported and projected current usage, preserving fixed fees and allowance tiers. Keep missing or stale data unknown, share identical price calculations and quantify how reporting lag may hide a nearby budget crossing.",
-      "protocol_anchor": "bf891f2e821ae81dfc2b4c30c8798f5b93e51215",
-      "status": "accepted",
-      "suite": "priced-reporting-gap-headroom"
     },
     "python-nested-model-retry-signal": {
       "baseline_commit": "91a49c837b68625409529dd16103540775d6a7fb",
@@ -983,29 +914,6 @@
       "protocol_anchor": "b16166abddee211f6ce947fed82fff93c0d5ab30",
       "status": "accepted",
       "suite": "queue-pointer-lifetime-contract"
-    },
-    "r2-action-analytics-import": {
-      "baseline_commit": "9a9f7a707fc5be99a767a2802684a35b839f6ea9",
-      "estimate": {
-        "confidence": ".93",
-        "effort_usd": 3,
-        "experiment_usd": 0,
-        "generalisability": ".9",
-        "impact_usd": 87,
-        "implementation_usd": 15,
-        "information_usd": 24,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 57,
-        "tokens": 7750
-      },
-      "evidence": "rsi/evidence/r2-action-analytics-import.json",
-      "evidence_sha256": "c0f6c4c47decd4260b83a9b7ed8bcefc43f843424183b64b822b55795ed857da",
-      "experiment_elapsed_ms": "1",
-      "hypothesis": "A reviewed R2 actionType Analytics export can identify attempted operation classes without inventing a bill. Verify class mapping, source limits, known partial totals and redaction, and leave storage classes, auth exemptions and invoiced counts unresolved.",
-      "protocol_anchor": "8a2347d443369d2d5dbe5cbffc75845d4dd80dde",
-      "status": "accepted",
-      "suite": "r2-action-analytics-import"
     },
     "r2-class-switch-shared-usage": {
       "baseline_commit": "503ee03067a397cb1fa78b270593c6df9600c83b",

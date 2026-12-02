@@ -117,18 +117,6 @@
         "r2"
       ]
     },
-    "bounded-input-token-counts": {
-      "conditions": "All terms must be disjoint nonnegative whole token counts from the same reviewed scope. Upper bounds apply individually. Missing tariffs and complete billing evidence remain unresolved.",
-      "evidence": "rsi/evidence/partial-token-quota-bounds.json",
-      "lesson": "One hundred exhaustive assignments matched exact zeros and maximum possible individual token counts. A 0\u201360 count passed a cap of 60 and left 59 unknown when the policy explicitly allowed bounded evidence.",
-      "status": "validated",
-      "tags": [
-        "inference",
-        "measurement",
-        "policy",
-        "ai"
-      ]
-    },
     "check-deadline-at-transport": {
       "conditions": "Read the current monotonic deadline at the same boundary that reserves physical attempts. Work sent earlier can still finish or be billed. The prototype covers a specific in-process SDK and local event loop.",
       "evidence": "rsi/evidence/monotonic-model-transport-deadline.json",
@@ -441,18 +429,6 @@
         "overhead"
       ]
     },
-    "priced-lagged-budget-headroom": {
-      "conditions": "The modeled price applies the whole-cycle fixed fee and allowances to reported or estimated cumulative usage. It does not represent a current invoice. Budget headroom remains conditional on the supplied rate bands and complete billing scope.",
-      "evidence": "rsi/evidence/priced-reporting-gap-headroom.json",
-      "lesson": "In the synthetic tiered tariff, finalized usage priced at $5 and the expected current level at $7. The high case would price at $15, or $5 past budget. Current quotes reuse identical cycle inputs and withhold prices under incomplete or stale evidence.",
-      "status": "validated",
-      "tags": [
-        "forecast",
-        "budget",
-        "pricing",
-        "evidence"
-      ]
-    },
     "queue-chunks-before-aggregation": {
       "conditions": "Use accepted messages under the documented 128 KB limit including metadata, decimal 64 KB chunks, one billing scope and reviewed per-message operation assumptions. Unknown empty pulls or partial cohort coverage leave the upper total open.",
       "evidence": "rsi/evidence/queue-per-message-chunk-accounting.json",
@@ -481,22 +457,6 @@
         "queues",
         "architecture",
         "billing"
-      ]
-    },
-    "r2-attempted-actions-and-pricing-scope": {
-      "conditions": "Use one reviewed GraphQL summary grouped only by actionType and an explicit group limit. Observed attempts can be sampled, truncated or unclassified. Billing exemptions and storage classes still need separate evidence.",
-      "evidence": "rsi/evidence/r2-action-analytics-import.json",
-      "lesson": "The converter classified known actions while suppressing private unknown labels, preserving zero and retaining known subtotals when a class could not be resolved. All four R2 billable operation counters stayed unknown.",
-      "requires_evidence_topics": [
-        "r2"
-      ],
-      "status": "validated",
-      "tags": [
-        "cloudflare",
-        "r2",
-        "storage",
-        "measurement",
-        "analysis"
       ]
     },
     "r2-class-switch-shared-usage": {
@@ -611,18 +571,6 @@
         "observability",
         "configuration",
         "discovery"
-      ]
-    },
-    "revoke-inherited-async-reservations": {
-      "conditions": "Make task lifetime explicit and use structured concurrency where possible. A closed local allowance only prevents later reservations. Work sent before closure can still finish and must remain accounted for.",
-      "evidence": "rsi/evidence/close-inherited-model-attempt-scope.json",
-      "lesson": "Resetting an async scope left its original allowance usable in a detached child. Closing the shared object blocked late requests after exit or cancellation and blocked one retry after an in-flight failure. A new funded operation still completed.",
-      "status": "validated",
-      "tags": [
-        "ai",
-        "runtime",
-        "reliability",
-        "budget"
       ]
     },
     "scope-guidance-to-product-evidence": {
