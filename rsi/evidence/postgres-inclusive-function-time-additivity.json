@@ -1,0 +1,87 @@
+{
+  "baseline_commit": "66d586df3668bbd91e36c946aa78d06673cff37d",
+  "candidate_base": "ba8f38b4fecb857c5fa57e5eeb4b9fbe8c61f8a9",
+  "candidate_dirty": false,
+  "elapsed_ms": 1065,
+  "passed": false,
+  "protocol_anchor": "b64f31dcde6f92208dd3161748fbb029b54dd627",
+  "protocol_digest": "005cb1d32c6a972ec95e634b38321189502ef0044e89ae7d55f1d0ab85f3d603",
+  "rows": {
+    "mixed": {
+      "functions": {
+        "leaf": {
+          "calls": 192,
+          "inclusive_ms": "36.55537",
+          "self_ms": "36.55537"
+        },
+        "parent": {
+          "calls": 64,
+          "inclusive_ms": "24.454501",
+          "self_ms": "0.108586"
+        }
+      },
+      "inclusive_sum_ms": "61.009871",
+      "oracle": true,
+      "result": 4575840,
+      "self_sum_ms": "36.663956"
+    },
+    "nested": {
+      "functions": {
+        "leaf": {
+          "calls": 128,
+          "inclusive_ms": "23.573579",
+          "self_ms": "23.573579"
+        },
+        "parent": {
+          "calls": 64,
+          "inclusive_ms": "23.735791",
+          "self_ms": "0.162212"
+        }
+      },
+      "inclusive_sum_ms": "47.309370",
+      "oracle": true,
+      "result": 3050496,
+      "self_sum_ms": "23.735791"
+    },
+    "not-tracked": {
+      "functions": {},
+      "inclusive_sum_ms": null,
+      "oracle": true,
+      "result": 3050496,
+      "self_sum_ms": null
+    },
+    "omitted-child": {
+      "functions": {
+        "parent": {
+          "calls": 64,
+          "inclusive_ms": "24.303168",
+          "self_ms": "0.142677"
+        }
+      },
+      "inclusive_sum_ms": "24.303168",
+      "oracle": true,
+      "result": 3050496,
+      "self_sum_ms": "0.142677"
+    },
+    "top-level": {
+      "functions": {
+        "leaf": {
+          "calls": 64,
+          "inclusive_ms": "11.865788",
+          "self_ms": "11.865788"
+        },
+        "sibling": {
+          "calls": 64,
+          "inclusive_ms": "0.032709",
+          "self_ms": "0.032709"
+        }
+      },
+      "inclusive_sum_ms": "11.898497",
+      "oracle": true,
+      "result": 1529376,
+      "self_sum_ms": "11.898497"
+    }
+  },
+  "suite": "postgres-inclusive-function-time-additivity",
+  "version": 1
+}

@@ -893,6 +893,7 @@
       "suite": "postgres-execution-plan-evidence"
     },
     "postgres-inclusive-function-time-additivity": {
+      "baseline_commit": "66d586df3668bbd91e36c946aa78d06673cff37d",
       "estimate": {
         "confidence": ".51",
         "effort_usd": 2,
@@ -906,9 +907,13 @@
         "seconds": 47,
         "tokens": 6000
       },
+      "evidence": "rsi/evidence/postgres-inclusive-function-time-additivity.json",
+      "evidence_sha256": "7bcce6ec6417bc0e607672ca4d56e4dca6e5320458dbe3b36d0e49220ba8644b",
+      "experiment_elapsed_ms": "1065",
       "hypothesis": "Determine whether the sum of native PostgreSQL inclusive function times is a reliable combined workload measure. Compare nested and sibling calls with guarded complete tracking and treat omitted functions or unavailable tracking explicitly.",
-      "status": "queued",
-      "suite": null
+      "protocol_anchor": "b64f31dcde6f92208dd3161748fbb029b54dd627",
+      "status": "rejected",
+      "suite": "postgres-inclusive-function-time-additivity"
     },
     "postgres-plan-policy-proxies": {
       "baseline_commit": "94c1be294efa38935f9997df836e68228cce454d",

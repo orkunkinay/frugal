@@ -408,6 +408,18 @@
         "overhead"
       ]
     },
+    "nested-postgres-timing-overlap": {
+      "conditions": "PostgreSQL inclusive time includes called helpers. Self time excludes separately tracked nested time, and missing, inlined or omitted code needs separate coverage. The observations are elapsed function instrumentation within a transaction.",
+      "evidence": "rsi/evidence/postgres-inclusive-function-time-additivity.json",
+      "lesson": "Adding inclusive times gave 47.31 ms for a nested fixture versus 23.74 ms of tracked self time. Independent top-level calls matched exactly. Disabled tracking remained unknown, and excluding a child left very little observed self time.",
+      "status": "rejected",
+      "tags": [
+        "postgresql",
+        "database",
+        "measurement",
+        "analysis"
+      ]
+    },
     "offline-diff-base-tree": {
       "conditions": "Name-only diff still needs the old tree locally. Ordinary scans without a base can use current files even when a historical tree is unavailable. A diff inventory is never silently broadened.",
       "evidence": "rsi/evidence/offline-discovery-git-diff.json",
