@@ -1,0 +1,187 @@
+{
+  "baseline_commit": "fe7d1e78df290f6190e156f291fa8993cf61d5f6",
+  "candidate_base": "3d2ff0d198e7d2f6be9b1baaf7db43210411119e",
+  "candidate_dirty": false,
+  "elapsed_ms": 1,
+  "passed": true,
+  "protocol_anchor": "b16166abddee211f6ce947fed82fff93c0d5ab30",
+  "protocol_digest": "76aff9aef7cc32f5d91c42822c206693984fbcf7ad88691c0c9344c04d87cd4e",
+  "rows": {
+    "clean": {
+      "guarded": {
+        "checked_bytes": 8,
+        "reads": 1,
+        "received": [
+          "original"
+        ]
+      },
+      "mutable": {
+        "checked_bytes": 0,
+        "reads": 1,
+        "received": [
+          "original"
+        ]
+      }
+    },
+    "deadline": {
+      "guarded": {
+        "checked_bytes": 8,
+        "reads": 1,
+        "received": [
+          "original",
+          "expired"
+        ]
+      },
+      "mutable": {
+        "checked_bytes": 0,
+        "reads": 2,
+        "received": [
+          "original",
+          null
+        ]
+      }
+    },
+    "lost-version": {
+      "guarded": {
+        "checked_bytes": 0,
+        "reads": 1,
+        "received": [
+          "unavailable"
+        ]
+      },
+      "mutable": {
+        "checked_bytes": 0,
+        "reads": 1,
+        "received": [
+          "original"
+        ]
+      }
+    },
+    "mutable": {
+      "guarded": {
+        "checked_bytes": 0,
+        "reads": 0,
+        "received": [
+          "original"
+        ]
+      },
+      "mutable": {
+        "checked_bytes": 0,
+        "reads": 1,
+        "received": [
+          "changed"
+        ]
+      }
+    },
+    "overwrite": {
+      "guarded": {
+        "checked_bytes": 8,
+        "reads": 1,
+        "received": [
+          "original"
+        ]
+      },
+      "mutable": {
+        "checked_bytes": 0,
+        "reads": 1,
+        "received": [
+          "changed"
+        ]
+      }
+    },
+    "retry": {
+      "guarded": {
+        "checked_bytes": 16,
+        "reads": 2,
+        "received": [
+          "original",
+          "original"
+        ]
+      },
+      "mutable": {
+        "checked_bytes": 0,
+        "reads": 2,
+        "received": [
+          "changed",
+          "changed"
+        ]
+      }
+    },
+    "scope": {
+      "guarded": {
+        "checked_bytes": 8,
+        "reads": 1,
+        "received": [
+          "denied",
+          "original"
+        ]
+      },
+      "mutable": {
+        "checked_bytes": 0,
+        "reads": 2,
+        "received": [
+          "unrelated",
+          "original"
+        ]
+      }
+    },
+    "seeded": {
+      "avoided_reads": 52,
+      "cases": 90,
+      "exact": 90,
+      "naive_violations": 78,
+      "targets": "b8f153b71945fa5a15450b395b273a9cc745f5ec03ec81de772ed204cacba707"
+    },
+    "short": {
+      "guarded": {
+        "checked_bytes": 0,
+        "reads": 0,
+        "received": [
+          "original"
+        ]
+      },
+      "mutable": {
+        "checked_bytes": 0,
+        "reads": 1,
+        "received": [
+          null
+        ]
+      }
+    },
+    "unknown-lifetime": {
+      "guarded": {
+        "checked_bytes": 0,
+        "reads": 0,
+        "received": [
+          "original"
+        ]
+      },
+      "mutable": {
+        "checked_bytes": 0,
+        "reads": 1,
+        "received": [
+          "changed"
+        ]
+      }
+    },
+    "wrong-object": {
+      "guarded": {
+        "checked_bytes": 7,
+        "reads": 1,
+        "received": [
+          "unavailable"
+        ]
+      },
+      "mutable": {
+        "checked_bytes": 0,
+        "reads": 1,
+        "received": [
+          "original"
+        ]
+      }
+    }
+  },
+  "suite": "queue-pointer-lifetime-contract",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

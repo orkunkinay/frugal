@@ -1008,6 +1008,7 @@
       "suite": "queue-per-message-chunk-accounting"
     },
     "queue-pointer-lifetime-contract": {
+      "baseline_commit": "fe7d1e78df290f6190e156f291fa8993cf61d5f6",
       "estimate": {
         "confidence": ".95",
         "effort_usd": 4,
@@ -1021,8 +1022,12 @@
         "seconds": 58,
         "tokens": 7900
       },
+      "evidence": "rsi/evidence/queue-pointer-lifetime-contract.json",
+      "evidence_sha256": "2eca9fa7313e77c4e17361769d312914742f8e8193f6d91664b161b153dd0092",
+      "experiment_elapsed_ms": "1",
       "hypothesis": "Existing-object reuse is cheaper only if the original event survives overwrite, retries and expiration. Test immutable pointers with a verified retention horizon and an inline fallback when a safe reference cannot be established.",
-      "status": "queued",
+      "protocol_anchor": "b16166abddee211f6ce947fed82fff93c0d5ab30",
+      "status": "accepted",
       "suite": "queue-pointer-lifetime-contract"
     },
     "r2-action-analytics-import": {

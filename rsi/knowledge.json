@@ -546,6 +546,18 @@
         "evidence"
       ]
     },
+    "reference-only-immutable-payloads-through-retry-horizon": {
+      "conditions": "Confirm authorized access and retained immutable content through the full delivery and retry horizon. Use inline payloads only when already available and support their queue cost. Missing or corrupt pinned data requires an explicit failure route. The fixture assumes trusted message dispatch and does not provide distributed retention guarantees.",
+      "evidence": "rsi/evidence/queue-pointer-lifetime-contract.json",
+      "lesson": "A mutable reference violated 78 of 90 generated contracts. Scoped immutable fetches and inline fallback met all 90. A reference with insufficient lifetime used no object read but returned to the original inline payload cost.",
+      "status": "validated",
+      "tags": [
+        "cloudflare",
+        "queues",
+        "architecture",
+        "reliability"
+      ]
+    },
     "required-observation-availability": {
       "conditions": "A frozen paired protocol must name its required observation and quality fields. Declare unavailable data explicitly. Qualified historical decisions continue to use their prior rules. To repeat an inconclusive trial, plan a separately recorded follow-up with evidence for the missing observation.",
       "evidence": "rsi/evidence/incomplete-candidate-evidence.json",
