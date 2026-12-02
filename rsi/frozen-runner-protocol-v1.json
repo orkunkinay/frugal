@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "suites": {
+    "shared-frozen-benchmark-runner": {
+      "scenarios": ["clean", "untracked", "rejected", "baseline", "restored", "advanced", "protocol-changed",
+                    "input-changed", "baseline-edited", "baseline-missing"],
+      "expected": {
+        "clean": {"passed": true, "dirty": false, "original_revision": true, "executed": true},
+        "untracked": {"passed": true, "dirty": false, "original_revision": true, "executed": true},
+        "rejected": {"passed": false, "dirty": false, "original_revision": true, "executed": true},
+        "baseline": {"passed": null, "dirty": false, "original_revision": true, "executed": true},
+        "restored": {"passed": true, "dirty": true, "original_revision": true, "executed": true},
+        "advanced": {"passed": true, "dirty": true, "original_revision": true, "executed": true},
+        "protocol-changed": {"error": "different frozen input", "executed": false},
+        "input-changed": {"error": "different frozen input", "executed": false},
+        "baseline-edited": {"passed": true, "dirty": true, "original_revision": true, "executed": true},
+        "baseline-missing": {"error": "missing frozen input", "executed": false}
+      },
+      "parity": ["clean", "untracked", "rejected", "baseline"],
+      "max_git_calls": 4,
+      "quality": "Preserve evidence fields, verdicts, and optional untracked artifacts. Check tracked state and revision at both boundaries, guard pinned supplemental inputs, and read the paired baseline from its explicit Git revision. Use at most four Git subprocesses per successful setup and evaluation."
+    }
+  }
+}
