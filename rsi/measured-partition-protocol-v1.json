@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "suites": {
+    "measured-workload-partition-gate": {
+      "scenarios": ["ordinary", "matched", "shifted", "missing-class", "partial-sum", "overlap",
+                    "fractional", "different-total", "wrong-unit", "missing-baseline", "zero", "zero-per",
+                    "window", "approved", "unapproved-mix", "duplicate-names", "projected"],
+      "expected": {
+        "ordinary": ["pass", null, true],
+        "matched": ["pass", "matched", true],
+        "shifted": ["unmatched-workload-partition", "different", false],
+        "missing-class": ["unknown-workload-partition", "unknown", false],
+        "partial-sum": ["invalid-workload-partition", "inconsistent", false],
+        "overlap": ["invalid-workload-partition", "inconsistent", false],
+        "fractional": ["invalid-workload-partition", "inconsistent", false],
+        "different-total": ["unmatched-workload-partition", "different", false],
+        "wrong-unit": ["unknown-workload-partition", "unknown", false],
+        "missing-baseline": ["unknown-workload-partition", "unknown", false],
+        "zero": ["pass", "matched", true],
+        "zero-per": ["unknown", "matched", false],
+        "window": ["unknown-window", "matched", false],
+        "approved": ["exception", "matched", true],
+        "unapproved-mix": ["unmatched-workload-partition", "different", false]
+      },
+      "errors": {
+        "duplicate-names": "partition matching requires a total and 1–15 distinct workload classes",
+        "projected": "partition matching requires measured regression checks"
+      },
+      "quality": "Match exact complete workload partitions before comparing measured resource regressions. Keep absolute caps, existing protections, and approved comparable increases valid. Refuse missing, fractional, overlapping or changing demand evidence and ordinary errors. Preserve the normal policy report when the option is absent."
+    }
+  }
+}
