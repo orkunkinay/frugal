@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "supabase-drain-fanout-total-cost": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                         "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "supabase-drain-packaged-cost": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                     "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "queue-pointer-lifetime-contract": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -256,6 +258,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "supabase-drain-fanout-total-cost": ("rsi/supabase-drain-fanout-protocol-v1.json",
+                                         "benchmarks/rsi_supabase_drain_fanout.py"),
     "supabase-drain-packaged-cost": ("rsi/supabase-log-drain-pricing-protocol-v1.json",
                                     "benchmarks/rsi_supabase_log_drain_pricing.py"),
     "queue-pointer-lifetime-contract": ("rsi/queue-pointer-contract-protocol-v1.json",
@@ -960,6 +964,13 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "supabase-drain-fanout-total-cost":
+            row, old = rows["seeded"], reference["seeded"]
+            passed = (all(rows[name]["combined"] == value and reference[name]["combined"] is None
+                          and rows[name]["drain_only"] == reference[name]["drain_only"]
+                          for name, value in contract["expected"].items())
+                      and row["cases"] == row["matched"] == contract["trials"] and row["targets"] == old["targets"]
+                      and row["reversals"] == old["reversals"] >= contract["minimum_reversals"])
         elif suite == "supabase-drain-packaged-cost":
             row, old = rows["catalog"], reference["catalog"]
             passed = (all(rows[name] == expected and reference[name] is None
