@@ -246,6 +246,8 @@ The next 14-case replay found seven previously missed unbraced loops, including 
 
 A 19-case follow-up found five false alarms from unused local arrows and removed all five while preserving ten measured repeated operations. A nested iterator, an unused call chain, and a function assigned to a hoisted variable still produce conservative signals. The standard Node fixture reported the same six findings. An alternating synthetic stress replay of 256 referenced closures increased the median scan from 2.61 ms to 3.83 ms. [Closure evidence](../rsi/evidence/unused-loop-closure-signal.json)
 
+The timer detector now checks the registered inline callback. It removed six false positives from setup, adjacent statements and unused work, recovered two callbacks with earlier statements, and placed the two-timer finding on the correct line. Eighteen controls ran with local stub timers in 28 ms. Named callbacks and overlong bodies still require separate investigation. [Timer evidence](../rsi/evidence/javascript-timer-callback-scope.json)
+
 ## Cache costs depend on the order of requests
 
 The warm estimate expected 40 origin reads across 1,000 requests after reuse. The cold replay needed all 1,000 at every tested capacity. At 20 cached objects, two traces with the same key frequencies needed 40 reads when grouped and 1,000 when cyclic. The capacity tool matched the independent replay in every valid case and rejected five invalid controls. Processing 20,000 requests at 16 sizes took 33.6 ms locally in the recorded run. These are modeled origin counters under a cold-start LRU policy. [Evidence](../rsi/evidence/cache-capacity-replay.json)
@@ -537,6 +539,7 @@ python3 benchmarks/rsi_partitioned_cache.py --anchor 2585b12 --baseline 6ef8c73
 python3 benchmarks/rsi_cache_allocation_transfer.py --anchor 3826886 --baseline fe703fe
 python3 benchmarks/rsi_scenario_regret.py --anchor 8eb3229 --baseline 2fa6030
 python3 benchmarks/rsi_regret_dependence.py --anchor bd53c79 --baseline da75af6
+python3 benchmarks/rsi_js_timer_scope.py --anchor 2a71b89 --baseline feb2fdb
 ```
 
 1. Start with [state.json](../rsi/state.json). Reprioritise queued hypotheses with explicit planning estimates. Each score is expected benefit plus information value, less costs and risk. The short-queue planner maximizes the sum within the limits. Larger queues use score per estimated second. The scheduler skips completed work and defers paid and high-risk experiments. Set time, context, and result-count budgets before running work. It suggests experiments and does not execute them.
