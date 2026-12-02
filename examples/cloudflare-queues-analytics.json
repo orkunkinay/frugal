@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "scope": "one-queue-observation-window",
+  "account": "account-alias",
+  "window": {"start": "2026-12-01T00:00:00Z", "end": "2026-12-02T00:00:00Z"},
+  "response": {
+    "data": {
+      "viewer": {
+        "accounts": [
+          {"queueMessageOperationsAdaptiveGroups": [{"sum": {"billableOperations": 1250000, "bytes": 16000000}}]}
+        ]
+      }
+    }
+  }
+}

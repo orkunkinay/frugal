@@ -232,6 +232,8 @@ Guided retrieval now checks specialized lesson prerequisites against saved produ
 
 Wrangler discovery now reports queue producers, consumers, and explicit batch and retry controls across JSON, JSONC and TOML. Queue-only reports selected relevant guidance. The mixed fixture retained its existing R2 and telemetry evidence, and declared names stayed private. Thirteen controls took 15 ms and read the same source files as the baseline. Counts describe declarations and cannot establish deployed settings or billed activity. [Queue discovery evidence](../rsi/evidence/wrangler-queue-declaration-evidence.json)
 
+An offline Cloudflare Queues importer preserved 1.25 million estimated operations and 16 million operation bytes from a synthetic ungrouped export. Billed account usage stayed unknown. Sixteen controls took 1 ms and covered explicit zero, fractions, a generic row count, partial errors and redaction. Use the billed dashboard to establish charges independently. [Queue analytics evidence](../rsi/evidence/cloudflare-queue-analytics-evidence.json)
+
 For grouped route traces, Frugal looks up one shared lesson set. The four-route fixture used one lookup instead of four and returned 378 bytes instead of 1,506. Mixed-provider and mixed-schedule inputs retained every expected lesson. The single-route report was identical and invalid batches made zero lookups. The byte counts measure serialized output from the fixture. [Evidence](../rsi/evidence/batch-trace-guidance.json)
 
 ## Comparable measured windows
@@ -878,6 +880,7 @@ python3 benchmarks/rsi_supabase_log_drain_pricing.py --anchor 95540b2 --baseline
 python3 benchmarks/rsi_supabase_drain_fanout.py --anchor b648092 --baseline 6646edd
 python3 benchmarks/rsi_metered_lesson_scope.py --anchor de5f5a9 --baseline 1929cab
 python3 benchmarks/rsi_wrangler_queue_discovery.py --anchor 6eada95 --baseline b8be27b
+python3 benchmarks/rsi_queue_analytics_import.py --anchor 1b59a43 --baseline 59e5916
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
