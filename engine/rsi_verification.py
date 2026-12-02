@@ -13,6 +13,7 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "conditional-payload-work-transfer": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "combined-response-token-residual": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "partial-token-quota-bounds": ("benchmarks/frozen.py", "engine/git_evidence.py"),
     "direct-responses-cache-meter-import": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -193,6 +194,8 @@ SUITES = {
     "incomplete-candidate-evidence": ("rsi/evidence-completeness-protocol-v1.json",
                                       "benchmarks/rsi_evidence_completeness.py"),
     "paired-net-value-scenarios": ("rsi/paired-net-value-protocol-v1.json", "benchmarks/rsi_paired_net_value.py"),
+    "conditional-payload-work-transfer": ("rsi/conditional-payload-protocol-v1.json",
+                                          "benchmarks/rsi_conditional_payload.py"),
     "combined-response-token-residual": ("rsi/response-token-residual-protocol-v1.json",
                                         "benchmarks/rsi_response_token_residual.py"),
     "partial-token-quota-bounds": ("rsi/partial-token-bounds-protocol-v1.json",
@@ -1136,6 +1139,20 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                          and (key in contract["invalid"] or (row["equals"] is True
                               and [row["values"], row["diag"]] == contract["expected"][key]))
                          for key, row in rows.items())
+        elif suite == "conditional-payload-work-transfer":
+            passed = True
+            for key, row in rows.items():
+                fresh, late, early = (row[arm] for arm in ("fresh", "late", "early"))
+                passed &= (set(row) == {"fresh", "late", "early"} and reference[key] == {"fresh": fresh}
+                           and late["received_bytes"] == early["received_bytes"]
+                           and (late["received_bytes"] < fresh["received_bytes"] if key in contract["shrinks"]
+                                else late["received_bytes"] == fresh["received_bytes"])
+                           and all(values["visible_digest"] == fresh["visible_digest"]
+                                   and values["expected_headers"] is True
+                                   and all(values[metric] == fresh[metric]
+                                           for metric in ("publications", "requests", "requests_denied"))
+                                   and [values[field] for field in contract["counts"]] == contract["targets"][key][arm]
+                                   for arm, values in row.items()))
         elif suite == "combined-response-token-residual":
             passed = (reference["seeded"]["matches"] == 0
                       and rows["seeded"]["trials"] == rows["seeded"]["matches"] == contract["trials"]
