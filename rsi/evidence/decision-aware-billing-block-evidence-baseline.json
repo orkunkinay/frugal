@@ -1,0 +1,35 @@
+{
+  "candidate_base": "458a5b737348ab4f5d7a07fdf6d03ae9fce75070",
+  "candidate_dirty": false,
+  "elapsed_ms": 32,
+  "passed": null,
+  "protocol_anchor": "458a5b737348ab4f5d7a07fdf6d03ae9fce75070",
+  "protocol_digest": "08c795f9b363943654f93f8b8ff903368b4f7619cfcf41d9c93549811631164e",
+  "rows": {
+    "cheap-evidence": null,
+    "credit-coupled": null,
+    "equal": null,
+    "expensive-evidence": null,
+    "generated": {
+      "cases": 100,
+      "correct": 0,
+      "exact_queries": 0,
+      "positions": 5332,
+      "raw_required": 48,
+      "requested": 0,
+      "targets": "1b3aa0d50596937dfb0cccdc61308507e25660a12b9afbd909f7027beec8cd52"
+    },
+    "inside-allowance": null,
+    "invalid-effort": null,
+    "out-of-allowance": null,
+    "ready": null,
+    "reverse": null,
+    "tiered": null,
+    "weak-dominance": null,
+    "whole-block": null,
+    "whole-plus-partial": null
+  },
+  "suite": "decision-aware-billing-block-evidence",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
