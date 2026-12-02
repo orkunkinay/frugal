@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "suites": {
+    "bounded-physical-usage-gates": {
+      "scenarios": ["cap-pass", "cap-exact-limit", "cap-straddle", "cap-fail", "cap-without-upper", "cap-lower-violation",
+                    "min-without-upper", "min-fail", "min-straddle", "reserve-straddle", "exception-covered",
+                    "exception-straddle", "exception-expired", "precision", "default", "opt-out", "unit-mismatch",
+                    "missing-results", "verified-results", "bad-range", "empty-low", "undeclared", "exact-conflict",
+                    "ratio", "regression", "cost", "projected", "invalid-option", "seeded"],
+      "seeded_trials": 100,
+      "outcomes": {
+        "cap-pass": ["pass", true, null], "cap-exact-limit": ["pass", true, null],
+        "cap-straddle": ["unknown", false, null], "cap-fail": ["violation", false, null],
+        "cap-without-upper": ["unknown", false, null], "cap-lower-violation": ["violation", false, null],
+        "min-without-upper": ["pass", true, null], "min-fail": ["violation", false, null],
+        "min-straddle": ["unknown", false, null], "reserve-straddle": ["unknown", false, null],
+        "exception-covered": ["exception", true, "reviewed"], "exception-straddle": ["unknown", false, null],
+        "exception-expired": ["violation", false, null], "precision": ["violation", false, null],
+        "default": ["unknown", false, null], "opt-out": ["unknown", false, null], "unit-mismatch": ["unknown", false, null],
+        "missing-results": ["pass", false, null], "verified-results": ["pass", true, null]
+      },
+      "errors": {
+        "bad-range": "usage bounds must have an ordered lower and upper endpoint",
+        "empty-low": "usage bounds must have an ordered lower and upper endpoint",
+        "undeclared": "usage bounds require a declared meter with an unavailable exact value",
+        "exact-conflict": "usage bounds require a declared meter with an unavailable exact value",
+        "ratio": "bounded evidence requires an absolute measured usage rule",
+        "regression": "bounded evidence requires an absolute measured usage rule",
+        "cost": "bounded evidence requires an absolute measured usage rule",
+        "projected": "bounded evidence requires an absolute measured usage rule",
+        "invalid-option": "allow_bounded must be a boolean"
+      },
+      "unchanged": ["default", "opt-out", "unit-mismatch"],
+      "quality": "Only explicitly enabled absolute measured usage rules can use range evidence. Passing requires every feasible value to pass or have the same reviewed exception. A definite violation requires every feasible value to violate. Keep unknown facts, unbounded ranges, exact decimal comparisons, output gates, monetary protection, and legacy reports intact. Independently enumerate exact rule outcomes for seeded cases."
+    }
+  }
+}
