@@ -594,6 +594,8 @@ At matched demand, switching a 1,000 GB cohort from Standard to Infrequent Acces
 
 An opt-in comparison bounded architecture differences in 100 synthetic cases with unknown total bills. It determined a strict direction or exact tie in 92 cases. In one control the same missing charge could saturate the available credit, widening the result to a possible $3 decrease or $3 increase. The 100 cases and 18 named controls took 41 ms locally. The R2 CLI also preserved a modeled $4.85 saving with an unknown unchanged Class B charge and withheld the result with an unknown Class A quantity changed by the workload. [Conditional comparison evidence](../rsi/evidence/conditional-shared-usage-delta.json)
 
+The next comparison covered changed quantities when the common billing position was unknown. It matched all 90 independent tariff enumerations, left full totals unknown, and resolved a direction or tie in 62 cases. For the same R2 Class A example, the CLI now shows a possible $4.85 saving or $4.15 increase. This remains an undecided choice because the workload can fit an already paid block or start a new one. The 90 cases and 15 controls took 74 ms locally. Rates with an unpriced tail and changes to quantities eligible for an active credit remain unresolved. [Change across billing positions](../rsi/evidence/unknown-shared-meter-position.json)
+
 Structured Wrangler declarations identified all seven R2 examples and excluded ten unsupported or irrelevant cases. JSON, JSONC, TOML, named environments and separate workspace projects preserved ordinary Workers discovery and source read counts. The local suite took 11 ms. Config discoveries establish possible resources, with the deployed environment and actual usage requiring separate evidence. [Binding evidence](../rsi/evidence/wrangler-r2-declaration-discovery.json)
 
 The offline R2 Analytics importer groups reviewed action counts as Class A, Class B, free actions, or unclassified attempts. It kept a genuine zero, disclosed possible truncation and suppressed private unknown labels. In the mixed fixture it reported 23 Class A attempts and 25.5 Class B attempts from the adaptive export. All four billed operation quantities stayed unknown. Seventeen controls preserved the ordinary Workers import. The local suite took 1 ms. [Analytics import evidence](../rsi/evidence/r2-action-analytics-import.json) · [Cloudflare operations dataset](https://developers.cloudflare.com/r2/platform/metrics-analytics/#operations-dataset)
@@ -821,6 +823,7 @@ python3 benchmarks/rsi_r2_daily_storage_peak.py --anchor c7cd86b --baseline 5d50
 python3 benchmarks/rsi_r2_minimum_residency.py --anchor a5782b8 --baseline 1e1d89b
 python3 benchmarks/rsi_r2_storage_class_switch.py --anchor 2179350 --baseline 503ee03
 python3 benchmarks/rsi_shared_unknown_delta.py --anchor b409a64 --baseline 994a183
+python3 benchmarks/rsi_unknown_meter_position.py --anchor c1e9446 --baseline fe04ae5
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
