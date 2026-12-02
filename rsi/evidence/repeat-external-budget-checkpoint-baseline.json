@@ -1,13 +1,13 @@
 {
-  "candidate_base": "67396d337d47c6f3f4dae0df149d20f269ac5207",
+  "candidate_base": "ba32f173c07b5ab0cea0cd3717c68053beafc570",
   "candidate_dirty": false,
-  "elapsed_ms": 101,
+  "elapsed_ms": 85,
   "passed": null,
-  "protocol_anchor": "67396d337d47c6f3f4dae0df149d20f269ac5207",
-  "protocol_digest": "bf81132903bb0a4ea7df40ae6cb3281cc0cbe1edcd86d882c7f02bcbca2bae3a",
+  "protocol_anchor": "ba32f173c07b5ab0cea0cd3717c68053beafc570",
+  "protocol_digest": "67dc2ccb771a24b141a6b4f5caf10b1f1ed9680922840002ef11d31f8fd6c354",
   "rows": {
     "concurrent": {
-      "elapsed_ms": 73.29,
+      "elapsed_ms": 44.64,
       "quality": {
         "decisions": {
           "admitted": 18,
@@ -30,7 +30,7 @@
       "writes": 30
     },
     "freeze": {
-      "elapsed_ms": 1.46,
+      "elapsed_ms": 2.11,
       "quality": {
         "decisions": [
           "admitted",
@@ -53,7 +53,7 @@
       "writes": 2
     },
     "fresh": {
-      "elapsed_ms": 10.85,
+      "elapsed_ms": 16.74,
       "quality": {
         "ledger": [
           {
@@ -72,7 +72,7 @@
       "writes": 32
     },
     "mixed": {
-      "elapsed_ms": 1.65,
+      "elapsed_ms": 2.16,
       "quality": {
         "ledger": [
           {
@@ -91,7 +91,7 @@
       "writes": 5
     },
     "new-cycle": {
-      "elapsed_ms": 2.22,
+      "elapsed_ms": 3.12,
       "quality": {
         "ledger": [
           {
@@ -120,7 +120,7 @@
       "writes": 3
     },
     "repeated": {
-      "elapsed_ms": 6.14,
+      "elapsed_ms": 8.14,
       "quality": {
         "ledger": [
           {
@@ -139,7 +139,7 @@
       "writes": 80
     },
     "settled-overrun": {
-      "elapsed_ms": 1.41,
+      "elapsed_ms": 2.14,
       "quality": {
         "decisions": [
           "admitted",
@@ -161,7 +161,7 @@
       "writes": 1
     },
     "zero-repeats": {
-      "elapsed_ms": 3.67,
+      "elapsed_ms": 4.98,
       "quality": {
         "ledger": [
           {
