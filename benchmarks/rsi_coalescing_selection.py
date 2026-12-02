@@ -80,7 +80,7 @@ def measure(contract):
             except ValueError as problem:
                 error = str(problem)
                 valid = False
-                break
+                continue
             option = actual.pop("latency_constrained", None)
             valid &= actual == base
             if name == "ordinary":
