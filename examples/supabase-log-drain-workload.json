@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "scope": "illustrative-supabase-log-drain-cycle",
+  "workload": "two-separately-billed-supabase-drains",
+  "coverage": "complete",
+  "currency": "USD",
+  "accounts": {"drain-a": "supabase-log-drain", "drain-b": "supabase-log-drain"},
+  "required_meters": {
+    "drain-a/hours": "h",
+    "drain-a/events": "count",
+    "drain-b/hours": "h",
+    "drain-b/events": "count"
+  },
+  "terms": [
+    {"meter": "drain-a/hours", "unit": "h", "expression": "1", "source": "Illustrative billed hour"},
+    {"meter": "drain-a/events", "unit": "count", "expression": "100000", "source": "Illustrative drain events"},
+    {"meter": "drain-b/hours", "unit": "h", "expression": "1", "source": "Illustrative billed hour"},
+    {"meter": "drain-b/events", "unit": "count", "expression": "100000", "source": "Illustrative drain events"}
+  ]
+}
