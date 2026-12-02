@@ -671,6 +671,19 @@
         "routing"
       ]
     },
+    "statement-invariant-rls-measurement": {
+      "conditions": "Only consider a trusted stable helper whose value is independent of each row. Use real restricted roles and test missing identity, prepared plan reuse, and row-dependent rules. Counts were measured in a controlled PostgreSQL fixture.",
+      "evidence": "rsi/evidence/rls-statement-invariant-helper-work.json",
+      "lesson": "The row-independent helper went from 20,001 to one tracked calls for the same visible rows. Reusing a prepared query with changed identity needed two calls and produced both exact row sets. A correlated helper still ran 20,000 times.",
+      "status": "validated",
+      "tags": [
+        "supabase",
+        "database",
+        "security",
+        "measurement",
+        "analysis"
+      ]
+    },
     "supabase-egress-inclusive-totals": {
       "conditions": "Split only matched totals and cached values in GB. The Usage dashboard includes cached egress in its combined total. Keep tariff and invoice coverage separate.",
       "evidence": "rsi/evidence/supabase-egress-split.json",
