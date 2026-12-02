@@ -64,7 +64,7 @@ def printable(value):
 
 def run_case(mode, candidate, *, seed=None):
     initial, revised = (b"original", b"changed") if seed is None else seed
-    durable = mode not in {"mutable", "unknown-lifetime"}
+    durable = mode != "mutable"
     ends = 9 if mode == "short" else None if mode == "unknown-lifetime" else 20
     store = Store()
     obj = store.put("tenant-a", "item", initial, ends, immutable=durable)
@@ -80,6 +80,8 @@ def run_case(mode, candidate, *, seed=None):
         store.put("tenant-a", "item", revised, next_end)
     if mode == "wrong-object":
         store.versions["tenant-a", "item", obj.digest] = Object(revised, obj.digest, 20, True)
+    if mode == "lost-version":
+        del store.versions["tenant-a", "item", obj.digest]
     timeline = {
         "overwrite": [("tenant-a", 1)],
         "retry": [("tenant-a", 1), ("tenant-a", 19)],

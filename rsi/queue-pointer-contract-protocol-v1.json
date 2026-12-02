@@ -12,6 +12,7 @@
         "deadline",
         "wrong-object",
         "clean",
+        "lost-version",
         "seeded"
       ],
       "trials": 90,
@@ -81,6 +82,13 @@
           ],
           "reads": 1,
           "checked_bytes": 8
+        },
+        "lost-version": {
+          "received": [
+            "unavailable"
+          ],
+          "reads": 1,
+          "checked_bytes": 0
         }
       },
       "minimum_violations": 40,
