@@ -529,29 +529,6 @@
       "status": "accepted",
       "suite": "disjoint-window-solver-bypass"
     },
-    "external-checkpoint-read-hint": {
-      "baseline_commit": "3fcea87998e8746c7a73f398f310ce80c621dc1f",
-      "estimate": {
-        "confidence": ".8",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".85",
-        "impact_usd": 58,
-        "implementation_usd": 8,
-        "information_usd": 22,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 28,
-        "tokens": 3900
-      },
-      "evidence": "rsi/evidence/external-checkpoint-read-hint.json",
-      "evidence_sha256": "96a32ea003b5a31f826cd0582ef6e1a809b3806c5dfe9851925e709b85a38af7",
-      "experiment_elapsed_ms": "2167",
-      "hypothesis": "Prototype authoritative reads only for previously acknowledged repeated external checkpoints. Verify no fresh-path probe, stale hint fallback, frozen and contended parity, and require recorded serial and mixed work to justify relaxing duplicate write lock acquisition.",
-      "protocol_anchor": "6bf1f88d556cdc9a84533d47d0a3fbed54d34978",
-      "status": "accepted",
-      "suite": "external-checkpoint-read-hint"
-    },
     "grouped-admission-reservation-writes": {
       "baseline_commit": "bece4906118f705d62468840a7bdf877efc2058a",
       "estimate": {
@@ -892,29 +869,6 @@
       "status": "accepted",
       "suite": "partial-token-quota-bounds"
     },
-    "partitioned-cache-scope-replay": {
-      "baseline_commit": "6ef8c73427df2cd43829a7772d0791fea464c19e",
-      "estimate": {
-        "confidence": ".87",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".91",
-        "impact_usd": 64,
-        "implementation_usd": 9,
-        "information_usd": 18,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 28,
-        "tokens": 3800
-      },
-      "evidence": "rsi/evidence/partitioned-cache-scope-replay.json",
-      "evidence_sha256": "87127a805a8326800bd812f87e065568d203f36254e22da79c1bfedfdaa06bfc",
-      "experiment_elapsed_ms": "72",
-      "hypothesis": "Replay independent cache scopes against the same ordered demand and compare them with one shared cache at equal total capacity. Test scope-local cleanup and invalidation, duplicate warmup and isolation from unrelated churn, and preserve deliberately unknown transfer.",
-      "protocol_anchor": "2585b128256e19459c399aa497bf5f04b591d599",
-      "status": "accepted",
-      "suite": "partitioned-cache-scope-replay"
-    },
     "postgres-execution-plan-evidence": {
       "baseline_commit": "0105e4257cbaabbd41023d7248d04bbdd8ae28b8",
       "estimate": {
@@ -1213,29 +1167,6 @@
       "protocol_anchor": "3fd2bd73ead78dbb40d5e5f9bc9274f99f566f49",
       "status": "accepted",
       "suite": "rls-statement-invariant-helper-work"
-    },
-    "route-balanced-lesson-retrieval": {
-      "baseline_commit": "74c633f4ab0fb33ca75dbd9b61c19b9d545ef9b5",
-      "estimate": {
-        "confidence": ".87",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".91",
-        "impact_usd": 46,
-        "implementation_usd": 7,
-        "information_usd": 23,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 29,
-        "tokens": 3650
-      },
-      "evidence": "rsi/evidence/route-balanced-lesson-retrieval.json",
-      "evidence_sha256": "5e17d0ec4a6f9435d1e708046bb5aa0c655c6a09008dcadaa48870a035a2d2d0",
-      "experiment_elapsed_ms": "23",
-      "hypothesis": "A single bounded lesson bundle can support heterogeneous route reviews with fewer repeated evidence bodies than asking for each trace separately. Test ranking and shared evidence on grouped traces with distinct concerns while preserving ordinary retrieval.",
-      "protocol_anchor": "686eeae468f15c655f93145afe9a45ca9e7206e3",
-      "status": "accepted",
-      "suite": "route-balanced-lesson-retrieval"
     },
     "sqlite-probe-wall-time": {
       "estimate": {

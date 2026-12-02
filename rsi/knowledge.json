@@ -61,18 +61,6 @@
         "performance"
       ]
     },
-    "authoritative-external-checkpoint-hint": {
-      "conditions": "It remains a benchmark prototype. The local results are sensitive to contention and filesystem timings. Acknowledged values select the read path and the authoritative database snapshot verifies it. Integrate only after measuring the operational frequency, net benefit and fault behavior on the actual system.",
-      "evidence": "rsi/evidence/external-checkpoint-read-hint.json",
-      "lesson": "The SQLite prototype replaced 79 repeated write locks with read-only snapshots and kept the same concurrent admissions. Fresh observations made no extra probes. The pinned seven-trial median for serial repeats rose from 13.0 to 13.8 ms, while mixed observations fell from 18.8 to 13.9 ms.",
-      "status": "conditional",
-      "tags": [
-        "runtime",
-        "ledger",
-        "overhead",
-        "database"
-      ]
-    },
     "batched-ledger-lifecycle-overhead": {
       "conditions": "Use comparable already-ready workloads and count full admission and settlement. Include network trips and lock latency when measuring in deployment. Query work can fall when committed row counts and disk time do not.",
       "evidence": "rsi/evidence/batched-ledger-lifecycle-overhead.json",
@@ -107,18 +95,6 @@
         "measurement",
         "policy",
         "ai"
-      ]
-    },
-    "calibrated-cache-capacity-transfer": {
-      "conditions": "Use disjoint holdouts with explicit routing and storage prices. The synthetic tariff covers modeled origin and storage only. No allocation was deployed. Compare candidate splits at equal configured capacity and leave economics unknown when relevant prices are missing.",
-      "evidence": "rsi/evidence/transferable-cache-scope-allocation.json",
-      "lesson": "The calibrated 4-to-2 split cut a matched stable synthetic workload from $13 to $3. Reuse moving between scopes reversed the result and higher storage pricing raised the split to $56.50 versus $49 when evenly allocated.",
-      "status": "rejected",
-      "tags": [
-        "caching",
-        "storage",
-        "architecture",
-        "workload"
       ]
     },
     "combined-response-token-evidence": {
@@ -333,18 +309,6 @@
         "overhead",
         "git",
         "measurement"
-      ]
-    },
-    "independent-cache-scope-economics": {
-      "conditions": "Use actual routing to opaque cache scopes and preserve the same offered requests. Configure local invalidations when observed. Total cache capacity is capacity per scope times observed scopes. The sum of individual peaks is an upper bound on simultaneous usage. These traces model no coordination bill or production outcome.",
-      "evidence": "rsi/evidence/partitioned-cache-scope-replay.json",
-      "lesson": "At equal total cache size, two scopes doubled a warm origin read from one to two in one case and cut ten reads to six in a mixed-churn case. Request-triggered cleanup retained 60 versus 40 byte-seconds on a different scoped trace.",
-      "status": "validated",
-      "tags": [
-        "caching",
-        "storage",
-        "workload",
-        "architecture"
       ]
     },
     "last-known-meter-reading": {
@@ -657,18 +621,6 @@
         "routing",
         "scheduling",
         "analysis"
-      ]
-    },
-    "shared-route-lesson-bodies": {
-      "conditions": "Use first-choice grouping for related routes with reusable evidence. The cap favors lessons shared by the most routes and does not claim support where the top lesson was omitted. Check whether the first choice is sufficiently specific.",
-      "evidence": "rsi/evidence/route-balanced-lesson-retrieval.json",
-      "lesson": "One local bundle reproduced stand-alone first choices across 60 seeded mixes and 10 named controls. Repeated advice across 16 routes went from 8,224 to 1,307 JSON bytes. Distinct advice with no sharing rose from 1,457 to 1,555 bytes.",
-      "status": "validated",
-      "tags": [
-        "analysis",
-        "overhead",
-        "knowledge",
-        "routing"
       ]
     },
     "statement-invariant-rls-measurement": {
