@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "suites": {
+    "javascript-marker-free-files": {
+      "scenarios": ["small", "idle-files", "mixed", "dense", "path-only", "quoted", "large", "truncation"],
+      "mask_calls": {"small": 0, "idle-files": 0, "mixed": 2, "dense": 16, "path-only": 0, "quoted": 4,
+                     "large": 0, "truncation": 1},
+      "quality": "A literal prerequisite must survive masking. Preserve complete serialized reports and file caps in full and brief scans, including path-only middleware and hosting edges. Do not skip files containing apparent markers, even when those markers are inside comments or literals. Record changes in masking calls and input bytes, and retain median timings as a separate local observation."
+    }
+  }
+}
