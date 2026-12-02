@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "suites": {
+    "reconcile-ai-token-meters": {
+      "scenarios": ["inclusive", "exclusive", "single-write-rate", "one-missing-write", "missing-write-total",
+                    "missing-parts", "missing-read", "known-zero", "missing-output", "input-overflow",
+                    "write-overflow", "output-overflow", "fractional", "unexpected-field", "wrong-accounting"],
+      "expected": {
+        "inclusive": [1000, 12000, 7000, 2000, "40", [], false],
+        "exclusive": [1000, 12000, 7000, 2000, "40", [], false],
+        "single-write-rate": [1000, 12000, 7000, 2000, "32", [], false],
+        "one-missing-write": [1000, 12000, 7000, 2000, "40", ["long"], false],
+        "missing-write-total": [1000, 12000, 7000, 2000, "40", [], true],
+        "missing-parts": [1000, 12000, 7000, 2000, null, [], false],
+        "missing-read": [null, 12000, 7000, 2000, null, [], false],
+        "known-zero": [0, 0, 0, 0, "0", ["long", "short"], false],
+        "missing-output": [1000, 12000, 7000, null, null, [], false]
+      },
+      "errors": {
+        "input-overflow": "cache input exceeds the reported input total",
+        "write-overflow": "cache write parts do not reconcile with their total",
+        "output-overflow": "reasoning tokens exceed the reported output total",
+        "fractional": "token counters must be whole numbers",
+        "unexpected-field": "expected a reviewed token-usage envelope",
+        "wrong-accounting": "input accounting must be total or uncached"
+      },
+      "quality": "Keep reviewed counters for one model and rate class. Resolve inclusive or exclusive token totals without double counting billed inputs, write buckets or reasoning. Infer a missing part only when uniquely determined. Keep missing meters unknown and confirm independent synthetic quotes and local data hygiene."
+    }
+  }
+}
