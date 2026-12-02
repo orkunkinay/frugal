@@ -1,0 +1,108 @@
+{
+  "baseline_commit": "6646edd8a196c23ac22ef524b51110e9e327e825",
+  "candidate_base": "629b9c996b4298f19ba5ab52f64f51bcb3071a9a",
+  "candidate_dirty": false,
+  "elapsed_ms": 41,
+  "passed": true,
+  "protocol_anchor": "b648092709d89b0226090af2a2968874c469d91a",
+  "protocol_digest": "14cb7ef19d9e44759f13e2e003aa195147427a959868566dfa18be8d912bce40",
+  "rows": {
+    "break-even": {
+      "combined": [
+        "145.772",
+        "145.772",
+        "0",
+        "same",
+        null
+      ],
+      "drain_only": "-60.206"
+    },
+    "changed-destinations": {
+      "combined": "demand differs or is unavailable in a matched scenario",
+      "drain_only": "-60.206"
+    },
+    "cheap": {
+      "combined": [
+        "145.772",
+        "125.746",
+        "-20.026",
+        "lower",
+        null
+      ],
+      "drain_only": "-60.206"
+    },
+    "expensive": {
+      "combined": [
+        "145.772",
+        "155.746",
+        "9.974",
+        "higher",
+        null
+      ],
+      "drain_only": "-60.206"
+    },
+    "one-hour": {
+      "combined": [
+        "25.5644",
+        "26.2822",
+        "0.7178",
+        "higher",
+        null
+      ],
+      "drain_only": "-0.2822"
+    },
+    "seeded": {
+      "cases": 90,
+      "matched": 90,
+      "reversals": 52,
+      "targets": "ba57e26682ec3b303523a85de2660149e74af576516f1e62af228def09065a66"
+    },
+    "stale": {
+      "combined": [
+        null,
+        null,
+        null,
+        "unknown",
+        null
+      ],
+      "drain_only": "-60.206"
+    },
+    "unknown-egress-position": {
+      "combined": [
+        null,
+        null,
+        null,
+        "unknown",
+        [
+          "-20.026",
+          "-19.846",
+          "lower"
+        ]
+      ],
+      "drain_only": "-60.206"
+    },
+    "unknown-relay": {
+      "combined": [
+        "145.772",
+        null,
+        null,
+        "unknown",
+        null
+      ],
+      "drain_only": "-60.206"
+    },
+    "within-egress-inclusion": {
+      "combined": [
+        "145.412",
+        "125.566",
+        "-19.846",
+        "lower",
+        null
+      ],
+      "drain_only": "-60.206"
+    }
+  },
+  "suite": "supabase-drain-fanout-total-cost",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

@@ -1233,6 +1233,7 @@
       "suite": null
     },
     "supabase-drain-fanout-total-cost": {
+      "baseline_commit": "6646edd8a196c23ac22ef524b51110e9e327e825",
       "estimate": {
         "confidence": ".95",
         "effort_usd": 4,
@@ -1246,8 +1247,12 @@
         "seconds": 58,
         "tokens": 7900
       },
+      "evidence": "rsi/evidence/supabase-drain-fanout-total-cost.json",
+      "evidence_sha256": "d4867b2facf0e0de12151fbff54524589b1eeb2ec5210b320f34ad3074ff3361",
+      "experiment_elapsed_ms": "41",
       "hypothesis": "Two drains carrying the same stream may cost more than one drain and an independently priced existing relay. Compare both providers at matched destinations, including shared org egress, relay charges and the break-even condition.",
-      "status": "queued",
+      "protocol_anchor": "b648092709d89b0226090af2a2968874c469d91a",
+      "status": "accepted",
       "suite": "supabase-drain-fanout-total-cost"
     },
     "supabase-drain-packaged-cost": {

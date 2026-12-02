@@ -243,6 +243,18 @@
         "budget"
       ]
     },
+    "drain-relay-break-even-at-equal-destinations": {
+      "conditions": "Confirm the same authorized target deliveries, use reviewed per-drain and organization egress, and include relay service and onward transfer. Test recoverability, freshness, egress failure isolation and duplicate handling before adopting the architecture.",
+      "evidence": "rsi/evidence/supabase-drain-fanout-total-cost.json",
+      "lesson": "One drain with a $40 synthetic relay fee saved roughly $20 per cycle. A $70 fee made it about $10 more expensive. Drain-only arithmetic missed 52 of 90 ties or increases. Unknown egress allowance position still allowed a bounded saving in the cheaper relay fixture.",
+      "status": "validated",
+      "tags": [
+        "supabase",
+        "billing",
+        "architecture",
+        "observability"
+      ]
+    },
     "event-conditioned-forecast": {
       "conditions": "Use only as an explicit scenario and retain the default. Independently check whether and when the change occurred.",
       "evidence": "rsi/evidence/event-forecast.json",
