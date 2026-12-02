@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "suites": {
+    "queue-pointer-lifetime-contract": {
+      "scenarios": [
+        "overwrite",
+        "retry",
+        "short",
+        "unknown-lifetime",
+        "mutable",
+        "scope",
+        "deadline",
+        "wrong-object",
+        "clean",
+        "seeded"
+      ],
+      "trials": 90,
+      "expected": {
+        "overwrite": {
+          "received": [
+            "original"
+          ],
+          "reads": 1,
+          "checked_bytes": 8
+        },
+        "retry": {
+          "received": [
+            "original",
+            "original"
+          ],
+          "reads": 2,
+          "checked_bytes": 16
+        },
+        "short": {
+          "received": [
+            "original"
+          ],
+          "reads": 0,
+          "checked_bytes": 0
+        },
+        "unknown-lifetime": {
+          "received": [
+            "original"
+          ],
+          "reads": 0,
+          "checked_bytes": 0
+        },
+        "mutable": {
+          "received": [
+            "original"
+          ],
+          "reads": 0,
+          "checked_bytes": 0
+        },
+        "scope": {
+          "received": [
+            "denied",
+            "original"
+          ],
+          "reads": 1,
+          "checked_bytes": 8
+        },
+        "deadline": {
+          "received": [
+            "original",
+            "expired"
+          ],
+          "reads": 1,
+          "checked_bytes": 8
+        },
+        "wrong-object": {
+          "received": [
+            "unavailable"
+          ],
+          "reads": 1,
+          "checked_bytes": 7
+        },
+        "clean": {
+          "received": [
+            "original"
+          ],
+          "reads": 1,
+          "checked_bytes": 8
+        }
+      },
+      "minimum_violations": 40,
+      "minimum_avoided_reads": 30,
+      "quality": "A queued reference must deliver the original immutable bytes to the matching scope during its declared horizon or fail explicitly. Defer to inline payload if authority or retention is unavailable. Preserve order, enforce the half-open deadline, reject mismatched returned bytes, and count reads and hash work separately."
+    }
+  }
+}
