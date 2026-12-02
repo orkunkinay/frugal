@@ -1,0 +1,134 @@
+{
+  "candidate_base": "00e33d148304c6f47dee39817e85f67b5e080a87",
+  "candidate_dirty": false,
+  "elapsed_ms": 3152,
+  "passed": null,
+  "protocol_anchor": "00e33d148304c6f47dee39817e85f67b5e080a87",
+  "protocol_digest": "e63fd009f089a3ab56fa3eab50b12c80713417068c988ef6750626d0e9553ff0",
+  "rows": {
+    "anchor-changed": {
+      "audit": {},
+      "checked_locked": 1,
+      "early": false,
+      "other_updated": false,
+      "results": [
+        "accepted",
+        "unchanged"
+      ],
+      "statuses": [
+        "accepted",
+        "queued"
+      ],
+      "verdicts": 1
+    },
+    "artifact-changed": {
+      "audit": {
+        "first": "checksum-mismatch"
+      },
+      "checked_locked": 1,
+      "early": true,
+      "other_updated": false,
+      "results": [
+        "accepted",
+        "mutated"
+      ],
+      "statuses": [
+        "accepted",
+        "queued"
+      ],
+      "verdicts": 1
+    },
+    "distinct": {
+      "audit": {},
+      "checked_locked": 2,
+      "early": false,
+      "other_updated": false,
+      "results": [
+        "accepted",
+        "accepted"
+      ],
+      "statuses": [
+        "accepted",
+        "accepted"
+      ],
+      "verdicts": 2
+    },
+    "duplicate": {
+      "audit": {},
+      "checked_locked": 1,
+      "early": false,
+      "other_updated": false,
+      "results": [
+        "accepted",
+        "error: this experiment already has a decision"
+      ],
+      "statuses": [
+        "accepted",
+        "queued"
+      ],
+      "verdicts": 1
+    },
+    "entry-changed": {
+      "audit": {},
+      "checked_locked": 1,
+      "early": false,
+      "other_updated": false,
+      "results": [
+        "accepted",
+        "unchanged"
+      ],
+      "statuses": [
+        "accepted",
+        "queued"
+      ],
+      "verdicts": 1
+    },
+    "explicit-anchor": {
+      "audit": {},
+      "checked_locked": 1,
+      "early": false,
+      "other_updated": false,
+      "results": [
+        "accepted",
+        "unchanged"
+      ],
+      "statuses": [
+        "accepted",
+        "queued"
+      ],
+      "verdicts": 1
+    },
+    "failed": {
+      "audit": {},
+      "checked_locked": 2,
+      "early": false,
+      "other_updated": false,
+      "results": [
+        "error: fixture verification failed",
+        "accepted"
+      ],
+      "statuses": [
+        "queued",
+        "accepted"
+      ],
+      "verdicts": 2
+    },
+    "other-entry": {
+      "audit": {},
+      "checked_locked": 1,
+      "early": false,
+      "other_updated": false,
+      "results": [
+        "accepted",
+        "unchanged"
+      ],
+      "statuses": [
+        "accepted",
+        "queued"
+      ],
+      "verdicts": 1
+    }
+  },
+  "suite": "short-recording-critical-section",
+  "version": 1
+}
