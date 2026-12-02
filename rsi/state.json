@@ -1169,6 +1169,7 @@
       "suite": "rls-statement-invariant-helper-work"
     },
     "rounded-marginal-meter-bounds": {
+      "baseline_commit": "b91b60af9c4e250a315436685e8dcd603496f217",
       "estimate": {
         "confidence": ".93",
         "effort_usd": 5,
@@ -1182,8 +1183,12 @@
         "seconds": 58,
         "tokens": 7900
       },
+      "evidence": "rsi/evidence/rounded-marginal-meter-bounds.json",
+      "evidence_sha256": "fdcd29a597b4cabd8c1a68436ca50d324e09bbb9b05b4bc91932039acb887eb4",
+      "experiment_elapsed_ms": "167",
       "hypothesis": "Monthly rounded tariffs have discrete position effects. Bound the next charge over uncertain usage by checking where block counts or tier slopes change, without walking the blocks in a large usage range.",
-      "status": "queued",
+      "protocol_anchor": "e34b0cea3383c38e5a74369ad338911aabfb617c",
+      "status": "accepted",
       "suite": "rounded-marginal-meter-bounds"
     },
     "rounded-monthly-billable-quantities": {

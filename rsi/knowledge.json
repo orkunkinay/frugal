@@ -86,6 +86,19 @@
         "performance"
       ]
     },
+    "billing-block-marginal-bounds": {
+      "conditions": "Account for the monthly allowance before rounding and use the complete tariff for the feasible meter range. Model all usage that shares the allowance, leave stale or incomplete rates unknown, and combine proposed operations before treating marginal savings as aggregate savings.",
+      "evidence": "rsi/evidence/rounded-marginal-meter-bounds.json",
+      "lesson": "Bounding both reachable added-block counts matched all 100 rational oracle comparisons. One R2 Class A operation with monthly usage uncertain between 1,000,000 and 1,000,001 had a $0 to $4.50 incremental charge. A wide artificial case included 10^60 possible blocks.",
+      "status": "validated",
+      "tags": [
+        "billing",
+        "pricing",
+        "budget",
+        "storage",
+        "analysis"
+      ]
+    },
     "bounded-ancestry-frontier-reuse": {
       "conditions": "Only expand a full local 512-commit walk for several missing pins. Use its boundary parents, at most 32 tips and 1,536 additional commits. Native verification still checks unproven ancestry and non-commit data. Timing varied and no monetary cost was measured.",
       "evidence": "rsi/evidence/bounded-audit-history-frontier.json",

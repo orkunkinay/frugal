@@ -1,0 +1,171 @@
+{
+  "baseline_commit": "b91b60af9c4e250a315436685e8dcd603496f217",
+  "candidate_base": "4b82fe0f3cea4dcf855d2fe05948243fb0eba2ed",
+  "candidate_dirty": false,
+  "elapsed_ms": 167,
+  "passed": true,
+  "protocol_anchor": "e34b0cea3383c38e5a74369ad338911aabfb617c",
+  "protocol_digest": "268ee6336111ce98c925c7cbabb03062666db6634132372ea9f80593f8e6ca36",
+  "rows": {
+    "above-threshold": {
+      "digest": "31aec440765994495739c772a82f726834d4a439c01a734f3193aadc589097b4",
+      "gross": [
+        "2",
+        "2"
+      ],
+      "reason": null
+    },
+    "block": {
+      "digest": "4136236717a72deef560a1f3b3ee03766d453d860bc73d82bc40f5ca6e38d907",
+      "gross": [
+        "0",
+        "2"
+      ],
+      "reason": null
+    },
+    "both-sides": {
+      "digest": "92680e6efe49a9fc1ec2cb280cf2d0a493c7333cf611240a65e2029813684f56",
+      "gross": [
+        "0",
+        "2"
+      ],
+      "reason": null
+    },
+    "finite": {
+      "digest": "d2afb0eff239d73925d58cc0b9dea8f2e287bdad48cc50c09a9948d7acc3b9ad",
+      "gross": [
+        "2",
+        "2"
+      ],
+      "reason": null
+    },
+    "finite-unbounded": {
+      "digest": "ae1de10e624533a0fa708bbe4b2912193c4e4db184bc708ccec44b265cca2427",
+      "gross": [
+        null,
+        null
+      ],
+      "reason": "unpriced-quantity"
+    },
+    "fractional-spike": {
+      "digest": "cae5750f9d124dd2d37cad0db38739c506ab96882f5aae69b5bb1e8745ef9011",
+      "gross": [
+        "10",
+        "72"
+      ],
+      "reason": null
+    },
+    "free": {
+      "digest": "7499ea4af496bfdfa46552996fb0c45d0854238d36358e765889539d526d4ccd",
+      "gross": [
+        "0",
+        "0"
+      ],
+      "reason": null
+    },
+    "infinite": {
+      "digest": "30ba6bd66db80455b02a2417bbb129e169126899371e1216144ff24e10f51768",
+      "gross": [
+        "10",
+        "42"
+      ],
+      "reason": null
+    },
+    "legacy-exact": {
+      "digest": "abd8d5cd5532f16c59a4976a320c1245368852f58870f92a87d851de70b9da4c",
+      "gross": [
+        "11",
+        "11"
+      ],
+      "reason": null
+    },
+    "legacy-round-inside": {
+      "digest": "16f6fe4672fceea95051b50ebba347a8a69c014ca50eefe36f74bb4622bdb841",
+      "gross": [
+        "0",
+        "0"
+      ],
+      "reason": null
+    },
+    "legacy-round-start": {
+      "digest": "df37c38fbf18efeced8e9bc97865f15f765ea157f491d0176f2b845371adf88d",
+      "gross": [
+        "2",
+        "2"
+      ],
+      "reason": null
+    },
+    "legacy-stale": {
+      "digest": "34cd0d53b6c76b75308da552e0c1839f077e4ffff5204066ffa6fd7008df326c",
+      "gross": [
+        null,
+        null
+      ],
+      "reason": "stale-pricing"
+    },
+    "monthly-operations": {
+      "digest": "6b826864d27786b07e807a62f4fe4326e33da01712d5e530eb6c39f01ebda947",
+      "gross": [
+        "0",
+        "4.5"
+      ],
+      "reason": null
+    },
+    "near-zero": {
+      "digest": "787ddd10bfb7b1dbc7dd9548542675f3757def789bae17c785fb859c3cb844f4",
+      "gross": [
+        "0",
+        "2"
+      ],
+      "reason": null
+    },
+    "past-finite": {
+      "digest": "ae1de10e624533a0fa708bbe4b2912193c4e4db184bc708ccec44b265cca2427",
+      "gross": [
+        null,
+        null
+      ],
+      "reason": "unpriced-quantity"
+    },
+    "seeded": {
+      "cases": 100,
+      "matched": 100,
+      "targets": "bfa9d4d99b81b4fe19916c2b5ab74a63c698ca936885b8ef8ba290aff330b37f",
+      "unavailable": 0
+    },
+    "spike": {
+      "digest": "30ba6bd66db80455b02a2417bbb129e169126899371e1216144ff24e10f51768",
+      "gross": [
+        "10",
+        "42"
+      ],
+      "reason": null
+    },
+    "threshold": {
+      "digest": "4136236717a72deef560a1f3b3ee03766d453d860bc73d82bc40f5ca6e38d907",
+      "gross": [
+        "0",
+        "2"
+      ],
+      "reason": null
+    },
+    "whole-block": {
+      "digest": "620a9966e84c42251f4571631a7814c39672221dfbbeedfdc036cf437ec7d774",
+      "gross": [
+        "6",
+        "6"
+      ],
+      "reason": null
+    },
+    "wide": {
+      "digest": "986c2f786c0b1eea08351fe36fc6e1f7731f3975db4f3485a3434f354ed529a0",
+      "gross": [
+        "1",
+        "1"
+      ],
+      "reason": null
+    }
+  },
+  "suite": "rounded-marginal-meter-bounds",
+  "version": 1
+}
