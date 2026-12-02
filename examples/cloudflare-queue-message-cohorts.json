@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "scope": "illustrative-queue-usage-window",
+  "coverage": "complete",
+  "empty_pull_reads": 3,
+  "cohorts": [
+    {
+      "messages": 10,
+      "payload_bytes": 65000,
+      "metadata_bytes": {"low": 100, "high": 100},
+      "operations": {"writes": 1, "reads": 2, "deletes": 1}
+    }
+  ]
+}

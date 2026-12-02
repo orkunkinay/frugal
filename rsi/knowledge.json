@@ -426,7 +426,7 @@
     "queue-chunks-before-aggregation": {
       "conditions": "Use accepted messages under the documented 128 KB limit including metadata, decimal 64 KB chunks, one billing scope and reviewed per-message operation assumptions. Unknown empty pulls or partial cohort coverage leave the upper total open.",
       "evidence": "rsi/evidence/queue-per-message-chunk-accounting.json",
-      "lesson": "Equal counts and 64 KB average sizes could yield six or nine billed queue units. The replay matched 100 independent peak and metadata controls, and ten two-chunk messages with one retry each and three empty polls totaled 83 operations.",
+      "lesson": "Equal counts and 64 KB average sizes could yield six or nine billed queue units. The replay matched 100 independent chunk and metadata controls, and ten two-chunk messages with one retry each and three empty polls totaled 83 operations.",
       "status": "validated",
       "tags": [
         "cloudflare",

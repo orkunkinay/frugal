@@ -616,6 +616,8 @@ A measured release policy combined request and diagnostic fingerprints with a lo
 
 The Cloudflare Queues tariff reproduced the published $35.60 and $239.60 operation examples. Separate controls established the shared operation allowance, the additional queue charge, and unknown totals when account queue counts are missing. The nine controls took 1 ms. Pricing uses provided operation counts and keeps compute and downstream charges separate. [Queues evidence](../rsi/evidence/cloudflare-queues-monthly-pricing.json) · [Official pricing](https://developers.cloudflare.com/queues/platform/pricing/)
 
+Two fixtures had the same message count and an average payload of 64 KB. The uniform fixture used six billed operations. The fixture with a message above the cutoff used nine. A ten-message batch with one retry per message and three empty pulls modeled 83 operations. The replay matched all 100 independently enumerated chunk and metadata cases. It left the upper total open for incomplete coverage and unknown empty pulls. The 16 controls and seeded cases took 29 ms. These figures use explicit operation and size assumptions. [Chunk evidence](../rsi/evidence/queue-per-message-chunk-accounting.json)
+
 Structured Wrangler declarations identified all seven R2 examples and excluded ten unsupported or irrelevant cases. JSON, JSONC, TOML, named environments and separate workspace projects preserved ordinary Workers discovery and source read counts. The local suite took 11 ms. Config discoveries establish possible resources, with the deployed environment and actual usage requiring separate evidence. [Binding evidence](../rsi/evidence/wrangler-r2-declaration-discovery.json)
 
 The offline R2 Analytics importer groups reviewed action counts as Class A, Class B, free actions, or unclassified attempts. It kept a genuine zero, disclosed possible truncation and suppressed private unknown labels. In the mixed fixture it reported 23 Class A attempts and 25.5 Class B attempts from the adaptive export. All four billed operation quantities stayed unknown. Seventeen controls preserved the ordinary Workers import. The local suite took 1 ms. [Analytics import evidence](../rsi/evidence/r2-action-analytics-import.json) · [Cloudflare operations dataset](https://developers.cloudflare.com/r2/platform/metrics-analytics/#operations-dataset)
@@ -854,6 +856,7 @@ python3 benchmarks/rsi_outcome_telemetry.py --anchor 7a29e3b --baseline 028b3f5
 python3 benchmarks/rsi_telemetry_snapshot.py --anchor 8fac84c --baseline 7912096
 python3 benchmarks/rsi_telemetry_policy_gate.py --anchor c0dec63 --baseline 2ba0a9a
 python3 benchmarks/rsi_cloudflare_queues_pricing.py --anchor 952fe33 --baseline 7165cca
+python3 benchmarks/rsi_queue_message_chunks.py --anchor 3872b7b --baseline a37083d
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
