@@ -68,6 +68,8 @@ Run `python3 scripts/frugal.py replay-queue-operations examples/cloudflare-queue
 
 Provide `empty_pull_reads: 0` only for evidence that no empty pulls were billed. An absent value or partial coverage leaves the total's upper bound unknown. Use an exact `standard_operations` value in the pricing model only when the replay covers the relevant billing cycle. The example yields 83 operations for one retry per message and three empty pulls. [Runnable cohort](../examples/cloudflare-queue-message-cohorts.json)
 
+If a batch failure repeats already completed work, test individual acknowledgement after each durable effect or idempotency hit. Compare provider delivery reads, worker invocations, and downstream writes separately. Keep the failure after commit and before acknowledgement in the test workload. [Local retry comparison](../rsi/evidence/queue-durable-per-message-ack.json)
+
 ### Price Cloudflare R2 storage
 
 Repository scans report an R2 binding when a Wrangler JSON, JSONC, or TOML file has a structured bucket declaration. A binding can belong to a named environment. Confirm the environment and storage class in use before selecting meters. The report identifies the config path and keeps bucket names private. [Wrangler R2 configuration](https://developers.cloudflare.com/workers/wrangler/configuration/#r2-buckets) · [Environment bindings](https://developers.cloudflare.com/workers/wrangler/environments/#non-inheritable-keys-and-environments)
