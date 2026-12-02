@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "suites": {
+    "postgres-inclusive-function-time-additivity": {
+      "scenarios": ["nested", "top-level", "mixed", "omitted-child", "not-tracked"],
+      "complete": ["nested", "top-level", "mixed"],
+      "inputs": 64,
+      "steps": 6000,
+      "maximum_ratio_percent": 105,
+      "calls": {
+        "nested": {"leaf": 128, "parent": 64},
+        "top-level": {"leaf": 64, "sibling": 64},
+        "mixed": {"leaf": 192, "parent": 64},
+        "omitted-child": {"parent": 64},
+        "not-tracked": {}
+      },
+      "quality": "Call counts and exact independent query results must match in the repeated local workloads. Verify the known top-level case separately and keep untracked time unknown. A combined inclusive estimate is only transferable if it stays within five percent of the comparable exclusive tracked time in every complete scenario."
+    }
+  }
+}
