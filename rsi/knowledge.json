@@ -541,6 +541,19 @@
         "performance"
       ]
     },
+    "r2-operations-and-retrieval-evidence": {
+      "conditions": "Use one alias per R2 billing account. Review storage quantities including applicable minimum retention, and provide retrieved bytes separately from operation counts. Workers and other attached services are separately metered.",
+      "evidence": "rsi/evidence/cloudflare-r2-rounded-catalog.json",
+      "lesson": "The dated profile reproduced published Standard, Infrequent Access and asset-hosting examples. A million actual retrieved gigabytes raised the archive example from $29.90 to $10,019.90, even with the same requests. Free direct egress and retrieval billing are distinct.",
+      "status": "validated",
+      "tags": [
+        "cloudflare",
+        "r2",
+        "storage",
+        "pricing",
+        "bandwidth"
+      ]
+    },
     "reconciled-measured-policy-input": {
       "conditions": "Use the offline audit report for source provenance and its measurement export for resource rules. Confirm scope and output independently and compare available bounds against an explicitly selected policy. Treat invoice data separately.",
       "evidence": "rsi/evidence/reconciled-usage-policy-export.json",

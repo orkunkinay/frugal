@@ -1,0 +1,234 @@
+{
+  "baseline_commit": "8ef26f0e58f7997183af4646ad716bff89d93478",
+  "candidate_base": "6a19f96e09dff6fa7dbff89ee5609d0cb1a72a6c",
+  "candidate_dirty": false,
+  "elapsed_ms": 1,
+  "passed": true,
+  "protocol_anchor": "b78d377442e2c88a80b354f20671a4400750d1e8",
+  "protocol_digest": "24a8c131db3d70dd55891e054b48ffdf2faa180a0e0357ca19f6a5f107b9ce8e",
+  "rows": {
+    "cross-allowances": {
+      "costs": {
+        "standard_class_a": "4.5",
+        "standard_class_b": "0.36",
+        "standard_storage_gb_month": "0.015"
+      },
+      "error": null,
+      "fixed": "0",
+      "known": "4.875",
+      "present": true,
+      "retrieved": "2026-12-02",
+      "source": true,
+      "stale": [],
+      "total": "4.875",
+      "units": {
+        "standard_class_a": "1000000",
+        "standard_class_b": "1000000",
+        "standard_storage_gb_month": "1"
+      },
+      "unknown": []
+    },
+    "published-assets": {
+      "costs": {
+        "standard_class_a": "0",
+        "standard_class_b": "104.4",
+        "standard_storage_gb_month": "0"
+      },
+      "error": null,
+      "fixed": "0",
+      "known": "104.4",
+      "present": true,
+      "retrieved": "2026-12-02",
+      "source": true,
+      "stale": [],
+      "total": "104.4",
+      "units": {
+        "standard_class_a": "0",
+        "standard_class_b": "290000000",
+        "standard_storage_gb_month": "0"
+      },
+      "unknown": []
+    },
+    "published-infrequent": {
+      "costs": {
+        "direct_egress_gb": "0",
+        "infrequent_class_a": "9",
+        "infrequent_class_b": "0.9",
+        "infrequent_retrieval_gb": "10",
+        "infrequent_storage_gb_month": "10"
+      },
+      "error": null,
+      "fixed": "0",
+      "known": "29.9",
+      "present": true,
+      "retrieved": "2026-12-02",
+      "source": true,
+      "stale": [],
+      "total": "29.9",
+      "units": {
+        "infrequent_class_a": "1000000",
+        "infrequent_class_b": "1000000",
+        "infrequent_retrieval_gb": "1000",
+        "infrequent_storage_gb_month": "1000"
+      },
+      "unknown": []
+    },
+    "published-standard": {
+      "costs": {
+        "buckets": "0",
+        "direct_egress_gb": "0",
+        "standard_class_a": "0",
+        "standard_class_b": "0",
+        "standard_retrieval_gb": "0",
+        "standard_storage_gb_month": "14.85"
+      },
+      "error": null,
+      "fixed": "0",
+      "known": "14.85",
+      "present": true,
+      "retrieved": "2026-12-02",
+      "source": true,
+      "stale": [],
+      "total": "14.85",
+      "units": {
+        "standard_class_a": "0",
+        "standard_class_b": "0",
+        "standard_storage_gb_month": "990"
+      },
+      "unknown": []
+    },
+    "retrieval-and-buckets": {
+      "costs": {
+        "buckets": "0.1",
+        "infrequent_retrieval_gb": "0.02"
+      },
+      "error": null,
+      "fixed": "0",
+      "known": "0.12",
+      "present": true,
+      "retrieved": "2026-12-02",
+      "source": true,
+      "stale": [],
+      "total": "0.12",
+      "units": {
+        "infrequent_retrieval_gb": "2"
+      },
+      "unknown": []
+    },
+    "separate-worker-cost": {
+      "costs": {
+        "requests": null
+      },
+      "error": null,
+      "fixed": "0",
+      "known": "0",
+      "present": true,
+      "retrieved": "2026-12-02",
+      "source": true,
+      "stale": [],
+      "total": null,
+      "units": {},
+      "unknown": [
+        "assets/requests"
+      ]
+    },
+    "shared-buckets": {
+      "costs": {
+        "buckets": "0.1",
+        "infrequent_class_a": "9",
+        "infrequent_storage_gb_month": "0.01",
+        "standard_class_a": "0",
+        "standard_storage_gb_month": "0"
+      },
+      "error": null,
+      "fixed": "0",
+      "known": "9.11",
+      "present": true,
+      "retrieved": "2026-12-02",
+      "source": true,
+      "stale": [],
+      "total": "9.11",
+      "units": {
+        "infrequent_class_a": "1000000",
+        "infrequent_storage_gb_month": "1",
+        "standard_class_a": "0",
+        "standard_storage_gb_month": "0"
+      },
+      "unknown": []
+    },
+    "stale-prices": {
+      "costs": {
+        "standard_class_b": "0.36"
+      },
+      "error": null,
+      "fixed": "0",
+      "known": "0.36",
+      "present": true,
+      "retrieved": "2026-12-02",
+      "source": true,
+      "stale": [
+        "assets"
+      ],
+      "total": "0.36",
+      "units": {
+        "standard_class_b": "1000000"
+      },
+      "unknown": []
+    },
+    "unit-mismatch": {
+      "error": "usage unit does not match price book unit",
+      "present": true
+    },
+    "unknown-retrieval": {
+      "costs": {
+        "infrequent_class_b": "0.9",
+        "infrequent_retrieval_gb": null
+      },
+      "error": null,
+      "fixed": "0",
+      "known": "0.9",
+      "present": true,
+      "retrieved": "2026-12-02",
+      "source": true,
+      "stale": [],
+      "total": null,
+      "units": {
+        "infrequent_class_b": "1000000",
+        "infrequent_retrieval_gb": null
+      },
+      "unknown": [
+        "assets/infrequent_retrieval_gb"
+      ]
+    },
+    "whole-object-holdout": {
+      "costs": {
+        "direct_egress_gb": "0",
+        "infrequent_class_a": "9",
+        "infrequent_class_b": "0.9",
+        "infrequent_retrieval_gb": "10000",
+        "infrequent_storage_gb_month": "10"
+      },
+      "error": null,
+      "fixed": "0",
+      "known": "10019.9",
+      "present": true,
+      "retrieved": "2026-12-02",
+      "source": true,
+      "stale": [],
+      "total": "10019.9",
+      "units": {
+        "infrequent_class_a": "1000000",
+        "infrequent_class_b": "1000000",
+        "infrequent_retrieval_gb": "1000000",
+        "infrequent_storage_gb_month": "1000"
+      },
+      "unknown": []
+    },
+    "workers": {
+      "digest": "e25c6bdd359c3e51e8da2507042a67f37b1c7182de6ed691cb0c2cdcc7ec98ac",
+      "total": "6.5"
+    }
+  },
+  "suite": "cloudflare-r2-rounded-catalog",
+  "version": 1
+}
