@@ -1,0 +1,129 @@
+{
+  "candidate_base": "7ab8b52a469191b0c58acf4f8a4151bf6598f554",
+  "candidate_dirty": false,
+  "elapsed_ms": 1323,
+  "passed": null,
+  "protocol_anchor": "7ab8b52a469191b0c58acf4f8a4151bf6598f554",
+  "protocol_digest": "ab1fb993fd813157322a709353535eaa5b784653065b1feb1fd5428f940d85d3",
+  "rows": {
+    "bad-digest": {
+      "available": false,
+      "counts": [
+        200,
+        200
+      ],
+      "export_status": null,
+      "gate": null,
+      "legacy": [
+        "20000",
+        "200"
+      ]
+    },
+    "changed-output": {
+      "available": false,
+      "counts": [
+        200,
+        200
+      ],
+      "export_status": null,
+      "gate": null,
+      "legacy": [
+        "20000",
+        "200"
+      ]
+    },
+    "cost-unavailable": {
+      "available": false,
+      "counts": [
+        200,
+        200
+      ],
+      "export_status": null,
+      "gate": null,
+      "legacy": [
+        "20000",
+        "200"
+      ]
+    },
+    "different-workload": {
+      "available": false,
+      "counts": [
+        200,
+        200
+      ],
+      "export_status": null,
+      "gate": null,
+      "legacy": [
+        "20000",
+        "200"
+      ]
+    },
+    "indexed": {
+      "available": false,
+      "counts": [
+        200,
+        200
+      ],
+      "export_status": null,
+      "gate": null,
+      "legacy": [
+        "20000",
+        "200"
+      ]
+    },
+    "missing-output": {
+      "available": false,
+      "counts": [
+        200,
+        200
+      ],
+      "export_status": null,
+      "gate": null,
+      "legacy": [
+        "20000",
+        "200"
+      ]
+    },
+    "missing-scan": {
+      "available": false,
+      "counts": [
+        200,
+        200
+      ],
+      "export_status": null,
+      "gate": null,
+      "legacy": [
+        "20000",
+        "200"
+      ]
+    },
+    "planned-only": {
+      "available": false,
+      "counts": [
+        200,
+        200
+      ],
+      "export_status": null,
+      "gate": null,
+      "legacy": [
+        "20000",
+        "200"
+      ]
+    },
+    "regression": {
+      "available": false,
+      "counts": [
+        200,
+        200
+      ],
+      "export_status": null,
+      "gate": null,
+      "legacy": [
+        "20000",
+        "200"
+      ]
+    }
+  },
+  "suite": "postgres-plan-policy-proxies",
+  "version": 1
+}
