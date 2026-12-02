@@ -1,0 +1,239 @@
+{
+  "version": 1,
+  "suites": {
+    "cloudflare-queue-action-attribution": {
+      "scenarios": [
+        "ordinary",
+        "aligned",
+        "under",
+        "over",
+        "partial-values",
+        "unknown-total",
+        "unknown-action",
+        "descriptive-null",
+        "truncated",
+        "empty",
+        "zero",
+        "too-many",
+        "duplicate",
+        "dimensions",
+        "category-shape",
+        "partial-error",
+        "missing-limit"
+      ],
+      "expected": {
+        "ordinary": null,
+        "aligned": {
+          "statuses": [
+            [
+              "aligned",
+              1250000,
+              0
+            ],
+            [
+              "aligned",
+              16000000,
+              0
+            ]
+          ],
+          "labels": [
+            "deletes",
+            "reads",
+            "writes"
+          ],
+          "truncated": false,
+          "unclassified": 0
+        },
+        "under": {
+          "statuses": [
+            [
+              "groups-below-estimate",
+              1100000,
+              150000
+            ],
+            [
+              "aligned",
+              16000000,
+              0
+            ]
+          ],
+          "labels": [
+            "deletes",
+            "reads",
+            "writes"
+          ],
+          "truncated": false,
+          "unclassified": 0
+        },
+        "over": {
+          "statuses": [
+            [
+              "groups-above-estimate",
+              1350000,
+              -100000
+            ],
+            [
+              "aligned",
+              16000000,
+              0
+            ]
+          ],
+          "labels": [
+            "deletes",
+            "reads",
+            "writes"
+          ],
+          "truncated": false,
+          "unclassified": 0
+        },
+        "partial-values": {
+          "statuses": [
+            [
+              "aligned",
+              1250000,
+              0
+            ],
+            [
+              "partial",
+              5000000,
+              null
+            ]
+          ],
+          "labels": [
+            "deletes",
+            "reads",
+            "writes"
+          ],
+          "truncated": false,
+          "unclassified": 0
+        },
+        "unknown-total": {
+          "statuses": [
+            [
+              "unavailable-total",
+              1250000,
+              null
+            ],
+            [
+              "aligned",
+              16000000,
+              0
+            ]
+          ],
+          "labels": [
+            "deletes",
+            "reads",
+            "writes"
+          ],
+          "truncated": false,
+          "unclassified": 0
+        },
+        "unknown-action": {
+          "statuses": [
+            [
+              "partial",
+              1050000,
+              null
+            ],
+            [
+              "partial",
+              14000000,
+              null
+            ]
+          ],
+          "labels": [
+            "reads",
+            "writes"
+          ],
+          "truncated": false,
+          "unclassified": 1
+        },
+        "descriptive-null": {
+          "statuses": [
+            [
+              "partial",
+              1050000,
+              null
+            ],
+            [
+              "partial",
+              14000000,
+              null
+            ]
+          ],
+          "labels": [
+            "reads",
+            "writes"
+          ],
+          "truncated": false,
+          "unclassified": 1
+        },
+        "truncated": {
+          "statuses": [
+            [
+              "partial",
+              1050000,
+              null
+            ],
+            [
+              "partial",
+              14000000,
+              null
+            ]
+          ],
+          "labels": [
+            "reads",
+            "writes"
+          ],
+          "truncated": true,
+          "unclassified": 0
+        },
+        "empty": {
+          "statuses": [
+            [
+              "partial",
+              null,
+              null
+            ],
+            [
+              "partial",
+              null,
+              null
+            ]
+          ],
+          "labels": [],
+          "truncated": false,
+          "unclassified": 0
+        },
+        "zero": {
+          "statuses": [
+            [
+              "aligned",
+              0,
+              0
+            ],
+            [
+              "aligned",
+              0,
+              0
+            ]
+          ],
+          "labels": [
+            "deletes",
+            "reads",
+            "writes"
+          ],
+          "truncated": false,
+          "unclassified": 0
+        },
+        "too-many": "Cloudflare queue action groups exceed their recorded limit",
+        "duplicate": "queue actions require one row per action type",
+        "dimensions": "queue action groups require only actionType and a sum",
+        "category-shape": "invalid queue action type",
+        "partial-error": "Cloudflare Analytics response contains errors",
+        "missing-limit": "expected a reviewed Cloudflare queue analytics envelope"
+      },
+      "quality": "Compare action estimates against a separate ungrouped query without turning partial coverage or disagreement into an invoice claim. Preserve the previous summary and escape no unknown names or private identifiers."
+    }
+  }
+}

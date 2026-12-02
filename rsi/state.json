@@ -299,6 +299,24 @@
       "status": "accepted",
       "suite": "cloudflare-observability-byte-pricing"
     },
+    "cloudflare-queue-action-attribution": {
+      "estimate": {
+        "confidence": ".95",
+        "effort_usd": 4,
+        "experiment_usd": 0,
+        "generalisability": ".94",
+        "impact_usd": 163,
+        "implementation_usd": 11,
+        "information_usd": 56,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 59,
+        "tokens": 7600
+      },
+      "hypothesis": "Separate queue writes, reads and deletes for attribution, and reconcile each estimate against its independent ungrouped total. Test partial values and sampled disagreements without treating them as unexplained invoice quantities.",
+      "status": "queued",
+      "suite": "cloudflare-queue-action-attribution"
+    },
     "cloudflare-queue-analytics-evidence": {
       "baseline_commit": "59e5916f96f936d76ed3c02f7a3b3feb64525069",
       "estimate": {
