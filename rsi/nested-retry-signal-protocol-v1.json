@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "suites": {
+    "python-nested-model-retry-signal": {
+      "scenarios": ["default", "qualified", "anthropic", "infinite", "descending", "untyped", "override-on",
+                    "override-off", "override-unknown", "sdk-off", "sdk-unknown", "sdk-kwargs", "sdk-invalid",
+                    "factory-shadow", "receiver-shadow", "range-shadow", "wildcard", "module-patched",
+                    "client-patched", "error-shadow", "wrong-provider", "fake-provider", "different-receiver",
+                    "single", "range-unknown", "different-error", "returns-fallback", "raises", "breaks",
+                    "batch", "direct", "finally", "summary"],
+      "positive": ["default", "qualified", "anthropic", "infinite", "descending", "untyped", "override-on"]
+    }
+  }
+}
