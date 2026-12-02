@@ -78,6 +78,8 @@ A plain object-count LRU can retain the recent requests retained by a smaller on
 
 A conditional GET can save sending the response body when the client already has the current representation. Count requests reaching the handler, response body bytes, render work, and validator work separately. Computing a digest after rendering keeps that rendering cost. Computing and storing digests on update moves work to publication, including any variants that nobody requests. Check permissions first and test changed versions, language or encoding variants, and missing version evidence. [Matched local HTTP experiment](../rsi/evidence/conditional-payload-work-transfer.json) · [HTTP validator semantics](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.2)
 
+When the handler already has a reliable version after authorization, it can keep the digest from the first render in a bounded local cache. The version must cover all dependencies of the exact representation, including renderer and deployment changes. Count lookups and writes, and test capacity, cold starts, and worker routing. In the local experiment the warm case avoided 29 renders and a cyclic workload saved none. [First-read digest experiment](../rsi/evidence/bounded-first-read-http-validator.json)
+
 ### Test whether overlapping requests can share work
 
 Run `python3 scripts/frugal.py replay-coalescing examples/coalescing-trace.json`. The trace takes 1–20,000 rows of `[opaque_id, origin_bytes_or_null, arrival_ms, origin_duration_ms]` ordered by elapsed arrival time. Include work that would have gone to origin in both alternatives. A request joins an identical operation still in flight and receives its result at completion. A later request arriving at or after completion starts its own operation.
