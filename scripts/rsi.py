@@ -747,6 +747,7 @@ def main():
     memory.add_argument("--per-trace", action="store_true", help="bundle first-choice lessons from a batch trace")
     memory.add_argument("--limit", type=int, default=3)
     memory.add_argument("--lesson-bytes", type=int, help="cap the standalone serialized lesson list")
+    memory.add_argument("--compact", action="store_true", help="emit one-line JSON without changing lesson selection")
     memory.add_argument("--status", action="append", choices=LESSON_STATUSES, default=[],
                         help="include lessons of this status; repeat to combine statuses")
     evaluation = commands.add_parser("record")
@@ -801,7 +802,7 @@ def main():
             subprocess.SubprocessError, *database_errors) as error:
         print(f"frugal-rsi: invalid or unavailable input ({type(error).__name__})", file=sys.stderr)
         return 2
-    print(as_json(result))
+    print(as_json(result, compact=getattr(args, "compact", False)))
     return 1 if args.command == "audit" and not result["pass_"] else 0
 
 

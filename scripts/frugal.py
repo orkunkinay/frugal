@@ -24,6 +24,7 @@ def cli():
     output = inventory.add_mutually_exclusive_group()
     output.add_argument("--json", action="store_true", help="emit full graph and findings")
     output.add_argument("--brief", type=int, metavar="N", help="emit compact JSON with up to N findings (1–20)")
+    inventory.add_argument("--compact", action="store_true", help="emit one-line JSON; combine with --brief to limit findings")
 
     dependencies = commands.add_parser("trace", help="trace a static entrypoint to possible billable services")
     dependencies.add_argument("repo", type=Path)
@@ -172,7 +173,7 @@ def run(args):
         if args.brief is not None:
             return scan(args.repo, args.base, focus=args.focus, brief=args.brief), 0
         result = scan(args.repo, args.base, focus=args.focus)
-        if args.json:
+        if args.json or args.compact:
             return result, 0
         print(f"Scanned {result['files']} candidate files; {result['skipped']} skipped or unparsed.")
         if result["scope"] == "changed-files":
@@ -398,7 +399,7 @@ def main():
         print("frugal: invalid input or unavailable resource" + (f" ({detail})" if detail else ""), file=sys.stderr)
         return 2
     if result is not None:
-        print(as_json(result))
+        print(as_json(result, compact=getattr(args, "compact", False)))
     return status
 
 

@@ -115,7 +115,7 @@ def window_seconds(value):
     return int((utc_timestamp(value["end"]) - utc_timestamp(value["start"])).total_seconds())
 
 
-def as_json(value):
+def as_json(value, *, compact=False):
     def encode(item):
         if isinstance(item, Decimal):
             return format(item, "f")
@@ -123,7 +123,8 @@ def as_json(value):
             return item.isoformat()
         raise TypeError("unexpected output type")
 
-    return json.dumps(value, default=encode, indent=2, sort_keys=True, ensure_ascii=True)
+    return json.dumps(value, default=encode, indent=None if compact else 2,
+                      separators=(",", ":") if compact else None, sort_keys=True, ensure_ascii=True)
 
 
 def currency_code(value):
