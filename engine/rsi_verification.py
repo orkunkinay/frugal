@@ -13,6 +13,9 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "drain-spool-file-footprint": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                   "benchmarks/frozen_checked.py", "engine/git_access.py",
+                                   "benchmarks/fixtures/shared_drain_spool.py", "benchmarks/rsi_shared_drain_spool.py"),
     "bounded-finding-topic-diversity": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                         "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "guided-vercel-image-context": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -290,6 +293,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "drain-spool-file-footprint": ("rsi/drain-spool-files-protocol-v1.json", "benchmarks/rsi_drain_spool_files.py"),
     "bounded-finding-topic-diversity": ("rsi/finding-topic-diversity-protocol-v1.json", "benchmarks/rsi_finding_topic_diversity.py"),
     "guided-vercel-image-context": ("rsi/vercel-image-context-protocol-v1.json", "benchmarks/rsi_vercel_image_context.py"),
     "vercel-image-declaration-evidence": ("rsi/vercel-image-discovery-protocol-v1.json",
@@ -1065,6 +1069,33 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                               and current[plan]["retrieved"] == "2026-12-03"
                               and current[plan]["sources"] == [*previous[plan]["sources"], *contract["sources"][plan]]
                               for plan in ("hobby", "pro")))
+        elif suite == "drain-spool-file-footprint":
+            passed = all(rows[name]["verified"] is True and rows[name]["profile"]["quality"] is True
+                         and reference[name]["files"] is None and rows[name]["profile"] == reference[name]["profile"]
+                         for name in contract["named"])
+            for name in contract["named"]:
+                left, right = rows[name]["files"]
+                passed &= left["checkpoint_pages"] == right["checkpoint_pages"] and left["samples"] == right["samples"]
+                for file in (left, right):
+                    passed &= (file["page_bytes"] == 4096 and file["samples"] > 0
+                               and file["combined_peak"] >= max(file["database_after_close"], file["wal_peak"]) > 0
+                               and file["database_after_close"] % file["page_bytes"] == 0 and file["wal_peak"] >= 32
+                               and (file["wal_peak"] - 32) % (file["page_bytes"] + 24) == 0)
+            small, single = rows["small-dual"], rows["one-sink"]
+            default, frequent = rows["dual-default"]["files"], rows["dual-frequent"]["files"]
+            seed, old = rows["seeded"], reference["seeded"]
+            passed &= (small["profile"]["retained"][0] > small["profile"]["retained"][1]
+                       and small["files"][0]["database_after_close"] == small["files"][1]["database_after_close"]
+                       and single["profile"]["retained"][0] == single["profile"]["retained"][1]
+                       and single["files"][0]["combined_peak"] > single["files"][1]["combined_peak"]
+                       and frequent[0]["combined_peak"] < default[1]["combined_peak"]
+                       and rows["dual-default"]["profile"] == rows["dual-frequent"]["profile"] == rows["dual-append"]["profile"]
+                       and rows["capacity-receipt-loss"]["profile"]["blocked"] > 0
+                       and rows["capacity-receipt-loss"]["profile"]["reopened"] == 2
+                       and seed["cases"] == seed["aligned"] == seed["decreases"] + seed["increases"] + seed["ties"] == contract["trials"]
+                       and seed["reference_digest"] == old["reference_digest"]
+                       and contract["minimum_decreases"] <= seed["decreases"] <= seed["cases"]
+                       and contract["minimum_logical_ties"] <= seed["logical_tie_only"] <= seed["cases"])
         elif suite == "shared-drain-spool-retention":
             storage_fields = {"peak_bytes", "retained_bytes"}
             passed = all(rows[name]["control"] == reference[name]["control"]
