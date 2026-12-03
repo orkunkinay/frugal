@@ -506,6 +506,24 @@
       "status": "accepted",
       "suite": "derive-exact-affine-workload-axis"
     },
+    "durable-object-compute-tariff": {
+      "estimate": {
+        "confidence": ".97",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".79",
+        "impact_usd": 49,
+        "implementation_usd": 2,
+        "information_usd": 18,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 22,
+        "tokens": 3300
+      },
+      "hypothesis": "Published Durable Object compute examples can validate a dated profile for request and duration overages with block rounding, using one Workers subscription.",
+      "status": "queued",
+      "suite": "durable-object-compute-tariff"
+    },
     "guided-metered-product-lesson-scope": {
       "baseline_commit": "1929cab67b47577079a17effaa60246ef5f1b02a",
       "estimate": {

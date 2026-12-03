@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "suites": {
+    "durable-object-compute-tariff": {
+      "scenarios": ["prior-catalog", "source", "http-example", "socket-example", "scaled-example", "hibernating-example", "allowance", "first-overage", "unknown-duration", "stale", "bad-unit"],
+      "quality": "Preserve all existing pricing profiles. Reproduce Cloudflare's four Durable Object compute examples using post-allowance rounded request and duration blocks and one Workers subscription. Keep stale data and missing duration explicit.",
+      "expected": {
+        "source": {"source_urls": ["https://developers.cloudflare.com/durable-objects/platform/pricing/"], "retrieved": "2026-12-03", "revision": "2026-12-03.3"},
+        "http-example": {"total": "5.15", "subtotal": "5.15", "blocks": ["1000000", "0"], "unknown": [], "stale": []},
+        "socket-example": {"total": "142.95", "subtotal": "142.95", "blocks": ["3000000", "11000000"], "unknown": [], "stale": []},
+        "scaled-example": {"total": "419.3", "subtotal": "419.3", "blocks": ["12000000", "33000000"], "unknown": [], "stale": []},
+        "hibernating-example": {"total": "20.65", "subtotal": "20.65", "blocks": ["21000000", "1000000"], "unknown": [], "stale": []},
+        "allowance": {"total": "0", "subtotal": "0", "blocks": ["0", "0"], "unknown": [], "stale": []},
+        "first-overage": {"total": "12.65", "subtotal": "12.65", "blocks": ["1000000", "1000000"], "unknown": [], "stale": []},
+        "unknown-duration": {"total": null, "subtotal": "0.15", "blocks": ["1000000", null], "unknown": ["objects/duration_gb_s"], "stale": []},
+        "stale": {"total": "0", "subtotal": "0", "blocks": ["0", "0"], "unknown": [], "stale": ["objects"]},
+        "bad-unit": "invalid"
+      }
+    }
+  }
+}
