@@ -207,29 +207,6 @@
       "status": "accepted",
       "suite": "bounded-finding-topic-diversity"
     },
-    "bounded-serialized-lesson-context": {
-      "baseline_commit": "688767603210fc3a90b3670b1afad7cbfa8829c2",
-      "estimate": {
-        "confidence": ".97",
-        "effort_usd": 4,
-        "experiment_usd": 0,
-        "generalisability": ".99",
-        "impact_usd": 180,
-        "implementation_usd": 11,
-        "information_usd": 55,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 59,
-        "tokens": 7800
-      },
-      "evidence": "rsi/evidence/bounded-serialized-lesson-context.json",
-      "evidence_sha256": "3650318a70f1e825bd7a0d4deb9ba1d2d942f2a63cd4e692428f585da2583568",
-      "experiment_elapsed_ms": "8",
-      "hypothesis": "A ranked lesson count does not prevent large context use. Test a local serialized-byte cap that skips oversized lessons, uses lower-ranked short alternatives, and preserves the default path without extra serialization.",
-      "protocol_anchor": "b6b64d6f5e522f447532a968a4d151b06eb5cdf2",
-      "status": "accepted",
-      "suite": "bounded-serialized-lesson-context"
-    },
     "budget-observation-threshold-search": {
       "baseline_commit": "747c0aa75b864b14e470a0db106a2d7810b654ec",
       "estimate": {
@@ -275,29 +252,6 @@
       "protocol_anchor": "4113b64ff9f86b4c1c6ba6814951f0601840cfba",
       "status": "accepted",
       "suite": "budget-reading-value-order"
-    },
-    "cloudflare-observability-byte-pricing": {
-      "baseline_commit": "506a22436bde17cbafc16bac1b71f087ad384e6f",
-      "estimate": {
-        "confidence": ".98",
-        "effort_usd": 4,
-        "experiment_usd": 0,
-        "generalisability": ".96",
-        "impact_usd": 200,
-        "implementation_usd": 6,
-        "information_usd": 40,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 45,
-        "tokens": 4700
-      },
-      "evidence": "rsi/evidence/cloudflare-observability-byte-pricing.json",
-      "evidence_sha256": "370f3faea9ce34bebe35ce0ad38835bbfa75e05ed75849f30d27d380745f5c04",
-      "experiment_elapsed_ms": "1",
-      "hypothesis": "Cloudflare Observability moved from Workers log event counts to pooled byte ingestion and daily-peak storage for applicable plans. Verify the effective tariff and avoid applying included quantities separately to each dataset.",
-      "protocol_anchor": "a0d0f9a30513e08ced795d11a2598a323620d95c",
-      "status": "accepted",
-      "suite": "cloudflare-observability-byte-pricing"
     },
     "cloudflare-queue-analytics-evidence": {
       "baseline_commit": "59e5916f96f936d76ed3c02f7a3b3feb64525069",
@@ -482,29 +436,6 @@
       "protocol_anchor": "f1e3f9fe2968d9ae8b337a30ecf55fb8e243dc62",
       "status": "accepted",
       "suite": "continuous-marginal-meter-bounds"
-    },
-    "decision-aware-billing-block-evidence": {
-      "baseline_commit": "628e559b75e41c11164e8d7c80a94e01aab3bb5a",
-      "estimate": {
-        "confidence": ".91",
-        "effort_usd": 5,
-        "experiment_usd": 0,
-        "generalisability": ".87",
-        "impact_usd": 165,
-        "implementation_usd": 12,
-        "information_usd": 55,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 57,
-        "tokens": 7600
-      },
-      "evidence": "rsi/evidence/decision-aware-billing-block-evidence.json",
-      "evidence_sha256": "1d70e32168ea57c5c2bf99a4bd27145f405efd6c9a613f3632a28160e59632f1",
-      "experiment_elapsed_ms": "43",
-      "hypothesis": "A decision-specific billing-block question could resolve an uncertain architecture choice without requesting exact shared usage. Test when a binary capacity predicate is exact and when the maximum regret avoided cannot justify obtaining it.",
-      "protocol_anchor": "458a5b737348ab4f5d7a07fdf6d03ae9fce75070",
-      "status": "accepted",
-      "suite": "decision-aware-billing-block-evidence"
     },
     "decision-led-joint-credit-refinement": {
       "baseline_commit": "0870c199838679373f935c26988fd3a0a41bc624",
@@ -822,29 +753,6 @@
       "protocol_anchor": "7a29e3bc8860082ae464d359e6f68530e3213cf4",
       "status": "accepted",
       "suite": "outcome-aware-optional-telemetry"
-    },
-    "prepared-budget-reading-thresholds": {
-      "baseline_commit": "9c6d4759b75a261533dd1661d26935412640886c",
-      "estimate": {
-        "confidence": ".95",
-        "effort_usd": 6,
-        "experiment_usd": 0,
-        "generalisability": ".96",
-        "impact_usd": 176,
-        "implementation_usd": 15,
-        "information_usd": 62,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 77,
-        "tokens": 7300
-      },
-      "evidence": "rsi/evidence/prepared-budget-reading-thresholds.json",
-      "evidence_sha256": "1197a857b598f7fa452d57915a6c0db121ef9d6e6e4bb50aa28a24cf127a3ffa",
-      "experiment_elapsed_ms": "229",
-      "hypothesis": "A threshold search changes one meter at a time. Prepare the other charge bounds and unused credit once so the user can ask for a budget-decisive reading with little repeated pricing work.",
-      "protocol_anchor": "f0069e1909ef08ef963cd56caa6957c1316f4105",
-      "status": "accepted",
-      "suite": "prepared-budget-reading-thresholds"
     },
     "prepared-robust-reading-plan": {
       "baseline_commit": "0c04b33a1b3b3ab81f5bfcc81b8c40112c0c3ff8",
