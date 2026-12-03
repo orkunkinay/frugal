@@ -60,6 +60,9 @@ def cli():
     durable = commands.add_parser("replay-durable-duration", help="compare Durable Object billable wall-clock spans")
     durable.add_argument("trace")
 
+    durable_requests = commands.add_parser("rate-durable-requests", help="project Durable Object request equivalents")
+    durable_requests.add_argument("counts")
+
     queues = commands.add_parser("replay-queue-operations", help="bound billed queue operations from message cohorts")
     queues.add_argument("cohorts")
 
@@ -378,6 +381,10 @@ def run(args):
         from engine.durable_duration import replay_duration
 
         return replay_duration(load(args.trace)), 0
+    if args.command == "rate-durable-requests":
+        from engine.durable_requests import rate_requests
+
+        return rate_requests(load(args.counts)), 0
     if args.command == "replay-queue-operations":
         from engine.queue_chunks import replay_queue_operations
 
