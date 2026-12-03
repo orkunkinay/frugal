@@ -1,0 +1,276 @@
+{
+  "candidate_base": "7471cc3cd48c177b0312d26f58ca63bfb8e45456",
+  "candidate_dirty": false,
+  "elapsed_ms": 14,
+  "passed": null,
+  "protocol_anchor": "7471cc3cd48c177b0312d26f58ca63bfb8e45456",
+  "protocol_digest": "e969956d80e166012a942e9ce00c7201da85ecbd4d0bfc6911bc27002aa95a36",
+  "rows": {
+    "bad-targets": {
+      "capped": 0,
+      "evidence_shape": true,
+      "graph": true,
+      "meters": [],
+      "omitted": 0,
+      "paths": [],
+      "prior": "e6849f6752abd951882e87b1843951d3511f8bc95342539c161fc357df0528c3",
+      "private": true,
+      "reads": [
+        "wrangler.json",
+        "wrangler.json"
+      ],
+      "selected": [
+        false,
+        false
+      ],
+      "settings": []
+    },
+    "broken-config": {
+      "capped": 0,
+      "evidence_shape": true,
+      "graph": true,
+      "meters": [],
+      "omitted": 0,
+      "paths": [],
+      "prior": "90439352860a96f7aa713200e94e35342c78f541546fea2dceb113cc6aa405cd",
+      "private": true,
+      "reads": [
+        "wrangler.jsonc",
+        "wrangler.jsonc"
+      ],
+      "selected": [
+        false,
+        false
+      ],
+      "settings": []
+    },
+    "comment": {
+      "capped": 0,
+      "evidence_shape": true,
+      "graph": true,
+      "meters": [],
+      "omitted": 0,
+      "paths": [],
+      "prior": "90439352860a96f7aa713200e94e35342c78f541546fea2dceb113cc6aa405cd",
+      "private": true,
+      "reads": [
+        "wrangler.jsonc",
+        "wrangler.jsonc"
+      ],
+      "selected": [
+        false,
+        false
+      ],
+      "settings": []
+    },
+    "environment": {
+      "capped": 0,
+      "evidence_shape": true,
+      "graph": true,
+      "meters": [],
+      "omitted": 0,
+      "paths": [],
+      "prior": "e179f60141eb929ca5af633c9d55c7c3ad76ccf2af7d93951403c117b29f55b4",
+      "private": true,
+      "reads": [
+        "worker/wrangler.toml",
+        "worker/wrangler.toml"
+      ],
+      "selected": [
+        false,
+        false
+      ],
+      "settings": []
+    },
+    "escaped": {
+      "capped": 0,
+      "evidence_shape": true,
+      "graph": true,
+      "meters": [],
+      "omitted": 0,
+      "paths": [],
+      "prior": "e6849f6752abd951882e87b1843951d3511f8bc95342539c161fc357df0528c3",
+      "private": true,
+      "reads": [
+        "wrangler.json",
+        "wrangler.json"
+      ],
+      "selected": [
+        false,
+        false
+      ],
+      "settings": []
+    },
+    "invalid-binding": {
+      "capped": 0,
+      "evidence_shape": true,
+      "graph": true,
+      "meters": [],
+      "omitted": 0,
+      "paths": [],
+      "prior": "e6849f6752abd951882e87b1843951d3511f8bc95342539c161fc357df0528c3",
+      "private": true,
+      "reads": [
+        "wrangler.json",
+        "wrangler.json"
+      ],
+      "selected": [
+        false,
+        false
+      ],
+      "settings": []
+    },
+    "mixed-tree": {
+      "capped": 0,
+      "evidence_shape": true,
+      "graph": true,
+      "meters": [],
+      "omitted": 0,
+      "paths": [],
+      "prior": "8e442707c63bc41ca6d20aa47489aa895ea2f613fa820521badb4a9ff12cba25",
+      "private": true,
+      "reads": [
+        "wrangler.jsonc",
+        "wrangler.jsonc"
+      ],
+      "selected": [
+        false,
+        false
+      ],
+      "settings": []
+    },
+    "nested": {
+      "capped": 0,
+      "evidence_shape": true,
+      "graph": true,
+      "meters": [],
+      "omitted": 0,
+      "paths": [],
+      "prior": "e6849f6752abd951882e87b1843951d3511f8bc95342539c161fc357df0528c3",
+      "private": true,
+      "reads": [
+        "wrangler.json",
+        "wrangler.json"
+      ],
+      "selected": [
+        false,
+        false
+      ],
+      "settings": []
+    },
+    "other-file": {
+      "capped": 0,
+      "evidence_shape": true,
+      "graph": true,
+      "meters": [],
+      "omitted": 0,
+      "paths": [],
+      "prior": "8a717255086f2a9d8cf1555ea0eeba87e44e582621e981f58b51d5575b9292ca",
+      "private": true,
+      "reads": [],
+      "selected": [
+        false,
+        false
+      ],
+      "settings": []
+    },
+    "preview-only": {
+      "capped": 0,
+      "evidence_shape": true,
+      "graph": true,
+      "meters": [],
+      "omitted": 0,
+      "paths": [],
+      "prior": "e179f60141eb929ca5af633c9d55c7c3ad76ccf2af7d93951403c117b29f55b4",
+      "private": true,
+      "reads": [
+        "worker/wrangler.toml",
+        "worker/wrangler.toml"
+      ],
+      "selected": [
+        false,
+        false
+      ],
+      "settings": []
+    },
+    "root": {
+      "capped": 0,
+      "evidence_shape": true,
+      "graph": true,
+      "meters": [],
+      "omitted": 0,
+      "paths": [],
+      "prior": "e6849f6752abd951882e87b1843951d3511f8bc95342539c161fc357df0528c3",
+      "private": true,
+      "reads": [
+        "wrangler.json",
+        "wrangler.json"
+      ],
+      "selected": [
+        false,
+        false
+      ],
+      "settings": []
+    },
+    "truncated": {
+      "capped": 0,
+      "evidence_shape": true,
+      "graph": true,
+      "meters": [],
+      "omitted": 0,
+      "paths": [],
+      "prior": "22075260f1115259d84e3ef1c38001f3f12244b15fc1319dbc84fc47c9a88065",
+      "private": true,
+      "reads": [
+        "wrangler.toml",
+        "wrangler.toml"
+      ],
+      "selected": [
+        false,
+        false
+      ],
+      "settings": []
+    },
+    "workers-only": {
+      "capped": 0,
+      "evidence_shape": true,
+      "graph": true,
+      "meters": [],
+      "omitted": 0,
+      "paths": [],
+      "prior": "e6849f6752abd951882e87b1843951d3511f8bc95342539c161fc357df0528c3",
+      "private": true,
+      "reads": [
+        "wrangler.json",
+        "wrangler.json"
+      ],
+      "selected": [
+        false,
+        false
+      ],
+      "settings": []
+    },
+    "wrong-shape": {
+      "capped": 0,
+      "evidence_shape": true,
+      "graph": true,
+      "meters": [],
+      "omitted": 0,
+      "paths": [],
+      "prior": "e6849f6752abd951882e87b1843951d3511f8bc95342539c161fc357df0528c3",
+      "private": true,
+      "reads": [
+        "wrangler.json",
+        "wrangler.json"
+      ],
+      "selected": [
+        false,
+        false
+      ],
+      "settings": []
+    }
+  },
+  "suite": "wrangler-kv-binding-evidence",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
