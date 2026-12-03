@@ -128,6 +128,9 @@ def cli():
     import_cloudflare = commands.add_parser("import-cloudflare", help="normalize offline Workers Analytics estimates")
     import_cloudflare.add_argument("export")
 
+    import_d1 = commands.add_parser("import-cloudflare-d1", help="normalize redacted D1 statement row counts")
+    import_d1.add_argument("export")
+
     import_queues = commands.add_parser("import-cloudflare-queues", help="normalize offline Queues Analytics estimates")
     import_queues.add_argument("export")
 
@@ -238,6 +241,10 @@ def run(args):
         from engine.imports import cloudflare_snapshot
 
         return cloudflare_snapshot(load(args.export)), 0
+    if args.command == "import-cloudflare-d1":
+        from engine.d1 import query_measurement
+
+        return query_measurement(load(args.export)), 0
     if args.command == "import-cloudflare-queues":
         from engine.queue_analytics import queue_snapshot
 
