@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "suites": {
+    "skip-exact-settlement-cycle-reads": {
+      "scenarios": [
+        "sqlite-exact", "sqlite-zero-exact", "sqlite-refund", "sqlite-offset-overrun", "sqlite-byte-overrun",
+        "sqlite-exact-failure", "sqlite-refund-cycle-failure", "sqlite-frozen-exact", "sqlite-duplicate-exact",
+        "sqlite-exact-before-refund", "sqlite-exact-concurrent", "sqlite-zero-limit",
+        "postgres-exact", "postgres-zero-exact", "postgres-refund", "postgres-offset-overrun", "postgres-byte-overrun",
+        "postgres-exact-failure", "postgres-refund-cycle-failure", "postgres-frozen-exact", "postgres-duplicate-exact",
+        "postgres-exact-before-refund", "postgres-exact-concurrent", "postgres-zero-limit"
+      ],
+      "quality": "Compare each incoming actual quantity to its existing reservation. Skip a cycle state read only when all new settlements equal their own reservations. Preserve writes, receipts, transactions, frozen states, rollback, idempotency and admission reads. A changed receipt after an exact receipt still has the proper total.",
+      "cases": {
+        "exact":{"reads":[1,0],"settled":2},
+        "zero-exact":{"reads":[1,0],"settled":2},
+        "refund":{"reads":[1,1],"total":{"units":3,"bytes":4}},
+        "offset-overrun":{"reads":[1,1],"frozen":true,"total":{"units":6,"bytes":8}},
+        "byte-overrun":{"reads":[1,1],"frozen":true},
+        "exact-failure":{"reads":[1,0],"settled":0,"error":"injected receipts"},
+        "refund-cycle-failure":{"reads":[1,1],"settled":0,"error":"injected cycles"},
+        "frozen-exact":{"reads":[1,0],"frozen":true,"settled":2},
+        "duplicate-exact":{"reads":[0,0],"settled":2},
+        "exact-before-refund":{"reads":[1,1],"settled":2,"total":{"units":3,"bytes":4}},
+        "exact-concurrent":{"reads":[1,0],"settled":1,"total":{"units":6,"bytes":8}},
+        "zero-limit":{"reads":[1,1],"reservations":2}
+      }
+    }
+  }
+}

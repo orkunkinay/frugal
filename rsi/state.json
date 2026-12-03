@@ -1186,6 +1186,24 @@
       "status": "accepted",
       "suite": "single-read-project-aliases"
     },
+    "skip-exact-settlement-cycle-reads": {
+      "estimate": {
+        "confidence": ".9",
+        "effort_usd": 3,
+        "experiment_usd": 0,
+        "generalisability": ".8",
+        "impact_usd": 33,
+        "implementation_usd": 4,
+        "information_usd": 15,
+        "risk": "low",
+        "risk_usd": 2,
+        "seconds": 80,
+        "tokens": 6200
+      },
+      "hypothesis": "A receipt whose actual usage equals its own reservation can settle using the receipt row without reading the shared cycle row.",
+      "status": "queued",
+      "suite": "skip-exact-settlement-cycle-reads"
+    },
     "skip-unchanged-cycle-writes": {
       "baseline_commit": "5eb4132917bf00c5505c0d7974243467a74a36f1",
       "estimate": {
