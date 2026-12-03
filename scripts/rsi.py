@@ -433,11 +433,47 @@ def retrieve_trace_bundle(knowledge, trace_topics, tags, limit, statuses, topics
             key = winner["id"]
             lessons[key] = winner
             support[key] = support.get(key, 0) + 1
-    ordered = (lessons[key] for key in sorted(support, key=lambda key: (-support[key], key)))
-    selected = fit_lessons(ordered, limit, lesson_bytes)
+    ordered = sorted(support, key=lambda key: (-support[key], key))
+    if lesson_bytes is None or len(ordered) <= 1:
+        selected = fit_lessons((lessons[key] for key in ordered), limit, lesson_bytes)
+    else:
+        selected = pack_route_lessons(ordered, lessons, support, limit, lesson_bytes)
     included = {row["id"] for row in selected}
     return dict(tags=sorted(topics | explicit), lessons=selected,
                 trace_lessons={route: key if key in included else None for route, key in choices.items()})
+
+
+def pack_route_lessons(ordered, lessons, support, limit, budget):
+    remaining = budget - 2
+    weights = [len(as_json([lessons[key]])) - 2 for key in ordered]
+    routes = [support[key] for key in ordered]
+    greedy = []
+    for index, weight in enumerate(weights):
+        if weight <= remaining:
+            greedy.append(index)
+            remaining -= weight
+            if len(greedy) == limit:
+                break
+
+    coverage = sum(routes[index] for index in greedy)
+    if coverage == sum(routes[:limit]):
+        return [lessons[ordered[index]] for index in greedy]
+
+    # Each route contributes to one lesson, so the covered counts can be added.
+    # Store only the cheapest bundle for each lesson count and route count.
+    states = {(0, 0): (0, ())}
+    for index, (weight, count) in enumerate(zip(weights, routes, strict=True)):
+        for (size, covered), (used, picks) in tuple(states.items()):
+            if size == limit or used + weight > budget - 2:
+                continue
+            key = size + 1, covered + count
+            entry = used + weight, (*picks, index)
+            if key not in states or entry < states[key]:
+                states[key] = entry
+    best = max(covered for _, covered in states)
+    chosen = greedy if best == coverage else min(
+        entry for (_, covered), entry in states.items() if covered == best)[1]
+    return [lessons[ordered[index]] for index in chosen]
 
 
 def net_value(document):
