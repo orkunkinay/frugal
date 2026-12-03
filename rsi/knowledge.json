@@ -106,6 +106,17 @@
         "analysis"
       ]
     },
+    "check-and-use-the-same-protocol-bytes": {
+      "conditions": "Check the working copy against the pinned protocol before parsing the exact verified bytes. Git history and other working-file checks still apply.",
+      "evidence": "rsi/evidence/single-read-pinned-protocol.json",
+      "lesson": "Deep verification reduced 122 protocol opens to 61 and read 100,189 fewer local bytes on the same 61 decisions. Verdicts matched, and an edited working protocol still failed.",
+      "status": "validated",
+      "tags": [
+        "analysis",
+        "overhead",
+        "evidence"
+      ]
+    },
     "check-deadline-at-transport": {
       "conditions": "Read the current monotonic deadline at the same boundary that reserves physical attempts. Work sent earlier can still finish or be billed. The prototype covers a specific in-process SDK and local event loop.",
       "evidence": "rsi/evidence/monotonic-model-transport-deadline.json",

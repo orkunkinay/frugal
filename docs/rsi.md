@@ -458,6 +458,8 @@ New paired benchmark suites can use the checked runner. A local untracked file a
 
 When several pins lie beyond the first 512 commits, the deep audit can walk from the cut parents within a second fixed budget. In a 61-decision snapshot, 393 additional rows in one command replaced 21 native ancestry commands. All ten controls retained their verdicts, including invalid candidates and unavailable or malformed history. The first recorded full comparison was slower, from 361 ms to 2,386 ms. Six alternating repetitions in separate processes had medians of 244 ms and 114 ms. The reproducible reduction is in subprocess count. The earlier blob batching suite fixes the ancestry command counts at its original revision. [Ancestry evidence](../rsi/evidence/bounded-audit-history-frontier.json) · [All elapsed samples](../rsi/evidence/bounded-audit-history-frontier-timing.json)
 
+The deep audit now parses the same pinned protocol bytes it compared with the working copy. On the 61-decision checkpoint, it opened protocol files 61 times instead of 122 and read 100,189 instead of 200,378 bytes. Every verdict matched, the modified working copy was still rejected, and checksum-only audit opened no protocol files. The four controls took 217 ms in the recorded run. [Protocol read evidence](../rsi/evidence/single-read-pinned-protocol.json)
+
 Five older decisions and five overlapping notes moved out of the active checkpoint after 62 records passed deep verification. All 57 retained records passed afterward. Recover the older entries with `git show 983365f:rsi/state.json` or `git show 983365f:rsi/knowledge.json`.
 
 ## Preserve exact net value at break-even
@@ -926,6 +928,7 @@ python3 benchmarks/rsi_drain_spool_files.py --anchor 46d3cbb --baseline 8d7b9a4
 python3 benchmarks/rsi_vercel_flat_cdn.py --anchor ba28e16 --baseline ebd640e
 python3 benchmarks/rsi_image_width_mix.py --anchor 762ac85 --baseline 5ad94af
 python3 benchmarks/rsi_image_width_frontier.py --anchor 2efd3c6 --baseline 8b87ed5
+python3 benchmarks/rsi_pinned_protocol_reads.py --anchor 785a41d --baseline a60e2f5
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
