@@ -1,7 +1,7 @@
 {
-  "candidate_base": "778441a6d1a3da1872be33bfc518e2a6ca165994",
-  "candidate_dirty": true,
-  "elapsed_ms": 26,
+  "candidate_base": "3d3d5d53b63e4d68a36875d62ac6868743ce6eb9",
+  "candidate_dirty": false,
+  "elapsed_ms": 31,
   "passed": null,
   "protocol_anchor": "778441a6d1a3da1872be33bfc518e2a6ca165994",
   "protocol_digest": "5b2758408ef54a43b205696bd3cbd2b1d4165145cb6ed2153fa0b8b272721ba8",
