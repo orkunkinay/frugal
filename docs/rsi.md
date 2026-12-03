@@ -250,6 +250,12 @@ If every merge is admissible and all candidate objects could share one CPU lane,
 python3 benchmarks/rsi_durable_placement_search.py --anchor 8db805d --baseline 26351cc
 ```
 
+The local runtime also let us remove the object hop altogether for a response that depends on no object state. During a held refresh, all 12 independent requests finished before release and object calls fell from 14 to two. The state-dependent request still waited, saw the committed version, and matched the original response. Authorization, not-found responses, and cache headers matched. The paired run took 433 ms and all three repeats agreed. [Routing evidence](../rsi/evidence/durable-object-independent-routing.json)
+
+```sh
+FRUGAL_D1_NODE_ROOT="$d1_lab" python3 benchmarks/rsi_durable_independent_routing.py --anchor 5f1b14d --baseline c7eee8a
+```
+
 ## Supabase cached and uncached egress
 
 The offline adapter split a synthetic 1,100 GB inclusive total into 300 GB uncached and 800 GB cached. It withheld the result when dates or scopes differed, a needed value was missing, or cached traffic exceeded the reported total. Billing evidence remained unknown in the fixture. No Ambleout egress values were inferred from those controls. [Evidence](../rsi/evidence/supabase-egress-split.json) · [Supabase dashboard meter definitions](https://supabase.com/docs/guides/platform/manage-your-usage/egress)
