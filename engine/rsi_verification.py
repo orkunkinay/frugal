@@ -13,6 +13,10 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "supabase-realtime-send-only-transport": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
+                                              "engine/git_access.py", "benchmarks/supabase_realtime_local/publishers.mjs",
+                                              "benchmarks/supabase_realtime_local/package-lock.json",
+                                              "benchmarks/supabase_realtime_local/package.json"),
     "supabase-realtime-usage-rating": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
                                        "engine/git_access.py"),
     "supabase-realtime-packages": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
@@ -528,6 +532,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "supabase-realtime-send-only-transport": ("rsi/supabase-send-only-protocol-v1.json",
+                                              "benchmarks/rsi_supabase_send_only.py"),
     "supabase-realtime-usage-rating": ("rsi/supabase-realtime-rating-protocol-v1.json",
                                        "benchmarks/rsi_supabase_realtime_rating.py"),
     "supabase-realtime-packages": ("rsi/supabase-realtime-tariff-protocol-v1.json",
@@ -1591,6 +1597,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None, wo
             from benchmarks.rsi_node_provider_aliases import compare as compare_node_providers
 
             passed = compare_node_providers(rows, reference, contract)
+        elif suite == "supabase-realtime-send-only-transport":
+            from benchmarks.rsi_supabase_send_only import compare as compare_supabase_send_only
+
+            passed = compare_supabase_send_only(rows, reference, contract)
         elif suite == "supabase-realtime-usage-rating":
             from benchmarks.rsi_supabase_realtime_rating import compare as compare_realtime_ratings
 

@@ -1,0 +1,184 @@
+{
+  "version": 1,
+  "suites": {
+    "supabase-realtime-send-only-transport": {
+      "scenarios": [
+        "send-only-private",
+        "public-send-only",
+        "required-subscriber",
+        "one-publisher",
+        "forbidden",
+        "http-throttled",
+        "visibility-isolation",
+        "already-rest"
+      ],
+      "as_of": "2026-12-03",
+      "library_version": "2.120.0",
+      "controls": {
+        "send-only-private": [
+          [
+            5,
+            3,
+            3,
+            6,
+            6,
+            0
+          ],
+          [
+            2,
+            0,
+            3,
+            6,
+            0,
+            3
+          ],
+          true
+        ],
+        "public-send-only": [
+          [
+            5,
+            3,
+            3,
+            6,
+            6,
+            0
+          ],
+          [
+            2,
+            0,
+            3,
+            6,
+            0,
+            3
+          ],
+          true
+        ],
+        "required-subscriber": [
+          [
+            5,
+            3,
+            3,
+            6,
+            6,
+            0
+          ],
+          [
+            3,
+            1,
+            3,
+            6,
+            2,
+            2
+          ],
+          true
+        ],
+        "one-publisher": [
+          [
+            3,
+            1,
+            1,
+            2,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            2,
+            0,
+            1
+          ],
+          true
+        ],
+        "forbidden": [
+          [
+            5,
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            3
+          ],
+          true
+        ],
+        "http-throttled": [
+          [
+            5,
+            3,
+            3,
+            6,
+            6,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            3
+          ],
+          false
+        ],
+        "visibility-isolation": [
+          [
+            5,
+            3,
+            3,
+            3,
+            6,
+            0
+          ],
+          [
+            2,
+            0,
+            3,
+            3,
+            0,
+            3
+          ],
+          true
+        ],
+        "already-rest": [
+          [
+            2,
+            0,
+            3,
+            6,
+            0,
+            3
+          ],
+          [
+            2,
+            0,
+            3,
+            6,
+            0,
+            3
+          ],
+          true
+        ]
+      },
+      "price_contexts": {
+        "near-boundary": {
+          "messages": 4999990,
+          "connections": 498
+        },
+        "spare-allowance": {
+          "messages": 0,
+          "connections": 0
+        }
+      },
+      "quality": "Exercise the real SDK with mocked authenticated transports and protocol 1 JSON. Hold successful delivered user messages and required publisher subscriptions invariant. Match private and public topics. Capture successful sends, deliveries, publisher WebSockets and replacement HTTP calls. Model only scoped overages with separately stated common usage. Treat HTTP-only throttling as a failed quality case, not a saving."
+    }
+  }
+}

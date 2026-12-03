@@ -1,0 +1,1 @@
+{"name":"frugal-realtime-local","version":"1.0.0","private":true,"dependencies":{"@supabase/realtime-js":"2.120.0"}}

@@ -1135,6 +1135,24 @@
       "status": "accepted",
       "suite": "supabase-realtime-packages"
     },
+    "supabase-realtime-send-only-transport": {
+      "estimate": {
+        "confidence": ".86",
+        "effort_usd": 3,
+        "experiment_usd": 0,
+        "generalisability": ".76",
+        "impact_usd": 70,
+        "implementation_usd": 3,
+        "information_usd": 22,
+        "risk": "low",
+        "risk_usd": 2,
+        "seconds": 105,
+        "tokens": 7500
+      },
+      "hypothesis": "A verified send-only publisher can use the SDK's REST broadcast to avoid accidental recipient charges and peak connections while preserving required deliveries.",
+      "status": "queued",
+      "suite": "supabase-realtime-send-only-transport"
+    },
     "supabase-realtime-usage-rating": {
       "baseline_commit": "ce18ebef4d156ec626ad5f050d63826acf77500a",
       "estimate": {
