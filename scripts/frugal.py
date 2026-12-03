@@ -89,7 +89,10 @@ def cli():
     paired.add_argument("--conditional-delta", action="store_true", help="bound a difference when common charges are unknown")
     paired.add_argument("--demand", action="append", required=True, help="matching usage metric; repeat as needed")
 
-    for command in (estimates, projection, gate, paired, marginal):
+    usage_bounds = commands.add_parser("quote-usage-bounds", help="bound charges from reviewed usage intervals")
+    usage_bounds.add_argument("measurement")
+
+    for command in (estimates, projection, gate, paired, marginal, usage_bounds):
         command.add_argument("--pricing", help="JSON price profile overrides")
         command.add_argument("--as-of", help="evaluate pricing and exception age on YYYY-MM-DD")
 
@@ -277,6 +280,10 @@ def run(args):
         series = versioned(load(args.series))
         profiles = pricing_profiles(args.pricing) if "accounts" in series or args.pricing else None
         return forecast(series, profiles, args.as_of), 0
+    if args.command == "quote-usage-bounds":
+        from engine.usage_quotes import quote_usage_bounds
+
+        return quote_usage_bounds(load(args.measurement), pricing_profiles(args.pricing), args.as_of), 0
     if args.command == "marginal-price":
         from engine.marginal import marginal_quote
 

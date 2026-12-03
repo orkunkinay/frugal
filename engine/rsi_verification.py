@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "monotone-usage-charge-bounds": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                     "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "bounded-worktree-pin-reads": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                    "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "single-read-pinned-protocol": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -303,6 +305,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "monotone-usage-charge-bounds": ("rsi/bounded-usage-quotes-protocol-v1.json",
+                                     "benchmarks/rsi_bounded_usage_quotes.py"),
     "bounded-worktree-pin-reads": ("rsi/bounded-worktree-pin-protocol-v1.json", "benchmarks/rsi_bounded_pin_reads.py"),
     "single-read-pinned-protocol": ("rsi/pinned-protocol-reads-v1.json", "benchmarks/rsi_pinned_protocol_reads.py"),
     "unpriced-image-width-frontier": ("rsi/image-width-frontier-protocol-v1.json", "benchmarks/rsi_image_width_frontier.py"),
@@ -1044,6 +1048,13 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "monotone-usage-charge-bounds":
+            passed = all(rows[name] == expected and reference[name] is None
+                         for name, expected in contract["expected"].items())
+            seed, old = rows["seeded"], reference["seeded"]
+            passed &= (seed["cases"] == seed["matched"] == old["cases"] == contract["trials"]
+                       and all(seed[key] == old[key] for key in ("above", "within", "targets"))
+                       and seed["above"] >= contract["minimum_above"] and seed["within"] >= contract["minimum_within"])
         elif suite == "bounded-worktree-pin-reads":
             passed = True
             for name, expected in contract["expected_issues"].items():
