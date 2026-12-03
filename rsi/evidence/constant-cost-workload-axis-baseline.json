@@ -1,10 +1,10 @@
 {
-  "candidate_base": "0319532206139bf816a54ce39be7dfbb62e14e77",
+  "candidate_base": "88ac703a83a60aa6fa3e93c5c96b537b26530977",
   "candidate_dirty": false,
-  "elapsed_ms": 45,
+  "elapsed_ms": 146,
   "passed": null,
-  "protocol_anchor": "0319532206139bf816a54ce39be7dfbb62e14e77",
-  "protocol_digest": "c37818e5514ae38f23f93c6250f06a1475c8a06da8dcedb81ffb82cf6e0c9b8f",
+  "protocol_anchor": "88ac703a83a60aa6fa3e93c5c96b537b26530977",
+  "protocol_digest": "76a2beef6275cb2511c158b0ae75657729ae198b36712f402098376985d80136",
   "rows": {
     "both-fixed": {
       "error": "joint demand requires 1\u201316 varying meters per workload"
