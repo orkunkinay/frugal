@@ -726,52 +726,6 @@
       "status": "accepted",
       "suite": "model-reference-progressive-paths"
     },
-    "monotonic-model-transport-deadline": {
-      "baseline_commit": "0fd7654d2a542a1b0558ac910ce2cd98d919e045",
-      "estimate": {
-        "confidence": ".95",
-        "effort_usd": 5,
-        "experiment_usd": 0,
-        "generalisability": ".86",
-        "impact_usd": 170,
-        "implementation_usd": 16,
-        "information_usd": 54,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 56,
-        "tokens": 7800
-      },
-      "evidence": "rsi/evidence/monotonic-model-transport-deadline.json",
-      "evidence_sha256": "55bffe2decaaaed21ef087006089b1683f5a6d02de65090aa891eae4994fbb2b",
-      "experiment_elapsed_ms": "452",
-      "hypothesis": "A timeout can be suppressed, and its scheduled callback may run after a request hook. Check the current monotonic deadline before each physical attempt and preserve valid rescheduling.",
-      "protocol_anchor": "10eccb0fb7e570eff6ff7375d3d77d845838a432",
-      "status": "accepted",
-      "suite": "monotonic-model-transport-deadline"
-    },
-    "outcome-aware-optional-telemetry": {
-      "baseline_commit": "028b3f5082bc1ebc739c4960fb260feb5c8c4224",
-      "estimate": {
-        "confidence": ".95",
-        "effort_usd": 4,
-        "experiment_usd": 0,
-        "generalisability": ".97",
-        "impact_usd": 155,
-        "implementation_usd": 10,
-        "information_usd": 50,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 56,
-        "tokens": 7400
-      },
-      "evidence": "rsi/evidence/outcome-aware-optional-telemetry.json",
-      "evidence_sha256": "a7e238d8054451c006bd10d89b92e59ac25a1357aa57e85078db03fdef14effe",
-      "experiment_elapsed_ms": "44",
-      "hypothesis": "For applications that pay by telemetry bytes, defer approved optional detail serialization until request outcome is known. Compare against whole-request head sampling while safeguarding all explicit audit and critical diagnostic events and keeping responses unchanged.",
-      "protocol_anchor": "7a29e3bc8860082ae464d359e6f68530e3213cf4",
-      "status": "accepted",
-      "suite": "outcome-aware-optional-telemetry"
-    },
     "prepared-robust-reading-plan": {
       "baseline_commit": "0c04b33a1b3b3ab81f5bfcc81b8c40112c0c3ff8",
       "estimate": {
