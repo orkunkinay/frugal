@@ -460,6 +460,8 @@ When several pins lie beyond the first 512 commits, the deep audit can walk from
 
 The deep audit now parses the same pinned protocol bytes it compared with the working copy. On the 61-decision checkpoint, it opened protocol files 61 times instead of 122 and read 100,189 instead of 200,378 bytes. Every verdict matched, the modified working copy was still rejected, and checksum-only audit opened no protocol files. The four controls took 217 ms in the recorded run. [Protocol read evidence](../rsi/evidence/single-read-pinned-protocol.json)
 
+The follow-up bounded all 357 working-file comparisons by the verified pin length plus one byte. Both auditors rejected a changed file of the same length. For an oversized fixture, the protocol read dropped from 262,956 to 813 bytes, and the helper read from 266,386 to 4,243. Normal verdicts and returned bytes stayed equal. The seven controls took 2,538 ms in this run, including Git, path instrumentation and the pinned checkpoint audit. The experiment measured read limits and did not establish a wall-clock speedup. [Bounded pin evidence](../rsi/evidence/bounded-worktree-pin-reads.json)
+
 Five older decisions and five overlapping notes moved out of the active checkpoint after 62 records passed deep verification. All 57 retained records passed afterward. Recover the older entries with `git show 983365f:rsi/state.json` or `git show 983365f:rsi/knowledge.json`.
 
 ## Preserve exact net value at break-even
@@ -929,6 +931,7 @@ python3 benchmarks/rsi_vercel_flat_cdn.py --anchor ba28e16 --baseline ebd640e
 python3 benchmarks/rsi_image_width_mix.py --anchor 762ac85 --baseline 5ad94af
 python3 benchmarks/rsi_image_width_frontier.py --anchor 2efd3c6 --baseline 8b87ed5
 python3 benchmarks/rsi_pinned_protocol_reads.py --anchor 785a41d --baseline a60e2f5
+python3 benchmarks/rsi_bounded_pin_reads.py --anchor e6957e4 --baseline 83204c9
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
