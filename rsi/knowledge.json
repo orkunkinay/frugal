@@ -149,6 +149,18 @@
         "budget"
       ]
     },
+    "check-reading-order-under-mix-shifts": {
+      "conditions": "Use explicit scenario weights and measurement effort. Compare the same final budget decision. Reuse multiple plausible mixes when the value of a first measurement depends on unverified demand.",
+      "evidence": "rsi/evidence/budget-reading-value-order.json",
+      "lesson": "A weighted first-reading prototype reduced synthetic effort in 44 of 100 matched mixes. Changing the mix made it worse in two seeded cases and raised a named case from 23 to 61 units. All budget outcomes were unchanged.",
+      "status": "validated",
+      "tags": [
+        "billing",
+        "budget",
+        "measurement",
+        "analysis"
+      ]
+    },
     "checked-offline-benchmark-worktrees": {
       "conditions": "Use the checked runner for new protocols that require ordinary untracked checks. Keep ignored experiment data and unrelated artifacts outside the checkout when their influence is material. Boundary snapshots supplement reviewed inputs and isolation.",
       "evidence": "rsi/evidence/checked-frozen-worktrees.json",
