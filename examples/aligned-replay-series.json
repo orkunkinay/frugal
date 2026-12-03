@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "start": "2026-11-01",
+  "end": "2026-12-01",
+  "scope": "example-edge",
+  "source": "Synthetic cumulative counters for alternating requests and CPU usage",
+  "limits": {"edge/requests": {"unit": "count", "value": 10000000}},
+  "currency": "USD",
+  "accounts": {"edge": "cloudflare-workers-paid"},
+  "billable_meters": {"edge/requests": "count", "edge/cpu_ms": "ms"},
+  "coverage": "complete",
+  "aligned_replay": true,
+  "budget": 8,
+  "points": [
+    {"through": "2026-11-02", "usage": {"edge/requests": {"unit": "count", "value": 100000}, "edge/cpu_ms": {"unit": "ms", "value": 100000}}},
+    {"through": "2026-11-03", "usage": {"edge/requests": {"unit": "count", "value": 1300000}, "edge/cpu_ms": {"unit": "ms", "value": 100000}}},
+    {"through": "2026-11-04", "usage": {"edge/requests": {"unit": "count", "value": 1400000}, "edge/cpu_ms": {"unit": "ms", "value": 20000000}}},
+    {"through": "2026-11-05", "usage": {"edge/requests": {"unit": "count", "value": 2500000}, "edge/cpu_ms": {"unit": "ms", "value": 20000000}}},
+    {"through": "2026-11-06", "usage": {"edge/requests": {"unit": "count", "value": 3000000}, "edge/cpu_ms": {"unit": "ms", "value": 40000000}}}
+  ]
+}

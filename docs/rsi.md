@@ -110,6 +110,16 @@ The recorder reads its pinned protocol, runner, and available frozen baseline in
 
 The two earliest scan baselines previously came from the checkout. An edited copy could invalidate a genuine report or admit a report with matching false counts. The verifier now uses the original committed baselines and retains the prior forecast rejection. An initial fix added a Git invocation for both reports and lost part of the batch savings. The final check reads the original protocol anchor from each pinned baseline report and preserves the 76-call result. [Evidence](../rsi/evidence/legacy-baseline.json)
 
+## Historical workload mix replay
+
+Pricing rates jointly keeps trade-offs between meters visible. The substitution fixture gave $160 for each historical mix. If both peaks occurred together for the first time, the estimate was $260, the same as the ordinary high scenario. The ordinary forecast still found a possible crossing of the $200 cap. In the simultaneous-surge fixture, the replay maximum retained the full $280 modeled peak.
+
+All 80 generated cases matched independent arithmetic for allowances, rounded blocks and separate or shared credits. The replay added no quotes to the seven-interval repeated-usage fixture. The 16 named controls and generated suite took 95 ms locally. This is deterministic scenario analysis. Historical mixes provide neither a coverage probability nor evidence about future traffic. Preserving vectors has been used in multivariate scenario research, including methods with fitted residuals and much longer observations. [Paired evidence](../rsi/evidence/aligned-usage-replay.json) · [Multivariate scenario research](https://www.ecb.europa.eu/pub/pdf/scpwps/ecb.wp3314~d53b357635.en.pdf#page=10)
+
+```sh
+python3 benchmarks/rsi_aligned_usage_replay.py --anchor 7fdfa3e --baseline 27a0347
+```
+
 ## Shared budget crossing searches
 
 Forecast bands with identical usage rates for every priced meter now share their search for the first day that reaches the budget. Three fixtures used eight price calculations instead of 18. All eight serialized forecasts matched, including the three distinct crossing days and cases where a budget decision was unknown. [Evidence](../rsi/evidence/shared-budget-crossing.json)

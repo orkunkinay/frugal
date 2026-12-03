@@ -70,6 +70,14 @@ Supply `limits` by metric for days to exhaustion and remaining usage. For a mode
 
 Forecasts for rounded billing meters preserve observed precision and use exact ratios for rates and conditional windows. They convert quantities upward at the supported decimal precision, which preserves the correct side of a billing block boundary. Forecast usage still depends on the stated traffic and reporting assumptions. [Rounded forecast evidence](../rsi/evidence/rounded-forecast-billing-precision.json)
 
+### Replay historical workload mixes
+
+Set `"aligned_replay": true` in a priced forecast to estimate what a repeat of each recent usage mix would cost. Run `python3 scripts/frugal.py forecast examples/aligned-replay-series.json --as-of 2026-12-03` to try it. The example compares a $11.35–$16.85 range for historical mixes with $22.10 when all meter peaks are projected together. Both use synthetic traffic.
+
+The replay takes adjacent pairs from the last eight snapshot dates at or before the complete cutoff. It requires at least two pairs with final readings for every billed meter and a complete scope with current prices. It projects each pair's average daily usage as a constant rate until cycle end. Irregular windows use their actual duration. Provisional or missing readings exclude both adjacent pairs. Each projected total applies the same tariffs, allowances and credits as ordinary pricing.
+
+A new workload mix can exceed every previous case. Use the dated results to compare scenarios. Ordinary budget and event forecasts keep their existing inputs and results. [Example](../examples/aligned-replay-series.json) · [Paired evidence](../rsi/evidence/aligned-usage-replay.json)
+
 ## Compare architectures
 
 [Architecture comparison guide](compare-workloads.md#compare-architectures)
