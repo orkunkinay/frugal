@@ -345,6 +345,24 @@
       "status": "accepted",
       "suite": "cloudflare-queues-monthly-pricing"
     },
+    "cloudflare-r2-sdk-endpoint-evidence": {
+      "estimate": {
+        "confidence": ".89",
+        "effort_usd": 5,
+        "experiment_usd": 0,
+        "generalisability": ".92",
+        "impact_usd": 108,
+        "implementation_usd": 14,
+        "information_usd": 43,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 65,
+        "tokens": 6900
+      },
+      "hypothesis": "A supported literal S3 endpoint configured on a directly imported client can distinguish Cloudflare R2 from generic object storage outside Workers without revealing credentials or reading extra files.",
+      "status": "queued",
+      "suite": "cloudflare-r2-sdk-endpoint-evidence"
+    },
     "compact-context-cli-json": {
       "baseline_commit": "8e1ef22c07d7fe8815f7693b1da39e4de2bc1d2a",
       "estimate": {

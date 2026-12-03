@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "cloudflare-r2-sdk-endpoint-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                           "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "provider-reference-progressive-paths": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                              "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "compact-context-cli-json": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -352,6 +354,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "cloudflare-r2-sdk-endpoint-evidence": ("rsi/r2-sdk-endpoint-protocol-v1.json", "benchmarks/rsi_r2_sdk_endpoint.py"),
     "provider-reference-progressive-paths": ("rsi/provider-reference-path-protocol-v1.json",
                                              "benchmarks/rsi_provider_reference_paths.py"),
     "compact-context-cli-json": ("rsi/compact-context-cli-protocol-v1.json", "benchmarks/rsi_compact_tool_json.py"),
@@ -1120,6 +1123,16 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "cloudflare-r2-sdk-endpoint-evidence":
+            passed = reference["standard"]["providers"] == ["object-storage"]
+            for name, row in rows.items():
+                old = reference[name]
+                line = contract["expected"].get(name)
+                if line is not None:
+                    signals = [dict(path="client.ts", line=line, kind="s3-endpoint"), *old["signals"]]
+                    old = dict(old, signals=signals, graph_edge=True,
+                               providers=sorted(set(old["providers"]) | {"cloudflare-r2"}))
+                passed &= row == old and row["private"] is True
         elif suite == "provider-reference-progressive-paths":
             passed = all(row["digest"] == reference[name]["digest"] and reference[name]["external"] is None
                          and row["body_retained"] is True

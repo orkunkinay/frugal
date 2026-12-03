@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "suites": {
+    "cloudflare-r2-sdk-endpoint-evidence": {
+      "scenarios": ["standard", "template", "aliased", "fedramp", "us", "property-string", "other-jurisdiction", "spoofed-host", "host-in-path", "generic-client", "nested-options", "shadowed", "comment", "late-override", "duplicate", "computed", "non-value-import", "environment-only", "mixed-binding", "focused"],
+      "quality": "Distinguish supported explicit Cloudflare R2 endpoints in direct module-scope S3 client configuration from generic S3 and lookalike domains. Preserve existing bindings, add graph evidence, match brief and full scope with no extra file reads, and omit literal endpoint, account, environment and credential values.",
+      "expected": {"standard": 2, "template": 2, "aliased": 2, "fedramp": 2, "us": 2, "property-string": 2, "mixed-binding": 2, "focused": 2}
+    }
+  }
+}
