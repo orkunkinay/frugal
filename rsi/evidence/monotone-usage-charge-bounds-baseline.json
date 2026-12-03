@@ -1,0 +1,31 @@
+{
+  "candidate_base": "f77adb9222ce418a295ada9add9cfc45b5ecb614",
+  "candidate_dirty": false,
+  "elapsed_ms": 2,
+  "passed": null,
+  "protocol_anchor": "f77adb9222ce418a295ada9add9cfc45b5ecb614",
+  "protocol_digest": "da0bfde908b07cba7c2504aa1e9a1814c5461bdd9179cfdc4a3b0389b9a517d9",
+  "rows": {
+    "bad-coverage": null,
+    "bad-unit": null,
+    "bounded-complete": null,
+    "exact-budget": null,
+    "exceeds-with-missing": null,
+    "missing-fee": null,
+    "missing-rate": null,
+    "partial-cannot-clear": null,
+    "seeded": {
+      "above": 34,
+      "cases": 100,
+      "matched": 0,
+      "targets": "d0aba25d5ef4ac871cda87168ece3f1cd09eedf5e0971b6dc01e03c14a4890e1",
+      "within": 37
+    },
+    "stale": null,
+    "third-of-a-dollar": null,
+    "unknown-vs-zero": null
+  },
+  "suite": "monotone-usage-charge-bounds",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
