@@ -72,45 +72,23 @@ Missing, stale or incompatible inputs can leave the split unknown. The calculati
 
 ## Billing-cycle forecast
 
-Use [the series example](../examples/series.json). Version 1 has `scope`, reviewed `source`, start and exclusive end dates, and increasing `points` with exclusive `through` dates and cumulative `usage` maps. Include only fully reported counters. Isolate one billing cycle and one consistent scope. The cut-off is the latest complete snapshot. A meter absent at that point remains unknown.
-
-Expected usage uses the median of up to seven recent interval rates. The low and high envelope includes the observed rates and cycle-to-date average. These are scenarios, with no statistical coverage guarantee. The upward anomaly checks the latest rate against recent comparable intervals using a median absolute deviation threshold. With fewer than four matching historical intervals the anomaly is unknown. A rate jump identifies a window for investigation. Use route, cache, caller, release, and environment dimensions to attribute it.
-
-Supply `limits` by metric for days to exhaustion and remaining usage. For a modeled budget, supply `accounts`, `billable_meters` (meter to unit), `currency`, `coverage`, and `budget`. A complete, priced, current catalog allows an integer-day search for the first projected crossing. The budget status distinguishes a threshold beyond the cycle from an unknown estimate.
-
-Forecasts for rounded billing meters preserve observed precision and use exact ratios for rates and conditional windows. They convert quantities upward at the supported decimal precision, which preserves the correct side of a billing block boundary. Forecast usage still depends on the stated traffic and reporting assumptions. [Rounded forecast evidence](../rsi/evidence/rounded-forecast-billing-precision.json)
+[Billing-cycle forecast](forecasting.md#billing-cycle-forecast)
 
 ### Replay historical workload mixes
 
-Set `"aligned_replay": true` in a priced forecast to estimate what a repeat of each recent usage mix would cost. Run `python3 scripts/frugal.py forecast examples/aligned-replay-series.json --as-of 2026-12-03` to try it. The example compares a $11.35–$16.85 range for historical mixes with $22.10 when all meter peaks are projected together. Both use synthetic traffic.
-
-The replay takes adjacent pairs from the last eight snapshot dates at or before the complete cutoff. It requires at least two pairs with final readings for every billed meter and a complete scope with current prices. It projects each pair's average daily usage as a constant rate until cycle end. Irregular windows use their actual duration. Provisional or missing readings exclude both adjacent pairs. Each projected total applies the same tariffs, allowances and credits as ordinary pricing.
-
-A new workload mix can exceed every previous case. Use the dated results to compare scenarios. Ordinary budget and event forecasts keep their existing inputs and results. [Example](../examples/aligned-replay-series.json) · [Paired evidence](../rsi/evidence/aligned-usage-replay.json)
+[Replay historical workload mixes](forecasting.md#replay-historical-workload-mixes)
 
 ### Bound shared peak usage
 
-Run `python3 scripts/frugal.py bound-peaks examples/aligned-peak-overlay.json` to combine known background demand and an additional workload. In the example each has a peak of 450 connections. The combined peak is 480–500 because the largest component peaks occur in different windows. Pricing 900 would put this illustrative scope over its Realtime connection allowance.
-
-Use a single scope when billing follows one combined peak. Where the provider sums peaks by project, supply one scope per project. For each UTC bucket, give the reviewed `[floor, peak]` for both `common` and `added`. Both values must describe the same disjoint workload component for the entire bucket. The upper bound adds both peaks within each bucket. The lower bound pairs each peak with the other component's floor. Frugal takes the highest bounds across buckets before summing independently billed scopes.
-
-A null input, missing tail or partial billed scope leaves the upper bound open. Use measurements with enough time resolution to detect meaningful overlap. Results describe a projected combined peak under the reviewed envelopes. [Aligned bounds evidence](../rsi/evidence/bound-aligned-peak-overlays.json) · [Coincident demand in energy measurement](https://www.nrel.gov/docs/fy17osti/68566.pdf#page=15)
+[Bound shared peak usage](peak-capacity.md#bound-shared-peak-usage)
 
 ### Schedule one job within peak capacity
 
-Run `python3 scripts/frugal.py schedule-headroom examples/phased-headroom.json` when a background job can start at several times. Supply a release, finish deadline, and a complete sequence of existing-load segments in integer ticks of your choice. Capacity and demand describe simultaneous resource use. Each existing segment gives `[low, high]` per meter, with null for an unknown upper level. Give the job's phases in order, with their durations and demands.
-
-Frugal checks every phase against all overlapping segments. A guaranteed start fits all supplied upper levels. A possible start has no proven conflict with the supplied lower levels. The result lists inclusive start ranges and the earliest guaranteed one. In the example the only valid start is tick one. It puts the heavy phase in the quiet part of the profile. Verify the demand, forecast quality and deadline before scheduling real work. [Scheduling evidence](../rsi/evidence/phase-aware-headroom-scheduling.json)
-
-Use `"duration": [2, 5]` for a phase that can take any whole number of ticks in that range. Frugal guarantees a start only if every timing combination fits the upper load estimates and finishes by the deadline. It reports a possible start when at least one complete timing sequence can fit the lower estimates. Phases run consecutively. A possible start can still fail with a longer run or heavier background demand. [Variable timing evidence](../rsi/evidence/variable-phase-headroom-scheduling.json)
-
-When phase timings or background loads vary together, supply named `scenarios`. Each provides its own phases and may override the shared profile. Capacity, release and deadline remain common. The solver intersects guaranteed starts across the supplied scenarios and combines possible starts across them. In [the coupled example](../examples/coupled-headroom.json), both schedules complete in seven ticks even though their phases take different amounts of time. Separate duration ranges would admit a hypothetical ten-tick run. Include credible variation when choosing the scenario set. [Coupled timing evidence](../rsi/evidence/joint-phase-headroom-scenarios.json)
+[Schedule one job within peak capacity](peak-capacity.md#schedule-one-job-within-peak-capacity)
 
 ### Combine jobs on one worker
 
-Run `python3 scripts/frugal.py schedule-one-worker examples/serial-headroom.json` for up to twelve fixed-duration jobs that share one worker. Give each job its duration and inclusive `guaranteed` and `possible` start ranges, obtained from a common background profile and reviewed capacity. Every job must complete. The planner finds an earliest possible finish for a complete nonoverlapping schedule. In the example the worker starts the second listed job first to use its earlier window.
-
-Ensure that one job's effects do not invalidate another job's headroom assumptions. Possible starts can describe optimistic placements under lower load. Review environmental consistency before using such a plan. [Serial worker evidence](../rsi/evidence/serial-worker-headroom-scheduling.json)
+[Combine jobs on one worker](peak-capacity.md#combine-jobs-on-one-worker)
 
 ## Compare architectures
 
@@ -162,23 +140,4 @@ For example, two separate increases may each fit an allowance, while their combi
 
 ## Forecast a scheduled event
 
-To price a scenario separately from the ordinary forecast, add an `events` list to the series document:
-
-```json
-{"events": [{"meter": "app/transfer", "unit": "MB", "start": "2026-11-20", "end": "2026-11-22", "rate_per_day": 300, "source": "Approved launch schedule and tested per-day envelope"}]}
-```
-
-Dates are inclusive at the start and exclusive at the end. An event replaces the expected daily increment only in that window, which must be in the unobserved portion of the cycle. Use the measured meter's unit. Windows cannot overlap for one meter. The additional `conditional` section reports usage and any configured price model. The ordinary forecast and budget decision retain their original meaning. Conditional pricing is subject to its listed pricing coverage and freshness. If a schedule changes, revise the scenario instead of interpreting it as measured usage.
-
-
-Mark a dated snapshot with `"complete": false` when its data is provisional. Frugal leaves its values outside the cumulative forecast and reports the latest known complete cutoff separately. Unmarked snapshots carry the existing assumption of completeness. Keep explicit final zeros when the provider confirms them. A series of provisional snapshots alone has no observed baseline.
-
-Set `"headroom_at": "2026-12-05"` to project configured meter allowances through a particular date, from the latest finalized snapshot through cycle end. The `headroom` section retains reported usage and remaining allowance, then gives estimated usage, remaining allowance and excess for the low, expected and high ordinary usage scenarios. A meter missing at the latest finalized snapshot stays unknown. Historical rates can miss spikes, and conditional events have their own projection. [Local controls](../rsi/evidence/unreported-allowance-headroom.json)
-
-Set `"headroom_cost": true` alongside that date to apply the existing cycle tariff to the reported and estimated usage. `at_reported_usage` and the three modeled cases include the whole-cycle fixed fee, included usage, tiers and eligible credits. If the model has a `budget`, each case gives the remaining amount or excess. Treat these figures as projected cycle charges at those usage levels. Invoices, charges outside the supplied scope and delayed provider reports require separate evidence. [Priced controls](../rsi/evidence/priced-reporting-gap-headroom.json)
-
-When you also supply `events`, `headroom.conditional` gives a separate forecast with each event clipped to the selected date. `headroom.cost.conditional` prices that case when cost headroom is enabled. Use independently justified event rates and inspect the applied dates. The ordinary and full-cycle results retain their own assumptions. [Clipped event controls](../rsi/evidence/conditional-reporting-gap-headroom.json)
-
-When a meter is missing at the cutoff, `last_observed` can show its latest usable historical amount and age relative to the cutoff. It stays outside the current usage, price and budget calculation. A conflicting unit or decreasing historical counter produces `history_warning` instead.
-
-Set `"weekday": true` on a cumulative series to evaluate a separate weekday estimate. A meter needs at least 21 consecutive daily increments. Frugal fits medians by weekday, holds out the most recent seven days, and emits a projection only if that holdout's absolute error drops by at least 20%. The result can miss a change in future demand. Ordinary usage, prices, and budget decisions keep their existing basis. [Forecast accuracy and time-series evaluation](https://otexts.com/fpp3/toolbox.html)
+[Forecast a scheduled event](forecasting.md#forecast-a-scheduled-event)
