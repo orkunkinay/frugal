@@ -1141,6 +1141,7 @@
       "suite": "rounded-marginal-meter-bounds"
     },
     "scoped-durable-gate-guidance": {
+      "baseline_commit": "804652aee780dfa809fd7e174b63cbba6deebd6f",
       "estimate": {
         "confidence": ".96",
         "effort_usd": 1,
@@ -1154,8 +1155,12 @@
         "seconds": 40,
         "tokens": 5000
       },
+      "evidence": "rsi/evidence/scoped-durable-gate-guidance.json",
+      "evidence_sha256": "f14bb5e10259385db36609797157a2a66f3a9bfdd9884774e624f09dd3113abe",
+      "experiment_elapsed_ms": "8",
       "hypothesis": "A narrow topic from a direct gate finding can return the verified routing lesson instead of alarm guidance and reduce first-choice context, while keeping alarm advice available when requested.",
-      "status": "queued",
+      "protocol_anchor": "e97ca7c752a4429dd7d0f835a3d04328c0d9d986",
+      "status": "accepted",
       "suite": "scoped-durable-gate-guidance"
     },
     "single-read-project-aliases": {
