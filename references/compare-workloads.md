@@ -8,6 +8,8 @@ For static publishing, count work per build as well as work per visit. A Next.js
 
 The repository scan flags direct HTTP URL literals in exported `generateStaticParams` function bodies under conventional dynamic App Router paths. Review delegated helpers, SDK calls, cache behavior, and build fanout separately. A source call establishes a place to measure. Actual requests and charges depend on the build and cache configuration. [Static evidence controls](../rsi/evidence/next-static-build-fetch-evidence.json)
 
+Measure response-body bytes after the encoding your client actually negotiates. The same catalog was larger as one flat JSON body and smaller after gzip than four individually compressed responses. Grouping item IDs by category also removed repeated labels before compression. Check minimum compression thresholds, selective readers, and both high- and low-reuse catalogs. Keep compression CPU and the cost of publishing separate in the comparison. [Loopback transfer replay](../rsi/evidence/build-publication-transfer-encoding.json) · [HTTP content negotiation](https://www.rfc-editor.org/rfc/rfc9110.html#section-12.5.3)
+
 ### Compare uncertain alternatives
 
 Use `"mode": "intervals"` with `frontier` when values are uncertain. Each metric accepts a number or `{ "low": x, "high": y }`. An alternative enters `feasible` only if the full range meets each constraint. `uncertain` identifies missing or straddled limits that need more evidence. One option dominates another only if its worst bound is no worse than the other's best bound on every objective, with a strict improvement on at least one. Ranges alone cannot show how alternatives respond to the same change in demand.

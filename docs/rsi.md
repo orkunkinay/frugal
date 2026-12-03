@@ -992,6 +992,8 @@ A locked Next.js 16.4.6 static export requested a group list and three separate 
 
 The scanner now identified seven direct HTTP calls across six positive fixtures, with no findings on 18 controls including ordinary page fetches, shadowed bindings, and comments. Full and brief scans matched their source-read counts and preserved unrelated findings. The candidate replay took 32 ms. The detector covers straightforward literal HTTP arguments in direct statements. Indirect calls, runtime behavior and billing need separate measurement. [Scan evidence](../rsi/evidence/next-static-build-fetch-evidence.json)
 
+In a loopback HTTP replay, four gzip responses used 146 body bytes. One flat publication with the same routes used 97 and one grouped publication used 81. With compression disabled, the original 71 bytes became 193 for the flat publication and 74 for grouped. With highly variable item IDs, the flat gzip publication was larger than the original, while grouped was smaller. A reader choosing one category got no body-byte improvement from the grouped full catalog. The eight scenarios took 47 ms. Counts exclude headers and TLS, and the replay leaves production billing and compression CPU unmeasured. [Transfer evidence](../rsi/evidence/build-publication-transfer-encoding.json)
+
 To reproduce, install the optional, locked Next.js and React fixture dependencies in a disposable directory and run the benchmark from the repository. The framework packages are loaded only for this fixture. The lock also covers the framework's optional platform and image dependencies with their upstream licences. The replay makes catalog requests on loopback with framework telemetry disabled.
 
 ```sh
