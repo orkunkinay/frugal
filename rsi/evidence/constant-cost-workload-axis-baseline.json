@@ -1,0 +1,40 @@
+{
+  "candidate_base": "0319532206139bf816a54ce39be7dfbb62e14e77",
+  "candidate_dirty": false,
+  "elapsed_ms": 45,
+  "passed": null,
+  "protocol_anchor": "0319532206139bf816a54ce39be7dfbb62e14e77",
+  "protocol_digest": "c37818e5514ae38f23f93c6250f06a1475c8a06da8dcedb81ffb82cf6e0c9b8f",
+  "rows": {
+    "both-fixed": {
+      "error": "joint demand requires 1\u201316 varying meters per workload"
+    },
+    "cli": {
+      "error": "joint demand requires 1\u201316 varying meters per workload"
+    },
+    "forward": {
+      "error": "joint demand requires 1\u201316 varying meters per workload"
+    },
+    "legacy": {
+      "error": "exact demand requires one varying meter per workload"
+    },
+    "partial": {
+      "error": "joint demand requires 1\u201316 varying meters per workload"
+    },
+    "reverse": {
+      "error": "joint demand requires 1\u201316 varying meters per workload"
+    },
+    "rounded-fixed": {
+      "error": "joint demand requires 1\u201316 varying meters per workload"
+    },
+    "stale": {
+      "error": "joint demand requires 1\u201316 varying meters per workload"
+    },
+    "unknown-fixed": {
+      "error": "joint demand requires 1\u201316 varying meters per workload"
+    }
+  },
+  "suite": "constant-cost-workload-axis",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
