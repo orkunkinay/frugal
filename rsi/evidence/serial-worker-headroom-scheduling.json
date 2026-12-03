@@ -1,0 +1,186 @@
+{
+  "baseline_commit": "a24d8fc22d42e6ffc97dae82187916b8fffc9581",
+  "candidate_base": "475f54ff4152a1095b22c3971ec61cd766111bdc",
+  "candidate_dirty": false,
+  "elapsed_ms": 20,
+  "passed": true,
+  "protocol_anchor": "57f8eed82f25ed61cad1bdc2a08f16e2d61a2793",
+  "protocol_digest": "a13111f2a6f95f870a7ce47b6ccb02d53aad3f7bfc78e0caa713a204bb831147",
+  "rows": {
+    "all-required": {
+      "result": {
+        "ends": [
+          null,
+          null
+        ],
+        "orders": [
+          null,
+          null
+        ],
+        "status": "impossible",
+        "valid": true
+      },
+      "target": [
+        null,
+        null
+      ]
+    },
+    "empty": {
+      "result": {
+        "invalid": true
+      },
+      "target": null
+    },
+    "huge": {
+      "result": {
+        "ends": [
+          999999999988,
+          999999999988
+        ],
+        "orders": [
+          [
+            "job-00",
+            "job-01",
+            "job-02",
+            "job-03",
+            "job-04",
+            "job-05",
+            "job-06",
+            "job-07",
+            "job-08",
+            "job-09",
+            "job-10",
+            "job-11"
+          ],
+          [
+            "job-00",
+            "job-01",
+            "job-02",
+            "job-03",
+            "job-04",
+            "job-05",
+            "job-06",
+            "job-07",
+            "job-08",
+            "job-09",
+            "job-10",
+            "job-11"
+          ]
+        ],
+        "status": "feasible",
+        "valid": true
+      },
+      "target": null
+    },
+    "overlap": {
+      "result": {
+        "ends": [
+          null,
+          null
+        ],
+        "orders": [
+          null,
+          null
+        ],
+        "status": "impossible",
+        "valid": true
+      },
+      "target": [
+        null,
+        null
+      ]
+    },
+    "reorder": {
+      "result": {
+        "ends": [
+          5,
+          5
+        ],
+        "orders": [
+          [
+            "early",
+            "later"
+          ],
+          [
+            "early",
+            "later"
+          ]
+        ],
+        "status": "feasible",
+        "valid": true
+      },
+      "target": [
+        5,
+        5
+      ]
+    },
+    "seeded": {
+      "cases": 100,
+      "feasible": 55,
+      "impossible": 29,
+      "matched": 100,
+      "oracle": "a0e7370b0a4f5215dc1461334b7de03e28f6d0326a26b5b16fdc248a44e820e8",
+      "unresolved": 16
+    },
+    "uncertain": {
+      "result": {
+        "ends": [
+          null,
+          5
+        ],
+        "orders": [
+          null,
+          [
+            "one",
+            "two"
+          ]
+        ],
+        "status": "unresolved",
+        "valid": true
+      },
+      "target": [
+        null,
+        5
+      ]
+    },
+    "uncovered-proven": {
+      "result": {
+        "invalid": true
+      },
+      "target": null
+    },
+    "worker-ready-later": {
+      "result": {
+        "ends": [
+          8,
+          8
+        ],
+        "orders": [
+          [
+            "two",
+            "one"
+          ],
+          [
+            "two",
+            "one"
+          ]
+        ],
+        "status": "feasible",
+        "valid": true
+      },
+      "target": [
+        8,
+        8
+      ]
+    },
+    "zero-duration": {
+      "result": {
+        "invalid": true
+      },
+      "target": null
+    }
+  },
+  "suite": "serial-worker-headroom-scheduling",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
