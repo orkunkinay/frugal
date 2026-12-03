@@ -1,0 +1,283 @@
+{
+  "baseline_commit": "d4a6c1f2c8cd9e7d510879e3a46eec82478d4b47",
+  "candidate_base": "f90790c31d28c2771fa08c332abb2574bdc3d39f",
+  "candidate_dirty": false,
+  "elapsed_ms": 9,
+  "passed": true,
+  "protocol_anchor": "2dfb58112e4e0ed206fcf795a48da8b11422632c",
+  "protocol_digest": "e3564413c7c20f95863f0efc884b99006b64546f7f95c9485095becc87f3107c",
+  "rows": {
+    "comment": {
+      "before": "868b12b936f3224e7e039c9de0a5b2698d77d446b3fceb001837e4f19c0b17e7",
+      "clean": true,
+      "learned": [
+        false,
+        false
+      ],
+      "matches": [
+        [],
+        []
+      ],
+      "reads": 2
+    },
+    "constructor": {
+      "before": "868b12b936f3224e7e039c9de0a5b2698d77d446b3fceb001837e4f19c0b17e7",
+      "clean": true,
+      "learned": [
+        false,
+        false
+      ],
+      "matches": [
+        [],
+        []
+      ],
+      "reads": 2
+    },
+    "constructor-metadata": {
+      "before": "868b12b936f3224e7e039c9de0a5b2698d77d446b3fceb001837e4f19c0b17e7",
+      "clean": true,
+      "learned": [
+        false,
+        false
+      ],
+      "matches": [
+        [],
+        []
+      ],
+      "reads": 2
+    },
+    "different-receiver": {
+      "before": "868b12b936f3224e7e039c9de0a5b2698d77d446b3fceb001837e4f19c0b17e7",
+      "clean": true,
+      "learned": [
+        false,
+        false
+      ],
+      "matches": [
+        [],
+        []
+      ],
+      "reads": 2
+    },
+    "direct": {
+      "before": "868b12b936f3224e7e039c9de0a5b2698d77d446b3fceb001837e4f19c0b17e7",
+      "clean": true,
+      "learned": [
+        true,
+        true
+      ],
+      "matches": [
+        [
+          4
+        ],
+        [
+          4
+        ]
+      ],
+      "reads": 2
+    },
+    "multiple": {
+      "before": "868b12b936f3224e7e039c9de0a5b2698d77d446b3fceb001837e4f19c0b17e7",
+      "clean": true,
+      "learned": [
+        true,
+        true
+      ],
+      "matches": [
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "reads": 2
+    },
+    "nested-call": {
+      "before": "868b12b936f3224e7e039c9de0a5b2698d77d446b3fceb001837e4f19c0b17e7",
+      "clean": true,
+      "learned": [
+        false,
+        false
+      ],
+      "matches": [
+        [],
+        []
+      ],
+      "reads": 2
+    },
+    "nested-gate": {
+      "before": "868b12b936f3224e7e039c9de0a5b2698d77d446b3fceb001837e4f19c0b17e7",
+      "clean": true,
+      "learned": [
+        false,
+        false
+      ],
+      "matches": [
+        [],
+        []
+      ],
+      "reads": 2
+    },
+    "no-module": {
+      "before": "868b12b936f3224e7e039c9de0a5b2698d77d446b3fceb001837e4f19c0b17e7",
+      "clean": true,
+      "learned": [
+        false,
+        false
+      ],
+      "matches": [
+        [],
+        []
+      ],
+      "reads": 2
+    },
+    "ordinary": {
+      "before": "868b12b936f3224e7e039c9de0a5b2698d77d446b3fceb001837e4f19c0b17e7",
+      "clean": true,
+      "learned": [
+        false,
+        false
+      ],
+      "matches": [
+        [],
+        []
+      ],
+      "reads": 2
+    },
+    "other-base": {
+      "before": "868b12b936f3224e7e039c9de0a5b2698d77d446b3fceb001837e4f19c0b17e7",
+      "clean": true,
+      "learned": [
+        false,
+        false
+      ],
+      "matches": [
+        [],
+        []
+      ],
+      "reads": 2
+    },
+    "real": {
+      "before": "868b12b936f3224e7e039c9de0a5b2698d77d446b3fceb001837e4f19c0b17e7",
+      "clean": true,
+      "learned": [
+        true,
+        true
+      ],
+      "matches": [
+        [
+          21
+        ],
+        [
+          21
+        ]
+      ],
+      "reads": 2
+    },
+    "shadowed-argument": {
+      "before": "868b12b936f3224e7e039c9de0a5b2698d77d446b3fceb001837e4f19c0b17e7",
+      "clean": true,
+      "learned": [
+        false,
+        false
+      ],
+      "matches": [
+        [],
+        []
+      ],
+      "reads": 2
+    },
+    "shadowed-global": {
+      "before": "868b12b936f3224e7e039c9de0a5b2698d77d446b3fceb001837e4f19c0b17e7",
+      "clean": true,
+      "learned": [
+        false,
+        false
+      ],
+      "matches": [
+        [],
+        []
+      ],
+      "reads": 2
+    },
+    "static": {
+      "before": "868b12b936f3224e7e039c9de0a5b2698d77d446b3fceb001837e4f19c0b17e7",
+      "clean": true,
+      "learned": [
+        false,
+        false
+      ],
+      "matches": [
+        [],
+        []
+      ],
+      "reads": 2
+    },
+    "storage": {
+      "before": "868b12b936f3224e7e039c9de0a5b2698d77d446b3fceb001837e4f19c0b17e7",
+      "clean": true,
+      "learned": [
+        false,
+        false
+      ],
+      "matches": [
+        [],
+        []
+      ],
+      "reads": 2
+    },
+    "string": {
+      "before": "868b12b936f3224e7e039c9de0a5b2698d77d446b3fceb001837e4f19c0b17e7",
+      "clean": true,
+      "learned": [
+        false,
+        false
+      ],
+      "matches": [
+        [],
+        []
+      ],
+      "reads": 2
+    },
+    "typed-alias": {
+      "before": "868b12b936f3224e7e039c9de0a5b2698d77d446b3fceb001837e4f19c0b17e7",
+      "clean": true,
+      "learned": [
+        true,
+        true
+      ],
+      "matches": [
+        [
+          4
+        ],
+        [
+          4
+        ]
+      ],
+      "reads": 2
+    },
+    "unrelated-timer": {
+      "before": "e9f050e7de898cd169ed9cefd2c09343df103ac282161d603171f73e5155322e",
+      "clean": true,
+      "learned": [
+        true,
+        true
+      ],
+      "matches": [
+        [
+          4
+        ],
+        [
+          4
+        ]
+      ],
+      "reads": 2
+    }
+  },
+  "suite": "durable-object-external-gate-signal",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

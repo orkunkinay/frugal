@@ -461,6 +461,7 @@
       "suite": "durable-object-duration-replay"
     },
     "durable-object-external-gate-signal": {
+      "baseline_commit": "d4a6c1f2c8cd9e7d510879e3a46eec82478d4b47",
       "estimate": {
         "confidence": ".86",
         "effort_usd": 2,
@@ -474,8 +475,12 @@
         "seconds": 50,
         "tokens": 6600
       },
+      "evidence": "rsi/evidence/durable-object-external-gate-signal.json",
+      "evidence_sha256": "f917c29b53c62e7221b69be388f718f41a2aa6fc5c63bd70e7ca23ab9bda7996",
+      "experiment_elapsed_ms": "9",
       "hypothesis": "Recognize direct external waits in Durable Object request gates and surface the measured independent-routing workflow without mislabeling storage, setup or inactive closures.",
-      "status": "queued",
+      "protocol_anchor": "2dfb58112e4e0ed206fcf795a48da8b11422632c",
+      "status": "accepted",
       "suite": "durable-object-external-gate-signal"
     },
     "durable-object-independent-routing": {
