@@ -253,6 +253,24 @@
       "status": "accepted",
       "suite": "bounded-import-resolution-reuse"
     },
+    "cloudflare-kv-list-metadata": {
+      "estimate": {
+        "confidence": ".84",
+        "effort_usd": 2,
+        "experiment_usd": 0,
+        "generalisability": ".78",
+        "impact_usd": 37,
+        "implementation_usd": 4,
+        "information_usd": 17,
+        "risk": "low",
+        "risk_usd": 1,
+        "seconds": 100,
+        "tokens": 6200
+      },
+      "hypothesis": "Reading reviewed summaries from KV listing metadata can eliminate body lookups when trustworthy scope and freshness allow it. Backfill and a low read-to-write ratio may erase savings.",
+      "status": "queued",
+      "suite": "cloudflare-kv-list-metadata"
+    },
     "cloudflare-kv-monthly-tariff": {
       "baseline_commit": "526a478d2c63f79087d52eb109a94f4c2675e778",
       "estimate": {
@@ -1387,29 +1405,6 @@
       "protocol_anchor": "94ad79da46ba2867569f679743d23a9c4a4886cc",
       "status": "accepted",
       "suite": "vercel-image-optimization-tariff"
-    },
-    "wrangler-durable-object-binding-evidence": {
-      "baseline_commit": "ed5f4aa7414de59c1c5e04fbe4fb6ee1caff4967",
-      "estimate": {
-        "confidence": ".96",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".83",
-        "impact_usd": 59,
-        "implementation_usd": 4,
-        "information_usd": 19,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 45,
-        "tokens": 5400
-      },
-      "evidence": "rsi/evidence/wrangler-durable-object-binding-evidence.json",
-      "evidence_sha256": "847b18bd0e4f6f9b41ee5476d6f6a3e43b314f3876131475a4c05dadb80b41ce",
-      "experiment_elapsed_ms": "15",
-      "hypothesis": "Structured Wrangler bindings can reveal Durable Object compute surfaces and trigger scoped guidance without additional source reads or private identifiers.",
-      "protocol_anchor": "77b13db1d6f848cbfaad824e90fd6e30b9c25b14",
-      "status": "accepted",
-      "suite": "wrangler-durable-object-binding-evidence"
     },
     "wrangler-durable-object-export-evidence": {
       "baseline_commit": "2fafd4f7769f17544132d4ad82fdc2405c9f2bea",

@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "suites": {
+    "cloudflare-kv-list-metadata": {
+      "scenarios": [
+        "stable-catalog", "rolling-migration", "unauthorized", "empty-prefix",
+        "current-required", "blind-projection-counterexample"
+      ],
+      "miniflare": "4.20260730.0",
+      "as_of": "2026-12-03",
+      "quality": "Preserve authorized and ordered output across pagination. Use versioned summaries within the metadata byte limit or keep the original per-key read. Exclude hidden keys. Keep original freshness-sensitive reads under an injected list divergence and retain blind substitution as a negative control. Count local binding operations and serialized logical bytes. Price operation effects for explicitly assumed account traffic and migration.",
+      "controls": {
+        "stable-catalog": [[200, 11, 3, 11, 0], [200, 11, 3, 0, 11], true],
+        "rolling-migration": [[200, 6, 3, 6, 0], [200, 6, 3, 3, 3], true],
+        "unauthorized": [[403, 0, 0, 0, 0], [403, 0, 0, 0, 2], true],
+        "empty-prefix": [[200, 0, 1, 0, 0], [200, 0, 1, 0, 0], true],
+        "current-required": [[200, 2, 1, 2, 0], [200, 2, 1, 2, 2], true],
+        "blind-projection-counterexample": [[200, 2, 1, 2, 0], [200, 2, 1, 0, 2], false]
+      },
+      "monthly_assumptions": {
+        "one-listing-migration": [100000, 1, 1],
+        "ten-listings-migration": [100000, 10, 1],
+        "steady-three-listings": [100000, 3, 0]
+      },
+      "charges": [
+        {"one-listing-migration": "2.05", "ten-listings-migration": "20.5", "steady-three-listings": "6.15"},
+        {"one-listing-migration": "7", "ten-listings-migration": "20.5", "steady-three-listings": "4.5"}
+      ]
+    }
+  }
+}
