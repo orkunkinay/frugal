@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "shared-drain-spool-retention": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                     "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "constrained-queue-pace-selection": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                          "benchmarks/frozen_checked.py", "engine/git_access.py",
                                          "benchmarks/fixtures/empty_queue_pacing.py"),
@@ -278,6 +280,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "shared-drain-spool-retention": ("rsi/shared-drain-spool-protocol-v1.json", "benchmarks/rsi_shared_drain_spool.py"),
     "constrained-queue-pace-selection": ("rsi/queue-pace-selection-protocol-v1.json",
                                          "benchmarks/rsi_queue_pace_selection.py"),
     "bounded-empty-queue-polling": ("rsi/empty-queue-pacing-protocol-v1.json",
@@ -1000,6 +1003,25 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "shared-drain-spool-retention":
+            storage_fields = {"peak_bytes", "retained_bytes"}
+            passed = all(rows[name]["control"] == reference[name]["control"]
+                         and reference[name]["candidate"] is None
+                         and rows[name]["control"]["complete"] is True
+                         and set(rows[name]["control"]) == set(rows[name]["candidate"])
+                         and all(rows[name]["control"][key] == rows[name]["candidate"][key]
+                                 for key in rows[name]["control"] if key not in storage_fields)
+                         for name in contract["named"])
+            single, dual, receipt = (rows[name] for name in ("single-outage", "dual-outage", "receipt-loss"))
+            seed, old = rows["seeded"], reference["seeded"]
+            passed &= (single["candidate"]["retained_bytes"] == single["control"]["retained_bytes"]
+                       and 2 * dual["candidate"]["retained_bytes"] == dual["control"]["retained_bytes"]
+                       and rows["capacity"]["candidate"]["blocked"] > 0 and receipt["candidate"]["reopened"] == 2
+                       and receipt["candidate"]["attempted"]["a"] > receipt["candidate"]["delivered"]["a"]
+                       and seed["cases"] == seed["matched"] == seed["retained_less"] + seed["retention_ties"] == contract["trials"]
+                       and all(seed[key] == old[key] for key in ("reference_digest", "gated", "restarts"))
+                       and seed["retained_less"] >= contract["minimum_reductions"]
+                       and seed["retention_ties"] >= contract["minimum_ties"])
         elif suite == "constrained-queue-pace-selection":
             passed = all(rows[name]["candidate"] == rows[name]["reference"]
                          and reference[name]["candidate"] is None
