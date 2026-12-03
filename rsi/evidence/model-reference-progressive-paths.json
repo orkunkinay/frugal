@@ -1,0 +1,49 @@
+{
+  "baseline_commit": "6c19ee1b286ad45c109b816b1f52715232d29a12",
+  "candidate_base": "aa1bbc11241ee7ac059e437091e65b67d62aa61f",
+  "candidate_dirty": false,
+  "elapsed_ms": 379,
+  "passed": true,
+  "protocol_anchor": "0654a66ed08abebb2deddfce17e90996502de036",
+  "protocol_digest": "7a643eead6c741e20e42f64dd32b6deba6e5c7bbbcdbb505a24f809f3a341f41",
+  "rows": {
+    "comparison": 2923,
+    "content": {
+      "directs": true,
+      "local_links": true,
+      "stubs": true,
+      "topics": {
+        "Billing-cycle forecast": "4fdb6698fd9b3e050d07b4caf7634aef7223d30b559aee4b8f22426d525780c6",
+        "Budget checks with incomplete usage": "e77aafd6dc6dae89a70307f67ec6145ffc0e271148689a4305590ca076394b2c",
+        "Compare an exact demand range": "90040a53bf13ad65f3f0025c6a60c3fa1f029362eadb83dcbc5cd4aaa460cd52",
+        "Compare architectures": "5283ec357339fe75936e577005edf4769275225f46f9df18487b0bbe18cfef41",
+        "Compare projected workloads at matched demand": "24fcf1da6c6ab1dbcbae74413d42bbbf01e3d08f54d0cf749f518e00ab19d622",
+        "Compare rounded billing units": "8dc0e00797fcf9a12359ad0e7e93cc9b2aace2d9601ebd0ba383dc98b3c4ad39",
+        "Count the work behind an unchanged response": "932e35bf0c612aac6266b3e3b9f2ad3ab0eb62aaace7299ad2f80f2d6ad851e0",
+        "Explain a measured change in resource use per request": "fc9190225d63354201a878d7c53d36d993c9cb28c6000f5467b8d47e7082e417",
+        "Forecast a scheduled event": "102fa59ef62911952550195e3fb9ca70a1303eeacd9758736a5d0baf125820d0",
+        "Model a path": "20d567b283623a93b0ea50e39a7641cf529ad94b977039da2a9feec048d15dce",
+        "Price the next operation": "178b3c73177fff858791722455bd3f69cea080c55a6c3a76b5614122567b1445",
+        "Price the usage": "4e40acaa0777094e00d252d736460092f98d3d7f7f16cfd4bffb975afe01b321",
+        "Replay cache capacity against an ordered workload": "26f1c1679ecd8aaea094a4b0c3ff7404d48302c7eb5b38305a0ca78ae54b3f02",
+        "Sweep a candidate assumption": "cf95779b7a1836d5167724b4782c69b4931b51351186f2836305a14e4ab4e30e",
+        "Test two assumptions together": "452abb7ee4971df9fb55e90aa5304751abc07c6a56937cbbd51de43053190bc0",
+        "Test whether overlapping requests can share work": "2b5ffe8ef08d12df181692cec3c3be3e22f78926e1474334ae335ca3a6066c56",
+        "Workloads, pricing, and forecasts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "core": 4920,
+    "legacy-comparison": 7340,
+    "replays": 3698,
+    "skill": {
+      "guides": [
+        "compare-workloads.md",
+        "delivery-replays.md"
+      ],
+      "tokens": 503
+    }
+  },
+  "suite": "model-reference-progressive-paths",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

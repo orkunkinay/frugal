@@ -500,6 +500,17 @@
         "architecture"
       ]
     },
+    "read-one-cost-workflow-guide-at-a-time": {
+      "conditions": "Choose the guide for the requested operation. The model reference retains stable heading anchors and the existing content stays in the matching guide. These are optional text-token counts from a pinned vocabulary, not billed agent context.",
+      "evidence": "rsi/evidence/model-reference-progressive-paths.json",
+      "lesson": "Including the skill and chosen reference, the comparison path used 2,923 tokens and the delivery replay used 3,698 versus 10,283 through the former combined guide. The starting skill grew by 20 tokens.",
+      "status": "validated",
+      "tags": [
+        "analysis",
+        "architecture",
+        "overhead"
+      ]
+    },
     "recheck-shared-pins-after-audit-reuse": {
       "conditions": "Reuse only successful matches within a single large audit. Read reused files again before reporting the results. If any differs, rerun the verdicts using individual native file checks.",
       "evidence": "rsi/evidence/shared-verified-worktree-pin-reads.json",
