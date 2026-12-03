@@ -1,0 +1,169 @@
+{
+  "baseline_commit": "ebe91367aca7f31bd9ece5d13b8ed0e83cf5ce9e",
+  "candidate_base": "6c710c6e347d026a44907ca47d57ea48f3d903d8",
+  "candidate_dirty": false,
+  "elapsed_ms": 44,
+  "passed": true,
+  "protocol_anchor": "41efa39f069c554b19c8b918031202a537a5f62e",
+  "protocol_digest": "25b9a24b6368ba85b64ec8767310e4739290c258dc1d45eb621f927a28387597",
+  "rows": {
+    "cli": {
+      "bands": [
+        {
+          "direction": "lower",
+          "first": 0,
+          "last": 622222
+        },
+        {
+          "direction": "higher",
+          "first": 622223,
+          "last": 1000000
+        }
+      ],
+      "demand": {
+        "first": 0,
+        "last": 1000000,
+        "unit": "count"
+      },
+      "evaluations": 4,
+      "kind": "projected"
+    },
+    "mismatched": {
+      "error": "demand differs or is unavailable in an exact sweep"
+    },
+    "nonlinear": {
+      "error": "exact demand requires linear expressions with known values and exact decimals"
+    },
+    "nonterminating": {
+      "error": "exact demand requires linear expressions with known values and exact decimals"
+    },
+    "not-demand": {
+      "error": "an exact sweep needs a matched demand metric equal to the sweep variable"
+    },
+    "ordinary": {
+      "bands": [
+        {
+          "direction": "lower",
+          "first": 0,
+          "last": 622222
+        },
+        {
+          "direction": "higher",
+          "first": 622223,
+          "last": 1000000
+        }
+      ],
+      "demand": {
+        "first": 0,
+        "last": 1000000,
+        "unit": "count"
+      },
+      "evaluations": 4,
+      "explicit_match": true,
+      "kind": "projected"
+    },
+    "precision": {
+      "error": "exact demand requires linear expressions with known values and exact decimals"
+    },
+    "second-meter": {
+      "error": "exact demand requires one varying meter per workload"
+    },
+    "shared-default": {
+      "bands": [
+        {
+          "direction": "lower",
+          "first": 0,
+          "last": 622222
+        },
+        {
+          "direction": "higher",
+          "first": 622223,
+          "last": 1000000
+        }
+      ],
+      "demand": {
+        "first": 0,
+        "last": 1000000,
+        "unit": "count"
+      },
+      "evaluations": 4,
+      "explicit_match": true,
+      "kind": "projected"
+    },
+    "stale": {
+      "bands": [
+        {
+          "direction": "unknown",
+          "first": 0,
+          "last": 1000000
+        }
+      ],
+      "demand": {
+        "first": 0,
+        "last": 1000000,
+        "unit": "count"
+      },
+      "evaluations": 0,
+      "kind": "projected"
+    },
+    "term-split": {
+      "bands": [
+        {
+          "direction": "lower",
+          "first": 0,
+          "last": 622222
+        },
+        {
+          "direction": "higher",
+          "first": 622223,
+          "last": 1000000
+        }
+      ],
+      "demand": {
+        "first": 0,
+        "last": 1000000,
+        "unit": "count"
+      },
+      "evaluations": 4,
+      "explicit_match": true,
+      "kind": "projected"
+    },
+    "terminating": {
+      "bands": [
+        {
+          "direction": "lower",
+          "first": 0,
+          "last": 622222
+        },
+        {
+          "direction": "higher",
+          "first": 622223,
+          "last": 1000000
+        }
+      ],
+      "demand": {
+        "first": 0,
+        "last": 1000000,
+        "unit": "count"
+      },
+      "evaluations": 4,
+      "explicit_match": true,
+      "kind": "projected"
+    },
+    "unit": {
+      "error": "demand differs or is unavailable in an exact sweep"
+    },
+    "unknown": {
+      "error": "exact demand requires linear expressions with known values and exact decimals"
+    },
+    "unknown-common": {
+      "error": "shared usage on the varying meter must be known"
+    },
+    "zero-width": {
+      "error": "exact workload sweep requires distinct whole-demand endpoints"
+    }
+  },
+  "suite": "derive-exact-affine-workload-axis",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

@@ -576,6 +576,7 @@
       "suite": "defer-audit-history-until-valid-report"
     },
     "derive-exact-affine-workload-axis": {
+      "baseline_commit": "ebe91367aca7f31bd9ece5d13b8ed0e83cf5ce9e",
       "estimate": {
         "confidence": ".87",
         "effort_usd": 2,
@@ -589,8 +590,12 @@
         "seconds": 58,
         "tokens": 8200
       },
+      "evidence": "rsi/evidence/derive-exact-affine-workload-axis.json",
+      "evidence_sha256": "6209c5591a3bda4af0729ecf0486e49cd21a6fc0aa1bb9a09f0b5c2b32eda8e6",
+      "experiment_elapsed_ms": "44",
       "hypothesis": "The existing bounded workload expressions can certify and derive one affine meter per arm, so exact whole-demand comparisons reuse the same source models as sampled comparisons.",
-      "status": "queued",
+      "protocol_anchor": "41efa39f069c554b19c8b918031202a537a5f62e",
+      "status": "accepted",
       "suite": "derive-exact-affine-workload-axis"
     },
     "guided-metered-product-lesson-scope": {

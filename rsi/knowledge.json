@@ -445,7 +445,7 @@
       ]
     },
     "price-one-varying-meter-with-known-unchanged-costs": {
-      "conditions": "Supply one linearly changing meter per architecture and reviewed monthly quantities for the other relevant charges. Include all usage affecting shared allowances and account credits. Use dated prices and common demand units. Unknown billing evidence and rounded varying meters yield unknown ranges.",
+      "conditions": "Supply one linearly changing meter per architecture and reviewed monthly quantities for the other relevant charges. Include all usage affecting shared allowances and account credits. Use dated prices and common demand units. Unknown billing evidence and rounded varying meters yield unknown ranges. The ordinary workload sweep can derive the same result for supported linear models with exactly representable arithmetic. Use sampled comparisons for unsupported expressions.",
       "evidence": "rsi/evidence/priced-meter-demand-ranges.json",
       "lesson": "The local command found the exact modeled D1 transition from 622,222 to 622,223 archive batches using four price-difference evaluations. Thirteen controls covered a credit already consumed by other usage, a rounded fixed meter, capped prices and incomplete billing inputs.",
       "status": "validated",
