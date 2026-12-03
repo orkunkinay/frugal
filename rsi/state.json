@@ -685,29 +685,6 @@
       "status": "accepted",
       "suite": "measured-workload-fingerprint-gate"
     },
-    "model-retry-outer-provider-signals": {
-      "baseline_commit": "568ca04731657111d274e0bee241737e09e99aa3",
-      "estimate": {
-        "confidence": ".89",
-        "effort_usd": 5,
-        "experiment_usd": 0,
-        "generalisability": ".85",
-        "impact_usd": 145,
-        "implementation_usd": 20,
-        "information_usd": 56,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 58,
-        "tokens": 7900
-      },
-      "evidence": "rsi/evidence/model-retry-outer-provider-signals.json",
-      "evidence_sha256": "36726d0da5c103f743137932a13b67ac731a50fde1fc713bab0c535c040f61df",
-      "experiment_elapsed_ms": "571",
-      "hypothesis": "Guarding the application layer against provider stop and delay signals should avoid redundant attempts while preserving existing recoveries. Compare it with moving every attempt into the SDK and track virtual delays as a quality control.",
-      "protocol_anchor": "6b151ecee580a41bcd0b099cc5ae26c1b44a6ab4",
-      "status": "accepted",
-      "suite": "model-retry-outer-provider-signals"
-    },
     "monotone-usage-charge-bounds": {
       "baseline_commit": "b0e771310717636c2972e0358840dc049a0a0251",
       "estimate": {
@@ -799,29 +776,6 @@
       "protocol_anchor": "7a29e3bc8860082ae464d359e6f68530e3213cf4",
       "status": "accepted",
       "suite": "outcome-aware-optional-telemetry"
-    },
-    "position-aware-marginal-credit-bounds": {
-      "baseline_commit": "828dd77c73328f05a34de182e8d7e2040343fccb",
-      "estimate": {
-        "confidence": ".94",
-        "effort_usd": 4,
-        "experiment_usd": 0,
-        "generalisability": ".87",
-        "impact_usd": 89,
-        "implementation_usd": 15,
-        "information_usd": 37,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 55,
-        "tokens": 7400
-      },
-      "evidence": "rsi/evidence/position-aware-marginal-credit-bounds.json",
-      "evidence_sha256": "e283d857abeb17124141bc845edb057482e950d959c370ec8e71e97d1cdcadb1",
-      "experiment_elapsed_ms": "144",
-      "hypothesis": "Using full credits as if untouched makes some marginal net bounds unnecessarily wide. Account for the selected meter's cumulative bill and optional bounds on other eligible charges, preserving gross costs and checking tariff and credit crossings jointly.",
-      "protocol_anchor": "4247151cbfbb458650dcc99d198c00c4b17326da",
-      "status": "accepted",
-      "suite": "position-aware-marginal-credit-bounds"
     },
     "python-nested-model-retry-signal": {
       "baseline_commit": "91a49c837b68625409529dd16103540775d6a7fb",
@@ -961,29 +915,6 @@
       "status": "accepted",
       "suite": "r2-class-switch-shared-usage"
     },
-    "r2-infrequent-object-residency": {
-      "baseline_commit": "1e1d89b87b41e5ad6ebc2c2f6326f1da1306b451",
-      "estimate": {
-        "confidence": ".96",
-        "effort_usd": 5,
-        "experiment_usd": 0,
-        "generalisability": ".84",
-        "impact_usd": 183,
-        "implementation_usd": 16,
-        "information_usd": 53,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 57,
-        "tokens": 7800
-      },
-      "evidence": "rsi/evidence/r2-infrequent-object-residency.json",
-      "evidence_sha256": "5cc6583e1b4e501a3d5ac066f1831069b6624e2ec145169ee86e61d494d6e94f",
-      "experiment_elapsed_ms": "19",
-      "hypothesis": "Two identical R2 footprints can imply different Infrequent Access storage commitments because objects turn over. Preserve object cohorts, compute minimum residency, and keep open lifetimes bounded instead of claiming invoice totals.",
-      "protocol_anchor": "a5782b8e2d6c4cc6d1816295e775ee63e36e4de6",
-      "status": "accepted",
-      "suite": "r2-infrequent-object-residency"
-    },
     "r2-storage-daily-peak-accounting": {
       "baseline_commit": "5d5080d3912b2fb80b1d65b9799b084f23525721",
       "estimate": {
@@ -1029,29 +960,6 @@
       "protocol_anchor": "f1999a2fd3544b2d8236b0f42b09250579ccc2bb",
       "status": "accepted",
       "suite": "repeated-window-service-coverage"
-    },
-    "replay-fingerprint-export-continuity": {
-      "baseline_commit": "63da7e8be7d38131c73a220decb87c6e9b090ebf",
-      "estimate": {
-        "confidence": ".96",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".84",
-        "impact_usd": 58,
-        "implementation_usd": 5,
-        "information_usd": 21,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 36,
-        "tokens": 4500
-      },
-      "evidence": "rsi/evidence/replay-fingerprint-export-continuity.json",
-      "evidence_sha256": "c75f16a8c5c2f7eeb99b30d6f9f904806af1809dd305a5d089dc35c3daf5345d",
-      "experiment_elapsed_ms": "1450",
-      "hypothesis": "A reviewed workload digest disappears when a saved plan or reconciled report is cast into a measured snapshot. Preserve it through the existing commands without reprinting private context or changing plain summary outputs.",
-      "protocol_anchor": "d198f561f939d89fa5e1174b4fa4472b417df34e",
-      "status": "accepted",
-      "suite": "replay-fingerprint-export-continuity"
     },
     "reviewed-shared-meter-ranges": {
       "baseline_commit": "136bac01863f79b215c51964f780754fb2926936",

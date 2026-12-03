@@ -402,22 +402,6 @@
         "caching"
       ]
     },
-    "object-residency-minimum-with-churn": {
-      "conditions": "Use reviewed object cohorts, billable bytes and whole aligned days. A life-cycle quantity can span multiple invoices. Include account allowances, retrieval and operation charges for any monthly architecture comparison.",
-      "evidence": "rsi/evidence/r2-infrequent-object-residency.json",
-      "lesson": "Two 100 GB daily footprints led to 100 versus 3,000 modeled Infrequent Access GB-months of lifetime commitment. Daily replacements triggered the 30-day minimum repeatedly. The cohort tool matched 80 explicit checks and retained floors for open lifetimes.",
-      "requires_evidence_topics": [
-        "r2"
-      ],
-      "status": "validated",
-      "tags": [
-        "storage",
-        "billing",
-        "pricing",
-        "cloudflare",
-        "r2"
-      ]
-    },
     "observability-carryover-and-daily-peaks": {
       "conditions": "Replay reviewed account-wide accepted and queryable bytes over UTC days aligned to the billing evidence. Do not assume provider delay, enrichment or retention. A verified subset gives floors only, and adjacent billing cycles need separate shared coverage.",
       "evidence": "rsi/evidence/observability-retention-peak-replay.json",
@@ -457,18 +441,6 @@
         "caching",
         "crawlers",
         "architecture"
-      ]
-    },
-    "outer-retry-provider-signal-boundary": {
-      "conditions": "Review SDK-specific directives and standard delay headers at the application boundary. Apply an independent deadline if lower-layer waits must be bounded. Transport attempts and virtual times do not prove billed usage or production latency.",
-      "evidence": "rsi/evidence/model-retry-outer-provider-signals.json",
-      "lesson": "The outer guard cut provider-stop and long-delay replays from three attempts to one. Moving every retry into the SDK instead stretched a late recovery from 3 to 15.5 virtual seconds. The SDK still waited 10 simulated seconds inside a single call despite the outer guard.",
-      "status": "validated",
-      "tags": [
-        "ai",
-        "runtime",
-        "reliability",
-        "overhead"
       ]
     },
     "queue-cadence-with-freshness-gates": {
@@ -627,18 +599,6 @@
         "sampling",
         "quality",
         "overhead"
-      ]
-    },
-    "shared-credit-marginal-spend": {
-      "conditions": "Use the same account, billing period and currency. Supply only gross costs from other credit-eligible meters and keep the selected meter out. The calculation adds usage to just one meter. Price a joint change as a whole when meters compete for the same credit.",
-      "evidence": "rsi/evidence/position-aware-marginal-credit-bounds.json",
-      "lesson": "Accounting for earlier gross charges and an optional range for other eligible meters tightened 48 of 90 modeled net intervals. All 90 matched independent enumeration and kept the same gross charges. A $2 increase already above its credit changed from $0\u2013$2 to exactly $2.",
-      "status": "validated",
-      "tags": [
-        "billing",
-        "pricing",
-        "budget",
-        "analysis"
       ]
     },
     "shared-credit-multi-meter-increase": {
@@ -830,18 +790,6 @@
         "regression",
         "measurement",
         "traffic"
-      ]
-    },
-    "workload-export-continuity": {
-      "conditions": "Set the field in the top-level reviewed replay document. A digest on an individual usage fragment cannot describe the whole workload. Summaries omit digests, while measured snapshots retain validated ones only.",
-      "evidence": "rsi/evidence/replay-fingerprint-export-continuity.json",
-      "lesson": "Both measured CLI exports previously lost caller-supplied input digests. Preserving and validating reviewed metadata let equal workloads pass while differing or missing workloads stayed blocked. Malformed exports failed. Ordinary summaries and snapshots without fingerprints were unchanged.",
-      "status": "validated",
-      "tags": [
-        "policy",
-        "measurement",
-        "database",
-        "regression"
       ]
     },
     "workload-input-fingerprints": {
