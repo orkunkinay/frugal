@@ -1251,6 +1251,7 @@
       "suite": "tanstack-shared-polling-wire-savings"
     },
     "tanstack-visibility-freshness-tradeoffs": {
+      "baseline_commit": "3a1f2069290c87cbdf016e6d5c9c87c0756146a2",
       "estimate": {
         "confidence": ".78",
         "effort_usd": 3,
@@ -1264,8 +1265,12 @@
         "seconds": 95,
         "tokens": 7100
       },
+      "evidence": "rsi/evidence/tanstack-visibility-freshness-tradeoffs.json",
+      "evidence_sha256": "9cd5b0da6635a4a498dbd8439d5435f5bf6d65386602d0c00daf661936c52546",
+      "experiment_elapsed_ms": "95",
       "hypothesis": "Pausing explicit background query polling can save requests when the same required samples meet reviewed freshness and return-time constraints.",
-      "status": "queued",
+      "protocol_anchor": "51f2fbf72a181278308403b1ea025b68c4480cf6",
+      "status": "accepted",
       "suite": "tanstack-visibility-freshness-tradeoffs"
     },
     "token-usage-partition-handoff": {
