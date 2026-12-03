@@ -1,0 +1,67 @@
+{
+  "candidate_base": "785a41d8fdb0b0a18b59cf425035030e2aef0dd0",
+  "candidate_dirty": false,
+  "elapsed_ms": 229,
+  "passed": null,
+  "protocol_anchor": "785a41d8fdb0b0a18b59cf425035030e2aef0dd0",
+  "protocol_digest": "55c40d0892c898005dc4acb4ac7518fa0f72c67e56ad44a3d57449a404a87c1a",
+  "rows": {
+    "changed-worktree": {
+      "reads": {
+        "bytes": 19,
+        "opens": 1
+      },
+      "result": {
+        "checked": 1,
+        "issues": {
+          "unpriced-image-width-frontier": "frozen-check-failed"
+        },
+        "pass_": false,
+        "version": 1
+      },
+      "tracked_protocols": 1
+    },
+    "full": {
+      "reads": {
+        "bytes": 200378,
+        "opens": 122
+      },
+      "result": {
+        "checked": 61,
+        "issues": {},
+        "pass_": true,
+        "version": 1
+      },
+      "tracked_protocols": 61
+    },
+    "quick": {
+      "reads": {
+        "bytes": 0,
+        "opens": 0
+      },
+      "result": {
+        "checked": 61,
+        "issues": {},
+        "pass_": true,
+        "version": 1
+      },
+      "tracked_protocols": 61
+    },
+    "single": {
+      "reads": {
+        "bytes": 1624,
+        "opens": 2
+      },
+      "result": {
+        "checked": 1,
+        "issues": {},
+        "pass_": true,
+        "version": 1
+      },
+      "tracked_protocols": 1
+    }
+  },
+  "suite": "single-read-pinned-protocol",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
