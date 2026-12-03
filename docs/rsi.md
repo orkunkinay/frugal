@@ -315,6 +315,12 @@ The matched profiling run compared three revisions over 12 repeats per 240-file 
 
 The scanner also traces configured TypeScript aliases beginning with `#`. Four fixtures recovered both the route's provider dependency and the effect of editing its helper. Five controls preserved relative imports, ignored masked or malformed specifiers, and kept the nearest project scope. Source reads stayed the same. TypeScript path mappings describe resolution in source and do not establish runtime behavior. [Alias evidence](../rsi/evidence/hash-prefixed-typescript-aliases.json) · [TypeScript paths](https://www.typescriptlang.org/tsconfig/paths.html)
 
+For Node package maps the scanner uses the nearest reviewed manifest, including when it appears later in the scan. Exact relative paths matched Node in the fixtures. The wildcard trial added five links and removed an invalid trailing-slash link. A more specific blocked or conditional mapping prevents a fallback to a broader wildcard. Both trials preserved source read counts. Run the exact trial from its recorded candidate revision to reproduce the earlier exact-only result. [Exact map evidence](../rsi/evidence/node-exact-local-package-imports.json) · [Wildcard evidence](../rsi/evidence/node-local-package-import-patterns.json) · [Node package imports](https://nodejs.org/api/packages.html#subpath-imports)
+
+```sh
+python3 benchmarks/rsi_node_import_patterns.py --anchor 1eed378 --baseline 05106c4
+```
+
 ## Bounded active history
 
 `archive decision <id>` or `archive lesson <id>` removes explicitly selected entries from active state once Git holds the same records. Decision artifacts must also exist at that commit with the stored checksum. Queued work stays active. The receipt gives the commit and path for recovering the selected entries with `git show`. [Evidence](../rsi/evidence/bounded-archive.json)
