@@ -1,0 +1,113 @@
+{
+  "candidate_base": "08b026353b91a70b3eebd00627457dcb1e1c0d9b",
+  "candidate_dirty": false,
+  "elapsed_ms": 367,
+  "passed": null,
+  "protocol_anchor": "08b026353b91a70b3eebd00627457dcb1e1c0d9b",
+  "protocol_digest": "c564cba094b5a9bcdce7b58ad05c5f86481c4e41b5a1847fb8ea259d90d74bb9",
+  "rows": {
+    "blocked": {
+      "imports": [],
+      "providers": [],
+      "reads": 4,
+      "report": "617710d4d08c02a784524c869b08006085d28284e85954cb4e824f9d9918dceb",
+      "runtime": "ERR_PACKAGE_IMPORT_NOT_DEFINED",
+      "truncated": false
+    },
+    "capped": {
+      "imports": [],
+      "providers": [],
+      "reads": 2,
+      "report": "9328b547a78f86f16c442249bac71a3966e90114979dc203a913442bc973774b",
+      "runtime": "lib/cost.mjs",
+      "truncated": true
+    },
+    "conditional": {
+      "imports": [],
+      "providers": [],
+      "reads": 3,
+      "report": "6785bf830b8c653ed04627f87ca1c8f7b4c1163b06f8c360b52865a1433bbb54",
+      "runtime": "lib/cost.mjs",
+      "truncated": false
+    },
+    "exact": {
+      "imports": [],
+      "providers": [],
+      "reads": 3,
+      "report": "6785bf830b8c653ed04627f87ca1c8f7b4c1163b06f8c360b52865a1433bbb54",
+      "runtime": "lib/cost.mjs",
+      "truncated": false
+    },
+    "external": {
+      "imports": [],
+      "providers": [],
+      "reads": 3,
+      "report": "6785bf830b8c653ed04627f87ca1c8f7b4c1163b06f8c360b52865a1433bbb54",
+      "runtime": "ERR_MODULE_NOT_FOUND",
+      "truncated": false
+    },
+    "focused": {
+      "imports": [],
+      "providers": [],
+      "reads": 3,
+      "report": "9248893b9749bf5c8f9aa758e9c8d45e8ceead391da14dedf6ad50ff2ac02448",
+      "runtime": "ERR_PACKAGE_IMPORT_NOT_DEFINED",
+      "truncated": false
+    },
+    "nearest": {
+      "imports": [],
+      "providers": [],
+      "reads": 5,
+      "report": "8b81aed486c0ac3ab65049e8e2f840539df695d9805e364e4c9aaa20a1394345",
+      "runtime": "app/lib/inner.mjs",
+      "truncated": false
+    },
+    "nodes-dir": {
+      "imports": [],
+      "providers": [],
+      "reads": 3,
+      "report": "6785bf830b8c653ed04627f87ca1c8f7b4c1163b06f8c360b52865a1433bbb54",
+      "runtime": "ERR_INVALID_PACKAGE_TARGET",
+      "truncated": false
+    },
+    "outside": {
+      "imports": [],
+      "providers": [],
+      "reads": 3,
+      "report": "6785bf830b8c653ed04627f87ca1c8f7b4c1163b06f8c360b52865a1433bbb54",
+      "runtime": "ERR_INVALID_PACKAGE_TARGET",
+      "truncated": false
+    },
+    "symlink": {
+      "imports": [],
+      "providers": [],
+      "reads": 3,
+      "report": "6785bf830b8c653ed04627f87ca1c8f7b4c1163b06f8c360b52865a1433bbb54",
+      "runtime": "ERR_PACKAGE_IMPORT_NOT_DEFINED",
+      "truncated": false
+    },
+    "typescript": {
+      "imports": [
+        "lib/typed.ts"
+      ],
+      "providers": [
+        "ai-api"
+      ],
+      "reads": 5,
+      "report": "667f5ad4d0422966bce564e4df2791c439c5e411b139eea229ef99068b2526fb",
+      "runtime": "lib/cost.mjs",
+      "truncated": false
+    },
+    "wildcard": {
+      "imports": [],
+      "providers": [],
+      "reads": 3,
+      "report": "6785bf830b8c653ed04627f87ca1c8f7b4c1163b06f8c360b52865a1433bbb54",
+      "runtime": "lib/cost.mjs",
+      "truncated": false
+    }
+  },
+  "suite": "node-exact-local-package-imports",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
