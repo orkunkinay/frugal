@@ -22,6 +22,11 @@ OPERATION_CLASSES = {action: category for category, actions in CLASS_ACTIONS.ite
 ACCESS_INTERFACES = ("API", "Public", "S3", "Workers")
 ACCESS_EVENT_FIELDS = {"action", "interface", "status", "response_content_length"}
 ACCESS_LIST_ACTIONS = {"ListObjectsV1", "ListObjectsV2"}
+DOCUMENTED_CLASS_A_FAILURES = {(400, "BadDigest"), (412, "PreconditionFailed")}
+AUTHENTICATION_EXCLUSIONS = {
+    (401, "Unauthorized"), (403, "AccessDenied"), (403, "ExpiredRequest"),
+    (403, "RequestTimeTooSkewed"), (403, "SignatureDoesNotMatch"),
+}
 
 
 def unmeasured_operation_usage(account):
@@ -31,14 +36,49 @@ def unmeasured_operation_usage(account):
 
 def access_label(value):
     if value is not None and (not isinstance(value, str) or not 1 <= len(value) <= 128):
-        raise ValueError("access log action and interface must be short labels or null")
+        raise ValueError("access evidence labels must be short strings or null")
     return value
+
+
+def failure_class(action, status, error_code):
+    response = status, error_code
+    if action == "PutObject" and response in DOCUMENTED_CLASS_A_FAILURES:
+        return "documented_class_a"
+    if response in AUTHENTICATION_EXCLUSIONS:
+        return "authentication_excluded"
+    return "unresolved"
+
+
+def failed_responses(document, account, scope, period):
+    if not isinstance(document, dict) or document.keys() != {"account", "scope", "window", "groups"}:
+        raise ValueError("expected reviewed failure groups and linked scope")
+    if document["account"] != account or document["scope"] != scope or utc_window(document["window"]) != period:
+        raise ValueError("failure response groups must match account, scope and window")
+    groups = document["groups"]
+    if not isinstance(groups, list) or len(groups) > 10000:
+        raise ValueError("provide at most 10000 redacted failure groups")
+    counts = dict(documented_class_a=0, authentication_excluded=0, unresolved=0)
+    seen = set()
+    for row in groups:
+        if not isinstance(row, dict) or row.keys() != {"action", "status", "error_code", "count"}:
+            raise ValueError("failure groups require only action, status, error code and count")
+        action, code = access_label(row["action"]), access_label(row["error_code"])
+        status, amount = row["status"], number(row["count"])
+        if type(status) is not int or not 400 <= status < 600 or amount != amount.to_integral_value():
+            raise ValueError("failure groups require an HTTP error status and a whole response count")
+        identity = action, status, code
+        if identity in seen:
+            raise ValueError("failure groups must not repeat an action, status and error code")
+        seen.add(identity)
+        counts[failure_class(*identity)] += int(amount)
+    return dict(physical_responses=sum(counts.values()), **counts)
 
 
 def access_log_snapshot(document):
     """Describe supplied best-effort events without assigning billing quantities."""
     versioned(document)
-    if set(document) != {"version", "account", "scope", "window", "events"}:
+    required = {"version", "account", "scope", "window", "events"}
+    if not required <= document.keys() <= required | {"failure_responses"}:
         raise ValueError("expected a redacted R2 Data Access Logs envelope")
     account, scope = (identifier(document[key]) for key in ("account", "scope"))
     period = utc_window(document["window"])
@@ -71,11 +111,14 @@ def access_log_snapshot(document):
         unknown_length += length == 0
         known_length += int(length)
 
-    return dict(version=1, kind="observability", evidence="measured-export-counts", coverage="partial",
-                source="Cloudflare R2 Data Access Logs", scope=scope, window=period, events=len(events),
-                action_classes=classes, interfaces=interfaces, not_modified=modified, status_unavailable=unavailable_status,
-                response_content_length=dict(known_nonzero_bytes=known_length, missing_or_zero=unknown_length),
-                usage=unmeasured_operation_usage(account))
+    report = dict(version=1, kind="observability", evidence="measured-export-counts", coverage="partial",
+                  source="Cloudflare R2 Data Access Logs", scope=scope, window=period, events=len(events),
+                  action_classes=classes, interfaces=interfaces, not_modified=modified, status_unavailable=unavailable_status,
+                  response_content_length=dict(known_nonzero_bytes=known_length, missing_or_zero=unknown_length),
+                  usage=unmeasured_operation_usage(account))
+    if "failure_responses" in document:
+        report["failure_evidence"] = failed_responses(document["failure_responses"], account, scope, period)
+    return report
 
 
 def operations_snapshot(document):
