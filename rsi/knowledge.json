@@ -733,6 +733,18 @@
         "regression"
       ]
     },
+    "vercel-images-share-compute-credit": {
+      "conditions": "Use metered image pricing and a single Vercel account invoice scope. Use reviewed provider cache units and region. Billed cache reads require global retrieval, and transfer, delivery, legacy pricing and location differences require review.",
+      "evidence": "rsi/evidence/vercel-image-optimization-tariff.json",
+      "lesson": "The dated fixture priced 100,000 image transformations and one million each of cache read and write units at $9.40 before credit in iad1. Adding 300 GB of origin transfer used the same $20 credit, leaving a modeled single-seat total of $27.40. Omitted cache writes left the total unknown.",
+      "status": "validated",
+      "tags": [
+        "vercel",
+        "images",
+        "caching",
+        "billing"
+      ]
+    },
     "vercel-schedule-types": {
       "conditions": "Provider Schedules beta and legacy Cron Jobs have different configuration. A private source link requires an unambiguous source convention and explicit sole trigger. Actual deployment output, queue consumers and runtime configuration remain unverified.",
       "evidence": "rsi/evidence/vercel-beta-schedules.json",

@@ -1,0 +1,249 @@
+{
+  "baseline_commit": "7153423f6ff41e54e811b062bc6c2113ebe1f844",
+  "candidate_base": "1459ef7ed13dab1b3fe8cd5933b4716c51a6fe4d",
+  "candidate_dirty": false,
+  "elapsed_ms": 1,
+  "passed": true,
+  "protocol_anchor": "94ad79da46ba2867569f679743d23a9c4a4886cc",
+  "protocol_digest": "f5fdd70ecbc1e839b03917e359070001820f7851c024bd4e383d817c2575d379",
+  "rows": {
+    "catalog": {
+      "hobby": {
+        "available": [
+          "image_cache_reads",
+          "image_cache_writes",
+          "image_transformations"
+        ],
+        "prior_rates": "47f6c6b92160eb94bfd3da93dbb987acd31da2e2c363e853238a04b2cca88bc1",
+        "retrieved": "2026-12-03",
+        "sources": [
+          "https://vercel.com/docs/functions/usage-and-pricing",
+          "https://vercel.com/docs/manage-cdn-usage",
+          "https://vercel.com/docs/image-optimization/limits-and-pricing"
+        ]
+      },
+      "pro": {
+        "available": [
+          "image_cache_reads",
+          "image_cache_writes",
+          "image_transformations"
+        ],
+        "prior_rates": "bbe331a481343bebcd12e9d161909637d0e8db25f2499b0e37e381d94eb3f6d3",
+        "retrieved": "2026-12-03",
+        "sources": [
+          "https://vercel.com/docs/functions/usage-and-pricing",
+          "https://vercel.com/docs/pricing/regional-pricing",
+          "https://vercel.com/docs/pricing",
+          "https://vercel.com/docs/image-optimization/limits-and-pricing",
+          "https://vercel.com/docs/pricing/regional-pricing/iad1",
+          "https://vercel.com/docs/plans/pro-plan#monthly-credit"
+        ]
+      },
+      "revision": "2026-12-03.1"
+    },
+    "hobby-at-limit": [
+      "0",
+      "0",
+      "0",
+      [],
+      [],
+      [
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0"
+      ]
+    ],
+    "hobby-missing": [
+      null,
+      "0",
+      "0",
+      [
+        "web/image_cache_reads"
+      ],
+      [],
+      [
+        "0",
+        null,
+        "0"
+      ],
+      [
+        "0",
+        null,
+        "0"
+      ]
+    ],
+    "hobby-read-over": [
+      null,
+      "0",
+      "0",
+      [
+        "web/image_cache_reads"
+      ],
+      [],
+      [
+        "0",
+        null,
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0"
+      ]
+    ],
+    "hobby-transform-over": [
+      null,
+      "0",
+      "0",
+      [
+        "web/image_transformations"
+      ],
+      [],
+      [
+        null,
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0"
+      ]
+    ],
+    "hobby-write-over": [
+      null,
+      "0",
+      "0",
+      [
+        "web/image_cache_writes"
+      ],
+      [],
+      [
+        "0",
+        "0",
+        null
+      ],
+      [
+        "0",
+        "0",
+        "0"
+      ]
+    ],
+    "pro-covered": [
+      "20",
+      "20",
+      "15.4",
+      [],
+      [],
+      [
+        "5",
+        "0.4",
+        "4"
+      ],
+      [
+        null,
+        null,
+        null
+      ]
+    ],
+    "pro-expired": [
+      "27.4",
+      "27.4",
+      "20",
+      [],
+      [
+        "web"
+      ],
+      [
+        "5",
+        "0.4",
+        "4"
+      ],
+      [
+        null,
+        null,
+        null
+      ]
+    ],
+    "pro-future": [
+      "27.4",
+      "27.4",
+      "20",
+      [],
+      [
+        "web"
+      ],
+      [
+        "5",
+        "0.4",
+        "4"
+      ],
+      [
+        null,
+        null,
+        null
+      ]
+    ],
+    "pro-missing": [
+      null,
+      "23.4",
+      "20",
+      [
+        "web/image_cache_writes"
+      ],
+      [],
+      [
+        "5",
+        "0.4",
+        null
+      ],
+      [
+        null,
+        null,
+        null
+      ]
+    ],
+    "pro-pooled": [
+      "27.4",
+      "27.4",
+      "20",
+      [],
+      [],
+      [
+        "5",
+        "0.4",
+        "4"
+      ],
+      [
+        null,
+        null,
+        null
+      ]
+    ],
+    "pro-zero": [
+      "20",
+      "20",
+      "0",
+      [],
+      [],
+      [
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        null,
+        null,
+        null
+      ]
+    ]
+  },
+  "suite": "vercel-image-optimization-tariff",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
