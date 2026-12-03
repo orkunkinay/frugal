@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "suites": {
+    "rounded-demand-crossover-bounds": {
+      "scenarios": ["recover-ties", "bounded-large", "analytic-only", "oscillation", "credit-clipping", "capped-known", "capped-unknown", "identical", "seeded"],
+      "quality": "Use a conservative bound on each billing block surcharge to certify price direction over a range. Refine small unresolved bands against exact rounded charges within a fixed point budget. Keep oscillation and uncovered tiers unresolved when proof is unavailable. Every claimed direction must match independent exact arithmetic.",
+      "seed": 70951,
+      "trials": 80,
+      "refinement_limit": 32,
+      "minimum_percent": 75,
+      "analytic_limit": 24,
+      "expected": {
+        "recover-ties": [[0, 0, "same"], [1, 3, "higher"], [4, 4, "same"], [5, 7, "higher"], [8, 8, "same"], [9, 11, "higher"], [12, 12, "same"], [13, 15, "higher"], [16, 16, "same"]],
+        "bounded-large": [[0, 6, "higher"], [7, 1000000000000, "lower"]],
+        "analytic-only": [[0, 4, "higher"], [5, 9, "unknown"], [10, 1000000000000, "lower"]],
+        "oscillation": [[0, 100, "unknown"]],
+        "credit-clipping": [[0, 0, "same"], [1, 3, "higher"], [4, 4, "same"], [5, 7, "higher"], [8, 8, "same"]],
+        "capped-known": [[0, 0, "lower"], [1, 4, "same"], [5, 8, "higher"]],
+        "capped-unknown": [[0, 9, "unknown"]],
+        "identical": [[0, 1000000000000, "same"]]
+      }
+    }
+  }
+}

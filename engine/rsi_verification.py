@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "rounded-demand-crossover-bounds": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
+                                        "engine/git_access.py", "benchmarks/rsi_affine_bill_crossover.py"),
     "constant-cost-workload-axis": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                      "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "price-joint-workload-axis": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
@@ -408,6 +410,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "rounded-demand-crossover-bounds": ("rsi/rounded-crossover-protocol-v1.json", "benchmarks/rsi_rounded_crossover_bounds.py"),
     "constant-cost-workload-axis": ("rsi/constant-cost-workload-axis-protocol-v1.json", "benchmarks/rsi_constant_cost_workload.py"),
     "price-joint-workload-axis": ("rsi/joint-workload-axis-protocol-v1.json", "benchmarks/rsi_joint_workload_axis.py"),
     "joint-affine-account-curves": ("rsi/joint-affine-curves-protocol-v1.json", "benchmarks/rsi_joint_affine_curves.py"),
@@ -1280,6 +1283,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None, wo
             from benchmarks.rsi_constant_cost_workload import compare as compare_constant_cost_axis
 
             passed = compare_constant_cost_axis(rows, reference, contract)
+        elif suite == "rounded-demand-crossover-bounds":
+            from benchmarks.rsi_rounded_crossover_bounds import compare as compare_rounded_crossover
+
+            passed = compare_rounded_crossover(rows, reference, contract)
         elif suite == "defer-audit-history-until-valid-report":
             passed = (all(dict(row, git=reference[name]["git"]) == reference[name] for name, row in rows.items())
                       and all(rows[name]["git"] == reference[name]["git"] for name in contract["preserve"])
