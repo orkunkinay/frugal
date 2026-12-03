@@ -1026,6 +1026,7 @@
       "suite": "serial-worker-headroom-scheduling"
     },
     "shard-manifest-http-transport": {
+      "baseline_commit": "5c55a40f1eb6789c6e4a8fea3c833846cc7ddf5b",
       "estimate": {
         "confidence": ".90",
         "effort_usd": 1,
@@ -1039,8 +1040,12 @@
         "seconds": 80,
         "tokens": 5200
       },
+      "evidence": "rsi/evidence/shard-manifest-http-transport.json",
+      "evidence_sha256": "ea9b3e0469b90074361ea01668d22a6c7a8a78f1f208da855ac0b25444185745",
+      "experiment_elapsed_ms": "1103",
       "hypothesis": "HTTP/2 header compression can reverse the stable shard-manifest transfer advantage, while revalidating the cached root conditionally can recover the savings.",
-      "status": "queued",
+      "protocol_anchor": "31f8590959f98eadf6ea9ca2cc705438b1372149",
+      "status": "accepted",
       "suite": "shard-manifest-http-transport"
     },
     "shard-manifest-revalidation": {
