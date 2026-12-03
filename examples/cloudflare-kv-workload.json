@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "scope": "illustrative-cloudflare-account",
+  "workload": "workers-and-kv",
+  "coverage": "partial",
+  "currency": "USD",
+  "accounts": {
+    "workers": "cloudflare-workers-paid",
+    "kv": "cloudflare-kv-paid-usage"
+  },
+  "required_meters": {
+    "workers/requests": "count",
+    "kv/kv_keys_read": "count",
+    "kv/kv_keys_written": "count",
+    "kv/kv_keys_deleted": "count",
+    "kv/kv_list_requests": "count",
+    "kv/kv_storage_gb_month": "GB-month",
+    "kv/kv_full_month_namespaces": "count"
+  },
+  "variables": {
+    "requests": {"value": 11000000, "evidence": "assumed", "source": "Illustrative Worker requests"},
+    "reads": {"value": 14000000, "evidence": "assumed", "source": "Account-wide keys read including missing keys"},
+    "writes": {"value": 2000000, "evidence": "assumed", "source": "Account-wide keys written"},
+    "deletes": {"value": 3000000, "evidence": "assumed", "source": "Account-wide keys deleted"},
+    "lists": {"value": 4000000, "evidence": "assumed", "source": "Account-wide list requests"},
+    "storage": {"value": 5, "evidence": "assumed", "source": "Pooled billed GB-month in this example"},
+    "namespaces": {"value": 1050, "evidence": "assumed", "source": "Cloudflare full-month namespace example"}
+  },
+  "terms": [
+    {"meter": "workers/requests", "unit": "count", "expression": "requests", "source": "Worker invocations"},
+    {"meter": "kv/kv_keys_read", "unit": "count", "expression": "reads", "source": "All key reads"},
+    {"meter": "kv/kv_keys_written", "unit": "count", "expression": "writes", "source": "All key writes"},
+    {"meter": "kv/kv_keys_deleted", "unit": "count", "expression": "deletes", "source": "All key deletes"},
+    {"meter": "kv/kv_list_requests", "unit": "count", "expression": "lists", "source": "All list requests"},
+    {"meter": "kv/kv_storage_gb_month", "unit": "GB-month", "expression": "storage", "source": "Pooled KV storage"},
+    {"meter": "kv/kv_full_month_namespaces", "unit": "count", "expression": "namespaces", "source": "Monthly namespace inventory"}
+  ]
+}
