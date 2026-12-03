@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "scope": "illustrative-d1-monthly-inventory",
+  "workload": "worker-and-database",
+  "coverage": "partial",
+  "currency": "USD",
+  "accounts": {
+    "workers": "cloudflare-workers-paid",
+    "inventory": "cloudflare-d1-storage-paid"
+  },
+  "required_meters": {
+    "workers/requests": "count",
+    "workers/cpu_ms": "ms",
+    "workers/d1_rows_read": "count",
+    "workers/d1_rows_written": "count",
+    "inventory/d1_storage_gb_month": "GB-month",
+    "inventory/d1_databases": "count"
+  },
+  "variables": {
+    "requests": {"value": 15000000, "evidence": "assumed", "source": "Illustrative Worker requests"},
+    "cpu": {"value": 30000000, "evidence": "assumed", "source": "Illustrative Worker CPU"},
+    "reads": {"value": 25001000000, "evidence": "assumed", "source": "Illustrative D1 rows read"},
+    "writes": {"value": 51000000, "evidence": "assumed", "source": "Illustrative D1 rows written"},
+    "storage": {"value": "7.5", "evidence": "assumed", "source": "Illustrative pooled billed D1 storage"},
+    "databases": {"value": 100020, "evidence": "assumed", "source": "Cloudflare full-month database count example"}
+  },
+  "terms": [
+    {"meter": "workers/requests", "unit": "count", "expression": "requests", "source": "Worker traffic"},
+    {"meter": "workers/cpu_ms", "unit": "ms", "expression": "cpu", "source": "Worker CPU"},
+    {"meter": "workers/d1_rows_read", "unit": "count", "expression": "reads", "source": "D1 reads"},
+    {"meter": "workers/d1_rows_written", "unit": "count", "expression": "writes", "source": "D1 writes"},
+    {"meter": "inventory/d1_storage_gb_month", "unit": "GB-month", "expression": "storage", "source": "Pooled D1 storage"},
+    {"meter": "inventory/d1_databases", "unit": "count", "expression": "databases", "source": "Full-month D1 databases"}
+  ]
+}

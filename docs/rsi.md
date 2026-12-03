@@ -594,6 +594,8 @@ An executed plan can now carry per-helper self time into measured policies. Incl
 
 The D1 statement importer keeps rows read and written separate. In a matched synthetic replay, the read rule passed with 4,990 fewer rows, and the write rule rejected five additional writes. Reviewed outputs matched. Fifteen controls covered incomplete scopes, unavailable metadata, failures, zero and redaction. The paired run took 35 ms including the importer CLI. These are fixture values. [Measured policy evidence](../rsi/evidence/d1-query-row-evidence.json) · [D1 result fields](https://developers.cloudflare.com/d1/worker-api/return-object/)
 
+Nine inventory pricing controls retained the existing rate profiles and reproduced the published $2 overage for 100,020 full-month databases. A 7.5 GB-month example added $1.875 for storage. Combining both with $7.501 in Workers and row charges yielded an $11.376 modeled subtotal with one subscription fee. An unavailable database count kept the total unknown. The paired calculation took 1 ms locally. [Tariff evidence](../rsi/evidence/d1-storage-database-tariff.json) · [Runnable example](../references/providers-cloudflare.md#price-monthly-d1-inventory)
+
 ## Price discrete monthly billing units
 
 A priced meter can now round its monthly post-allowance quantity once before marginal pricing. In the million-operation fixture, one physical operation above the allowance occupied one billing block. The quote kept the observed overage of one beside the billable quantity of one million. Fifteen named cases and 120 rational comparisons covered exact boundaries, tiers, credits and unavailable prices. Exact decimals down to 30 places and legacy quote output matched. The local suite took 6 ms. [Rounding evidence](../rsi/evidence/rounded-monthly-billable-quantities.json) · [R2 billing units](https://developers.cloudflare.com/r2/pricing/)
@@ -979,6 +981,7 @@ python3 benchmarks/rsi_conserved_outcome_ratios.py --anchor c9fa8ee --baseline 1
 python3 benchmarks/rsi_audit_shared_worktree_reads.py --anchor 87e8553 --baseline 242cba3
 python3 benchmarks/rsi_lazy_audit_history.py --anchor 6667688 --baseline 0628a39
 python3 benchmarks/rsi_d1_row_metadata.py --anchor 73344a8 --baseline afae0a6
+python3 benchmarks/rsi_d1_storage_prices.py --anchor 29f005e --baseline a22f1c3
 python3 benchmarks/rsi_cloudflare_queues_pricing.py --anchor 952fe33 --baseline 7165cca
 python3 benchmarks/rsi_queue_message_chunks.py --anchor 3872b7b --baseline a37083d
 python3 benchmarks/rsi_queue_ack_isolation.py --anchor d168aff --baseline d30b21c
