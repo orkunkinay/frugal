@@ -88,6 +88,14 @@ The replay takes adjacent pairs from the last eight snapshot dates at or before 
 
 A new workload mix can exceed every previous case. Use the dated results to compare scenarios. Ordinary budget and event forecasts keep their existing inputs and results. [Example](../examples/aligned-replay-series.json) · [Paired evidence](../rsi/evidence/aligned-usage-replay.json)
 
+### Bound shared peak usage
+
+Run `python3 scripts/frugal.py bound-peaks examples/aligned-peak-overlay.json` to combine known background demand and an additional workload. In the example each has a peak of 450 connections. The combined peak is 480–500 because the largest component peaks occur in different windows. Pricing 900 would put this illustrative scope over its Realtime connection allowance.
+
+Use a single scope when billing follows one combined peak. Where the provider sums peaks by project, supply one scope per project. For each UTC bucket, give the reviewed `[floor, peak]` for both `common` and `added`. Both values must describe the same disjoint workload component for the entire bucket. The upper bound adds both peaks within each bucket. The lower bound pairs each peak with the other component's floor. Frugal takes the highest bounds across buckets before summing independently billed scopes.
+
+A null input, missing tail or partial billed scope leaves the upper bound open. Use measurements with enough time resolution to detect meaningful overlap. Results describe a projected combined peak under the reviewed envelopes. [Aligned bounds evidence](../rsi/evidence/bound-aligned-peak-overlays.json) · [Coincident demand in energy measurement](https://www.nrel.gov/docs/fy17osti/68566.pdf#page=15)
+
 ## Compare architectures
 
 [Architecture comparison guide](compare-workloads.md#compare-architectures)

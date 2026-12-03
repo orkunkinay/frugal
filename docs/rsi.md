@@ -142,6 +142,14 @@ An independent pool replay then compared private publishers with the authorizati
 python3 benchmarks/rsi_private_publisher_pool.py --anchor 187a3e2 --baseline 98c1554
 ```
 
+## Aligned shared peaks
+
+The overlay bound matched all 120 exhaustively enumerated cases. It reduced the upper bound in 39 relative to adding independent whole-window peaks. In the illustrative connection fixture, the aligned range of 480–500 cleared the included allowance at both ends. Independent peaks gave 900 and a modeled $10 overage. Partial or truncated observations still returned no upper number. The paired suite took 11 ms. [Bounds evidence](../rsi/evidence/bound-aligned-peak-overlays.json)
+
+```sh
+python3 benchmarks/rsi_aligned_peak_overlay.py --anchor e66e052 --baseline 9fd2ef3
+```
+
 ## Shared observer polling
 
 A local Query Core 5.108.4 experiment tested whether consolidation would reduce endpoint fetches. Across 30 matched cases, timer registrations fell from 694 to 255 and callbacks from 286 to 182. Both variants initiated 117 mocked query functions. Three rotating traces shifted fetch times enough to change sampled versions. The network savings hypothesis failed. The test used one application cache key at a time, a synthetic clock and mocked latency. It did not measure browser timer throttling, production traffic or infrastructure charges. [Rejected experiment](../rsi/evidence/tanstack-shared-polling-wire-savings.json) · [TanStack polling semantics](https://tanstack.com/query/latest/docs/framework/react/guides/polling)

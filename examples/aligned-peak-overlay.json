@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "scope": "synthetic-overlay",
+  "unit": "count",
+  "coverage": "complete",
+  "window": {
+    "start": "2026-11-01T00:00:00Z",
+    "end": "2026-12-01T00:00:00Z"
+  },
+  "scopes": {
+    "project-demo": [
+      {
+        "through": "2026-11-16T00:00:00Z",
+        "common": [
+          0,
+          450
+        ],
+        "added": [
+          0,
+          30
+        ]
+      },
+      {
+        "through": "2026-12-01T00:00:00Z",
+        "common": [
+          30,
+          50
+        ],
+        "added": [
+          0,
+          450
+        ]
+      }
+    ]
+  }
+}
