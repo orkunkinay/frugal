@@ -1,0 +1,57 @@
+{
+  "candidate_base": "0422c95d07ce14181a3e8ffb1dbd0b604ba3cf9f",
+  "candidate_dirty": false,
+  "elapsed_ms": 14,
+  "passed": null,
+  "protocol_anchor": "0422c95d07ce14181a3e8ffb1dbd0b604ba3cf9f",
+  "protocol_digest": "2b1ad5669909afef9761437ed8536c0819ff2dd750a23f3c30110f3d50d7d3b1",
+  "rows": {
+    "cli": null,
+    "different-defaults": null,
+    "invalid-mode": null,
+    "invalid-order": null,
+    "legacy": {
+      "apply_to": null,
+      "brackets": [
+        [
+          0,
+          600000
+        ]
+      ],
+      "points": [
+        [
+          0,
+          "lower",
+          "-0.960089088"
+        ],
+        [
+          600000,
+          "higher",
+          "0.019710912"
+        ],
+        [
+          650000,
+          "higher",
+          "0.101360912"
+        ],
+        [
+          1000000,
+          "higher",
+          "0.672910912"
+        ]
+      ],
+      "simulations": 2,
+      "ties": []
+    },
+    "mismatched": null,
+    "missing-axis": null,
+    "read-headroom": null,
+    "saturated": null,
+    "stale": null,
+    "unknown": null,
+    "write-headroom": null
+  },
+  "suite": "matched-demand-cost-sweep",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
