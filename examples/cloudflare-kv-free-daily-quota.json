@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "kind": "projected",
+  "scope": "illustrative-workers-kv-account",
+  "disjoint_cohorts": true,
+  "window": {
+    "start": "2026-12-01T00:00:00Z",
+    "end": "2026-12-04T00:00:00Z"
+  },
+  "meters": {
+    "kv_keys_read": {
+      "limit": 100000,
+      "coverage": "complete",
+      "cohorts": [
+        {
+          "window": {"start": "2026-12-01T08:00:00Z", "end": "2026-12-02T20:00:00Z"},
+          "count": 200001
+        }
+      ]
+    },
+    "kv_list_requests": {
+      "limit": 1000,
+      "coverage": "partial",
+      "cohorts": [
+        {
+          "window": {"start": "2026-12-03T12:00:00Z", "end": "2026-12-03T15:00:00Z"},
+          "count": 380
+        }
+      ]
+    }
+  }
+}

@@ -40,3 +40,9 @@ When you also supply `events`, `headroom.conditional` gives a separate forecast 
 When a meter is missing at the cutoff, `last_observed` can show its latest usable historical amount and age relative to the cutoff. It stays outside the current usage, price and budget calculation. A conflicting unit or decreasing historical counter produces `history_warning` instead.
 
 Set `"weekday": true` on a cumulative series to evaluate a separate weekday estimate. A meter needs at least 21 consecutive daily increments. Frugal fits medians by weekday, holds out the most recent seven days, and emits a projection only if that holdout's absolute error drops by at least 20%. The result can miss a change in future demand. Ordinary usage, prices, and budget decisions keep their existing basis. [Forecast accuracy and time-series evaluation](https://otexts.com/fpp3/toolbox.html)
+
+## Daily operation quotas
+
+Run `python3 scripts/frugal.py check-daily-quota examples/cloudflare-kv-free-daily-quota.json` to check a separate limit for each UTC day. Provide one scope, a whole-day UTC analysis window, and one limit per meter. For each disjoint cohort, give the exact count and the half-open window in which those operations happened or are projected. Overlapping time windows are allowed when the counts cover different operations. Mark coverage partial if other operations may be missing. [Runnable example](../examples/cloudflare-kv-free-daily-quota.json)
+
+`within` means every allocation fits. `exceeds` means every allocation breaks the limit on at least one day. Its witness gives an interval whose contained operations exceed the combined capacity for those days. `allocation-dependent` means the actual breakdown could change the answer. `unresolved` indicates incomplete coverage without a demonstrated breach. This command reports an analysis result and leaves admission to the provider or an application guard. [Runtime guardrails](runtime.md)
