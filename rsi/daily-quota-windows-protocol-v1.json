@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "suites": {
+    "daily-quota-window-bounds": {
+      "scenarios": [
+        "forced-over-two-days", "coupled-windows", "flexible", "guaranteed", "incomplete",
+        "partial-exceeds", "zero", "midnight-crossing", "large", "generated", "invalid", "cli"
+      ],
+      "quality": "Compute exact tight daily peak bounds for independently allocatable, disjoint counted operations in UTC windows. Reject inconsistent inputs, never certify incomplete coverage, and explain a provable breach with the forcing interval. Preserve verified free-plan limits as reviewed inputs instead of monthly equivalents.",
+      "trials": 120,
+      "cases": {
+        "forced-over-two-days": [3, 100000, [[0, 1, 200001]], true],
+        "coupled-windows": [4, 5, [[0, 1, 8], [1, 2, 8]], true],
+        "flexible": [2, 100000, [[0, 1, 150000]], true],
+        "guaranteed": [3, 100, [[0, 1, 45], [1, 2, 55]], true],
+        "incomplete": [2, 100, [[0, 1, 10]], false],
+        "partial-exceeds": [3, 100, [[1, 1, 101]], false],
+        "zero": [2, 0, [], true],
+        "midnight-crossing": [2, 5, [[0, 1, 8], [1, 1, 2]], true],
+        "large": [62, 1000000000000000000000000, [[0, 61, 62000000000000000000000000]], true]
+      },
+      "expected": {
+        "forced-over-two-days": [100001, 200001, "exceeds"],
+        "coupled-windows": [6, 16, "exceeds"],
+        "flexible": [75000, 150000, "allocation-dependent"],
+        "guaranteed": [34, 100, "within"],
+        "incomplete": [5, null, "unresolved"],
+        "partial-exceeds": [101, null, "exceeds"],
+        "zero": [0, 0, "within"],
+        "midnight-crossing": [5, 10, "allocation-dependent"],
+        "large": [1000000000000000000000000, 62000000000000000000000000, "allocation-dependent"]
+      },
+      "witness": {
+        "start": "2026-12-01T00:00:00Z",
+        "end": "2026-12-03T00:00:00Z",
+        "known_count": 200001,
+        "capacity": 200000
+      }
+    }
+  }
+}

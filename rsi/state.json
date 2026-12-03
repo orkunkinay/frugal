@@ -414,6 +414,24 @@
       "status": "accepted",
       "suite": "d1-partial-index-tradeoff"
     },
+    "daily-quota-window-bounds": {
+      "estimate": {
+        "confidence": ".90",
+        "effort_usd": 2,
+        "experiment_usd": 0,
+        "generalisability": ".88",
+        "impact_usd": 43,
+        "implementation_usd": 6,
+        "information_usd": 18,
+        "risk": "low",
+        "risk_usd": 2,
+        "seconds": 100,
+        "tokens": 6300
+      },
+      "hypothesis": "A daily quota check using reviewed operation windows can prove or bound overload when equivalent monthly totals would hide a burst.",
+      "status": "queued",
+      "suite": "daily-quota-window-bounds"
+    },
     "decision-led-joint-credit-refinement": {
       "baseline_commit": "0870c199838679373f935c26988fd3a0a41bc624",
       "estimate": {
@@ -482,29 +500,6 @@
       "protocol_anchor": "5aa223bfe3d61b5809c80f2dcdf90dafc67ba054",
       "status": "accepted",
       "suite": "durable-object-compute-tariff"
-    },
-    "durable-object-external-gate-signal": {
-      "baseline_commit": "d4a6c1f2c8cd9e7d510879e3a46eec82478d4b47",
-      "estimate": {
-        "confidence": ".86",
-        "effort_usd": 2,
-        "experiment_usd": 0,
-        "generalisability": ".8",
-        "impact_usd": 61,
-        "implementation_usd": 7,
-        "information_usd": 25,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 50,
-        "tokens": 6600
-      },
-      "evidence": "rsi/evidence/durable-object-external-gate-signal.json",
-      "evidence_sha256": "f917c29b53c62e7221b69be388f718f41a2aa6fc5c63bd70e7ca23ab9bda7996",
-      "experiment_elapsed_ms": "9",
-      "hypothesis": "Recognize direct external waits in Durable Object request gates and surface the measured independent-routing workflow without mislabeling storage, setup or inactive closures.",
-      "protocol_anchor": "2dfb58112e4e0ed206fcf795a48da8b11422632c",
-      "status": "accepted",
-      "suite": "durable-object-external-gate-signal"
     },
     "durable-object-independent-routing": {
       "baseline_commit": "c7eee8afa402a25ab1d5a9b7f0aade95ef5f7515",
