@@ -25,7 +25,7 @@
       },
       "expected": {
         "substitution": {"range": ["160", "160"], "ordinary_high": "260", "ordinary_budget": "reaches_limit", "unseen_mix": "260"},
-        "surge": {"range": ["80", "320"], "ordinary_high": "320", "ordinary_budget": "reaches_limit"}
+        "surge": {"range": ["80", "280"], "ordinary_high": "280", "ordinary_budget": "reaches_limit"}
       }
     }
   }
