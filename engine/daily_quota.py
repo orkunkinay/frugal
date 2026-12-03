@@ -41,7 +41,7 @@ def load_cohorts(rows, first, end):
         yield start_day, last_day, operation_count(row.get("count"))
 
 
-def peak_bounds(cohorts, days):
+def allocation_bounds(cohorts, days, limit):
     contained = [[0] * days for _ in range(days)]
     delta = [0] * (days + 1)
     for first, last, count in cohorts:
@@ -54,8 +54,11 @@ def peak_bounds(cohorts, days):
     # days, and an interval cohort cannot span disconnected parts of that set.
     minimum = 0
     witness = (0, 0, 0)
+    excess = [0] * (days + 1)
+    selected = [None] * days
     for first in range(days - 1, -1, -1):
         starting_here = 0
+        excess[first] = excess[first + 1]
         for last in range(first, days):
             starting_here += contained[first][last]
             count = starting_here
@@ -67,30 +70,52 @@ def peak_bounds(cohorts, days):
             if required > minimum:
                 minimum = required
                 witness = (first, last, count)
+            # A set of constrained days consists of disjoint intervals. Its
+            # shortage is the contained demand minus the available capacity.
+            shortage = count - limit * length
+            if shortage > 0 and shortage + excess[last + 1] > excess[first]:
+                excess[first] = shortage + excess[last + 1]
+                selected[first] = last
 
     current = maximum = 0
     for change in delta[:-1]:
         current += change
         maximum = max(current, maximum)
-    return minimum, maximum, witness
+    intervals = []
+    index = 0
+    while index < days:
+        last = selected[index]
+        if last is None:
+            index += 1
+        else:
+            intervals.append((index, last, contained[index][last]))
+            index = last + 1
+    return minimum, maximum, witness, excess[0], intervals
 
 
 def utc_midnight(first, days):
     return (first + timedelta(days=days)).date().isoformat() + "T00:00:00Z"
 
 
+def quota_window(first, bound, limit):
+    left, last, forced = bound
+    return dict(start=utc_midnight(first, left), end=utc_midnight(first, last + 1),
+                known_count=forced, capacity=limit * (last - left + 1))
+
+
 def meter_bounds(row, first, end):
     if not isinstance(row, dict) or row.get("coverage") not in ("complete", "partial"):
         raise ValueError("each meter needs complete or partial usage coverage")
     limit = operation_count(row.get("limit"))
-    low, high, (left, last, forced) = peak_bounds(load_cohorts(row.get("cohorts"), first, end), (end - first).days)
-    if row["coverage"] == "partial":
+    days = (end - first).days
+    low, high, pressure, unplaced, intervals = allocation_bounds(load_cohorts(row.get("cohorts"), first, end), days, limit)
+    complete = row["coverage"] == "complete"
+    if not complete:
         high = None
     witness = None
     if low > limit:
         status = "exceeds"
-        witness = dict(start=utc_midnight(first, left), end=utc_midnight(first, last + 1),
-                       known_count=forced, capacity=limit * (last - left + 1))
+        witness = quota_window(first, pressure, limit)
     elif high is None:
         status = "unresolved"
     elif high <= limit:
@@ -98,7 +123,9 @@ def meter_bounds(row, first, end):
     else:
         status = "allocation-dependent"
     return dict(coverage=row["coverage"], limit=limit, peak=dict(lower=low, upper=high),
-                status=status, witness=witness)
+                status=status, witness=witness,
+                minimum_unplaced=dict(lower=unplaced, upper=unplaced if complete else None),
+                excess_windows=[quota_window(first, interval, limit) for interval in intervals])
 
 
 def daily_quota(document):
