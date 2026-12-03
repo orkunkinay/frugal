@@ -1204,29 +1204,6 @@
       "status": "queued",
       "suite": null
     },
-    "structural-financial-pair-screening": {
-      "baseline_commit": "ca7d5c0c79cd301b39d2d1876793c0c3da2fbc08",
-      "estimate": {
-        "confidence": ".95",
-        "effort_usd": 6,
-        "experiment_usd": 0,
-        "generalisability": ".98",
-        "impact_usd": 194,
-        "implementation_usd": 14,
-        "information_usd": 69,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 74,
-        "tokens": 7250
-      },
-      "evidence": "rsi/evidence/structural-financial-pair-screening.json",
-      "evidence_sha256": "5698347d0d214ebd5f3d11b705f08dd48dba63fda8b7f6b2ebac5e8a71f68fa0",
-      "experiment_elapsed_ms": "138",
-      "hypothesis": "Static model dependencies and shared tariff scopes can screen rare two-variable interactions before paying to simulate every pair. Keep suggestions bounded and validate with the existing four-corner sensitivity evaluator.",
-      "protocol_anchor": "5750fc8b4b244bc584e185cb2b3318d4c8c8f0d0",
-      "status": "accepted",
-      "suite": "structural-financial-pair-screening"
-    },
     "support-larger-legacy-lesson-snapshots": {
       "baseline_commit": "d438a8842840048f310f544d3008e22c3f85f7c5",
       "estimate": {
@@ -1272,29 +1249,6 @@
       "protocol_anchor": "e98be4d2694abb773c24216f44e0eb3c5c3b1b8d",
       "status": "accepted",
       "suite": "token-usage-partition-handoff"
-    },
-    "unknown-shared-meter-position": {
-      "baseline_commit": "fe04ae515c6813f6f232b6c80b60ebf299e4acca",
-      "estimate": {
-        "confidence": ".93",
-        "effort_usd": 5,
-        "experiment_usd": 0,
-        "generalisability": ".96",
-        "impact_usd": 155,
-        "implementation_usd": 12,
-        "information_usd": 48,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 54,
-        "tokens": 6900
-      },
-      "evidence": "rsi/evidence/unknown-shared-meter-position.json",
-      "evidence_sha256": "6f44fc4ded0327d04434456063d282860c96e1dce7cc95563f2cf6eb9a957b23",
-      "experiment_elapsed_ms": "74",
-      "hypothesis": "One changed meter with a missing shared quantity can still permit a robust decision. Reuse exact marginal tariff bounds and test when the worst paid block can or cannot reverse other savings.",
-      "protocol_anchor": "c1e9446df54ea3d87bfc89f5ec66e39619b11aa9",
-      "status": "accepted",
-      "suite": "unknown-shared-meter-position"
     },
     "usage-bound-budget-cli-gate": {
       "baseline_commit": "1e4494b956a32a9bb2a6c61c33f0248e49ddda17",
