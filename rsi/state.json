@@ -1123,6 +1123,7 @@
       "suite": "shared-drain-spool-retention"
     },
     "shared-verified-worktree-pin-reads": {
+      "baseline_commit": "242cba3f3442a24d4a10d4d83dae9a88e937933f",
       "estimate": {
         "confidence": ".92",
         "effort_usd": 6,
@@ -1136,8 +1137,12 @@
         "seconds": 85,
         "tokens": 8500
       },
+      "evidence": "rsi/evidence/shared-verified-worktree-pin-reads.json",
+      "evidence_sha256": "55fcd8a0f286312a67fa9087420709c26978db37208de328a57db93858204b9c",
+      "experiment_elapsed_ms": "675",
       "hypothesis": "Reuse repeated successful worktree pin checks during one deep audit, with final byte rechecks and default verification on any change, so shared pinned helpers do not dominate local file reads.",
-      "status": "queued",
+      "protocol_anchor": "87e85538b7de97895851014f56205ad301adf08f",
+      "status": "accepted",
       "suite": "shared-verified-worktree-pin-reads"
     },
     "sqlite-probe-wall-time": {

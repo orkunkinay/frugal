@@ -497,6 +497,17 @@
         "architecture"
       ]
     },
+    "recheck-shared-pins-after-audit-reuse": {
+      "conditions": "Reuse only successful matches within a single large audit. Read reused files again before reporting the results. If any differs, rerun the verdicts using individual native file checks.",
+      "evidence": "rsi/evidence/shared-verified-worktree-pin-reads.json",
+      "lesson": "A 61-decision replay returned identical clean output with 159 worktree reads instead of 382. An injected change after the first read triggered a full retry and caught every affected decision.",
+      "status": "validated",
+      "tags": [
+        "analysis",
+        "overhead",
+        "verification"
+      ]
+    },
     "recover-outcome-counts-from-cumulative-snapshots": {
       "conditions": "Require distinct producer generations and independent closure evidence. Track selected nondecreasing counts separately from detailed diagnostics. Intermediate delivery loss can recover. Missing terminal snapshots or a lost generation leave partial coverage.",
       "evidence": "rsi/evidence/cumulative-outcome-telemetry.json",
