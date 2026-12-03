@@ -182,6 +182,8 @@ If two drains carry identical required streams, include all costs when comparing
 
 Validate whether the input can retry an unacknowledged delivery with a stable identity and whether each receiver can deduplicate it. Verify durable buffering and the expected retry horizon on every downstream hop. A single relay adds a shared failure point. The ordered-source local prototype saved retained bytes when both sinks lagged and preserved transport demand. Supabase custom-endpoint ordering and replay were outside this test. [Spool experiment](../rsi/evidence/shared-drain-spool-retention.json) · [OpenTelemetry Collector resilience](https://opentelemetry.io/docs/collector/resiliency/)
 
+If an existing relay stores backlog in SQLite, measure both the main file and the WAL under the effective checkpoint policy. A scope-matched local trial found different file sizes even with equal retained payload. Frequent checkpoints changed one fixture’s peak more than the spool architecture. Validate latency and simultaneous readers separately. [File footprint evidence](../rsi/evidence/drain-spool-file-footprint.json) · [SQLite checkpoint behavior](https://sqlite.org/wal.html#checkpointing)
+
 ## PostgreSQL query plan evidence
 
 Run `python3 scripts/frugal.py import-postgres-plan examples/postgres-plan.json` on a version 1 envelope with a reviewed `scope`, `source` and one PostgreSQL JSON statement plan under `explain`. Keep the raw capture private. Frugal reads the file locally and reports only allowlisted counters and scan types. Use an existing reviewed capture. PostgreSQL executes the statement when collecting `EXPLAIN ANALYZE`. [PostgreSQL EXPLAIN guide](https://www.postgresql.org/docs/current/using-explain.html)
