@@ -1095,6 +1095,7 @@
       "suite": null
     },
     "structural-financial-pair-screening": {
+      "baseline_commit": "ca7d5c0c79cd301b39d2d1876793c0c3da2fbc08",
       "estimate": {
         "confidence": ".95",
         "effort_usd": 6,
@@ -1108,8 +1109,12 @@
         "seconds": 74,
         "tokens": 7250
       },
+      "evidence": "rsi/evidence/structural-financial-pair-screening.json",
+      "evidence_sha256": "5698347d0d214ebd5f3d11b705f08dd48dba63fda8b7f6b2ebac5e8a71f68fa0",
+      "experiment_elapsed_ms": "138",
       "hypothesis": "Static model dependencies and shared tariff scopes can screen rare two-variable interactions before paying to simulate every pair. Keep suggestions bounded and validate with the existing four-corner sensitivity evaluator.",
-      "status": "queued",
+      "protocol_anchor": "5750fc8b4b244bc584e185cb2b3318d4c8c8f0d0",
+      "status": "accepted",
       "suite": "structural-financial-pair-screening"
     },
     "supabase-drain-fanout-total-cost": {

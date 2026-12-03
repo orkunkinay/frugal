@@ -1,0 +1,144 @@
+{
+  "baseline_commit": "ca7d5c0c79cd301b39d2d1876793c0c3da2fbc08",
+  "candidate_base": "9a839b5ad3bebe91a81c5db8516fd89271939f0b",
+  "candidate_dirty": false,
+  "elapsed_ms": 138,
+  "passed": true,
+  "protocol_anchor": "5750fc8b4b244bc584e185cb2b3318d4c8c8f0d0",
+  "protocol_digest": "2f0de2e95f5843261d7b08beac949afd5c7a798ee749a9db3f2905d0f709ac6d",
+  "rows": {
+    "allowance-inactive": [
+      1,
+      0,
+      [
+        [
+          [
+            "left",
+            "right"
+          ],
+          [
+            "meter-pricing"
+          ]
+        ]
+      ],
+      0,
+      0
+    ],
+    "bounded": [
+      3,
+      2,
+      [
+        [
+          [
+            "a",
+            "x"
+          ],
+          [
+            "nonlinear-term"
+          ]
+        ]
+      ],
+      0,
+      1
+    ],
+    "denominator": [
+      1,
+      0,
+      [
+        [
+          [
+            "left",
+            "right"
+          ],
+          [
+            "nonlinear-term"
+          ]
+        ]
+      ],
+      0,
+      1
+    ],
+    "fixed-factor": [
+      0,
+      0,
+      [],
+      0,
+      null
+    ],
+    "invalid-syntax": "invalid",
+    "product": [
+      1,
+      0,
+      [
+        [
+          [
+            "frequency",
+            "scale"
+          ],
+          [
+            "nonlinear-term"
+          ]
+        ]
+      ],
+      0,
+      1
+    ],
+    "purely-additive": [
+      0,
+      0,
+      [],
+      0,
+      null
+    ],
+    "seeded": {
+      "cases": 100,
+      "lexical_misses": 100,
+      "matched": 100,
+      "targets": "fbf047d0653cd386266e6a2f399a5e0858ae546e109d7ff78b9115770c563bfe"
+    },
+    "separate-with-credit": [
+      1,
+      0,
+      [
+        [
+          [
+            "left",
+            "right"
+          ],
+          [
+            "account-credit"
+          ]
+        ]
+      ],
+      0,
+      1
+    ],
+    "stale-pricing": [
+      0,
+      0,
+      [],
+      0,
+      null
+    ],
+    "sum-through-allowance": [
+      1,
+      0,
+      [
+        [
+          [
+            "left",
+            "right"
+          ],
+          [
+            "meter-pricing"
+          ]
+        ]
+      ],
+      0,
+      1
+    ]
+  },
+  "suite": "structural-financial-pair-screening",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

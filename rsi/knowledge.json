@@ -598,6 +598,17 @@
         "evidence"
       ]
     },
+    "screen-structural-price-interactions": {
+      "conditions": "Use reviewed variable brackets and a valid workload. Structural candidates arise from nonadditive terms, tariffs on shared meters or fresh account credits. Evaluate the four corners before treating a suggested pair as consequential.",
+      "evidence": "rsi/evidence/structural-financial-pair-screening.json",
+      "lesson": "The screen identified the relevant pair in 100 labeled fixtures without running a price quote. It found a shared-credit interaction and a combined allowance crossing even when usage remained additive. One possible allowance interaction evaluated to zero.",
+      "status": "validated",
+      "tags": [
+        "analysis",
+        "billing",
+        "measurement"
+      ]
+    },
     "select-optional-details-after-outcome": {
       "conditions": "Only defer optional application payload materialization. Preserve required request summaries, audit events, and detailed timelines for verified critical outcomes. The controlled fixture made no provider calls and does not measure provider-added bytes, ingestion charges or timing overhead.",
       "evidence": "rsi/evidence/outcome-aware-optional-telemetry.json",
