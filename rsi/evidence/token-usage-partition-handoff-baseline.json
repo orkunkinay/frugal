@@ -1,0 +1,31 @@
+{
+  "candidate_base": "e98be4d2694abb773c24216f44e0eb3c5c3b1b8d",
+  "candidate_dirty": false,
+  "elapsed_ms": 1,
+  "passed": null,
+  "protocol_anchor": "e98be4d2694abb773c24216f44e0eb3c5c3b1b8d",
+  "protocol_digest": "2ccc42a0fc4f386975dc13dba7fe36ebb768992186defbd5c8498fd7721e0e96",
+  "rows": {
+    "cli": null,
+    "combined-only": null,
+    "handoff": {
+      "after": null,
+      "before": [
+        "80",
+        null,
+        "uncertain"
+      ]
+    },
+    "inclusive": null,
+    "invalid": null,
+    "known-buckets": null,
+    "messages": null,
+    "responses": null,
+    "split": null,
+    "write-only": null,
+    "zero-remainder": null
+  },
+  "suite": "token-usage-partition-handoff",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
