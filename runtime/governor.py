@@ -350,18 +350,19 @@ class Governor:
                     if json.loads(row[1]) != usage:
                         raise ValueError("receipt already settled with different actual usage")
                     continue
-                if total is None:
-                    total, _, frozen = self.state(execute)
-                    original_total, originally_frozen = total.copy(), frozen
                 reserved = json.loads(row[0])
-                for key, used in usage.items():
-                    total[key] += used - reserved[key]
-                    frozen = frozen or used > reserved[key]
+                if usage != reserved:
+                    if total is None:
+                        total, _, frozen = self.state(execute)
+                        original_total, originally_frozen = total.copy(), frozen
+                    for key, used in usage.items():
+                        total[key] += used - reserved[key]
+                        frozen = frozen or used > reserved[key]
                 actual = compact(usage)
                 pending[token] = actual
                 if receipts is not None:
                     receipts[token] = (row[0], actual)
-            if total is not None:
+            if pending:
                 if len(pending) == 1:
                     token, actual = next(iter(pending.items()))
                     execute("UPDATE frugal_admissions SET actual = ? WHERE token = ?", (actual, token))
@@ -372,9 +373,9 @@ class Governor:
                     execute(f"""UPDATE frugal_admissions SET actual = CASE token {cases} ELSE actual END
                               WHERE cycle = ? AND token IN ({placeholders})""",
                             (*values, self.start, *pending))
-                if total != original_total or frozen != originally_frozen:
-                    execute("UPDATE frugal_cycles SET total = ?, frozen = ? WHERE start = ?",
-                            (compact(total), int(frozen), self.start))
+            if total is not None and (total != original_total or frozen != originally_frozen):
+                execute("UPDATE frugal_cycles SET total = ?, frozen = ? WHERE start = ?",
+                        (compact(total), int(frozen), self.start))
 
     def update_external(self, actual):
         """Ingest monotone absolute usage from demonstrably disjoint operations."""
