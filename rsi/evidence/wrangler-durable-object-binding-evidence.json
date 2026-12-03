@@ -1,0 +1,350 @@
+{
+  "baseline_commit": "ed5f4aa7414de59c1c5e04fbe4fb6ee1caff4967",
+  "candidate_base": "3d6c22f81d8739a63249a41efc812a58c4b8498f",
+  "candidate_dirty": false,
+  "elapsed_ms": 15,
+  "passed": true,
+  "protocol_anchor": "77b13db1d6f848cbfaad824e90fd6e30b9c25b14",
+  "protocol_digest": "091c17127974a290d35e157343e8c1efabb323d27c0ac0e87f104fcebdfef09c",
+  "rows": {
+    "absent": {
+      "counts": [],
+      "existing": "22075260f1115259d84e3ef1c38001f3f12244b15fc1319dbc84fc47c9a88065",
+      "graph": true,
+      "meters": [],
+      "omitted": 0,
+      "parses": 2,
+      "paths": [],
+      "picked": [
+        [],
+        []
+      ],
+      "private": true,
+      "reads": [
+        "wrangler.toml",
+        "wrangler.toml"
+      ],
+      "size": 0,
+      "source_shape": true
+    },
+    "capped": {
+      "counts": [
+        [
+          "environment",
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          "environment",
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "existing": "22075260f1115259d84e3ef1c38001f3f12244b15fc1319dbc84fc47c9a88065",
+      "graph": true,
+      "meters": [
+        "duration_gb_s",
+        "requests"
+      ],
+      "omitted": 3,
+      "parses": 2,
+      "paths": [
+        "wrangler.toml"
+      ],
+      "picked": [
+        [
+          "durable-objects"
+        ],
+        [
+          "durable-objects"
+        ]
+      ],
+      "private": true,
+      "reads": [
+        "wrangler.toml",
+        "wrangler.toml"
+      ],
+      "size": 64,
+      "source_shape": true
+    },
+    "commented": {
+      "counts": [],
+      "existing": "90439352860a96f7aa713200e94e35342c78f541546fea2dceb113cc6aa405cd",
+      "graph": true,
+      "meters": [],
+      "omitted": 0,
+      "parses": 2,
+      "paths": [],
+      "picked": [
+        [],
+        []
+      ],
+      "private": true,
+      "reads": [
+        "wrangler.jsonc",
+        "wrangler.jsonc"
+      ],
+      "size": 0,
+      "source_shape": true
+    },
+    "environment": {
+      "counts": [
+        [
+          "environment",
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "existing": "e179f60141eb929ca5af633c9d55c7c3ad76ccf2af7d93951403c117b29f55b4",
+      "graph": true,
+      "meters": [
+        "duration_gb_s",
+        "requests"
+      ],
+      "omitted": 0,
+      "parses": 2,
+      "paths": [
+        "worker/wrangler.toml"
+      ],
+      "picked": [
+        [
+          "durable-objects"
+        ],
+        [
+          "durable-objects"
+        ]
+      ],
+      "private": true,
+      "reads": [
+        "worker/wrangler.toml",
+        "worker/wrangler.toml"
+      ],
+      "size": 1,
+      "source_shape": true
+    },
+    "escaped": {
+      "counts": [
+        [
+          "root",
+          1,
+          1,
+          0,
+          0
+        ]
+      ],
+      "existing": "e6849f6752abd951882e87b1843951d3511f8bc95342539c161fc357df0528c3",
+      "graph": true,
+      "meters": [
+        "duration_gb_s",
+        "requests"
+      ],
+      "omitted": 0,
+      "parses": 2,
+      "paths": [
+        "wrangler.json"
+      ],
+      "picked": [
+        [
+          "durable-objects"
+        ],
+        [
+          "durable-objects"
+        ]
+      ],
+      "private": true,
+      "reads": [
+        "wrangler.json",
+        "wrangler.json"
+      ],
+      "size": 1,
+      "source_shape": true
+    },
+    "export-only": {
+      "counts": [],
+      "existing": "e6849f6752abd951882e87b1843951d3511f8bc95342539c161fc357df0528c3",
+      "graph": true,
+      "meters": [],
+      "omitted": 0,
+      "parses": 2,
+      "paths": [],
+      "picked": [
+        [],
+        []
+      ],
+      "private": true,
+      "reads": [
+        "wrangler.json",
+        "wrangler.json"
+      ],
+      "size": 0,
+      "source_shape": true
+    },
+    "mixed": {
+      "counts": [
+        [
+          "root",
+          2,
+          1,
+          1,
+          0
+        ],
+        [
+          "environment",
+          1,
+          0,
+          1,
+          0
+        ]
+      ],
+      "existing": "a7582d3de959990e231d7dbf5e7b16c439b0081c36ad11ae33740ca697e52306",
+      "graph": true,
+      "meters": [
+        "duration_gb_s",
+        "requests"
+      ],
+      "omitted": 0,
+      "parses": 2,
+      "paths": [
+        "worker/wrangler.jsonc"
+      ],
+      "picked": [
+        [
+          "durable-objects"
+        ],
+        [
+          "durable-objects"
+        ]
+      ],
+      "private": true,
+      "reads": [
+        "worker/wrangler.jsonc",
+        "worker/wrangler.jsonc"
+      ],
+      "size": 2,
+      "source_shape": true
+    },
+    "nested": {
+      "counts": [],
+      "existing": "e6849f6752abd951882e87b1843951d3511f8bc95342539c161fc357df0528c3",
+      "graph": true,
+      "meters": [],
+      "omitted": 0,
+      "parses": 2,
+      "paths": [],
+      "picked": [
+        [],
+        []
+      ],
+      "private": true,
+      "reads": [
+        "wrangler.json",
+        "wrangler.json"
+      ],
+      "size": 0,
+      "source_shape": true
+    },
+    "unresolved-target": {
+      "counts": [
+        [
+          "root",
+          5,
+          0,
+          1,
+          4
+        ]
+      ],
+      "existing": "e6849f6752abd951882e87b1843951d3511f8bc95342539c161fc357df0528c3",
+      "graph": true,
+      "meters": [
+        "duration_gb_s",
+        "requests"
+      ],
+      "omitted": 0,
+      "parses": 2,
+      "paths": [
+        "wrangler.json"
+      ],
+      "picked": [
+        [
+          "durable-objects"
+        ],
+        [
+          "durable-objects"
+        ]
+      ],
+      "private": true,
+      "reads": [
+        "wrangler.json",
+        "wrangler.json"
+      ],
+      "size": 1,
+      "source_shape": true
+    },
+    "wrong-binding": {
+      "counts": [],
+      "existing": "e6849f6752abd951882e87b1843951d3511f8bc95342539c161fc357df0528c3",
+      "graph": true,
+      "meters": [],
+      "omitted": 0,
+      "parses": 2,
+      "paths": [],
+      "picked": [
+        [],
+        []
+      ],
+      "private": true,
+      "reads": [
+        "wrangler.json",
+        "wrangler.json"
+      ],
+      "size": 0,
+      "source_shape": true
+    },
+    "wrong-file": {
+      "counts": [],
+      "existing": "8a717255086f2a9d8cf1555ea0eeba87e44e582621e981f58b51d5575b9292ca",
+      "graph": true,
+      "meters": [],
+      "omitted": 0,
+      "parses": 0,
+      "paths": [],
+      "picked": [
+        [],
+        []
+      ],
+      "private": true,
+      "reads": [],
+      "size": 0,
+      "source_shape": true
+    },
+    "wrong-shape": {
+      "counts": [],
+      "existing": "e6849f6752abd951882e87b1843951d3511f8bc95342539c161fc357df0528c3",
+      "graph": true,
+      "meters": [],
+      "omitted": 0,
+      "parses": 2,
+      "paths": [],
+      "picked": [
+        [],
+        []
+      ],
+      "private": true,
+      "reads": [
+        "wrangler.json",
+        "wrangler.json"
+      ],
+      "size": 0,
+      "source_shape": true
+    }
+  },
+  "suite": "wrangler-durable-object-binding-evidence",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

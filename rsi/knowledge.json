@@ -277,15 +277,19 @@
       ]
     },
     "count-durable-object-wall-time-once-per-object": {
-      "conditions": "Use one distinct object per record and align interval timings to the same window. Preserve other blockers and include additional work from waking an object. Scope and null intervals control uncertainty. Requests and monthly storage need separate evidence. Use paired differences only when omitted shared spans would apply to both variants.",
+      "conditions": "Use one distinct object per record and align interval timings to the same window. Preserve other blockers and include additional work from waking an object. Scope and null intervals control uncertainty. Requests and monthly storage need separate evidence. Use paired differences only when omitted shared spans would apply to both variants. For a discovered Wrangler binding, verify the deployed environment, account and metric scope before modeling use.",
       "evidence": "rsi/evidence/durable-object-duration-replay.json",
       "lesson": "The duration replay matched 120 occupancy oracles. Removing idle standard WebSocket holds cut one fixture from 100 ms to 4 ms. Another stayed unchanged because of a separate blocker, and added wake work increased a short fixture from 5 ms to 25 ms. Paired bounds matched 80 exhaustive completions and narrowed 35 ranges by treating missing shared activity as common to both alternatives.",
+      "requires_evidence_topics": [
+        "durable-objects"
+      ],
       "status": "validated",
       "tags": [
         "cloudflare",
         "measurement",
         "overhead",
-        "websockets"
+        "websockets",
+        "durable-objects"
       ]
     },
     "distinct-relevant-finding-topics": {
@@ -480,7 +484,7 @@
     "quote-reviewed-whole-meter-partitions": {
       "conditions": "Call quote-usage-bounds only after reviewing disjoint meters, one account and unit per group, and one exact total. Account budgets require trusted coverage, fresh prices, and no unidentified charges. Nonlinear or mixed-credit groups keep wider independent bounds.",
       "evidence": "rsi/evidence/reviewed-usage-partition-quotes.json",
-      "lesson": "The local budget gate resolved the synthetic case with a range of $47–$227 instead of $7–$287. Twenty-one controls covered missing and stale tariffs, separate account credits, invalid relationships, exact fractional charges, and the ordinary quote path.",
+      "lesson": "The local budget gate resolved the synthetic case with a range of $47\u2013$227 instead of $7\u2013$287. Twenty-one controls covered missing and stale tariffs, separate account credits, invalid relationships, exact fractional charges, and the ordinary quote path.",
       "status": "validated",
       "tags": [
         "billing",
@@ -612,15 +616,19 @@
       ]
     },
     "round-durable-object-compute-after-account-allowances": {
-      "conditions": "Use reviewed rated requests and billable object duration in GB-seconds. Pool each meter per paid account and count the Workers subscription once. Include calling Workers, storage and other products separately. The provider examples are distinct workloads.",
+      "conditions": "Use reviewed rated requests and billable object duration in GB-seconds. Pool each meter per paid account and count the Workers subscription once. Include calling Workers, storage and other products separately. The provider examples are distinct workloads. For a discovered Wrangler binding, verify the deployed environment, account and metric scope before modeling use.",
       "evidence": "rsi/evidence/durable-object-compute-tariff.json",
       "lesson": "The dated profile reproduced Cloudflare's four compute examples at $5.15, $142.95, $419.30 and $20.65 with one subscription. An extra request and 0.001 GB-s above their allowances added two complete blocks in the local model.",
+      "requires_evidence_topics": [
+        "durable-objects"
+      ],
       "status": "validated",
       "tags": [
         "billing",
         "cloudflare",
         "pricing",
-        "websockets"
+        "websockets",
+        "durable-objects"
       ]
     },
     "route-reference-context-by-provider": {
