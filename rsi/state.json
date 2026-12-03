@@ -1077,6 +1077,7 @@
       "suite": "reuse-first-matched-sweep-sample"
     },
     "reuse-rounded-pricing-curves": {
+      "baseline_commit": "76bc71279a74c781f1931c11b650bb7672891ee5",
       "estimate": {
         "confidence": ".94",
         "effort_usd": 1,
@@ -1090,8 +1091,12 @@
         "seconds": 35,
         "tokens": 4600
       },
+      "evidence": "rsi/evidence/reuse-rounded-pricing-curves.json",
+      "evidence_sha256": "bb4027b979ea95cb6f0cd18bbb2053cad145b39c92cabdbc2146da19bfb8ba36",
+      "experiment_elapsed_ms": "45",
       "hypothesis": "The lower and upper rounding envelopes can share the original two continuous pricing curves and their cached evaluation points without changing any reported range.",
-      "status": "queued",
+      "protocol_anchor": "13730914bfd16a493e70c72ecf852c418e4ac2c8",
+      "status": "accepted",
       "suite": "reuse-rounded-pricing-curves"
     },
     "reviewed-shared-meter-ranges": {

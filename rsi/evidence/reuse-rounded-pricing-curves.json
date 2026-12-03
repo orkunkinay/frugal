@@ -1,0 +1,70 @@
+{
+  "baseline_commit": "76bc71279a74c781f1931c11b650bb7672891ee5",
+  "candidate_base": "3d3aaa2e4374ba99b90466cd877be8d4c0718798",
+  "candidate_dirty": false,
+  "elapsed_ms": 45,
+  "passed": true,
+  "protocol_anchor": "13730914bfd16a493e70c72ecf852c418e4ac2c8",
+  "protocol_digest": "6c33a942d29a0f4523c7c75a849d40525d07f42a1c1d056c468a3526e41be19e",
+  "rows": {
+    "bounded-walk": {
+      "builds": 2,
+      "checks": 6,
+      "digest": "041a6da32546e1c9114a957bd12c2edfd464800eabd217eaa935f8a317bd8bbc"
+    },
+    "capped": {
+      "builds": 2,
+      "checks": 0,
+      "digest": "5aadfdc3f0ca7fd12296c4dbade209eb57532656aaba17837a9be6093e7580f8"
+    },
+    "continuous": {
+      "builds": 2,
+      "checks": 16,
+      "digest": "6752f63da4705c9c74dda2a603baaac1435986204e994f03c6c8fb0caff02f00"
+    },
+    "declining": {
+      "builds": 6,
+      "checks": 26,
+      "digest": "de020c3df25b92aa02919db915ee2452174434765210112b948ab97925beff6f"
+    },
+    "dense-oscillation": {
+      "builds": 2,
+      "checks": 6,
+      "digest": "d1688314f6ab9f8015df599a21023688a7d0d274d3f08bebe800bf8f22eda466"
+    },
+    "fractional-blocks": {
+      "builds": 8,
+      "checks": 26,
+      "digest": "040f08e599b8b368c0e9145f4e8cbf896480986671d2fccf8fd721aa624b42a5"
+    },
+    "identical": {
+      "builds": 2,
+      "checks": 0,
+      "digest": "1276509822fbec4baaa941ecc62482f88df31da0fadb77c050b433bf2724e568"
+    },
+    "million-wide": {
+      "builds": 6,
+      "checks": 20,
+      "digest": "0f529a96745b197e48955b53562de95c979a72946d1fbd1e2284cd1f622fa188"
+    },
+    "r2-blocks": {
+      "builds": 10,
+      "checks": 36,
+      "digest": "4eec5e770bfc12a9adf5211ccad6ecb5ea7f4bec9311388d9c29cae0494e5195"
+    },
+    "seeded": {
+      "builds": 618,
+      "cases": 80,
+      "checks": 3244,
+      "digest": "b1f7dc566f6edc94c3fbfbb6d5fd719fde572988d9e6672c209fc45dc30e9f7d"
+    },
+    "sparse-oscillation": {
+      "builds": 24,
+      "checks": 80,
+      "digest": "b87b3b927a66b71737a86d46cf3bf29175d61f0633141e0f7e2c008f2c2a2a75"
+    }
+  },
+  "suite": "reuse-rounded-pricing-curves",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
