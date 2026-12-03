@@ -1,0 +1,231 @@
+{
+  "baseline_commit": "5e94a75575d3af68213ca1fbd6d0487ab9a1e714",
+  "candidate_base": "5877ad58064ea86762500b876683c1bbf95e160e",
+  "candidate_dirty": false,
+  "elapsed_ms": 49,
+  "passed": true,
+  "protocol_anchor": "88ac703a83a60aa6fa3e93c5c96b537b26530977",
+  "protocol_digest": "76a2beef6275cb2511c158b0ae75657729ae198b36712f402098376985d80136",
+  "rows": {
+    "both-fixed": {
+      "bands": [
+        [
+          0,
+          1000000000000,
+          "lower"
+        ]
+      ],
+      "blockers": [
+        [],
+        []
+      ],
+      "evaluations": 3,
+      "meter_evaluations": 0,
+      "meters": [
+        [],
+        []
+      ]
+    },
+    "cli": {
+      "bands": [
+        [
+          0,
+          4,
+          "lower"
+        ],
+        [
+          5,
+          5,
+          "same"
+        ],
+        [
+          6,
+          10,
+          "higher"
+        ]
+      ],
+      "blockers": [
+        [],
+        []
+      ],
+      "evaluations": 5,
+      "meter_evaluations": 5,
+      "meters": [
+        [],
+        [
+          "host/visits"
+        ]
+      ]
+    },
+    "forward": {
+      "bands": [
+        [
+          0,
+          4,
+          "lower"
+        ],
+        [
+          5,
+          5,
+          "same"
+        ],
+        [
+          6,
+          10,
+          "higher"
+        ]
+      ],
+      "blockers": [
+        [],
+        []
+      ],
+      "evaluations": 5,
+      "meter_evaluations": 5,
+      "meters": [
+        [],
+        [
+          "host/visits"
+        ]
+      ]
+    },
+    "legacy": {
+      "error": "exact demand requires one varying meter per workload"
+    },
+    "partial": {
+      "bands": [
+        [
+          0,
+          10,
+          "unknown"
+        ]
+      ],
+      "blockers": [
+        [
+          "incomplete-coverage"
+        ],
+        []
+      ],
+      "evaluations": 0,
+      "meter_evaluations": 0,
+      "meters": [
+        [],
+        [
+          "host/visits"
+        ]
+      ]
+    },
+    "reverse": {
+      "bands": [
+        [
+          0,
+          4,
+          "higher"
+        ],
+        [
+          5,
+          5,
+          "same"
+        ],
+        [
+          6,
+          10,
+          "lower"
+        ]
+      ],
+      "blockers": [
+        [],
+        []
+      ],
+      "evaluations": 5,
+      "meter_evaluations": 5,
+      "meters": [
+        [
+          "host/visits"
+        ],
+        []
+      ]
+    },
+    "rounded-fixed": {
+      "bands": [
+        [
+          0,
+          3,
+          "lower"
+        ],
+        [
+          4,
+          4,
+          "same"
+        ],
+        [
+          5,
+          10,
+          "higher"
+        ]
+      ],
+      "blockers": [
+        [],
+        []
+      ],
+      "evaluations": 5,
+      "meter_evaluations": 5,
+      "meters": [
+        [],
+        [
+          "host/visits"
+        ]
+      ]
+    },
+    "stale": {
+      "bands": [
+        [
+          0,
+          10,
+          "unknown"
+        ]
+      ],
+      "blockers": [
+        [
+          "stale-pricing"
+        ],
+        [
+          "stale-pricing"
+        ]
+      ],
+      "evaluations": 0,
+      "meter_evaluations": 0,
+      "meters": [
+        [],
+        [
+          "host/visits"
+        ]
+      ]
+    },
+    "unknown-fixed": {
+      "bands": [
+        [
+          0,
+          10,
+          "unknown"
+        ]
+      ],
+      "blockers": [
+        [
+          "unknown-fixed-usage"
+        ],
+        []
+      ],
+      "evaluations": 0,
+      "meter_evaluations": 0,
+      "meters": [
+        [],
+        [
+          "host/visits"
+        ]
+      ]
+    }
+  },
+  "suite": "constant-cost-workload-axis",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

@@ -202,6 +202,18 @@
         "overhead"
       ]
     },
+    "compare-fixed-charges-with-usage-pricing-at-matched-demand": {
+      "conditions": "Use joint exact sweeps for complete fixed-charge scenarios as well as varying usage. A flat subscription can still have traffic charges. Keep every affected meter and required amount in the scope and validate price age.",
+      "evidence": "rsi/evidence/constant-cost-workload-axis.json",
+      "lesson": "A synthetic $5 fixed plan tied with a $1-per-session plan at five sessions. At six sessions the fixed plan was cheaper. A trillion-position comparison between fixed plans used no varying-meter calculations. Unknown fixed usage and stale prices remained unresolved.",
+      "status": "validated",
+      "tags": [
+        "analysis",
+        "architecture",
+        "billing",
+        "pricing"
+      ]
+    },
     "compare-telemetry-with-protected-diagnostics": {
       "conditions": "Use trusted test-runner bytes at the bill-relevant stage and independently verify the scope and stage of each metric. An output fingerprint can establish invariant records but cannot authenticate resource meter inputs.",
       "evidence": "rsi/evidence/measured-telemetry-quality-policy.json",

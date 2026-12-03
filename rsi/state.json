@@ -392,6 +392,7 @@
       "suite": "conserved-outcome-ratio-bounds"
     },
     "constant-cost-workload-axis": {
+      "baseline_commit": "5e94a75575d3af68213ca1fbd6d0487ab9a1e714",
       "estimate": {
         "confidence": ".97",
         "effort_usd": 1,
@@ -405,8 +406,12 @@
         "seconds": 22,
         "tokens": 3200
       },
+      "evidence": "rsi/evidence/constant-cost-workload-axis.json",
+      "evidence_sha256": "a66dc5f9e4959c15f97261270f7dad392c1151865d664742697d0962bf5d643e",
+      "experiment_elapsed_ms": "49",
       "hypothesis": "A joint sweep can evaluate a fixed-cost alternative at matched demand without adding an artificial varying meter or assuming missing usage is zero.",
-      "status": "queued",
+      "protocol_anchor": "88ac703a83a60aa6fa3e93c5c96b537b26530977",
+      "status": "accepted",
       "suite": "constant-cost-workload-axis"
     },
     "continuous-marginal-meter-bounds": {
