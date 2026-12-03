@@ -161,6 +161,24 @@
       "status": "accepted",
       "suite": "bill-change-attribution"
     },
+    "bound-aligned-peak-overlays": {
+      "estimate": {
+        "confidence": ".88",
+        "effort_usd": 3,
+        "experiment_usd": 0,
+        "generalisability": ".9",
+        "impact_usd": 70,
+        "implementation_usd": 5,
+        "information_usd": 23,
+        "risk": "low",
+        "risk_usd": 1,
+        "seconds": 100,
+        "tokens": 7600
+      },
+      "hypothesis": "Aligned extrema bound shared peak usage more closely than adding peaks reached in different windows, while incomplete scopes keep upper costs unknown.",
+      "status": "queued",
+      "suite": "bound-aligned-peak-overlays"
+    },
     "bounded-alias-prefix-screen": {
       "baseline_commit": "91fed591daca9945984eefbbba7ebc095721509e",
       "estimate": {

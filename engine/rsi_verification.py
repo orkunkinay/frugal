@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "bound-aligned-peak-overlays": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
+                                    "engine/git_access.py"),
     "realtime-private-authorization-pool": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
                                             "engine/git_access.py"),
     "supabase-realtime-transport-discovery": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
@@ -536,6 +538,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "bound-aligned-peak-overlays": ("rsi/peak-overlay-protocol-v1.json",
+                                    "benchmarks/rsi_aligned_peak_overlay.py"),
     "realtime-private-authorization-pool": ("rsi/private-publisher-pool-protocol-v1.json",
                                             "benchmarks/rsi_private_publisher_pool.py"),
     "supabase-realtime-transport-discovery": ("rsi/supabase-realtime-discovery-protocol-v1.json",
@@ -1605,6 +1609,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None, wo
             from benchmarks.rsi_node_provider_aliases import compare as compare_node_providers
 
             passed = compare_node_providers(rows, reference, contract)
+        elif suite == "bound-aligned-peak-overlays":
+            from benchmarks.rsi_aligned_peak_overlay import compare as compare_peak_overlay
+
+            passed = compare_peak_overlay(rows, reference, contract)
         elif suite == "realtime-private-authorization-pool":
             from benchmarks.rsi_private_publisher_pool import compare as compare_private_pool
 

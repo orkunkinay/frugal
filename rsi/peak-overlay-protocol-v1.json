@@ -1,0 +1,220 @@
+{
+  "version": 1,
+  "suites": {
+    "bound-aligned-peak-overlays": {
+      "scenarios": [
+        "distinct-windows",
+        "coincident",
+        "floor",
+        "fractional",
+        "zero",
+        "constant",
+        "unknown",
+        "unknown-common",
+        "both-unknown",
+        "partial",
+        "truncated",
+        "two-projects",
+        "inverted",
+        "duplicate-date",
+        "out-of-cycle",
+        "seeded"
+      ],
+      "expected": {
+        "distinct-windows": {
+          "baseline": [
+            "450",
+            "450"
+          ],
+          "combined": [
+            "480",
+            "500"
+          ],
+          "added": [
+            "30",
+            "50"
+          ],
+          "unpaired": "900",
+          "private": false
+        },
+        "coincident": {
+          "baseline": [
+            "450",
+            "450"
+          ],
+          "combined": [
+            "450",
+            "900"
+          ],
+          "added": [
+            "0",
+            "450"
+          ],
+          "unpaired": "900",
+          "private": false
+        },
+        "floor": {
+          "baseline": [
+            "500",
+            "500"
+          ],
+          "combined": [
+            "551",
+            "560"
+          ],
+          "added": [
+            "51",
+            "60"
+          ],
+          "unpaired": "560",
+          "private": false
+        },
+        "fractional": {
+          "baseline": [
+            "0.75",
+            "0.75"
+          ],
+          "combined": [
+            "1.05",
+            "1.30"
+          ],
+          "added": [
+            "0.30",
+            "0.55"
+          ],
+          "unpaired": "1.30",
+          "private": false
+        },
+        "zero": {
+          "baseline": [
+            "0",
+            "0"
+          ],
+          "combined": [
+            "0",
+            "0"
+          ],
+          "added": [
+            "0",
+            "0"
+          ],
+          "unpaired": "0",
+          "private": false
+        },
+        "constant": {
+          "baseline": [
+            "450",
+            "450"
+          ],
+          "combined": [
+            "470",
+            "470"
+          ],
+          "added": [
+            "20",
+            "20"
+          ],
+          "unpaired": "470",
+          "private": false
+        },
+        "unknown": {
+          "baseline": [
+            "450",
+            "450"
+          ],
+          "combined": [
+            "450",
+            null
+          ],
+          "added": [
+            "0",
+            null
+          ],
+          "unpaired": null,
+          "private": false
+        },
+        "unknown-common": {
+          "baseline": [
+            "50",
+            null
+          ],
+          "combined": [
+            "430",
+            null
+          ],
+          "added": null,
+          "unpaired": null,
+          "private": false
+        },
+        "both-unknown": {
+          "baseline": [
+            "0",
+            null
+          ],
+          "combined": [
+            "0",
+            null
+          ],
+          "added": null,
+          "unpaired": null,
+          "private": false
+        },
+        "partial": {
+          "baseline": [
+            "450",
+            null
+          ],
+          "combined": [
+            "480",
+            null
+          ],
+          "added": null,
+          "unpaired": null,
+          "private": false
+        },
+        "truncated": {
+          "baseline": [
+            "450",
+            null
+          ],
+          "combined": [
+            "480",
+            null
+          ],
+          "added": null,
+          "unpaired": null,
+          "private": false
+        },
+        "two-projects": {
+          "baseline": [
+            "570",
+            "570"
+          ],
+          "combined": [
+            "620",
+            "650"
+          ],
+          "added": [
+            "50",
+            "80"
+          ],
+          "unpaired": "1050",
+          "private": false
+        },
+        "inverted": {
+          "invalid": true
+        },
+        "duplicate-date": {
+          "invalid": true
+        },
+        "out-of-cycle": {
+          "invalid": true
+        }
+      },
+      "as_of": "2026-12-03",
+      "trials": 120,
+      "minimum_narrowed": 20,
+      "quality": "For each complete aligned window preserve the highest mutually possible combined peak and the lowest guaranteed peak using both observed component extrema. Compromise neither range nor data integrity on missing windows. Sum independently ratable scope peaks, keep unknown bounds open, and match integer enumeration across generated case pairs. The distinct-windows fixture must clear the posted allowance on the aligned upper bound."
+    }
+  }
+}
