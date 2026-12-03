@@ -1,0 +1,348 @@
+{
+  "baseline_commit": "2a8571032b7f5af8a2879b040a743f63ca335921",
+  "candidate_base": "fe8f658598020e301b0669b1e6a183a9d7bc291a",
+  "candidate_dirty": false,
+  "elapsed_ms": 143,
+  "passed": true,
+  "protocol_anchor": "1bf94aaec520dbba8ea2189fd664d641c6dc27bd",
+  "protocol_digest": "330669dc3032f2d028fc99df28540ced410ac98935867b9e91da71267e966406",
+  "rows": {
+    "capped-tariff": {
+      "candidate": {
+        "bands": [
+          [
+            0,
+            3,
+            "lower"
+          ],
+          [
+            4,
+            4,
+            "same"
+          ],
+          [
+            5,
+            8,
+            "higher"
+          ],
+          [
+            9,
+            15,
+            "unknown"
+          ]
+        ],
+        "evaluations": 8
+      },
+      "endpoint_directions": [
+        "lower",
+        "unknown"
+      ],
+      "oracle": [
+        [
+          0,
+          3,
+          "lower"
+        ],
+        [
+          4,
+          4,
+          "same"
+        ],
+        [
+          5,
+          8,
+          "higher"
+        ],
+        [
+          9,
+          15,
+          "unknown"
+        ]
+      ]
+    },
+    "credit-and-allowance": {
+      "candidate": {
+        "bands": [
+          [
+            0,
+            5,
+            "same"
+          ],
+          [
+            6,
+            8,
+            "lower"
+          ],
+          [
+            9,
+            9,
+            "same"
+          ],
+          [
+            10,
+            18,
+            "higher"
+          ]
+        ],
+        "evaluations": 14
+      },
+      "endpoint_directions": [
+        "same",
+        "higher"
+      ],
+      "oracle": [
+        [
+          0,
+          5,
+          "same"
+        ],
+        [
+          6,
+          8,
+          "lower"
+        ],
+        [
+          9,
+          9,
+          "same"
+        ],
+        [
+          10,
+          18,
+          "higher"
+        ]
+      ]
+    },
+    "declining-quantity": {
+      "candidate": {
+        "bands": [
+          [
+            0,
+            3,
+            "higher"
+          ],
+          [
+            4,
+            4,
+            "same"
+          ],
+          [
+            5,
+            10,
+            "lower"
+          ]
+        ],
+        "evaluations": 5
+      },
+      "endpoint_directions": [
+        "higher",
+        "lower"
+      ],
+      "oracle": [
+        [
+          0,
+          3,
+          "higher"
+        ],
+        [
+          4,
+          4,
+          "same"
+        ],
+        [
+          5,
+          10,
+          "lower"
+        ]
+      ]
+    },
+    "fractional-root": {
+      "candidate": {
+        "bands": [
+          [
+            0,
+            2,
+            "higher"
+          ],
+          [
+            3,
+            13,
+            "lower"
+          ],
+          [
+            14,
+            20,
+            "higher"
+          ]
+        ],
+        "evaluations": 8
+      },
+      "endpoint_directions": [
+        "higher",
+        "higher"
+      ],
+      "oracle": [
+        [
+          0,
+          2,
+          "higher"
+        ],
+        [
+          3,
+          13,
+          "lower"
+        ],
+        [
+          14,
+          20,
+          "higher"
+        ]
+      ]
+    },
+    "hidden-reversals": {
+      "candidate": {
+        "bands": [
+          [
+            0,
+            1,
+            "higher"
+          ],
+          [
+            2,
+            2,
+            "same"
+          ],
+          [
+            3,
+            13,
+            "lower"
+          ],
+          [
+            14,
+            14,
+            "same"
+          ],
+          [
+            15,
+            20,
+            "higher"
+          ]
+        ],
+        "evaluations": 10
+      },
+      "endpoint_directions": [
+        "higher",
+        "higher"
+      ],
+      "oracle": [
+        [
+          0,
+          1,
+          "higher"
+        ],
+        [
+          2,
+          2,
+          "same"
+        ],
+        [
+          3,
+          13,
+          "lower"
+        ],
+        [
+          14,
+          14,
+          "same"
+        ],
+        [
+          15,
+          20,
+          "higher"
+        ]
+      ]
+    },
+    "invalid-usage": {
+      "candidate": "invalid",
+      "endpoint_directions": [],
+      "oracle": null
+    },
+    "large-d1": {
+      "candidate": {
+        "bands": [
+          [
+            0,
+            622222,
+            "lower"
+          ],
+          [
+            622223,
+            1000000000000,
+            "higher"
+          ]
+        ],
+        "evaluations": 4
+      },
+      "endpoint_directions": [
+        "lower",
+        "higher"
+      ],
+      "oracle": null
+    },
+    "rounded-tariff": {
+      "candidate": {
+        "bands": [
+          [
+            0,
+            15,
+            "unknown"
+          ]
+        ],
+        "evaluations": 3
+      },
+      "endpoint_directions": [
+        "unknown",
+        "unknown"
+      ],
+      "oracle": [
+        [
+          0,
+          15,
+          "unknown"
+        ]
+      ]
+    },
+    "seeded": {
+      "evaluations": 1774,
+      "matched": 120,
+      "oracle_points": 4933,
+      "tested": 120
+    },
+    "single": {
+      "candidate": {
+        "bands": [
+          [
+            2,
+            2,
+            "higher"
+          ]
+        ],
+        "evaluations": 1
+      },
+      "endpoint_directions": [
+        "higher",
+        "higher"
+      ],
+      "oracle": [
+        [
+          2,
+          2,
+          "higher"
+        ]
+      ]
+    }
+  },
+  "suite": "affine-bill-crossover",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

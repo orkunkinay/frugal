@@ -1,6 +1,7 @@
 {
   "hypotheses": {
     "affine-bill-crossover": {
+      "baseline_commit": "2a8571032b7f5af8a2879b040a743f63ca335921",
       "estimate": {
         "confidence": ".87",
         "effort_usd": 2,
@@ -14,8 +15,12 @@
         "seconds": 45,
         "tokens": 5800
       },
+      "evidence": "rsi/evidence/affine-bill-crossover.json",
+      "evidence_sha256": "88c21c605375840df1c86b4d5b543894652c628c70aa01de69207771dabb1422",
+      "experiment_elapsed_ms": "143",
       "hypothesis": "Exact tariff breakpoints can expose nonmonotonic architecture choices that coarse sweeps miss and partition a large whole-demand domain without sampling every point.",
-      "status": "queued",
+      "protocol_anchor": "1bf94aaec520dbba8ea2189fd664d641c6dc27bd",
+      "status": "accepted",
       "suite": "affine-bill-crossover"
     },
     "ambleout-classified-replay-coverage": {

@@ -313,6 +313,18 @@
         "analysis"
       ]
     },
+    "inspect-tariff-breakpoints-for-architecture-reversals": {
+      "conditions": "The prototype requires reviewed affine quantities and a continuous tariff for one meter per alternative. Fixed charges and residual credits are assumptions. Keep billing blocks, missing rates and unsupported coverage unresolved. Exact model crossings do not establish production cost.",
+      "evidence": "rsi/evidence/affine-bill-crossover.json",
+      "lesson": "Two endpoint samples missed a cheaper middle range. The prototype matched 120 exhaustive references using 1,774 bill-difference evaluations versus 4,933. The hypothetical D1 boundary was 622,222 archive batches, after which the full index became cheaper.",
+      "status": "validated",
+      "tags": [
+        "analysis",
+        "architecture",
+        "billing",
+        "pricing"
+      ]
+    },
     "locate-d1-declarations-before-collecting-usage": {
       "conditions": "Inspect the actual deployment environment separately. A binding with no database ID may be a draft. Names, IDs, project status, unique databases, billed inventory and actual statement usage need separate evidence.",
       "evidence": "rsi/evidence/wrangler-d1-binding-evidence.json",
