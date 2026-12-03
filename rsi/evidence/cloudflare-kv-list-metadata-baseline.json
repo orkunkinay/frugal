@@ -1,0 +1,199 @@
+{
+  "candidate_base": "8a6669f23a56e4360df2a818175a8d4c1d4d4b84",
+  "candidate_dirty": false,
+  "elapsed_ms": 1653,
+  "passed": null,
+  "protocol_anchor": "8a6669f23a56e4360df2a818175a8d4c1d4d4b84",
+  "protocol_digest": "8fab59c36ee1ef8dea1b8cce27626fab1ca23d722605d97312fdf2d15e6d8751",
+  "rows": {
+    "blind-projection-counterexample": {
+      "addedBytes": 0,
+      "counters": {
+        "listedBytes": 117,
+        "lists": 1,
+        "reads": 2,
+        "valueBytes": 600
+      },
+      "projectedKeys": 0,
+      "response": [
+        {
+          "key": "key-00",
+          "revision": 7,
+          "title": "Entry 0"
+        },
+        {
+          "key": "key-01",
+          "revision": 7,
+          "title": "Entry 1"
+        }
+      ],
+      "status": 200
+    },
+    "current-required": {
+      "addedBytes": 0,
+      "counters": {
+        "listedBytes": 87,
+        "lists": 1,
+        "reads": 2,
+        "valueBytes": 600
+      },
+      "projectedKeys": 0,
+      "response": [
+        {
+          "key": "key-00",
+          "revision": 7,
+          "title": "Entry 0"
+        },
+        {
+          "key": "key-01",
+          "revision": 7,
+          "title": "Entry 1"
+        }
+      ],
+      "status": 200
+    },
+    "empty-prefix": {
+      "addedBytes": 0,
+      "counters": {
+        "listedBytes": 2,
+        "lists": 1,
+        "reads": 0,
+        "valueBytes": 0
+      },
+      "projectedKeys": 0,
+      "response": [],
+      "status": 200
+    },
+    "rolling-migration": {
+      "addedBytes": 0,
+      "counters": {
+        "listedBytes": 283,
+        "lists": 3,
+        "reads": 6,
+        "valueBytes": 2938
+      },
+      "projectedKeys": 0,
+      "response": [
+        {
+          "key": "a",
+          "revision": 7,
+          "title": "ready"
+        },
+        {
+          "key": "b",
+          "revision": 7,
+          "title": "ready second"
+        },
+        {
+          "key": "c",
+          "revision": 7,
+          "title": "ready third"
+        },
+        {
+          "key": "d",
+          "revision": 7,
+          "title": "one legacy entry"
+        },
+        {
+          "key": "e",
+          "revision": 7,
+          "title": "not yet migrated"
+        },
+        {
+          "key": "f",
+          "revision": 7,
+          "title": "\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2\ud83d\udeb2"
+        }
+      ],
+      "status": 200
+    },
+    "stable-catalog": {
+      "addedBytes": 0,
+      "counters": {
+        "listedBytes": 454,
+        "lists": 3,
+        "reads": 11,
+        "valueBytes": 3301
+      },
+      "operation_charges": {
+        "one-listing-migration": "2.05",
+        "steady-three-listings": "6.15",
+        "ten-listings-migration": "20.5"
+      },
+      "projectedKeys": 0,
+      "response": [
+        {
+          "key": "key-00",
+          "revision": 7,
+          "title": "Entry 0"
+        },
+        {
+          "key": "key-01",
+          "revision": 7,
+          "title": "Entry 1"
+        },
+        {
+          "key": "key-02",
+          "revision": 7,
+          "title": "Entry 2"
+        },
+        {
+          "key": "key-03",
+          "revision": 7,
+          "title": "Entry 3"
+        },
+        {
+          "key": "key-04",
+          "revision": 7,
+          "title": "Entry 4"
+        },
+        {
+          "key": "key-05",
+          "revision": 7,
+          "title": "Entry 5"
+        },
+        {
+          "key": "key-06",
+          "revision": 7,
+          "title": "Entry 6"
+        },
+        {
+          "key": "key-07",
+          "revision": 7,
+          "title": "Entry 7"
+        },
+        {
+          "key": "key-08",
+          "revision": 7,
+          "title": "Entry 8"
+        },
+        {
+          "key": "key-09",
+          "revision": 7,
+          "title": "Entry 9"
+        },
+        {
+          "key": "key-10",
+          "revision": 7,
+          "title": "Entry 10"
+        }
+      ],
+      "status": 200
+    },
+    "unauthorized": {
+      "addedBytes": 0,
+      "counters": {
+        "listedBytes": 0,
+        "lists": 0,
+        "reads": 0,
+        "valueBytes": 0
+      },
+      "projectedKeys": 0,
+      "response": [],
+      "status": 403
+    }
+  },
+  "suite": "cloudflare-kv-list-metadata",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
