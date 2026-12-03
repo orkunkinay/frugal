@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "reuse-unchanged-ledger-retry-hints": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
+                                          "engine/git_access.py", "benchmarks/rsi_governor_pacing_reuse.py"),
     "reuse-governor-pacing-limits": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
                                      "engine/git_access.py"),
     "reuse-rounded-pricing-curves": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
@@ -424,6 +426,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "reuse-unchanged-ledger-retry-hints": ("rsi/governor-retry-memo-protocol-v1.json", "benchmarks/rsi_governor_retry_memo.py"),
     "reuse-governor-pacing-limits": ("rsi/governor-pacing-reuse-protocol-v1.json", "benchmarks/rsi_governor_pacing_reuse.py"),
     "reuse-rounded-pricing-curves": ("rsi/rounded-curve-reuse-protocol-v1.json", "benchmarks/rsi_rounded_curve_reuse.py"),
     "price-rounded-workload-axis": ("rsi/rounded-workload-axis-protocol-v1.json", "benchmarks/rsi_rounded_workload_axis.py"),
@@ -1322,6 +1325,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None, wo
             from benchmarks.rsi_governor_pacing_reuse import compare as compare_pacing_reuse
 
             passed = compare_pacing_reuse(rows, reference, contract)
+        elif suite == "reuse-unchanged-ledger-retry-hints":
+            from benchmarks.rsi_governor_retry_memo import compare as compare_retry_memo
+
+            passed = compare_retry_memo(rows, reference, contract)
         elif suite == "defer-audit-history-until-valid-report":
             passed = (all(dict(row, git=reference[name]["git"]) == reference[name] for name, row in rows.items())
                       and all(rows[name]["git"] == reference[name]["git"] for name in contract["preserve"])

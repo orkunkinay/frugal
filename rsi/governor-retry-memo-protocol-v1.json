@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "suites": {
+    "reuse-unchanged-ledger-retry-hints": {
+      "scenarios": ["same-second-deferred", "changes-time", "reservation-invalidates", "zero-reservation-keeps", "mixed-eligibility", "disabled", "duplicate", "separate-transactions", "none-cached"],
+      "quality": "Reuse an optional retry time only while the locked budget totals and external usage are unchanged. Invalidate on a positive reservation. Preserve separate transactions, clock reads, disabled and ineligible hints, duplicate handling, and durable ledger state.",
+      "expected": {
+        "same-second-deferred": {"calls": [48, 3], "clock_reads": 16, "statuses": ["deferred", "deferred", "deferred", "deferred", "deferred", "deferred", "deferred", "deferred", "deferred", "deferred", "deferred", "deferred", "deferred", "deferred", "deferred", "deferred"], "hints": [77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77, 77]},
+        "changes-time": {"calls": [9, 3], "clock_reads": 3, "statuses": ["deferred", "deferred", "deferred"], "hints": [77, 77, 77]},
+        "reservation-invalidates": {"calls": [6, 6], "clock_reads": 3, "statuses": ["deferred", "admitted", "deferred"], "hints": [77, null, 82]},
+        "zero-reservation-keeps": {"calls": [6, 3], "clock_reads": 3, "statuses": ["deferred", "admitted", "deferred"], "hints": [77, null, 77]},
+        "mixed-eligibility": {"calls": [0, 0], "clock_reads": 2, "statuses": ["deferred", "deferred"], "hints": [null, null]},
+        "disabled": {"calls": [0, 0], "clock_reads": 2, "statuses": ["deferred", "deferred"], "hints": [null, null]},
+        "duplicate": {"calls": [6, 3], "clock_reads": 3, "statuses": ["deferred", "duplicate", "deferred"], "hints": [82, null, 82]},
+        "separate-transactions": {"calls": [6, 6], "clock_reads": 2, "statuses": ["deferred", "deferred"], "hints": [77, 82]},
+        "none-cached": {"calls": [12, 3], "clock_reads": 4, "statuses": ["deferred", "deferred", "deferred", "deferred"], "hints": [null, null, null, null]}
+      }
+    }
+  }
+}
