@@ -714,6 +714,7 @@
       "suite": "guided-metered-product-lesson-scope"
     },
     "hash-prefixed-typescript-aliases": {
+      "baseline_commit": "a9d47bb5db9fc6c7fd588eed0fc010e7c80f9f1e",
       "estimate": {
         "confidence": ".96",
         "effort_usd": 1,
@@ -727,8 +728,12 @@
         "seconds": 35,
         "tokens": 4400
       },
+      "evidence": "rsi/evidence/hash-prefixed-typescript-aliases.json",
+      "evidence_sha256": "ae79a85954aee72e6c3d868f7cfa54ba60295ead01417586ca81ab72f45e4d2f",
+      "experiment_elapsed_ms": "33",
       "hypothesis": "Accepting configured hash-prefixed aliases can restore cost and change-impact traces without synthesizing unsupplied runtime routes or additional file reads.",
-      "status": "queued",
+      "protocol_anchor": "2ca9cebe7017719620e796f5914c777c7aa01c07",
+      "status": "accepted",
       "suite": "hash-prefixed-typescript-aliases"
     },
     "joint-affine-account-curves": {

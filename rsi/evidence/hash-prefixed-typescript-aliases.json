@@ -1,0 +1,141 @@
+{
+  "baseline_commit": "a9d47bb5db9fc6c7fd588eed0fc010e7c80f9f1e",
+  "candidate_base": "6ef3e49afc298a243dc8dd1826d5c82a51631b01",
+  "candidate_dirty": false,
+  "elapsed_ms": 33,
+  "passed": true,
+  "protocol_anchor": "2ca9cebe7017719620e796f5914c777c7aa01c07",
+  "protocol_digest": "3ca6f312943fc8c82175d01e90aaa1d9ad6bddbf08bc8c95e78aaf0fb398d0af",
+  "rows": {
+    "dynamic": {
+      "affected": [
+        "app/api/cost/route.ts"
+      ],
+      "findings": [
+        "provider-call"
+      ],
+      "imports": [
+        [
+          "file:app/api/cost/route.ts",
+          "file:lib/cost.ts"
+        ]
+      ],
+      "providers": [
+        "ai-api"
+      ],
+      "reads": 3,
+      "unchanged": "1878bc2a3749d038d379fb0968aeeb7df50ff79b1fb2535efe48e32a1aa6a117"
+    },
+    "malformed": {
+      "affected": [],
+      "findings": [],
+      "imports": [],
+      "providers": [],
+      "reads": 3,
+      "unchanged": "1878bc2a3749d038d379fb0968aeeb7df50ff79b1fb2535efe48e32a1aa6a117"
+    },
+    "masked": {
+      "affected": [],
+      "findings": [],
+      "imports": [],
+      "providers": [],
+      "reads": 3,
+      "unchanged": "1878bc2a3749d038d379fb0968aeeb7df50ff79b1fb2535efe48e32a1aa6a117"
+    },
+    "named": {
+      "affected": [
+        "app/api/cost/route.ts"
+      ],
+      "findings": [
+        "provider-call"
+      ],
+      "imports": [
+        [
+          "file:app/api/cost/route.ts",
+          "file:lib/cost.ts"
+        ]
+      ],
+      "providers": [
+        "ai-api"
+      ],
+      "reads": 3,
+      "unchanged": "1878bc2a3749d038d379fb0968aeeb7df50ff79b1fb2535efe48e32a1aa6a117"
+    },
+    "nearest-scope": {
+      "affected": [],
+      "findings": [],
+      "imports": [],
+      "providers": [],
+      "reads": 4,
+      "unchanged": "22a7815c4e6c0190aaf35e0fa7913d6bec8511c473545f827676c5dd6db3f3bf"
+    },
+    "relative": {
+      "affected": [
+        "app/api/cost/route.ts"
+      ],
+      "findings": [
+        "provider-call"
+      ],
+      "imports": [
+        [
+          "file:app/api/cost/route.ts",
+          "file:lib/cost.ts"
+        ]
+      ],
+      "providers": [
+        "ai-api"
+      ],
+      "reads": 2,
+      "unchanged": "c068c9e98fcb18a7cf3f83a28027a11306dd8e83cac1842e28bb3c3ebd0b3d75"
+    },
+    "slash": {
+      "affected": [
+        "app/api/cost/route.ts"
+      ],
+      "findings": [
+        "provider-call"
+      ],
+      "imports": [
+        [
+          "file:app/api/cost/route.ts",
+          "file:lib/cost.ts"
+        ]
+      ],
+      "providers": [
+        "ai-api"
+      ],
+      "reads": 3,
+      "unchanged": "1878bc2a3749d038d379fb0968aeeb7df50ff79b1fb2535efe48e32a1aa6a117"
+    },
+    "unconfigured": {
+      "affected": [],
+      "findings": [],
+      "imports": [],
+      "providers": [],
+      "reads": 3,
+      "unchanged": "1878bc2a3749d038d379fb0968aeeb7df50ff79b1fb2535efe48e32a1aa6a117"
+    },
+    "wildcard": {
+      "affected": [
+        "app/api/cost/route.ts"
+      ],
+      "findings": [
+        "provider-call"
+      ],
+      "imports": [
+        [
+          "file:app/api/cost/route.ts",
+          "file:lib/cost.ts"
+        ]
+      ],
+      "providers": [
+        "ai-api"
+      ],
+      "reads": 3,
+      "unchanged": "1878bc2a3749d038d379fb0968aeeb7df50ff79b1fb2535efe48e32a1aa6a117"
+    }
+  },
+  "suite": "hash-prefixed-typescript-aliases",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
