@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "bounded-batch-service-coverage": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                        "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "monotone-usage-charge-bounds": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                      "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "bounded-worktree-pin-reads": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -305,6 +307,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "bounded-batch-service-coverage": ("rsi/batch-service-coverage-protocol-v1.json",
+                                        "benchmarks/rsi_batch_service_coverage.py"),
     "monotone-usage-charge-bounds": ("rsi/bounded-usage-quotes-protocol-v1.json",
                                      "benchmarks/rsi_bounded_usage_quotes.py"),
     "bounded-worktree-pin-reads": ("rsi/bounded-worktree-pin-protocol-v1.json", "benchmarks/rsi_bounded_pin_reads.py"),
@@ -1048,6 +1052,25 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "bounded-batch-service-coverage":
+            passed = all(rows[name]["proposed"] == rows[name]["expected"] == reference[name]["expected"]
+                         and rows[name]["baselines"] == reference[name]["baselines"]
+                         and reference[name]["proposed"] is None and reference[name]["observed"] is None
+                         and rows[name]["observed"] is (None if rows[name]["proposed"] is None else True)
+                         for name in contract["named"])
+            seed, old = rows["seeded"], reference["seeded"]
+            passed &= (rows["broadens"]["proposed"]["served"] == 3 > rows["broadens"]["baselines"]["fifo"]["served"]
+                       and rows["throughput-tradeoff"]["proposed"]["policy"] == "fifo"
+                       and rows["mandatory"]["proposed"]["mandatory"] == [8, 9]
+                       and rows["mandatory-impossible"]["proposed"] is None
+                       and rows["resource-balanced"]["proposed"]["policy"] == "dominant"
+                       and seed["cases"] == seed["matched"] == contract["trials"] == old["cases"]
+                       and all(seed[key] == old[key] for key in ("targets", "improved_coverage", "retained_completions",
+                                                                "alternate_loses_work", "mandatory_impossible", "dominant_wins"))
+                       and seed["retained_completions"] == seed["cases"] - seed["mandatory_impossible"]
+                       and seed["improved_coverage"] >= contract["minimum_broader"]
+                       and seed["alternate_loses_work"] >= contract["minimum_adverse"]
+                       and seed["dominant_wins"] >= contract["minimum_dominant"])
         elif suite == "monotone-usage-charge-bounds":
             passed = all(rows[name] == expected and reference[name] is None
                          for name, expected in contract["expected"].items())
