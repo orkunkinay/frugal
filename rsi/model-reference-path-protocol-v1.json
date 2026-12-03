@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "suites": {
+    "model-reference-progressive-paths": {
+      "scenarios": ["content", "skill", "core", "comparison", "replays", "legacy-comparison"],
+      "quality": "Preserve every established model topic and legacy heading anchor. Direct the skill to the relevant architecture or delivery guide. Measure optional text with the cached public vocabulary and bound growth in the always-read instructions.",
+      "tokenizer_version": "0.12.0",
+      "encoding": "o200k_base",
+      "guides": ["compare-workloads.md", "delivery-replays.md"],
+      "max_added_skill_tokens": 36,
+      "max_percent": {"core": 70, "comparison": 50, "replays": 55, "legacy-comparison": 90},
+      "moves": {
+        "Compare architectures": "compare-workloads.md",
+        "Replay cache capacity against an ordered workload": "delivery-replays.md",
+        "Count the work behind an unchanged response": "delivery-replays.md",
+        "Test whether overlapping requests can share work": "delivery-replays.md",
+        "Compare projected workloads at matched demand": "compare-workloads.md",
+        "Sweep a candidate assumption": "compare-workloads.md",
+        "Compare an exact demand range": "compare-workloads.md",
+        "Compare rounded billing units": "compare-workloads.md"
+      }
+    }
+  }
+}

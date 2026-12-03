@@ -749,6 +749,24 @@
       "status": "queued",
       "suite": "materialized-in-flight-slots"
     },
+    "model-reference-progressive-paths": {
+      "estimate": {
+        "confidence": ".96",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".88",
+        "impact_usd": 53,
+        "implementation_usd": 3,
+        "information_usd": 13,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 37,
+        "tokens": 4200
+      },
+      "hypothesis": "Separate architecture comparisons and delivery replays from the growing model guide. Preserve every documented topic and its old anchor while reducing text supplied for a focused task.",
+      "status": "queued",
+      "suite": "model-reference-progressive-paths"
+    },
     "monotone-usage-charge-bounds": {
       "baseline_commit": "b0e771310717636c2972e0358840dc049a0a0251",
       "estimate": {
