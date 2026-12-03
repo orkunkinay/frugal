@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "suites": {
+    "shard-manifest-http-transport": {
+      "scenarios": [
+        "h1-warm", "h2-warm", "h1-short-tags", "h2-short-tags", "h1-one-change", "h2-one-change",
+        "h1-cold", "h2-cold", "h1-all-changed", "h2-all-changed", "h1-damaged-manifest", "h2-damaged-manifest"
+      ],
+      "node_major": 24,
+      "quality": "Compare per-group conditional GETs, full manifests and conditional manifests under HTTP/1.1 and cleartext HTTP/2 using the same scope, body data and valid 304 responses. Verify released results, count response bytes after one warmup request, and preserve cold, churn and invalid local descriptor costs.",
+      "cases": {
+        "h1-warm": ["h1", "warm", [9, 1, 1], 304, "lower"],
+        "h2-warm": ["h2", "warm", [9, 1, 1], 304, "higher"],
+        "h1-short-tags": ["h1", "short-tags", [9, 1, 1], 304, "lower"],
+        "h2-short-tags": ["h2", "short-tags", [9, 1, 1], 304, "higher"],
+        "h1-one-change": ["h1", "one-change", [9, 2, 2], 200, "lower"],
+        "h2-one-change": ["h2", "one-change", [9, 2, 2], 200, "higher"],
+        "h1-cold": ["h1", "cold", [9, 9, 9], 200, "higher"],
+        "h2-cold": ["h2", "cold", [9, 9, 9], 200, "higher"],
+        "h1-all-changed": ["h1", "all-changed", [9, 9, 9], 200, "higher"],
+        "h2-all-changed": ["h2", "all-changed", [9, 9, 9], 200, "higher"],
+        "h1-damaged-manifest": ["h1", "damaged-manifest", [9, 1, 1], 200, "lower"],
+        "h2-damaged-manifest": ["h2", "damaged-manifest", [9, 1, 1], 200, "higher"]
+      }
+    }
+  }
+}

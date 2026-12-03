@@ -1025,6 +1025,24 @@
       "status": "accepted",
       "suite": "serial-worker-headroom-scheduling"
     },
+    "shard-manifest-http-transport": {
+      "estimate": {
+        "confidence": ".90",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".88",
+        "impact_usd": 38,
+        "implementation_usd": 4,
+        "information_usd": 18,
+        "risk": "low",
+        "risk_usd": 2,
+        "seconds": 80,
+        "tokens": 5200
+      },
+      "hypothesis": "HTTP/2 header compression can reverse the stable shard-manifest transfer advantage, while revalidating the cached root conditionally can recover the savings.",
+      "status": "queued",
+      "suite": "shard-manifest-http-transport"
+    },
     "shard-manifest-revalidation": {
       "baseline_commit": "da13262094618a21b1fc12ed74f9a0d51c3cc812",
       "estimate": {
@@ -1047,29 +1065,6 @@
       "protocol_anchor": "778441a6d1a3da1872be33bfc518e2a6ca165994",
       "status": "accepted",
       "suite": "shard-manifest-revalidation"
-    },
-    "single-read-project-aliases": {
-      "baseline_commit": "b588d5b49adee5ab546211f14ff452d920d8667e",
-      "estimate": {
-        "confidence": ".96",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".95",
-        "impact_usd": 28,
-        "implementation_usd": 3,
-        "information_usd": 12,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 40,
-        "tokens": 4500
-      },
-      "evidence": "rsi/evidence/single-read-project-aliases.json",
-      "evidence_sha256": "9c866c9b534635d43ff4fac1721f31db985f4d99f42dfd2d36cfab45f25ea7c7",
-      "experiment_elapsed_ms": "27",
-      "hypothesis": "Reusing validated source sizes for project configs can remove duplicate local reads without retaining contents or changing graph and byte-cap behavior.",
-      "protocol_anchor": "4ef41516d2c5f24d1454eb0f8099d669419229fe",
-      "status": "accepted",
-      "suite": "single-read-project-aliases"
     },
     "skip-exact-settlement-cycle-reads": {
       "baseline_commit": "3161cc5b30ba8e31a34ee40799422d04f9b50b2f",

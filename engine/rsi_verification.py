@@ -72,6 +72,8 @@ FROZEN_INPUTS = {
                                     "benchmarks/next_build_local/package.json"),
     "shard-manifest-revalidation": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
                                      "engine/git_access.py", "benchmarks/rsi_publication_transfer_encoding.py"),
+    "shard-manifest-http-transport": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
+                                      "engine/git_access.py", "benchmarks/shard_transport.mjs"),
     "daily-quota-window-bounds": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
                                   "engine/git_access.py"),
     "daily-quota-unavoidable-operations": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -634,6 +636,7 @@ SUITES = {
                                     "benchmarks/rsi_next_publication_preflight.py"),
     "shard-manifest-revalidation": ("rsi/shard-manifest-protocol-v1.json",
                                      "benchmarks/rsi_shard_manifest_revalidation.py"),
+    "shard-manifest-http-transport": ("rsi/shard-transport-protocol-v1.json", "benchmarks/rsi_shard_transport.py"),
     "daily-quota-window-bounds": ("rsi/daily-quota-windows-protocol-v1.json", "benchmarks/rsi_daily_quota_windows.py"),
     "daily-quota-unavoidable-operations": ("rsi/daily-quota-unplaced-protocol-v1.json",
                                            "benchmarks/rsi_daily_quota_unplaced.py"),
@@ -1792,6 +1795,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None, wo
             from benchmarks.rsi_shard_manifest_revalidation import compare as compare_shard_manifest
 
             passed = compare_shard_manifest(rows, reference, contract)
+        elif suite == "shard-manifest-http-transport":
+            from benchmarks.rsi_shard_transport import compare as compare_shard_transport
+
+            passed = compare_shard_transport(rows, reference, contract)
         elif suite == "daily-quota-window-bounds":
             from benchmarks.rsi_daily_quota_windows import compare as compare_daily_quota
 
