@@ -552,6 +552,24 @@
       "status": "accepted",
       "suite": "decision-led-joint-credit-refinement"
     },
+    "d1-storage-database-tariff": {
+      "estimate": {
+        "confidence": ".94",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".68",
+        "impact_usd": 26,
+        "implementation_usd": 2,
+        "information_usd": 9,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 16,
+        "tokens": 2200
+      },
+      "hypothesis": "Add dated D1 storage and full-month database tariffs so reviewed inventory changes can be evaluated alongside row charges and one Workers fee.",
+      "status": "queued",
+      "suite": "d1-storage-database-tariff"
+    },
     "defer-audit-history-until-valid-report": {
       "baseline_commit": "0628a3977723116d6ba2bd90580d357ddf23d998",
       "estimate": {

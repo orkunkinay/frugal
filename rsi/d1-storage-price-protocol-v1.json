@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "suites": {
+    "d1-storage-database-tariff": {
+      "scenarios": ["existing", "sources", "allowance", "database-example", "storage-only", "joint", "unknown-count", "stale", "bad-unit"],
+      "quality": "Preserve existing tariffs and historical Workers pricing. Apply published fields for monthly inventory, including the provider's 100,020 full-month database example. Combine disjoint meter groups with one Workers fee. Preserve unknown values, stale flags and unit validation.",
+      "expected": {
+        "sources": {
+          "from_urls": ["https://developers.cloudflare.com/d1/platform/pricing/"],
+          "retrieved": "2026-12-03",
+          "revision": "2026-12-03.2"
+        },
+        "allowance": ["0", [], []],
+        "database-example": ["2", [], []],
+        "storage-only": ["1.875", [], []],
+        "joint": ["11.376", [], []],
+        "unknown-count": [null, ["inventory/d1_databases"], []],
+        "stale": ["0", [], ["inventory"]],
+        "bad-unit": "invalid"
+      }
+    }
+  }
+}
