@@ -316,7 +316,8 @@ def run(args):
                 if axis.get("apply_to", "both") != "both" or args.conditional_delta:
                     raise ValueError("exact sweeps require matched demand and reviewed account usage")
                 return exact_sweep_workloads(baseline, candidate, profiles, args.demand, axis["variable"],
-                                              axis["first"], axis["last"], args.as_of, shared_usage=shared), 0
+                                              axis["first"], axis["last"], args.as_of, shared_usage=shared,
+                                              joint=axis.get("joint", False)), 0
             if mode != "sampled":
                 raise ValueError("sweep mode must be sampled or exact")
             return sweep_workloads(baseline, candidate, profiles, args.demand,

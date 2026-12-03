@@ -88,46 +88,33 @@ def direction_ranges(before, after, knots, first, last):
     return dict(bands=bands, evaluations=delta.cache_info().misses)
 
 
-def fixed_charges(accounts, profiles, target_account, target_rate):
-    total, residual = Fraction(0), Fraction(0)
-    for alias, account in accounts.items():
-        profile = profiles[account["profile"]]
-        gross = eligible = Fraction(0)
-        for meter, line in account["meters"].items():
-            rate = profile["meters"][meter]
-            allowance = Fraction(number(rate.get("included", 0)))
-            ceiling, after_credit = charge_curve(rate, allowance)
-            charge, _ = after_credit(0)
-            amount = (allowance + Fraction(line["billable_quantity"]) if "billable_quantity" in line
-                      else Fraction(line["value"]))
-            if ceiling is not None and amount > ceiling:
-                return None
-            value = charge(amount)
-            gross += value
-            if rate.get("credit_eligible", False):
-                eligible += value
-        credit = Fraction(number(profile.get("credit", 0)))
-        total += Fraction(account["fixed"]) + gross - min(eligible, credit)
-        if alias == target_account and target_rate.get("credit_eligible", False):
-            residual = max(Fraction(0), credit - eligible)
-    return total, residual
+def fixed_account_charges(account, profile):
+    gross = eligible = Fraction(0)
+    for meter, line in account["meters"].items():
+        rate = profile["meters"][meter]
+        allowance = Fraction(number(rate.get("included", 0)))
+        ceiling, after_credit = charge_curve(rate, allowance)
+        charge, _ = after_credit(0)
+        amount = (allowance + Fraction(line["billable_quantity"]) if "billable_quantity" in line
+                  else Fraction(line["value"]))
+        if ceiling is not None and amount > ceiling:
+            return None
+        value = charge(amount)
+        gross += value
+        if rate.get("credit_eligible", False):
+            eligible += value
+    credit = Fraction(number(profile.get("credit", 0)))
+    return Fraction(account["fixed"]) + gross - min(eligible, credit), max(Fraction(0), credit - eligible)
 
 
-def prepare_arm(arm, profiles, currency, date, first, last):
+def prepare_price_scope(arm, meters, profiles, currency, date):
     coverage = arm.get("coverage", "partial")
-    accounts, target, fixed_usage = arm["accounts"], arm["variable_meter"], arm["fixed_usage"]
+    accounts, fixed_usage = arm["accounts"], arm["fixed_usage"]
     if coverage not in ("partial", "complete") or not isinstance(accounts, dict) or not 1 <= len(accounts) <= 16:
         raise ValueError("comparison requires declared coverage and 1–16 accounts per workload")
-    if not isinstance(fixed_usage, dict) or len(fixed_usage) > 100 or target["meter"] in fixed_usage:
+    if not isinstance(fixed_usage, dict) or len(fixed_usage) > 100 or any(meter in fixed_usage for meter in meters):
         raise ValueError("fixed usage must exclude the varying meter")
-    alias, sep, meter = target["meter"].partition("/")
-    if not sep or alias not in accounts or not isinstance(target["unit"], str) or not target["unit"]:
-        raise ValueError("varying meter requires a declared account and unit")
-    identifier(meter)
-    variable = dict(offset=target["offset"], slope=target["per_demand"])
-    checked_usage(variable, first, last)
     cost = quote(profiles, accounts, metrics(fixed_usage), currency, date)
-    tariff = profiles[accounts[alias]]["meters"].get(meter)
     blockers = []
     if coverage != "complete":
         blockers.append("incomplete-coverage")
@@ -135,27 +122,54 @@ def prepare_arm(arm, profiles, currency, date, first, last):
         blockers.append("stale-pricing")
     if cost["unknown"]:
         blockers.append("unknown-fixed-usage")
-    if tariff is None or not ("tiers" in tariff or "included" in tariff):
-        blockers.append("unpriced-variable-meter")
-    elif tariff["unit"] != target["unit"]:
-        raise ValueError("varying meter unit must match the price book")
-    elif billing_increment(tariff) is not None:
-        blockers.append("rounded-variable-meter")
-    evidence = dict(meter=target["meter"], blockers=blockers, accounts={
+    evidence = dict(blockers=blockers, accounts={
         name: {key: lines[key] for key in ("profile", "retrieved", "sources")} for name, lines in cost["accounts"].items()
     })
+    return cost["accounts"], evidence
+
+
+def priced_variable(key, target, accounts, profiles, first, last):
+    alias, sep, meter = key.partition("/")
+    if not sep or alias not in accounts or not isinstance(target["unit"], str) or not target["unit"]:
+        raise ValueError("varying meter requires a declared account and unit")
+    identifier(meter)
+    variable = dict(offset=target["offset"], slope=target["per_demand"])
+    checked_usage(variable, first, last)
+    tariff = profiles[accounts[alias]]["meters"].get(meter)
+    if tariff is None or not ("tiers" in tariff or "included" in tariff):
+        return alias, None, "unpriced-variable-meter"
+    if tariff["unit"] != target["unit"]:
+        raise ValueError("varying meter unit must match the price book")
+    if billing_increment(tariff) is not None:
+        return alias, None, "rounded-variable-meter"
+    return alias, dict(variable, tariff=tariff, fixed=0, residual_credit=0), None
+
+
+def prepare_arm(arm, profiles, currency, date, first, last):
+    target = arm["variable_meter"]
+    key = target["meter"]
+    accounts, evidence = prepare_price_scope(arm, (key,), profiles, currency, date)
+    alias, variable, blocker = priced_variable(key, target, arm["accounts"], profiles, first, last)
+    evidence["meter"] = key
+    blockers = evidence["blockers"]
+    if blocker:
+        blockers.append(blocker)
     if blockers:
         return None, evidence
-    fixed = fixed_charges(cost["accounts"], profiles, alias, tariff)
-    if fixed is None:
-        blockers.append("unknown-fixed-usage")
-        return None, evidence
-    base, remaining = fixed
-    return dict(variable, tariff=tariff, fixed=base, residual_credit=remaining), evidence
+    base, remaining = Fraction(0), Fraction(0)
+    for name, account in accounts.items():
+        fixed = fixed_account_charges(account, profiles[account["profile"]])
+        if fixed is None:
+            blockers.append("unknown-fixed-usage")
+            return None, evidence
+        cost, credit = fixed
+        base += cost
+        if name == alias and variable["tariff"].get("credit_eligible", False):
+            remaining = credit
+    return dict(variable, fixed=base, residual_credit=remaining), evidence
 
 
-def compare_meter_demand(document, profiles, as_of=None):
-    """Price a whole-demand range with one varying meter per workload."""
+def compare_demand(document, profiles, as_of, prepare, ranges):
     versioned(document)
     demand = document["demand"]
     first, last = demand["first"], demand["last"]
@@ -164,12 +178,17 @@ def compare_meter_demand(document, profiles, as_of=None):
         raise ValueError("whole-demand comparison requires a scope and demand unit")
     date = pricing_date(as_of)
     currency = document["currency"]
-    prepared = {name: prepare_arm(document[name], profiles, currency, date, first, last)
+    prepared = {name: prepare(document[name], profiles, currency, date, first, last)
                 for name in ("baseline", "candidate")}
     baseline, candidate = (prepared[name][0] for name in ("baseline", "candidate"))
     result = (dict(bands=[[first, last, "unknown"]], evaluations=0) if baseline is None or candidate is None
-              else crossover(baseline, candidate, first, last))
-    return dict(version=1, kind="projected", scope=document["scope"], currency=currency, as_of=date.isoformat(),
-                demand=dict(first=first, last=last, unit=demand["unit"]), evaluations=result["evaluations"],
-                bands=[dict(first=low, last=high, direction=direction) for low, high, direction in result["bands"]],
+              else ranges(baseline, candidate, first, last))
+    result["bands"] = [dict(first=low, last=high, direction=direction) for low, high, direction in result["bands"]]
+    return dict(result, version=1, kind="projected", scope=document["scope"], currency=currency, as_of=date.isoformat(),
+                demand=dict(first=first, last=last, unit=demand["unit"]),
                 pricing={name: evidence for name, (_, evidence) in prepared.items()})
+
+
+def compare_meter_demand(document, profiles, as_of=None):
+    """Price a whole-demand range with one varying meter per workload."""
+    return compare_demand(document, profiles, as_of, prepare_arm, crossover)

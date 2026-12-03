@@ -8,6 +8,7 @@ from .affine_crossover import compare_meter_demand, validate_range
 from .comparison import shared_context
 from .data import number, versioned
 from .interaction_intervals import interval
+from .joint_affine import compare_joint_meter_demand
 from .model import add_billing_background, expression, simulate
 
 
@@ -71,33 +72,45 @@ def demand_unit(keys, baseline, candidate, first, last):
     return unit
 
 
-def demand_arm(document, endpoints, shared, first, last):
+def demand_arm(document, endpoints, shared, first, last, *, joint):
     low, high, metered = endpoints
-    varying = [key for key in metered if low[key]["value"] != high[key]["value"]]
-    if len(varying) != 1:
+    varying = {key for key in metered if low[key]["value"] != high[key]["value"]}
+    if joint and not 1 <= len(varying) <= 16:
+        raise ValueError("joint demand requires 1–16 varying meters per workload")
+    if not joint and len(varying) != 1:
         raise ValueError("exact demand requires one varying meter per workload")
-    meter = varying[0]
-    unit, lower = low[meter]["unit"], Fraction(low[meter]["value"])
-    slope = (Fraction(high[meter]["value"]) - lower) / (last - first)
-    offset = lower - slope * first
-    fixed = {key: low[key] for key in metered - {meter}}
+    fixed = {key: low[key] for key in metered - varying}
     background = dict(shared)
-    if meter in background:
-        usage = background.pop(meter)
-        if usage["unit"] != unit:
-            raise ValueError("shared usage unit differs from the modeled meter")
-        if usage["value"] is None:
-            raise ValueError("shared usage on the varying meter must be known")
-        offset += Fraction(usage["value"])
+    targets = {}
+    for meter in sorted(varying):
+        unit, lower = low[meter]["unit"], Fraction(low[meter]["value"])
+        slope = (Fraction(high[meter]["value"]) - lower) / (last - first)
+        offset = lower - slope * first
+        if meter in background:
+            usage = background.pop(meter)
+            if usage["unit"] != unit:
+                raise ValueError("shared usage unit differs from the modeled meter")
+            if usage["value"] is None:
+                raise ValueError("shared usage on the varying meter must be known")
+            offset += Fraction(usage["value"])
+        targets[meter] = dict(unit=unit, offset=offset, per_demand=slope)
     with localcontext() as context:
         context.prec = 64
         add_billing_background(fixed, background)
-    return dict(coverage=document.get("coverage", "partial"), accounts=document["accounts"], fixed_usage=fixed,
-                variable_meter=dict(meter=meter, unit=unit, offset=offset, per_demand=slope))
+    arm = dict(coverage=document.get("coverage", "partial"), accounts=document["accounts"], fixed_usage=fixed)
+    if joint:
+        arm["variable_meters"] = targets
+    else:
+        meter, target = next(iter(targets.items()))
+        arm["variable_meter"] = dict(target, meter=meter)
+    return arm
 
 
-def exact_sweep_workloads(baseline, candidate, profiles, demand, variable, first, last, as_of=None, *, shared_usage=None):
+def exact_sweep_workloads(baseline, candidate, profiles, demand, variable, first, last, as_of=None, *, shared_usage=None,
+                          joint=False):
     validate_range(first, last)
+    if type(joint) is not bool:
+        raise ValueError("set joint to true or false for an exact sweep")
     if first == last:
         raise ValueError("exact workload sweep requires distinct whole-demand endpoints")
     keys = (demand,) if isinstance(demand, str) else tuple(demand)
@@ -112,6 +125,7 @@ def exact_sweep_workloads(baseline, candidate, profiles, demand, variable, first
     unit = demand_unit(keys, before, after, first, last)
     document = dict(version=1, scope=baseline["scope"], currency=baseline["currency"],
                     demand=dict(unit=unit, first=first, last=last),
-                    baseline=demand_arm(baseline, before, shared, first, last),
-                    candidate=demand_arm(candidate, after, shared, first, last))
-    return dict(compare_meter_demand(document, profiles, as_of), variable=variable)
+                    baseline=demand_arm(baseline, before, shared, first, last, joint=joint),
+                    candidate=demand_arm(candidate, after, shared, first, last, joint=joint))
+    compare = compare_joint_meter_demand if joint else compare_meter_demand
+    return dict(compare(document, profiles, as_of), variable=variable)
