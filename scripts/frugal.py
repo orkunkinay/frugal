@@ -57,6 +57,9 @@ def cli():
     observability = commands.add_parser("replay-observability", help="model accepted logs and retained queryable bytes")
     observability.add_argument("cohorts")
 
+    durable = commands.add_parser("replay-durable-duration", help="compare Durable Object billable wall-clock spans")
+    durable.add_argument("trace")
+
     queues = commands.add_parser("replay-queue-operations", help="bound billed queue operations from message cohorts")
     queues.add_argument("cohorts")
 
@@ -371,6 +374,10 @@ def run(args):
         from engine.observability_storage import replay_observability
 
         return replay_observability(load(args.cohorts)), 0
+    if args.command == "replay-durable-duration":
+        from engine.durable_duration import replay_duration
+
+        return replay_duration(load(args.trace)), 0
     if args.command == "replay-queue-operations":
         from engine.queue_chunks import replay_queue_operations
 
