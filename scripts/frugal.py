@@ -57,6 +57,9 @@ def cli():
     daily = commands.add_parser("check-daily-quota", help="bound per-day operation counts across reported UTC windows")
     daily.add_argument("usage")
 
+    publication = commands.add_parser("check-route-publication", help="check a route catalog against an independent inventory")
+    publication.add_argument("publication")
+
     bill_change = commands.add_parser("attribute-bill-change", help="split modeled bill changes into usage and tariffs")
     bill_change.add_argument("comparison")
     bill_change.add_argument("--pricing", help="JSON price profile overrides for both historical tariff sets")
@@ -391,6 +394,11 @@ def run(args):
         from engine.daily_quota import daily_quota
 
         return daily_quota(load(args.usage)), 0
+    if args.command == "check-route-publication":
+        from engine.route_publication import review_route_publication
+
+        result = review_route_publication(load(args.publication))
+        return result, 0 if result["status"] == "pass" else 1
     if args.command == "attribute-bill-change":
         from engine.bill_change import attribute_bill_change
 
