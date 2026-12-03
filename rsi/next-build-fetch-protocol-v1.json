@@ -6,7 +6,8 @@
         "body-fetch", "route-handler", "parent-layout", "two-statements", "catch-all", "static-filename",
         "outside-app", "ordinary-function", "regular-page-fetch", "non-network", "url-not-literal",
         "nested-unused", "local-parameter", "local-declaration", "named-import", "global-override",
-        "string", "comment", "incomplete", "indirect-helper", "oversized-body", "existing-finding"
+        "mixed-named-import", "destructured-local", "string", "comment", "incomplete", "indirect-helper",
+        "oversized-body", "existing-finding"
       ],
       "quality": "Find direct literal HTTP fetch statements in explicitly exported Next.js static parameter generators at dynamic route conventions. Preserve other reports and source-read counts. Avoid shadowed identifiers, masked examples, unrelated runtime fetches, and incomplete function bodies. Route relevant guidance only on supporting evidence.",
       "lines": {

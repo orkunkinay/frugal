@@ -45,6 +45,8 @@ FIXTURES = {
     "local-parameter": (APP, DEFAULT.replace("generateStaticParams()", "generateStaticParams(fetch)")),
     "local-declaration": (APP, f"const fetch = async () => [];\n{DEFAULT}"),
     "named-import": (APP, f'import {{ cachedFetch as fetch }} from "./data.js";\n{DEFAULT}'),
+    "mixed-named-import": (APP, f'import base, {{ cachedFetch as fetch }} from "./data.js";\n{DEFAULT}'),
+    "destructured-local": (APP, f"const [fetch] = local;\n{DEFAULT}"),
     "global-override": (APP, f"globalThis.fetch = fixture;\n{DEFAULT}"),
     "string": (APP, f"const example = {as_json(DEFAULT, compact=True)};"),
     "comment": (APP, f"/* {DEFAULT} */"),
@@ -69,6 +71,7 @@ def inspect(root, name):
     brief_lines = [item["line"] for item in brief["findings"] if item["rule"] == RULE]
     for item in (report, brief):
         item["findings"] = [finding for finding in item["findings"] if finding["rule"] != RULE]
+    brief["finding_count"] -= len(brief_lines)
     graph = report["graph"]
     nodes = {item["id"] for item in graph["nodes"] if item["id"].endswith(":" + RULE)}
     edges = [item for item in graph["edges"] if item["target"] in nodes]
