@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "suites": {
+    "node-invariant-import-conditions": {
+      "scenarios": ["default-only", "same-target", "default-first", "diverging", "nested", "blocked", "no-default", "integer-key", "wildcard", "provider", "diverging-providers"],
+      "quality": "Resolve flat condition maps only when all branches before and including default select the same plain target. Recognize when an earlier default makes later entries irrelevant. Reject missing defaults, divergent outcomes, blocked, nested or malformed conditions. Match the local runtime with and without a user condition and preserve scan read counts and brief output.",
+      "expected": {
+        "default-only": {"runtime": ["lib/cost.mjs", "lib/cost.mjs"], "via": {"ai-api": ["app/api/cost/route.mjs", "lib/cost.mjs"]}, "alias_signals": {}},
+        "same-target": {"runtime": ["lib/cost.mjs", "lib/cost.mjs"], "via": {"ai-api": ["app/api/cost/route.mjs", "lib/cost.mjs"]}, "alias_signals": {}},
+        "default-first": {"runtime": ["lib/cost.mjs", "lib/cost.mjs"], "via": {"ai-api": ["app/api/cost/route.mjs", "lib/cost.mjs"]}, "alias_signals": {}},
+        "diverging": {"runtime": ["lib/cost.mjs", "lib/other.mjs"], "via": {}, "alias_signals": {}},
+        "nested": {"runtime": ["lib/cost.mjs", "lib/cost.mjs"], "via": {}, "alias_signals": {}},
+        "blocked": {"runtime": ["lib/cost.mjs", "ERR_PACKAGE_IMPORT_NOT_DEFINED"], "via": {}, "alias_signals": {}},
+        "no-default": {"runtime": ["ERR_PACKAGE_IMPORT_NOT_DEFINED", "lib/cost.mjs"], "via": {}, "alias_signals": {}},
+        "integer-key": {"runtime": ["ERR_INVALID_PACKAGE_CONFIG", "ERR_INVALID_PACKAGE_CONFIG"], "via": {}, "alias_signals": {}},
+        "wildcard": {"runtime": ["lib/cost.mjs", "lib/cost.mjs"], "via": {"ai-api": ["app/api/cost/route.mjs", "lib/cost.mjs"]}, "alias_signals": {}},
+        "provider": {"runtime": ["node_modules/openai/index.mjs", "node_modules/openai/index.mjs"], "via": {"ai-api": ["app/api/cost/route.mjs"]}, "alias_signals": {"ai-api": [1]}},
+        "diverging-providers": {"runtime": ["node_modules/openai/index.mjs", "node_modules/@upstash/redis/index.mjs"], "via": {}, "alias_signals": {}}
+      }
+    }
+  }
+}
