@@ -1,0 +1,109 @@
+{
+  "candidate_base": "be203fb78065663d1fc54d45ab94d303baa77a65",
+  "candidate_dirty": false,
+  "elapsed_ms": 3,
+  "passed": null,
+  "protocol_anchor": "be203fb78065663d1fc54d45ab94d303baa77a65",
+  "protocol_digest": "273516691f550dae722e00b5792e44a05272688d13bf8e69eaca8bbbcece5563",
+  "rows": {
+    "explicit-image": [
+      [
+        "images",
+        "vercel"
+      ],
+      [
+        "image-evidence"
+      ]
+    ],
+    "explicit-other": [
+      [
+        "scheduling",
+        "vercel"
+      ],
+      [
+        "schedules"
+      ]
+    ],
+    "generic": [
+      [
+        "vercel"
+      ],
+      [
+        "general-vercel"
+      ]
+    ],
+    "generic-code-transform": [
+      [
+        "bandwidth",
+        "caching",
+        "vercel"
+      ],
+      [
+        "general-vercel"
+      ]
+    ],
+    "native": [
+      [
+        "vercel"
+      ],
+      [
+        "general-vercel"
+      ]
+    ],
+    "nested": [
+      [
+        "vercel"
+      ],
+      [
+        "general-vercel"
+      ]
+    ],
+    "other-provider": [
+      [
+        "cloudflare"
+      ],
+      []
+    ],
+    "relative-pattern-only": [
+      [
+        "vercel"
+      ],
+      [
+        "general-vercel"
+      ]
+    ],
+    "small-context": [
+      [
+        "vercel"
+      ],
+      []
+    ],
+    "unattributed-trace": [
+      [
+        "vercel"
+      ],
+      [
+        "general-vercel"
+      ]
+    ],
+    "unrelated-path": [
+      [
+        "vercel"
+      ],
+      [
+        "general-vercel"
+      ]
+    ],
+    "unsupported": [
+      [
+        "vercel"
+      ],
+      [
+        "general-vercel"
+      ]
+    ]
+  },
+  "suite": "guided-vercel-image-context",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
