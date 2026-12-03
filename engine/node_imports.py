@@ -20,6 +20,22 @@ def local_path(target):
     return target[2:]
 
 
+def invariant_target(declaration):
+    if isinstance(declaration, str):
+        return declaration
+    if not isinstance(declaration, dict):
+        return None
+    fallback = declaration.get("default")
+    if not isinstance(fallback, str) or any(key.isdecimal() for key in declaration):
+        return None
+    for condition, target in declaration.items():
+        if condition == "default":
+            return fallback
+        if target != fallback:
+            return None
+    return None
+
+
 def local_imports(raw, limit):
     exact, patterns = {}, []
     if not isinstance(raw, dict):
@@ -29,10 +45,10 @@ def local_imports(raw, limit):
         if not alias.startswith("#"):
             continue
         if "*" not in alias:
-            exact[alias] = target if isinstance(target, str) else None
+            exact[alias] = invariant_target(target)
         elif not limited and alias.count("*") == 1:
             prefix, _, suffix = alias.partition("*")
-            patterns.append((prefix, suffix, target if isinstance(target, str) else None))
+            patterns.append((prefix, suffix, invariant_target(target)))
     patterns.sort(key=lambda rule: (-len(rule[0]), -len(rule[1])))
     return (exact, patterns), limited
 
