@@ -1,0 +1,46 @@
+{
+  "baseline": {
+    "accounts": {
+      "assets": "cloudflare-r2"
+    },
+    "coverage": "complete",
+    "fixed_usage": {
+      "assets/buckets": {
+        "unit": "count",
+        "value": 100000
+      }
+    },
+    "variable_meter": {
+      "meter": "assets/standard_class_a",
+      "offset": 1000000,
+      "per_demand": 2,
+      "unit": "count"
+    }
+  },
+  "candidate": {
+    "accounts": {
+      "assets": "cloudflare-r2"
+    },
+    "coverage": "complete",
+    "fixed_usage": {
+      "assets/buckets": {
+        "unit": "count",
+        "value": 100010
+      }
+    },
+    "variable_meter": {
+      "meter": "assets/standard_class_a",
+      "offset": 1000000,
+      "per_demand": 1,
+      "unit": "count"
+    }
+  },
+  "currency": "USD",
+  "demand": {
+    "first": 0,
+    "last": 2000000,
+    "unit": "count"
+  },
+  "scope": "illustrative-r2-account",
+  "version": 1
+}

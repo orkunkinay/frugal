@@ -639,6 +639,8 @@ A separate prototype bounds the extra charge from rounding, then checks small un
 
 Refining at billing block boundaries recovered 1,222,223 unresolved demand points in an illustrative R2 comparison by checking four stretches. The fixture used the published Class A Standard tariff and an assumed $1 extra fixed cost for the alternative using fewer operations. It favored that alternative from 500,001 demand units under the stated assumptions. Across 80 seeded fixtures the new refinement established 6,152 of 6,182 directions, up from 6,066 with point refinement. Every asserted direction matched the oracle. Dense alternating prices still exceeded the budget. The paired run took 200 ms. [Boundary evidence](../rsi/evidence/rounded-crossover-boundary-refinement.json) · [R2 pricing](https://developers.cloudflare.com/r2/pricing/#r2-pricing)
 
+Both local pricing commands now expose opt-in block refinement for one changing meter per workload. The R2 comparison used four stretches and 17 price differences with refinement. With zero stretches, 1,222,223 demand values stayed unresolved. Ten controls included stale rates, missing fixed usage and the unchanged default. The paired run took 126 ms including both CLI paths. [Workflow evidence](../rsi/evidence/price-rounded-workload-axis.json) · [Runnable example](../references/model.md#compare-rounded-billing-units)
+
 ## Price discrete monthly billing units
 
 A priced meter can now round its monthly post-allowance quantity once before marginal pricing. In the million-operation fixture, one physical operation above the allowance occupied one billing block. The quote kept the observed overage of one beside the billable quantity of one million. Fifteen named cases and 120 rational comparisons covered exact boundaries, tiers, credits and unavailable prices. Exact decimals down to 30 places and legacy quote output matched. The local suite took 6 ms. [Rounding evidence](../rsi/evidence/rounded-monthly-billable-quantities.json) · [R2 billing units](https://developers.cloudflare.com/r2/pricing/)
@@ -1036,6 +1038,7 @@ python3 benchmarks/rsi_joint_workload_axis.py --anchor 37ee654 --baseline 8add31
 python3 benchmarks/rsi_constant_cost_workload.py --anchor 88ac703 --baseline 5e94a75
 python3 benchmarks/rsi_rounded_crossover_bounds.py --anchor e32f297 --baseline 6eb5077
 python3 benchmarks/rsi_rounded_crossover_segments.py --anchor 3237392 --baseline b82c726
+python3 benchmarks/rsi_rounded_workload_axis.py --anchor e425668 --baseline 06a5c05
 python3 benchmarks/rsi_cloudflare_queues_pricing.py --anchor 952fe33 --baseline 7165cca
 python3 benchmarks/rsi_queue_message_chunks.py --anchor 3872b7b --baseline a37083d
 python3 benchmarks/rsi_queue_ack_isolation.py --anchor d168aff --baseline d30b21c
