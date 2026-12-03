@@ -265,6 +265,21 @@
         "measurement"
       ]
     },
+    "distinguish-r2-from-generic-s3-endpoint": {
+      "conditions": "Look for direct module-level S3Client configuration with a supported explicit host. Aliases and simple account templates are supported. Environment-only options, dynamic construction and other clients need user evidence. Static evidence does not establish calls or storage billing.",
+      "evidence": "rsi/evidence/cloudflare-r2-sdk-endpoint-evidence.json",
+      "lesson": "Eight explicit R2 cases added a distinct service signal in full and brief scans without extra file reads. Twelve controls with other, ambiguous, or indirect endpoints stayed unchanged. The report kept account, endpoint and credential strings private.",
+      "requires_evidence_topics": [
+        "r2"
+      ],
+      "status": "validated",
+      "tags": [
+        "cloudflare",
+        "r2",
+        "storage",
+        "discovery"
+      ]
+    },
     "drain-relay-break-even-at-equal-destinations": {
       "conditions": "Confirm the same authorized target deliveries, use reviewed per-drain and organization egress, and include relay service and onward transfer. Test recoverability, freshness, egress failure isolation and duplicate handling before adopting the architecture.",
       "evidence": "rsi/evidence/supabase-drain-fanout-total-cost.json",
