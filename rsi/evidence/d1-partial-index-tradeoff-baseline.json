@@ -1,0 +1,388 @@
+{
+  "candidate_base": "0a3ae35c447c68bc02e1601bd5b9923ff5346684",
+  "candidate_dirty": false,
+  "elapsed_ms": 864,
+  "passed": null,
+  "protocol_anchor": "0a3ae35c447c68bc02e1601bd5b9923ff5346684",
+  "protocol_digest": "c1a90b8f6ec6fe80d6ac0e445caa9877e3565995bbf099dd91a5107b0baac654",
+  "rows": {
+    "5": {
+      "full": {
+        "active_rows": [
+          18,
+          18,
+          17
+        ],
+        "archive_rows": [
+          30,
+          30,
+          30
+        ],
+        "final_rows": 6160,
+        "outputs": "497e6609bb9d5c762e31f11dd6ebe3191b319764e59ca80138c9dfa3ba0c20bd",
+        "stage": {
+          "active_ingest": {
+            "bytes": 282624,
+            "reads": 129,
+            "statements": 1,
+            "writes": 128
+          },
+          "active_listing": {
+            "bytes": 253952,
+            "reads": 56,
+            "statements": 3,
+            "writes": 0
+          },
+          "archive_ingest": {
+            "bytes": 282624,
+            "reads": 193,
+            "statements": 1,
+            "writes": 192
+          },
+          "archive_listing": {
+            "bytes": 253952,
+            "reads": 90,
+            "statements": 3,
+            "writes": 0
+          },
+          "final_state": {
+            "bytes": 282624,
+            "reads": 6160,
+            "statements": 1,
+            "writes": 0
+          },
+          "lifecycle": {
+            "bytes": 282624,
+            "reads": 15,
+            "statements": 3,
+            "writes": 20
+          },
+          "migration": {
+            "bytes": 253952,
+            "reads": 12057,
+            "statements": 1,
+            "writes": 6001
+          },
+          "seed": {
+            "bytes": 131072,
+            "reads": 12002,
+            "statements": 2,
+            "writes": 6002
+          }
+        }
+      },
+      "partial": null,
+      "unindexed": {
+        "active_rows": [
+          18,
+          18,
+          17
+        ],
+        "archive_rows": [
+          30,
+          30,
+          30
+        ],
+        "final_rows": 6160,
+        "outputs": "497e6609bb9d5c762e31f11dd6ebe3191b319764e59ca80138c9dfa3ba0c20bd",
+        "stage": {
+          "active_ingest": {
+            "bytes": 135168,
+            "reads": 129,
+            "statements": 1,
+            "writes": 64
+          },
+          "active_listing": {
+            "bytes": 131072,
+            "reads": 18000,
+            "statements": 3,
+            "writes": 0
+          },
+          "archive_ingest": {
+            "bytes": 135168,
+            "reads": 193,
+            "statements": 1,
+            "writes": 96
+          },
+          "archive_listing": {
+            "bytes": 131072,
+            "reads": 1633,
+            "statements": 3,
+            "writes": 0
+          },
+          "final_state": {
+            "bytes": 135168,
+            "reads": 6160,
+            "statements": 1,
+            "writes": 0
+          },
+          "lifecycle": {
+            "bytes": 135168,
+            "reads": 15,
+            "statements": 3,
+            "writes": 12
+          },
+          "seed": {
+            "bytes": 131072,
+            "reads": 12002,
+            "statements": 2,
+            "writes": 6002
+          }
+        }
+      }
+    },
+    "50": {
+      "full": {
+        "active_rows": [
+          30,
+          30,
+          30
+        ],
+        "archive_rows": [
+          30,
+          30,
+          30
+        ],
+        "final_rows": 6160,
+        "outputs": "97eb6a1c3745a2c98178922b83d46292658c840976ef2c2415c1656063a8ab5f",
+        "stage": {
+          "active_ingest": {
+            "bytes": 274432,
+            "reads": 129,
+            "statements": 1,
+            "writes": 128
+          },
+          "active_listing": {
+            "bytes": 253952,
+            "reads": 90,
+            "statements": 3,
+            "writes": 0
+          },
+          "archive_ingest": {
+            "bytes": 262144,
+            "reads": 193,
+            "statements": 1,
+            "writes": 192
+          },
+          "archive_listing": {
+            "bytes": 253952,
+            "reads": 90,
+            "statements": 3,
+            "writes": 0
+          },
+          "final_state": {
+            "bytes": 274432,
+            "reads": 6160,
+            "statements": 1,
+            "writes": 0
+          },
+          "lifecycle": {
+            "bytes": 274432,
+            "reads": 15,
+            "statements": 3,
+            "writes": 20
+          },
+          "migration": {
+            "bytes": 253952,
+            "reads": 12057,
+            "statements": 1,
+            "writes": 6001
+          },
+          "seed": {
+            "bytes": 131072,
+            "reads": 12002,
+            "statements": 2,
+            "writes": 6002
+          }
+        }
+      },
+      "partial": null,
+      "unindexed": {
+        "active_rows": [
+          30,
+          30,
+          30
+        ],
+        "archive_rows": [
+          30,
+          30,
+          30
+        ],
+        "final_rows": 6160,
+        "outputs": "97eb6a1c3745a2c98178922b83d46292658c840976ef2c2415c1656063a8ab5f",
+        "stage": {
+          "active_ingest": {
+            "bytes": 135168,
+            "reads": 129,
+            "statements": 1,
+            "writes": 64
+          },
+          "active_listing": {
+            "bytes": 131072,
+            "reads": 3061,
+            "statements": 3,
+            "writes": 0
+          },
+          "archive_ingest": {
+            "bytes": 131072,
+            "reads": 193,
+            "statements": 1,
+            "writes": 96
+          },
+          "archive_listing": {
+            "bytes": 131072,
+            "reads": 2976,
+            "statements": 3,
+            "writes": 0
+          },
+          "final_state": {
+            "bytes": 135168,
+            "reads": 6160,
+            "statements": 1,
+            "writes": 0
+          },
+          "lifecycle": {
+            "bytes": 135168,
+            "reads": 15,
+            "statements": 3,
+            "writes": 12
+          },
+          "seed": {
+            "bytes": 131072,
+            "reads": 12002,
+            "statements": 2,
+            "writes": 6002
+          }
+        }
+      }
+    },
+    "95": {
+      "full": {
+        "active_rows": [
+          30,
+          30,
+          30
+        ],
+        "archive_rows": [
+          17,
+          17,
+          18
+        ],
+        "final_rows": 6160,
+        "outputs": "b447ebefd35b54b294b42ae4762898ce6e65abd2a25d65b01efb35ace4ba828b",
+        "stage": {
+          "active_ingest": {
+            "bytes": 278528,
+            "reads": 129,
+            "statements": 1,
+            "writes": 128
+          },
+          "active_listing": {
+            "bytes": 245760,
+            "reads": 90,
+            "statements": 3,
+            "writes": 0
+          },
+          "archive_ingest": {
+            "bytes": 253952,
+            "reads": 193,
+            "statements": 1,
+            "writes": 192
+          },
+          "archive_listing": {
+            "bytes": 245760,
+            "reads": 55,
+            "statements": 3,
+            "writes": 0
+          },
+          "final_state": {
+            "bytes": 278528,
+            "reads": 6160,
+            "statements": 1,
+            "writes": 0
+          },
+          "lifecycle": {
+            "bytes": 278528,
+            "reads": 15,
+            "statements": 3,
+            "writes": 20
+          },
+          "migration": {
+            "bytes": 245760,
+            "reads": 12055,
+            "statements": 1,
+            "writes": 6001
+          },
+          "seed": {
+            "bytes": 126976,
+            "reads": 12002,
+            "statements": 2,
+            "writes": 6002
+          }
+        }
+      },
+      "partial": null,
+      "unindexed": {
+        "active_rows": [
+          30,
+          30,
+          30
+        ],
+        "archive_rows": [
+          17,
+          17,
+          18
+        ],
+        "final_rows": 6160,
+        "outputs": "b447ebefd35b54b294b42ae4762898ce6e65abd2a25d65b01efb35ace4ba828b",
+        "stage": {
+          "active_ingest": {
+            "bytes": 131072,
+            "reads": 129,
+            "statements": 1,
+            "writes": 64
+          },
+          "active_listing": {
+            "bytes": 126976,
+            "reads": 1599,
+            "statements": 3,
+            "writes": 0
+          },
+          "archive_ingest": {
+            "bytes": 131072,
+            "reads": 193,
+            "statements": 1,
+            "writes": 96
+          },
+          "archive_listing": {
+            "bytes": 126976,
+            "reads": 18000,
+            "statements": 3,
+            "writes": 0
+          },
+          "final_state": {
+            "bytes": 131072,
+            "reads": 6160,
+            "statements": 1,
+            "writes": 0
+          },
+          "lifecycle": {
+            "bytes": 131072,
+            "reads": 15,
+            "statements": 3,
+            "writes": 12
+          },
+          "seed": {
+            "bytes": 126976,
+            "reads": 12002,
+            "statements": 2,
+            "writes": 6002
+          }
+        }
+      }
+    }
+  },
+  "suite": "d1-partial-index-tradeoff",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
