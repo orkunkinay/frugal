@@ -1,0 +1,79 @@
+{
+  "candidate_base": "e66e05237f5d97ddee2bb81de809fd97aba3c81f",
+  "candidate_dirty": false,
+  "elapsed_ms": 5,
+  "passed": null,
+  "protocol_anchor": "e66e05237f5d97ddee2bb81de809fd97aba3c81f",
+  "protocol_digest": "f538d2cb9a23198c1bec7fc93706a788aff24adc9135a41e091cbb2871587efc",
+  "rows": {
+    "both-unknown": {
+      "fees": null,
+      "result": null
+    },
+    "coincident": {
+      "fees": null,
+      "result": null
+    },
+    "constant": {
+      "fees": null,
+      "result": null
+    },
+    "distinct-windows": {
+      "fees": null,
+      "result": null
+    },
+    "duplicate-date": {
+      "fees": null,
+      "result": null
+    },
+    "floor": {
+      "fees": null,
+      "result": null
+    },
+    "fractional": {
+      "fees": null,
+      "result": null
+    },
+    "inverted": {
+      "fees": null,
+      "result": null
+    },
+    "out-of-cycle": {
+      "fees": null,
+      "result": null
+    },
+    "partial": {
+      "fees": null,
+      "result": null
+    },
+    "seeded": {
+      "cases": 120,
+      "matched": 0,
+      "narrowed": 39,
+      "oracle": "e7a6056427f94be30efb402b30403dd9856e9dd79d2a91bf4b02c3a5c45d5c87"
+    },
+    "truncated": {
+      "fees": null,
+      "result": null
+    },
+    "two-projects": {
+      "fees": null,
+      "result": null
+    },
+    "unknown": {
+      "fees": null,
+      "result": null
+    },
+    "unknown-common": {
+      "fees": null,
+      "result": null
+    },
+    "zero": {
+      "fees": null,
+      "result": null
+    }
+  },
+  "suite": "bound-aligned-peak-overlays",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
