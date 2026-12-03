@@ -352,21 +352,6 @@
         "storage"
       ]
     },
-    "measure-spool-file-and-wal-length": {
-      "conditions": "Compare the same local transaction workload and SQLite page size under explicit checkpoint policies. These are sampled file lengths. Reader interference, disk allocation, sync latency, backup duplication and provider storage billing need separate measurements.",
-      "evidence": "rsi/evidence/drain-spool-file-footprint.json",
-      "lesson": "A single-outage fixture had equal retained payload and post-close disks, but the shared spool reduced the open database plus WAL peak from 782,808 to 547,968 bytes. In the large dual outage, the copied spool with frequent checkpoints used 713,168 bytes, less than the shared spool at the default threshold.",
-      "requires_evidence_topics": [
-        "supabase-log-drain"
-      ],
-      "status": "validated",
-      "tags": [
-        "supabase-log-drain",
-        "observability",
-        "storage",
-        "reliability"
-      ]
-    },
     "measured-replay-output-match": {
       "conditions": "Trusted measured runs must hash comparable, deterministic output and share a workload ID. A digest covers only what the replay observed. Unknown and different output cannot use a numeric exception.",
       "evidence": "rsi/evidence/measured-output-match.json",
@@ -507,7 +492,7 @@
     "quote-reviewed-whole-meter-partitions": {
       "conditions": "Call quote-usage-bounds only after reviewing disjoint meters, one account and unit per group, and one exact total. Account budgets require trusted coverage, fresh prices, and no unidentified charges. Nonlinear or mixed-credit groups keep wider independent bounds.",
       "evidence": "rsi/evidence/reviewed-usage-partition-quotes.json",
-      "lesson": "The local budget gate resolved the synthetic case with a range of $47–$227 instead of $7–$287. Twenty-one controls covered missing and stale tariffs, separate account credits, invalid relationships, exact fractional charges, and the ordinary quote path.",
+      "lesson": "The local budget gate resolved the synthetic case with a range of $47\u2013$227 instead of $7\u2013$287. Twenty-one controls covered missing and stale tariffs, separate account credits, invalid relationships, exact fractional charges, and the ordinary quote path.",
       "status": "validated",
       "tags": [
         "billing",
@@ -549,18 +534,6 @@
         "overhead",
         "measurement",
         "reliability"
-      ]
-    },
-    "replay-service-rotation-across-windows": {
-      "conditions": "Use the same ready jobs, fixed resource budget windows, and strictly comparable cost and deadline groups. Compare later queue effects, mandatory receipts and usage in every window. This is a known offline trace and gives no live fairness guarantee.",
-      "evidence": "rsi/evidence/repeated-window-service-coverage.json",
-      "lesson": "In a persistent contention replay, the same 12 completions spread from 12/0/0 to 4/4/4 at identical resource use. In a case where servicing a tenant unlocked cheaper follow-on jobs, rotation reduced total completions and the gate kept FIFO. Four of 100 generated traces approved rotation.",
-      "status": "validated",
-      "tags": [
-        "background-jobs",
-        "reliability",
-        "budget",
-        "runtime"
       ]
     },
     "require-budget-proof-in-ci": {

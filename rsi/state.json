@@ -777,29 +777,6 @@
       "status": "accepted",
       "suite": "matched-demand-cost-sweep"
     },
-    "measured-telemetry-quality-policy": {
-      "baseline_commit": "2ba0a9a9532f4f8b61dc7b4742c748e5acb7d654",
-      "estimate": {
-        "confidence": ".97",
-        "effort_usd": 4,
-        "experiment_usd": 0,
-        "generalisability": ".97",
-        "impact_usd": 170,
-        "implementation_usd": 7,
-        "information_usd": 47,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 55,
-        "tokens": 6800
-      },
-      "evidence": "rsi/evidence/measured-telemetry-quality-policy.json",
-      "evidence_sha256": "368df80fe8585ded8dd7c58040334db699122f507ac944040670efa7b72ab926",
-      "experiment_elapsed_ms": "8",
-      "hypothesis": "Reusing the measured policy gate may prevent false telemetry savings without new runtime requirements. Exercise equal demand, protected diagnostics, approved spending and a deliberately incorrect egress-versus-ingestion measurement.",
-      "protocol_anchor": "c0dec634cabffb0b6a6a0fb53f01140febe447fb",
-      "status": "accepted",
-      "suite": "measured-telemetry-quality-policy"
-    },
     "monotone-usage-charge-bounds": {
       "baseline_commit": "b0e771310717636c2972e0358840dc049a0a0251",
       "estimate": {
@@ -1053,29 +1030,6 @@
       "status": "accepted",
       "suite": "r2-storage-daily-peak-accounting"
     },
-    "repeated-window-service-coverage": {
-      "baseline_commit": "c417d74851367ab992d2d86680bec448f18048cd",
-      "estimate": {
-        "confidence": ".93",
-        "effort_usd": 6,
-        "experiment_usd": 0,
-        "generalisability": ".94",
-        "impact_usd": 168,
-        "implementation_usd": 16,
-        "information_usd": 68,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 70,
-        "tokens": 7350
-      },
-      "evidence": "rsi/evidence/repeated-window-service-coverage.json",
-      "evidence_sha256": "51d881f2a1cbcd34305a3efdb12d2c70cfd8befbeae4b478e3d7c4724ae9ea3b",
-      "experiment_elapsed_ms": "16",
-      "hypothesis": "Repeated budget windows can perpetuate the same tenant choice even under a sound single-batch selector. Reorder equal-cost equal-deadline optional heads by confirmed service recency, and validate the full trace against throughput, mandatory effects and per-window cost before approving it.",
-      "protocol_anchor": "f1999a2fd3544b2d8236b0f42b09250579ccc2bb",
-      "status": "accepted",
-      "suite": "repeated-window-service-coverage"
-    },
     "reuse-first-matched-sweep-sample": {
       "baseline_commit": "8422fb04157ec99f8193f0ba7b4195fff242f18e",
       "estimate": {
@@ -1213,29 +1167,6 @@
       "protocol_anchor": "e34b0cea3383c38e5a74369ad338911aabfb617c",
       "status": "accepted",
       "suite": "rounded-marginal-meter-bounds"
-    },
-    "shared-verified-worktree-pin-reads": {
-      "baseline_commit": "242cba3f3442a24d4a10d4d83dae9a88e937933f",
-      "estimate": {
-        "confidence": ".92",
-        "effort_usd": 6,
-        "experiment_usd": 0,
-        "generalisability": ".94",
-        "impact_usd": 122,
-        "implementation_usd": 18,
-        "information_usd": 43,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 85,
-        "tokens": 8500
-      },
-      "evidence": "rsi/evidence/shared-verified-worktree-pin-reads.json",
-      "evidence_sha256": "55fcd8a0f286312a67fa9087420709c26978db37208de328a57db93858204b9c",
-      "experiment_elapsed_ms": "675",
-      "hypothesis": "Reuse repeated successful worktree pin checks during one deep audit, with final byte rechecks and default verification on any change, so shared pinned helpers do not dominate local file reads.",
-      "protocol_anchor": "87e85538b7de97895851014f56205ad301adf08f",
-      "status": "accepted",
-      "suite": "shared-verified-worktree-pin-reads"
     },
     "sqlite-probe-wall-time": {
       "estimate": {
