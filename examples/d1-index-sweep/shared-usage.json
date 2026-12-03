@@ -1,0 +1,20 @@
+{
+  "evidence": "assumed",
+  "scope": "hypothetical-d1-account",
+  "source": "Fixed illustrated co-usage",
+  "usage": {
+    "inventory/d1_storage_gb_month": {
+      "unit": "GB-month",
+      "value": 5
+    },
+    "worker/d1_rows_read": {
+      "unit": "count",
+      "value": 25000000000
+    },
+    "worker/d1_rows_written": {
+      "unit": "count",
+      "value": 50000000
+    }
+  },
+  "version": 1
+}

@@ -189,6 +189,16 @@ Pass `--sweep axis.json` to `compare-workloads` with default-only models. To var
 
 Supply 2–20 strictly increasing values. The baseline stays fixed, and demand must still match at every point. A sweep gives per-point projected deltas, exact sampled ties and brackets between adjacent known values of opposite signs. Costs may move in both directions as tiers or storage change. Unknown points break adjacency. A narrow grid can miss crossings.
 
+Set `"apply_to": "both"` in the axis file to vary one declared variable in both workloads. Include each shared demand metric with `--demand`. The sweep checks matching units and values at every sample.
+
+```sh
+python3 scripts/frugal.py compare-workloads examples/d1-index-sweep/full.json \
+  examples/d1-index-sweep/partial.json --demand archive --as-of 2026-12-03 \
+  --sweep examples/d1-index-sweep/axis.json --shared-usage examples/d1-index-sweep/shared-usage.json
+```
+
+This example varies monthly demand for three archived listings per batch while holding new archived inserts and all common usage fixed. It uses local D1 row and storage measurements with assumed monthly volumes. With the modeled allowances already in use, the partial index is cheaper at 600,000 batches and more expensive at 650,000. [Matched samples and headroom controls](../rsi/evidence/matched-demand-cost-sweep.json) · [Local measurements](../docs/rsi.md#compare-partial-and-full-indexes)
+
 ## Forecast a scheduled event
 
 To price a scenario separately from the ordinary forecast, add an `events` list to the series document:

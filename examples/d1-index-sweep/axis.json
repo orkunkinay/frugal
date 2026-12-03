@@ -1,0 +1,11 @@
+{
+  "apply_to": "both",
+  "values": [
+    0,
+    600000,
+    650000,
+    1000000
+  ],
+  "variable": "archive_batches",
+  "version": 1
+}

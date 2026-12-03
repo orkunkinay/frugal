@@ -1,0 +1,64 @@
+{
+  "accounts": {
+    "inventory": "cloudflare-d1-storage-paid",
+    "worker": "cloudflare-workers-paid"
+  },
+  "coverage": "complete",
+  "currency": "USD",
+  "metrics": {
+    "archive": {
+      "expression": "archive_batches",
+      "unit": "count"
+    }
+  },
+  "scope": "hypothetical-d1-account",
+  "terms": [
+    {
+      "expression": "active_reads + archive_reads * archive_batches",
+      "meter": "worker/d1_rows_read",
+      "source": "Local replay scenario",
+      "unit": "count"
+    },
+    {
+      "expression": "ingest_writes",
+      "meter": "worker/d1_rows_written",
+      "source": "Local replay scenario",
+      "unit": "count"
+    },
+    {
+      "expression": "storage",
+      "meter": "inventory/d1_storage_gb_month",
+      "source": "Local replay scenario",
+      "unit": "GB-month"
+    }
+  ],
+  "variables": {
+    "active_reads": {
+      "evidence": "assumed",
+      "source": "Local replay scenario",
+      "value": 5600000
+    },
+    "archive_batches": {
+      "evidence": "assumed",
+      "source": "Local replay scenario",
+      "value": 0
+    },
+    "archive_reads": {
+      "evidence": "assumed",
+      "source": "Local replay scenario",
+      "value": 1633
+    },
+    "ingest_writes": {
+      "evidence": "assumed",
+      "source": "Local replay scenario",
+      "value": 960000
+    },
+    "storage": {
+      "evidence": "assumed",
+      "source": "Local replay scenario",
+      "value": "0.000135168"
+    }
+  },
+  "version": 1,
+  "workload": "history-listing"
+}
