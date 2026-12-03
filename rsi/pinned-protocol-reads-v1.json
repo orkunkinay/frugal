@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "suites": {
+    "single-read-pinned-protocol": {
+      "scenarios": ["quick", "full", "single", "changed-worktree"],
+      "quality": "Verify the mutable working copy against the pinned protocol and evaluate those exact verified bytes. Remove the second filesystem read while preserving all historical outcomes and the modified-copy rejection.",
+      "state_revision": "f38552e",
+      "target": "unpriced-image-width-frontier",
+      "minimum_decisions": 60,
+      "expected_issues": {
+        "quick": {},
+        "full": {},
+        "single": {},
+        "changed-worktree": {"unpriced-image-width-frontier": "frozen-check-failed"}
+      }
+    }
+  }
+}

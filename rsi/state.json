@@ -1099,6 +1099,24 @@
       "status": "accepted",
       "suite": "shared-drain-spool-retention"
     },
+    "single-read-pinned-protocol": {
+      "estimate": {
+        "confidence": ".98",
+        "effort_usd": 3,
+        "experiment_usd": 0,
+        "generalisability": ".97",
+        "impact_usd": 105,
+        "implementation_usd": 8,
+        "information_usd": 54,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 54,
+        "tokens": 5500
+      },
+      "hypothesis": "Deep audit reopens an already checked protocol from the working directory to parse it. Evaluate the verified Git bytes directly to avoid repeated reads and keep the evaluation tied to the snapshot that was checked.",
+      "status": "queued",
+      "suite": "single-read-pinned-protocol"
+    },
     "site-relevant-price-provenance": {
       "baseline_commit": "3ffdba438873e0cfebaa999a6baf94effaf78583",
       "estimate": {
