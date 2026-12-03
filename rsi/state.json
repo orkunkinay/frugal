@@ -346,6 +346,7 @@
       "suite": "cloudflare-queues-monthly-pricing"
     },
     "compact-context-cli-json": {
+      "baseline_commit": "8e1ef22c07d7fe8815f7693b1da39e4de2bc1d2a",
       "estimate": {
         "confidence": ".95",
         "effort_usd": 3,
@@ -359,8 +360,12 @@
         "seconds": 65,
         "tokens": 6200
       },
+      "evidence": "rsi/evidence/compact-context-cli-json.json",
+      "evidence_sha256": "8d4adf772ad3c2aed6f955fd7de14fe04562e9a735e0660052dd4da115d0065b",
+      "experiment_elapsed_ms": "1079",
       "hypothesis": "Opt-in compact JSON should reduce actual local tokenizer counts for scans and lesson retrieval without dropping fields, changing defaults, or adding runtime dependencies.",
-      "status": "queued",
+      "protocol_anchor": "8a3ada309a0c51616ebb39545a0b416a0d2f3526",
+      "status": "accepted",
       "suite": "compact-context-cli-json"
     },
     "conditional-shared-usage-delta": {

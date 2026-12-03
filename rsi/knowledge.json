@@ -177,6 +177,17 @@
         "background-jobs"
       ]
     },
+    "compact-machine-handoffs-without-dropping-evidence": {
+      "conditions": "Use compact format when feeding machine-readable scans or lessons to an analysis. Preserve pretty output for callers that use it. Counts use two locally cached vocabularies and measure report text rather than actual agent input, tool framing or billing.",
+      "evidence": "rsi/evidence/compact-context-cli-json.json",
+      "lesson": "Five real CLI fixtures preserved parsed data and default output. Short scan text fell from 267 to 172 o200k_base tokens, and bundled route lessons from 188 to 117. No runtime tokenizer dependency was introduced.",
+      "status": "validated",
+      "tags": [
+        "analysis",
+        "context",
+        "overhead"
+      ]
+    },
     "compare-telemetry-with-protected-diagnostics": {
       "conditions": "Use trusted test-runner bytes at the bill-relevant stage and independently verify the scope and stage of each metric. An output fingerprint can establish invariant records but cannot authenticate resource meter inputs.",
       "evidence": "rsi/evidence/measured-telemetry-quality-policy.json",
