@@ -43,7 +43,7 @@ def measure(contract):
             term["expression"] = "archive_reads * archive_batches"
             after["terms"].append(dict(term, expression="active_reads"))
         elif name == "terminating":
-            after_term["expression"] = f"({after_term['expression']} * 2) / 2"
+            after_term["expression"] = f"(({after_term['expression']}) * 2) / 2"
         elif name == "nonterminating":
             after_term["expression"] += " + archive_batches / 3"
         elif name == "nonlinear":
