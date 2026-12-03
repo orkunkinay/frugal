@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "mode": "exact",
+  "variable": "archive_batches",
+  "first": 0,
+  "last": 1000000
+}

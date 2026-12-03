@@ -625,6 +625,8 @@ A prototype for one linearly changing meter per alternative found a cheaper midd
 
 The local command now derives fixed charges and remaining credit from reviewed account usage and dated profiles. Thirteen controls covered stale prices, absent fixed usage, reused credits, rounded fixed quantities and a finite tariff. The D1 example kept its four evaluations and exact transition. The paired run took 33 ms including the CLI. The validated scope covers one changing meter per alternative. [Priced range evidence](../rsi/evidence/priced-meter-demand-ranges.json) · [Runnable example](../references/model.md#compare-an-exact-demand-range)
 
+An exact sweep can now read the ordinary workload equations and shared-usage file directly. Four equivalent model forms matched the separately specified meter comparison, including a split read term and an exactly representable division. Nonlinear expressions, more than one changing meter, an unknown common reading and mismatched demand stopped the exact calculation. Sixteen controls took 44 ms including the CLI. [Workload extraction evidence](../rsi/evidence/derive-exact-affine-workload-axis.json)
+
 ## Price discrete monthly billing units
 
 A priced meter can now round its monthly post-allowance quantity once before marginal pricing. In the million-operation fixture, one physical operation above the allowance occupied one billing block. The quote kept the observed overage of one beside the billable quantity of one million. Fifteen named cases and 120 rational comparisons covered exact boundaries, tiers, credits and unavailable prices. Exact decimals down to 30 places and legacy quote output matched. The local suite took 6 ms. [Rounding evidence](../rsi/evidence/rounded-monthly-billable-quantities.json) · [R2 billing units](https://developers.cloudflare.com/r2/pricing/)
@@ -1016,6 +1018,7 @@ python3 benchmarks/rsi_matched_demand_sweep.py --anchor 0422c95 --baseline 90111
 python3 benchmarks/rsi_matched_sweep_compile.py --anchor b45de4e --baseline 8422fb0
 python3 benchmarks/rsi_affine_bill_crossover.py --anchor 1bf94aa --baseline 2a85710
 python3 benchmarks/rsi_meter_demand_prices.py --anchor 0e70b32 --baseline dc17c12
+python3 benchmarks/rsi_exact_workload_axis.py --anchor 41efa39 --baseline ebe9136
 python3 benchmarks/rsi_cloudflare_queues_pricing.py --anchor 952fe33 --baseline 7165cca
 python3 benchmarks/rsi_queue_message_chunks.py --anchor 3872b7b --baseline a37083d
 python3 benchmarks/rsi_queue_ack_isolation.py --anchor d168aff --baseline d30b21c
