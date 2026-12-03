@@ -1,0 +1,101 @@
+{
+  "candidate_base": "002a996ef1b17b92b5ec424ddc74ea85ae40267f",
+  "candidate_dirty": false,
+  "elapsed_ms": 20,
+  "passed": null,
+  "protocol_anchor": "002a996ef1b17b92b5ec424ddc74ea85ae40267f",
+  "protocol_digest": "f9b90a802d88f03940fcfd015dd71f4e3cedf36a5013486f5d86e09813b17fdc",
+  "rows": {
+    "add-removal": {
+      "cache_unchanged": true,
+      "kind": "full",
+      "raw_bytes": 1184,
+      "released": true,
+      "sent_bytes": 658,
+      "verified_manifest": "146dd3c14f9f9444f73b13041beeffa0091b3b067ab65bfd18bd4c1f9c5b9c1b"
+    },
+    "cold": {
+      "cache_unchanged": true,
+      "kind": "full",
+      "raw_bytes": 1186,
+      "released": true,
+      "sent_bytes": 659,
+      "verified_manifest": "19149a7f02eb6d8c8beafe9f73d85518f55b0415c78fcfe674db1a4fadf5333b"
+    },
+    "damaged-cache": {
+      "cache_unchanged": true,
+      "kind": "full",
+      "raw_bytes": 1186,
+      "released": true,
+      "sent_bytes": 659,
+      "verified_manifest": "19149a7f02eb6d8c8beafe9f73d85518f55b0415c78fcfe674db1a4fadf5333b"
+    },
+    "damaged-message": {
+      "cache_unchanged": true,
+      "kind": "full",
+      "raw_bytes": 1192,
+      "released": false,
+      "sent_bytes": 667,
+      "verified_manifest": null
+    },
+    "dense-gzip": {
+      "cache_unchanged": true,
+      "kind": "full",
+      "raw_bytes": 1186,
+      "released": true,
+      "sent_bytes": 657,
+      "verified_manifest": "357f6725864c22c3c987e602837e065fbb3fc8736756c0ac411ffaabba45516f"
+    },
+    "generated": {
+      "deltas": 0,
+      "full_total": 203409,
+      "matched": 120,
+      "sent_bytes": 203409,
+      "target_oracle": "12c2b05bbdd9b2715e8108c663b5a58b9f32ff8a2229cf80a5c6a98ca07ac494",
+      "trials": 120
+    },
+    "incorrect-pin": {
+      "cache_unchanged": true,
+      "kind": "full",
+      "raw_bytes": 1186,
+      "released": false,
+      "sent_bytes": 628,
+      "verified_manifest": null
+    },
+    "sparse": {
+      "cache_unchanged": true,
+      "kind": "full",
+      "raw_bytes": 1186,
+      "released": true,
+      "sent_bytes": 1186,
+      "verified_manifest": "19149a7f02eb6d8c8beafe9f73d85518f55b0415c78fcfe674db1a4fadf5333b"
+    },
+    "sparse-gzip": {
+      "cache_unchanged": true,
+      "kind": "full",
+      "raw_bytes": 1186,
+      "released": true,
+      "sent_bytes": 659,
+      "verified_manifest": "19149a7f02eb6d8c8beafe9f73d85518f55b0415c78fcfe674db1a4fadf5333b"
+    },
+    "tiny": {
+      "cache_unchanged": true,
+      "kind": "full",
+      "raw_bytes": 262,
+      "released": true,
+      "sent_bytes": 262,
+      "verified_manifest": "d05a508c37665bb79ff21556f1e31e57fbd8e36171d97a770e7d88283a25250d"
+    },
+    "wrong-scope": {
+      "cache_unchanged": true,
+      "kind": "denied",
+      "raw_bytes": 0,
+      "released": false,
+      "sent_bytes": 0,
+      "verified_manifest": null
+    }
+  },
+  "suite": "shard-manifest-delta",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
