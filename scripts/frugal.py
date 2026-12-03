@@ -90,6 +90,9 @@ def cli():
     paired.add_argument("--conditional-delta", action="store_true", help="bound a difference when common charges are unknown")
     paired.add_argument("--demand", action="append", required=True, help="matching usage metric; repeat as needed")
 
+    meter_demand = commands.add_parser("compare-meter-demand", help="find exact modeled price ranges across whole demand")
+    meter_demand.add_argument("comparison")
+
     usage_bounds = commands.add_parser("quote-usage-bounds", help="bound charges from reviewed usage intervals")
     usage_bounds.add_argument("measurement")
     usage_bounds.add_argument("--require-within", action="store_true", help="fail unless priced bounds establish budget compliance")
@@ -105,7 +108,8 @@ def cli():
     budget_reading.add_argument("--first", type=int, required=True)
     budget_reading.add_argument("--last", type=int, required=True)
 
-    for command in (estimates, projection, gate, paired, marginal, usage_bounds, interaction_screen, budget_reading):
+    for command in (estimates, projection, gate, paired, marginal, usage_bounds, interaction_screen, budget_reading,
+                    meter_demand):
         command.add_argument("--pricing", help="JSON price profile overrides")
         command.add_argument("--as-of", help="evaluate pricing and exception age on YYYY-MM-DD")
 
@@ -311,6 +315,10 @@ def run(args):
                                    apply_to=axis.get("apply_to", "candidate")), 0
         return compare_workloads(baseline, candidate, profiles, args.demand, args.as_of, shared_usage=shared,
                                  conditional_delta=args.conditional_delta), 0
+    if args.command == "compare-meter-demand":
+        from engine.affine_crossover import compare_meter_demand
+
+        return compare_meter_demand(load(args.comparison), pricing_profiles(args.pricing), args.as_of), 0
     if args.command == "forecast":
         from engine.measurement import forecast
 
