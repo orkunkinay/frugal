@@ -20,6 +20,9 @@ CLOUDFLARE_R2 = Provider("cloudflare-r2", (), (), (
 ))
 CLOUDFLARE_OBSERVABILITY = Provider("cloudflare-observability", (), (), ("ingestion_gb", "storage_gb_month"))
 CLOUDFLARE_QUEUES = Provider("cloudflare-queues", (), (), ("standard_operations", "queues", "direct_egress_gb"))
+CLOUDFLARE_D1 = Provider("cloudflare-d1", (), (), (
+    "d1_rows_read", "d1_rows_written", "d1_storage_gb_month", "d1_databases",
+))
 
 
 PROVIDERS = (
@@ -35,6 +38,7 @@ PROVIDERS = (
     CLOUDFLARE_R2,
     CLOUDFLARE_OBSERVABILITY,
     CLOUDFLARE_QUEUES,
+    CLOUDFLARE_D1,
     Provider("postgres", (), ("postgres", "pg", "psycopg", "psycopg2", "asyncpg"),
              ("db_queries", "db_rows", "db_egress")),
     Provider("ai-api", (), ("openai", "@ai-sdk/", "@anthropic-ai/", "anthropic"),

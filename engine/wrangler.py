@@ -15,7 +15,7 @@ QUEUE_LIMITS = {"max_batch_size": (1, 100), "max_batch_timeout": (0, 60), "max_r
 
 
 def wrangler_sections(filename, source):
-    if not any(marker in source for marker in ("r2_buckets", "observability", "queues", "\\")):
+    if not any(marker in source for marker in ("r2_buckets", "observability", "queues", "d1_databases", "\\")):
         return
     try:
         if filename == "wrangler.toml":
@@ -145,13 +145,32 @@ def queue_declaration(raw):
     return result
 
 
+def d1_declaration(raw):
+    if not isinstance(raw, list):
+        return {}
+    present = omitted = unresolved = 0
+    for item in raw:
+        if not isinstance(item, dict) or not present_name(item.get("binding")):
+            continue
+        if "database_id" not in item:
+            omitted += 1
+        elif present_name(item["database_id"]):
+            present += 1
+        else:
+            unresolved += 1
+    total = present + omitted + unresolved
+    return (dict(binding_declarations=total, database_id_present=present, database_id_omitted=omitted,
+                 database_id_unresolved=unresolved) if total else {})
+
+
 def wrangler_declarations(filename, source, limits):
     has_r2 = False
     counts, rows = dict.fromkeys(limits, 0), {name: [] for name in limits}
     for scope, section in wrangler_sections(filename, source):
         has_r2 = has_r2 or r2_binding(section)
-        for name, inspect in (("observability", telemetry_declaration), ("queues", queue_declaration)):
-            detail = inspect(section.get(name))
+        for name, field, inspect in (("observability", "observability", telemetry_declaration),
+                                     ("queues", "queues", queue_declaration), ("d1", "d1_databases", d1_declaration)):
+            detail = inspect(section.get(field))
             if detail:
                 counts[name] += 1
                 if len(rows[name]) < limits[name]:
