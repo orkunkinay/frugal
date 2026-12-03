@@ -445,6 +445,18 @@
         "overhead"
       ]
     },
+    "price-conserved-meter-allocations": {
+      "conditions": "Use one verified same-scope total and nonoverlapping buckets. This prototype covers whole counts, linear rates and a common credit eligibility contract. Check stale prices, missing fee, coverage, nonlinear pricing and cross-group dependencies separately.",
+      "evidence": "rsi/evidence/conserved-linear-usage-charges.json",
+      "lesson": "The constrained allocation settled 34 of the 42 indecisive interval-only budget cases and matched exhaustive replay on all 100 generated cases. The trillion-unit control used three bucket capacities, with no unit enumeration.",
+      "status": "validated",
+      "tags": [
+        "billing",
+        "budget",
+        "measurement",
+        "ai"
+      ]
+    },
     "prune-credit-only-with-comparable-charge-bounds": {
       "conditions": "Use exactly bounded eligible charges, matched billing scope and a fresh fixed credit. A partial scope can establish a fully consumed credit from the known floor. Establishing an unused credit throughout the range requires complete upper coverage.",
       "evidence": "rsi/evidence/inactive-credit-pool-screening.json",

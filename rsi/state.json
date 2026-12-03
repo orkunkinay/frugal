@@ -438,6 +438,7 @@
       "suite": "conditional-shared-usage-delta"
     },
     "conserved-linear-usage-charges": {
+      "baseline_commit": "c27e8d178b61b2fe99b4b6bc9ecb77373503deb2",
       "estimate": {
         "confidence": ".94",
         "effort_usd": 5,
@@ -451,8 +452,12 @@
         "seconds": 60,
         "tokens": 6200
       },
+      "evidence": "rsi/evidence/conserved-linear-usage-charges.json",
+      "evidence_sha256": "4c92bc16f0762f2613160263773371a89b85c078e615cd8c7bc3e045e63f8ed5",
+      "experiment_elapsed_ms": "23",
       "hypothesis": "A verified usage total can tighten a budget proof when several linear-rate buckets are unknown but represent mutually exclusive portions of that same total.",
-      "status": "queued",
+      "protocol_anchor": "914a7dad34c6eac654b79b3db1cceda41c870320",
+      "status": "accepted",
       "suite": "conserved-linear-usage-charges"
     },
     "constrained-queue-pace-selection": {
