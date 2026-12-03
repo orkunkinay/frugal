@@ -1,0 +1,53 @@
+{
+  "candidate_base": "2271c9de7434323a20698400efd0bd8fb0943e43",
+  "candidate_dirty": false,
+  "elapsed_ms": 0,
+  "passed": null,
+  "protocol_anchor": "2271c9de7434323a20698400efd0bd8fb0943e43",
+  "protocol_digest": "7431c2716d65b92285fcf204301f0b2b8b75ef737ed5e7e9d3d13275921976bf",
+  "rows": {
+    "empty-input": {
+      "coverage": "partial",
+      "image": null,
+      "private": true,
+      "usage": {
+        "web/edge_requests": "16000"
+      }
+    },
+    "grouped": "invalid",
+    "image-only": "invalid",
+    "invalid-amount": "invalid",
+    "legacy": {
+      "coverage": "partial",
+      "image": null,
+      "private": true,
+      "usage": {
+        "web/edge_requests": "16000"
+      }
+    },
+    "mixed": {
+      "coverage": "partial",
+      "image": null,
+      "private": true,
+      "usage": {
+        "web/edge_requests": "16000"
+      }
+    },
+    "no-window": {
+      "coverage": "partial",
+      "image": null,
+      "private": true,
+      "usage": {
+        "web/edge_requests": "16000"
+      }
+    },
+    "one": "invalid",
+    "spoofed-cache-reads": "invalid",
+    "time-buckets": "invalid",
+    "wrong-aggregation": "invalid",
+    "zero-or-missing": "invalid"
+  },
+  "suite": "vercel-image-observability-evidence",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
