@@ -847,6 +847,7 @@
       "suite": "prepared-robust-reading-plan"
     },
     "priced-meter-demand-ranges": {
+      "baseline_commit": "dc17c128b24af7a3893b3234cdf630826f51fb74",
       "estimate": {
         "confidence": ".9",
         "effort_usd": 2,
@@ -860,8 +861,12 @@
         "seconds": 55,
         "tokens": 7600
       },
+      "evidence": "rsi/evidence/priced-meter-demand-ranges.json",
+      "evidence_sha256": "08740dfdf0026bc5fb47774e7495e89af70f0dd0d02b173cb317a2684b7f4f7a",
+      "experiment_elapsed_ms": "33",
       "hypothesis": "A local priced comparison can derive fixed charges and residual credits from reviewed account usage and combine them with exact continuous-meter crossover ranges.",
-      "status": "queued",
+      "protocol_anchor": "0e70b32713284166b05eac51b6b5a30101529a1d",
+      "status": "accepted",
       "suite": "priced-meter-demand-ranges"
     },
     "provider-reference-progressive-paths": {

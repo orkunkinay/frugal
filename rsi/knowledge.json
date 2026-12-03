@@ -444,6 +444,18 @@
         "storage"
       ]
     },
+    "price-one-varying-meter-with-known-unchanged-costs": {
+      "conditions": "Supply one linearly changing meter per architecture and reviewed monthly quantities for the other relevant charges. Include all usage affecting shared allowances and account credits. Use dated prices and common demand units. Unknown billing evidence and rounded varying meters yield unknown ranges.",
+      "evidence": "rsi/evidence/priced-meter-demand-ranges.json",
+      "lesson": "The local command found the exact modeled D1 transition from 622,222 to 622,223 archive batches using four price-difference evaluations. Thirteen controls covered a credit already consumed by other usage, a rounded fixed meter, capped prices and incomplete billing inputs.",
+      "status": "validated",
+      "tags": [
+        "analysis",
+        "architecture",
+        "billing",
+        "pricing"
+      ]
+    },
     "prune-credit-only-with-comparable-charge-bounds": {
       "conditions": "Use exactly bounded eligible charges, matched billing scope and a fresh fixed credit. A partial scope can establish a fully consumed credit from the known floor. Establishing an unused credit throughout the range requires complete upper coverage.",
       "evidence": "rsi/evidence/inactive-credit-pool-screening.json",
@@ -469,7 +481,7 @@
     "quote-reviewed-whole-meter-partitions": {
       "conditions": "Call quote-usage-bounds only after reviewing disjoint meters, one account and unit per group, and one exact total. Account budgets require trusted coverage, fresh prices, and no unidentified charges. Nonlinear or mixed-credit groups keep wider independent bounds.",
       "evidence": "rsi/evidence/reviewed-usage-partition-quotes.json",
-      "lesson": "The local budget gate resolved the synthetic case with a range of $47\u2013$227 instead of $7\u2013$287. Twenty-one controls covered missing and stale tariffs, separate account credits, invalid relationships, exact fractional charges, and the ordinary quote path.",
+      "lesson": "The local budget gate resolved the synthetic case with a range of $47–$227 instead of $7–$287. Twenty-one controls covered missing and stale tariffs, separate account credits, invalid relationships, exact fractional charges, and the ordinary quote path.",
       "status": "validated",
       "tags": [
         "billing",
