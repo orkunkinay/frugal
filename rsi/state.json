@@ -1232,6 +1232,24 @@
       "status": "accepted",
       "suite": "vercel-beta-schedules"
     },
+    "vercel-flat-cdn-capacity": {
+      "estimate": {
+        "confidence": ".96",
+        "effort_usd": 6,
+        "experiment_usd": 0,
+        "generalisability": ".96",
+        "impact_usd": 185,
+        "implementation_usd": 12,
+        "information_usd": 62,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 70,
+        "tokens": 7650
+      },
+      "hypothesis": "Vercel CDN tier decisions need both requests and transfer with separately bounded missing evidence. Reuse the public capacity table while withholding predictions of the next bill or automatic tier transition.",
+      "status": "queued",
+      "suite": "vercel-flat-cdn-capacity"
+    },
     "vercel-image-declaration-evidence": {
       "baseline_commit": "b35b22003c8bdcb083518fd1c2167c9189440103",
       "estimate": {
