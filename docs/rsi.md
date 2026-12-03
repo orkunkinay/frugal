@@ -1030,6 +1030,8 @@ The provider reference now links to focused guides. All 18 topic bodies and head
 
 Modeling, architecture comparisons and delivery replays now have separate guides. All 17 topic bodies and legacy anchors matched. Reading the skill and the comparison guide took 2,923 text tokens, while the delivery guide took 3,698 and the core model guide took 4,920. The previous combined path used 10,283. The skill entrypoint added 20 tokens. Both project-local install paths exposed the new guides. The paired replay took 379 ms. [Model reference evidence](../rsi/evidence/model-reference-progressive-paths.json)
 
+The forecast and peak-capacity instructions now have their own routes. Reading the skill and the relevant reference used 1,842 and 1,395 text tokens respectively, down from 6,348. The general modeling path dropped to 4,369. The skill entrypoint added 31 tokens, and a second vocabulary gave similar results. All 22 original sections and heading destinations passed the 484 ms replay. These are text token counts. Agent outcomes and billed tokens were outside the test. [Focused reference evidence](../rsi/evidence/forecast-and-peak-reference-context.json)
+
 Eight direct R2 S3 client fixtures now select the R2 service in full and brief scans of JavaScript or TypeScript. Twelve controls, including lookalike hosts and dynamic options, stayed unchanged. Existing Wrangler binding evidence, file reads and ordinary findings were preserved. The full report adds a graph edge and keeps endpoint and credential strings private. The paired suite took 75 ms. [Redacted discovery evidence](../rsi/evidence/cloudflare-r2-sdk-endpoint-evidence.json) · [Official endpoint forms](https://developers.cloudflare.com/r2/api/tokens/)
 
 The Python follow-up found six explicit `boto3` configurations and kept 13 other cases unchanged. Full and brief scans each read and parsed the same source file once. The cases included aliases, conflicting bindings and secret-like literals. The suite took 17 ms, and the JavaScript endpoint controls still passed. [Python discovery evidence](../rsi/evidence/cloudflare-r2-boto3-endpoint-evidence.json)
@@ -1362,6 +1364,7 @@ python3 benchmarks/rsi_token_partitions.py --anchor e98be4d --baseline dab062c
 python3 benchmarks/rsi_compact_tool_json.py --anchor 8a3ada3 --baseline 8e1ef22
 python3 benchmarks/rsi_provider_reference_paths.py --anchor 7f4c846 --baseline 7731d05
 python3 benchmarks/rsi_model_reference_paths.py --anchor 0654a66 --baseline 6c19ee1
+python3 benchmarks/rsi_forecast_capacity_context.py --anchor b3813d6 --baseline 884f523
 python3 benchmarks/rsi_archived_lesson_search.py --anchor 57cb716 --baseline 98f57a3
 python3 benchmarks/rsi_legacy_lesson_snapshots.py --anchor c8aed65 --baseline d438a88
 python3 benchmarks/rsi_r2_sdk_endpoint.py --anchor 5303140 --baseline d2290e6
