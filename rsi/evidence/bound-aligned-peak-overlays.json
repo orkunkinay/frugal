@@ -1,0 +1,257 @@
+{
+  "baseline_commit": "9fd2ef3bfa8c6dc9b1459c694ff22fc52351b5e8",
+  "candidate_base": "e3719243a29a89428c1ed740c127ed979d334c34",
+  "candidate_dirty": false,
+  "elapsed_ms": 11,
+  "passed": true,
+  "protocol_anchor": "e66e05237f5d97ddee2bb81de809fd97aba3c81f",
+  "protocol_digest": "f538d2cb9a23198c1bec7fc93706a788aff24adc9135a41e091cbb2871587efc",
+  "rows": {
+    "both-unknown": {
+      "fees": null,
+      "result": {
+        "added": null,
+        "baseline": [
+          "0",
+          null
+        ],
+        "combined": [
+          "0",
+          null
+        ],
+        "private": false,
+        "unpaired": null
+      }
+    },
+    "coincident": {
+      "fees": null,
+      "result": {
+        "added": [
+          "0",
+          "450"
+        ],
+        "baseline": [
+          "450",
+          "450"
+        ],
+        "combined": [
+          "450",
+          "900"
+        ],
+        "private": false,
+        "unpaired": "900"
+      }
+    },
+    "constant": {
+      "fees": null,
+      "result": {
+        "added": [
+          "20",
+          "20"
+        ],
+        "baseline": [
+          "450",
+          "450"
+        ],
+        "combined": [
+          "470",
+          "470"
+        ],
+        "private": false,
+        "unpaired": "470"
+      }
+    },
+    "distinct-windows": {
+      "fees": [
+        "0",
+        "10"
+      ],
+      "result": {
+        "added": [
+          "30",
+          "50"
+        ],
+        "baseline": [
+          "450",
+          "450"
+        ],
+        "combined": [
+          "480",
+          "500"
+        ],
+        "private": false,
+        "unpaired": "900"
+      }
+    },
+    "duplicate-date": {
+      "fees": null,
+      "result": {
+        "invalid": true
+      }
+    },
+    "floor": {
+      "fees": null,
+      "result": {
+        "added": [
+          "51",
+          "60"
+        ],
+        "baseline": [
+          "500",
+          "500"
+        ],
+        "combined": [
+          "551",
+          "560"
+        ],
+        "private": false,
+        "unpaired": "560"
+      }
+    },
+    "fractional": {
+      "fees": null,
+      "result": {
+        "added": [
+          "0.30",
+          "0.55"
+        ],
+        "baseline": [
+          "0.75",
+          "0.75"
+        ],
+        "combined": [
+          "1.05",
+          "1.30"
+        ],
+        "private": false,
+        "unpaired": "1.30"
+      }
+    },
+    "inverted": {
+      "fees": null,
+      "result": {
+        "invalid": true
+      }
+    },
+    "out-of-cycle": {
+      "fees": null,
+      "result": {
+        "invalid": true
+      }
+    },
+    "partial": {
+      "fees": null,
+      "result": {
+        "added": null,
+        "baseline": [
+          "450",
+          null
+        ],
+        "combined": [
+          "480",
+          null
+        ],
+        "private": false,
+        "unpaired": null
+      }
+    },
+    "seeded": {
+      "cases": 120,
+      "matched": 120,
+      "narrowed": 39,
+      "oracle": "e7a6056427f94be30efb402b30403dd9856e9dd79d2a91bf4b02c3a5c45d5c87"
+    },
+    "truncated": {
+      "fees": null,
+      "result": {
+        "added": null,
+        "baseline": [
+          "450",
+          null
+        ],
+        "combined": [
+          "480",
+          null
+        ],
+        "private": false,
+        "unpaired": null
+      }
+    },
+    "two-projects": {
+      "fees": null,
+      "result": {
+        "added": [
+          "50",
+          "80"
+        ],
+        "baseline": [
+          "570",
+          "570"
+        ],
+        "combined": [
+          "620",
+          "650"
+        ],
+        "private": false,
+        "unpaired": "1050"
+      }
+    },
+    "unknown": {
+      "fees": null,
+      "result": {
+        "added": [
+          "0",
+          null
+        ],
+        "baseline": [
+          "450",
+          "450"
+        ],
+        "combined": [
+          "450",
+          null
+        ],
+        "private": false,
+        "unpaired": null
+      }
+    },
+    "unknown-common": {
+      "fees": null,
+      "result": {
+        "added": null,
+        "baseline": [
+          "50",
+          null
+        ],
+        "combined": [
+          "430",
+          null
+        ],
+        "private": false,
+        "unpaired": null
+      }
+    },
+    "zero": {
+      "fees": null,
+      "result": {
+        "added": [
+          "0",
+          "0"
+        ],
+        "baseline": [
+          "0",
+          "0"
+        ],
+        "combined": [
+          "0",
+          "0"
+        ],
+        "private": false,
+        "unpaired": "0"
+      }
+    }
+  },
+  "suite": "bound-aligned-peak-overlays",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
