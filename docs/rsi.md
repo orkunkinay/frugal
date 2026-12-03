@@ -136,6 +136,12 @@ A static follow-up kept potential Broadcast message charges separate from subscr
 python3 benchmarks/rsi_supabase_realtime_discovery.py --anchor 65c80a6 --baseline 569256b
 ```
 
+An independent pool replay then compared private publishers with the authorization pool held fixed. The all-REST option took ten checks and reached an 11-tick wait against a three-tick limit. Leaving the busiest publisher on a socket took three checks, kept the wait to two ticks and reduced the modeled overage from $10 to zero in that fixture. With strict cross-publisher ordering, the selected result kept all three sockets. Across 100 generated workloads the selector matched an independent discrete clock. It chose a mix in 25 cases and reduced modeled overages from a feasible all-socket baseline in 27. The suite took 105 ms. It assumes one verified private topic, fixed check times and valid authorization through the replay. [Authorization pool evidence](../rsi/evidence/realtime-private-authorization-pool.json)
+
+```sh
+python3 benchmarks/rsi_private_publisher_pool.py --anchor 187a3e2 --baseline 98c1554
+```
+
 ## Shared observer polling
 
 A local Query Core 5.108.4 experiment tested whether consolidation would reduce endpoint fetches. Across 30 matched cases, timer registrations fell from 694 to 255 and callbacks from 286 to 182. Both variants initiated 117 mocked query functions. Three rotating traces shifted fetch times enough to change sampled versions. The network savings hypothesis failed. The test used one application cache key at a time, a synthetic clock and mocked latency. It did not measure browser timer throttling, production traffic or infrastructure charges. [Rejected experiment](../rsi/evidence/tanstack-shared-polling-wire-savings.json) · [TanStack polling semantics](https://tanstack.com/query/latest/docs/framework/react/guides/polling)
