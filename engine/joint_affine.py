@@ -59,8 +59,8 @@ def joint_ranges(baseline, candidate, first, last):
 
 def prepare_joint_arm(arm, profiles, currency, date, first, last):
     targets = arm["variable_meters"]
-    if not isinstance(targets, dict) or not 1 <= len(targets) <= 16:
-        raise ValueError("joint demand requires 1–16 varying meters per workload")
+    if not isinstance(targets, dict) or len(targets) > 16:
+        raise ValueError("joint demand supports up to 16 varying meters per workload")
     accounts, evidence = prepare_price_scope(arm, targets, profiles, currency, date)
     evidence["meters"] = sorted(targets)
     variable_meters = {key: [] for key in accounts}

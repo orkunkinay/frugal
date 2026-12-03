@@ -75,8 +75,8 @@ def demand_unit(keys, baseline, candidate, first, last):
 def demand_arm(document, endpoints, shared, first, last, *, joint):
     low, high, metered = endpoints
     varying = {key for key in metered if low[key]["value"] != high[key]["value"]}
-    if joint and not 1 <= len(varying) <= 16:
-        raise ValueError("joint demand requires 1–16 varying meters per workload")
+    if joint and len(varying) > 16:
+        raise ValueError("joint demand supports up to 16 varying meters per workload")
     if not joint and len(varying) != 1:
         raise ValueError("exact demand requires one varying meter per workload")
     fixed = {key: low[key] for key in metered - varying}
