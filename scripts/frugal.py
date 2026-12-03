@@ -309,6 +309,16 @@ def run(args):
         shared = load(args.shared_usage) if args.shared_usage else None
         if args.sweep:
             axis = versioned(load(args.sweep))
+            mode = axis.get("mode", "sampled")
+            if mode == "exact":
+                from engine.matched_affine import exact_sweep_workloads
+
+                if axis.get("apply_to", "both") != "both" or args.conditional_delta:
+                    raise ValueError("exact sweeps require matched demand and reviewed account usage")
+                return exact_sweep_workloads(baseline, candidate, profiles, args.demand, axis["variable"],
+                                              axis["first"], axis["last"], args.as_of, shared_usage=shared), 0
+            if mode != "sampled":
+                raise ValueError("sweep mode must be sampled or exact")
             return sweep_workloads(baseline, candidate, profiles, args.demand,
                                    axis["variable"], axis["values"], args.as_of, shared_usage=shared,
                                    conditional_delta=args.conditional_delta,
