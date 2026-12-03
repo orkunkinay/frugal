@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "vercel-image-optimization-tariff": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                         "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "shared-drain-spool-retention": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                      "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "constrained-queue-pace-selection": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -280,6 +282,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "vercel-image-optimization-tariff": ("rsi/vercel-image-pricing-protocol-v1.json", "benchmarks/rsi_vercel_image_pricing.py"),
     "shared-drain-spool-retention": ("rsi/shared-drain-spool-protocol-v1.json", "benchmarks/rsi_shared_drain_spool.py"),
     "constrained-queue-pace-selection": ("rsi/queue-pace-selection-protocol-v1.json",
                                          "benchmarks/rsi_queue_pace_selection.py"),
@@ -1003,6 +1006,18 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "vercel-image-optimization-tariff":
+            meters = ["image_cache_reads", "image_cache_writes", "image_transformations"]
+            current, previous = rows["catalog"], reference["catalog"]
+            passed = (all(rows[name] == expected and reference[name][0] is None
+                          and set(reference[name][3]) == {f"web/{meter}" for meter in meters}
+                          for name, expected in contract["expected"].items())
+                      and current["revision"] != previous["revision"]
+                      and all(not previous[plan]["available"] and current[plan]["available"] == meters
+                              and current[plan]["prior_rates"] == previous[plan]["prior_rates"]
+                              and current[plan]["retrieved"] == "2026-12-03"
+                              and current[plan]["sources"] == [*previous[plan]["sources"], *contract["sources"][plan]]
+                              for plan in ("hobby", "pro")))
         elif suite == "shared-drain-spool-retention":
             storage_fields = {"peak_bytes", "retained_bytes"}
             passed = all(rows[name]["control"] == reference[name]["control"]

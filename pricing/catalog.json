@@ -1,15 +1,16 @@
 {
   "version": 1,
-  "revision": "2026-12-02.4",
+  "revision": "2026-12-03.1",
   "profiles": {
     "vercel-hobby": {
       "currency": "USD",
-      "retrieved": "2026-11-30",
+      "retrieved": "2026-12-03",
       "valid_days": 60,
       "fixed": 0,
       "sources": [
         "https://vercel.com/docs/functions/usage-and-pricing",
-        "https://vercel.com/docs/manage-cdn-usage"
+        "https://vercel.com/docs/manage-cdn-usage",
+        "https://vercel.com/docs/image-optimization/limits-and-pricing"
       ],
       "meters": {
         "origin_gb": {
@@ -35,18 +36,33 @@
         "cdn_gb": {
           "unit": "GB",
           "included": 100
+        },
+        "image_transformations": {
+          "unit": "count",
+          "included": 5000
+        },
+        "image_cache_reads": {
+          "unit": "unit",
+          "included": 300000
+        },
+        "image_cache_writes": {
+          "unit": "unit",
+          "included": 100000
         }
       }
     },
     "vercel-pro-iad1": {
       "currency": "USD",
-      "retrieved": "2026-11-30",
+      "retrieved": "2026-12-03",
       "valid_days": 60,
       "fixed": "20",
       "sources": [
         "https://vercel.com/docs/functions/usage-and-pricing",
         "https://vercel.com/docs/pricing/regional-pricing",
-        "https://vercel.com/docs/pricing"
+        "https://vercel.com/docs/pricing",
+        "https://vercel.com/docs/image-optimization/limits-and-pricing",
+        "https://vercel.com/docs/pricing/regional-pricing/iad1",
+        "https://vercel.com/docs/plans/pro-plan#monthly-credit"
       ],
       "meters": {
         "origin_gb": {
@@ -89,6 +105,39 @@
               "up_to": null,
               "price": "0.0106",
               "per": 1
+            }
+          ],
+          "credit_eligible": true
+        },
+        "image_transformations": {
+          "unit": "count",
+          "tiers": [
+            {
+              "up_to": null,
+              "price": "0.05",
+              "per": 1000
+            }
+          ],
+          "credit_eligible": true
+        },
+        "image_cache_reads": {
+          "unit": "unit",
+          "tiers": [
+            {
+              "up_to": null,
+              "price": "0.40",
+              "per": 1000000
+            }
+          ],
+          "credit_eligible": true
+        },
+        "image_cache_writes": {
+          "unit": "unit",
+          "tiers": [
+            {
+              "up_to": null,
+              "price": "4.00",
+              "per": 1000000
             }
           ],
           "credit_eligible": true
