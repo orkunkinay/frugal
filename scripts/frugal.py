@@ -95,6 +95,7 @@ def cli():
     interaction_screen = commands.add_parser("suggest-interaction-pairs", help="screen model assumptions for joint sensitivity")
     interaction_screen.add_argument("workload")
     interaction_screen.add_argument("--limit", type=int, default=3)
+    interaction_screen.add_argument("--prune-inactive", action="store_true", help="omit meter reasons with no price step in range")
 
     for command in (estimates, projection, gate, paired, marginal, usage_bounds, interaction_screen):
         command.add_argument("--pricing", help="JSON price profile overrides")
@@ -287,7 +288,8 @@ def run(args):
     if args.command == "suggest-interaction-pairs":
         from engine.interaction_screen import suggest_pairs
 
-        return suggest_pairs(load(args.workload), pricing_profiles(args.pricing), args.as_of, limit=args.limit), 0
+        return suggest_pairs(load(args.workload), pricing_profiles(args.pricing), args.as_of,
+                             limit=args.limit, prune_inactive=args.prune_inactive), 0
     if args.command == "quote-usage-bounds":
         from engine.usage_quotes import quote_usage_bounds
 

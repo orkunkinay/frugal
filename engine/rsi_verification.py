@@ -13,6 +13,9 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "inactive-tariff-pair-pruning": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                     "benchmarks/frozen_checked.py", "engine/git_access.py",
+                                     "benchmarks/rsi_interaction_screening.py"),
     "structural-financial-pair-screening": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                            "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "repeated-window-service-coverage": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -311,6 +314,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "inactive-tariff-pair-pruning": ("rsi/inactive-tariff-screen-protocol-v1.json", "benchmarks/rsi_inactive_tariff_screen.py"),
     "structural-financial-pair-screening": ("rsi/interaction-screening-protocol-v1.json",
                                            "benchmarks/rsi_interaction_screening.py"),
     "repeated-window-service-coverage": ("rsi/repeated-window-service-protocol-v1.json",
@@ -1060,6 +1064,14 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "inactive-tariff-pair-pruning":
+            passed = all(rows[name] == dict(original=reference[name]["original"], pruned=expected[0],
+                                            inactive_meters=expected[1], quote_calls=0)
+                         and reference[name]["pruned"] is None for name, expected in contract["expected"].items())
+            seed, old = rows["seeded"], reference["seeded"]
+            passed &= (seed["cases"] == seed["matches"] == old["cases"] == contract["trials"]
+                       and seed["targets"] == old["targets"] and seed["false_pruned"] == 0
+                       and seed["removed"] >= contract["minimum_removed"])
         elif suite == "structural-financial-pair-screening":
             passed = all(rows[name] == expected and reference[name] is None for name, expected in contract["expected"].items())
             seed, old = rows["seeded"], reference["seeded"]

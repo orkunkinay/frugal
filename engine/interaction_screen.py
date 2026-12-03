@@ -54,7 +54,7 @@ def fresh_profiles(accounts, profiles, date):
     return result
 
 
-def suggest_pairs(document, profiles=None, as_of=None, *, limit=3):
+def suggest_pairs(document, profiles=None, as_of=None, *, limit=3, prune_inactive=False):
     versioned(document)
     if type(limit) is not int or not 1 <= limit <= 8:
         raise ValueError("choose a pair limit between 1 and 8")
@@ -67,17 +67,34 @@ def suggest_pairs(document, profiles=None, as_of=None, *, limit=3):
     active = bracketed(variables)
     reasons = defaultdict(set)
     by_meter = defaultdict(set)
+    meter_intervals = {}
+    inactive_meters = 0
+    if prune_inactive:
+        from .interaction_intervals import add_usage, interval, price_segment_inactive, samples
 
-    def inspect(term):
+        variable_intervals = samples(variables)
+
+    def inspect(term, key=None):
         names = set()
-        expression(term["expression"], variables, on_syntax=lambda node: names.update(expression_affinity(node, active, reasons)))
+        text = term["expression"]
+
+        def scan(node):
+            names.update(expression_affinity(node, active, reasons))
+            if prune_inactive and key is not None:
+                unit = term["unit"]
+                prior_unit, prior = meter_intervals.get(key, (unit, (0, 0)))
+                bounds = interval(node, text, variable_intervals) if unit == prior_unit else None
+                meter_intervals[key] = prior_unit, add_usage(prior, bounds)
+
+        expression(text, variables, on_syntax=scan)
         return names
 
     for term in terms:
         scope, separator, meter = term["meter"].partition("/")
         if not separator or scope not in accounts:
             raise ValueError("interaction terms must reference a declared account")
-        by_meter[scope, identifier(meter)].update(inspect(term))
+        key = scope, identifier(meter)
+        by_meter[key].update(inspect(term, key))
     for metric in metrics.values():
         inspect(metric)
 
@@ -88,9 +105,16 @@ def suggest_pairs(document, profiles=None, as_of=None, *, limit=3):
         rate = profile["meters"].get(meter) if profile else None
         if rate is None:
             continue
-        if number(rate.get("included", 0)) or len(rate.get("tiers", ())) > 1 or "billing_increment" in rate:
-            for pair in combinations(sorted(names), 2):
-                reasons[pair].add("meter-pricing")
+        if len(names) >= 2 and (number(rate.get("included", 0)) or len(rate.get("tiers", ())) > 1 or "billing_increment" in rate):
+            inactive = False
+            if prune_inactive:
+                unit, bounds = meter_intervals[scope, meter]
+                inactive = unit == rate["unit"] and price_segment_inactive(rate, bounds)
+            if inactive:
+                inactive_meters += 1
+            else:
+                for pair in combinations(sorted(names), 2):
+                    reasons[pair].add("meter-pricing")
         if rate.get("credit_eligible") and number(profile.get("credit", 0)):
             credit_variables[scope].update(names)
     for names in credit_variables.values():
@@ -99,6 +123,9 @@ def suggest_pairs(document, profiles=None, as_of=None, *, limit=3):
 
     ordered = sorted(reasons, key=lambda pair: (-len(reasons[pair]), "nonlinear-term" not in reasons[pair], pair))
     pairs = [dict(variables=list(pair), reasons=sorted(reasons[pair])) for pair in ordered[:limit]]
-    return dict(version=1, kind="structural-screen", scope=document["scope"], eligible_pairs=len(ordered),
-                omitted=max(0, len(ordered) - limit), price_scopes_skipped=sorted(accounts.keys() - available.keys()),
-                pairs=pairs)
+    report = dict(version=1, kind="structural-screen", scope=document["scope"], eligible_pairs=len(ordered),
+                  omitted=max(0, len(ordered) - limit), price_scopes_skipped=sorted(accounts.keys() - available.keys()),
+                  pairs=pairs)
+    if prune_inactive:
+        report["inactive_meters"] = inactive_meters
+    return report
