@@ -1,0 +1,255 @@
+{
+  "baseline_commit": "09dffdecbe30920d03fa5366afcf757d411baf3a",
+  "candidate_base": "79793306ce67d9e375f9f17fdb85718faa44a908",
+  "candidate_dirty": false,
+  "elapsed_ms": 254,
+  "passed": true,
+  "protocol_anchor": "7fae5aafb2c660eeaf31695c908fe85049514fd0",
+  "protocol_digest": "f6e57a5788701bd289489682d5b99405cc1c4ea2987c11d2228e19a798e0806d",
+  "rows": {
+    "capacity": "limited",
+    "cpu": {
+      "all_layouts": {
+        "approved": false,
+        "delay_ms": [
+          0,
+          24
+        ],
+        "saved_active_ms": [
+          0,
+          0
+        ]
+      },
+      "extremes": {
+        "approved": false,
+        "delay_ms": [
+          0,
+          24
+        ],
+        "saved_active_ms": [
+          0,
+          0
+        ]
+      },
+      "grouped": {
+        "active_ms": 36,
+        "latency_ms": [
+          12,
+          24,
+          36
+        ]
+      },
+      "layouts": 5
+    },
+    "generated": {
+      "expanded_ranges": 50,
+      "matched": 600,
+      "misleading_at_boundary": 3,
+      "random_limit_misses": 0,
+      "robust_approvals": 30
+    },
+    "missed-approval": {
+      "all_layouts": {
+        "approved": false,
+        "delay_ms": [
+          0,
+          9
+        ],
+        "saved_active_ms": [
+          22,
+          34
+        ]
+      },
+      "extremes": {
+        "approved": true,
+        "delay_ms": [
+          0,
+          8
+        ],
+        "saved_active_ms": [
+          22,
+          34
+        ]
+      },
+      "grouped": {
+        "active_ms": 27,
+        "latency_ms": [
+          20,
+          19,
+          20,
+          19
+        ]
+      },
+      "layouts": 5
+    },
+    "one-object": {
+      "all_layouts": {
+        "approved": false,
+        "delay_ms": [
+          0,
+          0
+        ],
+        "saved_active_ms": [
+          0,
+          0
+        ]
+      },
+      "extremes": {
+        "approved": false,
+        "delay_ms": [
+          0,
+          0
+        ],
+        "saved_active_ms": [
+          0,
+          0
+        ]
+      },
+      "grouped": {
+        "active_ms": 13,
+        "latency_ms": [
+          12,
+          12
+        ]
+      },
+      "layouts": 1
+    },
+    "overlap": {
+      "all_layouts": {
+        "approved": true,
+        "delay_ms": [
+          0,
+          3
+        ],
+        "saved_active_ms": [
+          303,
+          303
+        ]
+      },
+      "extremes": {
+        "approved": true,
+        "delay_ms": [
+          0,
+          3
+        ],
+        "saved_active_ms": [
+          303,
+          303
+        ]
+      },
+      "grouped": {
+        "active_ms": 105,
+        "latency_ms": [
+          102,
+          103,
+          104,
+          105
+        ]
+      },
+      "layouts": 15
+    },
+    "queueing": {
+      "all_layouts": {
+        "approved": false,
+        "delay_ms": [
+          0,
+          25
+        ],
+        "saved_active_ms": [
+          45,
+          60
+        ]
+      },
+      "extremes": {
+        "approved": false,
+        "delay_ms": [
+          0,
+          25
+        ],
+        "saved_active_ms": [
+          45,
+          60
+        ]
+      },
+      "grouped": {
+        "active_ms": 60,
+        "latency_ms": [
+          40,
+          50,
+          60
+        ]
+      },
+      "layouts": 5
+    },
+    "staggered": {
+      "all_layouts": {
+        "approved": false,
+        "delay_ms": [
+          0,
+          0
+        ],
+        "saved_active_ms": [
+          0,
+          0
+        ]
+      },
+      "extremes": {
+        "approved": false,
+        "delay_ms": [
+          0,
+          0
+        ],
+        "saved_active_ms": [
+          0,
+          0
+        ]
+      },
+      "grouped": {
+        "active_ms": 36,
+        "latency_ms": [
+          12,
+          12,
+          12
+        ]
+      },
+      "layouts": 5
+    },
+    "strict-overlap": {
+      "all_layouts": {
+        "approved": false,
+        "delay_ms": [
+          0,
+          3
+        ],
+        "saved_active_ms": [
+          303,
+          303
+        ]
+      },
+      "extremes": {
+        "approved": false,
+        "delay_ms": [
+          0,
+          3
+        ],
+        "saved_active_ms": [
+          303,
+          303
+        ]
+      },
+      "grouped": {
+        "active_ms": 105,
+        "latency_ms": [
+          102,
+          103,
+          104,
+          105
+        ]
+      },
+      "layouts": 15
+    }
+  },
+  "suite": "durable-object-isolate-layout-bounds",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
