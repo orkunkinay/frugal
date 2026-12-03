@@ -71,6 +71,15 @@ class DiscoveryTests(unittest.TestCase):
             )
             self.assertFalse(any(row["rule"] == "durable-object-external-gate" for row in scan(root)["findings"]))
 
+    def test_null_package_manifest_does_not_interrupt_discovery(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "package.json").write_text("null", encoding="utf-8")
+            (root / "worker.ts").write_text('setInterval(() => fetch("/status"), 1000);', encoding="utf-8")
+            report = scan(root)
+        self.assertEqual(report["skipped"], 1)
+        self.assertEqual([row["rule"] for row in report["findings"]], ["network-timer"])
+
     def test_supabase_default_projection_requires_a_direct_factory_initializer(self):
         cases = {
             "direct": "const client = createClient('example', 'test');",

@@ -1126,6 +1126,8 @@ def scan(root, base=None, *, focus=False, brief=None):
     next_images_omitted = 0
     wrangler_reports = {name: [] for name in WRANGLER_PRODUCTS}
     wrangler_omitted = dict.fromkeys(WRANGLER_PRODUCTS, 0)
+    package_imports = {}
+    pending_package_imports = set()
 
     @lru_cache(maxsize=512)
     def project_import(directory, module):
@@ -1133,6 +1135,12 @@ def scan(root, base=None, *, focus=False, brief=None):
 
     def edge(source, target, relationship):
         edges.add((source, target, relationship))
+
+    def import_edge(file_id, imported):
+        target = "file:" + imported
+        nodes[file_id] = "file"
+        nodes[target] = "file"
+        edge(file_id, target, "imports")
 
     def signal(name, line, provider, kind, *, include_meters=True):
         providers[provider.name].add((name, line, kind))
@@ -1236,6 +1244,13 @@ def scan(root, base=None, *, focus=False, brief=None):
         if path.name == "package.json":
             try:
                 data = json.loads(source)
+                if build_graph and isinstance(data, dict) and "imports" in data:
+                    from .node_imports import exact_local_imports
+
+                    mappings, limited = exact_local_imports(data.get("imports"), MAX_SIGNALS_PER_FILE)
+                    if mappings:
+                        package_imports[path.parent] = mappings
+                    truncated |= limited
                 for group in ("dependencies", "optionalDependencies", "devDependencies"):
                     deps = data.get(group, {})
                     if isinstance(deps, dict):
@@ -1334,16 +1349,18 @@ def scan(root, base=None, *, focus=False, brief=None):
                 signal(name, line, vercel, "schedule-sdk")
             if not build_graph:
                 continue
+            imported = None
             if path.suffix == ".py" and package.startswith("."):
                 imported = resolve_python_import(path, package, root, names)
             elif import_screen is None or package.startswith(import_screen):
                 imported = project_import(path.parent, package)
-            else:
-                continue
             if imported:
-                nodes[file_id] = "file"
-                nodes["file:" + imported] = "file"
-                edge(file_id, "file:" + imported, "imports")
+                import_edge(file_id, imported)
+            elif package.startswith("#"):
+                if len(pending_package_imports) < MAX_ENTRIES:
+                    pending_package_imports.add((path.parent, file_id, package))
+                else:
+                    truncated = True
         if changes is not None and name not in changes:
             continue
         for rule, line in sorted(set(observations[:MAX_SIGNALS_PER_FILE])):
@@ -1359,6 +1376,20 @@ def scan(root, base=None, *, focus=False, brief=None):
             findings.append(dict(rule=rule, path=name, line=line, confidence=confidence, impact=impact,
                                  effort=effort, evidence=evidence, scaling=scaling, alternative=alternative,
                                  tradeoff=tradeoff, validation=validation))
+    if package_imports and pending_package_imports:
+        from .node_imports import nearest_package
+
+        @lru_cache(maxsize=512)
+        def scope(directory):
+            return nearest_package(directory, root)
+
+        for directory, file_id, package in sorted(pending_package_imports):
+            owner = scope(directory)
+            target = package_imports.get(owner, {}).get(package)
+            if target is not None:
+                relative_target = (owner / target).relative_to(root).as_posix()
+                if relative_target in names:
+                    import_edge(file_id, relative_target)
     for node in nodes:
         if nodes[node] != "entrypoint":
             continue
