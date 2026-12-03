@@ -158,8 +158,10 @@ R2_CLIENT_IMPORT = re.compile(r"\bimport\s*\{(?P<names>[^{}]{1,512})\}\s*from\s*
 R2_CLIENT = re.compile(fr"(?<![\w$.])const\s+{JS_NAME}\s*=\s*new\s+(?P<factory>{JS_NAME})\s*\(\s*\{{")
 R2_PROPERTY = re.compile(fr"(?:(?P<bare>{JS_NAME})|(?P<quote>['\"])(?P<quoted>{JS_NAME})(?P=quote))"
                           r"\s*:\s*(?P<value>[\s\S]+)")
+R2_MARKER = ".r2.cloudflarestorage.com"
+R2_HOST_TAIL = re.compile(fr"(?:\.(?:eu|fedramp|us))?{re.escape(R2_MARKER)}/?", re.IGNORECASE)
 R2_URL = re.compile(fr"https://(?:(?P<template>\$\{{\s*{JS_NAME}(?:\.{JS_NAME}){{0,4}}\s*}})|[0-9a-f]{{32}})"
-                    r"(?:\.(?:eu|fedramp|us))?\.r2\.cloudflarestorage\.com/?", re.IGNORECASE)
+                    + R2_HOST_TAIL.pattern, re.IGNORECASE)
 JS_FACTORY_BINDING = re.compile(fr"(?<![\w$.])const\s+(?P<receiver>{JS_NAME})\s*=\s*(?P<factory>{JS_NAME})"
                                 r"\s*(?:<[\w.$]{1,80}>\s*)?\(")
 JS_SCOPE_TOKEN = re.compile(r"[(){}\[\]]")
@@ -769,6 +771,61 @@ def attribute_chain(node):
     return node, tuple(reversed(members))
 
 
+def python_r2_url(value):
+    if isinstance(value, ast.Constant) and isinstance(value.value, str):
+        matched = R2_URL.fullmatch(value.value)
+        return matched is not None and matched["template"] is None
+    if not isinstance(value, ast.JoinedStr) or len(value.values) != 3:
+        return False
+    prefix, account, tail = value.values
+    if not (isinstance(prefix, ast.Constant) and prefix.value == "https://"
+            and isinstance(account, ast.FormattedValue) and account.conversion == -1 and account.format_spec is None
+            and isinstance(tail, ast.Constant) and isinstance(tail.value, str)):
+        return False
+    root, attributes = attribute_chain(account.value)
+    return isinstance(root, ast.Name) and len(attributes) <= 4 and R2_HOST_TAIL.fullmatch(tail.value) is not None
+
+
+def python_r2_clients(tree, nodes):
+    modules, factories = {}, {}
+    for statement in tree.body:
+        if isinstance(statement, ast.Import):
+            modules.update((alias.asname or alias.name, statement.lineno)
+                           for alias in statement.names if alias.name == "boto3")
+        elif isinstance(statement, ast.ImportFrom) and statement.level == 0 and statement.module == "boto3":
+            factories.update((alias.asname or alias.name, statement.lineno)
+                             for alias in statement.names if alias.name == "client")
+    if not (modules or factories):
+        return
+
+    names = modules.keys() | factories.keys() | {"*"}
+    bindings = Counter()
+    for node in nodes:
+        bindings.update(name for name in binding_names(node) if name in names)
+        if (isinstance(node, ast.Attribute) and node.attr == "client" and isinstance(node.ctx, (ast.Store, ast.Del))
+                and isinstance(node.value, ast.Name) and node.value.id in modules):
+            bindings[node.value.id] += 1
+    if bindings["*"]:
+        return
+
+    for statement in tree.body:
+        if not isinstance(statement, (ast.Assign, ast.AnnAssign)) or not isinstance(statement.value, ast.Call):
+            continue
+        call = statement.value
+        name, attributes = attribute_chain(call.func)
+        if not isinstance(name, ast.Name) or bindings[name.id] != 1 or attributes not in ((), ("client",)):
+            continue
+        imported_at = (modules if attributes else factories).get(name.id)
+        if imported_at is None or imported_at >= call.lineno or len(call.args) > 1:
+            continue
+        keywords = {keyword.arg: keyword.value for keyword in call.keywords}
+        if None in keywords or len(keywords) != len(call.keywords) or (call.args and "service_name" in keywords):
+            continue
+        service = call.args[0] if call.args else keywords.get("service_name")
+        if isinstance(service, ast.Constant) and service.value == "s3" and python_r2_url(keywords.get("endpoint_url")):
+            yield call.lineno
+
+
 def explicit_retry_setting(call, default):
     if any(keyword.arg is None for keyword in call.keywords):
         return None
@@ -942,7 +999,10 @@ def python_signals(source):
         observations.append(("loop-query" if query else "loop-logging", node.lineno))
         if query and isinstance(context, ast.While) and isinstance(context.test, ast.Constant) and context.test.value is True:
             observations.append(("unbounded-loop", node.lineno))
-    return imports, observations
+    endpoints = []
+    if R2_MARKER in source and "boto3" in source:
+        endpoints = list(islice(python_r2_clients(tree, parents), MAX_SIGNALS_PER_FILE + 1))
+    return imports, observations, endpoints
 
 
 def local_aliases(source):
@@ -1145,7 +1205,10 @@ def scan(root, base=None, *, focus=False, brief=None):
                 skipped += 1
         elif path.suffix == ".py":
             try:
-                imports, observations = python_signals(source)
+                imports, observations, endpoints = python_signals(source)
+                truncated |= len(endpoints) > MAX_SIGNALS_PER_FILE
+                for line in endpoints[:MAX_SIGNALS_PER_FILE]:
+                    signal(name, line, CLOUDFLARE_R2, "s3-endpoint")
             except (SyntaxError, ValueError, RecursionError):
                 skipped += 1
         elif path.suffix in JS_CODE and any(marker in source for marker in JS_SOURCE_MARKERS):
@@ -1168,7 +1231,7 @@ def scan(root, base=None, *, focus=False, brief=None):
                         next_images.append(dict(path=name, line=bisect_right(starts, declaration.start())))
                     else:
                         next_images_omitted += 1
-            if ".r2.cloudflarestorage.com" in source and "@aws-sdk/client-s3" in source:
+            if R2_MARKER in source and "@aws-sdk/client-s3" in source:
                 clients = list(islice(r2_client_bindings(code, source), MAX_SIGNALS_PER_FILE + 1))
                 truncated |= len(clients) > MAX_SIGNALS_PER_FILE
                 for client in clients[:MAX_SIGNALS_PER_FILE]:
