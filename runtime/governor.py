@@ -215,8 +215,11 @@ class Governor:
                 placeholders = ", ".join("(?, ?, ?, ?, ?, ?, NULL)" for _ in reservations)
                 values = tuple(value for row in reservations for value in row)
                 execute(f"INSERT INTO frugal_admissions VALUES {placeholders}", values)
-                total, _, _ = budget_state()
-                execute("UPDATE frugal_cycles SET total = ? WHERE start = ?", (compact(total), self.start))
+                # Zero-unit work still needs a durable idempotency record.
+                if any(any(self.config["operations"][operation][action]["cost"].values())
+                       for _, _, operation, action, _, _ in reservations):
+                    total, _, _ = budget_state()
+                    execute("UPDATE frugal_cycles SET total = ? WHERE start = ?", (compact(total), self.start))
             return decisions
 
     def _admit_in_transaction(self, execute, budget_state, active, history, reservations, optional_limits, retry_times,
@@ -349,6 +352,7 @@ class Governor:
                     continue
                 if total is None:
                     total, _, frozen = self.state(execute)
+                    original_total, originally_frozen = total.copy(), frozen
                 reserved = json.loads(row[0])
                 for key, used in usage.items():
                     total[key] += used - reserved[key]
@@ -368,8 +372,9 @@ class Governor:
                     execute(f"""UPDATE frugal_admissions SET actual = CASE token {cases} ELSE actual END
                               WHERE cycle = ? AND token IN ({placeholders})""",
                             (*values, self.start, *pending))
-                execute("UPDATE frugal_cycles SET total = ?, frozen = ? WHERE start = ?",
-                        (compact(total), int(frozen), self.start))
+                if total != original_total or frozen != originally_frozen:
+                    execute("UPDATE frugal_cycles SET total = ?, frozen = ? WHERE start = ?",
+                            (compact(total), int(frozen), self.start))
 
     def update_external(self, actual):
         """Ingest monotone absolute usage from demonstrably disjoint operations."""
