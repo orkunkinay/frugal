@@ -1,0 +1,284 @@
+{
+  "baseline_commit": "b4123abe7028c94ec540bc79609d60bf56bc0764",
+  "candidate_base": "658c99291ef03ac2e49a6bb7d7326b218536bb8b",
+  "candidate_dirty": false,
+  "elapsed_ms": 35,
+  "passed": true,
+  "protocol_anchor": "fb1a7c7c62dfe9fd78666101ffb4cc392170c71f",
+  "protocol_digest": "38155d4f06e9e3b47bb51beb9870a03e1d0294b584fa077e5e7bc5259e5ec316",
+  "rows": {
+    "adaptive-baseline": {
+      "actions": {
+        "DeleteObject": "7",
+        "GetObject": "20.5",
+        "HeadObject": "5",
+        "ListObjects": "20",
+        "PutObject": "3"
+      },
+      "coverage": "partial",
+      "estimates": {
+        "class_a_attempts": {
+          "known_value": "23",
+          "unit": "count",
+          "value": "23"
+        },
+        "class_b_attempts": {
+          "known_value": "25.5",
+          "unit": "count",
+          "value": "25.5"
+        },
+        "free_action_attempts": {
+          "known_value": "7",
+          "unit": "count",
+          "value": "7"
+        },
+        "unclassified_attempts": {
+          "known_value": null,
+          "unit": "count",
+          "value": null
+        }
+      },
+      "evidence": "inferred",
+      "kind": "observability",
+      "missing_request_groups": 0,
+      "possibly_truncated": false,
+      "sampling": "adaptive",
+      "scope": "reviewed-asset-traffic",
+      "source": "Cloudflare R2 GraphQL Analytics",
+      "unclassified_groups": 0,
+      "usage": {
+        "storage/infrequent_class_a": {
+          "unit": "count",
+          "value": null
+        },
+        "storage/infrequent_class_b": {
+          "unit": "count",
+          "value": null
+        },
+        "storage/standard_class_a": {
+          "unit": "count",
+          "value": null
+        },
+        "storage/standard_class_b": {
+          "unit": "count",
+          "value": null
+        }
+      },
+      "version": 1,
+      "window": {
+        "end": "2026-11-03T00:00:00Z",
+        "start": "2026-11-01T00:00:00Z"
+      }
+    },
+    "cli": [
+      1,
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      0,
+      0,
+      [
+        100,
+        0
+      ],
+      "partial",
+      true,
+      true
+    ],
+    "failed-billed": "invalid",
+    "failed-not-chargeable": "invalid",
+    "fractional-length": "invalid",
+    "mixed": [
+      7,
+      [
+        3,
+        2,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        4,
+        1,
+        0
+      ],
+      1,
+      1,
+      [
+        165,
+        2
+      ],
+      "partial",
+      true,
+      true
+    ],
+    "negative-length": "invalid",
+    "none": [
+      0,
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      0,
+      0,
+      [
+        0,
+        0
+      ],
+      "partial",
+      true,
+      true
+    ],
+    "not-modified": [
+      1,
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      1,
+      0,
+      [
+        0,
+        1
+      ],
+      "partial",
+      true,
+      true
+    ],
+    "nullable": [
+      1,
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      0,
+      1,
+      [
+        0,
+        1
+      ],
+      "partial",
+      true,
+      true
+    ],
+    "too-many": "invalid",
+    "unknown-action": [
+      1,
+      [
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      0,
+      0,
+      [
+        100,
+        0
+      ],
+      "partial",
+      true,
+      true
+    ],
+    "unknown-interface": [
+      1,
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      0,
+      0,
+      [
+        100,
+        0
+      ],
+      "partial",
+      true,
+      true
+    ],
+    "unknown-multipart-usage": [
+      4,
+      [
+        2,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        0,
+        4,
+        0,
+        0
+      ],
+      0,
+      0,
+      [
+        400,
+        0
+      ],
+      "partial",
+      true,
+      true
+    ],
+    "unsafe-fields": "invalid",
+    "weird-status": "invalid"
+  },
+  "suite": "r2-partial-data-access-evidence",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

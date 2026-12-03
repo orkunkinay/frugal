@@ -648,6 +648,22 @@
         "overhead"
       ]
     },
+    "separate-delivered-r2-events-from-billing": {
+      "conditions": "Use existing nonoverlapping redacted R2 log exports. They omit HTTP errors and may omit successful requests. A zero declared length can mean unavailable, and Workers may lack HTTP status. Review separate billed meters and the costs of log ingestion.",
+      "evidence": "rsi/evidence/r2-partial-data-access-evidence.json",
+      "lesson": "The mixed control identified seven delivered events and three Class A, two Class B, one free and one unknown action classification. Billed operation usage stayed unavailable and zero length stayed ambiguous. The existing adaptive importer was unchanged.",
+      "requires_evidence_topics": [
+        "r2",
+        "observability"
+      ],
+      "status": "validated",
+      "tags": [
+        "r2",
+        "cloudflare",
+        "measurement",
+        "observability"
+      ]
+    },
     "shared-credit-multi-meter-increase": {
       "conditions": "Quote the whole account together for concrete alternatives. The range prototype assumes separate feasible meter ranges and a known credit. Preserve explicit joint demand scenarios to avoid overly wide estimates where meter changes are linked.",
       "evidence": "rsi/evidence/joint-increment-shared-credit.json",
