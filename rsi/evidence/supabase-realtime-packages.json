@@ -1,0 +1,116 @@
+{
+  "baseline_commit": "a96bdc7c2de2b547820c46d904cf7c22ab2b7f09",
+  "candidate_base": "3656a5e9127f5cc083a4350d75b0b9d62ea59208",
+  "candidate_dirty": false,
+  "elapsed_ms": 3,
+  "passed": true,
+  "protocol_anchor": "c7dc3acd251c03ccd443f57c377ff7311ccc838b",
+  "protocol_digest": "a6e19c3a0ca2e488eab1a5a4bf0ed3391b38d2287fc3eac85bc9d27246e6c8c3",
+  "rows": {
+    "egress-profile": "f2bc53660342ba6763e6393e03d576819be59a7712d566c5832acf01b004c817",
+    "end-of-packages": [
+      25,
+      [
+        5,
+        20
+      ],
+      false
+    ],
+    "free-connection-exceeded": [
+      null,
+      [
+        0,
+        null
+      ],
+      false
+    ],
+    "free-exact": [
+      0,
+      [
+        0,
+        0
+      ],
+      false
+    ],
+    "free-message-exceeded": [
+      null,
+      [
+        null,
+        0
+      ],
+      false
+    ],
+    "included": [
+      0,
+      [
+        0,
+        0
+      ],
+      false
+    ],
+    "missing-connection": [
+      null,
+      [
+        5,
+        null
+      ],
+      false
+    ],
+    "missing-message": [
+      null,
+      [
+        null,
+        0
+      ],
+      false
+    ],
+    "next-packages": [
+      50,
+      [
+        10,
+        40
+      ],
+      false
+    ],
+    "one-more-connection": [
+      20,
+      [
+        0,
+        20
+      ],
+      false
+    ],
+    "one-more-message": [
+      5,
+      [
+        5,
+        0
+      ],
+      false
+    ],
+    "published-examples": [
+      60,
+      [
+        20,
+        40
+      ],
+      false
+    ],
+    "seeded": {
+      "cases": 100,
+      "matched": 100,
+      "oracle": "ff11e953b0bc6f13cde65738a9ac72fd696c971951ac642aaa7a4d969fd24c4d"
+    },
+    "stale": [
+      50,
+      [
+        10,
+        40
+      ],
+      true
+    ]
+  },
+  "suite": "supabase-realtime-packages",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
