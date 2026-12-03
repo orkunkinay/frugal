@@ -6,6 +6,8 @@ Measure total system effects at constant workload and product requirements. Use 
 
 For static publishing, count work per build as well as work per visit. A Next.js child `generateStaticParams` runs for each parent parameter set. One complete route publication reduced four fixture requests to one while increasing response-body bytes. A truncated publication built successfully and omitted a required page. Before switching designs, verify the exported route set against an independent expected list. Include bytes, publication creation, rebuild frequency, freshness and the behavior for empty groups. [Next.js generation behavior](https://nextjs.org/docs/app/api-reference/functions/generate-static-params) · [Local static export replay](../rsi/evidence/next-static-route-catalog.json)
 
+The repository scan flags direct HTTP URL literals in exported `generateStaticParams` function bodies under conventional dynamic App Router paths. Review delegated helpers, SDK calls, cache behavior, and build fanout separately. A source call establishes a place to measure. Actual requests and charges depend on the build and cache configuration. [Static evidence controls](../rsi/evidence/next-static-build-fetch-evidence.json)
+
 ### Compare uncertain alternatives
 
 Use `"mode": "intervals"` with `frontier` when values are uncertain. Each metric accepts a number or `{ "low": x, "high": y }`. An alternative enters `feasible` only if the full range meets each constraint. `uncertain` identifies missing or straddled limits that need more evidence. One option dominates another only if its worst bound is no worse than the other's best bound on every objective, with a strict improvement on at least one. Ranges alone cannot show how alternatives respond to the same change in demand.
