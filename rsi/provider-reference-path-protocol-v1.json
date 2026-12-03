@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "suites": {
+    "provider-reference-progressive-paths": {
+      "scenarios": ["overview", "vercel-collection", "check-how-much-ranked-routes-explain", "check-vercel-flat-rate-cdn-capacity", "price-vercel-image-optimization", "cloudflare-workers-analytics", "price-cloudflare-observability", "price-cloudflare-queues", "price-cloudflare-r2-storage", "replay-standard-storage-peaks", "compare-storage-commitments-by-cohort", "import-r2-operation-analytics", "review-text-inference-token-usage", "supabase-dashboard-egress", "price-supabase-log-drains", "postgresql-query-plan-evidence", "add-or-update-a-provider", "reconcile-measurements-before-pricing", "trace-a-particular-route"],
+      "quality": "Preserve the provider overview and the substantive text of all 18 existing topics, including each old heading and its reachable destination. Measure the whole index and one selected full guide against the former full reference. Count file text tokens only and leave agent outcomes unmeasured.",
+      "tokenizer_version": "0.12.0",
+      "encoding": "o200k_base",
+      "max_percent": 40,
+      "paths": {
+        "vercel-collection": "providers-vercel.md",
+        "check-how-much-ranked-routes-explain": "providers-vercel.md",
+        "check-vercel-flat-rate-cdn-capacity": "providers-vercel.md",
+        "price-vercel-image-optimization": "providers-vercel.md",
+        "cloudflare-workers-analytics": "providers-cloudflare.md",
+        "price-cloudflare-observability": "providers-cloudflare.md",
+        "price-cloudflare-queues": "providers-cloudflare.md",
+        "price-cloudflare-r2-storage": "providers-r2.md",
+        "replay-standard-storage-peaks": "providers-r2.md",
+        "compare-storage-commitments-by-cohort": "providers-r2.md",
+        "import-r2-operation-analytics": "providers-r2.md",
+        "review-text-inference-token-usage": "providers-tokens.md",
+        "supabase-dashboard-egress": "providers-supabase.md",
+        "price-supabase-log-drains": "providers-supabase.md",
+        "postgresql-query-plan-evidence": "providers-postgres.md",
+        "add-or-update-a-provider": "provider-evidence.md",
+        "reconcile-measurements-before-pricing": "provider-evidence.md",
+        "trace-a-particular-route": "provider-evidence.md"
+      }
+    }
+  }
+}

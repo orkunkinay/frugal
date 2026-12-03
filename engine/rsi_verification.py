@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "provider-reference-progressive-paths": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                             "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "compact-context-cli-json": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                  "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "token-usage-partition-handoff": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -350,6 +352,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "provider-reference-progressive-paths": ("rsi/provider-reference-path-protocol-v1.json",
+                                             "benchmarks/rsi_provider_reference_paths.py"),
     "compact-context-cli-json": ("rsi/compact-context-cli-protocol-v1.json", "benchmarks/rsi_compact_tool_json.py"),
     "token-usage-partition-handoff": ("rsi/token-partition-protocol-v1.json", "benchmarks/rsi_token_partitions.py"),
     "reviewed-usage-partition-quotes": ("rsi/usage-partition-quote-protocol-v1.json", "benchmarks/rsi_usage_partitions.py"),
@@ -1116,6 +1120,12 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "provider-reference-progressive-paths":
+            passed = all(row["digest"] == reference[name]["digest"] and reference[name]["external"] is None
+                         and row["body_retained"] is True
+                         and row["tokens"] * 100 <= reference[name]["tokens"] * contract["max_percent"]
+                         and (name == "overview" or row["external"] == contract["paths"][name])
+                         for name, row in rows.items())
         elif suite == "compact-context-cli-json":
             passed = True
             for name, row in rows.items():
