@@ -1,0 +1,716 @@
+{
+  "candidate_base": "4ef41516d2c5f24d1454eb0f8099d669419229fe",
+  "candidate_dirty": false,
+  "elapsed_ms": 26,
+  "passed": null,
+  "protocol_anchor": "4ef41516d2c5f24d1454eb0f8099d669419229fe",
+  "protocol_digest": "e3b9a5281c24fb5a7a48bfb4ae72124460de064a237e2817a2d3e063fba99439",
+  "rows": {
+    "after-limit": {
+      "brief": {
+        "entrypoint": false,
+        "imports": [],
+        "reads": [
+          [
+            "app/page.ts",
+            20
+          ],
+          [
+            "lib/feature.ts",
+            20
+          ]
+        ],
+        "report": "25a9709933aeb1c3f9d8a2fa9ccddfc6c4c1c7d0919af6ac158fcecf44538676",
+        "truncated": true
+      },
+      "full": {
+        "entrypoint": false,
+        "imports": [
+          [
+            "file:app/page.ts",
+            "file:lib/feature.ts"
+          ]
+        ],
+        "reads": [
+          [
+            "tsconfig.json",
+            49
+          ],
+          [
+            "app/page.ts",
+            20
+          ],
+          [
+            "lib/feature.ts",
+            20
+          ]
+        ],
+        "report": "32788109ca1041ca3675a72b8a2a6a69269a75409b6599dd5cc94e0e950d08d2",
+        "truncated": true
+      }
+    },
+    "config-at-limit": {
+      "brief": {
+        "entrypoint": false,
+        "imports": [],
+        "reads": [
+          [
+            "a/tsconfig.json",
+            14
+          ],
+          [
+            "z.ts",
+            20
+          ]
+        ],
+        "report": "25a9709933aeb1c3f9d8a2fa9ccddfc6c4c1c7d0919af6ac158fcecf44538676",
+        "truncated": true
+      },
+      "full": {
+        "entrypoint": false,
+        "imports": [],
+        "reads": [
+          [
+            "a/tsconfig.json",
+            14
+          ],
+          [
+            "a/tsconfig.json",
+            14
+          ],
+          [
+            "z.ts",
+            20
+          ]
+        ],
+        "report": "42d7fa35399d28c94ed6fa4a454090ddb9bf48eec1c55a460833224699e95041",
+        "truncated": true
+      }
+    },
+    "monorepo": {
+      "brief": {
+        "entrypoint": false,
+        "imports": [],
+        "reads": [
+          [
+            "project-00/tsconfig.json",
+            8245
+          ],
+          [
+            "project-01/tsconfig.json",
+            8245
+          ],
+          [
+            "project-02/tsconfig.json",
+            8245
+          ],
+          [
+            "project-03/tsconfig.json",
+            8245
+          ],
+          [
+            "project-04/tsconfig.json",
+            8245
+          ],
+          [
+            "project-05/tsconfig.json",
+            8245
+          ],
+          [
+            "project-06/tsconfig.json",
+            8245
+          ],
+          [
+            "project-07/tsconfig.json",
+            8245
+          ],
+          [
+            "project-08/tsconfig.json",
+            8245
+          ],
+          [
+            "project-09/tsconfig.json",
+            8245
+          ],
+          [
+            "project-10/tsconfig.json",
+            8245
+          ],
+          [
+            "project-11/tsconfig.json",
+            8245
+          ],
+          [
+            "project-12/tsconfig.json",
+            8245
+          ],
+          [
+            "project-13/tsconfig.json",
+            8245
+          ],
+          [
+            "project-14/tsconfig.json",
+            8245
+          ],
+          [
+            "project-15/tsconfig.json",
+            8245
+          ],
+          [
+            "project-16/tsconfig.json",
+            8245
+          ],
+          [
+            "project-17/tsconfig.json",
+            8245
+          ],
+          [
+            "project-18/tsconfig.json",
+            8245
+          ],
+          [
+            "project-19/tsconfig.json",
+            8245
+          ],
+          [
+            "project-20/tsconfig.json",
+            8245
+          ],
+          [
+            "project-21/tsconfig.json",
+            8245
+          ],
+          [
+            "project-22/tsconfig.json",
+            8245
+          ],
+          [
+            "project-23/tsconfig.json",
+            8245
+          ]
+        ],
+        "report": "c87d1e60254eb4455307fb4e40262b1e9464d47f2fe3103724cd6b46fa6364cd",
+        "truncated": false
+      },
+      "full": {
+        "entrypoint": false,
+        "imports": [],
+        "reads": [
+          [
+            "project-00/tsconfig.json",
+            8245
+          ],
+          [
+            "project-01/tsconfig.json",
+            8245
+          ],
+          [
+            "project-02/tsconfig.json",
+            8245
+          ],
+          [
+            "project-03/tsconfig.json",
+            8245
+          ],
+          [
+            "project-04/tsconfig.json",
+            8245
+          ],
+          [
+            "project-05/tsconfig.json",
+            8245
+          ],
+          [
+            "project-06/tsconfig.json",
+            8245
+          ],
+          [
+            "project-07/tsconfig.json",
+            8245
+          ],
+          [
+            "project-08/tsconfig.json",
+            8245
+          ],
+          [
+            "project-09/tsconfig.json",
+            8245
+          ],
+          [
+            "project-10/tsconfig.json",
+            8245
+          ],
+          [
+            "project-11/tsconfig.json",
+            8245
+          ],
+          [
+            "project-12/tsconfig.json",
+            8245
+          ],
+          [
+            "project-13/tsconfig.json",
+            8245
+          ],
+          [
+            "project-14/tsconfig.json",
+            8245
+          ],
+          [
+            "project-15/tsconfig.json",
+            8245
+          ],
+          [
+            "project-16/tsconfig.json",
+            8245
+          ],
+          [
+            "project-17/tsconfig.json",
+            8245
+          ],
+          [
+            "project-18/tsconfig.json",
+            8245
+          ],
+          [
+            "project-19/tsconfig.json",
+            8245
+          ],
+          [
+            "project-20/tsconfig.json",
+            8245
+          ],
+          [
+            "project-21/tsconfig.json",
+            8245
+          ],
+          [
+            "project-22/tsconfig.json",
+            8245
+          ],
+          [
+            "project-23/tsconfig.json",
+            8245
+          ],
+          [
+            "project-00/tsconfig.json",
+            8245
+          ],
+          [
+            "project-01/tsconfig.json",
+            8245
+          ],
+          [
+            "project-02/tsconfig.json",
+            8245
+          ],
+          [
+            "project-03/tsconfig.json",
+            8245
+          ],
+          [
+            "project-04/tsconfig.json",
+            8245
+          ],
+          [
+            "project-05/tsconfig.json",
+            8245
+          ],
+          [
+            "project-06/tsconfig.json",
+            8245
+          ],
+          [
+            "project-07/tsconfig.json",
+            8245
+          ],
+          [
+            "project-08/tsconfig.json",
+            8245
+          ],
+          [
+            "project-09/tsconfig.json",
+            8245
+          ],
+          [
+            "project-10/tsconfig.json",
+            8245
+          ],
+          [
+            "project-11/tsconfig.json",
+            8245
+          ],
+          [
+            "project-12/tsconfig.json",
+            8245
+          ],
+          [
+            "project-13/tsconfig.json",
+            8245
+          ],
+          [
+            "project-14/tsconfig.json",
+            8245
+          ],
+          [
+            "project-15/tsconfig.json",
+            8245
+          ],
+          [
+            "project-16/tsconfig.json",
+            8245
+          ],
+          [
+            "project-17/tsconfig.json",
+            8245
+          ],
+          [
+            "project-18/tsconfig.json",
+            8245
+          ],
+          [
+            "project-19/tsconfig.json",
+            8245
+          ],
+          [
+            "project-20/tsconfig.json",
+            8245
+          ],
+          [
+            "project-21/tsconfig.json",
+            8245
+          ],
+          [
+            "project-22/tsconfig.json",
+            8245
+          ],
+          [
+            "project-23/tsconfig.json",
+            8245
+          ]
+        ],
+        "report": "c2066ae2f0d193b056f538b3b9671d86f7294f9345f141ac8720c11e6320f909",
+        "truncated": false
+      }
+    },
+    "no-config": {
+      "brief": {
+        "entrypoint": false,
+        "imports": [],
+        "reads": [
+          [
+            "app/page.ts",
+            20
+          ],
+          [
+            "lib/feature.ts",
+            20
+          ]
+        ],
+        "report": "1c22beee7b766eca56fd4886b8c6288d7893f64739d861d62e668002e324ffb8",
+        "truncated": false
+      },
+      "full": {
+        "entrypoint": false,
+        "imports": [],
+        "reads": [
+          [
+            "app/page.ts",
+            20
+          ],
+          [
+            "lib/feature.ts",
+            20
+          ]
+        ],
+        "report": "97b60fe7c20b66d145a8efb5bc20b5985133025221bd43f264963a4658418850",
+        "truncated": false
+      }
+    },
+    "ordinary": {
+      "brief": {
+        "entrypoint": false,
+        "imports": [],
+        "reads": [
+          [
+            "app/page.ts",
+            20
+          ],
+          [
+            "lib/feature.ts",
+            20
+          ],
+          [
+            "tsconfig.json",
+            49
+          ]
+        ],
+        "report": "1774a8ae02c99f1650df197cfbc9975de7292da3a44b8d73900221e747141f54",
+        "truncated": false
+      },
+      "full": {
+        "entrypoint": false,
+        "imports": [
+          [
+            "file:app/page.ts",
+            "file:lib/feature.ts"
+          ]
+        ],
+        "reads": [
+          [
+            "tsconfig.json",
+            49
+          ],
+          [
+            "app/page.ts",
+            20
+          ],
+          [
+            "lib/feature.ts",
+            20
+          ],
+          [
+            "tsconfig.json",
+            49
+          ]
+        ],
+        "report": "72af16bade697d42043953e926299c2ac09533f0bae6ed9589009b8c8bd7539d",
+        "truncated": false
+      }
+    },
+    "scopes": {
+      "brief": {
+        "entrypoint": false,
+        "imports": [],
+        "reads": [
+          [
+            "app/page.ts",
+            20
+          ],
+          [
+            "lib/feature.ts",
+            20
+          ],
+          [
+            "nested/app/page.ts",
+            20
+          ],
+          [
+            "nested/lib/feature.ts",
+            20
+          ],
+          [
+            "nested/tsconfig.json",
+            49
+          ],
+          [
+            "tsconfig.json",
+            49
+          ],
+          [
+            "workers/tsconfig.json",
+            2
+          ]
+        ],
+        "report": "8e7a71f5fa7510c40d9e156c4a27574f930007ba29d4e2531d558bfb83549142",
+        "truncated": false
+      },
+      "focus": {
+        "entrypoint": false,
+        "imports": [
+          [
+            "file:nested/app/page.ts",
+            "file:nested/lib/feature.ts"
+          ]
+        ],
+        "reads": [
+          [
+            "nested/tsconfig.json",
+            49
+          ],
+          [
+            "app/page.ts",
+            20
+          ],
+          [
+            "lib/feature.ts",
+            20
+          ],
+          [
+            "nested/app/page.ts",
+            20
+          ],
+          [
+            "nested/lib/feature.ts",
+            20
+          ],
+          [
+            "nested/tsconfig.json",
+            49
+          ]
+        ],
+        "report": "4243c0963c834475ebb180238e28a6b18808dff6c651c6858e3c99a471c6313a",
+        "truncated": false
+      },
+      "full": {
+        "entrypoint": true,
+        "imports": [
+          [
+            "file:app/page.ts",
+            "file:lib/feature.ts"
+          ],
+          [
+            "file:nested/app/page.ts",
+            "file:nested/lib/feature.ts"
+          ]
+        ],
+        "reads": [
+          [
+            "nested/tsconfig.json",
+            49
+          ],
+          [
+            "tsconfig.json",
+            49
+          ],
+          [
+            "workers/tsconfig.json",
+            2
+          ],
+          [
+            "app/page.ts",
+            20
+          ],
+          [
+            "lib/feature.ts",
+            20
+          ],
+          [
+            "nested/app/page.ts",
+            20
+          ],
+          [
+            "nested/lib/feature.ts",
+            20
+          ],
+          [
+            "nested/tsconfig.json",
+            49
+          ],
+          [
+            "tsconfig.json",
+            49
+          ],
+          [
+            "workers/tsconfig.json",
+            2
+          ]
+        ],
+        "report": "5295ea7940e283f9c7e304ca317e17b353f0b38fae2cb1f3e9f5ca4b55c45d30",
+        "truncated": false
+      }
+    },
+    "unreadable": {
+      "brief": {
+        "entrypoint": false,
+        "imports": [],
+        "reads": [
+          [
+            "app/page.ts",
+            20
+          ],
+          [
+            "binary/tsconfig.json",
+            null
+          ],
+          [
+            "encoding/tsconfig.json",
+            null
+          ],
+          [
+            "invalid/tsconfig.json",
+            1
+          ],
+          [
+            "lib/feature.ts",
+            20
+          ],
+          [
+            "oversize/tsconfig.json",
+            null
+          ],
+          [
+            "tsconfig.json",
+            49
+          ]
+        ],
+        "report": "fb364c3a1d6ac4ddfb1c642ab4bdce7a3bc724a8372eaf85785e26749f6b265b",
+        "truncated": false
+      },
+      "full": {
+        "entrypoint": false,
+        "imports": [
+          [
+            "file:app/page.ts",
+            "file:lib/feature.ts"
+          ]
+        ],
+        "reads": [
+          [
+            "binary/tsconfig.json",
+            null
+          ],
+          [
+            "encoding/tsconfig.json",
+            null
+          ],
+          [
+            "invalid/tsconfig.json",
+            1
+          ],
+          [
+            "oversize/tsconfig.json",
+            null
+          ],
+          [
+            "tsconfig.json",
+            49
+          ],
+          [
+            "app/page.ts",
+            20
+          ],
+          [
+            "binary/tsconfig.json",
+            null
+          ],
+          [
+            "encoding/tsconfig.json",
+            null
+          ],
+          [
+            "invalid/tsconfig.json",
+            1
+          ],
+          [
+            "lib/feature.ts",
+            20
+          ],
+          [
+            "oversize/tsconfig.json",
+            null
+          ],
+          [
+            "tsconfig.json",
+            49
+          ]
+        ],
+        "report": "b025080afe95caadc66957517b79446145a1eac89c234e16638965cc5f28b2ad",
+        "truncated": false
+      }
+    }
+  },
+  "suite": "single-read-project-aliases",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
