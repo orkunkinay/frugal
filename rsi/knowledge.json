@@ -532,6 +532,18 @@
         "runtime"
       ]
     },
+    "require-budget-proof-in-ci": {
+      "conditions": "Use explicit --require-within and a declared budget for the reviewed account scope. Complete compatible usage, fresh modeled tariffs and every relevant upper bound are needed for success. Keep independent correctness and demand checks.",
+      "evidence": "rsi/evidence/usage-bound-budget-cli-gate.json",
+      "lesson": "All eleven external CLI controls preserved advisory bytes. The gate passed only when the exact upper charge fit, blocked proven and unresolved violations, and used a separate invalid-input code for absent budgets or malformed units.",
+      "status": "validated",
+      "tags": [
+        "billing",
+        "measurement",
+        "budget",
+        "policy"
+      ]
+    },
     "retain-image-tradeoffs-when-rates-unknown": {
       "conditions": "Use reviewed asset size measurements, a fixed output format and quality, matched per-cohort demand, and explicit pixel and byte bounds. Cache units, delivery pricing tiers, build work and invoice credits need separate analysis.",
       "evidence": "rsi/evidence/unpriced-image-width-frontier.json",

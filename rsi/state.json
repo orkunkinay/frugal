@@ -1210,6 +1210,7 @@
       "suite": "unpriced-image-width-frontier"
     },
     "usage-bound-budget-cli-gate": {
+      "baseline_commit": "1e4494b956a32a9bb2a6c61c33f0248e49ddda17",
       "estimate": {
         "confidence": ".98",
         "effort_usd": 3,
@@ -1223,8 +1224,12 @@
         "seconds": 45,
         "tokens": 5300
       },
+      "evidence": "rsi/evidence/usage-bound-budget-cli-gate.json",
+      "evidence_sha256": "380f2844b0a48812cdc19c5afa259e2969ad502e68ed758af13e09cb046fff34",
+      "experiment_elapsed_ms": "826",
       "hypothesis": "An explicitly enabled gate can enforce the already-proven budget result in CI without changing advisory output or mistaking partially priced costs for a safe release.",
-      "status": "queued",
+      "protocol_anchor": "0347517ec8c5e0013685da8787ac2192ef57ee57",
+      "status": "accepted",
       "suite": "usage-bound-budget-cli-gate"
     },
     "vercel-beta-schedule-attribution": {
