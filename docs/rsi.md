@@ -212,6 +212,10 @@ The reverse trace linked changed TypeScript helpers and Python modules to the re
 
 Use `python3 scripts/rsi.py lookup decision <id>` or `lookup lesson <id>` when an exact ID is known and the archive receipt is unavailable. Active entries take precedence and need zero Git processes. Local first-parent lookup reduced five or six Git processes to three in five controls, including an older record and a rejected one. The nine controls took 857 ms with temporary repository setup. The search defaults to 64 file revisions, stops at four MiB of snapshot data, and reports when a result was unavailable within those limits. [Lookup evidence](../rsi/evidence/bounded-historical-rsi-lookup.json)
 
+Archived lesson search now accepts explicit topics. Seven controls used three Git processes and returned the newest historical snapshot for each result. A validated-only search kept a more recent rejection excluded. Result limits, byte caps and malformed-snapshot handling passed, and the paired run took 1.91 seconds including temporary Git fixture creation. [Topic search evidence](../rsi/evidence/bounded-archived-lesson-search.json)
+
+Frugal's earlier history included a valid 65-lesson snapshot. Keeping the current active-memory cap out of historical parsing let a local R2 search inspect its full 64-revision budget instead of stopping at the 48th snapshot. The four compatibility controls took 457 ms. [Legacy archive evidence](../rsi/evidence/support-larger-legacy-lesson-snapshots.json)
+
 The checkpoint follow-up closed temporary handles before replacement, preserved the old file when replacement failed, and rejected archives outside the checkout before creating a lock. It also rejected a committed malformed report even when its bytes matched the stored checksum. File-sharing failure was simulated locally. [Evidence](../rsi/evidence/checkpoint-lifecycle.json) · [Python temporary file behavior](https://docs.python.org/3.11/library/tempfile.html)
 
 Six completed decisions and two overlapping lessons moved out of the active files after all 52 decisions passed verification. Use `git show f4b85f0:rsi/state.json` and `git show f4b85f0:rsi/knowledge.json` to recover them locally. The retained state still passed all 46 decision checks.
@@ -1097,6 +1101,8 @@ python3 benchmarks/rsi_token_partitions.py --anchor e98be4d --baseline dab062c
 python3 benchmarks/rsi_compact_tool_json.py --anchor 8a3ada3 --baseline 8e1ef22
 python3 benchmarks/rsi_provider_reference_paths.py --anchor 7f4c846 --baseline 7731d05
 python3 benchmarks/rsi_model_reference_paths.py --anchor 0654a66 --baseline 6c19ee1
+python3 benchmarks/rsi_archived_lesson_search.py --anchor 57cb716 --baseline 98f57a3
+python3 benchmarks/rsi_legacy_lesson_snapshots.py --anchor c8aed65 --baseline d438a88
 python3 benchmarks/rsi_r2_sdk_endpoint.py --anchor 5303140 --baseline d2290e6
 python3 benchmarks/rsi_r2_boto3_endpoint.py --anchor 311a569 --baseline e7a1627
 python3 benchmarks/rsi_r2_access_log.py --anchor fb1a7c7 --baseline b4123ab
