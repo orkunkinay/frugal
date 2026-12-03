@@ -1,0 +1,125 @@
+{
+  "candidate_base": "e97ca7c752a4429dd7d0f835a3d04328c0d9d986",
+  "candidate_dirty": false,
+  "elapsed_ms": 13,
+  "passed": null,
+  "protocol_anchor": "e97ca7c752a4429dd7d0f835a3d04328c0d9d986",
+  "protocol_digest": "31c1d5e1fd493bdaea184c795f25aa4cd0f3e4a926795f9a18438a143457f103",
+  "rows": {
+    "alarm-explicit": {
+      "bytes": [
+        1169,
+        1169
+      ],
+      "ids": [
+        [
+          "check-durable-alarm-duplicate-timestamps"
+        ],
+        [
+          "check-durable-alarm-duplicate-timestamps"
+        ]
+      ],
+      "reads": 2,
+      "report": "6edaa71f16d381e4def6403014291b4b6b75fb4419bdbef04d5e891276134cf0"
+    },
+    "binding": {
+      "bytes": [
+        1169,
+        1169
+      ],
+      "ids": [
+        [
+          "check-durable-alarm-duplicate-timestamps"
+        ],
+        [
+          "check-durable-alarm-duplicate-timestamps"
+        ]
+      ],
+      "reads": 2,
+      "report": "6edaa71f16d381e4def6403014291b4b6b75fb4419bdbef04d5e891276134cf0"
+    },
+    "cloudflare": {
+      "bytes": [
+        501,
+        501
+      ],
+      "ids": [
+        [
+          "cloudflare-analytics-estimates"
+        ],
+        [
+          "cloudflare-analytics-estimates"
+        ]
+      ],
+      "reads": 2,
+      "report": "e6849f6752abd951882e87b1843951d3511f8bc95342539c161fc357df0528c3"
+    },
+    "gate": {
+      "bytes": [
+        1169,
+        1169
+      ],
+      "ids": [
+        [
+          "check-durable-alarm-duplicate-timestamps"
+        ],
+        [
+          "check-durable-alarm-duplicate-timestamps"
+        ]
+      ],
+      "reads": 2,
+      "report": "8a1326bad0d86bed745ab0c479d462bb0af471bbe19be9449294e7437f11f729"
+    },
+    "gate-capped": {
+      "bytes": [
+        501,
+        501
+      ],
+      "ids": [
+        [
+          "cloudflare-analytics-estimates"
+        ],
+        [
+          "cloudflare-analytics-estimates"
+        ]
+      ],
+      "reads": 2,
+      "report": "8a1326bad0d86bed745ab0c479d462bb0af471bbe19be9449294e7437f11f729"
+    },
+    "mixed": {
+      "bytes": [
+        1169,
+        1169
+      ],
+      "ids": [
+        [
+          "check-durable-alarm-duplicate-timestamps"
+        ],
+        [
+          "check-durable-alarm-duplicate-timestamps"
+        ]
+      ],
+      "reads": 4,
+      "report": "b7c7f6d3c2a829136ecade4f3e1afc6e6c66a7f179f1c1502a0d31199cbd807c"
+    },
+    "supabase": {
+      "bytes": [
+        520,
+        520
+      ],
+      "ids": [
+        [
+          "supabase-egress-inclusive-totals"
+        ],
+        [
+          "supabase-egress-inclusive-totals"
+        ]
+      ],
+      "reads": 2,
+      "report": "bb6c59aa936852356e43afe91ef27c759ae91a16a6df9166db84177b43ca7a22"
+    }
+  },
+  "suite": "scoped-durable-gate-guidance",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
