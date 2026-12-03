@@ -153,6 +153,13 @@ NEXT_IMAGE_IMPORT = re.compile(
     fr"(?<![\w$.])import\s+(?!type\b)(?:(?P<default>{JS_NAME})(?:\s*,\s*\{{[^{{}}]{{1,256}}\}})?"
     r"|\{(?P<named>[^{}]{1,256})\})\s+from\s*(?P<quote>['\"])next/image(?P=quote)"
 )
+R2_CLIENT_IMPORT = re.compile(r"\bimport\s*\{(?P<names>[^{}]{1,512})\}\s*from\s*"
+                              r"(?P<quote>['\"])@aws-sdk/client-s3(?P=quote)")
+R2_CLIENT = re.compile(fr"(?<![\w$.])const\s+{JS_NAME}\s*=\s*new\s+(?P<factory>{JS_NAME})\s*\(\s*\{{")
+R2_PROPERTY = re.compile(fr"(?:(?P<bare>{JS_NAME})|(?P<quote>['\"])(?P<quoted>{JS_NAME})(?P=quote))"
+                          r"\s*:\s*(?P<value>[\s\S]+)")
+R2_URL = re.compile(fr"https://(?:(?P<template>\$\{{\s*{JS_NAME}(?:\.{JS_NAME}){{0,4}}\s*}})|[0-9a-f]{{32}})"
+                    r"(?:\.(?:eu|fedramp|us))?\.r2\.cloudflarestorage\.com/?", re.IGNORECASE)
 JS_FACTORY_BINDING = re.compile(fr"(?<![\w$.])const\s+(?P<receiver>{JS_NAME})\s*=\s*(?P<factory>{JS_NAME})"
                                 r"\s*(?:<[\w.$]{1,80}>\s*)?\(")
 JS_SCOPE_TOKEN = re.compile(r"[(){}\[\]]")
@@ -485,6 +492,53 @@ def direct_factory_initializer(code, binding):
 
 def uncomment_js(fragment):
     return LEX.sub(lambda match: " " if match[0].startswith(("//", "/*")) else match[0], fragment)
+
+
+def r2_client_endpoint(code, source, start):
+    limit = min(len(code), start + 2048)
+    close = js_boundary(code, start, limit, "}")
+    if close is None or close == limit:
+        return False
+    after = JS_SPACE.match(code, close + 1, limit).end()
+    if after == limit or code[after] != ")":
+        return False
+    endpoint = None
+    while start < close:
+        stop = js_boundary(code, start, close, ",")
+        if stop is None:
+            return False
+        field = uncomment_js(source[start:stop]).strip()
+        start = stop + 1
+        if not field:
+            continue
+        prop = R2_PROPERTY.fullmatch(field)
+        if prop is None:
+            # Spread properties, computed keys, and methods can replace the endpoint.
+            if field == "endpoint" or JS_IDENTIFIER.fullmatch(field) is None:
+                return False
+            continue
+        if (prop["bare"] or prop["quoted"]) == "endpoint":
+            if endpoint is not None:
+                return False
+            endpoint = prop["value"].strip()
+    if not endpoint or endpoint[0] not in "'\"`" or endpoint[0] != endpoint[-1]:
+        return False
+    url = R2_URL.fullmatch(endpoint[1:-1])
+    return url is not None and (url["template"] is None or endpoint[0] == "`")
+
+
+def r2_client_bindings(code, source):
+    constructors = set()
+    for imported in R2_CLIENT_IMPORT.finditer(source):
+        if code[imported.start()].isspace():
+            continue
+        start, stop = imported.span("names")
+        for token in code[start:stop].split(","):
+            name = JS_IMPORT_NAME.fullmatch(token.strip())
+            if name and name[1] == "S3Client":
+                constructors.add(name[2] or name[1])
+    clients = (match for match in R2_CLIENT.finditer(code) if match["factory"] in constructors)
+    return top_level_bindings(code, clients) if constructors else ()
 
 
 def literal_select_options(code, source, start, close):
@@ -1114,6 +1168,12 @@ def scan(root, base=None, *, focus=False, brief=None):
                         next_images.append(dict(path=name, line=bisect_right(starts, declaration.start())))
                     else:
                         next_images_omitted += 1
+            if ".r2.cloudflarestorage.com" in source and "@aws-sdk/client-s3" in source:
+                clients = list(islice(r2_client_bindings(code, source), MAX_SIGNALS_PER_FILE + 1))
+                truncated |= len(clients) > MAX_SIGNALS_PER_FILE
+                for client in clients[:MAX_SIGNALS_PER_FILE]:
+                    if r2_client_endpoint(code, source, client.end()):
+                        signal(name, bisect_right(starts, client.start()), CLOUDFLARE_R2, "s3-endpoint")
             if "process.env." in code:
                 for provider in PROVIDERS:
                     if provider.env_prefix:
