@@ -414,6 +414,24 @@
       "status": "accepted",
       "suite": "d1-partial-index-tradeoff"
     },
+    "daily-quota-unavoidable-operations": {
+      "estimate": {
+        "confidence": ".89",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".89",
+        "impact_usd": 38,
+        "implementation_usd": 4,
+        "information_usd": 15,
+        "risk": "low",
+        "risk_usd": 1,
+        "seconds": 75,
+        "tokens": 5000
+      },
+      "hypothesis": "Combining disjoint overloaded windows can give an exact minimum count of operations that cannot fit a daily quota, even when one witness would understate the shortfall.",
+      "status": "queued",
+      "suite": "daily-quota-unavoidable-operations"
+    },
     "daily-quota-window-bounds": {
       "baseline_commit": "711a1b6684879640a36b38a5ad32b92978cee19e",
       "estimate": {
@@ -505,29 +523,6 @@
       "protocol_anchor": "5aa223bfe3d61b5809c80f2dcdf90dafc67ba054",
       "status": "accepted",
       "suite": "durable-object-compute-tariff"
-    },
-    "durable-object-independent-routing": {
-      "baseline_commit": "c7eee8afa402a25ab1d5a9b7f0aade95ef5f7515",
-      "estimate": {
-        "confidence": ".89",
-        "effort_usd": 2,
-        "experiment_usd": 0,
-        "generalisability": ".84",
-        "impact_usd": 74,
-        "implementation_usd": 6,
-        "information_usd": 27,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 50,
-        "tokens": 6200
-      },
-      "evidence": "rsi/evidence/durable-object-independent-routing.json",
-      "evidence_sha256": "6e11be501f6fc736adfef54aeb3e935de1a2114fb69d1b6f1c49b47984fafad2",
-      "experiment_elapsed_ms": "433",
-      "hypothesis": "A route with demonstrated independence from object state can skip a billable object hop and avoid a gated operation, while preserving outer authorization and state-dependent behavior.",
-      "protocol_anchor": "5f1b14d90bcef40ede47b85ef4441ede04683d60",
-      "status": "accepted",
-      "suite": "durable-object-independent-routing"
     },
     "durable-object-io-placement": {
       "baseline_commit": "14cb6c324b2d50c8f53ec9ed5a58dfafc4c7a3ed",

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "suites": {
+    "daily-quota-unavoidable-operations": {
+      "scenarios": ["two-spikes", "joint-pressure", "can-reschedule", "partial", "zero", "large", "generated"],
+      "quality": "Preserve peak bounds, status and witness. Prove the tight minimum number of counted operations that cannot fit by combining disjoint overload intervals. Keep the upper bound on that minimum unknown for incomplete coverage. Use no work proportional to operation count.",
+      "trials": 140,
+      "cases": {
+        "two-spikes": [3, 5, [[0, 0, 10], [2, 2, 10]], true],
+        "joint-pressure": [3, 5, [[0, 1, 8], [1, 2, 8]], true],
+        "can-reschedule": [2, 5, [[0, 1, 10]], true],
+        "partial": [3, 5, [[0, 0, 10], [2, 2, 10]], false],
+        "zero": [3, 0, [], true],
+        "large": [62, 1000000000000000000000000, [[0, 61, 62000000000000000000000001]], true]
+      },
+      "expected": {
+        "two-spikes": {"lower": 10, "upper": 10},
+        "joint-pressure": {"lower": 1, "upper": 1},
+        "can-reschedule": {"lower": 0, "upper": 0},
+        "partial": {"lower": 10, "upper": null},
+        "zero": {"lower": 0, "upper": 0},
+        "large": {"lower": 1, "upper": 1}
+      },
+      "separate_witnesses": [
+        {"start": "2026-12-01T00:00:00Z", "end": "2026-12-02T00:00:00Z", "known_count": 10, "capacity": 5},
+        {"start": "2026-12-03T00:00:00Z", "end": "2026-12-04T00:00:00Z", "known_count": 10, "capacity": 5}
+      ]
+    }
+  }
+}

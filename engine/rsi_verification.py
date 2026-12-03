@@ -57,6 +57,9 @@ FROZEN_INPUTS = {
                               "engine/git_access.py"),
     "daily-quota-window-bounds": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
                                   "engine/git_access.py"),
+    "daily-quota-unavoidable-operations": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                           "benchmarks/frozen_checked.py", "engine/git_access.py",
+                                           "benchmarks/rsi_daily_quota_windows.py"),
     "tanstack-visibility-freshness-tradeoffs": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
                                                "engine/git_access.py", "benchmarks/tanstack_local/focus_refresh.mjs",
                                                "benchmarks/tanstack_local/package-lock.json", "benchmarks/tanstack_local/package.json"),
@@ -602,6 +605,8 @@ SUITES = {
                                    "benchmarks/rsi_cloudflare_kv_list_metadata.py"),
     "ci-tip-checkout-depth": ("rsi/ci-checkout-depth-protocol-v1.json", "benchmarks/rsi_ci_checkout_depth.py"),
     "daily-quota-window-bounds": ("rsi/daily-quota-windows-protocol-v1.json", "benchmarks/rsi_daily_quota_windows.py"),
+    "daily-quota-unavoidable-operations": ("rsi/daily-quota-unplaced-protocol-v1.json",
+                                           "benchmarks/rsi_daily_quota_unplaced.py"),
     "tanstack-visibility-freshness-tradeoffs": ("rsi/tanstack-visibility-protocol-v1.json",
                                                "benchmarks/rsi_tanstack_visibility.py"),
     "tanstack-background-polling-signal": ("rsi/tanstack-background-detection-protocol-v1.json",
@@ -1733,6 +1738,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None, wo
             from benchmarks.rsi_daily_quota_windows import compare as compare_daily_quota
 
             passed = compare_daily_quota(rows, reference, contract)
+        elif suite == "daily-quota-unavoidable-operations":
+            from benchmarks.rsi_daily_quota_unplaced import compare as compare_daily_shortfall
+
+            passed = compare_daily_shortfall(rows, reference, contract)
         elif suite == "tanstack-visibility-freshness-tradeoffs":
             from benchmarks.rsi_tanstack_visibility import compare as compare_visibility
 
