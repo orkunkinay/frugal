@@ -1,0 +1,57 @@
+{
+  "candidate_base": "b3813d66f73c6b952d8aea9ecfcac16f85be8e17",
+  "candidate_dirty": false,
+  "elapsed_ms": 403,
+  "passed": null,
+  "protocol_anchor": "b3813d66f73c6b952d8aea9ecfcac16f85be8e17",
+  "protocol_digest": "00beb608696c61f2e0e71cffb330020566bd662f6de432498f9bb958dda590eb",
+  "rows": {
+    "content": {
+      "direct": true,
+      "headings": {
+        "Billing-cycle forecast": "4fdb6698fd9b3e050d07b4caf7634aef7223d30b559aee4b8f22426d525780c6",
+        "Bound shared peak usage": "3ef5d6896a848838c17e6e33d9ab5e38751a19a783f1da69e25d3586c0dc3737",
+        "Budget checks with incomplete usage": "e77aafd6dc6dae89a70307f67ec6145ffc0e271148689a4305590ca076394b2c",
+        "Combine jobs on one worker": "a809e38c0daafff2184e2cbdd71095b6b303d70417106f6d00298934e893b12c",
+        "Compare an exact demand range": "79d57aac3d1236ca44096feeb561e5a480cf84a1765cfd09ce64e53948904665",
+        "Compare architectures": "315ccadbf80fd91e5b1d8a583c9c8339668538d0e92c77933dffe52c3ba7ad53",
+        "Compare projected workloads at matched demand": "e5add239ba5550592675a300bfd2fe771613526bbdee0bf7589ef8f763ef4c2f",
+        "Compare rounded billing units": "b4f88064442a81e14efdad7a38408bb935473bc4b4b132c8b21f8df0c270af9c",
+        "Count the work behind an unchanged response": "0e612867567ff1891bfd93d3fb4b9b9c662b41b2521e5001550104a7199af4a8",
+        "Explain a measured change in resource use per request": "fc9190225d63354201a878d7c53d36d993c9cb28c6000f5467b8d47e7082e417",
+        "Forecast a scheduled event": "102fa59ef62911952550195e3fb9ca70a1303eeacd9758736a5d0baf125820d0",
+        "Model a path": "20d567b283623a93b0ea50e39a7641cf529ad94b977039da2a9feec048d15dce",
+        "Price the next operation": "178b3c73177fff858791722455bd3f69cea080c55a6c3a76b5614122567b1445",
+        "Price the usage": "4e40acaa0777094e00d252d736460092f98d3d7f7f16cfd4bffb975afe01b321",
+        "Replay cache capacity against an ordered workload": "1bb46233af05d5752fb27c5fef356000b277f814e7e4e94a9654a8b5b855166b",
+        "Replay historical workload mixes": "82369594e233c134fe10550d720a37d540e60318011018b20b9f43bad5cd3309",
+        "Schedule one job within peak capacity": "dd0a1defcfc13b4e9d19c1389bb739efe1747ac90025c9a1d1763fb6eb1d762a",
+        "Sweep a candidate assumption": "a20a232feb84f393890828e22c34ca6d91ff608304dd5eb7f87293e6a7659450",
+        "Test two assumptions together": "452abb7ee4971df9fb55e90aa5304751abc07c6a56937cbbd51de43053190bc0",
+        "Test whether overlapping requests can share work": "babb61f9424453a19234694b1139b3a97993607f31dfa27ec53afd2990bc379b",
+        "Understand why a bill changed": "3fb76c0d4a08ce70731a2da3a35a497db83c44e76e48bf54b526ef8eb971aee8",
+        "Workloads, pricing, and forecasts": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "links": true,
+      "skill_without_routing": "e164ec10b651a45942bf9976a63f6a4e1f4be7aa0e831ba29ffafc278f70e75c",
+      "stubs": {}
+    },
+    "tokens": {
+      "cl100k_base": {
+        "core": 6370,
+        "forecasting": 6370,
+        "peak-capacity": 6370,
+        "skill": 506
+      },
+      "o200k_base": {
+        "core": 6348,
+        "forecasting": 6348,
+        "peak-capacity": 6348,
+        "skill": 503
+      }
+    }
+  },
+  "suite": "forecast-and-peak-reference-context",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
