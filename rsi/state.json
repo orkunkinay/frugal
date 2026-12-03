@@ -709,6 +709,7 @@
       "suite": null
     },
     "matched-demand-cost-sweep": {
+      "baseline_commit": "90111baeaf4f410f6ce36ad46ad3c496de99bf52",
       "estimate": {
         "confidence": ".93",
         "effort_usd": 2,
@@ -722,8 +723,12 @@
         "seconds": 30,
         "tokens": 4500
       },
+      "evidence": "rsi/evidence/matched-demand-cost-sweep.json",
+      "evidence_sha256": "07b27d2a4c26e3705322cb9052a21eeba7e1160c361b5a5986ca542ba3a5ed94",
+      "experiment_elapsed_ms": "52",
       "hypothesis": "One sampled axis applied to both workloads can expose architecture cost reversals under changing shared allowance headroom while keeping demand matched.",
-      "status": "queued",
+      "protocol_anchor": "0422c95d07ce14181a3e8ffb1dbd0b604ba3cf9f",
+      "status": "accepted",
       "suite": "matched-demand-cost-sweep"
     },
     "measured-telemetry-quality-policy": {

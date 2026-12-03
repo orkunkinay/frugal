@@ -1,0 +1,271 @@
+{
+  "baseline_commit": "90111baeaf4f410f6ce36ad46ad3c496de99bf52",
+  "candidate_base": "dc6c3f5322070393b4914e0805a3e633f60b0b66",
+  "candidate_dirty": false,
+  "elapsed_ms": 52,
+  "passed": true,
+  "protocol_anchor": "0422c95d07ce14181a3e8ffb1dbd0b604ba3cf9f",
+  "protocol_digest": "2b1ad5669909afef9761437ed8536c0819ff2dd750a23f3c30110f3d50d7d3b1",
+  "rows": {
+    "cli": {
+      "apply_to": "both",
+      "brackets": [
+        [
+          600000,
+          650000
+        ]
+      ],
+      "points": [
+        [
+          0,
+          "lower",
+          "-0.960089088"
+        ],
+        [
+          600000,
+          "lower",
+          "-0.034289088"
+        ],
+        [
+          650000,
+          "higher",
+          "0.042860912"
+        ],
+        [
+          1000000,
+          "higher",
+          "0.582910912"
+        ]
+      ],
+      "ties": []
+    },
+    "different-defaults": {
+      "apply_to": "both",
+      "brackets": [
+        [
+          600000,
+          650000
+        ]
+      ],
+      "points": [
+        [
+          0,
+          "lower",
+          "-0.960089088"
+        ],
+        [
+          600000,
+          "lower",
+          "-0.034289088"
+        ],
+        [
+          650000,
+          "higher",
+          "0.042860912"
+        ],
+        [
+          1000000,
+          "higher",
+          "0.582910912"
+        ]
+      ],
+      "simulations": 2,
+      "ties": []
+    },
+    "invalid-mode": {
+      "error": "sweep apply_to must be candidate or both"
+    },
+    "invalid-order": {
+      "error": "sweep points must increase strictly"
+    },
+    "legacy": {
+      "apply_to": null,
+      "brackets": [
+        [
+          0,
+          600000
+        ]
+      ],
+      "points": [
+        [
+          0,
+          "lower",
+          "-0.960089088"
+        ],
+        [
+          600000,
+          "higher",
+          "0.019710912"
+        ],
+        [
+          650000,
+          "higher",
+          "0.101360912"
+        ],
+        [
+          1000000,
+          "higher",
+          "0.672910912"
+        ]
+      ],
+      "simulations": 2,
+      "ties": []
+    },
+    "mismatched": {
+      "error": "demand differs or is unavailable in a matched scenario"
+    },
+    "missing-axis": {
+      "error": "shared sweep variable must be declared by both workloads"
+    },
+    "read-headroom": {
+      "apply_to": "both",
+      "brackets": [],
+      "points": [
+        [
+          0,
+          "lower",
+          "-0.96"
+        ],
+        [
+          600000,
+          "lower",
+          "-0.96"
+        ],
+        [
+          650000,
+          "lower",
+          "-0.96"
+        ],
+        [
+          1000000,
+          "lower",
+          "-0.96"
+        ]
+      ],
+      "simulations": 2,
+      "ties": []
+    },
+    "saturated": {
+      "apply_to": "both",
+      "brackets": [
+        [
+          600000,
+          650000
+        ]
+      ],
+      "points": [
+        [
+          0,
+          "lower",
+          "-0.960089088"
+        ],
+        [
+          600000,
+          "lower",
+          "-0.034289088"
+        ],
+        [
+          650000,
+          "higher",
+          "0.042860912"
+        ],
+        [
+          1000000,
+          "higher",
+          "0.582910912"
+        ]
+      ],
+      "simulations": 2,
+      "ties": []
+    },
+    "stale": {
+      "apply_to": "both",
+      "brackets": [],
+      "points": [
+        [
+          0,
+          "unknown",
+          null
+        ],
+        [
+          600000,
+          "unknown",
+          null
+        ],
+        [
+          650000,
+          "unknown",
+          null
+        ],
+        [
+          1000000,
+          "unknown",
+          null
+        ]
+      ],
+      "simulations": 2,
+      "ties": []
+    },
+    "unknown": {
+      "apply_to": "both",
+      "brackets": [],
+      "points": [
+        [
+          0,
+          "unknown",
+          null
+        ],
+        [
+          600000,
+          "unknown",
+          null
+        ],
+        [
+          650000,
+          "unknown",
+          null
+        ],
+        [
+          1000000,
+          "unknown",
+          null
+        ]
+      ],
+      "simulations": 2,
+      "ties": []
+    },
+    "write-headroom": {
+      "apply_to": "both",
+      "brackets": [],
+      "points": [
+        [
+          0,
+          "same",
+          "0"
+        ],
+        [
+          600000,
+          "higher",
+          "0.9258"
+        ],
+        [
+          650000,
+          "higher",
+          "1.00295"
+        ],
+        [
+          1000000,
+          "higher",
+          "1.543"
+        ]
+      ],
+      "simulations": 2,
+      "ties": [
+        0
+      ]
+    }
+  },
+  "suite": "matched-demand-cost-sweep",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
