@@ -45,6 +45,9 @@ def cli():
     projection = commands.add_parser("forecast", help="project cumulative measurements")
     projection.add_argument("series")
 
+    bill_change = commands.add_parser("attribute-bill-change", help="split modeled bill changes into usage and tariffs")
+    bill_change.add_argument("comparison")
+
     marginal = commands.add_parser("marginal-price", help="bound the price of adding usage within a billing cycle")
     marginal.add_argument("request")
 
@@ -352,6 +355,10 @@ def run(args):
 
         return compare_meter_demand(load(args.comparison), pricing_profiles(args.pricing), args.as_of,
                                     rounding_segments=args.rounding_segments), 0
+    if args.command == "attribute-bill-change":
+        from engine.bill_change import attribute_bill_change
+
+        return attribute_bill_change(load(args.comparison), pricing_profiles(args.pricing)), 0
     if args.command == "forecast":
         from engine.measurement import forecast
 
