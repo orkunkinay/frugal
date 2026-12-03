@@ -1,10 +1,10 @@
 {
-  "candidate_base": "299513ada1370e3b81b88443751202d5408b4267",
-  "candidate_dirty": false,
-  "elapsed_ms": 51,
+  "candidate_base": "778441a6d1a3da1872be33bfc518e2a6ca165994",
+  "candidate_dirty": true,
+  "elapsed_ms": 26,
   "passed": null,
-  "protocol_anchor": "299513ada1370e3b81b88443751202d5408b4267",
-  "protocol_digest": "faac66ad8be1107bd7fa5ed80490628dd3bebec5895353283819b8bebe63a357",
+  "protocol_anchor": "778441a6d1a3da1872be33bfc518e2a6ca165994",
+  "protocol_digest": "5b2758408ef54a43b205696bd3cbd2b1d4165145cb6ed2153fa0b8b272721ba8",
   "rows": {
     "all-changed": {
       "body_bytes": 3840,
@@ -25,7 +25,7 @@
       "reason": null,
       "released": true,
       "requests": 8,
-      "response_bytes": 1630,
+      "response_bytes": 1497,
       "result_sha256": "acec063abbac23ef069ab84352adb8ad860bc36d1a45b5e96d5256542f21c8ee"
     },
     "cold": {
@@ -47,7 +47,7 @@
       "reason": null,
       "released": true,
       "requests": 9,
-      "response_bytes": 2292,
+      "response_bytes": 2159,
       "result_sha256": "1bb97840dbbd31142a1d8dffd1f84f0a950969e2f24f6f2c473306c6a1aadfe9"
     },
     "corrupt-origin": {
@@ -58,7 +58,7 @@
       "reason": "corrupt-response",
       "released": false,
       "requests": 9,
-      "response_bytes": 1862,
+      "response_bytes": 1729,
       "result_sha256": null
     },
     "foreign-scope": {
@@ -80,7 +80,7 @@
       "reason": null,
       "released": true,
       "requests": 9,
-      "response_bytes": 2292,
+      "response_bytes": 2159,
       "result_sha256": "4b2bf2c197b87ee92dce5d732ac171b9fce6be0d601eb88a1394201877c262b4"
     },
     "truncated-index": {
@@ -91,7 +91,7 @@
       "reason": "incomplete-publication",
       "released": false,
       "requests": 8,
-      "response_bytes": 1630,
+      "response_bytes": 1497,
       "result_sha256": null
     },
     "warm-stable": {
@@ -102,7 +102,7 @@
       "reason": null,
       "released": true,
       "requests": 9,
-      "response_bytes": 1841,
+      "response_bytes": 1689,
       "result_sha256": "1bb97840dbbd31142a1d8dffd1f84f0a950969e2f24f6f2c473306c6a1aadfe9"
     }
   },
