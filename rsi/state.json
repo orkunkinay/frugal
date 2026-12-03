@@ -1181,29 +1181,6 @@
       "status": "accepted",
       "suite": "supabase-realtime-usage-rating"
     },
-    "support-larger-legacy-lesson-snapshots": {
-      "baseline_commit": "d438a8842840048f310f544d3008e22c3f85f7c5",
-      "estimate": {
-        "confidence": ".98",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".72",
-        "impact_usd": 25,
-        "implementation_usd": 1,
-        "information_usd": 13,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 22,
-        "tokens": 3200
-      },
-      "evidence": "rsi/evidence/support-larger-legacy-lesson-snapshots.json",
-      "evidence_sha256": "65eeb7c366da5924ee00b3cd4e685e57b798871797a35d337081056f5035b93f",
-      "experiment_elapsed_ms": "457",
-      "hypothesis": "Allow a valid historical snapshot with 65 lessons recorded by an earlier run. Retain the current active count cap and existing historical byte and revision limits.",
-      "protocol_anchor": "c8aed65b8ea94cda88c3e171191d1327b771dfaf",
-      "status": "accepted",
-      "suite": "support-larger-legacy-lesson-snapshots"
-    },
     "tanstack-background-polling-signal": {
       "baseline_commit": "f2ca83075e41f35096de4a0f3029c405494ec129",
       "estimate": {
