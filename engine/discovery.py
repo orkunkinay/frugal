@@ -149,6 +149,10 @@ SUPABASE_FACTORIES = {"@supabase/supabase-js": {"createClient"}, "@supabase/ssr"
 SUPABASE_IMPORT = re.compile(r"\bimport\s*\{(?P<names>[^}]{1,512})\}\s*from\s*"
                              r"(?P<quote>['\"])(?P<package>@supabase/(?:supabase-js|ssr))(?P=quote)")
 JS_IMPORT_NAME = re.compile(fr"({JS_NAME})(?:\s+as\s+({JS_NAME}))?")
+NEXT_IMAGE_IMPORT = re.compile(
+    fr"(?<![\w$.])import\s+(?!type\b)(?:(?P<default>{JS_NAME})(?:\s*,\s*\{{[^{{}}]{{1,256}}\}})?"
+    r"|\{(?P<named>[^{}]{1,256})\})\s+from\s*(?P<quote>['\"])next/image(?P=quote)"
+)
 JS_FACTORY_BINDING = re.compile(fr"(?<![\w$.])const\s+(?P<receiver>{JS_NAME})\s*=\s*(?P<factory>{JS_NAME})"
                                 r"\s*(?:<[\w.$]{1,80}>\s*)?\(")
 JS_SCOPE_TOKEN = re.compile(r"[(){}\[\]]")
@@ -973,6 +977,8 @@ def scan(root, base=None, *, focus=False, brief=None):
     custom_routing = set()
     vercel_images = []
     vercel_images_omitted = 0
+    next_images = []
+    next_images_omitted = 0
     wrangler_reports = {name: [] for name in WRANGLER_PRODUCTS}
     wrangler_omitted = dict.fromkeys(WRANGLER_PRODUCTS, 0)
 
@@ -1096,6 +1102,18 @@ def scan(root, base=None, *, focus=False, brief=None):
                     (match for match in IMPORT.finditer(source) if not code[match.start()].isspace()),
                     MAX_SIGNALS_PER_FILE + 1
                 )]
+            if build_graph and "next/image" in source:
+                for declaration in NEXT_IMAGE_IMPORT.finditer(source):
+                    if code[declaration.start()].isspace():
+                        continue
+                    if named := declaration["named"]:
+                        bindings = (JS_IMPORT_NAME.fullmatch(token.strip()) for token in named.split(","))
+                        if not any(binding and binding[1] == "getImageProps" for binding in bindings):
+                            continue
+                    if len(next_images) < 64:
+                        next_images.append(dict(path=name, line=bisect_right(starts, declaration.start())))
+                    else:
+                        next_images_omitted += 1
             if "process.env." in code:
                 for provider in PROVIDERS:
                     if provider.env_prefix:
@@ -1221,6 +1239,10 @@ def scan(root, base=None, *, focus=False, brief=None):
         report["vercel_image_optimization"] = vercel_images
     if vercel_images_omitted:
         report["vercel_image_optimization_omitted"] = vercel_images_omitted
+    if next_images:
+        report["next_image_imports"] = next_images
+    if next_images_omitted:
+        report["next_image_imports_omitted"] = next_images_omitted
     for product, rows in wrangler_reports.items():
         if rows:
             report[f"cloudflare_{product}"] = rows
