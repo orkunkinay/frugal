@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "durable-object-duration-replay": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
+                                       "engine/git_access.py"),
     "durable-object-compute-tariff": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
                                      "engine/git_access.py"),
     "support-larger-legacy-lesson-snapshots": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -435,6 +437,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "durable-object-duration-replay": ("rsi/durable-duration-protocol-v1.json", "benchmarks/rsi_durable_duration.py"),
     "durable-object-compute-tariff": ("rsi/durable-object-compute-protocol-v1.json", "benchmarks/rsi_durable_object_tariff.py"),
     "support-larger-legacy-lesson-snapshots": ("rsi/legacy-lesson-snapshot-protocol-v1.json", "benchmarks/rsi_legacy_lesson_snapshots.py"),
     "bounded-archived-lesson-search": ("rsi/archived-lesson-search-protocol-v1.json", "benchmarks/rsi_archived_lesson_search.py"),
@@ -1357,6 +1360,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None, wo
         elif suite == "durable-object-compute-tariff":
             passed = rows["prior-catalog"] == reference["prior-catalog"] and all(
                 rows[name] == expected and reference[name] is None for name, expected in contract["expected"].items())
+        elif suite == "durable-object-duration-replay":
+            from benchmarks.rsi_durable_duration import compare as compare_durable_duration
+
+            passed = compare_durable_duration(rows, reference, contract)
         elif suite == "defer-audit-history-until-valid-report":
             passed = (all(dict(row, git=reference[name]["git"]) == reference[name] for name, row in rows.items())
                       and all(rows[name]["git"] == reference[name]["git"] for name in contract["preserve"])

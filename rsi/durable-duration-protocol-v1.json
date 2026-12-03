@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "suites": {
+    "durable-object-duration-replay": {
+      "scenarios": ["overlap", "idle-sockets", "shared-block", "extra-wake", "missing-standard", "missing-wake", "full-window", "zero-objects", "zero-span", "bad-order", "outside", "private", "cli", "seeded"],
+      "quality": "Compare reviewed Durable Object wall-clock spans at matched demand. Union overlaps within each object and add independent object allocations. Preserve non-socket blockers and candidate wake work. Keep missing time within defensible bounds, reject unsafe input shapes and cross-check against integer-millisecond occupancy.",
+      "seed": 865122,
+      "trials": 120,
+      "expected": {
+        "overlap": [100, 2, [60, 60, 0, "0.00768"], [40, 40, 0, "0.00512"], 20],
+        "idle-sockets": [100, 1, [100, 100, 0, "0.0128"], [4, 4, 0, "0.000512"], 96],
+        "shared-block": [100, 1, [100, 100, 0, "0.0128"], [100, 100, 0, "0.0128"], 0],
+        "extra-wake": [100, 1, [5, 5, 0, "0.00064"], [25, 25, 0, "0.0032"], -20],
+        "missing-standard": [100, 1, [2, 100, 1, null], [2, 2, 0, "0.000256"], null],
+        "missing-wake": [100, 1, [15, 15, 0, "0.00192"], [2, 100, 1, null], null],
+        "full-window": [100, 1, [100, 100, 0, "0.0128"], [100, 100, 0, "0.0128"], 0],
+        "zero-objects": [100, 0, [0, 0, 0, "0"], [0, 0, 0, "0"], 0],
+        "zero-span": [100, 1, [0, 0, 0, "0"], [0, 0, 0, "0"], 0],
+        "bad-order": "invalid",
+        "outside": "invalid",
+        "private": "invalid",
+        "cli": [100, 1, [100, 100, 0, "0.0128"], [4, 4, 0, "0.000512"], 96]
+      }
+    }
+  }
+}
