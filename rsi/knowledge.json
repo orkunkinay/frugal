@@ -191,21 +191,6 @@
         "storage"
       ]
     },
-    "cloudflare-queues-operation-and-queue-pools": {
-      "conditions": "Use reviewed account-wide billable operation and queue counts. The profile covers Workers Paid queue charges separately from Worker execution and downstream services. Direct queue egress is zero under the dated tariff. Daily Free limits need separate modeling.",
-      "evidence": "rsi/evidence/cloudflare-queues-monthly-pricing.json",
-      "lesson": "The Paid queue profile matched the $35.60 and $239.60 official examples, counted account allowances once, and preserved unknown total when the queue count was missing. Message batches and message counts alone cannot establish billable operations.",
-      "requires_evidence_topics": [
-        "queues"
-      ],
-      "status": "validated",
-      "tags": [
-        "cloudflare",
-        "queues",
-        "billing",
-        "background-jobs"
-      ]
-    },
     "compact-machine-handoffs-without-dropping-evidence": {
       "conditions": "Use compact format when feeding machine-readable scans or lessons to an analysis. Preserve pretty output for callers that use it. Counts use two locally cached vocabularies and measure report text rather than actual agent input, tool framing or billing.",
       "evidence": "rsi/evidence/compact-context-cli-json.json",
@@ -481,25 +466,10 @@
         "budget"
       ]
     },
-    "queue-offload-costs-follow-the-payload": {
-      "conditions": "Use equal logical delivery counts and payload bytes. Include retries, extra object writes and storage, shared R2 usage, and any downstream charges. Separately test immutable content, authorization, retention through retry horizons and failure recovery before implementation.",
-      "evidence": "rsi/evidence/queue-payload-reference-total-cost.json",
-      "lesson": "The same modeled queue savings of $2.40 became $2.10 extra when offloading required new R2 writes, or remained $2.40 saved when existing objects fit the allowances. An unmeasured shared read position still bounded the existing-object saving between $1.68 and $2.40.",
-      "requires_evidence_topics": [
-        "queues"
-      ],
-      "status": "validated",
-      "tags": [
-        "cloudflare",
-        "queues",
-        "architecture",
-        "billing"
-      ]
-    },
     "quote-reviewed-whole-meter-partitions": {
       "conditions": "Call quote-usage-bounds only after reviewing disjoint meters, one account and unit per group, and one exact total. Account budgets require trusted coverage, fresh prices, and no unidentified charges. Nonlinear or mixed-credit groups keep wider independent bounds.",
       "evidence": "rsi/evidence/reviewed-usage-partition-quotes.json",
-      "lesson": "The local budget gate resolved the synthetic case with a range of $47–$227 instead of $7–$287. Twenty-one controls covered missing and stale tariffs, separate account credits, invalid relationships, exact fractional charges, and the ordinary quote path.",
+      "lesson": "The local budget gate resolved the synthetic case with a range of $47\u2013$227 instead of $7\u2013$287. Twenty-one controls covered missing and stale tariffs, separate account credits, invalid relationships, exact fractional charges, and the ordinary quote path.",
       "status": "validated",
       "tags": [
         "billing",

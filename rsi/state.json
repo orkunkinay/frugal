@@ -299,29 +299,6 @@
       "status": "accepted",
       "suite": "budget-reading-value-order"
     },
-    "cloudflare-queues-monthly-pricing": {
-      "baseline_commit": "7165cca24da3f5dd44a96f0b2d67672bbcc94a65",
-      "estimate": {
-        "confidence": ".98",
-        "effort_usd": 4,
-        "experiment_usd": 0,
-        "generalisability": ".97",
-        "impact_usd": 185,
-        "implementation_usd": 7,
-        "information_usd": 42,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 47,
-        "tokens": 5500
-      },
-      "evidence": "rsi/evidence/cloudflare-queues-monthly-pricing.json",
-      "evidence_sha256": "ac60b5c6f23fd1d25c071f3c05637001802510631b2a091757dbe27fa4ed43e6",
-      "experiment_elapsed_ms": "1",
-      "hypothesis": "Cloudflare Queues operations and per-account queue-count charges can be quoted from reviewed quantities, separately from Workers compute. Verify provider examples and shared allowances before attempting lifecycle inference.",
-      "protocol_anchor": "952fe33bb51699424a30aa1263e1e9b4a348a6a7",
-      "status": "accepted",
-      "suite": "cloudflare-queues-monthly-pricing"
-    },
     "compact-context-cli-json": {
       "baseline_commit": "8e1ef22c07d7fe8815f7693b1da39e4de2bc1d2a",
       "estimate": {
@@ -914,52 +891,6 @@
       "protocol_anchor": "b89dc3b1969cc4d94e6ebad508bcd89c9aa45270",
       "status": "accepted",
       "suite": "python-nested-model-retry-signal"
-    },
-    "queue-payload-reference-total-cost": {
-      "baseline_commit": "6f152f8d64414974d7359323af6c5a9f8e797395",
-      "estimate": {
-        "confidence": ".96",
-        "effort_usd": 4,
-        "experiment_usd": 0,
-        "generalisability": ".98",
-        "impact_usd": 190,
-        "implementation_usd": 11,
-        "information_usd": 55,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 58,
-        "tokens": 7900
-      },
-      "evidence": "rsi/evidence/queue-payload-reference-total-cost.json",
-      "evidence_sha256": "868b935b5fcd024ab682609f8da8e63a4cae3247c63fadf4fe6e180c760a8253",
-      "experiment_elapsed_ms": "39",
-      "hypothesis": "Replacing large queue messages with R2 references can reduce queue operations yet increase total expenditure. Test fresh storage, existing object reuse, retries, and uncertainty after shared allowances are applied.",
-      "protocol_anchor": "d78fba19c3eded04c1cbae28e9a2ca459de3ba7c",
-      "status": "accepted",
-      "suite": "queue-payload-reference-total-cost"
-    },
-    "queue-per-message-chunk-accounting": {
-      "baseline_commit": "a37083de9ae987026a695bdcd0e52cc416998044",
-      "estimate": {
-        "confidence": ".95",
-        "effort_usd": 4,
-        "experiment_usd": 0,
-        "generalisability": ".97",
-        "impact_usd": 175,
-        "implementation_usd": 12,
-        "information_usd": 50,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 56,
-        "tokens": 7500
-      },
-      "evidence": "rsi/evidence/queue-per-message-chunk-accounting.json",
-      "evidence_sha256": "5ac32d1791d45551074b1a70373546b347f793d4823f6b04541e697612f16860",
-      "experiment_elapsed_ms": "29",
-      "hypothesis": "Averages and batch counts hide charged message chunks, especially around decimal 64 KB boundaries and retries. Verify exact and bounded operation counts with reviewed per-message metadata and lifecycle operation assumptions.",
-      "protocol_anchor": "3872b7b7e9e5a582352a6f183d879dcb68a8ec02",
-      "status": "accepted",
-      "suite": "queue-per-message-chunk-accounting"
     },
     "r2-partial-data-access-evidence": {
       "baseline_commit": "b4123abe7028c94ec540bc79609d60bf56bc0764",
