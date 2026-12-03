@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "suites": {
+    "route-publication-quality-gate": {
+      "scenarios": [
+        "reordered", "truncated", "same-count-substitution", "unexpected-partial",
+        "incomplete", "revision-mismatch", "unknown-revision", "generated", "invalid", "cli"
+      ],
+      "quality": "Use an independent required route inventory and generation. Reject known mismatches and keep incomplete evidence undecided. The early gate must make the same verdict as the late gate while allowing no modeled builds on failed or unresolved inputs. Redact route keys from the report and keep the route-set fingerprint stable under reordering.",
+      "trials": 120,
+      "inputs": {
+        "reordered": [[2, 0, 1], "complete", "catalog-7"],
+        "truncated": [[0, 1], "complete", "catalog-7"],
+        "same-count-substitution": [[0, 1, "/events/wrong"], "complete", "catalog-7"],
+        "unexpected-partial": [[0, "/events/wrong"], "partial", "catalog-7"],
+        "incomplete": [[0, 1], "partial", "catalog-7"],
+        "revision-mismatch": [[0, 1, 2], "complete", "catalog-6"],
+        "unknown-revision": [[0, 1, 2], "complete", null]
+      },
+      "verdicts": {
+        "reordered": ["pass", 1],
+        "truncated": ["fail", 0],
+        "same-count-substitution": ["fail", 0],
+        "unexpected-partial": ["fail", 0],
+        "incomplete": ["unresolved", 0],
+        "revision-mismatch": ["fail", 0],
+        "unknown-revision": ["unresolved", 0]
+      }
+    }
+  }
+}

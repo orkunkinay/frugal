@@ -552,29 +552,6 @@
       "status": "accepted",
       "suite": "derive-exact-affine-workload-axis"
     },
-    "durable-object-rpc-session-shapes": {
-      "baseline_commit": "d52c2e2361f067c479c4d4d9ef1fe9a294f66696",
-      "estimate": {
-        "confidence": ".89",
-        "effort_usd": 2,
-        "experiment_usd": 0,
-        "generalisability": ".87",
-        "impact_usd": 72,
-        "implementation_usd": 6,
-        "information_usd": 27,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 50,
-        "tokens": 6200
-      },
-      "evidence": "rsi/evidence/durable-object-rpc-session-shapes.json",
-      "evidence_sha256": "a12435e86ce074483af90f20e5437874caedaa0f9b39ee7c95f434726981feb7",
-      "experiment_elapsed_ms": "352",
-      "hypothesis": "A bulk call or scoped returned RPC handle can preserve an ordered read workload while reducing separately rated sessions. Check account price blocks and explicit faults before proposing either approach.",
-      "protocol_anchor": "bd518e1f606cf15ea3e30a5dba8141d23904120b",
-      "status": "accepted",
-      "suite": "durable-object-rpc-session-shapes"
-    },
     "forecast-and-peak-reference-context": {
       "baseline_commit": "884f523ee88b21d646a270dd4c9315ba43cb2a72",
       "estimate": {
@@ -978,6 +955,24 @@
       "protocol_anchor": "cb538fa0caae1d9e99174d3521738c52e01ab8e3",
       "status": "accepted",
       "suite": "route-lesson-coverage-packing"
+    },
+    "route-publication-quality-gate": {
+      "estimate": {
+        "confidence": ".91",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".88",
+        "impact_usd": 45,
+        "implementation_usd": 5,
+        "information_usd": 17,
+        "risk": "low",
+        "risk_usd": 2,
+        "seconds": 90,
+        "tokens": 5400
+      },
+      "hypothesis": "Reviewing route completeness and the expected publication revision before an expensive build can reject the same bad inputs as a late check without compiling them.",
+      "status": "queued",
+      "suite": "route-publication-quality-gate"
     },
     "scoped-durable-gate-guidance": {
       "baseline_commit": "804652aee780dfa809fd7e174b63cbba6deebd6f",
