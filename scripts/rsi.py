@@ -5,7 +5,7 @@ import argparse
 from contextlib import contextmanager
 from decimal import Context, Decimal, localcontext
 import hashlib
-from itertools import combinations, islice
+from itertools import accumulate, combinations, islice
 import os
 from pathlib import Path
 import stat
@@ -153,12 +153,50 @@ def select_large_queue(ranked, seconds, tokens, limit, incumbent):
     return max(plans, key=lambda plan: sum(item[2] for item in plan))
 
 
+def select_bounded_groups(ranked, seconds, tokens, limit, selected):
+    """Visit exact-size groups in the original order with safe suffix bounds."""
+    best = sum(item[2] for item in selected)
+    suffixes = []
+    for start in range(len(ranked)):
+        suffix = ranked[start:]
+        # Bound each dimension independently so a feasible group cannot be pruned.
+        suffixes.append((
+            list(accumulate(sorted((item[2] for item in suffix), reverse=True))),
+            list(accumulate(sorted(item[3] for item in suffix))),
+            list(accumulate(sorted(item[4] for item in suffix))),
+        ))
+
+    def visit_group(start, need, value, time_left, context_left, group):
+        nonlocal best, selected
+        if need == 0:
+            if value > best:
+                best, selected = value, tuple(group)
+            return
+        values, durations, contexts = suffixes[start]
+        if value + values[need - 1] <= best or durations[need - 1] > time_left or contexts[need - 1] > context_left:
+            return
+        for index in range(start, len(ranked) - need + 1):
+            item = ranked[index]
+            _, _, score, duration, context = item
+            if duration > time_left or context > context_left:
+                continue
+            group.append(item)
+            visit_group(index + 1, need - 1, value + score, time_left - duration, context_left - context, group)
+            group.pop()
+
+    for size in range(1, min(limit, len(ranked)) + 1):
+        visit_group(0, size, ZERO, seconds, tokens, [])
+    return selected
+
+
 def select_experiments(ranked, seconds, tokens, limit, short_queue):
     selected = greedy_group(ranked, seconds, tokens, limit)
     if not short_queue:
         return select_large_queue(ranked, seconds, tokens, limit, selected)
     if len(selected) == len(ranked):
         return selected
+    if len(ranked) >= 8 and limit >= 4:
+        return select_bounded_groups(ranked, seconds, tokens, limit, selected)
 
     best = sum(item[2] for item in selected)
     for size in range(1, min(limit, len(ranked)) + 1):
