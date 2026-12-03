@@ -641,6 +641,8 @@ Refining at billing block boundaries recovered 1,222,223 unresolved demand point
 
 Both local pricing commands now expose opt-in block refinement for one changing meter per workload. The R2 comparison used four stretches and 17 price differences with refinement. With zero stretches, 1,222,223 demand values stayed unresolved. Ten controls included stale rates, missing fixed usage and the unchanged default. The paired run took 126 ms including both CLI paths. [Workflow evidence](../rsi/evidence/price-rounded-workload-axis.json) · [Runnable example](../references/model.md#compare-rounded-billing-units)
 
+Sharing the continuous tariff calculations across the two rounding bounds reduced curve preparations from 932 to 618 and charge evaluations from 5,082 to 3,244 across 80 seeded cases. Every report matched, including the published R2 fixture, a capped tariff and a range whose prices alternated. The paired run took 45 ms. [Pricing reuse evidence](../rsi/evidence/reuse-rounded-pricing-curves.json)
+
 ## Price discrete monthly billing units
 
 A priced meter can now round its monthly post-allowance quantity once before marginal pricing. In the million-operation fixture, one physical operation above the allowance occupied one billing block. The quote kept the observed overage of one beside the billable quantity of one million. Fifteen named cases and 120 rational comparisons covered exact boundaries, tiers, credits and unavailable prices. Exact decimals down to 30 places and legacy quote output matched. The local suite took 6 ms. [Rounding evidence](../rsi/evidence/rounded-monthly-billable-quantities.json) · [R2 billing units](https://developers.cloudflare.com/r2/pricing/)
@@ -1039,6 +1041,7 @@ python3 benchmarks/rsi_constant_cost_workload.py --anchor 88ac703 --baseline 5e9
 python3 benchmarks/rsi_rounded_crossover_bounds.py --anchor e32f297 --baseline 6eb5077
 python3 benchmarks/rsi_rounded_crossover_segments.py --anchor 3237392 --baseline b82c726
 python3 benchmarks/rsi_rounded_workload_axis.py --anchor e425668 --baseline 06a5c05
+python3 benchmarks/rsi_rounded_curve_reuse.py --anchor 1373091 --baseline 76bc712
 python3 benchmarks/rsi_cloudflare_queues_pricing.py --anchor 952fe33 --baseline 7165cca
 python3 benchmarks/rsi_queue_message_chunks.py --anchor 3872b7b --baseline a37083d
 python3 benchmarks/rsi_queue_ack_isolation.py --anchor d168aff --baseline d30b21c
