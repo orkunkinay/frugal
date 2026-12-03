@@ -269,6 +269,21 @@
         "overhead"
       ]
     },
+    "distinguish-kv-calls-from-rated-keys-and-listing-backfill": {
+      "conditions": "Use a reviewed authorization and freshness scope. Pool key and list meters at account level and preserve order, missing values and per-key diagnostics. For listing metadata preserve schema, size limits, freshness-sensitive reads and scope. Include migration writes, retained bytes and the actual allowance position.",
+      "evidence": "rsi/evidence/cloudflare-kv-list-metadata.json",
+      "lesson": "Bulk alone kept 105 rated reads. Scoped duplicate elimination reduced seven to four. Versioned listing metadata dropped 11 value lookups in a stable catalog, but one listing did not repay a simulated backfill. Blind use of lagging metadata returned old revisions.",
+      "requires_evidence_topics": [
+        "workers-kv"
+      ],
+      "status": "validated",
+      "tags": [
+        "billing",
+        "cloudflare",
+        "freshness",
+        "workers-kv"
+      ]
+    },
     "explicit-python-model-retry-layers": {
       "conditions": "Use the finding to check your installed SDK and physical attempts. The detector resolves direct module-scope SDK clients and specific loop and handler shapes. Preserve recovery and avoid treating attempts as billed tokens.",
       "evidence": "rsi/evidence/python-nested-model-retry-signal.json",
@@ -279,17 +294,6 @@
         "reliability",
         "budget",
         "analysis"
-      ]
-    },
-    "find-archived-lessons-by-explicit-topic": {
-      "conditions": "Use a local checkout and explicit tags for historical research. Review the cited revision and evidence before applying old advice. The search has a revision and byte limit, excludes active IDs and returns only the latest known version of each archived lesson. The active lesson count does not cap a valid historical snapshot. The byte and revision bounds still apply.",
-      "evidence": "rsi/evidence/bounded-archived-lesson-search.json",
-      "lesson": "Seven controls recovered eligible archived knowledge in three Git commands. A newer rejection stayed excluded under a validated-only search, malformed newer snapshots stopped traversal and the archived result honored the lesson byte cap.",
-      "status": "validated",
-      "tags": [
-        "analysis",
-        "overhead",
-        "retrieval"
       ]
     },
     "historical-workload-mix": {
