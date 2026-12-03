@@ -73,7 +73,7 @@ def measure(contract):
         elif name == "rounded-fixed":
             first = workload("metered", expression="1", meter="packets")
         elif name == "stale":
-            date = "2027-03-01"
+            date = "2027-04-01"
         elif name == "partial":
             first["coverage"] = "partial"
         elif name == "cli":
