@@ -60,6 +60,10 @@ Run `python3 scripts/frugal.py estimate examples/d1-inventory-workload.json --as
 
 Use reviewed monthly storage including indexes and the count of databases present for the full month. For databases created or deleted mid-cycle, use a reviewed billing allocation. A configuration binding is a way to access a database and cannot establish inventory. Daily Free limits and other invoice line items need separate evidence. [Cloudflare database-count example](https://developers.cloudflare.com/d1/platform/pricing/#how-much-do-additional-databases-cost) · [Frozen tariff controls](../rsi/evidence/d1-storage-database-tariff.json)
 
+## Find Durable Object bindings
+
+Run `scan <repo> --json` to find structured Durable Object bindings in Wrangler JSON, JSONC and TOML. The report separates root and environment declarations, distinguishes same-Worker and cross-Worker targets, and keeps binding, class, Worker and environment names private. An unresolved target still has a binding name and class declaration. Review the deployed environment before collecting account usage. A binding does not establish a storage backend or prove that a service is deployed. [Wrangler configuration](https://developers.cloudflare.com/workers/wrangler/configuration/#durable-objects) · [Environment bindings](https://developers.cloudflare.com/workers/wrangler/environments/#non-inheritable-keys-and-environments)
+
 ## Price Durable Object compute
 
 Run `python3 scripts/frugal.py estimate examples/durable-object-compute.json --as-of 2026-12-03`. Use the `cloudflare-durable-objects-paid` profile for reviewed rated requests and billable duration in GB-seconds. The example includes one Workers subscription and models $20.65 for the documented hibernating WebSocket workload. The compute profile pools each allowance across the account and rounds each excess into billing blocks. Its scope covers Durable Object compute. Add calling Worker usage and the relevant storage charges separately. [Runnable example](../examples/durable-object-compute.json) · [Published compute examples](https://developers.cloudflare.com/durable-objects/platform/pricing/#compute-billing-examples)
