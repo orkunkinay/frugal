@@ -575,6 +575,24 @@
       "status": "accepted",
       "suite": "guided-vercel-image-context"
     },
+    "inactive-tariff-pair-pruning": {
+      "estimate": {
+        "confidence": ".94",
+        "effort_usd": 6,
+        "experiment_usd": 0,
+        "generalisability": ".96",
+        "impact_usd": 169,
+        "implementation_usd": 17,
+        "information_usd": 61,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 83,
+        "tokens": 7600
+      },
+      "hypothesis": "Static pricing hints can overstate risk when usage never reaches another rate segment. Use exact symbolic bounds to remove only inactive meter-price reasons, without suppressing evidence of equation or credit coupling.",
+      "status": "queued",
+      "suite": "inactive-tariff-pair-pruning"
+    },
     "joint-increment-shared-credit": {
       "baseline_commit": "c5b0413b5fae23b300d2f00bfc2279ac79ad2a53",
       "estimate": {

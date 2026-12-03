@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "suites": {
+    "inactive-tariff-pair-pruning": {
+      "scenarios": [
+        "below",
+        "above",
+        "crossing",
+        "at-top",
+        "at-bottom",
+        "nonlinear-term",
+        "missing-value",
+        "fixed-block",
+        "crosses-blocks",
+        "tier-boundary",
+        "credit-still-active",
+        "denominator-gap",
+        "repeating-quotient",
+        "seeded"
+      ],
+      "quality": "Omit a meter pricing reason only when conservative exactly representable usage bounds remain in one tariff segment or billing block. Keep equation and credit reasons separate, preserve unknown and repeating arithmetic, and never evaluate or price scenarios in this pass.",
+      "trials": 100,
+      "minimum_removed": 35,
+      "expected": {
+        "below": [
+          [],
+          1
+        ],
+        "above": [
+          [],
+          1
+        ],
+        "crossing": [
+          [
+            [
+              "meter-pricing"
+            ]
+          ],
+          0
+        ],
+        "at-top": [
+          [],
+          1
+        ],
+        "at-bottom": [
+          [],
+          1
+        ],
+        "nonlinear-term": [
+          [
+            [
+              "nonlinear-term"
+            ]
+          ],
+          1
+        ],
+        "missing-value": [
+          [
+            [
+              "meter-pricing"
+            ]
+          ],
+          0
+        ],
+        "fixed-block": [
+          [],
+          1
+        ],
+        "crosses-blocks": [
+          [
+            [
+              "meter-pricing"
+            ]
+          ],
+          0
+        ],
+        "tier-boundary": [
+          [
+            [
+              "meter-pricing"
+            ]
+          ],
+          0
+        ],
+        "credit-still-active": [
+          [
+            [
+              "account-credit"
+            ]
+          ],
+          1
+        ],
+        "denominator-gap": [
+          [
+            [
+              "meter-pricing",
+              "nonlinear-term"
+            ]
+          ],
+          0
+        ],
+        "repeating-quotient": [
+          [
+            [
+              "meter-pricing"
+            ]
+          ],
+          0
+        ]
+      }
+    }
+  }
+}
