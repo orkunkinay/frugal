@@ -13,6 +13,10 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "durable-object-bounded-cursor": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
+                                     "engine/git_access.py", "benchmarks/d1_local/package-lock.json",
+                                     "benchmarks/local_miniflare.py", "benchmarks/durable_local/cursor_run.mjs",
+                                     "benchmarks/durable_local/cursor_fixture.mjs"),
     "bounded-import-resolution-reuse": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                         "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "single-read-project-aliases": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
@@ -465,6 +469,7 @@ SUITES = {
     "single-read-project-aliases": ("rsi/tsconfig-reads-protocol-v1.json", "benchmarks/rsi_tsconfig_reads.py"),
     "bounded-import-resolution-reuse": ("rsi/import-resolution-reuse-protocol-v1.json",
                                         "benchmarks/rsi_import_resolution_reuse.py"),
+    "durable-object-bounded-cursor": ("rsi/durable-cursor-protocol-v1.json", "benchmarks/rsi_durable_cursor.py"),
     "durable-object-compute-tariff": ("rsi/durable-object-compute-protocol-v1.json", "benchmarks/rsi_durable_object_tariff.py"),
     "support-larger-legacy-lesson-snapshots": ("rsi/legacy-lesson-snapshot-protocol-v1.json", "benchmarks/rsi_legacy_lesson_snapshots.py"),
     "bounded-archived-lesson-search": ("rsi/archived-lesson-search-protocol-v1.json", "benchmarks/rsi_archived_lesson_search.py"),
@@ -1415,6 +1420,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None, wo
             from benchmarks.rsi_import_resolution_reuse import compare as compare_import_resolution
 
             passed = compare_import_resolution(rows, reference, contract)
+        elif suite == "durable-object-bounded-cursor":
+            from benchmarks.rsi_durable_cursor import compare as compare_durable_cursor
+
+            passed = compare_durable_cursor(rows, reference, contract)
         elif suite == "durable-object-paired-duration-bounds":
             from benchmarks.rsi_durable_paired_duration import compare as compare_durable_paired_duration
 

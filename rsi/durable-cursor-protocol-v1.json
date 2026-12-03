@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "suites": {
+    "durable-object-bounded-cursor": {
+      "scenarios": ["baseline", "bounded", "indexed"],
+      "miniflare": "4.20260730.0",
+      "quality": "Serve identical ordered five-row pages and has-more results, including tied priorities, zero results, an exact page and one extra result. Count cursor rows after synchronous consumption. A page cap must reduce rows materialized. It must reduce primary-key reads and a matching index must reduce filtered reads. The unindexed filter must still examine the dataset. Preserve the index's measured insert and footprint costs.",
+      "table_rows": 10011,
+      "sentinel_limit": 6,
+      "indexed_insert_writes": 2,
+      "pages": {
+        "dense": {"items": [11, 22, 33, 44, 55], "has_more": true, "all": 10000, "reads": 20011},
+        "five": {"items": [10001, 10003, 10005, 10002, 10004], "has_more": false, "all": 5, "reads": 10016},
+        "six": {"items": [10010, 10007, 10009, 10011, 10006], "has_more": true, "all": 6, "reads": 10017},
+        "empty": {"items": [], "has_more": false, "all": 0, "reads": 10012},
+        "primary": {"items": [1, 2, 3, 4, 5], "has_more": true, "all": 10011, "reads": 10011}
+      }
+    }
+  }
+}

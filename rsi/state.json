@@ -414,6 +414,24 @@
       "status": "accepted",
       "suite": "durable-object-alarm-write-dedup"
     },
+    "durable-object-bounded-cursor": {
+      "estimate": {
+        "confidence": ".88",
+        "effort_usd": 2,
+        "experiment_usd": 0,
+        "generalisability": ".89",
+        "impact_usd": 65,
+        "implementation_usd": 5,
+        "information_usd": 24,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 45,
+        "tokens": 6500
+      },
+      "hypothesis": "Reading only a page plus one sentinel row can remove unnecessary cursor iteration. A covering index may be needed to avoid scanning rows before the first page and can shift costs to writes and storage.",
+      "status": "queued",
+      "suite": "durable-object-bounded-cursor"
+    },
     "durable-object-compute-tariff": {
       "baseline_commit": "397a3d4c395cf02bf4ad21c18a866092f7e35c66",
       "estimate": {
