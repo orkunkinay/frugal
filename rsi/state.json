@@ -842,6 +842,7 @@
       "suite": "node-exact-local-package-imports"
     },
     "node-invariant-import-conditions": {
+      "baseline_commit": "36cbafb33079264b3ca06903165d76f0a2234b49",
       "estimate": {
         "confidence": ".94",
         "effort_usd": 1,
@@ -855,8 +856,12 @@
         "seconds": 44,
         "tokens": 5500
       },
+      "evidence": "rsi/evidence/node-invariant-import-conditions.json",
+      "evidence_sha256": "03f8926aaa736c7d0c4f3d2b8be66761aaa1232bd43febacfa1800e061c15486",
+      "experiment_elapsed_ms": "890",
       "hypothesis": "Flat conditional import maps can expose a reliable source dependency when all reachable branches select the same target, while divergent deployments stay unresolved.",
-      "status": "queued",
+      "protocol_anchor": "aee67429da52b0cab0228e82de7ab87ce940c6d3",
+      "status": "accepted",
       "suite": "node-invariant-import-conditions"
     },
     "node-local-package-import-patterns": {
