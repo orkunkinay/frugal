@@ -841,6 +841,24 @@
       "status": "accepted",
       "suite": "model-reference-progressive-paths"
     },
+    "node-exact-local-package-imports": {
+      "estimate": {
+        "confidence": ".92",
+        "effort_usd": 2,
+        "experiment_usd": 0,
+        "generalisability": ".88",
+        "impact_usd": 55,
+        "implementation_usd": 6,
+        "information_usd": 24,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 46,
+        "tokens": 6100
+      },
+      "hypothesis": "Deferred exact private Node import resolution can recover additional dependency edges from manifests already read and stop at unreviewed package boundaries.",
+      "status": "queued",
+      "suite": "node-exact-local-package-imports"
+    },
     "price-joint-workload-axis": {
       "baseline_commit": "8add314476abf38c4a85f65ebac3c9f4dc58a963",
       "estimate": {

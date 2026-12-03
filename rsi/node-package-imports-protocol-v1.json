@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "suites": {
+    "node-exact-local-package-imports": {
+      "scenarios": ["exact", "nearest", "blocked", "symlink", "outside", "nodes-dir", "conditional", "external", "wildcard", "typescript", "focused", "capped"],
+      "quality": "Resolve exact relative package imports only from the nearest reviewed Node package manifest and an exact inventoried target. Match Node's resolution in supported cases without extra source reads. Preserve existing TypeScript evidence. Keep unsupported maps, hidden boundaries, scoped inventories, and end-of-budget files unresolved.",
+      "expected": {
+        "exact": {"imports": ["lib/cost.mjs"], "runtime": "lib/cost.mjs"},
+        "nearest": {"imports": ["app/lib/inner.mjs"], "runtime": "app/lib/inner.mjs"},
+        "blocked": {"imports": [], "runtime": "ERR_PACKAGE_IMPORT_NOT_DEFINED"},
+        "symlink": {"imports": [], "runtime": "ERR_PACKAGE_IMPORT_NOT_DEFINED"},
+        "outside": {"imports": [], "runtime": "ERR_INVALID_PACKAGE_TARGET"},
+        "nodes-dir": {"imports": [], "runtime": "ERR_INVALID_PACKAGE_TARGET"},
+        "conditional": {"imports": [], "runtime": "lib/cost.mjs"},
+        "external": {"imports": [], "runtime": "ERR_MODULE_NOT_FOUND"},
+        "wildcard": {"imports": [], "runtime": "lib/cost.mjs"},
+        "typescript": {"imports": ["lib/typed.ts"], "runtime": "lib/cost.mjs"},
+        "focused": {"imports": [], "runtime": "ERR_PACKAGE_IMPORT_NOT_DEFINED"},
+        "capped": {"imports": [], "runtime": "lib/cost.mjs", "truncated": true}
+      }
+    }
+  }
+}
