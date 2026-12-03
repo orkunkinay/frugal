@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "guided-vercel-image-context": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                    "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "vercel-image-declaration-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                           "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "vercel-image-observability-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -286,6 +288,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "guided-vercel-image-context": ("rsi/vercel-image-context-protocol-v1.json", "benchmarks/rsi_vercel_image_context.py"),
     "vercel-image-declaration-evidence": ("rsi/vercel-image-discovery-protocol-v1.json",
                                           "benchmarks/rsi_vercel_image_discovery.py"),
     "vercel-image-observability-evidence": ("rsi/vercel-image-observability-protocol-v1.json",
@@ -1014,6 +1017,9 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "guided-vercel-image-context":
+            passed = (rows == contract["expected"] and all(rows[name] == reference[name] for name in contract["unchanged"])
+                      and reference["native"] == [["vercel"], ["general-vercel"]])
         elif suite == "vercel-image-declaration-evidence":
             stable = ("scanned", "brief_reads", "private", "unaffected_report", "crons")
             passed = all(rows[name]["settings"] == expected and rows[name]["omitted"] == reference[name]["omitted"] == 0

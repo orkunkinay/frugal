@@ -243,7 +243,7 @@ PROVIDER_TOPICS = {
     "postgres": ("database",), "hosted-cache": ("caching",), "object-storage": ("storage", "bandwidth"),
     "background-jobs": ("reliability",), "ai-api": ("ai",),
 }
-METERED_PRODUCT_TOPICS = frozenset(("r2", "observability", "queues", "supabase-log-drain"))
+METERED_PRODUCT_TOPICS = frozenset(("r2", "observability", "queues", "supabase-log-drain", "vercel-images"))
 FINDING_TOPICS = {
     "loop-query": ("analysis", "database"), "wildcard-select": ("database", "bandwidth"),
     "eager-async-gather": ("asyncio", "overhead"),
@@ -285,6 +285,21 @@ def schedule_topics(report, scope, providers):
     return topics
 
 
+def has_native_image_evidence(report):
+    rows = report.get("vercel_image_optimization")
+    if not isinstance(rows, list):
+        return False
+    for row in rows[:64]:
+        if not isinstance(row, dict):
+            continue
+        path, widths = row.get("path"), row.get("widths")
+        if (isinstance(path, str) and path.rsplit("/", 1)[-1] == "vercel.json"
+                and isinstance(widths, list) and 1 <= len(widths) <= 64
+                and all(type(width) is int and width > 0 for width in widths)):
+            return True
+    return False
+
+
 def scan_topics(report):
     versioned(report)
     scope = report.get("scope")
@@ -300,6 +315,8 @@ def scan_topics(report):
             topics.update(PROVIDER_TOPICS.get(provider, ()))
     schedules = schedule_topics(report, scope, providers)
     topics.update(schedules)
+    if scope != "static-imports" and "vercel" in providers and has_native_image_evidence(report):
+        topics.update(("images", "vercel-images"))
     for finding in findings[:8]:
         rule = finding.get("rule") if isinstance(finding, dict) else None
         if isinstance(rule, str):

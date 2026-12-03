@@ -737,36 +737,51 @@
       "conditions": "Use declared widths, qualities and formats as a starting point. Effective Next.js or deployment configuration, Accept normalization, caches, expiry, demand and client quality determine actual work.",
       "evidence": "rsi/evidence/vercel-image-declaration-evidence.json",
       "lesson": "The native Vercel fixture reported 12 explicit width, quality and format combinations and its cache TTL. The same scan kept allowlist values private, read no extra files and preserved the existing graph and brief report.",
+      "requires_evidence_topics": [
+        "vercel-images",
+        "images"
+      ],
       "status": "validated",
       "tags": [
         "vercel",
         "images",
         "caching",
-        "discovery"
+        "discovery",
+        "vercel-images"
       ]
     },
     "vercel-image-processed-bytes-not-delivery": {
       "conditions": "Use reviewed ungrouped production exports for the same explicit window, scope and supported aggregation. Cache reads and write units need billing evidence. Sum-of-size counters describe image processing, not metered client transfer or origin traffic.",
       "evidence": "rsi/evidence/vercel-image-observability-evidence.json",
       "lesson": "The offline import separated 1,000 observed transformations and 50 MB of source versus 12 MB of transformed bytes from metered usage. All image billing quantities stayed unknown, and a mixed input retained existing request counts without exposing metadata.",
+      "requires_evidence_topics": [
+        "vercel-images",
+        "images"
+      ],
       "status": "validated",
       "tags": [
         "vercel",
         "images",
         "observability",
-        "bandwidth"
+        "bandwidth",
+        "vercel-images"
       ]
     },
     "vercel-images-share-compute-credit": {
       "conditions": "Use metered image pricing and a single Vercel account invoice scope. Use reviewed provider cache units and region. Billed cache reads require global retrieval, and transfer, delivery, legacy pricing and location differences require review.",
       "evidence": "rsi/evidence/vercel-image-optimization-tariff.json",
       "lesson": "The dated fixture priced 100,000 image transformations and one million each of cache read and write units at $9.40 before credit in iad1. Adding 300 GB of origin transfer used the same $20 credit, leaving a modeled single-seat total of $27.40. Omitted cache writes left the total unknown.",
+      "requires_evidence_topics": [
+        "vercel-images",
+        "images"
+      ],
       "status": "validated",
       "tags": [
         "vercel",
         "images",
         "caching",
-        "billing"
+        "billing",
+        "vercel-images"
       ]
     },
     "vercel-schedule-types": {
