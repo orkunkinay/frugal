@@ -13,6 +13,9 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "durable-object-isolate-layout-bounds": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                            "benchmarks/frozen_checked.py", "engine/git_access.py",
+                                            "engine/durable_duration.py", "benchmarks/rsi_durable_placement.py"),
     "durable-object-io-placement": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
                                     "engine/git_access.py", "engine/durable_duration.py"),
     "wrangler-durable-object-export-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -480,6 +483,8 @@ SUITES = {
                                        "benchmarks/rsi_durable_cursor_evidence.py"),
     "wrangler-durable-object-export-evidence": ("rsi/durable-export-protocol-v1.json", "benchmarks/rsi_durable_exports.py"),
     "durable-object-io-placement": ("rsi/durable-placement-protocol-v1.json", "benchmarks/rsi_durable_placement.py"),
+    "durable-object-isolate-layout-bounds": ("rsi/durable-isolate-layout-protocol-v1.json",
+                                            "benchmarks/rsi_durable_isolate_layout.py"),
     "durable-object-compute-tariff": ("rsi/durable-object-compute-protocol-v1.json", "benchmarks/rsi_durable_object_tariff.py"),
     "support-larger-legacy-lesson-snapshots": ("rsi/legacy-lesson-snapshot-protocol-v1.json", "benchmarks/rsi_legacy_lesson_snapshots.py"),
     "bounded-archived-lesson-search": ("rsi/archived-lesson-search-protocol-v1.json", "benchmarks/rsi_archived_lesson_search.py"),
@@ -1444,6 +1449,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None, wo
             from benchmarks.rsi_durable_placement import compare as compare_durable_placement
 
             passed = compare_durable_placement(rows, reference, contract)
+        elif suite == "durable-object-isolate-layout-bounds":
+            from benchmarks.rsi_durable_isolate_layout import compare as compare_isolate_bounds
+
+            passed = compare_isolate_bounds(rows, reference, contract)
         elif suite == "durable-object-paired-duration-bounds":
             from benchmarks.rsi_durable_paired_duration import compare as compare_durable_paired_duration
 

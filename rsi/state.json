@@ -483,6 +483,24 @@
       "status": "accepted",
       "suite": "durable-object-io-placement"
     },
+    "durable-object-isolate-layout-bounds": {
+      "estimate": {
+        "confidence": ".9",
+        "effort_usd": 2,
+        "experiment_usd": 0,
+        "generalisability": ".85",
+        "impact_usd": 71,
+        "implementation_usd": 6,
+        "information_usd": 29,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 50,
+        "tokens": 6200
+      },
+      "hypothesis": "All-shared and all-separated isolate models can miss intermediate baseline latencies. Exhaustive small layout comparisons may prevent false approvals near a latency bound.",
+      "status": "queued",
+      "suite": "durable-object-isolate-layout-bounds"
+    },
     "durable-object-paired-duration-bounds": {
       "baseline_commit": "c98f483c97e61ddfe852fac8fe2255c9721cf4ae",
       "estimate": {

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "suites": {
+    "durable-object-isolate-layout-bounds": {
+      "scenarios": ["overlap", "strict-overlap", "cpu", "queueing", "staggered", "one-object", "missed-approval", "capacity", "generated"],
+      "quality": "Keep one billing span union per object even when objects share a CPU lane. Enumerate all distinct existing layouts for at most six keys, and compare against an independent time-step reference. Check whether using only all-separated and all-shared lanes misses a latency violation. Count cases at each generated latency limit and stress the endpoint-computed boundary separately.",
+      "seed": 808411,
+      "trials": 600,
+      "minimum_misses": 2,
+      "minimum_approvals": 24,
+      "minimum_expanded": 40,
+      "counterexample": [["a", 7, 2, 9, 1], ["b", 0, 4, 11, 4], ["c", 2, 1, 10, 3], ["c", 7, 3, 3, 4]],
+      "limit": 8,
+      "expected": {
+        "missed-approval": {
+          "layouts": 5,
+          "grouped": {"active_ms": 27, "latency_ms": [20, 19, 20, 19]},
+          "extremes": {"saved_active_ms": [22, 34], "delay_ms": [0, 8], "approved": true},
+          "all_layouts": {"saved_active_ms": [22, 34], "delay_ms": [0, 9], "approved": false}
+        },
+        "capacity": "limited"
+      }
+    }
+  }
+}
