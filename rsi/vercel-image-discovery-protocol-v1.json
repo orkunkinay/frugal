@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "suites": {
+    "vercel-image-declaration-evidence": {
+      "scenarios": ["complete", "focused", "plain", "missing-widths", "wrong-types", "empty-patterns", "invalid-object", "invalid-document", "nested", "unsupported-controls", "report-cap"],
+      "quality": "Read native Vercel image settings from files already read during full or focused graph discovery, keep only known non-sensitive controls, and preserve pre-existing graph, routing, findings and brief output. Do not parse framework config or claim observed billing.",
+      "cap": 64,
+      "expected": {
+        "complete": [{"path": "vercel.json", "widths": [640, 1080, 1920], "qualities": [75, 90], "formats": ["image/avif", "image/webp"], "minimum_cache_ttl_seconds": 1200, "remote_pattern_count": 1, "local_pattern_count": 1, "declared_combinations": 12, "unresolved": []}],
+        "focused": [{"path": "vercel.json", "widths": [640, 1080, 1920], "qualities": [75, 90], "formats": ["image/avif", "image/webp"], "minimum_cache_ttl_seconds": 1200, "remote_pattern_count": 1, "local_pattern_count": 1, "declared_combinations": 12, "unresolved": []}],
+        "plain": null,
+        "missing-widths": [{"path": "vercel.json", "qualities": [75], "minimum_cache_ttl_seconds": 0, "unresolved": ["sizes"]}],
+        "wrong-types": [{"path": "vercel.json", "unresolved": ["formats", "localPatterns", "minimumCacheTTL", "qualities", "remotePatterns", "sizes"]}],
+        "empty-patterns": [{"path": "vercel.json", "widths": [320], "local_pattern_count": 0, "remote_pattern_count": 0, "unresolved": []}],
+        "invalid-object": [{"path": "vercel.json", "unresolved": ["images"]}],
+        "invalid-document": null,
+        "nested": [{"path": "app/vercel.json", "widths": [960], "minimum_cache_ttl_seconds": 60, "unresolved": []}],
+        "unsupported-controls": [{"path": "vercel.json", "qualities": [75], "formats": ["image/webp"], "unresolved": ["sizes"]}]
+      }
+    }
+  }
+}

@@ -1255,6 +1255,24 @@
       "status": "accepted",
       "suite": "vercel-beta-schedules"
     },
+    "vercel-image-declaration-evidence": {
+      "estimate": {
+        "confidence": ".96",
+        "effort_usd": 5,
+        "experiment_usd": 0,
+        "generalisability": ".95",
+        "impact_usd": 172,
+        "implementation_usd": 10,
+        "information_usd": 57,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 60,
+        "tokens": 6600
+      },
+      "hypothesis": "Native Vercel image declarations provide actionable bounds on configured variant combinations without running remote code or reading extra files. Retain meaningful counts and cache settings while keeping private sources and framework-generated settings outside the static report.",
+      "status": "queued",
+      "suite": "vercel-image-declaration-evidence"
+    },
     "vercel-image-observability-evidence": {
       "baseline_commit": "3e968daa144e769e7583eef632ded00b26797c9a",
       "estimate": {
