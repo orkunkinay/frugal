@@ -45,6 +45,9 @@ def cli():
     projection = commands.add_parser("forecast", help="project cumulative measurements")
     projection.add_argument("series")
 
+    peaks = commands.add_parser("bound-peaks", help="bound shared peaks from aligned component extrema")
+    peaks.add_argument("trace")
+
     bill_change = commands.add_parser("attribute-bill-change", help="split modeled bill changes into usage and tariffs")
     bill_change.add_argument("comparison")
     bill_change.add_argument("--pricing", help="JSON price profile overrides for both historical tariff sets")
@@ -363,6 +366,10 @@ def run(args):
 
         return compare_meter_demand(load(args.comparison), pricing_profiles(args.pricing), args.as_of,
                                     rounding_segments=args.rounding_segments), 0
+    if args.command == "bound-peaks":
+        from engine.peak_overlay import bound_peak_overlay
+
+        return bound_peak_overlay(load(args.trace)), 0
     if args.command == "attribute-bill-change":
         from engine.bill_change import attribute_bill_change
 
