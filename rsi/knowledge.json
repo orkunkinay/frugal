@@ -130,6 +130,17 @@
         "budget"
       ]
     },
+    "check-local-receipts-before-loading-git-history": {
+      "conditions": "Apply the usual Git ancestry, pinned-input and final working-file integrity checks as soon as a valid receipt needs them. Skip setup only when cheaper local checks already determine every issue.",
+      "evidence": "rsi/evidence/defer-audit-history-until-valid-report.json",
+      "lesson": "Four full-audit failure fixtures used zero Git commands instead of two. The clean and mixed fixtures kept four Git commands each. All seven audit reports and evidence file read counts matched.",
+      "status": "validated",
+      "tags": [
+        "analysis",
+        "overhead",
+        "verification"
+      ]
+    },
     "check-reading-order-under-mix-shifts": {
       "conditions": "Use explicit scenario weights and measurement effort. Compare the same final budget decision. Reuse multiple plausible mixes when the value of a first measurement depends on unverified demand.",
       "evidence": "rsi/evidence/budget-reading-value-order.json",
