@@ -1,0 +1,1431 @@
+{
+  "candidate_base": "914a7dad34c6eac654b79b3db1cceda41c870320",
+  "candidate_dirty": false,
+  "elapsed_ms": 22,
+  "passed": null,
+  "protocol_anchor": "914a7dad34c6eac654b79b3db1cceda41c870320",
+  "protocol_digest": "cc7c1742854ef3401e7c39ff0d3b816ea3a702d1f949dac79fff0f1f2b36b26b",
+  "rows": {
+    "above": [
+      {
+        "actual": null,
+        "box": [
+          "0",
+          "280",
+          "uncertain"
+        ],
+        "target": [
+          "40",
+          "220",
+          "above"
+        ]
+      }
+    ],
+    "credit-covers": [
+      {
+        "actual": null,
+        "box": [
+          "0",
+          "10",
+          "uncertain"
+        ],
+        "target": [
+          "0",
+          "0",
+          "within"
+        ]
+      }
+    ],
+    "different-caps": [
+      {
+        "actual": null,
+        "box": [
+          "25",
+          "74",
+          "within"
+        ],
+        "target": [
+          "41",
+          "60",
+          "within"
+        ]
+      }
+    ],
+    "impossible": [
+      {
+        "actual": null,
+        "box": [
+          "7",
+          "16",
+          "uncertain"
+        ],
+        "target": "invalid"
+      }
+    ],
+    "large-total": [
+      {
+        "actual": null,
+        "box": [
+          "0",
+          "10999999999990",
+          "uncertain"
+        ],
+        "target": [
+          "1999999999990",
+          "5999999999990",
+          "within"
+        ]
+      }
+    ],
+    "repeating-rate": [
+      {
+        "actual": null,
+        "box": [
+          "0",
+          "3",
+          "uncertain"
+        ],
+        "target": [
+          "1/3",
+          "2/3",
+          "within"
+        ]
+      }
+    ],
+    "same-price": [
+      {
+        "actual": null,
+        "box": [
+          "0",
+          "79",
+          "uncertain"
+        ],
+        "target": [
+          "34",
+          "34",
+          "within"
+        ]
+      }
+    ],
+    "seeded": [
+      {
+        "actual": null,
+        "box": [
+          "6",
+          "34",
+          "uncertain"
+        ],
+        "target": [
+          "24",
+          "34",
+          "uncertain"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "24",
+          "61",
+          "above"
+        ],
+        "target": [
+          "24",
+          "24",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "3",
+          "8",
+          "within"
+        ],
+        "target": [
+          "8",
+          "8",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "40",
+          "77",
+          "above"
+        ],
+        "target": [
+          "43",
+          "58",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "0",
+          "16",
+          "uncertain"
+        ],
+        "target": [
+          "7",
+          "13",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "0",
+          "49",
+          "within"
+        ],
+        "target": [
+          "14",
+          "30",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "21",
+          "71",
+          "uncertain"
+        ],
+        "target": [
+          "27",
+          "37",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "21",
+          "95",
+          "uncertain"
+        ],
+        "target": [
+          "79",
+          "87",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "0",
+          "37",
+          "within"
+        ],
+        "target": [
+          "29",
+          "36",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "0",
+          "0",
+          "within"
+        ],
+        "target": [
+          "0",
+          "0",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "12",
+          "26",
+          "within"
+        ],
+        "target": [
+          "12",
+          "12",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "0",
+          "1",
+          "within"
+        ],
+        "target": [
+          "0",
+          "0",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "16",
+          "36",
+          "uncertain"
+        ],
+        "target": [
+          "36",
+          "36",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "24",
+          "58",
+          "uncertain"
+        ],
+        "target": [
+          "29",
+          "36",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "23",
+          "44",
+          "uncertain"
+        ],
+        "target": [
+          "37",
+          "37",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "4",
+          "4",
+          "within"
+        ],
+        "target": [
+          "4",
+          "4",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "30",
+          "73",
+          "uncertain"
+        ],
+        "target": [
+          "30",
+          "52",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "8",
+          "52",
+          "within"
+        ],
+        "target": [
+          "46",
+          "52",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "23",
+          "59",
+          "above"
+        ],
+        "target": [
+          "51",
+          "55",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "38",
+          "90",
+          "above"
+        ],
+        "target": [
+          "74",
+          "90",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "6",
+          "46",
+          "uncertain"
+        ],
+        "target": [
+          "41",
+          "44",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "66",
+          "115",
+          "above"
+        ],
+        "target": [
+          "115",
+          "115",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "42",
+          "103",
+          "above"
+        ],
+        "target": [
+          "75",
+          "103",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "0",
+          "9",
+          "within"
+        ],
+        "target": [
+          "5",
+          "9",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "17",
+          "46",
+          "uncertain"
+        ],
+        "target": [
+          "17",
+          "41",
+          "uncertain"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "33",
+          "100",
+          "uncertain"
+        ],
+        "target": [
+          "100",
+          "100",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "0",
+          "44",
+          "within"
+        ],
+        "target": [
+          "44",
+          "44",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "11",
+          "23",
+          "within"
+        ],
+        "target": [
+          "19",
+          "21",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "4",
+          "41",
+          "within"
+        ],
+        "target": [
+          "18",
+          "36",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "18",
+          "75",
+          "above"
+        ],
+        "target": [
+          "19",
+          "44",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "22",
+          "109",
+          "uncertain"
+        ],
+        "target": [
+          "28",
+          "43",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "10",
+          "25",
+          "uncertain"
+        ],
+        "target": [
+          "12",
+          "17",
+          "uncertain"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "13",
+          "58",
+          "within"
+        ],
+        "target": [
+          "22",
+          "37",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "25",
+          "58",
+          "uncertain"
+        ],
+        "target": [
+          "25",
+          "25",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "41",
+          "108",
+          "uncertain"
+        ],
+        "target": [
+          "101",
+          "102",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "88",
+          "144",
+          "above"
+        ],
+        "target": [
+          "92",
+          "96",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "6",
+          "78",
+          "above"
+        ],
+        "target": [
+          "54",
+          "75",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "18",
+          "73",
+          "uncertain"
+        ],
+        "target": [
+          "33",
+          "58",
+          "uncertain"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "1",
+          "72",
+          "within"
+        ],
+        "target": [
+          "31",
+          "52",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "5",
+          "23",
+          "within"
+        ],
+        "target": [
+          "11",
+          "19",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "34",
+          "53",
+          "above"
+        ],
+        "target": [
+          "34",
+          "34",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "4",
+          "13",
+          "within"
+        ],
+        "target": [
+          "7",
+          "11",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "17",
+          "74",
+          "uncertain"
+        ],
+        "target": [
+          "41",
+          "44",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "6",
+          "46",
+          "above"
+        ],
+        "target": [
+          "6",
+          "22",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "0",
+          "40",
+          "within"
+        ],
+        "target": [
+          "0",
+          "0",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "11",
+          "49",
+          "above"
+        ],
+        "target": [
+          "13",
+          "19",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "33",
+          "72",
+          "within"
+        ],
+        "target": [
+          "43",
+          "54",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "8",
+          "38",
+          "uncertain"
+        ],
+        "target": [
+          "30",
+          "36",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "34",
+          "66",
+          "uncertain"
+        ],
+        "target": [
+          "66",
+          "66",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "0",
+          "35",
+          "within"
+        ],
+        "target": [
+          "0",
+          "0",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "5",
+          "33",
+          "uncertain"
+        ],
+        "target": [
+          "12",
+          "12",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "33",
+          "72",
+          "uncertain"
+        ],
+        "target": [
+          "58",
+          "60",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "19",
+          "79",
+          "uncertain"
+        ],
+        "target": [
+          "25",
+          "31",
+          "uncertain"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "12",
+          "89",
+          "uncertain"
+        ],
+        "target": [
+          "28",
+          "53",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "37",
+          "60",
+          "above"
+        ],
+        "target": [
+          "39",
+          "48",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "13",
+          "31",
+          "within"
+        ],
+        "target": [
+          "18",
+          "28",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "30",
+          "70",
+          "above"
+        ],
+        "target": [
+          "30",
+          "30",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "16",
+          "53",
+          "within"
+        ],
+        "target": [
+          "16",
+          "16",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "47",
+          "108",
+          "uncertain"
+        ],
+        "target": [
+          "61",
+          "84",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "22",
+          "61",
+          "above"
+        ],
+        "target": [
+          "24",
+          "36",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "19",
+          "98",
+          "above"
+        ],
+        "target": [
+          "19",
+          "19",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "17",
+          "68",
+          "within"
+        ],
+        "target": [
+          "56",
+          "66",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "15",
+          "68",
+          "uncertain"
+        ],
+        "target": [
+          "22",
+          "61",
+          "uncertain"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "36",
+          "72",
+          "above"
+        ],
+        "target": [
+          "72",
+          "72",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "47",
+          "155",
+          "uncertain"
+        ],
+        "target": [
+          "85",
+          "106",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "17",
+          "63",
+          "above"
+        ],
+        "target": [
+          "47",
+          "61",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "18",
+          "37",
+          "within"
+        ],
+        "target": [
+          "37",
+          "37",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "0",
+          "36",
+          "within"
+        ],
+        "target": [
+          "36",
+          "36",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "34",
+          "84",
+          "uncertain"
+        ],
+        "target": [
+          "40",
+          "58",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "0",
+          "4",
+          "within"
+        ],
+        "target": [
+          "0",
+          "0",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "30",
+          "68",
+          "uncertain"
+        ],
+        "target": [
+          "48",
+          "64",
+          "uncertain"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "0",
+          "15",
+          "within"
+        ],
+        "target": [
+          "0",
+          "14",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "10",
+          "46",
+          "uncertain"
+        ],
+        "target": [
+          "22",
+          "22",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "17",
+          "32",
+          "within"
+        ],
+        "target": [
+          "17",
+          "30",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "7",
+          "96",
+          "uncertain"
+        ],
+        "target": [
+          "7",
+          "7",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "56",
+          "100",
+          "above"
+        ],
+        "target": [
+          "64",
+          "80",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "22",
+          "63",
+          "above"
+        ],
+        "target": [
+          "63",
+          "63",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "61",
+          "120",
+          "uncertain"
+        ],
+        "target": [
+          "85",
+          "102",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "0",
+          "35",
+          "uncertain"
+        ],
+        "target": [
+          "35",
+          "35",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "29",
+          "49",
+          "above"
+        ],
+        "target": [
+          "29",
+          "38",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "4",
+          "88",
+          "uncertain"
+        ],
+        "target": [
+          "15",
+          "56",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "10",
+          "75",
+          "uncertain"
+        ],
+        "target": [
+          "68",
+          "72",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "0",
+          "36",
+          "uncertain"
+        ],
+        "target": [
+          "0",
+          "15",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "56",
+          "56",
+          "above"
+        ],
+        "target": [
+          "56",
+          "56",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "29",
+          "74",
+          "uncertain"
+        ],
+        "target": [
+          "38",
+          "47",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "8",
+          "14",
+          "within"
+        ],
+        "target": [
+          "10",
+          "10",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "20",
+          "38",
+          "above"
+        ],
+        "target": [
+          "30",
+          "34",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "25",
+          "56",
+          "uncertain"
+        ],
+        "target": [
+          "31",
+          "45",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "44",
+          "60",
+          "within"
+        ],
+        "target": [
+          "44",
+          "44",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "13",
+          "46",
+          "above"
+        ],
+        "target": [
+          "34",
+          "40",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "10",
+          "34",
+          "within"
+        ],
+        "target": [
+          "26",
+          "26",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "30",
+          "66",
+          "above"
+        ],
+        "target": [
+          "58",
+          "63",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "14",
+          "77",
+          "uncertain"
+        ],
+        "target": [
+          "15",
+          "21",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "10",
+          "32",
+          "within"
+        ],
+        "target": [
+          "10",
+          "10",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "64",
+          "123",
+          "above"
+        ],
+        "target": [
+          "79",
+          "96",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "0",
+          "30",
+          "within"
+        ],
+        "target": [
+          "22",
+          "26",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "28",
+          "87",
+          "uncertain"
+        ],
+        "target": [
+          "31",
+          "50",
+          "within"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "15",
+          "68",
+          "uncertain"
+        ],
+        "target": [
+          "15",
+          "31",
+          "uncertain"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "21",
+          "60",
+          "uncertain"
+        ],
+        "target": [
+          "53",
+          "60",
+          "above"
+        ]
+      },
+      {
+        "actual": null,
+        "box": [
+          "3",
+          "83",
+          "uncertain"
+        ],
+        "target": [
+          "27",
+          "27",
+          "within"
+        ]
+      }
+    ],
+    "within": [
+      {
+        "actual": null,
+        "box": [
+          "0",
+          "280",
+          "uncertain"
+        ],
+        "target": [
+          "40",
+          "220",
+          "within"
+        ]
+      }
+    ]
+  },
+  "suite": "conserved-linear-usage-charges",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
