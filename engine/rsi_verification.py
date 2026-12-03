@@ -13,6 +13,10 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "derive-exact-affine-workload-axis": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
+                                          "engine/git_access.py", "examples/d1-index-sweep/full.json",
+                                          "examples/d1-index-sweep/partial.json", "examples/d1-index-sweep/shared-usage.json",
+                                          "examples/d1-index-sweep/exact.json"),
     "priced-meter-demand-ranges": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
                                     "engine/git_access.py", "rsi/evidence/d1-partial-index-tradeoff.json"),
     "affine-bill-crossover": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
@@ -396,6 +400,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "derive-exact-affine-workload-axis": ("rsi/exact-workload-axis-protocol-v1.json", "benchmarks/rsi_exact_workload_axis.py"),
     "priced-meter-demand-ranges": ("rsi/meter-demand-price-protocol-v1.json", "benchmarks/rsi_meter_demand_prices.py"),
     "affine-bill-crossover": ("rsi/affine-bill-crossover-protocol-v1.json", "benchmarks/rsi_affine_bill_crossover.py"),
     "reuse-first-matched-sweep-sample": ("rsi/matched-sweep-compile-protocol-v1.json", "benchmarks/rsi_matched_sweep_compile.py"),
@@ -1248,6 +1253,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None, wo
             from benchmarks.rsi_meter_demand_prices import compare as compare_meter_ranges
 
             passed = compare_meter_ranges(rows, reference, contract)
+        elif suite == "derive-exact-affine-workload-axis":
+            from benchmarks.rsi_exact_workload_axis import compare as compare_workload_axis
+
+            passed = compare_workload_axis(rows, reference, contract)
         elif suite == "defer-audit-history-until-valid-report":
             passed = (all(dict(row, git=reference[name]["git"]) == reference[name] for name, row in rows.items())
                       and all(rows[name]["git"] == reference[name]["git"] for name in contract["preserve"])

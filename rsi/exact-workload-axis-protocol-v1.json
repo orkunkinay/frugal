@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "suites": {
+    "derive-exact-affine-workload-axis": {
+      "scenarios": ["ordinary", "term-split", "terminating", "nonterminating", "nonlinear", "second-meter", "precision", "not-demand", "mismatched", "unit", "unknown", "unknown-common", "shared-default", "stale", "zero-width", "cli"],
+      "quality": "Extract exact affine demand ranges from existing workload models only when their arithmetic is provably linear and representable. Match prices against the independently declared meter model. Confirm matched demand, pooled background use, known scope, and explicit errors for unsupported shapes.",
+      "equivalent": ["ordinary", "term-split", "terminating", "shared-default"],
+      "expected": {
+        "kind": "projected",
+        "demand": {"first": 0, "last": 1000000, "unit": "count"},
+        "bands": [{"first": 0, "last": 622222, "direction": "lower"}, {"first": 622223, "last": 1000000, "direction": "higher"}],
+        "evaluations": 4
+      },
+      "stale": {
+        "kind": "projected",
+        "demand": {"first": 0, "last": 1000000, "unit": "count"},
+        "bands": [{"first": 0, "last": 1000000, "direction": "unknown"}],
+        "evaluations": 0
+      },
+      "errors": {
+        "nonterminating": "exact demand requires linear expressions with known values and exact decimals",
+        "nonlinear": "exact demand requires linear expressions with known values and exact decimals",
+        "second-meter": "exact demand requires one varying meter per workload",
+        "precision": "exact demand requires linear expressions with known values and exact decimals",
+        "not-demand": "an exact sweep needs a matched demand metric equal to the sweep variable",
+        "mismatched": "demand differs or is unavailable in an exact sweep",
+        "unit": "demand differs or is unavailable in an exact sweep",
+        "unknown": "exact demand requires linear expressions with known values and exact decimals",
+        "unknown-common": "shared usage on the varying meter must be known",
+        "zero-width": "exact workload sweep requires distinct whole-demand endpoints"
+      }
+    }
+  }
+}
