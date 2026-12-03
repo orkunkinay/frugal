@@ -70,6 +70,12 @@ Run `python3 scripts/frugal.py estimate examples/durable-object-compute.json --a
 
 Count connection setup, HTTP, RPC sessions and alarm invocations on their documented basis. Cloudflare rates 20 eligible incoming WebSocket messages as one billing request. Analytics counts can differ from billing counts. Use the union of billable wall-clock intervals for each object before adding durations across objects. Hibernation eligibility can remove idle time from this total. [Compute meter definitions](https://developers.cloudflare.com/durable-objects/platform/pricing/#compute-billing) · [Object lifecycle](https://developers.cloudflare.com/durable-objects/concepts/durable-object-lifecycle/)
 
+### Rate reviewed request counts
+
+Run `python3 scripts/frugal.py rate-durable-requests examples/durable-object-requests.json` for an account scope and common window. Count WebSocket upgrades separately from other HTTP requests. Count calls on the Durable Object stub as RPC sessions and keep calls on returned RPC stubs inside the same session. Exclude outgoing messages and protocol pings. Put inbound messages with uncertain billing eligibility in `websocket_inbound_unclassified`. Use null when a category count is unavailable. [Runnable worksheet](../examples/durable-object-requests.json) · [Request definitions](https://developers.cloudflare.com/durable-objects/platform/pricing/#compute-billing)
+
+The worksheet keeps fractional equivalents until the account tariff applies. Its lower and upper estimates let you test whether uncertainty changes the price block. Use billing exports for invoice reconciliation and price duration, storage, and calling Workers separately. [Request rating evidence](../rsi/evidence/durable-object-rated-requests.json)
+
 ### Replay billable duration
 
 Run `python3 scripts/frugal.py replay-durable-duration examples/durable-object-duration.json`. Use one record per distinct object and a common window. Supply millisecond intervals for shared activity, shared hibernation blockers, standard connections, and any additional wake work in the alternative. Use an empty list for a reviewed absence and null for unavailable spans. The replay counts overlapping time once per object and sums time across independent objects. [Runnable trace](../examples/durable-object-duration.json)
