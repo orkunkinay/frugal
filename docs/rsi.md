@@ -631,6 +631,8 @@ A follow-up prototype lets multiple quantities vary with demand. It applies each
 
 The opt-in joint workload sweep kept both transitions with 11 bill differences and 44 varying-meter evaluations. The ten controls also covered an already used credit, rounded variable pricing, stale profiles and mismatched demand. The paired run took 77 ms including the CLI. The single-meter path retained its results. [Joint workflow evidence](../rsi/evidence/price-joint-workload-axis.json)
 
+Joint exact mode now accepts a fixed-cost alternative at the same demand. In the synthetic comparison a $5 fixed fee tied with $1 per session at five sessions and became cheaper from six. Comparing two fixed-cost plans across one trillion possible sessions used zero varying-meter evaluations. The nine controls took 49 ms and kept stale prices and missing charges unresolved. [Fixed-cost evidence](../rsi/evidence/constant-cost-workload-axis.json)
+
 ## Price discrete monthly billing units
 
 A priced meter can now round its monthly post-allowance quantity once before marginal pricing. In the million-operation fixture, one physical operation above the allowance occupied one billing block. The quote kept the observed overage of one beside the billable quantity of one million. Fifteen named cases and 120 rational comparisons covered exact boundaries, tiers, credits and unavailable prices. Exact decimals down to 30 places and legacy quote output matched. The local suite took 6 ms. [Rounding evidence](../rsi/evidence/rounded-monthly-billable-quantities.json) · [R2 billing units](https://developers.cloudflare.com/r2/pricing/)
@@ -1025,6 +1027,7 @@ python3 benchmarks/rsi_meter_demand_prices.py --anchor 0e70b32 --baseline dc17c1
 python3 benchmarks/rsi_exact_workload_axis.py --anchor 41efa39 --baseline ebe9136
 python3 benchmarks/rsi_joint_affine_curves.py --anchor d7f42e5 --baseline 0478e20
 python3 benchmarks/rsi_joint_workload_axis.py --anchor 37ee654 --baseline 8add314
+python3 benchmarks/rsi_constant_cost_workload.py --anchor 88ac703 --baseline 5e94a75
 python3 benchmarks/rsi_cloudflare_queues_pricing.py --anchor 952fe33 --baseline 7165cca
 python3 benchmarks/rsi_queue_message_chunks.py --anchor 3872b7b --baseline a37083d
 python3 benchmarks/rsi_queue_ack_isolation.py --anchor d168aff --baseline d30b21c

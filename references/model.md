@@ -221,6 +221,8 @@ Each workload needs one linearly changing meter and a matching demand metric equ
 
 For several linearly changing meters, include `"joint": true` in the exact axis file. Frugal supports up to 16 varying meters per workload and applies each account credit once. Measure all shared demand drivers, including both archive listings and inserts in the D1 example. When both increase together, the partial index can be cheaper at low and high demand while the full index costs less in the middle. Use a sampled sweep when usage is nonlinear or a varying meter uses rounded billing units. [Joint workload fixture](../benchmarks/rsi_joint_workload_axis.py) · [Paired evidence](../rsi/evidence/price-joint-workload-axis.json)
 
+Joint exact mode also accepts a workload with only fixed fees and constant meter quantities. The demand metric still has to match. Use this case to compare a flat-price plan with usage pricing. Include traffic charges if the flat subscription also has usage allowances. [Fixed-cost controls](../rsi/evidence/constant-cost-workload-axis.json)
+
 ## Forecast a scheduled event
 
 To price a scenario separately from the ordinary forecast, add an `events` list to the series document:
