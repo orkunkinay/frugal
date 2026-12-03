@@ -1,155 +1,186 @@
 {
-  "candidate_base": "12613f1254126bbbcbf004e24859bd9545163ae5",
+  "candidate_base": "dc3a33f3321a4842281f4c2f5193fe7e0a6cdb6a",
   "candidate_dirty": false,
-  "elapsed_ms": 19,
+  "elapsed_ms": 13,
   "passed": null,
-  "protocol_anchor": "12613f1254126bbbcbf004e24859bd9545163ae5",
-  "protocol_digest": "7f1bade9ca9eb1c9f1f68824f6c0d7271b91c1012423151fffb2ca31316ba70b",
+  "protocol_anchor": "dc3a33f3321a4842281f4c2f5193fe7e0a6cdb6a",
+  "protocol_digest": "5a580cfbd167ee297dacd6b42723c167f664a5c016e17ba62de3723df8b245a9",
   "rows": {
     "aliased": {
+      "brief_lines": [],
       "lines": [],
       "private": false,
-      "reads": 0,
+      "reads": 2,
       "rest": []
     },
     "bounded-nesting": {
+      "brief_lines": [],
       "lines": [],
       "private": false,
-      "reads": 0,
+      "reads": 2,
       "rest": []
     },
     "called-factory": {
+      "brief_lines": [],
       "lines": [],
       "private": false,
-      "reads": 0,
+      "reads": 2,
       "rest": []
     },
     "comment-only": {
+      "brief_lines": [],
       "lines": [],
       "private": false,
-      "reads": 0,
+      "reads": 2,
       "rest": []
     },
     "computed": {
+      "brief_lines": [],
       "lines": [],
       "private": false,
-      "reads": 0,
+      "reads": 2,
       "rest": []
     },
     "different-hook": {
+      "brief_lines": [],
       "lines": [],
       "private": false,
-      "reads": 0,
+      "reads": 2,
       "rest": []
     },
     "direct": {
+      "brief_lines": [],
       "lines": [],
       "private": false,
-      "reads": 0,
+      "reads": 2,
       "rest": []
     },
     "disabled": {
+      "brief_lines": [],
       "lines": [],
       "private": false,
-      "reads": 0,
+      "reads": 2,
       "rest": []
     },
     "duplicate": {
+      "brief_lines": [],
       "lines": [],
       "private": false,
-      "reads": 0,
+      "reads": 2,
       "rest": []
     },
     "dynamic": {
+      "brief_lines": [],
       "lines": [],
       "private": false,
-      "reads": 0,
+      "reads": 2,
       "rest": []
     },
     "foreground-default": {
+      "brief_lines": [],
       "lines": [],
       "private": false,
-      "reads": 0,
+      "reads": 2,
       "rest": []
     },
     "foreground-explicit": {
+      "brief_lines": [],
       "lines": [],
       "private": false,
-      "reads": 0,
+      "reads": 2,
       "rest": []
     },
     "manual-poll": {
+      "brief_lines": [],
       "lines": [],
       "private": false,
-      "reads": 0,
+      "reads": 2,
       "rest": [
         "network-timer"
       ]
     },
     "nested-only": {
+      "brief_lines": [],
       "lines": [],
       "private": false,
-      "reads": 0,
+      "reads": 2,
       "rest": []
     },
     "no-interval": {
+      "brief_lines": [],
       "lines": [],
       "private": false,
-      "reads": 0,
+      "reads": 2,
       "rest": []
     },
     "qualified": {
+      "brief_lines": [],
       "lines": [],
       "private": false,
-      "reads": 0,
+      "reads": 2,
+      "rest": []
+    },
+    "shadow-after-limit": {
+      "brief_lines": [],
+      "lines": [],
+      "private": false,
+      "reads": 2,
       "rest": []
     },
     "shadow-argument": {
+      "brief_lines": [],
       "lines": [],
       "private": false,
-      "reads": 0,
+      "reads": 2,
       "rest": []
     },
     "spread": {
+      "brief_lines": [],
       "lines": [],
       "private": false,
-      "reads": 0,
+      "reads": 2,
       "rest": []
     },
     "string-only": {
+      "brief_lines": [],
       "lines": [],
       "private": false,
-      "reads": 0,
+      "reads": 2,
       "rest": []
     },
     "timer-overflow": {
+      "brief_lines": [],
       "lines": [],
       "private": false,
-      "reads": 0,
+      "reads": 2,
       "rest": []
     },
     "two-sites": {
+      "brief_lines": [],
       "lines": [],
       "private": false,
-      "reads": 0,
+      "reads": 2,
       "rest": []
     },
     "unknown-enabled": {
+      "brief_lines": [],
       "lines": [],
       "private": false,
-      "reads": 0,
+      "reads": 2,
       "rest": []
     },
     "wrong-package": {
+      "brief_lines": [],
       "lines": [],
       "private": false,
-      "reads": 0,
+      "reads": 2,
       "rest": []
     },
     "zero": {
+      "brief_lines": [],
       "lines": [],
       "private": false,
-      "reads": 0,
+      "reads": 2,
       "rest": []
     }
   },
