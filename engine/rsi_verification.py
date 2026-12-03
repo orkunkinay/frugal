@@ -13,6 +13,9 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "skip-unchanged-cycle-writes": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
+                                    "engine/git_access.py", "benchmarks/rsi_batch_history.py",
+                                    "benchmarks/rsi_supabase_exact_count.py", "benchmarks/rsi_supabase_default_select.py"),
     "route-lesson-coverage-packing": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
                                       "engine/git_access.py"),
     "bill-change-attribution": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
@@ -509,6 +512,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "skip-unchanged-cycle-writes": ("rsi/unchanged-cycle-writes-protocol-v1.json",
+                                    "benchmarks/rsi_unchanged_cycle_writes.py"),
     "route-lesson-coverage-packing": ("rsi/route-context-allocation-protocol-v1.json",
                                       "benchmarks/rsi_route_context_allocation.py"),
     "bill-change-attribution": ("rsi/bill-change-protocol-v1.json", "benchmarks/rsi_bill_change.py"),
@@ -1558,6 +1563,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None, wo
             from benchmarks.rsi_node_provider_aliases import compare as compare_node_providers
 
             passed = compare_node_providers(rows, reference, contract)
+        elif suite == "skip-unchanged-cycle-writes":
+            from benchmarks.rsi_unchanged_cycle_writes import compare as compare_cycle_writes
+
+            passed = compare_cycle_writes(rows, reference, contract)
         elif suite == "route-lesson-coverage-packing":
             from benchmarks.rsi_route_context_allocation import compare as compare_route_context
 

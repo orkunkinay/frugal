@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "suites": {
+    "skip-unchanged-cycle-writes": {
+      "scenarios": [
+        "sqlite-zero-only", "sqlite-zero-limit", "sqlite-positive-mixed", "sqlite-zero-insert-error", "sqlite-concurrent-zero",
+        "sqlite-exact", "sqlite-zero-exact", "sqlite-refund", "sqlite-offset-overrun", "sqlite-byte-overrun",
+        "sqlite-exact-failure", "sqlite-refund-cycle-failure", "sqlite-frozen-exact", "sqlite-duplicate-exact",
+        "postgres-zero-only", "postgres-zero-limit", "postgres-positive-mixed", "postgres-zero-insert-error", "postgres-concurrent-zero",
+        "postgres-exact", "postgres-zero-exact", "postgres-refund", "postgres-offset-overrun", "postgres-byte-overrun",
+        "postgres-exact-failure", "postgres-refund-cycle-failure", "postgres-frozen-exact", "postgres-duplicate-exact"
+      ],
+      "quality": "Skip only a cycle state write whose total and freeze state are unchanged. Preserve reservation and receipt writes, durable state, operation results, rollback, concurrency and in-flight limits. An individual overrun whose resource delta is offset must freeze before any further admissions.",
+      "cases": {
+        "zero-only": {"cycles":[1,0],"reservations":1,"settled":0,"frozen":false},
+        "zero-limit": {"cycles":[1,0],"reservations":2,"decisions":[["admitted","reuse",true],["admitted","reuse",true],["deferred",null,false]]},
+        "positive-mixed": {"cycles":[1,1],"reservations":3,"total":{"units":3,"bytes":4}},
+        "zero-insert-error": {"cycles":[0,0],"error":"injected reservations","reservations":0},
+        "concurrent-zero": {"cycles":[1,0],"reservations":1,"decisions":[["admitted","reuse",true],["duplicate","reuse",false]]},
+        "exact": {"cycles":[1,0],"settled":2,"total":{"units":6,"bytes":8},"decisions":[["admitted","run",true]]},
+        "zero-exact": {"cycles":[1,0],"settled":2,"total":{"units":0,"bytes":0},"decisions":[["admitted","reuse",true]]},
+        "refund": {"cycles":[1,1],"settled":2,"total":{"units":3,"bytes":4}},
+        "offset-overrun": {"cycles":[1,1],"settled":2,"total":{"units":6,"bytes":8},"frozen":true,"decisions":[["frozen",null,false]]},
+        "byte-overrun": {"cycles":[1,1],"settled":2,"total":{"units":6,"bytes":9},"frozen":true},
+        "exact-failure": {"cycles":[0,0],"settled":0,"error":"injected receipts"},
+        "refund-cycle-failure": {"cycles":[1,1],"settled":0,"total":{"units":6,"bytes":8},"error":"injected cycles"},
+        "frozen-exact": {"cycles":[1,0],"settled":2,"total":{"units":7,"bytes":8},"frozen":true,"decisions":[["frozen",null,false]]},
+        "duplicate-exact": {"cycles":[0,0],"settled":2}
+      }
+    }
+  }
+}

@@ -1209,6 +1209,24 @@
       "status": "accepted",
       "suite": "single-read-project-aliases"
     },
+    "skip-unchanged-cycle-writes": {
+      "estimate": {
+        "confidence": ".91",
+        "effort_usd": 3,
+        "experiment_usd": 0,
+        "generalisability": ".8",
+        "impact_usd": 45,
+        "implementation_usd": 4,
+        "information_usd": 16,
+        "risk": "low",
+        "risk_usd": 2,
+        "seconds": 80,
+        "tokens": 6500
+      },
+      "hypothesis": "When an admitted or settled operation leaves both totals and freeze state identical, the shared ledger can keep durable idempotency without rewriting the cycle row.",
+      "status": "queued",
+      "suite": "skip-unchanged-cycle-writes"
+    },
     "sqlite-probe-wall-time": {
       "estimate": {
         "confidence": ".31",
