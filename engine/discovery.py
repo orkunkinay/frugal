@@ -1080,11 +1080,13 @@ def scan(root, base=None, *, focus=False, brief=None):
     providers = defaultdict(set)
     skipped = 0
     aliases = {}
+    alias_file_sizes = {}
     if build_graph:
         for path in paths:
             if path.name == "tsconfig.json":
+                source = read_source(path)
+                alias_file_sizes[path] = None if source is None else len(source.encode("utf-8"))
                 try:
-                    source = read_source(path)
                     if source is not None:
                         aliases[path.parent] = local_aliases(source)
                 except (ValueError, AttributeError, RecursionError):
@@ -1133,14 +1135,20 @@ def scan(root, base=None, *, focus=False, brief=None):
         file_id = "file:" + name
         observations = []
         imports = []
-        source = read_source(path)
+        if path in alias_file_sizes:
+            # The alias pass already used the contents. Retain the size and path evidence.
+            size = alias_file_sizes[path]
+            source = None if size is None else ""
+        else:
+            source = read_source(path)
+            size = None if source is None else len(source.encode("utf-8"))
         if build_graph and path.name in ROUTING_FILES and path.stem == "next.config":
             if source is None or NEXT_ROUTING.search(source):
                 custom_routing.add(path.parent)
-        if source is None:
+        if size is None:
             skipped += 1
             continue
-        total_bytes += len(source.encode("utf-8"))
+        total_bytes += size
         if total_bytes > MAX_SCAN_BYTES:
             truncated = True
             break
