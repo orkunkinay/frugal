@@ -1,0 +1,108 @@
+{
+  "candidate_base": "1eed37855eaf67f60bb7f0f6c003c0f17c9eb197",
+  "candidate_dirty": false,
+  "elapsed_ms": 459,
+  "passed": null,
+  "protocol_anchor": "1eed37855eaf67f60bb7f0f6c003c0f17c9eb197",
+  "protocol_digest": "da46a15fef4c2b0269ca587fceea37b8e99c431a4796c92a406520c8a94292ae",
+  "rows": {
+    "blocked-exact": {
+      "imports": [],
+      "reads": 3,
+      "runtime": "ERR_PACKAGE_IMPORT_NOT_DEFINED",
+      "truncated": false,
+      "unchanged": "99d4389ab43e90e0a0dc4c0a6c82575ff14d1abde2d6443b8018f9d7d8faa0d6"
+    },
+    "conditional-exact": {
+      "imports": [],
+      "reads": 4,
+      "runtime": "chosen/cost.mjs",
+      "truncated": false,
+      "unchanged": "e5762eb86b27cc43eb09937d2f896c7f338f2bc82dea8e1997617b35bd1005cc"
+    },
+    "conditional-pattern": {
+      "imports": [],
+      "reads": 4,
+      "runtime": "chosen/cost.mjs",
+      "truncated": false,
+      "unchanged": "8b3f15d8c68c0bb8eb3eb6877c361b671031f35f5e942942740830a61bc0a561"
+    },
+    "empty-capture": {
+      "imports": [],
+      "reads": 3,
+      "runtime": "ERR_PACKAGE_IMPORT_NOT_DEFINED",
+      "truncated": false,
+      "unchanged": "99d4389ab43e90e0a0dc4c0a6c82575ff14d1abde2d6443b8018f9d7d8faa0d6"
+    },
+    "exact": {
+      "imports": [
+        "lib/cost.mjs"
+      ],
+      "reads": 4,
+      "runtime": "lib/cost.mjs",
+      "truncated": false,
+      "unchanged": "83a8a0f5fa86d8332f74a56d5a2ab91c3ca24072f1237a46520997a708b8631c"
+    },
+    "long-prefix": {
+      "imports": [],
+      "reads": 4,
+      "runtime": "chosen/cost.mjs",
+      "truncated": false,
+      "unchanged": "8b3f15d8c68c0bb8eb3eb6877c361b671031f35f5e942942740830a61bc0a561"
+    },
+    "long-suffix": {
+      "imports": [],
+      "reads": 4,
+      "runtime": "chosen/cost.mjs",
+      "truncated": false,
+      "unchanged": "d018728234789fb6461f07de0c90695cb0b96d6aa017e653b6f2db827935bcff"
+    },
+    "nested-capture": {
+      "imports": [],
+      "reads": 3,
+      "runtime": "chosen/alpha/cost.mjs",
+      "truncated": false,
+      "unchanged": "126ec66dba962ff6dd054699e38d08e2addf60a07e8516c49aa4acdb95ec5d1f"
+    },
+    "partial-map": {
+      "imports": [],
+      "reads": 4,
+      "runtime": "lib/cost.mjs",
+      "truncated": true,
+      "unchanged": "b44af26f6dd0534688d449e0c64431ef26801233d4d59bbc67abd018946b5067"
+    },
+    "replace-twice": {
+      "imports": [],
+      "reads": 3,
+      "runtime": "chosen/cost/copy-cost.mjs",
+      "truncated": false,
+      "unchanged": "b02903b5c98918d10eab387ed0d262ebe8e3c7f2f5cf0c410c46451c2fa44378"
+    },
+    "simple": {
+      "imports": [],
+      "reads": 3,
+      "runtime": "lib/cost.mjs",
+      "truncated": false,
+      "unchanged": "6785bf830b8c653ed04627f87ca1c8f7b4c1163b06f8c360b52865a1433bbb54"
+    },
+    "trailing-slash": {
+      "imports": [
+        "lib/cost.mjs"
+      ],
+      "reads": 3,
+      "runtime": "ERR_INVALID_MODULE_SPECIFIER",
+      "truncated": false,
+      "unchanged": "6785bf830b8c653ed04627f87ca1c8f7b4c1163b06f8c360b52865a1433bbb54"
+    },
+    "unsafe-capture": {
+      "imports": [],
+      "reads": 3,
+      "runtime": "ERR_INVALID_MODULE_SPECIFIER",
+      "truncated": false,
+      "unchanged": "5fce7e1756ae854889206980a1f159b1608336c00004fc19c594c73788b42749"
+    }
+  },
+  "suite": "node-local-package-import-patterns",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
