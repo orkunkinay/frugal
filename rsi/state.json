@@ -984,29 +984,6 @@
       "status": "accepted",
       "suite": "python-nested-model-retry-signal"
     },
-    "r2-partial-data-access-evidence": {
-      "baseline_commit": "b4123abe7028c94ec540bc79609d60bf56bc0764",
-      "estimate": {
-        "confidence": ".94",
-        "effort_usd": 5,
-        "experiment_usd": 0,
-        "generalisability": ".90",
-        "impact_usd": 125,
-        "implementation_usd": 12,
-        "information_usd": 45,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 67,
-        "tokens": 7200
-      },
-      "evidence": "rsi/evidence/r2-partial-data-access-evidence.json",
-      "evidence_sha256": "348a8c3e98bf0c881e6410f48da5426ae5dfd0b0cbd4e1da7421670b04aa44ad",
-      "experiment_elapsed_ms": "35",
-      "hypothesis": "Separate partial delivered R2 data-access events from adaptive request totals and billing, enabling class and caller-interface diagnostics while preserving privacy and unavailable transfer.",
-      "protocol_anchor": "fb1a7c7c62dfe9fd78666101ffb4cc392170c71f",
-      "status": "accepted",
-      "suite": "r2-partial-data-access-evidence"
-    },
     "r2-response-failure-handoff": {
       "baseline_commit": "ceb43e7aa13b52af7c56d5e290068a021b97de87",
       "estimate": {
@@ -1029,29 +1006,6 @@
       "protocol_anchor": "04ea0603fdb326aa65ae412f17b42f8055c3f397",
       "status": "accepted",
       "suite": "r2-response-failure-handoff"
-    },
-    "r2-storage-daily-peak-accounting": {
-      "baseline_commit": "5d5080d3912b2fb80b1d65b9799b084f23525721",
-      "estimate": {
-        "confidence": ".96",
-        "effort_usd": 5,
-        "experiment_usd": 0,
-        "generalisability": ".83",
-        "impact_usd": 182,
-        "implementation_usd": 17,
-        "information_usd": 52,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 58,
-        "tokens": 7900
-      },
-      "evidence": "rsi/evidence/r2-storage-daily-peak-accounting.json",
-      "evidence_sha256": "eadb593e2f1dfd5784966685966b07eaf7458cf303e4b15710e26c2fb32062e9",
-      "experiment_elapsed_ms": "18",
-      "hypothesis": "A time-weighted residency estimate can hide daily-peak storage charges. Replay reviewed Standard storage state changes, preserve sampled lower bounds, and compare exact day partitions against an independent enumeration and pinned prices.",
-      "protocol_anchor": "c7cd86b14c0cff69e28423cb507d22499e06f027",
-      "status": "accepted",
-      "suite": "r2-storage-daily-peak-accounting"
     },
     "reuse-first-matched-sweep-sample": {
       "baseline_commit": "8422fb04157ec99f8193f0ba7b4195fff242f18e",
