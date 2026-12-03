@@ -506,29 +506,6 @@
       "status": "accepted",
       "suite": "durable-object-cursor-evidence"
     },
-    "durable-object-duration-replay": {
-      "baseline_commit": "2d1405adcb5e2f018f3397b623d3f21c4a84bd0c",
-      "estimate": {
-        "confidence": ".92",
-        "effort_usd": 2,
-        "experiment_usd": 0,
-        "generalisability": ".77",
-        "impact_usd": 71,
-        "implementation_usd": 5,
-        "information_usd": 24,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 48,
-        "tokens": 7000
-      },
-      "evidence": "rsi/evidence/durable-object-duration-replay.json",
-      "evidence_sha256": "a3cb529ee19cdc1329f8a2782235f30d41c71f7228b796e720e12ad93c49f326",
-      "experiment_elapsed_ms": "46",
-      "hypothesis": "Replay unioned billable intervals per Durable Object to estimate whether switching standard sockets to hibernating sockets saves duration once other blockers and additional wake work are included.",
-      "protocol_anchor": "d88d101ff2a602bd8dcf497ea6777452203ee1e6",
-      "status": "accepted",
-      "suite": "durable-object-duration-replay"
-    },
     "durable-object-external-gate-signal": {
       "baseline_commit": "d4a6c1f2c8cd9e7d510879e3a46eec82478d4b47",
       "estimate": {
