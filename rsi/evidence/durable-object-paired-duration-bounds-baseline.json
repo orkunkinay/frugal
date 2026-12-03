@@ -1,0 +1,243 @@
+{
+  "candidate_base": "b8aae5dc96d8bc9022e03afc03225d95ac3420df",
+  "candidate_dirty": false,
+  "elapsed_ms": 170,
+  "passed": null,
+  "protocol_anchor": "b8aae5dc96d8bc9022e03afc03225d95ac3420df",
+  "protocol_digest": "d67d4257eb7fe431d4b470eb62330e3c37a3c5f5d4d0a8e8171179eafc888756",
+  "rows": {
+    "before-hold": {
+      "arms": [
+        10,
+        1,
+        [
+          6,
+          10,
+          1,
+          null
+        ],
+        [
+          0,
+          10,
+          1,
+          null
+        ],
+        null
+      ],
+      "independent": [
+        -4,
+        10
+      ],
+      "oracle": [
+        0,
+        6
+      ],
+      "paired": null
+    },
+    "before-unknown": {
+      "arms": [
+        10,
+        1,
+        [
+          2,
+          10,
+          1,
+          null
+        ],
+        [
+          5,
+          5,
+          0,
+          "0.00064"
+        ],
+        null
+      ],
+      "independent": [
+        -3,
+        5
+      ],
+      "oracle": [
+        -3,
+        5
+      ],
+      "paired": null
+    },
+    "both-extras-unknown": {
+      "arms": [
+        10,
+        1,
+        [
+          2,
+          10,
+          1,
+          null
+        ],
+        [
+          2,
+          10,
+          1,
+          null
+        ],
+        null
+      ],
+      "independent": [
+        -8,
+        8
+      ],
+      "oracle": [
+        -8,
+        8
+      ],
+      "paired": null
+    },
+    "exact": {
+      "arms": [
+        10,
+        1,
+        [
+          9,
+          9,
+          0,
+          "0.001152"
+        ],
+        [
+          4,
+          4,
+          0,
+          "0.000512"
+        ],
+        5
+      ],
+      "independent": [
+        5,
+        5
+      ],
+      "oracle": [
+        5,
+        5
+      ],
+      "paired": null
+    },
+    "multiple": {
+      "arms": [
+        10,
+        2,
+        [
+          12,
+          20,
+          2,
+          null
+        ],
+        [
+          5,
+          20,
+          2,
+          null
+        ],
+        null
+      ],
+      "independent": [
+        -8,
+        15
+      ],
+      "oracle": [
+        -3,
+        10
+      ],
+      "paired": null
+    },
+    "overlapping-extras": {
+      "arms": [
+        10,
+        1,
+        [
+          6,
+          10,
+          1,
+          null
+        ],
+        [
+          5,
+          10,
+          1,
+          null
+        ],
+        null
+      ],
+      "independent": [
+        -4,
+        5
+      ],
+      "oracle": [
+        -3,
+        4
+      ],
+      "paired": null
+    },
+    "seeded": {
+      "cases": 80,
+      "matched": 0,
+      "narrower_ms": 0,
+      "tightened": 0
+    },
+    "share-and-wake-unknown": {
+      "arms": [
+        10,
+        1,
+        [
+          6,
+          10,
+          1,
+          null
+        ],
+        [
+          0,
+          10,
+          1,
+          null
+        ],
+        null
+      ],
+      "independent": [
+        -4,
+        10
+      ],
+      "oracle": [
+        -4,
+        6
+      ],
+      "paired": null
+    },
+    "shared-only": {
+      "arms": [
+        10,
+        1,
+        [
+          0,
+          10,
+          1,
+          null
+        ],
+        [
+          0,
+          10,
+          1,
+          null
+        ],
+        null
+      ],
+      "independent": [
+        -10,
+        10
+      ],
+      "oracle": [
+        0,
+        0
+      ],
+      "paired": null
+    }
+  },
+  "suite": "durable-object-paired-duration-bounds",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
