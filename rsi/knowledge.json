@@ -266,7 +266,7 @@
       ]
     },
     "count-durable-object-wall-time-once-per-object": {
-      "conditions": "Use one distinct object per record and align interval timings to the same window. Preserve other blockers and include additional work from waking an object. Scope and null intervals control uncertainty. Requests and monthly storage need separate evidence. Use paired differences only when omitted shared spans would apply to both variants. For a discovered Wrangler binding, verify the deployed environment, account and metric scope before modeling use.",
+      "conditions": "Use one distinct object per record and align interval timings to the same window. Preserve other blockers and include additional work from waking an object. Scope and null intervals control uncertainty. Requests and monthly storage need separate evidence. Use paired differences only when omitted shared spans would apply to both variants. For a discovered Wrangler binding, verify the deployed environment, account and metric scope before modeling use. Compare placement only for safe-to-share work. Simulated overlapping external waits can reduce occupied time, but recheck per-request latency, storage gates and actual isolate placement.",
       "evidence": "rsi/evidence/durable-object-duration-replay.json",
       "lesson": "The duration replay matched 120 occupancy oracles. Removing idle standard WebSocket holds cut one fixture from 100 ms to 4 ms. Another stayed unchanged because of a separate blocker, and added wake work increased a short fixture from 5 ms to 25 ms. Paired bounds matched 80 exhaustive completions and narrowed 35 ranges by treating missing shared activity as common to both alternatives.",
       "requires_evidence_topics": [

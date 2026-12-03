@@ -1,0 +1,147 @@
+{
+  "baseline_commit": "14cb6c324b2d50c8f53ec9ed5a58dfafc4c7a3ed",
+  "candidate_base": "6ba12afa651d975b87168b9928f699dcc284e16a",
+  "candidate_dirty": false,
+  "elapsed_ms": 9,
+  "passed": true,
+  "protocol_anchor": "42463217d67b2bf7e86432de9ae71f80886a2377",
+  "protocol_digest": "c4c2928c2e79633f4327290fda6f65d8d2c0c9a3044ff1137c6a0895afb62a24",
+  "rows": {
+    "cpu": {
+      "baseline": {
+        "active_ms": 36,
+        "latency_ms": [
+          12,
+          12,
+          12
+        ]
+      },
+      "decision": "baseline",
+      "delay_ms": 24,
+      "grouped": {
+        "active_ms": 36,
+        "latency_ms": [
+          12,
+          24,
+          36
+        ]
+      },
+      "saved_active_ms": 0
+    },
+    "generated": {
+      "baseline": 105,
+      "grouped": 15,
+      "matched": 120
+    },
+    "one-object": {
+      "baseline": {
+        "active_ms": 13,
+        "latency_ms": [
+          12,
+          12
+        ]
+      },
+      "decision": "baseline",
+      "delay_ms": 0,
+      "grouped": {
+        "active_ms": 13,
+        "latency_ms": [
+          12,
+          12
+        ]
+      },
+      "saved_active_ms": 0
+    },
+    "overlap": {
+      "baseline": {
+        "active_ms": 408,
+        "latency_ms": [
+          102,
+          102,
+          102,
+          102
+        ]
+      },
+      "decision": "grouped",
+      "delay_ms": 3,
+      "grouped": {
+        "active_ms": 105,
+        "latency_ms": [
+          102,
+          103,
+          104,
+          105
+        ]
+      },
+      "saved_active_ms": 303
+    },
+    "queueing": {
+      "baseline": {
+        "active_ms": 105,
+        "latency_ms": [
+          35,
+          35,
+          35
+        ]
+      },
+      "decision": "baseline",
+      "delay_ms": 25,
+      "grouped": {
+        "active_ms": 60,
+        "latency_ms": [
+          40,
+          50,
+          60
+        ]
+      },
+      "saved_active_ms": 45
+    },
+    "staggered": {
+      "baseline": {
+        "active_ms": 36,
+        "latency_ms": [
+          12,
+          12,
+          12
+        ]
+      },
+      "decision": "baseline",
+      "delay_ms": 0,
+      "grouped": {
+        "active_ms": 36,
+        "latency_ms": [
+          12,
+          12,
+          12
+        ]
+      },
+      "saved_active_ms": 0
+    },
+    "strict-overlap": {
+      "baseline": {
+        "active_ms": 408,
+        "latency_ms": [
+          102,
+          102,
+          102,
+          102
+        ]
+      },
+      "decision": "baseline",
+      "delay_ms": 3,
+      "grouped": {
+        "active_ms": 105,
+        "latency_ms": [
+          102,
+          103,
+          104,
+          105
+        ]
+      },
+      "saved_active_ms": 303
+    }
+  },
+  "suite": "durable-object-io-placement",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
