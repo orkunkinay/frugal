@@ -1,0 +1,241 @@
+{
+  "version": 1,
+  "suites": {
+    "supabase-realtime-usage-rating": {
+      "scenarios": [
+        "non-overlapping",
+        "published-peaks",
+        "missing-delivery",
+        "partial-messages",
+        "missing-peak",
+        "partial-peaks",
+        "truncated-cycle",
+        "empty-observations",
+        "zero",
+        "projected",
+        "unknown-project",
+        "wrong-cycle",
+        "duplicate-date",
+        "fractional",
+        "duplicate-project",
+        "seeded"
+      ],
+      "expected": {
+        "non-overlapping": {
+          "coverage": "complete",
+          "kind": "measured",
+          "exact": [
+            5100000,
+            900
+          ],
+          "bounds": [
+            null,
+            null
+          ],
+          "private": false,
+          "charges": [
+            "12.5",
+            "12.5"
+          ],
+          "decision": "above"
+        },
+        "published-peaks": {
+          "coverage": "complete",
+          "kind": "measured",
+          "exact": [
+            1800000,
+            250
+          ],
+          "bounds": [
+            null,
+            null
+          ],
+          "private": false,
+          "charges": [
+            "0",
+            "0"
+          ],
+          "decision": "within"
+        },
+        "missing-delivery": {
+          "coverage": "partial",
+          "kind": "measured",
+          "exact": [
+            null,
+            900
+          ],
+          "bounds": [
+            {
+              "low": 5100000,
+              "high": null
+            },
+            null
+          ],
+          "private": false,
+          "charges": [
+            "12.5",
+            null
+          ],
+          "decision": "above"
+        },
+        "partial-messages": {
+          "coverage": "partial",
+          "kind": "measured",
+          "exact": [
+            null,
+            900
+          ],
+          "bounds": [
+            {
+              "low": 5100000,
+              "high": null
+            },
+            null
+          ],
+          "private": false,
+          "charges": [
+            "12.5",
+            null
+          ],
+          "decision": "above"
+        },
+        "missing-peak": {
+          "coverage": "partial",
+          "kind": "measured",
+          "exact": [
+            5100000,
+            null
+          ],
+          "bounds": [
+            null,
+            {
+              "low": 450,
+              "high": null
+            }
+          ],
+          "private": false,
+          "charges": [
+            "2.5",
+            null
+          ],
+          "decision": "uncertain"
+        },
+        "partial-peaks": {
+          "coverage": "partial",
+          "kind": "measured",
+          "exact": [
+            5100000,
+            null
+          ],
+          "bounds": [
+            null,
+            {
+              "low": 900,
+              "high": null
+            }
+          ],
+          "private": false,
+          "charges": [
+            "12.5",
+            null
+          ],
+          "decision": "above"
+        },
+        "truncated-cycle": {
+          "coverage": "partial",
+          "kind": "measured",
+          "exact": [
+            5100000,
+            null
+          ],
+          "bounds": [
+            null,
+            {
+              "low": 900,
+              "high": null
+            }
+          ],
+          "private": false,
+          "charges": [
+            "12.5",
+            null
+          ],
+          "decision": "above"
+        },
+        "empty-observations": {
+          "coverage": "partial",
+          "kind": "measured",
+          "exact": [
+            null,
+            null
+          ],
+          "bounds": [
+            {
+              "low": 0,
+              "high": null
+            },
+            {
+              "low": 0,
+              "high": null
+            }
+          ],
+          "private": false,
+          "charges": [
+            "0",
+            null
+          ],
+          "decision": "uncertain"
+        },
+        "zero": {
+          "coverage": "complete",
+          "kind": "measured",
+          "exact": [
+            0,
+            0
+          ],
+          "bounds": [
+            null,
+            null
+          ],
+          "private": false,
+          "charges": [
+            "0",
+            "0"
+          ],
+          "decision": "within"
+        },
+        "projected": {
+          "coverage": "complete",
+          "kind": "projected",
+          "exact": [
+            5100000,
+            900
+          ],
+          "bounds": [
+            null,
+            null
+          ],
+          "private": false
+        },
+        "unknown-project": {
+          "invalid": true
+        },
+        "wrong-cycle": {
+          "invalid": true
+        },
+        "duplicate-date": {
+          "invalid": true
+        },
+        "fractional": {
+          "invalid": true
+        },
+        "duplicate-project": {
+          "invalid": true
+        }
+      },
+      "trials": 100,
+      "minimum_peak_mismatches": 50,
+      "quality": "Sum already disjoint delivery units and each project's individual successful connection peak. Use the sum of reviewed lower bounds when a project, interval or message class is incomplete. Omit project aliases from output. Composed modeled bills must match independently rounded published tariffs."
+    }
+  }
+}

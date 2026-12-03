@@ -1158,6 +1158,24 @@
       "status": "accepted",
       "suite": "supabase-realtime-packages"
     },
+    "supabase-realtime-usage-rating": {
+      "estimate": {
+        "confidence": ".89",
+        "effort_usd": 3,
+        "experiment_usd": 0,
+        "generalisability": ".78",
+        "impact_usd": 65,
+        "implementation_usd": 5,
+        "information_usd": 21,
+        "risk": "low",
+        "risk_usd": 1,
+        "seconds": 90,
+        "tokens": 7200
+      },
+      "hypothesis": "Composing project peaks and independently rated message classes exposes Realtime allowance crossings missed by organization simultaneous peaks or raw event counts.",
+      "status": "queued",
+      "suite": "supabase-realtime-usage-rating"
+    },
     "support-larger-legacy-lesson-snapshots": {
       "baseline_commit": "d438a8842840048f310f544d3008e22c3f85f7c5",
       "estimate": {
