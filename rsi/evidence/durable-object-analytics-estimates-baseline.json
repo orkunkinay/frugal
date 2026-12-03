@@ -1,0 +1,61 @@
+{
+  "candidate_base": "5bc08f3f23f8e1427c756e7d68197deb2250c3a5",
+  "candidate_dirty": false,
+  "elapsed_ms": 0,
+  "passed": null,
+  "protocol_anchor": "5bc08f3f23f8e1427c756e7d68197deb2250c3a5",
+  "protocol_digest": "de85ea70e07778970449e46d70f426899c33e9fd261a1366a915bb3509a6df8e",
+  "rows": {
+    "cli": null,
+    "grouped": null,
+    "missing": null,
+    "multiple-accounts": null,
+    "multiple-rows": null,
+    "negative": null,
+    "null-field": null,
+    "provider-error": null,
+    "reviewed": null,
+    "workers": {
+      "coverage": "partial",
+      "estimates": {
+        "errors": {
+          "unit": "count",
+          "value": "1"
+        },
+        "requests": {
+          "unit": "count",
+          "value": "44"
+        },
+        "subrequests": {
+          "unit": "count",
+          "value": "15"
+        }
+      },
+      "evidence": "inferred",
+      "kind": "observability",
+      "sampling": "adaptive",
+      "scope": "local-review",
+      "source": "Cloudflare Workers GraphQL Analytics",
+      "usage": {
+        "object-account/cpu_ms": {
+          "unit": "ms",
+          "value": null
+        },
+        "object-account/requests": {
+          "unit": "count",
+          "value": null
+        }
+      },
+      "version": 1,
+      "window": {
+        "end": "2026-12-02T00:00:00Z",
+        "start": "2026-12-01T00:00:00Z"
+      }
+    },
+    "wrong-aggregate": null,
+    "zero": null
+  },
+  "suite": "durable-object-analytics-estimates",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
