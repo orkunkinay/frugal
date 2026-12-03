@@ -277,6 +277,7 @@
       "suite": "cloudflare-kv-monthly-tariff"
     },
     "cloudflare-kv-read-shapes": {
+      "baseline_commit": "445a14e014635a4017846d8c882e2da638d62571",
       "estimate": {
         "confidence": ".85",
         "effort_usd": 2,
@@ -290,8 +291,12 @@
         "seconds": 100,
         "tokens": 5800
       },
+      "evidence": "rsi/evidence/cloudflare-kv-read-shapes.json",
+      "evidence_sha256": "1e278b227dcfc4b83bbe04f13503aef3bde94f7eb204308e7e06b9ee0c4a020d",
+      "experiment_elapsed_ms": "3709",
       "hypothesis": "Bulk Worker KV reads can reduce binding calls, and deduplication within a reviewed authorization and freshness scope can avoid separately billed keys without changing application outputs.",
-      "status": "queued",
+      "protocol_anchor": "6b6cd87e8be764df03f9da5beaf79a3d2cdaa995",
+      "status": "accepted",
       "suite": "cloudflare-kv-read-shapes"
     },
     "conserved-outcome-ratio-bounds": {

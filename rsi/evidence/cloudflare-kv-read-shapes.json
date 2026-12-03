@@ -1,0 +1,1056 @@
+{
+  "baseline_commit": "445a14e014635a4017846d8c882e2da638d62571",
+  "candidate_base": "445a14e014635a4017846d8c882e2da638d62571",
+  "candidate_dirty": false,
+  "elapsed_ms": 3709,
+  "passed": true,
+  "protocol_anchor": "6b6cd87e8be764df03f9da5beaf79a3d2cdaa995",
+  "protocol_digest": "d4df02f88520b32a6d1510265c2c764679dcf310cfad2b22762e1bd9b8b9c18d",
+  "rows": {
+    "cache-diagnostic": {
+      "byScope": {
+        "public": 2
+      },
+      "calls": 2,
+      "keys": 2,
+      "maxKeys": 1,
+      "modeled_read_charges": {
+        "near_boundary": "0.75",
+        "spare": "0"
+      },
+      "responses": [
+        {
+          "cacheStatus": null,
+          "metadata": {
+            "version": 1
+          },
+          "status": "checked",
+          "value": "public value"
+        },
+        {
+          "cacheStatus": null,
+          "metadata": {
+            "version": 1
+          },
+          "status": "checked",
+          "value": "public value"
+        }
+      ],
+      "writes": 0
+    },
+    "chunked": {
+      "byScope": {
+        "public": 105
+      },
+      "calls": 2,
+      "keys": 105,
+      "maxKeys": 100,
+      "modeled_read_charges": {
+        "near_boundary": "52.25",
+        "spare": "0"
+      },
+      "responses": [
+        {
+          "metadata": {
+            "version": 0
+          },
+          "status": "checked",
+          "value": "body-0"
+        },
+        {
+          "metadata": {
+            "version": 1
+          },
+          "status": "checked",
+          "value": "body-1"
+        },
+        {
+          "metadata": {
+            "version": 2
+          },
+          "status": "checked",
+          "value": "body-2"
+        },
+        {
+          "metadata": {
+            "version": 3
+          },
+          "status": "checked",
+          "value": "body-3"
+        },
+        {
+          "metadata": {
+            "version": 4
+          },
+          "status": "checked",
+          "value": "body-4"
+        },
+        {
+          "metadata": {
+            "version": 5
+          },
+          "status": "checked",
+          "value": "body-5"
+        },
+        {
+          "metadata": {
+            "version": 6
+          },
+          "status": "checked",
+          "value": "body-6"
+        },
+        {
+          "metadata": {
+            "version": 7
+          },
+          "status": "checked",
+          "value": "body-7"
+        },
+        {
+          "metadata": {
+            "version": 8
+          },
+          "status": "checked",
+          "value": "body-8"
+        },
+        {
+          "metadata": {
+            "version": 9
+          },
+          "status": "checked",
+          "value": "body-9"
+        },
+        {
+          "metadata": {
+            "version": 10
+          },
+          "status": "checked",
+          "value": "body-10"
+        },
+        {
+          "metadata": {
+            "version": 11
+          },
+          "status": "checked",
+          "value": "body-11"
+        },
+        {
+          "metadata": {
+            "version": 12
+          },
+          "status": "checked",
+          "value": "body-12"
+        },
+        {
+          "metadata": {
+            "version": 13
+          },
+          "status": "checked",
+          "value": "body-13"
+        },
+        {
+          "metadata": {
+            "version": 14
+          },
+          "status": "checked",
+          "value": "body-14"
+        },
+        {
+          "metadata": {
+            "version": 15
+          },
+          "status": "checked",
+          "value": "body-15"
+        },
+        {
+          "metadata": {
+            "version": 16
+          },
+          "status": "checked",
+          "value": "body-16"
+        },
+        {
+          "metadata": {
+            "version": 17
+          },
+          "status": "checked",
+          "value": "body-17"
+        },
+        {
+          "metadata": {
+            "version": 18
+          },
+          "status": "checked",
+          "value": "body-18"
+        },
+        {
+          "metadata": {
+            "version": 19
+          },
+          "status": "checked",
+          "value": "body-19"
+        },
+        {
+          "metadata": {
+            "version": 20
+          },
+          "status": "checked",
+          "value": "body-20"
+        },
+        {
+          "metadata": {
+            "version": 21
+          },
+          "status": "checked",
+          "value": "body-21"
+        },
+        {
+          "metadata": {
+            "version": 22
+          },
+          "status": "checked",
+          "value": "body-22"
+        },
+        {
+          "metadata": {
+            "version": 23
+          },
+          "status": "checked",
+          "value": "body-23"
+        },
+        {
+          "metadata": {
+            "version": 24
+          },
+          "status": "checked",
+          "value": "body-24"
+        },
+        {
+          "metadata": {
+            "version": 25
+          },
+          "status": "checked",
+          "value": "body-25"
+        },
+        {
+          "metadata": {
+            "version": 26
+          },
+          "status": "checked",
+          "value": "body-26"
+        },
+        {
+          "metadata": {
+            "version": 27
+          },
+          "status": "checked",
+          "value": "body-27"
+        },
+        {
+          "metadata": {
+            "version": 28
+          },
+          "status": "checked",
+          "value": "body-28"
+        },
+        {
+          "metadata": {
+            "version": 29
+          },
+          "status": "checked",
+          "value": "body-29"
+        },
+        {
+          "metadata": {
+            "version": 30
+          },
+          "status": "checked",
+          "value": "body-30"
+        },
+        {
+          "metadata": {
+            "version": 31
+          },
+          "status": "checked",
+          "value": "body-31"
+        },
+        {
+          "metadata": {
+            "version": 32
+          },
+          "status": "checked",
+          "value": "body-32"
+        },
+        {
+          "metadata": {
+            "version": 33
+          },
+          "status": "checked",
+          "value": "body-33"
+        },
+        {
+          "metadata": {
+            "version": 34
+          },
+          "status": "checked",
+          "value": "body-34"
+        },
+        {
+          "metadata": {
+            "version": 35
+          },
+          "status": "checked",
+          "value": "body-35"
+        },
+        {
+          "metadata": {
+            "version": 36
+          },
+          "status": "checked",
+          "value": "body-36"
+        },
+        {
+          "metadata": {
+            "version": 37
+          },
+          "status": "checked",
+          "value": "body-37"
+        },
+        {
+          "metadata": {
+            "version": 38
+          },
+          "status": "checked",
+          "value": "body-38"
+        },
+        {
+          "metadata": {
+            "version": 39
+          },
+          "status": "checked",
+          "value": "body-39"
+        },
+        {
+          "metadata": {
+            "version": 40
+          },
+          "status": "checked",
+          "value": "body-40"
+        },
+        {
+          "metadata": {
+            "version": 41
+          },
+          "status": "checked",
+          "value": "body-41"
+        },
+        {
+          "metadata": {
+            "version": 42
+          },
+          "status": "checked",
+          "value": "body-42"
+        },
+        {
+          "metadata": {
+            "version": 43
+          },
+          "status": "checked",
+          "value": "body-43"
+        },
+        {
+          "metadata": {
+            "version": 44
+          },
+          "status": "checked",
+          "value": "body-44"
+        },
+        {
+          "metadata": {
+            "version": 45
+          },
+          "status": "checked",
+          "value": "body-45"
+        },
+        {
+          "metadata": {
+            "version": 46
+          },
+          "status": "checked",
+          "value": "body-46"
+        },
+        {
+          "metadata": {
+            "version": 47
+          },
+          "status": "checked",
+          "value": "body-47"
+        },
+        {
+          "metadata": {
+            "version": 48
+          },
+          "status": "checked",
+          "value": "body-48"
+        },
+        {
+          "metadata": {
+            "version": 49
+          },
+          "status": "checked",
+          "value": "body-49"
+        },
+        {
+          "metadata": {
+            "version": 50
+          },
+          "status": "checked",
+          "value": "body-50"
+        },
+        {
+          "metadata": {
+            "version": 51
+          },
+          "status": "checked",
+          "value": "body-51"
+        },
+        {
+          "metadata": {
+            "version": 52
+          },
+          "status": "checked",
+          "value": "body-52"
+        },
+        {
+          "metadata": {
+            "version": 53
+          },
+          "status": "checked",
+          "value": "body-53"
+        },
+        {
+          "metadata": {
+            "version": 54
+          },
+          "status": "checked",
+          "value": "body-54"
+        },
+        {
+          "metadata": {
+            "version": 55
+          },
+          "status": "checked",
+          "value": "body-55"
+        },
+        {
+          "metadata": {
+            "version": 56
+          },
+          "status": "checked",
+          "value": "body-56"
+        },
+        {
+          "metadata": {
+            "version": 57
+          },
+          "status": "checked",
+          "value": "body-57"
+        },
+        {
+          "metadata": {
+            "version": 58
+          },
+          "status": "checked",
+          "value": "body-58"
+        },
+        {
+          "metadata": {
+            "version": 59
+          },
+          "status": "checked",
+          "value": "body-59"
+        },
+        {
+          "metadata": {
+            "version": 60
+          },
+          "status": "checked",
+          "value": "body-60"
+        },
+        {
+          "metadata": {
+            "version": 61
+          },
+          "status": "checked",
+          "value": "body-61"
+        },
+        {
+          "metadata": {
+            "version": 62
+          },
+          "status": "checked",
+          "value": "body-62"
+        },
+        {
+          "metadata": {
+            "version": 63
+          },
+          "status": "checked",
+          "value": "body-63"
+        },
+        {
+          "metadata": {
+            "version": 64
+          },
+          "status": "checked",
+          "value": "body-64"
+        },
+        {
+          "metadata": {
+            "version": 65
+          },
+          "status": "checked",
+          "value": "body-65"
+        },
+        {
+          "metadata": {
+            "version": 66
+          },
+          "status": "checked",
+          "value": "body-66"
+        },
+        {
+          "metadata": {
+            "version": 67
+          },
+          "status": "checked",
+          "value": "body-67"
+        },
+        {
+          "metadata": {
+            "version": 68
+          },
+          "status": "checked",
+          "value": "body-68"
+        },
+        {
+          "metadata": {
+            "version": 69
+          },
+          "status": "checked",
+          "value": "body-69"
+        },
+        {
+          "metadata": {
+            "version": 70
+          },
+          "status": "checked",
+          "value": "body-70"
+        },
+        {
+          "metadata": {
+            "version": 71
+          },
+          "status": "checked",
+          "value": "body-71"
+        },
+        {
+          "metadata": {
+            "version": 72
+          },
+          "status": "checked",
+          "value": "body-72"
+        },
+        {
+          "metadata": {
+            "version": 73
+          },
+          "status": "checked",
+          "value": "body-73"
+        },
+        {
+          "metadata": {
+            "version": 74
+          },
+          "status": "checked",
+          "value": "body-74"
+        },
+        {
+          "metadata": {
+            "version": 75
+          },
+          "status": "checked",
+          "value": "body-75"
+        },
+        {
+          "metadata": {
+            "version": 76
+          },
+          "status": "checked",
+          "value": "body-76"
+        },
+        {
+          "metadata": {
+            "version": 77
+          },
+          "status": "checked",
+          "value": "body-77"
+        },
+        {
+          "metadata": {
+            "version": 78
+          },
+          "status": "checked",
+          "value": "body-78"
+        },
+        {
+          "metadata": {
+            "version": 79
+          },
+          "status": "checked",
+          "value": "body-79"
+        },
+        {
+          "metadata": {
+            "version": 80
+          },
+          "status": "checked",
+          "value": "body-80"
+        },
+        {
+          "metadata": {
+            "version": 81
+          },
+          "status": "checked",
+          "value": "body-81"
+        },
+        {
+          "metadata": {
+            "version": 82
+          },
+          "status": "checked",
+          "value": "body-82"
+        },
+        {
+          "metadata": {
+            "version": 83
+          },
+          "status": "checked",
+          "value": "body-83"
+        },
+        {
+          "metadata": {
+            "version": 84
+          },
+          "status": "checked",
+          "value": "body-84"
+        },
+        {
+          "metadata": {
+            "version": 85
+          },
+          "status": "checked",
+          "value": "body-85"
+        },
+        {
+          "metadata": {
+            "version": 86
+          },
+          "status": "checked",
+          "value": "body-86"
+        },
+        {
+          "metadata": {
+            "version": 87
+          },
+          "status": "checked",
+          "value": "body-87"
+        },
+        {
+          "metadata": {
+            "version": 88
+          },
+          "status": "checked",
+          "value": "body-88"
+        },
+        {
+          "metadata": {
+            "version": 89
+          },
+          "status": "checked",
+          "value": "body-89"
+        },
+        {
+          "metadata": {
+            "version": 90
+          },
+          "status": "checked",
+          "value": "body-90"
+        },
+        {
+          "metadata": {
+            "version": 91
+          },
+          "status": "checked",
+          "value": "body-91"
+        },
+        {
+          "metadata": {
+            "version": 92
+          },
+          "status": "checked",
+          "value": "body-92"
+        },
+        {
+          "metadata": {
+            "version": 93
+          },
+          "status": "checked",
+          "value": "body-93"
+        },
+        {
+          "metadata": {
+            "version": 94
+          },
+          "status": "checked",
+          "value": "body-94"
+        },
+        {
+          "metadata": {
+            "version": 95
+          },
+          "status": "checked",
+          "value": "body-95"
+        },
+        {
+          "metadata": {
+            "version": 96
+          },
+          "status": "checked",
+          "value": "body-96"
+        },
+        {
+          "metadata": {
+            "version": 97
+          },
+          "status": "checked",
+          "value": "body-97"
+        },
+        {
+          "metadata": {
+            "version": 98
+          },
+          "status": "checked",
+          "value": "body-98"
+        },
+        {
+          "metadata": {
+            "version": 99
+          },
+          "status": "checked",
+          "value": "body-99"
+        },
+        {
+          "metadata": {
+            "version": 100
+          },
+          "status": "checked",
+          "value": "body-100"
+        },
+        {
+          "metadata": {
+            "version": 101
+          },
+          "status": "checked",
+          "value": "body-101"
+        },
+        {
+          "metadata": {
+            "version": 102
+          },
+          "status": "checked",
+          "value": "body-102"
+        },
+        {
+          "metadata": {
+            "version": 103
+          },
+          "status": "checked",
+          "value": "body-103"
+        },
+        {
+          "metadata": {
+            "version": 104
+          },
+          "status": "checked",
+          "value": "body-104"
+        }
+      ],
+      "writes": 0
+    },
+    "independent-failure": {
+      "byScope": {
+        "member": 1,
+        "public": 2
+      },
+      "calls": 3,
+      "keys": 3,
+      "maxKeys": 1,
+      "modeled_read_charges": {
+        "near_boundary": "1.25",
+        "spare": "0"
+      },
+      "responses": [
+        {
+          "metadata": {
+            "version": 1
+          },
+          "status": "checked",
+          "value": "public value"
+        },
+        {
+          "status": "temporarily-unavailable"
+        },
+        {
+          "metadata": {
+            "version": 7
+          },
+          "status": "checked",
+          "value": "member value"
+        },
+        {
+          "metadata": null,
+          "status": "checked",
+          "value": null
+        }
+      ],
+      "writes": 0
+    },
+    "raw-shape-counterexample": {
+      "byScope": {
+        "public": 1
+      },
+      "calls": 1,
+      "keys": 1,
+      "maxKeys": 1,
+      "modeled_read_charges": {
+        "near_boundary": "0.25",
+        "spare": "0"
+      },
+      "responses": [
+        {
+          "metadata": {
+            "version": 1
+          },
+          "status": "checked",
+          "value": "public value"
+        }
+      ],
+      "writes": 0
+    },
+    "scoped-duplicates": {
+      "byScope": {
+        "member": 2,
+        "public": 2
+      },
+      "calls": 2,
+      "keys": 4,
+      "maxKeys": 2,
+      "modeled_read_charges": {
+        "near_boundary": "1.75",
+        "spare": "0"
+      },
+      "responses": [
+        {
+          "status": "denied"
+        },
+        {
+          "metadata": {
+            "version": 1
+          },
+          "status": "checked",
+          "value": "public value"
+        },
+        {
+          "metadata": {
+            "version": 7
+          },
+          "status": "checked",
+          "value": "member value"
+        },
+        {
+          "metadata": null,
+          "status": "checked",
+          "value": null
+        },
+        {
+          "metadata": null,
+          "status": "checked",
+          "value": null
+        },
+        {
+          "metadata": {
+            "version": 7
+          },
+          "status": "checked",
+          "value": "member value"
+        },
+        {
+          "metadata": null,
+          "status": "checked",
+          "value": null
+        },
+        {
+          "metadata": {
+            "version": 1
+          },
+          "status": "checked",
+          "value": "public value"
+        }
+      ],
+      "writes": 0
+    },
+    "separate-snapshots": {
+      "byScope": {
+        "public": 3
+      },
+      "calls": 3,
+      "keys": 3,
+      "maxKeys": 1,
+      "modeled_read_charges": {
+        "near_boundary": "1.25",
+        "spare": "0"
+      },
+      "responses": [
+        {
+          "metadata": {
+            "version": 1
+          },
+          "status": "checked",
+          "value": "public value"
+        },
+        {
+          "metadata": {
+            "version": 1
+          },
+          "status": "checked",
+          "value": "public value"
+        },
+        {
+          "metadata": {
+            "version": 2
+          },
+          "status": "checked",
+          "value": "new value"
+        },
+        {
+          "metadata": {
+            "version": 2
+          },
+          "status": "checked",
+          "value": "new value"
+        },
+        {
+          "metadata": null,
+          "status": "checked",
+          "value": null
+        },
+        {
+          "metadata": null,
+          "status": "checked",
+          "value": null
+        }
+      ],
+      "writes": 2
+    },
+    "unique": {
+      "byScope": {
+        "public": 6
+      },
+      "calls": 1,
+      "keys": 6,
+      "maxKeys": 6,
+      "modeled_read_charges": {
+        "near_boundary": "2.75",
+        "spare": "0"
+      },
+      "responses": [
+        {
+          "metadata": {
+            "version": 0
+          },
+          "status": "checked",
+          "value": "body-0"
+        },
+        {
+          "metadata": {
+            "version": 1
+          },
+          "status": "checked",
+          "value": "body-1"
+        },
+        {
+          "metadata": {
+            "version": 2
+          },
+          "status": "checked",
+          "value": "body-2"
+        },
+        {
+          "metadata": {
+            "version": 3
+          },
+          "status": "checked",
+          "value": "body-3"
+        },
+        {
+          "metadata": {
+            "version": 4
+          },
+          "status": "checked",
+          "value": "body-4"
+        },
+        {
+          "metadata": {
+            "version": 5
+          },
+          "status": "checked",
+          "value": "body-5"
+        }
+      ],
+      "writes": 0
+    },
+    "unreviewed-freshness": {
+      "byScope": {
+        "public": 2
+      },
+      "calls": 2,
+      "keys": 2,
+      "maxKeys": 1,
+      "modeled_read_charges": {
+        "near_boundary": "0.75",
+        "spare": "0"
+      },
+      "responses": [
+        {
+          "metadata": {
+            "version": 1
+          },
+          "status": "checked",
+          "value": "public value"
+        },
+        {
+          "metadata": {
+            "version": 1
+          },
+          "status": "checked",
+          "value": "public value"
+        }
+      ],
+      "writes": 0
+    }
+  },
+  "suite": "cloudflare-kv-read-shapes",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
