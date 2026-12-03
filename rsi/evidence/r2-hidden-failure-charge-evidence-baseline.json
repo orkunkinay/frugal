@@ -1,0 +1,61 @@
+{
+  "candidate_base": "486fe0971ab66ac3bf47db8d5e54a920e7b55d3d",
+  "candidate_dirty": false,
+  "elapsed_ms": 3,
+  "passed": null,
+  "protocol_anchor": "486fe0971ab66ac3bf47db8d5e54a920e7b55d3d",
+  "protocol_digest": "bdec45118b10109fce18d347820474e42225d43159f7cb8c84a1725de7e7d904",
+  "rows": {
+    "ambiguous-failures": {
+      "access_logs_missed": 1,
+      "cases": 1,
+      "floor": null,
+      "outcomes": "e52c596d2dd6278012a281e12d2da2422558c3611382d6a8ea56647ade883d33"
+    },
+    "auth-heavy": {
+      "access_logs_missed": 0,
+      "cases": 1,
+      "floor": null,
+      "outcomes": "035fa24f0ff1fdf200bd6ec851f21f0941c6d3af30ea968e2b6cbb669f9323aa"
+    },
+    "empty": {
+      "access_logs_missed": 0,
+      "cases": 1,
+      "floor": null,
+      "outcomes": "0929e2138fe17bdcfb4498a46628e204e63d461d64b3ff030a6b8f1da2878a7b"
+    },
+    "provider-policy-explicit": {
+      "access_logs_missed": 1,
+      "cases": 1,
+      "floor": null,
+      "outcomes": "13f6a399315759f18a8f24719572fb442838816dc8c9c44eae075bc71d56b33b"
+    },
+    "same-bucket-contention": {
+      "access_logs_missed": 1,
+      "cases": 1,
+      "floor": null,
+      "outcomes": "54a2e960f7d57de7d8494f73ffe43aed6d46305daab6cd3917a7e69a2e4cdf6f"
+    },
+    "seeded": {
+      "access_logs_missed": 61,
+      "cases": 100,
+      "floor": null,
+      "outcomes": "de142da526231383d4e2e5e7ea731cb2a659e4e28d82ac0dca90bf132bbe5997"
+    },
+    "unexpected-action": {
+      "access_logs_missed": 1,
+      "cases": 1,
+      "floor": null,
+      "outcomes": "e127925f37d33a480bda4299517c6b7c13c0c56ecc339caab7a99648dd4b0172"
+    },
+    "unrecognized-error-code": {
+      "access_logs_missed": 1,
+      "cases": 1,
+      "floor": null,
+      "outcomes": "e52c596d2dd6278012a281e12d2da2422558c3611382d6a8ea56647ade883d33"
+    }
+  },
+  "suite": "r2-hidden-failure-charge-evidence",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
