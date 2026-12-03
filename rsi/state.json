@@ -1371,6 +1371,7 @@
       "suite": "vercel-image-optimization-tariff"
     },
     "wrangler-d1-binding-evidence": {
+      "baseline_commit": "30c3d6aa5a9f37a5ab6275c2742a6b7625663f00",
       "estimate": {
         "confidence": ".92",
         "effort_usd": 1,
@@ -1384,8 +1385,12 @@
         "seconds": 30,
         "tokens": 3800
       },
+      "evidence": "rsi/evidence/wrangler-d1-binding-evidence.json",
+      "evidence_sha256": "ce62be998b7fe83d3709f46a1f717515769fc53b85b847cc58feb1b765af3946",
+      "experiment_elapsed_ms": "19",
       "hypothesis": "Structured Wrangler binding evidence can distinguish D1 from generic Workers and narrow a saved scan to relevant row and inventory lessons without extra reads or leaking deployment identifiers.",
-      "status": "queued",
+      "protocol_anchor": "400052055026126699cb8145b8e90507fa4ec5e5",
+      "status": "accepted",
       "suite": "wrangler-d1-binding-evidence"
     },
     "wrangler-queue-declaration-evidence": {

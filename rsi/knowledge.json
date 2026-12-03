@@ -329,6 +329,20 @@
         "analysis"
       ]
     },
+    "locate-d1-declarations-before-collecting-usage": {
+      "conditions": "Inspect the actual deployment environment separately. A binding with no database ID may be a draft. Names, IDs, project status, unique databases, billed inventory and actual statement usage need separate evidence.",
+      "evidence": "rsi/evidence/wrangler-d1-binding-evidence.json",
+      "lesson": "Wrangler declarations identified D1 in seven JSON, JSONC and TOML controls while six absent cases stayed absent. Full and brief scans read and parsed the same files as before. Reports leave identifiers out and give separate root and environment counts.",
+      "requires_evidence_topics": [
+        "d1"
+      ],
+      "status": "validated",
+      "tags": [
+        "analysis",
+        "cloudflare",
+        "d1"
+      ]
+    },
     "measure-spool-file-and-wal-length": {
       "conditions": "Compare the same local transaction workload and SQLite page size under explicit checkpoint policies. These are sampled file lengths. Reader interference, disk allocation, sync latency, backup duplication and provider storage billing need separate measurements.",
       "evidence": "rsi/evidence/drain-spool-file-footprint.json",
@@ -422,12 +436,13 @@
       "evidence": "rsi/evidence/d1-storage-database-tariff.json",
       "lesson": "At the published allowances inventory cost $0. The provider's 100,020-database example cost $2 and 7.5 GB-month cost $1.875 for storage. Together with the pinned $7.501 Workers and row scenario the modeled subtotal was $11.376.",
       "requires_evidence_topics": [
-        "cloudflare"
+        "d1"
       ],
       "status": "validated",
       "tags": [
         "billing",
         "cloudflare",
+        "d1",
         "database",
         "pricing",
         "storage"
@@ -636,9 +651,13 @@
       "status": "validated",
       "tags": [
         "cloudflare",
+        "d1",
         "database",
         "measurement",
         "policy"
+      ],
+      "requires_evidence_topics": [
+        "d1"
       ]
     },
     "separate-delivered-r2-events-from-billing": {
