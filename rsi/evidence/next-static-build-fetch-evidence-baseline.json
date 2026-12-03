@@ -1,10 +1,10 @@
 {
-  "candidate_base": "d9ccb3946de234eaada4b8e88afeeb0804933d07",
+  "candidate_base": "bb5e3eeab7838d4231cd499f49d1b864ffb680c1",
   "candidate_dirty": false,
-  "elapsed_ms": 27,
+  "elapsed_ms": 30,
   "passed": null,
-  "protocol_anchor": "d9ccb3946de234eaada4b8e88afeeb0804933d07",
-  "protocol_digest": "aa65ef5a1bf2db1fc567db9d88d981ada2ef137e7f14896aebee6f13866aba97",
+  "protocol_anchor": "bb5e3eeab7838d4231cd499f49d1b864ffb680c1",
+  "protocol_digest": "8200f4e591a99767e21bc011fba52bb11db0f33aaaea94c59038201103af6847",
   "rows": {
     "body-fetch": {
       "brief_lines": [],
@@ -31,6 +31,18 @@
       ]
     },
     "comment": {
+      "brief_lines": [],
+      "graph": true,
+      "lines": [],
+      "other": "b6b1f1f4a8cba4b4cf201079dbb2022665a3e9a353c8e42ef2615a6a8e922e10",
+      "private": false,
+      "reads": 2,
+      "selected": [
+        false,
+        false
+      ]
+    },
+    "destructured-local": {
       "brief_lines": [],
       "graph": true,
       "lines": [],
@@ -103,6 +115,18 @@
       ]
     },
     "local-parameter": {
+      "brief_lines": [],
+      "graph": true,
+      "lines": [],
+      "other": "b6b1f1f4a8cba4b4cf201079dbb2022665a3e9a353c8e42ef2615a6a8e922e10",
+      "private": false,
+      "reads": 2,
+      "selected": [
+        false,
+        false
+      ]
+    },
+    "mixed-named-import": {
       "brief_lines": [],
       "graph": true,
       "lines": [],
