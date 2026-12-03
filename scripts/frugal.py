@@ -98,7 +98,13 @@ def cli():
     interaction_screen.add_argument("--limit", type=int, default=3)
     interaction_screen.add_argument("--prune-inactive", action="store_true", help="omit price reasons when the tariff branch cannot change")
 
-    for command in (estimates, projection, gate, paired, marginal, usage_bounds, interaction_screen):
+    budget_reading = commands.add_parser("budget-reading-threshold", help="find meter readings that settle a modeled budget")
+    budget_reading.add_argument("measurement")
+    budget_reading.add_argument("--meter", required=True)
+    budget_reading.add_argument("--first", type=int, required=True)
+    budget_reading.add_argument("--last", type=int, required=True)
+
+    for command in (estimates, projection, gate, paired, marginal, usage_bounds, interaction_screen, budget_reading):
         command.add_argument("--pricing", help="JSON price profile overrides")
         command.add_argument("--as-of", help="evaluate pricing and exception age on YYYY-MM-DD")
 
@@ -291,6 +297,11 @@ def run(args):
 
         return suggest_pairs(load(args.workload), pricing_profiles(args.pricing), args.as_of,
                              limit=args.limit, prune_inactive=args.prune_inactive), 0
+    if args.command == "budget-reading-threshold":
+        from engine.usage_quotes import prepare_budget_reading_thresholds
+
+        return prepare_budget_reading_thresholds(load(args.measurement), pricing_profiles(args.pricing),
+                                                 args.meter, args.first, args.last, args.as_of), 0
     if args.command == "quote-usage-bounds":
         from engine.usage_quotes import quote_usage_bounds
 

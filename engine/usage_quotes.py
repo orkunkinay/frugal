@@ -1,21 +1,26 @@
 """Bound the price of reviewed cumulative usage under monotone dated tariffs."""
 
 from fractions import Fraction
+from functools import cache
 
 from .cost import billing_increment, quote, round_billable_excess, usage_by_account
-from .data import ZERO, decimal_bound, number, versioned
+from .data import ZERO, decimal_bound, identifier, number, versioned
 from .marginal import charge_curve
 from .measurement import measurement
 
 
-def meter_charges(rate, unit, low, high):
+def unpriced_interval(low, high):
+    return Fraction(0), None
+
+
+def prepare_meter_charges(rate, unit):
     if rate is None:
-        return Fraction(0), None
+        return unpriced_interval
     if rate["unit"] != unit:
         raise ValueError("usage unit does not match price book unit")
     increment = billing_increment(rate)
     if "included" not in rate and "tiers" not in rate:
-        return Fraction(0), None
+        return unpriced_interval
     block = None if increment is None else Fraction(increment)
     allowance = Fraction(number(rate.get("included", 0)))
     ceiling, after_credit = charge_curve(rate, allowance)
@@ -27,27 +32,39 @@ def meter_charges(rate, unit, low, high):
             return value
         return allowance + round_billable_excess(max(0, value - allowance), block)
 
-    bottom = effective(low)
-    if ceiling is not None:
-        bottom = min(bottom, ceiling)
-    top = None if high is None else effective(high)
-    return charge(bottom), charge(top) if top is not None and (ceiling is None or top <= ceiling) else None
+    def interval(low, high):
+        bottom = effective(low)
+        if ceiling is not None:
+            bottom = min(bottom, ceiling)
+        top = None if high is None else effective(high)
+        return charge(bottom), charge(top) if top is not None and (ceiling is None or top <= ceiling) else None
+
+    return interval
 
 
-def accounted_bounds(profiles, accounts, usage, bounds, metadata):
+def meter_charges(rate, unit, low, high):
+    return prepare_meter_charges(rate, unit)(low, high)
+
+
+def reading_interval(item, limits):
+    if limits is not None:
+        return limits["low"], limits["high"]
+    value = item["value"]
+    return (ZERO, None) if value is None else (value, value)
+
+
+def accounted_bounds(profiles, accounts, usage, bounds, metadata, *, preserve_credit_for=None):
     total_low = total_high = Fraction(0)
+    remaining_credit = Fraction(0), Fraction(0)
     missing = []
-    for alias, meters in sorted(usage_by_account(accounts, usage).items()):
+    grouped = usage_by_account(accounts, usage)
+    for alias, account in metadata["accounts"].items():
         profile = profiles[accounts[alias]]
         credit = Fraction(number(profile.get("credit", 0)))
         gross_low = gross_high = eligible_low = eligible_high = Fraction(0)
-        for meter, item in sorted(meters.items()):
+        for meter, item in sorted(grouped.get(alias, {}).items()):
             key = f"{alias}/{meter}"
-            value = item["value"]
-            low = ZERO if value is None else value
-            high = value
-            if key in bounds:
-                low, high = bounds[key]["low"], bounds[key]["high"]
+            low, high = reading_interval(item, bounds.get(key))
             rate = profile["meters"].get(meter)
             lower, upper = meter_charges(rate, item["unit"], low, high)
             gross_low += lower
@@ -58,19 +75,21 @@ def accounted_bounds(profiles, accounts, usage, bounds, metadata):
             if rate and rate.get("credit_eligible", False):
                 eligible_low += lower
                 eligible_high += upper if upper is not None else 0
-        total_low += gross_low - min(eligible_low, credit)
-        total_high += gross_high - min(eligible_high, credit)
-    for alias, account in metadata["accounts"].items():
+        applied_low, applied_high = min(eligible_low, credit), min(eligible_high, credit)
+        if alias == preserve_credit_for:
+            remaining_credit = credit - applied_low, credit - applied_high
+        total_low += gross_low - applied_low
+        total_high += gross_high - applied_high
         fee = account["fixed"]
         if fee is None:
             missing.append(f"{alias}/fixed")
         else:
             total_low += Fraction(fee)
             total_high += Fraction(fee)
-    return total_low, total_high, sorted(missing)
+    return total_low, total_high, sorted(missing), remaining_credit
 
 
-def quote_usage_bounds(document, profiles, as_of=None, *, require_budget=False):
+def prepare_usage(document, profiles, as_of, *, require_budget):
     versioned(document)
     if document.get("kind") != "measured" or document.get("coverage") not in ("partial", "complete"):
         raise ValueError("usage bounds require reviewed measured usage and explicit coverage")
@@ -82,20 +101,28 @@ def quote_usage_bounds(document, profiles, as_of=None, *, require_budget=False):
         raise ValueError("budget enforcement requires a declared budget")
     cap = number(document["budget"]) if "budget" in document else None
     metadata = quote(profiles, accounts, {}, document["currency"], as_of)
-    low, high = None, None
-    status, missing = "unknown", []
+    return review, accounts, cap, metadata
+
+
+def budget_status(cap, low, high):
+    if cap is None or low is None:
+        return "unknown"
+    if low > cap:
+        return "above"
+    if high is not None and high <= cap:
+        return "within"
+    return "uncertain"
+
+
+def quote_usage_bounds(document, profiles, as_of=None, *, require_budget=False):
+    review, accounts, cap, metadata = prepare_usage(document, profiles, as_of, require_budget=require_budget)
+    low = high = None
+    missing = []
     if not metadata["stale"]:
-        low, high, missing = accounted_bounds(profiles, accounts, review["usage"], review.get("usage_bounds", {}), metadata)
+        low, high, missing, _ = accounted_bounds(profiles, accounts, review["usage"], review.get("usage_bounds", {}), metadata)
         if missing or review["coverage"] != "complete":
             high = None
-        if cap is not None:
-            threshold = Fraction(cap)
-            if low > threshold:
-                status = "above"
-            elif high is not None and high <= threshold:
-                status = "within"
-            else:
-                status = "uncertain"
+    status = budget_status(None if cap is None else Fraction(cap), low, high)
 
     tariffs = {alias: {key: entry[key] for key in ("profile", "retrieved", "sources")}
                for alias, entry in metadata["accounts"].items()}
@@ -105,3 +132,78 @@ def quote_usage_bounds(document, profiles, as_of=None, *, require_budget=False):
                     low=None if low is None else decimal_bound(low),
                     high=None if high is None else decimal_bound(high, upper=True)),
                 budget=None if cap is None else dict(limit=cap, status=status))
+
+
+
+def first_status_at_least(evaluate, first, last, wanted):
+    if evaluate(last) < wanted:
+        return None
+    while first < last:
+        middle = (first + last) // 2
+        if evaluate(middle) >= wanted:
+            last = middle
+        else:
+            first = middle + 1
+    return first
+
+
+def prepare_budget_reading_thresholds(document, profiles, key, first, last, as_of=None):
+    """Find whole-unit readings that can settle a budget without re-pricing other usage."""
+    if type(first) is not int or type(last) is not int or not 0 <= first <= last <= 10**12:
+        raise ValueError("observation search requires an ordered whole-unit range")
+    review, accounts, raw_cap, metadata = prepare_usage(document, profiles, as_of, require_budget=True)
+    if key not in review["usage"]:
+        raise ValueError("observation search requires a declared usage meter")
+    alias, separator, meter = key.partition("/")
+    if not separator or alias not in accounts:
+        raise ValueError("usage meter must reference a declared billing account")
+    identifier(meter)
+    target = review["usage"][key]
+    usage = {meter_key: item for meter_key, item in review["usage"].items() if meter_key != key}
+    bounds = review.get("usage_bounds", {})
+    low, high = reading_interval(target, bounds.get(key))
+    if first < low or (high is not None and last > high):
+        raise ValueError("observation range must stay within reviewed usage bounds")
+    result = dict(version=1, kind="conditional", scope=review["scope"], currency=metadata["currency"],
+                  as_of=metadata["as_of"], budget=raw_cap, meter=key, unit=target["unit"], first=first, last=last,
+                  profile=metadata["accounts"][alias]["profile"], pricing_stale=bool(metadata["stale"]),
+                  initial_status="unknown", evaluated_readings=0, thresholds=dict(within_through=None, above_from=None))
+    if metadata["stale"]:
+        return result
+
+    rate = profiles[accounts[alias]]["meters"].get(meter)
+    charges = prepare_meter_charges(rate, target["unit"])
+    pool = alias if rate and rate.get("credit_eligible", False) else None
+    base_low, base_high, missing, (credit_low, credit_high) = accounted_bounds(
+        profiles, accounts, usage, bounds, metadata, preserve_credit_for=pool)
+    if missing or review["coverage"] != "complete":
+        base_high = None
+    cap = Fraction(raw_cap)
+
+    def status_for(low, high):
+        lower, upper = charges(low, high)
+        projected_low = base_low + max(0, lower - credit_low)
+        projected_high = None if base_high is None or upper is None else base_high + max(0, upper - credit_high)
+        return budget_status(cap, projected_low, projected_high)
+
+    status = status_for(low, high)
+    result["initial_status"] = status
+    if status == "within":
+        result["thresholds"]["within_through"] = last
+    elif status == "above":
+        result["thresholds"]["above_from"] = first
+    else:
+        rank = {"within": 0, "uncertain": 1, "above": 2}
+
+        @cache
+        def evaluate_reading(amount):
+            return rank[status_for(amount, amount)]
+
+        boundary = first_status_at_least(evaluate_reading, first, last, 1)
+        if boundary is None:
+            result["thresholds"]["within_through"] = last
+        elif boundary > first:
+            result["thresholds"]["within_through"] = boundary - 1
+        result["thresholds"]["above_from"] = first_status_at_least(evaluate_reading, first, last, 2)
+        result["evaluated_readings"] = evaluate_reading.cache_info().misses
+    return result
