@@ -492,6 +492,19 @@
         "architecture"
       ]
     },
+    "recover-outcome-counts-from-cumulative-snapshots": {
+      "conditions": "Require distinct producer generations and independent closure evidence. Track selected nondecreasing counts separately from detailed diagnostics. Intermediate delivery loss can recover. Missing terminal snapshots or a lost generation leave partial coverage.",
+      "evidence": "rsi/evidence/cumulative-outcome-telemetry.json",
+      "lesson": "Cumulative snapshots recovered all 80 exact fixture totals versus 40 with individual records under the matched loss pattern. Emitted bytes fell from 230,215 to 121,166, while the sparse single response increased from 62 to 66.",
+      "status": "validated",
+      "tags": [
+        "observability",
+        "telemetry",
+        "overhead",
+        "measurement",
+        "reliability"
+      ]
+    },
     "replay-service-rotation-across-windows": {
       "conditions": "Use the same ready jobs, fixed resource budget windows, and strictly comparable cost and deadline groups. Compare later queue effects, mandatory receipts and usage in every window. This is a known offline trace and gives no live fairness guarantee.",
       "evidence": "rsi/evidence/repeated-window-service-coverage.json",

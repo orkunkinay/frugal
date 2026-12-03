@@ -1,0 +1,323 @@
+{
+  "baseline_commit": "5a042d6087322ad95325f53b9cdf1c31f03c0f28",
+  "candidate_base": "db9f11ada240d39db0e4d8df78f1fc3fcac434c1",
+  "candidate_dirty": false,
+  "elapsed_ms": 13,
+  "passed": true,
+  "protocol_anchor": "a1485caf6bdddad148f7abb58f3ef684b02bc975",
+  "protocol_digest": "8e5aa62de2b6b28853f594e89e7bd0738053a415dcce62c4689673d72d7dbda8",
+  "rows": {
+    "conflict": {
+      "after": {
+        "bytes": 528,
+        "complete": false,
+        "conflicts": 1,
+        "counts": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "emitted": 8,
+        "received": 9
+      },
+      "before": {
+        "bytes": 1032,
+        "complete": true,
+        "counts": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "emitted": 16,
+        "received": 16
+      },
+      "truth": [
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "duplicate-reorder": {
+      "after": {
+        "bytes": 528,
+        "complete": true,
+        "conflicts": 0,
+        "counts": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "emitted": 8,
+        "received": 10
+      },
+      "before": {
+        "bytes": 1032,
+        "complete": true,
+        "counts": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "emitted": 16,
+        "received": 18
+      },
+      "truth": [
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "early-loss": {
+      "after": {
+        "bytes": 3473,
+        "complete": true,
+        "conflicts": 0,
+        "counts": [
+          25,
+          25,
+          25,
+          25
+        ],
+        "emitted": 50,
+        "received": 49
+      },
+      "before": {
+        "bytes": 6542,
+        "complete": false,
+        "counts": [
+          24,
+          24,
+          25,
+          25
+        ],
+        "emitted": 100,
+        "received": 98
+      },
+      "truth": [
+        25,
+        25,
+        25,
+        25
+      ]
+    },
+    "last-loss": {
+      "after": {
+        "bytes": 528,
+        "complete": false,
+        "conflicts": 0,
+        "counts": [
+          3,
+          3,
+          4,
+          4
+        ],
+        "emitted": 8,
+        "received": 7
+      },
+      "before": {
+        "bytes": 1032,
+        "complete": false,
+        "counts": [
+          3,
+          3,
+          4,
+          4
+        ],
+        "emitted": 16,
+        "received": 14
+      },
+      "truth": [
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "missing-epoch": {
+      "after": {
+        "bytes": 528,
+        "complete": false,
+        "conflicts": 0,
+        "counts": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "emitted": 8,
+        "received": 4
+      },
+      "before": {
+        "bytes": 1032,
+        "complete": false,
+        "counts": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "emitted": 16,
+        "received": 8
+      },
+      "truth": [
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "restart-gap": {
+      "after": {
+        "bytes": 528,
+        "complete": false,
+        "conflicts": 0,
+        "counts": [
+          4,
+          4,
+          3,
+          3
+        ],
+        "emitted": 8,
+        "received": 7
+      },
+      "before": {
+        "bytes": 1032,
+        "complete": false,
+        "counts": [
+          4,
+          4,
+          3,
+          3
+        ],
+        "emitted": 16,
+        "received": 14
+      },
+      "truth": [
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "seeded": {
+      "after": {
+        "bytes": 121166,
+        "exact": 80
+      },
+      "before": {
+        "bytes": 230215,
+        "exact": 40
+      },
+      "cases": 80,
+      "target": "534e13fc92473526c42063ca3328b386a48b1e387115a3bbbffbae0f2d64aab5"
+    },
+    "sparse": {
+      "after": {
+        "bytes": 66,
+        "complete": true,
+        "conflicts": 0,
+        "counts": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "emitted": 1,
+        "received": 1
+      },
+      "before": {
+        "bytes": 62,
+        "complete": true,
+        "counts": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "emitted": 1,
+        "received": 1
+      },
+      "truth": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "unverified-closure": {
+      "after": {
+        "bytes": 528,
+        "complete": false,
+        "conflicts": 0,
+        "counts": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "emitted": 8,
+        "received": 8
+      },
+      "before": {
+        "bytes": 1032,
+        "complete": true,
+        "counts": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "emitted": 16,
+        "received": 16
+      },
+      "truth": [
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "warm": {
+      "after": {
+        "bytes": 3473,
+        "complete": true,
+        "conflicts": 0,
+        "counts": [
+          25,
+          25,
+          25,
+          25
+        ],
+        "emitted": 50,
+        "received": 50
+      },
+      "before": {
+        "bytes": 6542,
+        "complete": true,
+        "counts": [
+          25,
+          25,
+          25,
+          25
+        ],
+        "emitted": 100,
+        "received": 100
+      },
+      "truth": [
+        25,
+        25,
+        25,
+        25
+      ]
+    }
+  },
+  "suite": "cumulative-outcome-telemetry",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
