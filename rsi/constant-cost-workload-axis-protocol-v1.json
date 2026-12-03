@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "suites": {
+    "constant-cost-workload-axis": {
+      "scenarios": ["forward", "reverse", "both-fixed", "unknown-fixed", "rounded-fixed", "stale", "partial", "legacy", "cli"],
+      "quality": "Allow a complete fixed-price architecture in a joint exact sweep without inventing a varying resource. Keep both sides at the same demand. Preserve missing costs, declared coverage, price age, rounded fixed quantities and the original single-meter mode.",
+      "prior": {"error": "joint demand requires 1–16 varying meters per workload"},
+      "legacy": {"error": "exact demand requires one varying meter per workload"},
+      "expected": {
+        "forward": {"bands": [[0, 4, "lower"], [5, 5, "same"], [6, 10, "higher"]], "blockers": [[], []], "meters": [[], ["host/visits"]], "evaluations": 10, "meter_evaluations": 10},
+        "reverse": {"bands": [[0, 4, "higher"], [5, 5, "same"], [6, 10, "lower"]], "blockers": [[], []], "meters": [["host/visits"], []], "evaluations": 10, "meter_evaluations": 10},
+        "both-fixed": {"bands": [[0, 1000000000000, "lower"]], "blockers": [[], []], "meters": [[], []], "evaluations": 3, "meter_evaluations": 0},
+        "unknown-fixed": {"bands": [[0, 10, "unknown"]], "blockers": [["unknown-fixed-usage"], []], "meters": [[], ["host/visits"]], "evaluations": 0, "meter_evaluations": 0},
+        "rounded-fixed": {"bands": [[0, 3, "lower"], [4, 4, "same"], [5, 10, "higher"]], "blockers": [[], []], "meters": [[], ["host/visits"]], "evaluations": 10, "meter_evaluations": 10},
+        "stale": {"bands": [[0, 10, "unknown"]], "blockers": [["stale-pricing"], ["stale-pricing"]], "meters": [[], ["host/visits"]], "evaluations": 0, "meter_evaluations": 0},
+        "partial": {"bands": [[0, 10, "unknown"]], "blockers": [["incomplete-coverage"], []], "meters": [[], ["host/visits"]], "evaluations": 0, "meter_evaluations": 0},
+        "cli": {"bands": [[0, 4, "lower"], [5, 5, "same"], [6, 10, "higher"]], "blockers": [[], []], "meters": [[], ["host/visits"]], "evaluations": 10, "meter_evaluations": 10}
+      }
+    }
+  }
+}
