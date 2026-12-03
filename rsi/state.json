@@ -438,6 +438,7 @@
       "suite": "durable-object-compute-tariff"
     },
     "durable-object-cursor-evidence": {
+      "baseline_commit": "4bd69abf7adb7ee0a3f3c241684a175e0f4ce884",
       "estimate": {
         "confidence": ".94",
         "effort_usd": 1,
@@ -451,8 +452,12 @@
         "seconds": 45,
         "tokens": 6000
       },
+      "evidence": "rsi/evidence/durable-object-cursor-evidence.json",
+      "evidence_sha256": "cebef86d0cbfa93105c8c6e6889eb51ceccc35ce8266130d654d56b0868998c7",
+      "experiment_elapsed_ms": "71",
       "hypothesis": "Preserving early SQLite cursor counters as lower bounds can keep an incomplete snapshot from falsely passing a policy, while letting genuinely bounded pages and already-exceeded limits be decided.",
-      "status": "queued",
+      "protocol_anchor": "9931164a53126c7af2e53589f5d577c592875249",
+      "status": "accepted",
       "suite": "durable-object-cursor-evidence"
     },
     "durable-object-duration-replay": {

@@ -1,0 +1,182 @@
+{
+  "baseline_commit": "4bd69abf7adb7ee0a3f3c241684a175e0f4ce884",
+  "candidate_base": "de836f9c1b87d118d55d8d802ed55f2109f00c6e",
+  "candidate_dirty": false,
+  "elapsed_ms": 71,
+  "passed": true,
+  "protocol_anchor": "9931164a53126c7af2e53589f5d577c592875249",
+  "protocol_digest": "246006e76012b85c03cbb373b97149934c019ea44a08bc6c11376c39e252755b",
+  "rows": {
+    "cli": true,
+    "excess": "invalid",
+    "failed": {
+      "diagnostics": {
+        "expected": 1,
+        "failed": 1,
+        "observed": 1,
+        "partial": 0
+      },
+      "fingerprints": true,
+      "lower": [
+        0,
+        0
+      ],
+      "partial_scope": true,
+      "values": [
+        null,
+        null
+      ]
+    },
+    "final": {
+      "diagnostics": {
+        "expected": 1,
+        "failed": 0,
+        "observed": 1,
+        "partial": 0
+      },
+      "fingerprints": true,
+      "lower": [
+        null,
+        null
+      ],
+      "partial_scope": true,
+      "values": [
+        6,
+        0
+      ]
+    },
+    "fractional": "invalid",
+    "invalid-status": "invalid",
+    "missing": {
+      "diagnostics": {
+        "expected": 2,
+        "failed": 0,
+        "observed": 1,
+        "partial": 0
+      },
+      "fingerprints": true,
+      "lower": [
+        6,
+        0
+      ],
+      "partial_scope": true,
+      "values": [
+        null,
+        null
+      ]
+    },
+    "mixed": {
+      "diagnostics": {
+        "expected": 2,
+        "failed": 0,
+        "observed": 2,
+        "partial": 1
+      },
+      "fingerprints": true,
+      "lower": [
+        10,
+        2
+      ],
+      "partial_scope": true,
+      "values": [
+        null,
+        null
+      ]
+    },
+    "negative": "invalid",
+    "partial": {
+      "diagnostics": {
+        "expected": 1,
+        "failed": 0,
+        "observed": 1,
+        "partial": 1
+      },
+      "fingerprints": true,
+      "lower": [
+        1,
+        0
+      ],
+      "partial_scope": true,
+      "values": [
+        null,
+        null
+      ]
+    },
+    "partial-field": {
+      "diagnostics": {
+        "expected": 1,
+        "failed": 0,
+        "observed": 1,
+        "partial": 0
+      },
+      "fingerprints": true,
+      "lower": [
+        0,
+        null
+      ],
+      "partial_scope": true,
+      "values": [
+        null,
+        3
+      ]
+    },
+    "policy": [
+      [
+        "pass",
+        true
+      ],
+      [
+        "unknown",
+        false
+      ],
+      [
+        "violation",
+        false
+      ],
+      [
+        "violation",
+        false
+      ]
+    ],
+    "private-field": "invalid",
+    "unknown-expected": {
+      "diagnostics": {
+        "expected": null,
+        "failed": 0,
+        "observed": 1,
+        "partial": 0
+      },
+      "fingerprints": true,
+      "lower": [
+        6,
+        0
+      ],
+      "partial_scope": true,
+      "values": [
+        null,
+        null
+      ]
+    },
+    "zero": {
+      "diagnostics": {
+        "expected": 0,
+        "failed": 0,
+        "observed": 0,
+        "partial": 0
+      },
+      "fingerprints": true,
+      "lower": [
+        null,
+        null
+      ],
+      "partial_scope": true,
+      "values": [
+        0,
+        0
+      ]
+    }
+  },
+  "suite": "durable-object-cursor-evidence",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
