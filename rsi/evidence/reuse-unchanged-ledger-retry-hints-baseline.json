@@ -1,0 +1,460 @@
+{
+  "candidate_base": "d73b89fc010d8133265e6bd827077648c5bcfaab",
+  "candidate_dirty": false,
+  "elapsed_ms": 11,
+  "passed": null,
+  "protocol_anchor": "d73b89fc010d8133265e6bd827077648c5bcfaab",
+  "protocol_digest": "16957d9ba837212ee47d3374faf8431d44e299bcbc68544c6f0ccbd34697522a",
+  "rows": {
+    "changes-time": {
+      "clocks": 3,
+      "decisions": [
+        [
+          "deferred",
+          null,
+          77,
+          false
+        ],
+        [
+          "deferred",
+          null,
+          77,
+          false
+        ],
+        [
+          "deferred",
+          null,
+          77,
+          false
+        ]
+      ],
+      "ledger": [
+        {
+          "cpu": 0,
+          "requests": 0,
+          "tokens": 0,
+          "transfer": 0
+        },
+        {
+          "cpu": 0,
+          "requests": 0,
+          "tokens": 0,
+          "transfer": 0
+        },
+        false,
+        []
+      ],
+      "retry_reads": 9
+    },
+    "disabled": {
+      "clocks": 2,
+      "decisions": [
+        [
+          "deferred",
+          null,
+          null,
+          false
+        ],
+        [
+          "deferred",
+          null,
+          null,
+          false
+        ]
+      ],
+      "ledger": [
+        {
+          "cpu": 0,
+          "requests": 0,
+          "tokens": 0,
+          "transfer": 0
+        },
+        {
+          "cpu": 0,
+          "requests": 0,
+          "tokens": 0,
+          "transfer": 0
+        },
+        false,
+        []
+      ],
+      "retry_reads": 0
+    },
+    "duplicate": {
+      "clocks": 3,
+      "decisions": [
+        [
+          "deferred",
+          null,
+          82,
+          false
+        ],
+        [
+          "duplicate",
+          "keep",
+          null,
+          false
+        ],
+        [
+          "deferred",
+          null,
+          82,
+          false
+        ]
+      ],
+      "ledger": [
+        {
+          "cpu": 4,
+          "requests": 4,
+          "tokens": 4,
+          "transfer": 4
+        },
+        {
+          "cpu": 0,
+          "requests": 0,
+          "tokens": 0,
+          "transfer": 0
+        },
+        false,
+        [
+          [
+            "book",
+            "keep",
+            "{\"requests\":4,\"transfer\":4,\"cpu\":4,\"tokens\":4}",
+            null
+          ]
+        ]
+      ],
+      "retry_reads": 6
+    },
+    "mixed-eligibility": {
+      "clocks": 2,
+      "decisions": [
+        [
+          "deferred",
+          null,
+          null,
+          false
+        ],
+        [
+          "deferred",
+          null,
+          null,
+          false
+        ]
+      ],
+      "ledger": [
+        {
+          "cpu": 0,
+          "requests": 0,
+          "tokens": 0,
+          "transfer": 0
+        },
+        {
+          "cpu": 0,
+          "requests": 0,
+          "tokens": 0,
+          "transfer": 0
+        },
+        false,
+        []
+      ],
+      "retry_reads": 0
+    },
+    "none-cached": {
+      "clocks": 4,
+      "decisions": [
+        [
+          "deferred",
+          null,
+          null,
+          false
+        ],
+        [
+          "deferred",
+          null,
+          null,
+          false
+        ],
+        [
+          "deferred",
+          null,
+          null,
+          false
+        ],
+        [
+          "deferred",
+          null,
+          null,
+          false
+        ]
+      ],
+      "ledger": [
+        {
+          "cpu": 0,
+          "requests": 0,
+          "tokens": 0,
+          "transfer": 0
+        },
+        {
+          "cpu": 0,
+          "requests": 0,
+          "tokens": 0,
+          "transfer": 0
+        },
+        false,
+        []
+      ],
+      "retry_reads": 12
+    },
+    "reservation-invalidates": {
+      "clocks": 3,
+      "decisions": [
+        [
+          "deferred",
+          null,
+          77,
+          false
+        ],
+        [
+          "admitted",
+          "keep",
+          null,
+          true
+        ],
+        [
+          "deferred",
+          null,
+          82,
+          false
+        ]
+      ],
+      "ledger": [
+        {
+          "cpu": 4,
+          "requests": 4,
+          "tokens": 4,
+          "transfer": 4
+        },
+        {
+          "cpu": 0,
+          "requests": 0,
+          "tokens": 0,
+          "transfer": 0
+        },
+        false,
+        [
+          [
+            "book",
+            "keep",
+            "{\"requests\":4,\"transfer\":4,\"cpu\":4,\"tokens\":4}",
+            null
+          ]
+        ]
+      ],
+      "retry_reads": 6
+    },
+    "same-second-deferred": {
+      "clocks": 16,
+      "decisions": [
+        [
+          "deferred",
+          null,
+          77,
+          false
+        ],
+        [
+          "deferred",
+          null,
+          77,
+          false
+        ],
+        [
+          "deferred",
+          null,
+          77,
+          false
+        ],
+        [
+          "deferred",
+          null,
+          77,
+          false
+        ],
+        [
+          "deferred",
+          null,
+          77,
+          false
+        ],
+        [
+          "deferred",
+          null,
+          77,
+          false
+        ],
+        [
+          "deferred",
+          null,
+          77,
+          false
+        ],
+        [
+          "deferred",
+          null,
+          77,
+          false
+        ],
+        [
+          "deferred",
+          null,
+          77,
+          false
+        ],
+        [
+          "deferred",
+          null,
+          77,
+          false
+        ],
+        [
+          "deferred",
+          null,
+          77,
+          false
+        ],
+        [
+          "deferred",
+          null,
+          77,
+          false
+        ],
+        [
+          "deferred",
+          null,
+          77,
+          false
+        ],
+        [
+          "deferred",
+          null,
+          77,
+          false
+        ],
+        [
+          "deferred",
+          null,
+          77,
+          false
+        ],
+        [
+          "deferred",
+          null,
+          77,
+          false
+        ]
+      ],
+      "ledger": [
+        {
+          "cpu": 0,
+          "requests": 0,
+          "tokens": 0,
+          "transfer": 0
+        },
+        {
+          "cpu": 0,
+          "requests": 0,
+          "tokens": 0,
+          "transfer": 0
+        },
+        false,
+        []
+      ],
+      "retry_reads": 48
+    },
+    "separate-transactions": {
+      "clocks": 2,
+      "decisions": [
+        [
+          "deferred",
+          null,
+          77,
+          false
+        ],
+        [
+          "deferred",
+          null,
+          82,
+          false
+        ]
+      ],
+      "ledger": [
+        {
+          "cpu": 0,
+          "requests": 0,
+          "tokens": 0,
+          "transfer": 0
+        },
+        {
+          "cpu": 4,
+          "requests": 4,
+          "tokens": 4,
+          "transfer": 4
+        },
+        false,
+        []
+      ],
+      "retry_reads": 6
+    },
+    "zero-reservation-keeps": {
+      "clocks": 3,
+      "decisions": [
+        [
+          "deferred",
+          null,
+          77,
+          false
+        ],
+        [
+          "admitted",
+          "keep",
+          null,
+          true
+        ],
+        [
+          "deferred",
+          null,
+          77,
+          false
+        ]
+      ],
+      "ledger": [
+        {
+          "cpu": 0,
+          "requests": 0,
+          "tokens": 0,
+          "transfer": 0
+        },
+        {
+          "cpu": 0,
+          "requests": 0,
+          "tokens": 0,
+          "transfer": 0
+        },
+        false,
+        [
+          [
+            "book",
+            "keep",
+            "{\"requests\":0,\"transfer\":0,\"cpu\":0,\"tokens\":0}",
+            null
+          ]
+        ]
+      ],
+      "retry_reads": 6
+    }
+  },
+  "suite": "reuse-unchanged-ledger-retry-hints",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
