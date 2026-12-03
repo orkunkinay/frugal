@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "suites": {
+    "monotone-usage-charge-bounds": {
+      "scenarios": [
+        "exact-budget",
+        "bounded-complete",
+        "exceeds-with-missing",
+        "partial-cannot-clear",
+        "missing-rate",
+        "missing-fee",
+        "unknown-vs-zero",
+        "stale",
+        "bad-unit",
+        "bad-coverage",
+        "third-of-a-dollar",
+        "seeded"
+      ],
+      "quality": "Use monotone exact tariff curves and one shared credit per account to bound modeled charges. Preserve unknown upper bounds for partial scope and stale tariffs, do not treat precise prices as measurements, and decide budgets using exact rationals before rounding for display.",
+      "trials": 100,
+      "minimum_above": 25,
+      "minimum_within": 25,
+      "expected": {
+        "exact-budget": [
+          "10",
+          "10",
+          "within",
+          false,
+          1
+        ],
+        "bounded-complete": [
+          "10",
+          "20",
+          "within",
+          false,
+          1
+        ],
+        "exceeds-with-missing": [
+          "26",
+          null,
+          "above",
+          false,
+          1
+        ],
+        "partial-cannot-clear": [
+          "10",
+          null,
+          "uncertain",
+          false,
+          1
+        ],
+        "missing-rate": [
+          "27",
+          null,
+          "above",
+          false,
+          1
+        ],
+        "missing-fee": [
+          "17",
+          null,
+          "uncertain",
+          false,
+          1
+        ],
+        "unknown-vs-zero": [
+          "10",
+          null,
+          "uncertain",
+          false,
+          1
+        ],
+        "stale": [
+          null,
+          null,
+          "unknown",
+          true,
+          1
+        ],
+        "bad-unit": "invalid",
+        "bad-coverage": "invalid",
+        "third-of-a-dollar": [
+          "0.333333333333333333333333333333",
+          "0.333333333333333333333333333334",
+          "above",
+          false,
+          1
+        ]
+      }
+    }
+  }
+}
