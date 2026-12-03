@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "suites": {
+    "durable-object-external-gate-signal": {
+      "scenarios": ["real", "direct", "typed-alias", "multiple", "unrelated-timer", "no-module", "other-base", "ordinary", "storage", "constructor", "static", "nested-gate", "nested-call", "comment", "string", "different-receiver", "shadowed-global", "shadowed-argument", "constructor-metadata"],
+      "quality": "Identify a directly awaited network-style fetch at the start of an inline gate callback in a Cloudflare Durable Object request handler. Preserve source privacy and prior findings, and avoid standalone waits, storage operations, constructors, static methods, uncalled nested code and known fetch shadows. Surface the relevant lesson without more source reads.",
+      "lines": {
+        "real": [21],
+        "direct": [4],
+        "typed-alias": [4],
+        "multiple": [4, 5],
+        "unrelated-timer": [4],
+        "no-module": [],
+        "other-base": [],
+        "ordinary": [],
+        "storage": [],
+        "constructor": [],
+        "static": [],
+        "nested-gate": [],
+        "nested-call": [],
+        "comment": [],
+        "string": [],
+        "different-receiver": [],
+        "shadowed-global": [],
+        "shadowed-argument": [],
+        "constructor-metadata": []
+      }
+    }
+  }
+}
