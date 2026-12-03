@@ -84,7 +84,7 @@ Run `python3 -m unittest discover -s tests -v` and `python3 benchmarks/run.py`. 
 - A 12-thread SQLite run admitted 100 of 250 attempts under a 1,000-unit reservation budget with zero recorded overshoot. A separate local PostgreSQL run exercised the shared ledger across three governor instances.
 - Ambleout's three listing routes accounted for 93.6% of outbound origin bytes in a live Vercel query. In the archived local replay, a 561-request human workload went from 480 to 9 simulated origin invocations and from 28.70 MB to 0.63 MB of origin transfer. Production savings remain unmeasured in this study.
 
-Use `compare-workloads` for a projected comparison that matches demand and includes shifted costs. Use `marginal-price` to bound how much one operation could add to a bill given current usage and pricing tiers. [Comparison inputs](references/model.md#compare-projected-workloads-at-matched-demand) · [Marginal pricing](references/model.md#price-the-next-operation)
+Use `compare-workloads` for a projected comparison that matches demand and includes shifted costs. Use `marginal-price` to bound how much one operation could add to a bill given current usage and pricing tiers. [Comparison inputs](references/compare-workloads.md#compare-projected-workloads-at-matched-demand) · [Marginal pricing](references/model.md#price-the-next-operation)
 
 See [benchmark methods and results](benchmarks/README.md) and the [Ambleout case study](docs/ambleout.md). The comparative Codex and Claude Code trials are prepared and unrun.
 
@@ -99,6 +99,7 @@ The local improvement loop stores conditional lessons, rejected hypotheses, pinn
 | Setup and activation | [Skill entrypoint](SKILL.md) · [Troubleshooting](docs/status.md#troubleshooting) |
 | Provider data and catalog coverage | [Providers](references/providers.md) |
 | Equations, pricing, and forecasts | [Model inputs](references/model.md) |
+| Cost comparisons and delivery replays | [Compare workloads](references/compare-workloads.md) · [Replay delivery](references/delivery-replays.md) |
 | Financial regression tests and CI | [Policy and baselines](references/policy.md) |
 | Reservations, queues, and rollback | [Runtime integration](references/runtime.md) |
 | Design and differentiation | [Research](docs/research.md) |

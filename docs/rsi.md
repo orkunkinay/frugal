@@ -765,6 +765,8 @@ Compact scan and lesson output preserved the JSON payload and existing defaults 
 
 The provider reference now links to focused guides. All 18 topic bodies and heading destinations matched the original. One index and one guide took 1,717–3,149 text tokens, down from 11,523 for the original whole reference. Selecting a guide directly from `SKILL.md` skips the index, with 85 more tokens in the entrypoint to support direct links. The paired replay took 196 ms. A mixed-provider investigation can still require several guides. [Reference-path evidence](../rsi/evidence/provider-reference-progressive-paths.json) · [Agent Skills progressive disclosure](https://agentskills.io/specification#progressive-disclosure)
 
+Modeling, architecture comparisons and delivery replays now have separate guides. All 17 topic bodies and legacy anchors matched. Reading the skill and the comparison guide took 2,923 text tokens, while the delivery guide took 3,698 and the core model guide took 4,920. The previous combined path used 10,283. The skill entrypoint added 20 tokens. Both project-local install paths exposed the new guides. The paired replay took 379 ms. [Model reference evidence](../rsi/evidence/model-reference-progressive-paths.json)
+
 Eight direct R2 S3 client fixtures now select the R2 service in full and brief scans of JavaScript or TypeScript. Twelve controls, including lookalike hosts and dynamic options, stayed unchanged. Existing Wrangler binding evidence, file reads and ordinary findings were preserved. The full report adds a graph edge and keeps endpoint and credential strings private. The paired suite took 75 ms. [Redacted discovery evidence](../rsi/evidence/cloudflare-r2-sdk-endpoint-evidence.json) · [Official endpoint forms](https://developers.cloudflare.com/r2/api/tokens/)
 
 The Python follow-up found six explicit `boto3` configurations and kept 13 other cases unchanged. Full and brief scans each read and parsed the same source file once. The cases included aliases, conflicting bindings and secret-like literals. The suite took 17 ms, and the JavaScript endpoint controls still passed. [Python discovery evidence](../rsi/evidence/cloudflare-r2-boto3-endpoint-evidence.json)
@@ -1094,6 +1096,7 @@ python3 benchmarks/rsi_usage_partitions.py --anchor 96a7b1b --baseline a17525a
 python3 benchmarks/rsi_token_partitions.py --anchor e98be4d --baseline dab062c
 python3 benchmarks/rsi_compact_tool_json.py --anchor 8a3ada3 --baseline 8e1ef22
 python3 benchmarks/rsi_provider_reference_paths.py --anchor 7f4c846 --baseline 7731d05
+python3 benchmarks/rsi_model_reference_paths.py --anchor 0654a66 --baseline 6c19ee1
 python3 benchmarks/rsi_r2_sdk_endpoint.py --anchor 5303140 --baseline d2290e6
 python3 benchmarks/rsi_r2_boto3_endpoint.py --anchor 311a569 --baseline e7a1627
 python3 benchmarks/rsi_r2_access_log.py --anchor fb1a7c7 --baseline b4123ab
