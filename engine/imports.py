@@ -304,13 +304,17 @@ def compare_vercel_attribution(document):
         return result
 
 
-def cloudflare_export_rows(response, dataset):
+def cloudflare_export_account(response):
     if response.get("errors") not in (None, []):
         raise ValueError("Cloudflare Analytics response contains errors")
     accounts = response["data"]["viewer"]["accounts"]
-    if not isinstance(accounts, list) or len(accounts) != 1:
+    if not isinstance(accounts, list) or len(accounts) != 1 or not isinstance(accounts[0], dict):
         raise ValueError("expected an export scoped to one Cloudflare account")
-    return accounts[0][dataset]
+    return accounts[0]
+
+
+def cloudflare_export_rows(response, dataset):
+    return cloudflare_export_account(response)[dataset]
 
 
 def cloudflare_snapshot(document):
