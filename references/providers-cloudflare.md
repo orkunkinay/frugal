@@ -83,3 +83,9 @@ Run `python3 scripts/frugal.py replay-durable-duration examples/durable-object-d
 Compare equivalent message handling, connection availability and state recovery before replacing standard sockets. Keep other blockers and wake work in the model. The replay gives projected duration and bounds for the supplied window. Price requests, storage, and monthly account usage separately. [Duration replay evidence](../rsi/evidence/durable-object-duration-replay.json) · [Cloudflare hibernation behavior](https://developers.cloudflare.com/durable-objects/best-practices/websockets/#how-hibernation-works)
 
 `saved_duration_bounds_ms` and `saved_gb_s_bounds` bound the signed reduction from baseline to candidate. A negative bound allows the candidate to use more compute. Unknown shared spans must apply equally to both variants for these bounds to be valid. Use each variant's account-level usage and billing blocks to compare charges. [Paired replay evidence](../rsi/evidence/durable-object-paired-duration-bounds.json)
+
+### Review native spending limits
+
+A Durable Objects spending limit applies across an account and can affect other apps that share it. After enforcement takes effect, new stub requests, SQLite queries and new alarms can fail. Open WebSockets, running requests and legacy key-value operations can continue to incur charges. Stored data and the Workers subscription are outside the cap. [Cloudflare behavior](https://developers.cloudflare.com/durable-objects/platform/spend-management/)
+
+Cloudflare can discard alarms held past its seven-day recovery window. Keep the intent for important work in durable state and test how resuming the application finds that work and executes it once. Include pending work and existing connections when evaluating an application-level budget guard. [Alarm recovery](https://developers.cloudflare.com/durable-objects/platform/spend-management/#alarm-recovery) · [Frugal runtime workflow](runtime.md)
