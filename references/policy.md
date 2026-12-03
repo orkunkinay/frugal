@@ -29,6 +29,8 @@ For write replays with WAL instrumentation, check `postgres/wal_bytes` with unit
 
 For telemetry changes, compare emitted bytes while checking response and required diagnostic fingerprints independently. The example replays the same incoming workload and preserves request summaries, identified failure details, and audit records while reducing optional log output. Choose a trusted collector at the relevant measurement stage. A valid result still depends on the collector reporting uncompressed ingestion and network transfer as distinct measurements. [Example policy](../examples/telemetry-policy.json) · [Measured fixture](../rsi/evidence/measured-telemetry-quality-policy.json)
 
+Use cumulative counters for a small set of outcome totals when intermediate delivery can fail. Keep required request diagnostics separately. A later snapshot can recover skipped counts within the same producer generation. Verify generation identity and close evidence before declaring complete counts, and account for resets and missing final snapshots. Prefer a compatible existing metrics SDK. Brief streams may send more data when converted to snapshots. [Matched delivery replay](../rsi/evidence/cumulative-outcome-telemetry.json) · [OpenTelemetry resets and gaps](https://opentelemetry.io/docs/specs/otel/metrics/data-model/#resets-and-gaps)
+
 ```sh
 python3 scripts/frugal.py scan . --base origin/main
 python3 scripts/frugal.py check frugal.json candidate.json --kind measured --baseline baseline.json

@@ -632,6 +632,8 @@ Naively deferring reads of mutable state changed the historical diagnostic value
 
 A measured release policy combined request and diagnostic fingerprints with a log-byte cap and regression rule. It passed the optional-detail fixture and blocked whole-request sampling, missing audit evidence, altered demand, and a mismatched time window. A valid exception on a 470-byte increase still failed when diagnostics differed. A deliberately incorrect 345-byte compressed counter passed even though uncompressed output was 35,317 bytes. The policy depends on the measurement boundary being correct. Ten controls took 8 ms. [Policy evidence](../rsi/evidence/measured-telemetry-quality-policy.json) · [Runnable example](../examples/telemetry-policy.json)
 
+A cumulative outcome prototype retained exact totals in all 80 generated traces, compared with 40 for individual records under matched intermediate delivery losses. It emitted 121,166 bytes versus 230,215. A single-event stream grew from 62 to 66 bytes. An unobserved close, missing generation or conflicting duplicate left the result partial. The 13 ms local comparison covers selected counters and preserves a separate role for detailed diagnostics. [Cumulative replay evidence](../rsi/evidence/cumulative-outcome-telemetry.json) · [OpenTelemetry counter semantics](https://opentelemetry.io/docs/specs/otel/metrics/data-model/#temporality)
+
 The Cloudflare Queues tariff reproduced the published $35.60 and $239.60 operation examples. Separate controls established the shared operation allowance, the additional queue charge, and unknown totals when account queue counts are missing. The nine controls took 1 ms. Pricing uses provided operation counts and keeps compute and downstream charges separate. [Queues evidence](../rsi/evidence/cloudflare-queues-monthly-pricing.json) · [Official pricing](https://developers.cloudflare.com/queues/platform/pricing/)
 
 Two fixtures had the same message count and an average payload of 64 KB. The uniform fixture used six billed operations. The fixture with a message above the cutoff used nine. A ten-message batch with one retry per message and three empty pulls modeled 83 operations. The replay matched all 100 independently enumerated chunk and metadata cases. It left the upper total open for incomplete coverage and unknown empty pulls. The 16 controls and seeded cases took 29 ms. These figures use explicit operation and size assumptions. [Chunk evidence](../rsi/evidence/queue-per-message-chunk-accounting.json)
@@ -953,6 +955,7 @@ python3 benchmarks/rsi_wrangler_observability.py --anchor 7edd848 --baseline 1f9
 python3 benchmarks/rsi_outcome_telemetry.py --anchor 7a29e3b --baseline 028b3f5
 python3 benchmarks/rsi_telemetry_snapshot.py --anchor 8fac84c --baseline 7912096
 python3 benchmarks/rsi_telemetry_policy_gate.py --anchor c0dec63 --baseline 2ba0a9a
+python3 benchmarks/rsi_cumulative_outcomes.py --anchor a1485ca --baseline 5a042d6
 python3 benchmarks/rsi_cloudflare_queues_pricing.py --anchor 952fe33 --baseline 7165cca
 python3 benchmarks/rsi_queue_message_chunks.py --anchor 3872b7b --baseline a37083d
 python3 benchmarks/rsi_queue_ack_isolation.py --anchor d168aff --baseline d30b21c
