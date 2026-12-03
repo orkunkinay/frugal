@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "suites": {
+    "compact-context-cli-json": {
+      "scenarios": ["empty-scan", "brief-scan", "full-scan", "tag-lessons", "route-lessons"],
+      "quality": "Preserve canonical JSON payloads, exit status and the default serialized reports. Opt-in compact reports occupy one line and cut local tokenizer counts without changing findings, Unicode data, route lesson mapping or the caller's byte cap.",
+      "tokenizer_version": "0.12.0",
+      "encodings": ["o200k_base", "cl100k_base"],
+      "maximum_token_percent": 90
+    }
+  }
+}

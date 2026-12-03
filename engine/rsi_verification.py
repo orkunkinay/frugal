@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "compact-context-cli-json": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                 "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "token-usage-partition-handoff": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                       "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "reviewed-usage-partition-quotes": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -348,6 +350,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "compact-context-cli-json": ("rsi/compact-context-cli-protocol-v1.json", "benchmarks/rsi_compact_tool_json.py"),
     "token-usage-partition-handoff": ("rsi/token-partition-protocol-v1.json", "benchmarks/rsi_token_partitions.py"),
     "reviewed-usage-partition-quotes": ("rsi/usage-partition-quote-protocol-v1.json", "benchmarks/rsi_usage_partitions.py"),
     "conserved-linear-usage-charges": ("rsi/conserved-usage-protocol-v1.json", "benchmarks/rsi_conserved_usage.py"),
@@ -1113,6 +1116,15 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "compact-context-cli-json":
+            passed = True
+            for name, row in rows.items():
+                default, compact = row["default"], row["compact"]
+                passed &= (default == reference[name]["default"] and reference[name]["compact"] is None
+                           and compact["payload"] == default["payload"] and compact["lines"] == 1
+                           and compact["bytes"] < default["bytes"] and all(
+                               compact["tokens"][encoder] * 100 <= default["tokens"][encoder] * contract["maximum_token_percent"]
+                               for encoder in contract["encodings"]))
         elif suite == "token-usage-partition-handoff":
             passed = (rows == contract["expected"] and all(
                 old is None for name, old in reference.items() if name != "handoff")
