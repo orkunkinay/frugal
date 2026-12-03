@@ -979,29 +979,6 @@
       "status": "rejected",
       "suite": "reviewed-shared-meter-ranges"
     },
-    "rounded-crossover-boundary-refinement": {
-      "baseline_commit": "b82c7260e93d5bacb9d9e99ed408a3a181cd8adf",
-      "estimate": {
-        "confidence": ".89",
-        "effort_usd": 2,
-        "experiment_usd": 0,
-        "generalisability": ".83",
-        "impact_usd": 74,
-        "implementation_usd": 5,
-        "information_usd": 25,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 58,
-        "tokens": 8000
-      },
-      "evidence": "rsi/evidence/rounded-crossover-boundary-refinement.json",
-      "evidence_sha256": "18b0e0b78e7129e11902a98a0ab477b8a60ff4bc5d6ca0840fc4cebd44bbcccc",
-      "experiment_elapsed_ms": "200",
-      "hypothesis": "A wide uncertain price band can contain very few billing-block changes. Split it at those changes and solve each remaining continuous comparison without visiting every demand reading.",
-      "protocol_anchor": "3237392e3be11a36cded8f093222c98c6eac7879",
-      "status": "accepted",
-      "suite": "rounded-crossover-boundary-refinement"
-    },
     "route-lesson-coverage-packing": {
       "baseline_commit": "6c4b3455b6169c768eac3cd10212194868b25883",
       "estimate": {
