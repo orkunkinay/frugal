@@ -26,7 +26,7 @@ With an existing scan or trace JSON file, use `retrieve --from-scan report.json 
 
 A trace covering multiple routes supplies one combined set of topics and one shared lesson limit. Use individual trace reports when each route needs a separate investigation.
 
-For the first choice per route, use `retrieve --from-scan batch-trace.json --per-trace --limit 3`. Frugal applies the individual ranking, includes each selected lesson body once, and maps trace paths to lesson IDs under `trace_lessons`. When the cap binds, it gives priority to lessons that are the first choice for the most routes. A null assignment means a route had no matching lesson or its first choice was outside the limit. Keep the report local if its paths are private.
+For the first choice per route, use `retrieve --from-scan batch-trace.json --per-trace --limit 3`. Frugal applies the individual ranking, includes each selected lesson body once, and maps trace paths to lesson IDs under `trace_lessons`. With a byte cap, Frugal selects the bundle that covers the most first-choice routes within both limits. It keeps its usual ranking when that bundle already reaches the same coverage. A null assignment means a route had no matching lesson or its first choice was outside the limit. Keep the report local if its paths are private.
 
 Some lessons list `requires_trace_topics` when their advice depends on a specific signal. Individually scoped retrieval requires at least one of those topics from the route evidence or your explicit tags. A generic hosting signal alone cannot select trigger-specific advice. A plain tag search remains available when you are investigating evidence beyond the trace.
 

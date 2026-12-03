@@ -392,6 +392,15 @@ The website pricing test now follows the displayed Workers profile and retrieval
 
 For grouped route traces, Frugal looks up one shared lesson set. The four-route fixture used one lookup instead of four and returned 378 bytes instead of 1,506. Mixed-provider and mixed-schedule inputs retained every expected lesson. The single-route report was identical and invalid batches made zero lookups. The byte counts measure serialized output from the fixture. [Evidence](../rsi/evidence/batch-trace-guidance.json)
 
+An exact bundle allocation under the same byte cap covered 335 first-choice routes across 100 generated batches, up from 328 with greedy packing. It matched the independent exhaustive selection in all 100 cases. With the same limit of 876 lesson bytes, one fixture went from three to four covered routes while using 270 bytes. The capped search only rearranges already selected route lessons. Uncapped results stayed identical. [Coverage evidence](../rsi/evidence/route-lesson-coverage-packing.json)
+
+In a separate 12-repeat local profile, uncapped retrieval was approximately 11.4 µs before and after. The three-to-four route fixture rose from 21.6 to 27.9 µs while emitting 606 fewer lesson bytes. The 16-route profile went from 191.7 to 215.5 µs and covered two extra routes. It used 48 more bytes, within the original cap. These samples measure local CPU time and serialized lesson bytes. They leave billed agent tokens and net savings open. [Profile and samples](../rsi/evidence/route-context-local-profile.json)
+
+```sh
+python3 benchmarks/rsi_route_context_allocation.py --anchor cb538fa --baseline 6c4b345
+python3 benchmarks/profile_route_context.py
+```
+
 ## Comparable measured windows
 
 A 12-hour run previously looked cheaper than a 24-hour baseline. The optional measured window gate rejected the comparison and retained the absolute cap result. It accepts equal spans in duration mode and requires the same UTC endpoints in exact mode. Missing windows stay unknown and demand matching still applies. [Evidence](../rsi/evidence/measured-window-match.json)
