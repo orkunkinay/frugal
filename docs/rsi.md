@@ -462,6 +462,8 @@ When several pins lie beyond the first 512 commits, the deep audit can walk from
 
 A 61-decision clean audit used 159 checked worktree reads instead of 382 and requested 579,686 bytes instead of 1,042,857. The result matched. Reused files were read again before reporting. When a file changed during the replay, the audit retried without reuse, flagged all 54 affected decisions and made 400 reads. Six alternating full CLI runs produced overlapping times, with medians of 135.1 and 133.5 ms. The saved result establishes fewer reads in the clean case. [Shared read and mutation evidence](../rsi/evidence/shared-verified-worktree-pin-reads.json) · [Timing samples](../rsi/evidence/shared-verified-worktree-pin-timing.json)
 
+Deep audit now prepares Git history when the first receipt reaches frozen verification. Four controls with checksum failures, missing files, malformed JSON or an unsupported report version made zero Git calls, down from two each. The clean and mixed controls kept four calls, and quick audit kept zero. Every issue and all 61 receipt checks matched across the seven controls. The paired run took 402 ms. [Deferred preparation evidence](../rsi/evidence/defer-audit-history-until-valid-report.json)
+
 The deep audit now parses the same pinned protocol bytes it compared with the working copy. On the 61-decision checkpoint, it opened protocol files 61 times instead of 122 and read 100,189 instead of 200,378 bytes. Every verdict matched, the modified working copy was still rejected, and checksum-only audit opened no protocol files. The four controls took 217 ms in the recorded run. [Protocol read evidence](../rsi/evidence/single-read-pinned-protocol.json)
 
 The follow-up bounded all 357 working-file comparisons by the verified pin length plus one byte. Both auditors rejected a changed file of the same length. For an oversized fixture, the protocol read dropped from 262,956 to 813 bytes, and the helper read from 266,386 to 4,243. Normal verdicts and returned bytes stayed equal. The seven controls took 2,538 ms in this run, including Git, path instrumentation and the pinned checkpoint audit. The experiment measured read limits and did not establish a wall-clock speedup. [Bounded pin evidence](../rsi/evidence/bounded-worktree-pin-reads.json)
@@ -971,6 +973,7 @@ python3 benchmarks/rsi_bounded_unit_policy.py --anchor 9cbe3a3 --baseline a10992
 python3 benchmarks/rsi_bounded_ratio_policy.py --anchor fddcd9a --baseline 3921794
 python3 benchmarks/rsi_conserved_outcome_ratios.py --anchor c9fa8ee --baseline 182b1e8
 python3 benchmarks/rsi_audit_shared_worktree_reads.py --anchor 87e8553 --baseline 242cba3
+python3 benchmarks/rsi_lazy_audit_history.py --anchor 6667688 --baseline 0628a39
 python3 benchmarks/rsi_cloudflare_queues_pricing.py --anchor 952fe33 --baseline 7165cca
 python3 benchmarks/rsi_queue_message_chunks.py --anchor 3872b7b --baseline a37083d
 python3 benchmarks/rsi_queue_ack_isolation.py --anchor d168aff --baseline d30b21c
