@@ -24,6 +24,7 @@
       "suite": "affine-bill-crossover"
     },
     "aligned-usage-replay": {
+      "baseline_commit": "27a0347d95f942ec1a2b4221047bba3c858ef1c9",
       "estimate": {
         "confidence": ".82",
         "effort_usd": 3,
@@ -37,8 +38,12 @@
         "seconds": 105,
         "tokens": 9500
       },
+      "evidence": "rsi/evidence/aligned-usage-replay.json",
+      "evidence_sha256": "1b46cc59f8dd7e2b12142623366d3d6e520e73dbc54a5c87cc312d3f955a8243",
+      "experiment_elapsed_ms": "95",
       "hypothesis": "Replaying jointly observed usage rates yields useful conditional prices for historical workload mixes that independent meter extremes can obscure.",
-      "status": "queued",
+      "protocol_anchor": "7fdfa3efdc50596747111fb10333578b03c3c7b9",
+      "status": "accepted",
       "suite": "aligned-usage-replay"
     },
     "ambleout-classified-replay-coverage": {
