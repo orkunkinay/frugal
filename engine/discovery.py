@@ -14,12 +14,13 @@ import subprocess
 import tempfile
 
 from .providers import (
-    CLOUDFLARE_D1, CLOUDFLARE_DURABLE_OBJECTS, CLOUDFLARE_OBSERVABILITY, CLOUDFLARE_QUEUES, CLOUDFLARE_R2,
+    CLOUDFLARE_D1, CLOUDFLARE_DURABLE_OBJECTS, CLOUDFLARE_KV, CLOUDFLARE_OBSERVABILITY, CLOUDFLARE_QUEUES, CLOUDFLARE_R2,
     PROVIDERS, WRANGLER_CONFIGS, provider_for,
 )
 
 WRANGLER_PRODUCTS = {"observability": (CLOUDFLARE_OBSERVABILITY, "observability-settings"),
                      "queues": (CLOUDFLARE_QUEUES, "queue-declaration"),
+                     "kv": (CLOUDFLARE_KV, "kv-binding"),
                      "d1": (CLOUDFLARE_D1, "d1-binding"),
                      "durable_objects": (CLOUDFLARE_DURABLE_OBJECTS, "durable-object-binding"),
                      "durable_exports": (CLOUDFLARE_DURABLE_OBJECTS, "durable-object-export")}

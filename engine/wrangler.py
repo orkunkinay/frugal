@@ -12,7 +12,9 @@ COMMENTS = re.compile(f"({JSON_STRING})|//[^\n\r]*|/\\*[\\s\\S]*?\\*/")
 TRAILING_COMMAS = re.compile(rf"({JSON_STRING})|,(?=\s*[\]}}])")
 TELEMETRY_ORDER = ("enabled", "invocation_logs", "head_sampling_rate", "persist", "destinations")
 QUEUE_LIMITS = {"max_batch_size": (1, 100), "max_batch_timeout": (0, 60), "max_retries": (0, 100)}
-WRANGLER_MARKERS = ("r2_buckets", "observability", "queues", "d1_databases", "durable_objects", "durable-object", "\\")
+WRANGLER_MARKERS = (
+    "r2_buckets", "observability", "queues", "kv_namespaces", "d1_databases", "durable_objects", "durable-object", "\\",
+)
 EXPORT_FIELDS = {
     "created": {"storage"}, "expecting-transfer": {"storage", "transfer_from"},
     "deleted": set(), "renamed": {"renamed_to"}, "transferred": {"transferred_to"},
@@ -169,6 +171,34 @@ def d1_declaration(raw):
                  database_id_unresolved=unresolved) if total else {})
 
 
+def kv_declaration(raw):
+    if not isinstance(raw, list):
+        return {}
+    identifiers = {field: dict(present=0, omitted=0, unresolved=0) for field in ("id", "preview_id")}
+    remote = dict(enabled=0, disabled=0, omitted=0, unresolved=0)
+    count = 0
+    for item in raw:
+        if not isinstance(item, dict) or not present_name(item.get("binding")):
+            continue
+        count += 1
+        for field, counts in identifiers.items():
+            if field not in item:
+                counts["omitted"] += 1
+            elif present_name(item[field]):
+                counts["present"] += 1
+            else:
+                counts["unresolved"] += 1
+        if "remote" not in item:
+            remote["omitted"] += 1
+        elif item["remote"] is True:
+            remote["enabled"] += 1
+        elif item["remote"] is False:
+            remote["disabled"] += 1
+        else:
+            remote["unresolved"] += 1
+    return dict(binding_declarations=count, **identifiers, remote=remote) if count else {}
+
+
 def durable_object_declaration(raw):
     bindings = raw.get("bindings") if isinstance(raw, dict) else None
     if not isinstance(bindings, list):
@@ -236,6 +266,7 @@ def wrangler_declarations(filename, source, limits):
         has_r2 = has_r2 or r2_binding(section)
         for name, detail in (("observability", telemetry_declaration(section.get("observability"))),
                              ("queues", queue_declaration(section.get("queues"))),
+                             ("kv", kv_declaration(section.get("kv_namespaces"))),
                              ("d1", d1_declaration(section.get("d1_databases"))),
                              ("durable_objects", durable_object_declaration(section.get("durable_objects"))),
                              ("durable_exports", durable_object_exports(section))):
