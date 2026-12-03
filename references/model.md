@@ -102,6 +102,8 @@ Run `python3 scripts/frugal.py schedule-headroom examples/phased-headroom.json` 
 
 Frugal checks every phase against all overlapping segments. A guaranteed start fits all supplied upper levels. A possible start has no proven conflict with the supplied lower levels. The result lists inclusive start ranges and the earliest guaranteed one. In the example the only valid start is tick one. It puts the heavy phase in the quiet part of the profile. Verify the demand, forecast quality and deadline before scheduling real work. [Scheduling evidence](../rsi/evidence/phase-aware-headroom-scheduling.json)
 
+Use `"duration": [2, 5]` for a phase that can take any whole number of ticks in that range. Frugal guarantees a start only if every timing combination fits the upper load estimates and finishes by the deadline. It reports a possible start when at least one complete timing sequence can fit the lower estimates. Phases run consecutively. A possible start can still fail with a longer run or heavier background demand. [Variable timing evidence](../rsi/evidence/variable-phase-headroom-scheduling.json)
+
 ## Compare architectures
 
 [Architecture comparison guide](compare-workloads.md#compare-architectures)
