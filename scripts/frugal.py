@@ -154,6 +154,9 @@ def cli():
     coverage.add_argument("manifest")
     coverage.add_argument("--measurement", action="store_true", help="export reconciled usage for measured checks")
 
+    outcome_import = commands.add_parser("import-outcome-counters", help="reconcile reviewed cumulative outcome counters")
+    outcome_import.add_argument("export")
+
     compare = commands.add_parser("frontier", help="compare feasible architecture alternatives")
     compare.add_argument("alternatives")
 
@@ -263,6 +266,10 @@ def run(args):
                       "openai-responses": normalize_openai_responses}
         return converters[args.format](load(args.export), include_bounds=args.bounds,
                                        include_partitions=args.partitions), 0
+    if args.command == "import-outcome-counters":
+        from engine.outcome_counters import outcome_measurement
+
+        return outcome_measurement(load(args.export)), 0
     if args.command == "reconcile-usage":
         from engine.reconciliation import reconcile, reconciled_measurement
 
