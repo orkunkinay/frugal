@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "matched-image-width-economics": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                      "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "vercel-flat-cdn-capacity": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                  "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "drain-spool-file-footprint": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -295,6 +297,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "matched-image-width-economics": ("rsi/image-width-mix-protocol-v1.json", "benchmarks/rsi_image_width_mix.py"),
     "vercel-flat-cdn-capacity": ("rsi/vercel-flat-cdn-protocol-v1.json", "benchmarks/rsi_vercel_flat_cdn.py"),
     "drain-spool-file-footprint": ("rsi/drain-spool-files-protocol-v1.json", "benchmarks/rsi_drain_spool_files.py"),
     "bounded-finding-topic-diversity": ("rsi/finding-topic-diversity-protocol-v1.json", "benchmarks/rsi_finding_topic_diversity.py"),
@@ -1040,6 +1043,24 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
         elif suite == "guided-vercel-image-context":
             passed = (rows == contract["expected"] and all(rows[name] == reference[name] for name in contract["unchanged"])
                       and reference["native"] == [["vercel"], ["general-vercel"]])
+        elif suite == "matched-image-width-economics":
+            passed = True
+            for name, expected in contract["expected"].items():
+                row, old = rows[name], reference[name]
+                passed &= (row["candidate"] == row["target"] and old["candidate"] is None
+                           and all(row[field] == old[field] for field in ("full", "target", "transform_only"))
+                           and (row["candidate"]["menu"] if row["candidate"] else None) == expected)
+            for name in ("seeded", "seeded-feasible"):
+                seed, old = rows[name], reference[name]
+                passed &= (seed["cases"] == seed["matched"] == contract["trials"] == old["cases"]
+                           and all(seed[key] == old[key] for key in ("cheaper", "missed_by_transform_only", "unavailable", "targets")))
+            popular = rows["popular-small"]
+            seed = rows["seeded-feasible"]
+            passed &= (popular["transform_only"]["variants"] < popular["candidate"]["variants"]
+                       and number(popular["transform_only"]["charge"]) > number(popular["candidate"]["charge"])
+                       and seed["cheaper"] >= contract["minimum_cheaper"]
+                       and seed["missed_by_transform_only"] >= contract["minimum_missed"]
+                       and rows["seeded"]["unavailable"] >= contract["minimum_unavailable"])
         elif suite == "vercel-flat-cdn-capacity":
             passed = all(rows[name] == dict(requests_only=reference[name]["requests_only"], assessed=expected)
                          and reference[name]["assessed"] is None for name, expected in contract["expected"].items())
