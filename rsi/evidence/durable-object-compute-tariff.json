@@ -1,0 +1,107 @@
+{
+  "baseline_commit": "397a3d4c395cf02bf4ad21c18a866092f7e35c66",
+  "candidate_base": "b3a00c70d1015f857f1291512305983ab23f1a82",
+  "candidate_dirty": false,
+  "elapsed_ms": 1,
+  "passed": true,
+  "protocol_anchor": "5aa223bfe3d61b5809c80f2dcdf90dafc67ba054",
+  "protocol_digest": "30395bd12341e0fa212aac806ce5fbee4df818cf5b6c28c63127ffd7e686cece",
+  "rows": {
+    "allowance": {
+      "blocks": [
+        "0",
+        "0"
+      ],
+      "stale": [],
+      "subtotal": "0",
+      "total": "0",
+      "unknown": []
+    },
+    "bad-unit": "invalid",
+    "first-overage": {
+      "blocks": [
+        "1000000",
+        "1000000"
+      ],
+      "stale": [],
+      "subtotal": "12.65",
+      "total": "12.65",
+      "unknown": []
+    },
+    "hibernating-example": {
+      "blocks": [
+        "21000000",
+        "1000000"
+      ],
+      "stale": [],
+      "subtotal": "20.65",
+      "total": "20.65",
+      "unknown": []
+    },
+    "http-example": {
+      "blocks": [
+        "1000000",
+        "0"
+      ],
+      "stale": [],
+      "subtotal": "5.15",
+      "total": "5.15",
+      "unknown": []
+    },
+    "prior-catalog": "a1d6b954db45bb4425adc8a9253ea4e6f33b956d0b31900b71d38e493c0e1b7c",
+    "scaled-example": {
+      "blocks": [
+        "12000000",
+        "33000000"
+      ],
+      "stale": [],
+      "subtotal": "419.3",
+      "total": "419.3",
+      "unknown": []
+    },
+    "socket-example": {
+      "blocks": [
+        "3000000",
+        "11000000"
+      ],
+      "stale": [],
+      "subtotal": "142.95",
+      "total": "142.95",
+      "unknown": []
+    },
+    "source": {
+      "retrieved": "2026-12-03",
+      "revision": "2026-12-03.3",
+      "source_urls": [
+        "https://developers.cloudflare.com/durable-objects/platform/pricing/"
+      ]
+    },
+    "stale": {
+      "blocks": [
+        "0",
+        "0"
+      ],
+      "stale": [
+        "objects"
+      ],
+      "subtotal": "0",
+      "total": "0",
+      "unknown": []
+    },
+    "unknown-duration": {
+      "blocks": [
+        "1000000",
+        null
+      ],
+      "stale": [],
+      "subtotal": "0.15",
+      "total": null,
+      "unknown": [
+        "objects/duration_gb_s"
+      ]
+    }
+  },
+  "suite": "durable-object-compute-tariff",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

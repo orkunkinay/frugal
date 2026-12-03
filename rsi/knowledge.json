@@ -480,7 +480,7 @@
     "quote-reviewed-whole-meter-partitions": {
       "conditions": "Call quote-usage-bounds only after reviewing disjoint meters, one account and unit per group, and one exact total. Account budgets require trusted coverage, fresh prices, and no unidentified charges. Nonlinear or mixed-credit groups keep wider independent bounds.",
       "evidence": "rsi/evidence/reviewed-usage-partition-quotes.json",
-      "lesson": "The local budget gate resolved the synthetic case with a range of $47\u2013$227 instead of $7\u2013$287. Twenty-one controls covered missing and stale tariffs, separate account credits, invalid relationships, exact fractional charges, and the ordinary quote path.",
+      "lesson": "The local budget gate resolved the synthetic case with a range of $47–$227 instead of $7–$287. Twenty-one controls covered missing and stale tariffs, separate account credits, invalid relationships, exact fractional charges, and the ordinary quote path.",
       "status": "validated",
       "tags": [
         "billing",
@@ -609,6 +609,18 @@
         "cloudflare",
         "discovery",
         "configuration"
+      ]
+    },
+    "round-durable-object-compute-after-account-allowances": {
+      "conditions": "Use reviewed rated requests and billable object duration in GB-seconds. Pool each meter per paid account and count the Workers subscription once. Include calling Workers, storage and other products separately. The provider examples are distinct workloads.",
+      "evidence": "rsi/evidence/durable-object-compute-tariff.json",
+      "lesson": "The dated profile reproduced Cloudflare's four compute examples at $5.15, $142.95, $419.30 and $20.65 with one subscription. An extra request and 0.001 GB-s above their allowances added two complete blocks in the local model.",
+      "status": "validated",
+      "tags": [
+        "billing",
+        "cloudflare",
+        "pricing",
+        "websockets"
       ]
     },
     "route-reference-context-by-provider": {
