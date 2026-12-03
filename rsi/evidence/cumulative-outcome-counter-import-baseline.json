@@ -1,0 +1,28 @@
+{
+  "candidate_base": "95e793e042ae42aac202e5b9f6193ff80580a461",
+  "candidate_dirty": false,
+  "elapsed_ms": 0,
+  "passed": null,
+  "protocol_anchor": "95e793e042ae42aac202e5b9f6193ff80580a461",
+  "protocol_digest": "e5a255115993d3928a92585d70682085ada8caadb533887ac2908592de0197e8",
+  "rows": {
+    "cli": null,
+    "conflict": null,
+    "decreasing": null,
+    "exact": null,
+    "gate": null,
+    "incorrect-count": null,
+    "invalid-number": null,
+    "missing-epoch": null,
+    "out-of-order": null,
+    "over-closure": null,
+    "partial": null,
+    "real-zero": null,
+    "undeclared": null,
+    "unexpected-dimension": null,
+    "unknown-close": null
+  },
+  "suite": "cumulative-outcome-counter-import",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
