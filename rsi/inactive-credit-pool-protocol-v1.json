@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "suites": {
+    "inactive-credit-pool-screening": {
+      "scenarios": [
+        "complete-below",
+        "complete-above",
+        "crossing",
+        "touch-upper-edge",
+        "touch-lower-edge",
+        "partial-below",
+        "partial-above",
+        "unknown-required",
+        "rounded-lower",
+        "unknown-rate",
+        "known-background",
+        "ineligible-background",
+        "equation-retained",
+        "seeded"
+      ],
+      "quality": "Remove account-credit reasons only when all possible known eligible gross lies entirely below or above the credit under reviewed scope. For incomplete evidence, only a lower bound can establish full credit consumption. Price no scenarios and retain distinct expression and tariff reasons.",
+      "trials": 100,
+      "minimum_inactive": 30,
+      "expected": {
+        "complete-below": [
+          [],
+          1
+        ],
+        "complete-above": [
+          [],
+          1
+        ],
+        "crossing": [
+          [
+            [
+              "account-credit"
+            ]
+          ],
+          0
+        ],
+        "touch-upper-edge": [
+          [],
+          1
+        ],
+        "touch-lower-edge": [
+          [],
+          1
+        ],
+        "partial-below": [
+          [
+            [
+              "account-credit"
+            ]
+          ],
+          0
+        ],
+        "partial-above": [
+          [],
+          1
+        ],
+        "unknown-required": [
+          [
+            [
+              "account-credit"
+            ]
+          ],
+          0
+        ],
+        "rounded-lower": [
+          [],
+          1
+        ],
+        "unknown-rate": [
+          [
+            [
+              "account-credit"
+            ]
+          ],
+          0
+        ],
+        "known-background": [
+          [],
+          1
+        ],
+        "ineligible-background": [
+          [
+            [
+              "account-credit"
+            ]
+          ],
+          0
+        ],
+        "equation-retained": [
+          [
+            [
+              "nonlinear-term"
+            ]
+          ],
+          1
+        ]
+      }
+    }
+  }
+}
