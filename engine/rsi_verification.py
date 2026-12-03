@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "bounded-worktree-pin-reads": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                   "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "single-read-pinned-protocol": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                     "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "unpriced-image-width-frontier": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -301,6 +303,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "bounded-worktree-pin-reads": ("rsi/bounded-worktree-pin-protocol-v1.json", "benchmarks/rsi_bounded_pin_reads.py"),
     "single-read-pinned-protocol": ("rsi/pinned-protocol-reads-v1.json", "benchmarks/rsi_pinned_protocol_reads.py"),
     "unpriced-image-width-frontier": ("rsi/image-width-frontier-protocol-v1.json", "benchmarks/rsi_image_width_frontier.py"),
     "matched-image-width-economics": ("rsi/image-width-mix-protocol-v1.json", "benchmarks/rsi_image_width_mix.py"),
@@ -786,6 +789,11 @@ def audit_revision_paths(state, decisions):
     return list(revisions)
 
 
+def matches_worktree_pin(path, pinned):
+    with path.open("rb") as stream:
+        return stream.read(len(pinned) + 1) == pinned
+
+
 def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
     versioned(evidence)
     entry = entry or {}
@@ -807,11 +815,11 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
     revisions = pinned_trial_revisions(suite, anchor, baseline, (*pinned_paths, *inputs))
     protocol_bytes, runner_bytes, *remaining = frozen_blobs(revisions)
     input_blobs, baseline_blobs = remaining[:len(inputs)], remaining[len(inputs):]
-    if any(pinned != (root / path).read_bytes() for path, pinned in zip(inputs, input_blobs)):
+    if any(not matches_worktree_pin(root / path, pinned) for path, pinned in zip(inputs, input_blobs)):
         raise ValueError("archived fixture differs from its anchor")
     digest = hashlib.sha256()
     for path, pinned in zip(pinned_paths, (protocol_bytes, runner_bytes)):
-        if pinned != (root / path).read_bytes():
+        if not matches_worktree_pin(root / path, pinned):
             raise ValueError("protocol or runner changed; begin a reviewed protocol revision")
         digest.update(pinned)
     if digest.hexdigest() != evidence["protocol_digest"]:
@@ -1036,6 +1044,21 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "bounded-worktree-pin-reads":
+            passed = True
+            for name, expected in contract["expected_issues"].items():
+                row, old = rows[name], reference[name]
+                reads, before = row["reads"], old["reads"]
+                passed &= (row["result"] == old["result"] and row["result"]["issues"] == expected
+                           and reads["nonexact"] == reads["unbounded"] == 0 and reads["opens"] == before["opens"]
+                           and row["focus_bytes"] == old["focus_bytes"] and row["full_fixture_bytes"] == old["full_fixture_bytes"])
+                if name in contract["extended"]:
+                    passed &= (reads["changed_bytes"] == row["focus_bytes"] + 1 < before["changed_bytes"]
+                               and before["changed_bytes"] == old["full_fixture_bytes"])
+                else:
+                    passed &= reads["delivered"] == before["delivered"]
+            passed &= (rows["quick"] == reference["quick"] and rows["full"]["result"]["checked"] >= contract["minimum_decisions"]
+                       and reference["full"]["reads"]["unbounded"] == reference["full"]["reads"]["opens"] > 0)
         elif suite == "single-read-pinned-protocol":
             passed = all(rows[name]["result"] == reference[name]["result"]
                          and rows[name]["result"]["issues"] == issues
