@@ -81,6 +81,18 @@
         "r2"
       ]
     },
+    "budget-bounded-work-per-exact-operation": {
+      "conditions": "Use a measured numerator interval in a max or min policy and an exact positive counted denominator for the same reviewed workload. A missing, zero or bounded denominator leaves an unknown decision. Review demand, outputs and regulatory scopes independently.",
+      "evidence": "rsi/evidence/bounded-measured-unit-policy.json",
+      "lesson": "The standard policy gate matched 100 independently calculated ratios and 19 pinned controls. It compared exact fractions before outward display, including a one-third boundary and approved or expired exceptions.",
+      "status": "validated",
+      "tags": [
+        "measurement",
+        "budget",
+        "policy",
+        "billing"
+      ]
+    },
     "carry-closed-outcome-coverage-into-measured-policies": {
       "conditions": "Use stable nonoverlapping producer generations with an independently known final count for a finite bound. Conflicts and unknown closures preserve only sound lower evidence. Counters apply to the reviewed outcome scope and leave the broader bill partial.",
       "evidence": "rsi/evidence/cumulative-outcome-counter-import.json",
