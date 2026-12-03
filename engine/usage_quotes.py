@@ -53,7 +53,7 @@ def reading_interval(item, limits):
     return (ZERO, None) if value is None else (value, value)
 
 
-def accounted_bounds(profiles, accounts, usage, bounds, metadata, *, preserve_credit_for=None):
+def accounted_bounds(profiles, accounts, usage, bounds, metadata, *, preserve_credit_for=None, curves=None):
     total_low = total_high = Fraction(0)
     remaining_credit = Fraction(0), Fraction(0)
     missing = []
@@ -66,7 +66,10 @@ def accounted_bounds(profiles, accounts, usage, bounds, metadata, *, preserve_cr
             key = f"{alias}/{meter}"
             low, high = reading_interval(item, bounds.get(key))
             rate = profile["meters"].get(meter)
-            lower, upper = meter_charges(rate, item["unit"], low, high)
+            if curves is None:
+                lower, upper = meter_charges(rate, item["unit"], low, high)
+            else:
+                lower, upper = curves[key](low, high)
             gross_low += lower
             if upper is None:
                 missing.append(key)
@@ -133,6 +136,49 @@ def quote_usage_bounds(document, profiles, as_of=None, *, require_budget=False):
                     high=None if high is None else decimal_bound(high, upper=True)),
                 budget=None if cap is None else dict(limit=cap, status=status))
 
+
+
+def prepare_budget_evaluator(document, profiles, as_of=None):
+    """Reuse validated account metadata and tariff curves for exact reading sets."""
+    review, accounts, cap, metadata = prepare_usage(document, profiles, as_of, require_budget=True)
+    if metadata["stale"]:
+        return lambda readings: "unknown"
+    cap = Fraction(cap)
+    accounts = dict(accounts)
+    original = review["usage"]
+    known = review.get("usage_bounds", {})
+    pooled = {name: dict(credit=number(profiles[name].get("credit", 0)), meters={})
+              for name in set(accounts.values())}
+    curves = {}
+    for alias, meters in usage_by_account(accounts, original).items():
+        name = accounts[alias]
+        rates = profiles[name]["meters"]
+        for meter, item in meters.items():
+            rate = rates.get(meter)
+            curves[f"{alias}/{meter}"] = prepare_meter_charges(rate, item["unit"])
+            if rate is not None:
+                pooled[name]["meters"][meter] = dict(credit_eligible=bool(rate.get("credit_eligible", False)))
+
+    def assess(readings):
+        usage = dict(original)
+        bounds = dict(known)
+        observed = set()
+        for key, reading in readings:
+            if key not in original or key in observed:
+                raise ValueError("each observed reading must refer to a distinct declared meter")
+            value = number(reading)
+            low, high = reading_interval(original[key], known.get(key))
+            if value < low or (high is not None and value > high):
+                raise ValueError("exact reading is outside the reviewed usage limits")
+            observed.add(key)
+            usage[key] = dict(original[key], value=value)
+            bounds.pop(key, None)
+        lower, upper, missing, _ = accounted_bounds(pooled, accounts, usage, bounds, metadata, curves=curves)
+        if missing or review["coverage"] != "complete":
+            upper = None
+        return budget_status(cap, lower, upper)
+
+    return assess
 
 
 def first_status_at_least(evaluate, first, last, wanted):

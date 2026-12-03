@@ -2,15 +2,17 @@
 
 from functools import cache
 
-from engine.usage_quotes import quote_usage_bounds
+from engine.usage_quotes import prepare_budget_evaluator, quote_usage_bounds
 
 DECISIVE = {"within", "above"}
 
 
-def choose_first(document, profiles, candidates, scenarios, as_of):
+def choose_first(document, profiles, candidates, scenarios, as_of, *, prepared=False):
     if not 1 <= len(candidates) <= 8 or not 1 <= len(scenarios) <= 64:
         raise ValueError("compare one to eight readings across one to 64 reviewed scenarios")
-    baseline = quote_usage_bounds(document, profiles, as_of, require_budget=True)["budget"]["status"]
+    assessor = prepare_budget_evaluator(document, profiles, as_of) if prepared else None
+    baseline = (assessor(()) if assessor is not None else
+                quote_usage_bounds(document, profiles, as_of, require_budget=True)["budget"]["status"])
     if baseline in DECISIVE:
         return dict(chosen=None, verified_orders=0, strict_paths=0)
     cheap = sorted(candidates, key=lambda key: (candidates[key][2], key))
@@ -19,6 +21,8 @@ def choose_first(document, profiles, candidates, scenarios, as_of):
 
     @cache
     def status_for(readings):
+        if assessor is not None:
+            return assessor(readings)
         usage = dict(document["usage"])
         for meter, value in readings:
             usage[meter] = dict(usage[meter], value=value)
