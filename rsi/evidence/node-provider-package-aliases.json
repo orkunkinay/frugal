@@ -1,0 +1,131 @@
+{
+  "baseline_commit": "511c943a555614be28cc033410bba26370f9b90b",
+  "candidate_base": "59a9e36688412c805aad0876333941bcc7b5cb1c",
+  "candidate_dirty": false,
+  "elapsed_ms": 330,
+  "passed": true,
+  "protocol_anchor": "0fc663ec008363b8734e79647e77dcdfc94466aa",
+  "protocol_digest": "bcc6c326dd2161d794a48086749b0c54f3b8fba8a30c186396dfe6f2a72c6320",
+  "rows": {
+    "ai-exact": {
+      "alias_signals": {
+        "ai-api": [
+          1
+        ]
+      },
+      "brief": "1c22beee7b766eca56fd4886b8c6288d7893f64739d861d62e668002e324ffb8",
+      "private": false,
+      "reads": 4,
+      "runtime": "node_modules/openai/index.mjs",
+      "services": [
+        "ai-api"
+      ],
+      "via": {
+        "ai-api": [
+          "app/api/cost/route.mjs"
+        ]
+      }
+    },
+    "blocked": {
+      "alias_signals": {},
+      "brief": "1c22beee7b766eca56fd4886b8c6288d7893f64739d861d62e668002e324ffb8",
+      "private": false,
+      "reads": 4,
+      "runtime": "ERR_PACKAGE_IMPORT_NOT_DEFINED",
+      "services": [],
+      "via": {}
+    },
+    "builtin": {
+      "alias_signals": {},
+      "brief": "1c22beee7b766eca56fd4886b8c6288d7893f64739d861d62e668002e324ffb8",
+      "private": false,
+      "reads": 4,
+      "services": [],
+      "via": {}
+    },
+    "conditional": {
+      "alias_signals": {},
+      "brief": "1c22beee7b766eca56fd4886b8c6288d7893f64739d861d62e668002e324ffb8",
+      "private": false,
+      "reads": 4,
+      "runtime": "node_modules/@upstash/redis/index.mjs",
+      "services": [],
+      "via": {}
+    },
+    "host-wildcard": {
+      "alias_signals": {
+        "vercel": [
+          1
+        ]
+      },
+      "brief": "1c22beee7b766eca56fd4886b8c6288d7893f64739d861d62e668002e324ffb8",
+      "private": false,
+      "reads": 4,
+      "runtime": "node_modules/@vercel/analytics/index.mjs",
+      "services": [
+        "vercel"
+      ],
+      "via": {
+        "vercel": [
+          "app/api/cost/route.mjs"
+        ]
+      }
+    },
+    "local-target": {
+      "alias_signals": {},
+      "brief": "9fdc795495b17ae63f8fb24f5132e1af4547e3ce56abc4ba16c66b348e4a7c74",
+      "private": false,
+      "reads": 6,
+      "runtime": "lib/cost.mjs",
+      "services": [
+        "ai-api"
+      ],
+      "via": {
+        "ai-api": [
+          "app/api/cost/route.mjs",
+          "lib/cost.mjs"
+        ]
+      }
+    },
+    "redis-exact": {
+      "alias_signals": {
+        "hosted-cache": [
+          1
+        ]
+      },
+      "brief": "1c22beee7b766eca56fd4886b8c6288d7893f64739d861d62e668002e324ffb8",
+      "private": false,
+      "reads": 4,
+      "runtime": "node_modules/@upstash/redis/index.mjs",
+      "services": [
+        "hosted-cache"
+      ],
+      "via": {
+        "hosted-cache": [
+          "app/api/cost/route.mjs"
+        ]
+      }
+    },
+    "scope-boundary": {
+      "alias_signals": {},
+      "brief": "1774a8ae02c99f1650df197cfbc9975de7292da3a44b8d73900221e747141f54",
+      "private": false,
+      "reads": 6,
+      "runtime": "ERR_PACKAGE_IMPORT_NOT_DEFINED",
+      "services": [],
+      "via": {}
+    },
+    "unknown-package": {
+      "alias_signals": {},
+      "brief": "1c22beee7b766eca56fd4886b8c6288d7893f64739d861d62e668002e324ffb8",
+      "private": false,
+      "reads": 4,
+      "runtime": "node_modules/unrecognized-package/index.mjs",
+      "services": [],
+      "via": {}
+    }
+  },
+  "suite": "node-provider-package-aliases",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
