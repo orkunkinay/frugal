@@ -1,0 +1,191 @@
+{
+  "baseline_commit": "2d1405adcb5e2f018f3397b623d3f21c4a84bd0c",
+  "candidate_base": "f4a6f70a95161c5354ac7ea8a3ae593defe1f627",
+  "candidate_dirty": false,
+  "elapsed_ms": 46,
+  "passed": true,
+  "protocol_anchor": "d88d101ff2a602bd8dcf497ea6777452203ee1e6",
+  "protocol_digest": "c8b67cde5e00e61f0f43d776edcc12f1d3c4621c8e59b122feb3e4dde1100d2c",
+  "rows": {
+    "bad-order": "invalid",
+    "cli": [
+      100,
+      1,
+      [
+        100,
+        100,
+        0,
+        "0.0128"
+      ],
+      [
+        4,
+        4,
+        0,
+        "0.000512"
+      ],
+      96
+    ],
+    "extra-wake": [
+      100,
+      1,
+      [
+        5,
+        5,
+        0,
+        "0.00064"
+      ],
+      [
+        25,
+        25,
+        0,
+        "0.0032"
+      ],
+      -20
+    ],
+    "full-window": [
+      100,
+      1,
+      [
+        100,
+        100,
+        0,
+        "0.0128"
+      ],
+      [
+        100,
+        100,
+        0,
+        "0.0128"
+      ],
+      0
+    ],
+    "idle-sockets": [
+      100,
+      1,
+      [
+        100,
+        100,
+        0,
+        "0.0128"
+      ],
+      [
+        4,
+        4,
+        0,
+        "0.000512"
+      ],
+      96
+    ],
+    "missing-standard": [
+      100,
+      1,
+      [
+        2,
+        100,
+        1,
+        null
+      ],
+      [
+        2,
+        2,
+        0,
+        "0.000256"
+      ],
+      null
+    ],
+    "missing-wake": [
+      100,
+      1,
+      [
+        15,
+        15,
+        0,
+        "0.00192"
+      ],
+      [
+        2,
+        100,
+        1,
+        null
+      ],
+      null
+    ],
+    "outside": "invalid",
+    "overlap": [
+      100,
+      2,
+      [
+        60,
+        60,
+        0,
+        "0.00768"
+      ],
+      [
+        40,
+        40,
+        0,
+        "0.00512"
+      ],
+      20
+    ],
+    "private": "invalid",
+    "seeded": {
+      "cases": 120,
+      "matched": 120
+    },
+    "shared-block": [
+      100,
+      1,
+      [
+        100,
+        100,
+        0,
+        "0.0128"
+      ],
+      [
+        100,
+        100,
+        0,
+        "0.0128"
+      ],
+      0
+    ],
+    "zero-objects": [
+      100,
+      0,
+      [
+        0,
+        0,
+        0,
+        "0"
+      ],
+      [
+        0,
+        0,
+        0,
+        "0"
+      ],
+      0
+    ],
+    "zero-span": [
+      100,
+      1,
+      [
+        0,
+        0,
+        0,
+        "0"
+      ],
+      [
+        0,
+        0,
+        0,
+        "0"
+      ],
+      0
+    ]
+  },
+  "suite": "durable-object-duration-replay",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

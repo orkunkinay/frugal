@@ -530,6 +530,7 @@
       "suite": "durable-object-compute-tariff"
     },
     "durable-object-duration-replay": {
+      "baseline_commit": "2d1405adcb5e2f018f3397b623d3f21c4a84bd0c",
       "estimate": {
         "confidence": ".92",
         "effort_usd": 2,
@@ -543,8 +544,12 @@
         "seconds": 48,
         "tokens": 7000
       },
+      "evidence": "rsi/evidence/durable-object-duration-replay.json",
+      "evidence_sha256": "a3cb529ee19cdc1329f8a2782235f30d41c71f7228b796e720e12ad93c49f326",
+      "experiment_elapsed_ms": "46",
       "hypothesis": "Replay unioned billable intervals per Durable Object to estimate whether switching standard sockets to hibernating sockets saves duration once other blockers and additional wake work are included.",
-      "status": "queued",
+      "protocol_anchor": "d88d101ff2a602bd8dcf497ea6777452203ee1e6",
+      "status": "accepted",
       "suite": "durable-object-duration-replay"
     },
     "guided-metered-product-lesson-scope": {
