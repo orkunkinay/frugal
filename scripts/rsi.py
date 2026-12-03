@@ -543,11 +543,12 @@ def lookup(path, kind, key, limit):
     return dict(result, status="historical", record=entry, history=history)
 
 
-def verdict(state, evidence, entry=None, *, history=None, blob_reader=None):
+def verdict(state, evidence, entry=None, *, history=None, blob_reader=None, worktree_pin=None):
     from engine.rsi_verification import verdict as verify
 
     return verify(state, evidence, entry, root=ROOT, git=git,
-                  frozen_blobs=blob_reader if blob_reader is not None else frozen_blobs, history=history)
+                  frozen_blobs=blob_reader if blob_reader is not None else frozen_blobs, history=history,
+                  worktree_pin=worktree_pin)
 
 
 def report_path(path):
@@ -571,25 +572,36 @@ def report_bytes(path):
 
 
 def audit(state, *, verify=False):
-    issues = {}
     decisions = {key: entry for key, entry in state["hypotheses"].items()
                  if entry["status"] in DECISION_STATUSES.values()}
-    history = blob_reader = None
+    history = blob_reader = worktree_pins = None
     if verify and len(decisions) >= 8:
+        from collections import Counter
+
         from engine.rsi_blob_batch import audit_blob_reader
-        from engine.rsi_verification import audit_history, audit_revision_paths
+        from engine.rsi_verification import AuditWorktreePins, audit_history, audit_revision_paths
 
         revisions = audit_revision_paths(state, decisions)
         history = audit_history(git, revisions)
         blob_reader = audit_blob_reader(revisions, git, frozen_blobs)
-    for key, entry in decisions.items():
-        problem = audit_decision(entry, state if verify else None, history, blob_reader)
-        if problem is not None:
-            issues[key] = problem
+        paths = Counter(revision.partition(":")[2] for revision in revisions)
+        worktree_pins = AuditWorktreePins(ROOT, (path for path, count in paths.items() if count > 1))
+
+    def inspect(pins):
+        issues = {}
+        for key, entry in decisions.items():
+            problem = audit_decision(entry, state if verify else None, history, blob_reader, pins)
+            if problem is not None:
+                issues[key] = problem
+        return issues
+
+    issues = inspect(worktree_pins)
+    if worktree_pins is not None and not worktree_pins.still_current():
+        issues = inspect(None)
     return dict(version=1, checked=len(decisions), issues=issues, pass_=not issues)
 
 
-def audit_decision(entry, verification_state, history=None, blob_reader=None):
+def audit_decision(entry, verification_state, history=None, blob_reader=None, worktree_pin=None):
     expected = entry.get("evidence_sha256")
     if not is_hex_digest(expected, 64):
         return "invalid-checksum"
@@ -611,7 +623,8 @@ def audit_decision(entry, verification_state, history=None, blob_reader=None):
         return "decision-mismatch"
     if verification_state is not None:
         try:
-            outcome = verdict(verification_state, evidence, entry, history=history, blob_reader=blob_reader)
+            outcome = verdict(verification_state, evidence, entry, history=history, blob_reader=blob_reader,
+                              worktree_pin=worktree_pin)
             if DECISION_STATUSES[outcome] != entry["status"]:
                 return "frozen-check-failed"
         except (OSError, KeyError, TypeError, ValueError, AttributeError, subprocess.SubprocessError):

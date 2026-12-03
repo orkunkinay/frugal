@@ -906,7 +906,33 @@ def matches_worktree_pin(path, pinned):
         return stream.read(len(pinned) + 1) == pinned
 
 
-def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
+class AuditWorktreePins:
+    """Reuse successful byte comparisons and confirm reused files at audit end."""
+
+    def __init__(self, root, shared_paths):
+        self.shared_paths = {root / path for path in shared_paths}
+        self.checked = {}
+        self.reused = set()
+        self.bytes_left = 4 * 1024 * 1024
+
+    def __call__(self, path, pinned):
+        if self.checked.get(path) == pinned:
+            self.reused.add(path)
+            return True
+        matched = matches_worktree_pin(path, pinned)
+        if matched and path in self.shared_paths and path not in self.checked and len(pinned) <= self.bytes_left:
+            self.checked[path] = pinned
+            self.bytes_left -= len(pinned)
+        return matched
+
+    def still_current(self):
+        try:
+            return all(matches_worktree_pin(path, self.checked[path]) for path in sorted(self.reused))
+        except OSError:
+            return False
+
+
+def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None, worktree_pin=None):
     versioned(evidence)
     entry = entry or {}
     anchor = commit_hash(entry.get("protocol_anchor", state["protocol_anchor"]))
@@ -927,11 +953,12 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
     revisions = pinned_trial_revisions(suite, anchor, baseline, (*pinned_paths, *inputs))
     protocol_bytes, runner_bytes, *remaining = frozen_blobs(revisions)
     input_blobs, baseline_blobs = remaining[:len(inputs)], remaining[len(inputs):]
-    if any(not matches_worktree_pin(root / path, pinned) for path, pinned in zip(inputs, input_blobs)):
+    match_pin = matches_worktree_pin if worktree_pin is None else worktree_pin
+    if any(not match_pin(root / path, pinned) for path, pinned in zip(inputs, input_blobs)):
         raise ValueError("archived fixture differs from its anchor")
     digest = hashlib.sha256()
     for path, pinned in zip(pinned_paths, (protocol_bytes, runner_bytes)):
-        if not matches_worktree_pin(root / path, pinned):
+        if not match_pin(root / path, pinned):
             raise ValueError("protocol or runner changed; begin a reviewed protocol revision")
         digest.update(pinned)
     if digest.hexdigest() != evidence["protocol_digest"]:
