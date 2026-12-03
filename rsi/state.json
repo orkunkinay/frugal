@@ -985,6 +985,7 @@
       "suite": "reviewed-shared-meter-ranges"
     },
     "reviewed-usage-partition-quotes": {
+      "baseline_commit": "a17525a04581ca2a2ebed441679179f101d1a8e8",
       "estimate": {
         "confidence": ".91",
         "effort_usd": 6,
@@ -998,8 +999,12 @@
         "seconds": 78,
         "tokens": 8000
       },
+      "evidence": "rsi/evidence/reviewed-usage-partition-quotes.json",
+      "evidence_sha256": "81bbac7a5de92fc1fbdd62984506d32413f709124812513a98eff4a59a2ff2dc",
+      "experiment_elapsed_ms": "79",
       "hypothesis": "Add a bounded explicit partition to usage quotes so conserved measurements can settle budgets through the same local CLI gate while unsupported price terms preserve independent conservative bounds.",
-      "status": "queued",
+      "protocol_anchor": "96a7b1b551b17a1b60118f2de0098eafcd4134ed",
+      "status": "accepted",
       "suite": "reviewed-usage-partition-quotes"
     },
     "robust-budget-reading-order": {

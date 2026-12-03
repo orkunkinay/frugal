@@ -464,6 +464,17 @@
         "billing"
       ]
     },
+    "quote-reviewed-whole-meter-partitions": {
+      "conditions": "Call quote-usage-bounds only after reviewing disjoint meters, one account and unit per group, and one exact total. Account budgets require trusted coverage, fresh prices, and no unidentified charges. Nonlinear or mixed-credit groups keep wider independent bounds.",
+      "evidence": "rsi/evidence/reviewed-usage-partition-quotes.json",
+      "lesson": "The local budget gate resolved the synthetic case with a range of $47\u2013$227 instead of $7\u2013$287. Twenty-one controls covered missing and stale tariffs, separate account credits, invalid relationships, exact fractional charges, and the ordinary quote path.",
+      "status": "validated",
+      "tags": [
+        "billing",
+        "budget",
+        "measurement"
+      ]
+    },
     "r2-class-switch-shared-usage": {
       "conditions": "Review same-period account quantities, retrieval bytes and storage commitments. This comparison holds demand constant. Unknown or stale charges leave the choice unresolved.",
       "evidence": "rsi/evidence/r2-class-switch-shared-usage.json",
