@@ -90,6 +90,8 @@ Grouping independent, safe-to-share work into one object can overlap external wa
 
 If an authorized response is independent of the object's state, consider serving it before the object hop. The local fixture preserved response and authorization behavior while independent requests avoided the gate. Data that depends on an in-progress change stayed on the original path. Replay requests during a held update before changing real routing, and include the outer Worker's metered usage. [Local routing evidence](../rsi/evidence/durable-object-independent-routing.json) · [Object gates](https://developers.cloudflare.com/durable-objects/api/state/#blockconcurrencywhile)
 
+The scanner can point to a direct fetch at the start of an awaited or returned inline gate in a Durable Object request handler. Use the source location to review how long the gate stays held and which requests depend on it. Other callback shapes and indirect calls need review when relevant. [Detection controls](../rsi/evidence/durable-object-external-gate-signal.json)
+
 ### Review native spending limits
 
 A Durable Objects spending limit applies across an account and can affect other apps that share it. After enforcement takes effect, new stub requests, SQLite queries and new alarms can fail. Open WebSockets, running requests and legacy key-value operations can continue to incur charges. Stored data and the Workers subscription are outside the cap. [Cloudflare behavior](https://developers.cloudflare.com/durable-objects/platform/spend-management/)
