@@ -19,6 +19,63 @@ CLASS_ACTIONS = {
 }
 UNCLASSIFIED = "unclassified_attempts"
 OPERATION_CLASSES = {action: category for category, actions in CLASS_ACTIONS.items() for action in actions}
+ACCESS_INTERFACES = ("API", "Public", "S3", "Workers")
+ACCESS_EVENT_FIELDS = {"action", "interface", "status", "response_content_length"}
+ACCESS_LIST_ACTIONS = {"ListObjectsV1", "ListObjectsV2"}
+
+
+def unmeasured_operation_usage(account):
+    return {f"{account}/{family}_class_{code}": dict(unit="count", value=None)
+            for family in ("standard", "infrequent") for code in ("a", "b")}
+
+
+def access_label(value):
+    if value is not None and (not isinstance(value, str) or not 1 <= len(value) <= 128):
+        raise ValueError("access log action and interface must be short labels or null")
+    return value
+
+
+def access_log_snapshot(document):
+    """Describe supplied best-effort events without assigning billing quantities."""
+    versioned(document)
+    if set(document) != {"version", "account", "scope", "window", "events"}:
+        raise ValueError("expected a redacted R2 Data Access Logs envelope")
+    account, scope = (identifier(document[key]) for key in ("account", "scope"))
+    period = utc_window(document["window"])
+    events = document["events"]
+    if not isinstance(events, list) or len(events) > 10000:
+        raise ValueError("provide at most 10000 redacted access events")
+
+    classes = dict.fromkeys((name.removesuffix("_attempts") for name in (*CLASS_ACTIONS, UNCLASSIFIED)), 0)
+    interfaces = dict.fromkeys((*ACCESS_INTERFACES, "unrecognized"), 0)
+    modified = unavailable_status = unknown_length = known_length = 0
+    for event in events:
+        if not isinstance(event, dict) or event.keys() != ACCESS_EVENT_FIELDS:
+            raise ValueError("access log events require only redacted action, interface, status and length")
+        action, interface = access_label(event["action"]), access_label(event["interface"])
+        action = "ListObjects" if action in ACCESS_LIST_ACTIONS else action
+        category = OPERATION_CLASSES.get(action, UNCLASSIFIED).removesuffix("_attempts")
+        classes[category] += 1
+        interfaces[interface if interface in ACCESS_INTERFACES else "unrecognized"] += 1
+
+        status = event["status"]
+        if status is not None and (type(status) is not int or not 100 <= status < 400):
+            raise ValueError("access log status must be below 400 or unavailable")
+        modified += status == 304
+        unavailable_status += status is None
+
+        value = event["response_content_length"]
+        length = ZERO if value is None else number(value)
+        if length != length.to_integral_value():
+            raise ValueError("declared content length must be whole bytes")
+        unknown_length += length == 0
+        known_length += int(length)
+
+    return dict(version=1, kind="observability", evidence="measured-export-counts", coverage="partial",
+                source="Cloudflare R2 Data Access Logs", scope=scope, window=period, events=len(events),
+                action_classes=classes, interfaces=interfaces, not_modified=modified, status_unavailable=unavailable_status,
+                response_content_length=dict(known_nonzero_bytes=known_length, missing_or_zero=unknown_length),
+                usage=unmeasured_operation_usage(account))
 
 
 def operations_snapshot(document):
@@ -70,8 +127,7 @@ def operations_snapshot(document):
             known = sum(numeric, ZERO) if numeric else None
             complete = len(numeric) == len(held) and not truncated and (not unclassified or category == UNCLASSIFIED)
             estimates[category] = dict(unit="count", value=known if complete else None, known_value=known)
-    usage = {f"{account}/{family}_class_{code}": dict(unit="count", value=None)
-             for family in ("standard", "infrequent") for code in ("a", "b")}
+    usage = unmeasured_operation_usage(account)
     return dict(version=1, kind="observability", evidence="inferred", source="Cloudflare R2 GraphQL Analytics",
                 scope=scope, window=period, sampling="adaptive", coverage="partial", usage=usage, estimates=estimates,
                 actions=actions, possibly_truncated=truncated, unclassified_groups=unclassified,
