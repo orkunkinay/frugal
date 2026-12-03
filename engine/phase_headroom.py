@@ -1,5 +1,7 @@
 """Bound feasible starts for one phased, nonpreemptive job."""
 
+from bisect import bisect_left
+
 from .data import identifier, versioned
 
 MAX_TICK = 10**15
@@ -45,14 +47,19 @@ def profile_segments(raw, keys, horizon):
 def work_phases(raw, keys):
     if not isinstance(raw, list) or not 1 <= len(raw) <= 16:
         raise ValueError("provide 1–16 successive nonempty phases")
-    offset, phases = 0, []
+    offset_low, offset_high, phases = 0, 0, []
     for row in raw:
-        duration = whole(row["duration"])
-        if not duration:
-            raise ValueError("job phases must have positive duration")
-        phases.append((offset, duration, vector(row["demand"], keys, whole)))
-        offset += duration
-    return phases, offset
+        duration = row["duration"]
+        if isinstance(duration, list) and len(duration) == 2:
+            low, high = map(whole, duration)
+        else:
+            low = high = whole(duration)
+        if not 0 < low <= high:
+            raise ValueError("job phases require ordered positive durations")
+        phases.append((offset_low, offset_high, low, high, vector(row["demand"], keys, whole)))
+        offset_low += low
+        offset_high += high
+    return phases, offset_low, offset_high
 
 
 def retained_intervals(release, latest, blocked):
@@ -65,6 +72,43 @@ def retained_intervals(release, latest, blocked):
     if first_free <= latest:
         result.append([first_free, latest])
     return result
+
+
+def allowed_runs(segments, room):
+    runs = []
+    for start, stop, envelope in segments:
+        if any(low > available for (low, _), available in zip(envelope, room, strict=True)):
+            continue
+        if runs and runs[-1][1] == start:
+            runs[-1][1] = stop
+        else:
+            runs.append([start, stop])
+    return runs
+
+
+def possible_starts(phases, segments, limits, release, deadline):
+    feasible = [[release, deadline]]
+    for _, _, shortest, longest, demand in reversed(phases):
+        room = tuple(limit - used for limit, used in zip(limits, demand, strict=True))
+        starts = []
+        for begin, end in allowed_runs(segments, room):
+            after_shortest = begin + shortest
+            if after_shortest > end:
+                continue
+            index = bisect_left(feasible, after_shortest, key=lambda interval: interval[1])
+            while index < len(feasible) and feasible[index][0] <= end:
+                earliest_finish, latest_finish = feasible[index]
+                first = max(begin, earliest_finish - longest)
+                last = min(end, latest_finish) - shortest
+                if starts and first <= starts[-1][1] + 1:
+                    starts[-1][1] = max(starts[-1][1], last)
+                else:
+                    starts.append([first, last])
+                index += 1
+        feasible = starts
+        if not feasible:
+            break
+    return [[max(low, release), high] for low, high in feasible if high >= release]
 
 
 def schedule_headroom(document):
@@ -80,28 +124,34 @@ def schedule_headroom(document):
     limits = tuple(keys.values())
     keys = keys.keys()
     segments = profile_segments(document["profile"], keys, horizon)
-    phases, duration = work_phases(document["phases"], keys)
-    latest = deadline - duration
+    phases, shortest, longest = work_phases(document["phases"], keys)
+    variable_duration = shortest != longest
+    latest = deadline - longest
 
     unsafe, impossible = [], []
-    for offset, length, demand in phases:
+    for offset_low, offset_high, _, phase_longest, demand in phases:
         room = tuple(limit - used for limit, used in zip(limits, demand, strict=True))
         for start, stop, envelope in segments:
-            # Discrete starts that overlap the half-open profile segment.
-            first = max(release, start - offset - length + 1)
-            last = min(latest, stop - offset - 1)
+            # Use the full envelope of possible overlaps for a guaranteed start.
+            first = max(release, start - offset_high - phase_longest + 1)
+            last = min(latest, stop - offset_low - 1)
             if first > last:
                 continue
-            if any(low > available for (low, _), available in zip(envelope, room, strict=True)):
+            if not variable_duration and any(low > available for (low, _), available in zip(envelope, room, strict=True)):
                 impossible.append((first, last))
                 unsafe.append((first, last))
             elif any(high is None or high > available for (_, high), available in zip(envelope, room, strict=True)):
                 unsafe.append((first, last))
 
     guaranteed = retained_intervals(release, latest, unsafe)
-    possible = retained_intervals(release, latest, impossible)
-    return dict(version=1, kind="projected", scope=scope, release=release, deadline=deadline, job_duration=duration,
-                status="feasible" if guaranteed else "unresolved" if possible else "impossible",
-                earliest=guaranteed[0][0] if guaranteed else None, guaranteed=guaranteed, possible=possible,
-                guaranteed_count=sum(last - first + 1 for first, last in guaranteed),
-                possible_count=sum(last - first + 1 for first, last in possible))
+    possible = (possible_starts(phases, segments, limits, release, deadline) if variable_duration
+                else retained_intervals(release, latest, impossible))
+    report = dict(version=1, kind="projected", scope=scope, release=release, deadline=deadline,
+                  job_duration=None if variable_duration else longest,
+                  status="feasible" if guaranteed else "unresolved" if possible else "impossible",
+                  earliest=guaranteed[0][0] if guaranteed else None, guaranteed=guaranteed, possible=possible,
+                  guaranteed_count=sum(last - first + 1 for first, last in guaranteed),
+                  possible_count=sum(last - first + 1 for first, last in possible))
+    if variable_duration:
+        report["job_duration_bounds"] = dict(low=shortest, high=longest)
+    return report
