@@ -1,0 +1,200 @@
+{
+  "candidate_base": "1bf94aaec520dbba8ea2189fd664d641c6dc27bd",
+  "candidate_dirty": false,
+  "elapsed_ms": 73,
+  "passed": null,
+  "protocol_anchor": "1bf94aaec520dbba8ea2189fd664d641c6dc27bd",
+  "protocol_digest": "330669dc3032f2d028fc99df28540ced410ac98935867b9e91da71267e966406",
+  "rows": {
+    "capped-tariff": {
+      "candidate": null,
+      "endpoint_directions": [
+        "lower",
+        "unknown"
+      ],
+      "oracle": [
+        [
+          0,
+          3,
+          "lower"
+        ],
+        [
+          4,
+          4,
+          "same"
+        ],
+        [
+          5,
+          8,
+          "higher"
+        ],
+        [
+          9,
+          15,
+          "unknown"
+        ]
+      ]
+    },
+    "credit-and-allowance": {
+      "candidate": null,
+      "endpoint_directions": [
+        "same",
+        "higher"
+      ],
+      "oracle": [
+        [
+          0,
+          5,
+          "same"
+        ],
+        [
+          6,
+          8,
+          "lower"
+        ],
+        [
+          9,
+          9,
+          "same"
+        ],
+        [
+          10,
+          18,
+          "higher"
+        ]
+      ]
+    },
+    "declining-quantity": {
+      "candidate": null,
+      "endpoint_directions": [
+        "higher",
+        "lower"
+      ],
+      "oracle": [
+        [
+          0,
+          3,
+          "higher"
+        ],
+        [
+          4,
+          4,
+          "same"
+        ],
+        [
+          5,
+          10,
+          "lower"
+        ]
+      ]
+    },
+    "fractional-root": {
+      "candidate": null,
+      "endpoint_directions": [
+        "higher",
+        "higher"
+      ],
+      "oracle": [
+        [
+          0,
+          2,
+          "higher"
+        ],
+        [
+          3,
+          13,
+          "lower"
+        ],
+        [
+          14,
+          20,
+          "higher"
+        ]
+      ]
+    },
+    "hidden-reversals": {
+      "candidate": null,
+      "endpoint_directions": [
+        "higher",
+        "higher"
+      ],
+      "oracle": [
+        [
+          0,
+          1,
+          "higher"
+        ],
+        [
+          2,
+          2,
+          "same"
+        ],
+        [
+          3,
+          13,
+          "lower"
+        ],
+        [
+          14,
+          14,
+          "same"
+        ],
+        [
+          15,
+          20,
+          "higher"
+        ]
+      ]
+    },
+    "invalid-usage": {
+      "candidate": null,
+      "endpoint_directions": [],
+      "oracle": null
+    },
+    "large-d1": {
+      "candidate": null,
+      "endpoint_directions": [
+        "lower",
+        "higher"
+      ],
+      "oracle": null
+    },
+    "rounded-tariff": {
+      "candidate": null,
+      "endpoint_directions": [
+        "unknown",
+        "unknown"
+      ],
+      "oracle": [
+        [
+          0,
+          15,
+          "unknown"
+        ]
+      ]
+    },
+    "seeded": {
+      "evaluations": 0,
+      "matched": 0,
+      "oracle_points": 4933,
+      "tested": 120
+    },
+    "single": {
+      "candidate": null,
+      "endpoint_directions": [
+        "higher",
+        "higher"
+      ],
+      "oracle": [
+        [
+          2,
+          2,
+          "higher"
+        ]
+      ]
+    }
+  },
+  "suite": "affine-bill-crossover",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
