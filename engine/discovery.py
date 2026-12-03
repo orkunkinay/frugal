@@ -1358,7 +1358,7 @@ def scan(root, base=None, *, focus=False, brief=None):
                 import_edge(file_id, imported)
             elif package.startswith("#"):
                 if len(pending_package_imports) < MAX_ENTRIES:
-                    pending_package_imports.add((path.parent, file_id, package))
+                    pending_package_imports.add((path.parent, file_id, line, package))
                 else:
                     truncated = True
         if changes is not None and name not in changes:
@@ -1377,16 +1377,22 @@ def scan(root, base=None, *, focus=False, brief=None):
                                  effort=effort, evidence=evidence, scaling=scaling, alternative=alternative,
                                  tradeoff=tradeoff, validation=validation))
     if package_imports and pending_package_imports:
-        from .node_imports import imported_path, nearest_package
+        from .node_imports import imported_target, nearest_package
 
         @lru_cache(maxsize=512)
         def scope(directory):
             return nearest_package(directory, root)
 
-        for directory, file_id, package in sorted(pending_package_imports):
+        for directory, file_id, line, package in sorted(pending_package_imports):
             owner = scope(directory)
-            target = imported_path(package_imports.get(owner), package)
-            if target is not None:
+            mapped = imported_target(package_imports.get(owner), package)
+            if mapped is None:
+                continue
+            kind, target = mapped
+            if kind == "package":
+                for provider in provider_for(target):
+                    signal(file_id.removeprefix("file:"), line, provider, "package-import")
+            else:
                 relative_target = (owner / target).relative_to(root).as_posix()
                 if relative_target in names:
                     import_edge(file_id, relative_target)

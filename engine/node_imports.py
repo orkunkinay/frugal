@@ -4,13 +4,18 @@ from itertools import chain, islice
 import re
 
 LOCAL_PART = re.compile(r"[A-Za-z0-9_@.-]+")
+PACKAGE_SPECIFIER = re.compile(r"(?:@[A-Za-z0-9_.-]+/)?[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*")
+
+
+def permitted_segment(part):
+    return part not in {".", ".."} and part.lower() != "node_modules"
 
 
 def local_path(target):
     if not isinstance(target, str) or not target.startswith("./"):
         return None
     parts = target[2:].split("/")
-    if any(part in {".", ".."} or part.lower() == "node_modules" or not LOCAL_PART.fullmatch(part) for part in parts):
+    if any(not permitted_segment(part) or not LOCAL_PART.fullmatch(part) for part in parts):
         return None
     return target[2:]
 
@@ -24,7 +29,7 @@ def local_imports(raw, limit):
         if not alias.startswith("#"):
             continue
         if "*" not in alias:
-            exact[alias] = local_path(target)
+            exact[alias] = target if isinstance(target, str) else None
         elif not limited and alias.count("*") == 1:
             prefix, _, suffix = alias.partition("*")
             patterns.append((prefix, suffix, target if isinstance(target, str) else None))
@@ -32,16 +37,27 @@ def local_imports(raw, limit):
     return (exact, patterns), limited
 
 
-def imported_path(mapping, specifier):
+def describe_target(target):
+    if target is None:
+        return None
+    if target.startswith("./"):
+        path = local_path(target)
+        return ("file", path) if path is not None else None
+    if PACKAGE_SPECIFIER.fullmatch(target) and all(permitted_segment(part) for part in target.split("/")):
+        return "package", target
+    return None
+
+
+def imported_target(mapping, specifier):
     if mapping is None or specifier.endswith("/"):
         return None
     exact, patterns = mapping
     if specifier in exact:
-        return exact[specifier]
+        return describe_target(exact[specifier])
     for prefix, suffix, target in patterns:
         end = len(specifier) - len(suffix)
         if end > len(prefix) and specifier.startswith(prefix) and specifier.endswith(suffix):
-            return None if target is None else local_path(target.replace("*", specifier[len(prefix):end]))
+            return None if target is None else describe_target(target.replace("*", specifier[len(prefix):end]))
     return None
 
 
