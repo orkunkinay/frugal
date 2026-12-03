@@ -1,0 +1,212 @@
+{
+  "candidate_base": "cb538fa0caae1d9e99174d3521738c52e01ab8e3",
+  "candidate_dirty": false,
+  "elapsed_ms": 54,
+  "passed": null,
+  "protocol_anchor": "cb538fa0caae1d9e99174d3521738c52e01ab8e3",
+  "protocol_digest": "e4a662fb2322536fd2c3a17bdef69a0b022a689da7086c3bc5de0361b80c24ae",
+  "rows": {
+    "all-too-large": {
+      "budget": 2,
+      "bytes": 2,
+      "covered": 0,
+      "digest": "2e904d202dc6b78cb9b89ec96a280951ff59428812dcc75fca07a812b7a101e8",
+      "expected": [],
+      "greedy": [],
+      "matches": true,
+      "needed": 0,
+      "selected": [],
+      "serializations": 0
+    },
+    "limit-one": {
+      "budget": 385,
+      "bytes": 266,
+      "covered": 3,
+      "digest": "2971d883c78643921d73c750eb23055f5a11cc3c9d630c2a19bbfac39700deec",
+      "expected": [
+        "lesson-00"
+      ],
+      "greedy": [
+        "lesson-00"
+      ],
+      "matches": true,
+      "needed": 3,
+      "selected": [
+        "lesson-00"
+      ],
+      "serializations": 4
+    },
+    "maximum-width": {
+      "budget": 986,
+      "bytes": 982,
+      "covered": 7,
+      "digest": "5f106550970e9b0d87742a576bf63cf25f3d6b60037f7637125edc7a93df12d3",
+      "expected": [
+        "lesson-08",
+        "lesson-09",
+        "lesson-10",
+        "lesson-11",
+        "lesson-12",
+        "lesson-13",
+        "lesson-14",
+        "lesson-15"
+      ],
+      "greedy": [
+        "lesson-00",
+        "lesson-01",
+        "lesson-02",
+        "lesson-03",
+        "lesson-04",
+        "lesson-05",
+        "lesson-06"
+      ],
+      "matches": true,
+      "needed": 8,
+      "selected": [
+        "lesson-00",
+        "lesson-01",
+        "lesson-02",
+        "lesson-03",
+        "lesson-04",
+        "lesson-05",
+        "lesson-06"
+      ],
+      "serializations": 32
+    },
+    "one-byte-short": {
+      "budget": 269,
+      "bytes": 136,
+      "covered": 2,
+      "digest": "4cbb81cc915404ae3512490b574dd8ae7ec15fbad44e41d07c05b71ef8d55c18",
+      "expected": [
+        "lesson-01"
+      ],
+      "greedy": [
+        "lesson-01"
+      ],
+      "matches": true,
+      "needed": 2,
+      "selected": [
+        "lesson-01"
+      ],
+      "serializations": 5
+    },
+    "public": {
+      "covered": 3,
+      "fits": true,
+      "private": true,
+      "selected": [
+        "r2-long"
+      ]
+    },
+    "seeded": {
+      "cases": 100,
+      "covered": 328,
+      "fits": 100,
+      "mapped": 100,
+      "matched": 93,
+      "optimum": 335,
+      "oracle": "8f1ce59ee9cf772cb6e3c43991bdf3cd85947231f6b19a87c551803252e4cdfe"
+    },
+    "single-big": {
+      "budget": 876,
+      "bytes": 876,
+      "covered": 5,
+      "digest": "f7f7da9898f132492601af76d21ff0ae3dbf6e0065035406fc50a64d95f3979b",
+      "expected": [
+        "lesson-00"
+      ],
+      "greedy": [
+        "lesson-00"
+      ],
+      "matches": true,
+      "needed": 5,
+      "selected": [
+        "lesson-00"
+      ],
+      "serializations": 4
+    },
+    "three-small": {
+      "budget": 516,
+      "bytes": 516,
+      "covered": 4,
+      "digest": "a20d606106370b83f242fab2109dad7e739acbb511fb17dcbe50bb155538a9f7",
+      "expected": [
+        "lesson-01",
+        "lesson-02",
+        "lesson-03"
+      ],
+      "greedy": [
+        "lesson-00"
+      ],
+      "matches": true,
+      "needed": 6,
+      "selected": [
+        "lesson-00"
+      ],
+      "serializations": 5
+    },
+    "three-versus-four": {
+      "budget": 876,
+      "bytes": 876,
+      "covered": 3,
+      "digest": "f833f5d1bcf74cd226df9c0060160fd5dcd348698b773b3239895fc31195dae1",
+      "expected": [
+        "lesson-01",
+        "lesson-02"
+      ],
+      "greedy": [
+        "lesson-00"
+      ],
+      "matches": true,
+      "needed": 4,
+      "selected": [
+        "lesson-00"
+      ],
+      "serializations": 4
+    },
+    "uncapped": {
+      "budget": null,
+      "bytes": 385,
+      "covered": 5,
+      "digest": "62dc4a2a0b7871a5fa425580c727f4d3d03721ce0aa8ae13f5d5d913663c5255",
+      "expected": [
+        "lesson-00",
+        "lesson-01"
+      ],
+      "greedy": [
+        "lesson-00",
+        "lesson-01"
+      ],
+      "matches": true,
+      "needed": 5,
+      "selected": [
+        "lesson-00",
+        "lesson-01"
+      ],
+      "serializations": 0
+    },
+    "unicode": {
+      "budget": 2456,
+      "bytes": 2456,
+      "covered": 3,
+      "digest": "78ed16b41ccc958b7769c247edea1117d93be6ae728bc4b52aeaeb92f6bb0340",
+      "expected": [
+        "lesson-01",
+        "lesson-02"
+      ],
+      "greedy": [
+        "lesson-00"
+      ],
+      "matches": true,
+      "needed": 4,
+      "selected": [
+        "lesson-00"
+      ],
+      "serializations": 4
+    }
+  },
+  "suite": "route-lesson-coverage-packing",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
