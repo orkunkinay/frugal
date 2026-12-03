@@ -1,0 +1,120 @@
+{
+  "candidate_base": "d7f42e5471c57d2efd99aaad33e981d34cb2f684",
+  "candidate_dirty": false,
+  "elapsed_ms": 635,
+  "passed": null,
+  "protocol_anchor": "d7f42e5471c57d2efd99aaad33e981d34cb2f684",
+  "protocol_digest": "b0aab64662f9399b46b96d8c1fd368a0631698afda36291b69b2073283cc16cc",
+  "rows": {
+    "capped": {
+      "candidate": null,
+      "oracle": [
+        [
+          0,
+          3,
+          "lower"
+        ],
+        [
+          4,
+          4,
+          "same"
+        ],
+        [
+          5,
+          8,
+          "higher"
+        ],
+        [
+          9,
+          15,
+          "unknown"
+        ]
+      ]
+    },
+    "independent-pools": {
+      "candidate": null,
+      "oracle": [
+        [
+          0,
+          2,
+          "same"
+        ],
+        [
+          3,
+          10,
+          "lower"
+        ]
+      ]
+    },
+    "joint-d1": {
+      "candidate": null,
+      "oracle": null
+    },
+    "pool-once": {
+      "candidate": null,
+      "oracle": [
+        [
+          0,
+          1,
+          "same"
+        ],
+        [
+          2,
+          10,
+          "higher"
+        ]
+      ]
+    },
+    "pooled-knot": {
+      "candidate": null,
+      "oracle": [
+        [
+          0,
+          1,
+          "higher"
+        ],
+        [
+          2,
+          2,
+          "same"
+        ],
+        [
+          3,
+          13,
+          "lower"
+        ],
+        [
+          14,
+          14,
+          "same"
+        ],
+        [
+          15,
+          20,
+          "higher"
+        ]
+      ]
+    },
+    "rounded": {
+      "candidate": null,
+      "oracle": [
+        [
+          0,
+          15,
+          "unknown"
+        ]
+      ]
+    },
+    "seeded": {
+      "cases": 80,
+      "evaluations": 0,
+      "full_meter_positions": 93009,
+      "matched": 0,
+      "meter_evaluations": 0,
+      "points": 12555
+    }
+  },
+  "suite": "joint-affine-account-curves",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
