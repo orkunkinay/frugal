@@ -28,6 +28,10 @@ To model explicit cache invalidation, add `"invalidations": [[3, 1], [6, null]]`
 
 A plain object-count LRU can retain the recent requests retained by a smaller one. With byte capacities and oversize bypass, a larger cache can admit a previously bypassed object and evict useful resident data. The byte-capacity replay compares each size directly. Larger object-count sweeps can use reuse-distance algorithms if the measured workload justifies the complexity. [Mattson et al., storage hierarchy evaluation](https://publications.gc.ca/collections/collection_2020/isde-ised/Co22/Co22-315-1972-2-eng.pdf#page=77) · [Bender et al., LRU hit-rate curves](https://doi.org/10.1145/3558481.3591085)
 
+### Verify which polling work reaches the network
+
+For TanStack Query, separate scheduled observer timers from actual query function calls. Observers sharing one query key and one QueryClient can overlap their fetches. With Query Core 5.108.4, consolidating identical observers into one timer cut registrations from 694 to 255 across 30 local traces. Both strategies made 117 mock endpoint calls, and returned values at the sampled times differed in three traces. Avoid assuming that eliminating a timer saves a request. Compare matched visible demand, freshness and physical calls. [Local evidence](../rsi/evidence/tanstack-shared-polling-wire-savings.json) · [TanStack polling](https://tanstack.com/query/latest/docs/framework/react/guides/polling)
+
 ### Count the work behind an unchanged response
 
 A conditional GET can save sending the response body when the client already has the current representation. Count requests reaching the handler, response body bytes, render work, and validator work separately. Computing a digest after rendering keeps that rendering cost. Computing and storing digests on update moves work to publication, including any variants that nobody requests. Check permissions first and test changed versions, language or encoding variants, and missing version evidence. [Matched local HTTP experiment](../rsi/evidence/conditional-payload-work-transfer.json) · [HTTP validator semantics](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.2)

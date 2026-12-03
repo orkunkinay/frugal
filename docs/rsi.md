@@ -110,6 +110,17 @@ The recorder reads its pinned protocol, runner, and available frozen baseline in
 
 The two earliest scan baselines previously came from the checkout. An edited copy could invalidate a genuine report or admit a report with matching false counts. The verifier now uses the original committed baselines and retains the prior forecast rejection. An initial fix added a Git invocation for both reports and lost part of the batch savings. The final check reads the original protocol anchor from each pinned baseline report and preserves the 76-call result. [Evidence](../rsi/evidence/legacy-baseline.json)
 
+## Shared observer polling
+
+A local Query Core 5.108.4 experiment tested whether consolidation would reduce endpoint fetches. Across 30 matched cases, timer registrations fell from 694 to 255 and callbacks from 286 to 182. Both variants initiated 117 mocked query functions. Three rotating traces shifted fetch times enough to change sampled versions. The network savings hypothesis failed. The test used one application cache key at a time, a synthetic clock and mocked latency. It did not measure browser timer throttling, production traffic or infrastructure charges. [Rejected experiment](../rsi/evidence/tanstack-shared-polling-wire-savings.json) · [TanStack polling semantics](https://tanstack.com/query/latest/docs/framework/react/guides/polling)
+
+```sh
+trial_dir=$(mktemp -d)
+cp benchmarks/tanstack_local/package*.json "$trial_dir/"
+npm ci --prefix "$trial_dir" --ignore-scripts --no-audit --no-fund
+FRUGAL_TANSTACK_NODE_ROOT="$trial_dir" python3 benchmarks/rsi_tanstack_shared_polling.py --anchor 8832e78 --baseline 691c7c3
+```
+
 ## Unchanged cycle state
 
 On both local SQLite and local PostgreSQL, six of 14 cases per store skipped a redundant cycle write. Zero-unit admissions retained their durable keys and in-flight limits. Exact settlements retained their receipts and released capacity. A batch with an offsetting refund and overrun retained the write that freezes the cycle. Forced receipt and cycle-update failures still rolled back the whole transaction. The 28 paired controls took 2.08 s including disposable database setup. [Write evidence](../rsi/evidence/skip-unchanged-cycle-writes.json)
