@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "suites": {
+    "guided-vercel-image-context": {
+      "scenarios": ["native", "nested", "generic", "unsupported", "other-provider", "explicit-image", "explicit-other", "small-context", "relative-pattern-only", "unrelated-path", "generic-code-transform", "unattributed-trace"],
+      "quality": "Return image-specific Vercel advice for native declarations with a supported width or an explicit image topic. Preserve unrelated and unscoped context, honor explicit focus and the serialized byte cap, and do not infer route-level billing from account-wide declarations.",
+      "unchanged": ["generic", "unsupported", "other-provider", "explicit-image", "relative-pattern-only", "unrelated-path", "generic-code-transform", "unattributed-trace"],
+      "expected": {
+        "native": [["images", "vercel", "vercel-images"], ["image-evidence"]],
+        "nested": [["images", "vercel", "vercel-images"], ["image-evidence"]],
+        "generic": [["vercel"], ["general-vercel"]],
+        "unsupported": [["vercel"], ["general-vercel"]],
+        "other-provider": [["cloudflare"], []],
+        "explicit-image": [["images", "vercel"], ["image-evidence"]],
+        "explicit-other": [["images", "scheduling", "vercel", "vercel-images"], ["schedules"]],
+        "small-context": [["images", "vercel", "vercel-images"], []],
+        "relative-pattern-only": [["vercel"], ["general-vercel"]],
+        "unrelated-path": [["vercel"], ["general-vercel"]],
+        "generic-code-transform": [["bandwidth", "caching", "vercel"], ["general-vercel"]],
+        "unattributed-trace": [["vercel"], ["general-vercel"]]
+      }
+    }
+  }
+}

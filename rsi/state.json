@@ -506,6 +506,24 @@
       "status": "accepted",
       "suite": "guided-metered-product-lesson-scope"
     },
+    "guided-vercel-image-context": {
+      "estimate": {
+        "confidence": ".95",
+        "effort_usd": 4,
+        "experiment_usd": 0,
+        "generalisability": ".95",
+        "impact_usd": 125,
+        "implementation_usd": 10,
+        "information_usd": 52,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 54,
+        "tokens": 6100
+      },
+      "hypothesis": "Use native image configuration evidence to route image-meter guidance without surfacing it on generic Vercel scans or unsupported custom transformation calls. Keep explicit queries and byte-budget controls intact.",
+      "status": "queued",
+      "suite": "guided-vercel-image-context"
+    },
     "joint-increment-shared-credit": {
       "baseline_commit": "c5b0413b5fae23b300d2f00bfc2279ac79ad2a53",
       "estimate": {
