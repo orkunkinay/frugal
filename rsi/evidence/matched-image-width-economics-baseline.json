@@ -1,0 +1,326 @@
+{
+  "candidate_base": "762ac859498bb1039f1bb99923105469cc51300b",
+  "candidate_dirty": false,
+  "elapsed_ms": 9,
+  "passed": null,
+  "protocol_anchor": "762ac859498bb1039f1bb99923105469cc51300b",
+  "protocol_digest": "d8551d179b6a5c790345f588c977ebbfab927b851bb94cf7389000ac46c0dbde",
+  "rows": {
+    "cheap-consolidation": {
+      "candidate": null,
+      "full": {
+        "charge": "0.0001003336",
+        "choices": [
+          320,
+          640
+        ],
+        "menu": [
+          320,
+          640
+        ],
+        "transfer_bytes": 2224,
+        "variants": 2
+      },
+      "target": {
+        "charge": "0.00005036",
+        "choices": [
+          640,
+          640
+        ],
+        "menu": [
+          640
+        ],
+        "transfer_bytes": 2400,
+        "variants": 1
+      },
+      "transform_only": {
+        "charge": "0.00005036",
+        "choices": [
+          640,
+          640
+        ],
+        "menu": [
+          640
+        ],
+        "transfer_bytes": 2400,
+        "variants": 1
+      }
+    },
+    "nonmonotone-measurement": {
+      "candidate": null,
+      "full": {
+        "charge": "0.00012394",
+        "choices": [
+          320,
+          640
+        ],
+        "menu": [
+          320,
+          640
+        ],
+        "transfer_bytes": 159600,
+        "variants": 2
+      },
+      "target": {
+        "charge": "0.00007304",
+        "choices": [
+          640,
+          640
+        ],
+        "menu": [
+          640
+        ],
+        "transfer_bytes": 153600,
+        "variants": 1
+      },
+      "transform_only": {
+        "charge": "0.00007304",
+        "choices": [
+          640,
+          640
+        ],
+        "menu": [
+          640
+        ],
+        "transfer_bytes": 153600,
+        "variants": 1
+      }
+    },
+    "per-response-cap": {
+      "candidate": null,
+      "full": {
+        "charge": "0.0001004872",
+        "choices": [
+          320,
+          640
+        ],
+        "menu": [
+          320,
+          640
+        ],
+        "transfer_bytes": 3248,
+        "variants": 2
+      },
+      "target": {
+        "charge": "0.0001004872",
+        "choices": [
+          320,
+          640
+        ],
+        "menu": [
+          320,
+          640
+        ],
+        "transfer_bytes": 3248,
+        "variants": 2
+      },
+      "transform_only": {
+        "charge": "0.0001004872",
+        "choices": [
+          320,
+          640
+        ],
+        "menu": [
+          320,
+          640
+        ],
+        "transfer_bytes": 3248,
+        "variants": 2
+      }
+    },
+    "popular-small": {
+      "candidate": null,
+      "full": {
+        "charge": "0.0034",
+        "choices": [
+          320,
+          640
+        ],
+        "menu": [
+          320,
+          640
+        ],
+        "transfer_bytes": 22000000,
+        "variants": 2
+      },
+      "target": {
+        "charge": "0.0034",
+        "choices": [
+          320,
+          640
+        ],
+        "menu": [
+          320,
+          640
+        ],
+        "transfer_bytes": 22000000,
+        "variants": 2
+      },
+      "transform_only": {
+        "charge": "0.30035",
+        "choices": [
+          640,
+          640
+        ],
+        "menu": [
+          640
+        ],
+        "transfer_bytes": 2002000000,
+        "variants": 1
+      }
+    },
+    "seeded": {
+      "cases": 100,
+      "cheaper": 13,
+      "matched": 0,
+      "missed_by_transform_only": 1,
+      "targets": "4adedc4c7fc084a05740366bcacedb471c99e8ac241e4b0b7d73cb5816102ef4",
+      "unavailable": 73
+    },
+    "seeded-feasible": {
+      "cases": 100,
+      "cheaper": 80,
+      "matched": 0,
+      "missed_by_transform_only": 74,
+      "targets": "e6466156fbc95dbdd946f7a99aab2a347faa8b37d201fc74a999dabf7aa9e257",
+      "unavailable": 0
+    },
+    "shared-variant": {
+      "candidate": null,
+      "full": {
+        "charge": "0.000155277",
+        "choices": [
+          320,
+          640,
+          960
+        ],
+        "menu": [
+          320,
+          640,
+          960
+        ],
+        "transfer_bytes": 35180,
+        "variants": 3
+      },
+      "target": {
+        "charge": "0.00006053",
+        "choices": [
+          960,
+          960,
+          960
+        ],
+        "menu": [
+          960
+        ],
+        "transfer_bytes": 70200,
+        "variants": 1
+      },
+      "transform_only": {
+        "charge": "0.00006053",
+        "choices": [
+          960,
+          960,
+          960
+        ],
+        "menu": [
+          960
+        ],
+        "transfer_bytes": 70200,
+        "variants": 1
+      }
+    },
+    "transfer-cap": {
+      "candidate": null,
+      "full": {
+        "charge": "0.0001003336",
+        "choices": [
+          320,
+          640
+        ],
+        "menu": [
+          320,
+          640
+        ],
+        "transfer_bytes": 2224,
+        "variants": 2
+      },
+      "target": {
+        "charge": "0.0001003336",
+        "choices": [
+          320,
+          640
+        ],
+        "menu": [
+          320,
+          640
+        ],
+        "transfer_bytes": 2224,
+        "variants": 2
+      },
+      "transform_only": {
+        "charge": "0.0001003336",
+        "choices": [
+          320,
+          640
+        ],
+        "menu": [
+          320,
+          640
+        ],
+        "transfer_bytes": 2224,
+        "variants": 2
+      }
+    },
+    "unknown-size": {
+      "candidate": null,
+      "full": null,
+      "target": null,
+      "transform_only": null
+    },
+    "width-contract": {
+      "candidate": null,
+      "full": {
+        "charge": "0.0001003336",
+        "choices": [
+          320,
+          640
+        ],
+        "menu": [
+          320,
+          640
+        ],
+        "transfer_bytes": 2224,
+        "variants": 2
+      },
+      "target": {
+        "charge": "0.0001003336",
+        "choices": [
+          320,
+          640
+        ],
+        "menu": [
+          320,
+          640
+        ],
+        "transfer_bytes": 2224,
+        "variants": 2
+      },
+      "transform_only": {
+        "charge": "0.0001003336",
+        "choices": [
+          320,
+          640
+        ],
+        "menu": [
+          320,
+          640
+        ],
+        "transfer_bytes": 2224,
+        "variants": 2
+      }
+    }
+  },
+  "suite": "matched-image-width-economics",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
