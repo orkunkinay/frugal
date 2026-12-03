@@ -391,29 +391,6 @@
       "status": "accepted",
       "suite": "durable-object-alarm-memo"
     },
-    "durable-object-alarm-write-dedup": {
-      "baseline_commit": "c1dc78a08b8852624839af561938dc1870a1f6be",
-      "estimate": {
-        "confidence": ".85",
-        "effort_usd": 2,
-        "experiment_usd": 0,
-        "generalisability": ".84",
-        "impact_usd": 62,
-        "implementation_usd": 6,
-        "information_usd": 23,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 45,
-        "tokens": 6000
-      },
-      "evidence": "rsi/evidence/durable-object-alarm-write-dedup.json",
-      "evidence_sha256": "c879f1fb5863c53e6feb6348818b5def7db3469da77ebe16f1100e07f8af55ee",
-      "experiment_elapsed_ms": "1588",
-      "hypothesis": "An atomic equality guard on durable alarm timestamps can reduce repeated writes without drifting schedules. Distinct timestamps should expose the trade-off from extra reads.",
-      "protocol_anchor": "f39b43cff3356df4b6768431ecc198f3c62afb2c",
-      "status": "accepted",
-      "suite": "durable-object-alarm-write-dedup"
-    },
     "durable-object-analytics-estimates": {
       "baseline_commit": "820519b5df47996f48b31c13e5192ac69695d3ba",
       "estimate": {
