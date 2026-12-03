@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "suites": {
+    "bill-change-attribution": {
+      "scenarios": ["linear", "direction", "fixed-credit", "usage-only", "invoice", "unpriced-cross", "partial", "meter-missing", "counter-null", "scope", "window", "date", "stale", "unit", "account", "invoice-currency", "seeded"],
+      "quality": "Price both complete billed usage sets under both reviewed tariff sets. Recover the two symmetric components and interaction without ignoring pooled credits, allowances, billing increments or fixed charges. Preserve an explicitly supplied invoice delta separately. Keep the split unavailable when a crossed quote is undefined, evidence is noncomparable, or the historical price could not be verified. Preserve inputs and demonstrate that using only the older tariff can give the wrong direction for usage.",
+      "trials": 96,
+      "minimum_order_sensitive": 50,
+      "expected": {
+        "linear": {"status":"comparable","blockers":[],"invoice":null},
+        "direction": {"status":"comparable","blockers":[],"invoice":null},
+        "fixed-credit": {"status":"comparable","blockers":[],"invoice":null},
+        "usage-only": {"status":"comparable","blockers":[],"invoice":null},
+        "invoice": {"status":"comparable","blockers":[],"invoice":["46","6"]},
+        "unpriced-cross": {"status":"unknown","blockers":["unpriced-quote"],"invoice":["46",null]},
+        "partial": {"status":"unknown","blockers":["incomplete-coverage"]},
+        "meter-missing": {"status":"unknown","blockers":["different-meters"]},
+        "counter-null": {"status":"unknown","blockers":["missing-usage"]},
+        "scope": {"status":"unknown","blockers":["different-scope"]},
+        "window": {"status":"unknown","blockers":["nonsequential-cycles"]},
+        "date": {"status":"unknown","blockers":["tariff-date-outside-cycle"]},
+        "stale": {"status":"unknown","blockers":["stale-pricing"]},
+        "unit": {"status":"unknown","blockers":["different-units"]},
+        "account": {"status":"unknown","blockers":["different-accounts"]},
+        "invoice-currency": {"status":"comparable","blockers":[],"invoice":null,"invoice_blocker":"different-invoice-currency"}
+      }
+    }
+  }
+}

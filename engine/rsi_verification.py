@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "bill-change-attribution": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
+                               "engine/git_access.py"),
     "aligned-usage-replay": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
                              "engine/git_access.py"),
     "node-invariant-import-conditions": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
@@ -505,6 +507,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "bill-change-attribution": ("rsi/bill-change-protocol-v1.json", "benchmarks/rsi_bill_change.py"),
     "aligned-usage-replay": ("rsi/aligned-usage-replay-protocol-v1.json", "benchmarks/rsi_aligned_usage_replay.py"),
     "durable-object-paired-duration-bounds": ("rsi/durable-paired-duration-protocol-v1.json",
                                               "benchmarks/rsi_durable_paired_duration.py"),
@@ -1551,6 +1554,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None, wo
             from benchmarks.rsi_node_provider_aliases import compare as compare_node_providers
 
             passed = compare_node_providers(rows, reference, contract)
+        elif suite == "bill-change-attribution":
+            from benchmarks.rsi_bill_change import compare as compare_bill_change
+
+            passed = compare_bill_change(rows, reference, contract)
         elif suite == "aligned-usage-replay":
             from benchmarks.rsi_aligned_usage_replay import compare as compare_aligned_usage
 
