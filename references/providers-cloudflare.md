@@ -84,6 +84,8 @@ Run `python3 scripts/frugal.py rate-durable-requests examples/durable-object-req
 
 The worksheet keeps fractional equivalents until the account tariff applies. Its lower and upper estimates let you test whether uncertainty changes the price block. Use billing exports for invoice reconciliation and price duration, storage, and calling Workers separately. [Request rating evidence](../rsi/evidence/durable-object-rated-requests.json)
 
+When the requested fields are known, one ordinary RPC method can return them together. In the local study, both a plain batch and a returned handle reduced three top-level calls to one with matching results. The handle still needed three calls within that session and disposal. Review automatic retry eligibility before changing the call shape. Cloudflare's native retry behavior differs for calls on returned stubs and for pipelining. [Local RPC study](../docs/rsi.md#compare-durable-object-rpc-read-shapes) · [Retry rules](https://developers.cloudflare.com/durable-objects/best-practices/automatic-retries/#calls-that-are-not-retried)
+
 ### Replay billable duration
 
 Run `python3 scripts/frugal.py replay-durable-duration examples/durable-object-duration.json`. Use one record per distinct object and a common window. Supply millisecond intervals for shared activity, shared hibernation blockers, standard connections, and any additional wake work in the alternative. Use an empty list for a reviewed absence and null for unavailable spans. The replay counts overlapping time once per object and sums time across independent objects. [Runnable trace](../examples/durable-object-duration.json)

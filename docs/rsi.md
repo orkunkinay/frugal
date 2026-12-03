@@ -262,6 +262,14 @@ The scanner now flags directly awaited fetches at the start of supported request
 
 The original first-choice lesson for that signal covered alarm scheduling. Scoped retrieval now returns the tested routing lesson first and reduced the serialized result from 1,169 to 558 bytes. The first draft used 593 bytes and exceeded the frozen half-size threshold. All seven fixture pairs preserved their scan output and read counts. Alarm guidance is still available through the explicit `durable-object-alarms` topic. The paired run took 8 ms. [Guidance evidence](../rsi/evidence/scoped-durable-gate-guidance.json)
 
+## Compare Durable Object RPC read shapes
+
+Both a plain batch and a scoped handle reduced three top-level RPC calls to one. The handle still made three calls within that session. The local requests preserved results, ordering, authorization and application errors. At two modeled usage positions the reduced session count kept the same charge. At the third the request-only estimate fell from $0.30 to $0.15. The paired run took 352 ms. Transport retries and provider billing were outside this local replay. [RPC evidence](../rsi/evidence/durable-object-rpc-session-shapes.json) · [Published request accounting](https://developers.cloudflare.com/durable-objects/platform/pricing/#compute-billing)
+
+```sh
+FRUGAL_D1_NODE_ROOT="$d1_lab" python3 benchmarks/rsi_durable_rpc_sessions.py --anchor bd518e1 --baseline d52c2e2
+```
+
 ## Supabase cached and uncached egress
 
 The offline adapter split a synthetic 1,100 GB inclusive total into 300 GB uncached and 800 GB cached. It withheld the result when dates or scopes differed, a needed value was missing, or cached traffic exceeded the reported total. Billing evidence remained unknown in the fixture. No Ambleout egress values were inferred from those controls. [Evidence](../rsi/evidence/supabase-egress-split.json) · [Supabase dashboard meter definitions](https://supabase.com/docs/guides/platform/manage-your-usage/egress)
