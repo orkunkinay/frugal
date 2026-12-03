@@ -2,7 +2,7 @@
 
 Read this for ongoing optimisation or repeated investigations. For an ordinary audit, use the relevant provider or model reference.
 
-1. Retrieve prior lessons with `python3 <skill-dir>/scripts/rsi.py retrieve caching bandwidth --limit 3`, substituting the relevant tags. Add `--status rejected` when looking for failed approaches. Review each lesson's evidence and conditions.
+1. Retrieve prior lessons with `python3 <skill-dir>/scripts/rsi.py retrieve caching bandwidth --limit 3 --compact`, substituting the relevant tags. Add `--status rejected` when looking for failed approaches. Review each lesson's evidence and conditions.
 2. Establish the affected operation, scope, unit, baseline demand and bills or proxies. Include shifted costs, such as an origin read replaced by a cache lookup, in the same scope. When an important input is missing, measure it or bound it.
 3. State a testable hypothesis and freeze the inputs, workload distribution and quality requirements before editing. Compare unchanged demand and preserve correctness, freshness, accessibility, legitimate access, latency and security. Use comparable warm, cold and failure cases where relevant.
 4. Run the cheapest credible local comparison. Record effective work, output correctness, runtime and any paid units or tokens you actually measured. Apply the frozen gate, report failures and revert the isolated candidate if it fails.
@@ -13,6 +13,8 @@ When continuing work on Frugal, use `python3 scripts/rsi.py lookup decision <id>
 When retrieving from a saved scan or trace, Frugal prioritizes product-specific evidence and checks a lesson's `requires_evidence_topics` if present. A topic you explicitly pass can provide that context. Use a direct tag search to inspect historical lessons without relying on discovery. Static matches still need deployment and billing review. [Retrieval evidence](../rsi/evidence/guided-metered-product-lesson-scope.json)
 
 Add `--lesson-bytes 1600` when you need a strict byte cap on the standalone JSON lesson list, alongside the count cap. Frugal skips a lesson that would exceed the cap and considers the next ranked choice. Omitted batch lessons have no route mapping. The cap covers the list's ASCII JSON representation without its trailing newline. Report metadata and agent token usage are separate. [Byte budgeting evidence](../rsi/evidence/bounded-serialized-lesson-context.json)
+
+Use `--compact` for one-line JSON when passing scan or retrieval output to an agent or another command. Retrieval selects the same lessons and applies the existing formatted-byte cap. Combine `scan --compact` with `--brief` to bound findings as well as remove formatting overhead. [Local tokenizer comparison](../rsi/evidence/compact-context-cli-json.json)
 
 For a financial comparison, `python3 <skill-dir>/scripts/rsi.py value comparison.json` takes a version 1 document with `kind` (measured or projected), one `currency`, a common `scope` and `period`, and `baseline` and `candidate` intervals with `low` and `high`. In `overhead`, supply intervals or null for `operating`, `experiment`, `implementation`, and `maintenance`. Convert all four to the stated time horizon and avoid double counting. If you only measured resource units, keep the monetary inputs null until you can price them. Net value is indeterminate when required amounts are unknown.
 
