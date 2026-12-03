@@ -476,18 +476,6 @@
         "measurement"
       ]
     },
-    "raw-usage-ranges-did-not-earn-integration": {
-      "conditions": "Assess whether a requested provider export will change the decision before spending effort to collect it. Next experiments should test measurable acquisition effort or evidence about whether usage already occupies a paid block.",
-      "evidence": "rsi/evidence/reviewed-shared-meter-ranges.json",
-      "lesson": "Reviewed meter ranges matched 100 synthetic tariff intervals and tightened 76, but only eight converted an undecided outcome into a direction or tie. The frozen gate required ten. The trial was reverted.",
-      "status": "rejected",
-      "tags": [
-        "billing",
-        "uncertainty",
-        "evidence",
-        "architecture"
-      ]
-    },
     "read-one-cost-workflow-guide-at-a-time": {
       "conditions": "Choose the guide for the requested operation. The model reference retains stable heading anchors and the existing content stays in the matching guide. These are optional text-token counts from a pinned vocabulary, not billed agent context.",
       "evidence": "rsi/evidence/model-reference-progressive-paths.json",
