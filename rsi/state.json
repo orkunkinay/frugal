@@ -599,6 +599,7 @@
       "suite": "durable-object-rpc-session-shapes"
     },
     "forecast-and-peak-reference-context": {
+      "baseline_commit": "884f523ee88b21d646a270dd4c9315ba43cb2a72",
       "estimate": {
         "confidence": ".92",
         "effort_usd": 2,
@@ -612,8 +613,12 @@
         "seconds": 85,
         "tokens": 6000
       },
+      "evidence": "rsi/evidence/forecast-and-peak-reference-context.json",
+      "evidence_sha256": "0fbfd6cd9a6b09810cccf367b568f371e4205cb64f0ab0208b9c849839a7bb17",
+      "experiment_elapsed_ms": "484",
       "hypothesis": "Direct routes to detailed forecast and peak scheduling references can reduce loaded context while preserving every instruction and link.",
-      "status": "queued",
+      "protocol_anchor": "b3813d66f73c6b952d8aea9ecfcac16f85be8e17",
+      "status": "accepted",
       "suite": "forecast-and-peak-reference-context"
     },
     "hash-prefixed-typescript-aliases": {
