@@ -731,6 +731,24 @@
       "status": "accepted",
       "suite": "matched-demand-cost-sweep"
     },
+    "materialized-in-flight-slots": {
+      "estimate": {
+        "confidence": ".48",
+        "effort_usd": 5,
+        "experiment_usd": 0,
+        "generalisability": ".62",
+        "impact_usd": 108,
+        "implementation_usd": 35,
+        "information_usd": 15,
+        "risk": "medium",
+        "risk_usd": 15,
+        "seconds": 120,
+        "tokens": 12000
+      },
+      "hypothesis": "Study whether maintaining capped in-flight counts in the ledger beats index reads. Shared schema changes must remain correct when older workers can write the same ledger.",
+      "status": "queued",
+      "suite": "materialized-in-flight-slots"
+    },
     "monotone-usage-charge-bounds": {
       "baseline_commit": "b0e771310717636c2972e0358840dc049a0a0251",
       "estimate": {
@@ -1029,6 +1047,24 @@
       "protocol_anchor": "13730914bfd16a493e70c72ecf852c418e4ac2c8",
       "status": "accepted",
       "suite": "reuse-rounded-pricing-curves"
+    },
+    "reuse-unchanged-ledger-retry-hints": {
+      "estimate": {
+        "confidence": ".94",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".87",
+        "impact_usd": 47,
+        "implementation_usd": 3,
+        "information_usd": 15,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 36,
+        "tokens": 4800
+      },
+      "hypothesis": "Reuse optional retry thresholds inside an admission batch while its resource totals are unchanged. New positive reservations must invalidate every prior hint.",
+      "status": "queued",
+      "suite": "reuse-unchanged-ledger-retry-hints"
     },
     "reviewed-shared-meter-ranges": {
       "baseline_commit": "136bac01863f79b215c51964f780754fb2926936",
