@@ -258,6 +258,8 @@ FRUGAL_D1_NODE_ROOT="$d1_lab" python3 benchmarks/rsi_durable_independent_routing
 
 The scanner now flags directly awaited fetches at the start of supported request gate callbacks. It found six sites across five fixtures, including the local routing benchmark. Fourteen negative fixtures stayed clear, source reads stayed the same and unrelated findings matched. The paired run took 9 ms. The signal points to a serialization boundary for review. [Gate discovery evidence](../rsi/evidence/durable-object-external-gate-signal.json)
 
+The original first-choice lesson for that signal covered alarm scheduling. Scoped retrieval now returns the tested routing lesson first and reduced the serialized result from 1,169 to 558 bytes. The first draft used 593 bytes and exceeded the frozen half-size threshold. All seven fixture pairs preserved their scan output and read counts. Alarm guidance is still available through the explicit `durable-object-alarms` topic. The paired run took 8 ms. [Guidance evidence](../rsi/evidence/scoped-durable-gate-guidance.json)
+
 ## Supabase cached and uncached egress
 
 The offline adapter split a synthetic 1,100 GB inclusive total into 300 GB uncached and 800 GB cached. It withheld the result when dates or scopes differed, a needed value was missing, or cached traffic exceeded the reported total. Billing evidence remained unknown in the fixture. No Ambleout egress values were inferred from those controls. [Evidence](../rsi/evidence/supabase-egress-split.json) · [Supabase dashboard meter definitions](https://supabase.com/docs/guides/platform/manage-your-usage/egress)
