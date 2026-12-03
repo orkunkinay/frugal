@@ -356,6 +356,21 @@
         "storage"
       ]
     },
+    "measure-cursor-work-beyond-page-size": {
+      "conditions": "Keep stable ordering and an extra row to preserve has-more. Capture row counters after fully consuming the bounded cursor synchronously. Profile the real filter and include index write and storage overhead before comparing costs.",
+      "evidence": "rsi/evidence/durable-object-bounded-cursor.json",
+      "lesson": "A five-row page and one sentinel reduced materialization from 10,000 records to six while the unindexed sort still read 20,011. A matching covering index reduced that case to six reads and added one write per insert and 184,320 local database bytes. In the natural primary-key order the limit reached six reads without an added index.",
+      "requires_evidence_topics": [
+        "durable-objects"
+      ],
+      "status": "validated",
+      "tags": [
+        "durable-objects",
+        "database",
+        "measurement",
+        "overhead"
+      ]
+    },
     "measured-replay-output-match": {
       "conditions": "Trusted measured runs must hash comparable, deterministic output and share a workload ID. A digest covers only what the replay observed. Unknown and different output cannot use a numeric exception.",
       "evidence": "rsi/evidence/measured-output-match.json",
