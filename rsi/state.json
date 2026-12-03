@@ -704,6 +704,7 @@
       "suite": "materialized-in-flight-slots"
     },
     "next-publication-preflight": {
+      "baseline_commit": "789688b4912d84a261655736c2d7b2e6dde7b71e",
       "estimate": {
         "confidence": ".93",
         "effort_usd": 2,
@@ -717,8 +718,12 @@
         "seconds": 100,
         "tokens": 5600
       },
+      "evidence": "rsi/evidence/next-publication-preflight.json",
+      "evidence_sha256": "e6cf38559cc5bd493df7e2cc932fb535c2296849633b46bb116833de0500b69f",
+      "experiment_elapsed_ms": "21748",
       "hypothesis": "An early check and isolated handoff of the exact reviewed route snapshot can avoid wasted real compiler work and keep downstream rendered-route validation intact.",
-      "status": "queued",
+      "protocol_anchor": "6eced26373f9ad9944045d2d952b4616e873d2e2",
+      "status": "accepted",
       "suite": "next-publication-preflight"
     },
     "next-static-build-fetch-evidence": {
