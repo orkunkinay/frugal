@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "suites": {
+    "shared-drain-spool-retention": {
+      "scenarios": ["healthy", "single-outage", "dual-outage", "capacity", "receipt-loss", "isolated-restart", "seeded"],
+      "named": ["healthy", "single-outage", "dual-outage", "capacity", "receipt-loss", "isolated-restart"],
+      "quality": "Compare durable per-destination payload copies with a shared payload and persistent per-destination cursors. Preserve source acceptances, FIFO effects and all transport attempts, payloads, modeled delivery times and backpressure. Verify equal steady retention with a single outage and lower peak retained payload bytes under simultaneous backlog.",
+      "trials": 60,
+      "minimum_reductions": 15,
+      "minimum_ties": 5
+    }
+  }
+}

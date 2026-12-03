@@ -1076,6 +1076,24 @@
       "status": "accepted",
       "suite": "rounded-marginal-meter-bounds"
     },
+    "shared-drain-spool-retention": {
+      "estimate": {
+        "confidence": ".92",
+        "effort_usd": 5,
+        "experiment_usd": 0,
+        "generalisability": ".94",
+        "impact_usd": 175,
+        "implementation_usd": 18,
+        "information_usd": 68,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 75,
+        "tokens": 7800
+      },
+      "hypothesis": "When authorized destinations share a durable ingest stream, retaining one payload plus independent sink cursors may reduce storage during overlapping backlogs while preserving recovery. Check one-sink outages, bounded capacity and receipt loss before counting a benefit.",
+      "status": "queued",
+      "suite": "shared-drain-spool-retention"
+    },
     "site-relevant-price-provenance": {
       "baseline_commit": "3ffdba438873e0cfebaa999a6baf94effaf78583",
       "estimate": {
