@@ -1,0 +1,298 @@
+{
+  "candidate_base": "bd518e1f606cf15ea3e30a5dba8141d23904120b",
+  "candidate_dirty": false,
+  "elapsed_ms": 487,
+  "passed": null,
+  "protocol_anchor": "bd518e1f606cf15ea3e30a5dba8141d23904120b",
+  "protocol_digest": "345633cbc673482e0686f42885848d7157e85464e1047e4eceee7748db10dcb8",
+  "rows": {
+    "baseline": {
+      "cases": {
+        "denied": {
+          "error": "forbidden",
+          "status": 403,
+          "work": {
+            "direct": 0,
+            "nested": 0,
+            "released": 0
+          }
+        },
+        "empty": {
+          "selection": [],
+          "status": 200,
+          "work": {
+            "direct": 0,
+            "nested": 0,
+            "released": 0
+          }
+        },
+        "fault": {
+          "error": "unavailable",
+          "status": 502,
+          "work": {
+            "direct": 2,
+            "nested": 0,
+            "released": 0
+          }
+        },
+        "full": {
+          "selection": [
+            [
+              "title",
+              "Alpha"
+            ],
+            [
+              "count",
+              6
+            ],
+            [
+              "version",
+              2
+            ]
+          ],
+          "status": 200,
+          "work": {
+            "direct": 3,
+            "nested": 0,
+            "released": 0
+          }
+        },
+        "invalid": {
+          "error": "invalid request",
+          "status": 400,
+          "work": {
+            "direct": 0,
+            "nested": 0,
+            "released": 0
+          }
+        },
+        "ordered": {
+          "selection": [
+            [
+              "version",
+              4
+            ],
+            [
+              "title",
+              "Beta"
+            ],
+            [
+              "count",
+              0
+            ]
+          ],
+          "status": 200,
+          "work": {
+            "direct": 3,
+            "nested": 0,
+            "released": 0
+          }
+        },
+        "single": {
+          "selection": [
+            [
+              "count",
+              6
+            ]
+          ],
+          "status": 200,
+          "work": {
+            "direct": 1,
+            "nested": 0,
+            "released": 0
+          }
+        }
+      },
+      "repeated": [
+        {
+          "selection": [
+            [
+              "title",
+              "Alpha"
+            ],
+            [
+              "count",
+              6
+            ],
+            [
+              "version",
+              2
+            ]
+          ],
+          "status": 200,
+          "work": {
+            "direct": 3,
+            "nested": 0,
+            "released": 0
+          }
+        },
+        {
+          "selection": [
+            [
+              "title",
+              "Alpha"
+            ],
+            [
+              "count",
+              6
+            ],
+            [
+              "version",
+              2
+            ]
+          ],
+          "status": 200,
+          "work": {
+            "direct": 3,
+            "nested": 0,
+            "released": 0
+          }
+        },
+        {
+          "selection": [
+            [
+              "title",
+              "Alpha"
+            ],
+            [
+              "count",
+              6
+            ],
+            [
+              "version",
+              2
+            ]
+          ],
+          "status": 200,
+          "work": {
+            "direct": 3,
+            "nested": 0,
+            "released": 0
+          }
+        },
+        {
+          "selection": [
+            [
+              "title",
+              "Alpha"
+            ],
+            [
+              "count",
+              6
+            ],
+            [
+              "version",
+              2
+            ]
+          ],
+          "status": 200,
+          "work": {
+            "direct": 3,
+            "nested": 0,
+            "released": 0
+          }
+        },
+        {
+          "selection": [
+            [
+              "title",
+              "Alpha"
+            ],
+            [
+              "count",
+              6
+            ],
+            [
+              "version",
+              2
+            ]
+          ],
+          "status": 200,
+          "work": {
+            "direct": 3,
+            "nested": 0,
+            "released": 0
+          }
+        },
+        {
+          "selection": [
+            [
+              "title",
+              "Alpha"
+            ],
+            [
+              "count",
+              6
+            ],
+            [
+              "version",
+              2
+            ]
+          ],
+          "status": 200,
+          "work": {
+            "direct": 3,
+            "nested": 0,
+            "released": 0
+          }
+        },
+        {
+          "selection": [
+            [
+              "title",
+              "Alpha"
+            ],
+            [
+              "count",
+              6
+            ],
+            [
+              "version",
+              2
+            ]
+          ],
+          "status": 200,
+          "work": {
+            "direct": 3,
+            "nested": 0,
+            "released": 0
+          }
+        },
+        {
+          "selection": [
+            [
+              "title",
+              "Alpha"
+            ],
+            [
+              "count",
+              6
+            ],
+            [
+              "version",
+              2
+            ]
+          ],
+          "status": 200,
+          "work": {
+            "direct": 3,
+            "nested": 0,
+            "released": 0
+          }
+        }
+      ]
+    },
+    "batch": null,
+    "projected_request_charges": {
+      "baseline": [
+        "0",
+        "0.15",
+        "0.3"
+      ]
+    },
+    "view": null
+  },
+  "suite": "durable-object-rpc-session-shapes",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
