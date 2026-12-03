@@ -598,6 +598,21 @@ Nine inventory pricing controls retained the existing rate profiles and reproduc
 
 Wrangler discovery found D1 in seven local fixtures and left six controls without a D1 finding. Both arms used 24 file reads and 24 calls to inspect Wrangler declarations across full and brief scans. The 67-environment fixture returned 64 details plus three omissions, and identifier values stayed out of the reports. A D1 declaration selects relevant lessons without requiring a billing report. The paired run took 19 ms. [Discovery evidence](../rsi/evidence/wrangler-d1-binding-evidence.json) · [Provider workflow](../references/providers-cloudflare.md#find-declared-d1-bindings)
 
+### Compare partial and full indexes
+
+Three local D1 replays varied the active share from 5% to 95%. Ordered outputs and the final 6,160-row state matched across all three index designs in each replay. At 5% active, the full and partial indexes both cut active-listing reads from 18,000 to 56. The partial index halved archive-insert writes from 192 to 96 relative to the full index. It also used 135,168 database bytes after migration versus 253,952 with the full index. Archive-listing reads rose from 90 to 1,633 compared with the full index. Writing new active rows still cost 128 row writes in both indexed designs, compared with 64 without an index. [Local D1 results](../rsi/evidence/d1-partial-index-tradeoff.json) · [SQLite partial indexes](https://www.sqlite.org/partialindex.html)
+
+This supports measuring hot and historical queries separately before choosing an index. Include state transitions, migration writes and storage. The recorded simulator run took 1.925 seconds. The optional dependencies occupied about 162 MiB on the development Mac. Direct binding access stalled in the initial smoke test, so the harness runs one fixed workload through the local Worker and disables the simulator's default metadata fetch. The run measures local D1 counters and leaves production billed units, latency and savings unverified. [Simulator documentation](https://developers.cloudflare.com/workers/testing/miniflare/) · [Fixture](../benchmarks/d1_local/fixture.mjs)
+
+To reproduce with Node 22 or newer, install the locked optional dependencies in a temporary directory. Package installation fetches public dependencies unless they're already available in the npm cache. The comparison runs locally with one loopback listener and no provider credentials.
+
+```sh
+d1_lab=$(mktemp -d)
+cp benchmarks/d1_local/package.json benchmarks/d1_local/package-lock.json "$d1_lab/"
+(cd -P "$d1_lab" && npm ci --ignore-scripts --no-audit --no-fund)
+FRUGAL_D1_NODE_ROOT="$d1_lab" python3 benchmarks/rsi_d1_partial_index.py --anchor 0a3ae35 --baseline fbdf256
+```
+
 ## Price discrete monthly billing units
 
 A priced meter can now round its monthly post-allowance quantity once before marginal pricing. In the million-operation fixture, one physical operation above the allowance occupied one billing block. The quote kept the observed overage of one beside the billable quantity of one million. Fifteen named cases and 120 rational comparisons covered exact boundaries, tiers, credits and unavailable prices. Exact decimals down to 30 places and legacy quote output matched. The local suite took 6 ms. [Rounding evidence](../rsi/evidence/rounded-monthly-billable-quantities.json) · [R2 billing units](https://developers.cloudflare.com/r2/pricing/)
