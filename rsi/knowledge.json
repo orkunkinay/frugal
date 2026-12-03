@@ -93,18 +93,6 @@
         "r2"
       ]
     },
-    "budget-bounded-work-per-exact-operation": {
-      "conditions": "Use a measured numerator interval in a max or min policy and an exact positive counted denominator for the same reviewed workload. A missing, zero or bounded denominator leaves an unknown decision. Review demand, outputs and regulatory scopes independently.",
-      "evidence": "rsi/evidence/bounded-measured-unit-policy.json",
-      "lesson": "The standard policy gate matched 100 independently calculated ratios and 19 pinned controls. It compared exact fractions before outward display, including a one-third boundary and approved or expired exceptions.",
-      "status": "validated",
-      "tags": [
-        "measurement",
-        "budget",
-        "policy",
-        "billing"
-      ]
-    },
     "carry-closed-outcome-coverage-into-measured-policies": {
       "conditions": "Use stable nonoverlapping producer generations with an independently known final count for a finite bound. Conflicts and unknown closures preserve only sound lower evidence. Counters apply to the reviewed outcome scope and leave the broader bill partial.",
       "evidence": "rsi/evidence/cumulative-outcome-counter-import.json",
@@ -492,7 +480,7 @@
     "quote-reviewed-whole-meter-partitions": {
       "conditions": "Call quote-usage-bounds only after reviewing disjoint meters, one account and unit per group, and one exact total. Account budgets require trusted coverage, fresh prices, and no unidentified charges. Nonlinear or mixed-credit groups keep wider independent bounds.",
       "evidence": "rsi/evidence/reviewed-usage-partition-quotes.json",
-      "lesson": "The local budget gate resolved the synthetic case with a range of $47–$227 instead of $7–$287. Twenty-one controls covered missing and stale tariffs, separate account credits, invalid relationships, exact fractional charges, and the ordinary quote path.",
+      "lesson": "The local budget gate resolved the synthetic case with a range of $47\u2013$227 instead of $7\u2013$287. Twenty-one controls covered missing and stale tariffs, separate account credits, invalid relationships, exact fractional charges, and the ordinary quote path.",
       "status": "validated",
       "tags": [
         "billing",
