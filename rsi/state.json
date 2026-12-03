@@ -933,6 +933,24 @@
       "status": "accepted",
       "suite": "reuse-rounded-pricing-curves"
     },
+    "reuse-shared-headroom-profile": {
+      "estimate": {
+        "confidence": ".92",
+        "effort_usd": 2,
+        "experiment_usd": 0,
+        "generalisability": ".84",
+        "impact_usd": 35,
+        "implementation_usd": 3,
+        "information_usd": 15,
+        "risk": "low",
+        "risk_usd": 1,
+        "seconds": 70,
+        "tokens": 4900
+      },
+      "hypothesis": "Prepare a reused headroom profile once within one scenario comparison while retaining independent explicit profile validations.",
+      "status": "queued",
+      "suite": "reuse-shared-headroom-profile"
+    },
     "route-lesson-coverage-packing": {
       "baseline_commit": "6c4b3455b6169c768eac3cd10212194868b25883",
       "estimate": {

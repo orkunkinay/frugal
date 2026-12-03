@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "suites": {
+    "reuse-shared-headroom-profile": {
+      "scenarios": [
+        "wide",
+        "alternating",
+        "all-overrides",
+        "unused-shared-invalid",
+        "override-failure",
+        "legacy",
+        "changed-between-runs"
+      ],
+      "calls": {
+        "wide": [
+          [
+            16,
+            11520
+          ],
+          [
+            1,
+            720
+          ]
+        ],
+        "alternating": [
+          [
+            4,
+            96
+          ],
+          [
+            3,
+            72
+          ]
+        ],
+        "all-overrides": [
+          [
+            4,
+            96
+          ],
+          [
+            4,
+            96
+          ]
+        ],
+        "unused-shared-invalid": [
+          [
+            4,
+            96
+          ],
+          [
+            4,
+            96
+          ]
+        ],
+        "override-failure": [
+          [
+            3,
+            48
+          ],
+          [
+            2,
+            24
+          ]
+        ],
+        "legacy": [
+          [
+            1,
+            24
+          ],
+          [
+            1,
+            24
+          ]
+        ],
+        "changed-between-runs": [
+          [
+            2,
+            48
+          ],
+          [
+            2,
+            48
+          ]
+        ]
+      },
+      "quality": "A shared background profile is validated once for scenarios that use it. Individually provided profiles stay separate; unused inputs remain unused. Preserve reports and invalid-input errors, and revalidate on separate calls after input changes."
+    }
+  }
+}
