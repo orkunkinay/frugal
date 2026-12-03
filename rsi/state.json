@@ -115,6 +115,24 @@
       "status": "accepted",
       "suite": "async-model-operation-deadline"
     },
+    "bounded-alias-prefix-screen": {
+      "estimate": {
+        "confidence": ".95",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".91",
+        "impact_usd": 49,
+        "implementation_usd": 4,
+        "information_usd": 20,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 45,
+        "tokens": 5300
+      },
+      "hypothesis": "A complete small alias prefix set can skip impossible import graph lookups, reduce cache churn from unique external imports, and preserve configured alias and provider evidence.",
+      "status": "queued",
+      "suite": "bounded-alias-prefix-screen"
+    },
     "bounded-archived-lesson-search": {
       "baseline_commit": "98f57a3b5d0bff880c70cf8aebaf87a993c99cf5",
       "estimate": {

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "suites": {
+    "bounded-alias-prefix-screen": {
+      "scenarios": ["external", "prefix", "exact", "leading-star", "too-many-prefixes", "nested-scopes", "python", "cache-churn"],
+      "quality": "Skip impossible local import lookups without changing any scan output or file reads. Keep relative and Python imports, exact aliases, leading wildcards, and nearest-project semantics. Abandon screening when a compact complete prefix summary is unavailable. Prevent provably irrelevant bare imports from evicting a useful cached resolution.",
+      "expected": {
+        "external": {"before": 3, "after": 0},
+        "prefix": {"before": 4, "after": 2, "targets": ["file:lib/data.ts", "file:src/helper.ts"]},
+        "exact": {"before": 3, "after": 2, "targets": ["file:lib/client.ts"]},
+        "leading-star": {"before": 2, "after": 2, "targets": ["file:lib/@private.ts"]},
+        "too-many-prefixes": {"before": 2, "after": 2, "targets": ["file:lib/item.ts"]},
+        "nested-scopes": {"before": 4, "after": 4, "targets": ["file:child/lib/item.ts", "file:root/item.ts"]},
+        "python": {"before": 1, "after": 0, "targets": ["file:pkg/helper.py"]},
+        "cache-churn": {"before": 514, "after": 1, "targets": ["file:src/helper.ts"]}
+      }
+    }
+  }
+}

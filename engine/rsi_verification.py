@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "bounded-alias-prefix-screen": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
+                                    "engine/git_access.py", "benchmarks/rsi_import_resolution_reuse.py"),
     "durable-object-rpc-session-shapes": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
                                          "engine/git_access.py", "benchmarks/d1_local/package-lock.json",
                                          "benchmarks/local_miniflare.py", "benchmarks/durable_local/rpc_run.mjs",
@@ -515,6 +517,7 @@ SUITES = {
     "durable-object-analytics-estimates": ("rsi/durable-analytics-protocol-v1.json", "benchmarks/rsi_durable_analytics.py"),
     "durable-object-rpc-session-shapes": ("rsi/durable-rpc-sessions-protocol-v1.json",
                                          "benchmarks/rsi_durable_rpc_sessions.py"),
+    "bounded-alias-prefix-screen": ("rsi/alias-prefix-screen-protocol-v1.json", "benchmarks/rsi_alias_prefix_screen.py"),
     "durable-object-compute-tariff": ("rsi/durable-object-compute-protocol-v1.json", "benchmarks/rsi_durable_object_tariff.py"),
     "support-larger-legacy-lesson-snapshots": ("rsi/legacy-lesson-snapshot-protocol-v1.json", "benchmarks/rsi_legacy_lesson_snapshots.py"),
     "bounded-archived-lesson-search": ("rsi/archived-lesson-search-protocol-v1.json", "benchmarks/rsi_archived_lesson_search.py"),
@@ -1507,6 +1510,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None, wo
             from benchmarks.rsi_durable_rpc_sessions import compare as compare_rpc_shapes
 
             passed = compare_rpc_shapes(rows, reference, contract)
+        elif suite == "bounded-alias-prefix-screen":
+            from benchmarks.rsi_alias_prefix_screen import compare as compare_alias_prefixes
+
+            passed = compare_alias_prefixes(rows, reference, contract)
         elif suite == "durable-object-paired-duration-bounds":
             from benchmarks.rsi_durable_paired_duration import compare as compare_durable_paired_duration
 
