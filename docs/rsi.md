@@ -619,6 +619,10 @@ An opt-in sweep now raises the same demand variable in both workloads. With the 
 
 Reusing the first shared sample as the expected case reduced pricing calls from six to four for two points, and from 42 to 40 for 20 points. All eight reports matched, including stale prices, an unknown meter, a conditional delta and a rejected mismatch. The paired controls took 9 ms. [Pricing call evidence](../rsi/evidence/reuse-first-matched-sweep-sample.json)
 
+### Resolve whole-demand price ranges
+
+A prototype for one linearly changing meter per alternative found a cheaper middle range that both endpoint samples missed. It matched 120 exhaustive rational references with 1,774 bill-difference evaluations in place of 4,933. It used four evaluations to model the hypothetical D1 range from zero through one trillion archive batches. Under those assumptions partial indexing was cheaper through 622,222 batches and full indexing was cheaper from 622,223. Missing tiers remained unknown beyond their coverage. The experiment took 143 ms including the exhaustive oracle. The prototype requires continuous prices and reviewed fixed costs and remaining credit. Rounded billing units remain unresolved. [Frozen crossover evidence](../rsi/evidence/affine-bill-crossover.json)
+
 ## Price discrete monthly billing units
 
 A priced meter can now round its monthly post-allowance quantity once before marginal pricing. In the million-operation fixture, one physical operation above the allowance occupied one billing block. The quote kept the observed overage of one beside the billable quantity of one million. Fifteen named cases and 120 rational comparisons covered exact boundaries, tiers, credits and unavailable prices. Exact decimals down to 30 places and legacy quote output matched. The local suite took 6 ms. [Rounding evidence](../rsi/evidence/rounded-monthly-billable-quantities.json) · [R2 billing units](https://developers.cloudflare.com/r2/pricing/)
@@ -1008,6 +1012,7 @@ python3 benchmarks/rsi_d1_storage_prices.py --anchor 29f005e --baseline a22f1c3
 python3 benchmarks/rsi_d1_binding.py --anchor 4000520 --baseline 30c3d6a
 python3 benchmarks/rsi_matched_demand_sweep.py --anchor 0422c95 --baseline 90111ba
 python3 benchmarks/rsi_matched_sweep_compile.py --anchor b45de4e --baseline 8422fb0
+python3 benchmarks/rsi_affine_bill_crossover.py --anchor 1bf94aa --baseline 2a85710
 python3 benchmarks/rsi_cloudflare_queues_pricing.py --anchor 952fe33 --baseline 7165cca
 python3 benchmarks/rsi_queue_message_chunks.py --anchor 3872b7b --baseline a37083d
 python3 benchmarks/rsi_queue_ack_isolation.py --anchor d168aff --baseline d30b21c
