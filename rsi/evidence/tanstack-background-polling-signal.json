@@ -1,0 +1,209 @@
+{
+  "baseline_commit": "f2ca83075e41f35096de4a0f3029c405494ec129",
+  "candidate_base": "a3d4cc5b8d42e0f02cbe91556288b12d20b1339b",
+  "candidate_dirty": false,
+  "elapsed_ms": 41,
+  "passed": true,
+  "protocol_anchor": "dc3a33f3321a4842281f4c2f5193fe7e0a6cdb6a",
+  "protocol_digest": "5a580cfbd167ee297dacd6b42723c167f664a5c016e17ba62de3723df8b245a9",
+  "rows": {
+    "aliased": {
+      "brief_lines": [
+        2
+      ],
+      "lines": [
+        2
+      ],
+      "private": false,
+      "reads": 2,
+      "rest": []
+    },
+    "bounded-nesting": {
+      "brief_lines": [
+        2
+      ],
+      "lines": [
+        2
+      ],
+      "private": false,
+      "reads": 2,
+      "rest": []
+    },
+    "called-factory": {
+      "brief_lines": [],
+      "lines": [],
+      "private": false,
+      "reads": 2,
+      "rest": []
+    },
+    "comment-only": {
+      "brief_lines": [],
+      "lines": [],
+      "private": false,
+      "reads": 2,
+      "rest": []
+    },
+    "computed": {
+      "brief_lines": [],
+      "lines": [],
+      "private": false,
+      "reads": 2,
+      "rest": []
+    },
+    "different-hook": {
+      "brief_lines": [],
+      "lines": [],
+      "private": false,
+      "reads": 2,
+      "rest": []
+    },
+    "direct": {
+      "brief_lines": [
+        2
+      ],
+      "lines": [
+        2
+      ],
+      "private": false,
+      "reads": 2,
+      "rest": []
+    },
+    "disabled": {
+      "brief_lines": [],
+      "lines": [],
+      "private": false,
+      "reads": 2,
+      "rest": []
+    },
+    "duplicate": {
+      "brief_lines": [],
+      "lines": [],
+      "private": false,
+      "reads": 2,
+      "rest": []
+    },
+    "dynamic": {
+      "brief_lines": [],
+      "lines": [],
+      "private": false,
+      "reads": 2,
+      "rest": []
+    },
+    "foreground-default": {
+      "brief_lines": [],
+      "lines": [],
+      "private": false,
+      "reads": 2,
+      "rest": []
+    },
+    "foreground-explicit": {
+      "brief_lines": [],
+      "lines": [],
+      "private": false,
+      "reads": 2,
+      "rest": []
+    },
+    "manual-poll": {
+      "brief_lines": [],
+      "lines": [],
+      "private": false,
+      "reads": 2,
+      "rest": [
+        "network-timer"
+      ]
+    },
+    "nested-only": {
+      "brief_lines": [],
+      "lines": [],
+      "private": false,
+      "reads": 2,
+      "rest": []
+    },
+    "no-interval": {
+      "brief_lines": [],
+      "lines": [],
+      "private": false,
+      "reads": 2,
+      "rest": []
+    },
+    "qualified": {
+      "brief_lines": [],
+      "lines": [],
+      "private": false,
+      "reads": 2,
+      "rest": []
+    },
+    "shadow-after-limit": {
+      "brief_lines": [],
+      "lines": [],
+      "private": false,
+      "reads": 2,
+      "rest": []
+    },
+    "shadow-argument": {
+      "brief_lines": [],
+      "lines": [],
+      "private": false,
+      "reads": 2,
+      "rest": []
+    },
+    "spread": {
+      "brief_lines": [],
+      "lines": [],
+      "private": false,
+      "reads": 2,
+      "rest": []
+    },
+    "string-only": {
+      "brief_lines": [],
+      "lines": [],
+      "private": false,
+      "reads": 2,
+      "rest": []
+    },
+    "timer-overflow": {
+      "brief_lines": [],
+      "lines": [],
+      "private": false,
+      "reads": 2,
+      "rest": []
+    },
+    "two-sites": {
+      "brief_lines": [
+        2,
+        3
+      ],
+      "lines": [
+        2,
+        3
+      ],
+      "private": false,
+      "reads": 2,
+      "rest": []
+    },
+    "unknown-enabled": {
+      "brief_lines": [],
+      "lines": [],
+      "private": false,
+      "reads": 2,
+      "rest": []
+    },
+    "wrong-package": {
+      "brief_lines": [],
+      "lines": [],
+      "private": false,
+      "reads": 2,
+      "rest": []
+    },
+    "zero": {
+      "brief_lines": [],
+      "lines": [],
+      "private": false,
+      "reads": 2,
+      "rest": []
+    }
+  },
+  "suite": "tanstack-background-polling-signal",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
