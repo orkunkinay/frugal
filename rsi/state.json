@@ -138,52 +138,6 @@
       "status": "accepted",
       "suite": "bounded-archived-lesson-search"
     },
-    "bounded-measured-unit-policy": {
-      "baseline_commit": "a10992427a458ba593233eb5a03071e84b49748f",
-      "estimate": {
-        "confidence": ".94",
-        "effort_usd": 5,
-        "experiment_usd": 0,
-        "generalisability": ".96",
-        "impact_usd": 132,
-        "implementation_usd": 13,
-        "information_usd": 43,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 70,
-        "tokens": 7200
-      },
-      "evidence": "rsi/evidence/bounded-measured-unit-policy.json",
-      "evidence_sha256": "2fe968a267daa9754a1cbb5f7985b9798c58f8fbfb19b86acaf021c80c2d66fc",
-      "experiment_elapsed_ms": "50",
-      "hypothesis": "Allow exact positive volume to normalize reviewed usage bounds into a per-operation policy without rounding errors or implying unknown limits are satisfied.",
-      "protocol_anchor": "9cbe3a394037992717a35133d9206c534d56c8a0",
-      "status": "accepted",
-      "suite": "bounded-measured-unit-policy"
-    },
-    "budget-reading-value-order": {
-      "baseline_commit": "7ebe4e5ee357767436e9d50cf1378c0e61c71433",
-      "estimate": {
-        "confidence": ".91",
-        "effort_usd": 6,
-        "experiment_usd": 0,
-        "generalisability": ".92",
-        "impact_usd": 187,
-        "implementation_usd": 14,
-        "information_usd": 66,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 71,
-        "tokens": 7300
-      },
-      "evidence": "rsi/evidence/budget-reading-value-order.json",
-      "evidence_sha256": "1cb2f1a3cc3521a3d6113d55eb53c59e795193b293e9374a48074b8c9fc3bb01",
-      "experiment_elapsed_ms": "716",
-      "hypothesis": "Rank the first budget measurement by its scenario-weighted ability to resolve the decision per unit of effort. Check both matched and shifted scenario weights and retain negative cases rather than relying on estimated effort alone.",
-      "protocol_anchor": "4113b64ff9f86b4c1c6ba6814951f0601840cfba",
-      "status": "accepted",
-      "suite": "budget-reading-value-order"
-    },
     "compact-context-cli-json": {
       "baseline_commit": "8e1ef22c07d7fe8815f7693b1da39e4de2bc1d2a",
       "estimate": {
