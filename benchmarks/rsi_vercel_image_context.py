@@ -85,4 +85,4 @@ def compare(rows, baseline, contract):
 
 
 if __name__ == "__main__":
-    run(ROOT, SUITE, PROTOCOL, HARNESS, measure, compare, description=__doc__, inputs=("engine/vercel_images.py",))
+    run(ROOT, SUITE, PROTOCOL, HARNESS, measure, compare, description=__doc__)
