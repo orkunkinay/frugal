@@ -287,6 +287,17 @@
         "budget"
       ]
     },
+    "distinct-relevant-finding-topics": {
+      "conditions": "Retain existing finding order. Guided retrieval inspects at most 64 findings and stops after eight expand the known topics. Results beyond the window still need deliberate review, and the byte cap remains separate.",
+      "evidence": "rsi/evidence/bounded-finding-topic-diversity.json",
+      "lesson": "The first eight findings often repeat the same rule. A bounded scan recovered expected guidance in all 100 generated reports versus 33 under the eight-row prefix, while unchanged short inputs and the exact byte cap still matched.",
+      "status": "validated",
+      "tags": [
+        "context",
+        "analysis",
+        "overhead"
+      ]
+    },
     "distinguish-queue-analytics-from-billing": {
       "conditions": "Use a reviewed ungrouped single-account Analytics export. The result is adaptive and cannot establish a billed quantity, absence, egress or a guaranteed lower bound. Confirm billing-cycle usage in the provider's Billable Usage view.",
       "evidence": "rsi/evidence/cloudflare-queue-analytics-evidence.json",

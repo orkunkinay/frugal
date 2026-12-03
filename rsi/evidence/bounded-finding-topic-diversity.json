@@ -1,0 +1,131 @@
+{
+  "baseline_commit": "f131cb28c4532da9f270c2f123bf565ed950b666",
+  "candidate_base": "10d01baa7ab29749552453cfe85b1fb18a96cd99",
+  "candidate_dirty": false,
+  "elapsed_ms": 3,
+  "passed": true,
+  "protocol_anchor": "0fcfb785165ff18234eb5a809a2b6914bbd1e00a",
+  "protocol_digest": "96be6e0c1fed5ede3255371c3c7b430a107d79c8b27151e7760f676edbe299eb",
+  "rows": {
+    "beyond-cap": {
+      "selected": [
+        "bb-cache"
+      ],
+      "tags": [
+        "caching",
+        "freshness"
+      ],
+      "visited": 64
+    },
+    "common-prefix": {
+      "selected": [
+        "aa-ai",
+        "bb-cache",
+        "cc-database"
+      ],
+      "tags": [
+        "ai",
+        "analysis",
+        "caching",
+        "database",
+        "freshness"
+      ],
+      "visited": 3
+    },
+    "eight-contributions": {
+      "selected": [
+        "aa-ai",
+        "bb-cache",
+        "cc-database"
+      ],
+      "tags": [
+        "ai",
+        "analysis",
+        "architecture",
+        "asyncio",
+        "bandwidth",
+        "caching",
+        "database",
+        "freshness",
+        "overhead",
+        "reliability",
+        "traffic"
+      ],
+      "visited": 8
+    },
+    "empty": {
+      "selected": [],
+      "tags": [],
+      "visited": 0
+    },
+    "exact-cap": {
+      "selected": [],
+      "tags": [
+        "ai",
+        "analysis",
+        "caching",
+        "database",
+        "freshness"
+      ],
+      "visited": 14
+    },
+    "last-in-cap": {
+      "selected": [
+        "aa-ai",
+        "bb-cache"
+      ],
+      "tags": [
+        "ai",
+        "caching",
+        "freshness"
+      ],
+      "visited": 64
+    },
+    "repeat": {
+      "selected": [
+        "aa-ai",
+        "bb-cache",
+        "cc-database"
+      ],
+      "tags": [
+        "ai",
+        "analysis",
+        "caching",
+        "database",
+        "freshness"
+      ],
+      "visited": 14
+    },
+    "same-topics": {
+      "selected": [
+        "aa-ai",
+        "cc-database"
+      ],
+      "tags": [
+        "ai",
+        "bandwidth",
+        "database"
+      ],
+      "visited": 13
+    },
+    "seeded": {
+      "cases": 100,
+      "matched": 100,
+      "max_visited": 64,
+      "selected_match": 100,
+      "targets": "5a16d7fb6173051b793fbfe8489cc5e3df25a1d65e11aac052d90a70c8ae78ea"
+    },
+    "unrecognized": {
+      "selected": [
+        "aa-ai"
+      ],
+      "tags": [
+        "ai"
+      ],
+      "visited": 19
+    }
+  },
+  "suite": "bounded-finding-topic-diversity",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

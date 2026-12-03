@@ -185,6 +185,7 @@
       "suite": "bounded-empty-queue-polling"
     },
     "bounded-finding-topic-diversity": {
+      "baseline_commit": "f131cb28c4532da9f270c2f123bf565ed950b666",
       "estimate": {
         "confidence": ".96",
         "effort_usd": 5,
@@ -198,8 +199,12 @@
         "seconds": 60,
         "tokens": 6500
       },
+      "evidence": "rsi/evidence/bounded-finding-topic-diversity.json",
+      "evidence_sha256": "57ce0f50660752d18f9ae340cb78dcbb852289ff0809f7a4a90ccada080a80ed",
+      "experiment_elapsed_ms": "3",
       "hypothesis": "Repeated high-ranked findings can crowd out unrelated cost causes in the first eight rows. Inspect at most 64 rows and count only distinct topic contributions toward the limit; preserve the text budget and skip unrelated evidence.",
-      "status": "queued",
+      "protocol_anchor": "0fcfb785165ff18234eb5a809a2b6914bbd1e00a",
+      "status": "accepted",
       "suite": "bounded-finding-topic-diversity"
     },
     "bounded-historical-rsi-lookup": {
