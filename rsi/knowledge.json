@@ -477,21 +477,10 @@
         "measurement"
       ]
     },
-    "prune-exact-short-queue-groups": {
-      "conditions": "Use an exact search for at most 12 individually feasible hypotheses. Test complete plan identity and preserve visit order. The bounds are independent across resources and the value objective. No measured financial benefit.",
-      "evidence": "rsi/evidence/bounded-exact-queue-search.json",
-      "lesson": "All 88 plans retained the same priorities and budgets. The 80 generated controls fell from 62,794 exhaustive groups to 3,851 combined exact search visits, including any unchanged small-case enumeration.",
-      "status": "validated",
-      "tags": [
-        "scheduling",
-        "overhead",
-        "budget"
-      ]
-    },
     "quote-reviewed-whole-meter-partitions": {
       "conditions": "Call quote-usage-bounds only after reviewing disjoint meters, one account and unit per group, and one exact total. Account budgets require trusted coverage, fresh prices, and no unidentified charges. Nonlinear or mixed-credit groups keep wider independent bounds.",
       "evidence": "rsi/evidence/reviewed-usage-partition-quotes.json",
-      "lesson": "The local budget gate resolved the synthetic case with a range of $47–$227 instead of $7–$287. Twenty-one controls covered missing and stale tariffs, separate account credits, invalid relationships, exact fractional charges, and the ordinary quote path.",
+      "lesson": "The local budget gate resolved the synthetic case with a range of $47\u2013$227 instead of $7\u2013$287. Twenty-one controls covered missing and stale tariffs, separate account credits, invalid relationships, exact fractional charges, and the ordinary quote path.",
       "status": "validated",
       "tags": [
         "billing",

@@ -138,29 +138,6 @@
       "status": "accepted",
       "suite": "bounded-archived-lesson-search"
     },
-    "bounded-exact-queue-search": {
-      "baseline_commit": "81d21f7c52accbb4e69c45c06a3d49fb96f04467",
-      "estimate": {
-        "confidence": ".92",
-        "effort_usd": 4,
-        "experiment_usd": 0,
-        "generalisability": ".85",
-        "impact_usd": 90,
-        "implementation_usd": 15,
-        "information_usd": 42,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 60,
-        "tokens": 6200
-      },
-      "evidence": "rsi/evidence/bounded-exact-queue-search.json",
-      "evidence_sha256": "ae29ea540afbdd9b10c9db65974116ad8a69ba40a92bf4f641be865af106d679",
-      "experiment_elapsed_ms": "164",
-      "hypothesis": "Prune work in exact short-queue search using positive value ceilings and remaining resources while keeping byte-identical tie and budget decisions.",
-      "protocol_anchor": "45768920abb93f42296fbe6f01fdd24c67988815",
-      "status": "accepted",
-      "suite": "bounded-exact-queue-search"
-    },
     "bounded-measured-unit-policy": {
       "baseline_commit": "a10992427a458ba593233eb5a03071e84b49748f",
       "estimate": {
@@ -183,29 +160,6 @@
       "protocol_anchor": "9cbe3a394037992717a35133d9206c534d56c8a0",
       "status": "accepted",
       "suite": "bounded-measured-unit-policy"
-    },
-    "bounded-positive-denominator-policy": {
-      "baseline_commit": "392179426c91dfc0200a416998d0ae46a4e0aa2d",
-      "estimate": {
-        "confidence": ".93",
-        "effort_usd": 5,
-        "experiment_usd": 0,
-        "generalisability": ".95",
-        "impact_usd": 133,
-        "implementation_usd": 14,
-        "information_usd": 45,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 70,
-        "tokens": 7300
-      },
-      "evidence": "rsi/evidence/bounded-positive-denominator-policy.json",
-      "evidence_sha256": "42f4a441cc09e8fe228b4a462573bde095f503469a15ef0ab7cbbfb081580f7e",
-      "experiment_elapsed_ms": "6",
-      "hypothesis": "Use independent numerator and strictly positive denominator bounds to settle useful rate constraints with exact rational arithmetic, while preserving uncertainty under correlation or a possible zero denominator.",
-      "protocol_anchor": "fddcd9a10705631bbe1f52634b1dd65cb5b6a531",
-      "status": "accepted",
-      "suite": "bounded-positive-denominator-policy"
     },
     "budget-observation-threshold-search": {
       "baseline_commit": "747c0aa75b864b14e470a0db106a2d7810b654ec",
