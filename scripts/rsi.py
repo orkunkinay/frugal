@@ -292,6 +292,7 @@ FINDING_TOPICS = {
     "embedded-wildcard-select": ("database", "bandwidth"),
     "exact-row-count": ("database", "overhead"),
     "durable-object-external-gate": ("durable-object-request-gate", "durable-objects", "cloudflare", "reliability"),
+    "background-query-polling": ("tanstack-background-polling", "polling", "traffic", "freshness"),
     "network-timer": ("traffic", "overhead"), "dynamic-page": ("caching", "architecture"),
     "cache-bypass": ("caching", "freshness"), "unbounded-loop": ("reliability", "overhead"),
     "provider-call": ("ai",), "nested-model-retry": ("ai", "reliability"), "image-transform": ("caching", "bandwidth"),

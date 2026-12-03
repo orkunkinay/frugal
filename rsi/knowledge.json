@@ -362,6 +362,21 @@
         "overhead"
       ]
     },
+    "measure-visibility-before-changing-polling": {
+      "conditions": "Verify that hidden consumers can pause. Keep first-frame freshness, maximum return wait and actual query calls in the measurement.",
+      "evidence": "rsi/evidence/tanstack-visibility-freshness-tradeoffs.json",
+      "lesson": "Pausing background polling cut mock calls from eight to three in one qualifying case and missed requirements in 19 of 32 traces. Sharing timers saved zero calls in a separate test.",
+      "requires_evidence_topics": [
+        "tanstack-background-polling"
+      ],
+      "status": "validated",
+      "tags": [
+        "tanstack-background-polling",
+        "polling",
+        "traffic",
+        "freshness"
+      ]
+    },
     "measured-replay-output-match": {
       "conditions": "Trusted measured runs must hash comparable, deterministic output and share a workload ID. A digest covers only what the replay observed. Unknown and different output cannot use a numeric exception.",
       "evidence": "rsi/evidence/measured-output-match.json",
