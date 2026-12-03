@@ -13,6 +13,9 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "reuse-first-matched-sweep-sample": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
+                                        "engine/git_access.py", "benchmarks/rsi_matched_demand_sweep.py",
+                                        "rsi/evidence/d1-partial-index-tradeoff.json"),
     "matched-demand-cost-sweep": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
                                   "engine/git_access.py", "rsi/evidence/d1-partial-index-tradeoff.json"),
     "d1-partial-index-tradeoff": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -389,6 +392,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "reuse-first-matched-sweep-sample": ("rsi/matched-sweep-compile-protocol-v1.json", "benchmarks/rsi_matched_sweep_compile.py"),
     "matched-demand-cost-sweep": ("rsi/matched-demand-sweep-protocol-v1.json", "benchmarks/rsi_matched_demand_sweep.py"),
     "d1-partial-index-tradeoff": ("rsi/d1-partial-index-protocol-v1.json", "benchmarks/rsi_d1_partial_index.py"),
     "wrangler-d1-binding-evidence": ("rsi/d1-binding-protocol-v1.json", "benchmarks/rsi_d1_binding.py"),
@@ -1226,6 +1230,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None, wo
         elif suite == "matched-demand-cost-sweep":
             passed = rows["legacy"] == reference["legacy"] and all(
                 rows[name] == expected and reference[name] is None for name, expected in contract["expected"].items())
+        elif suite == "reuse-first-matched-sweep-sample":
+            passed = all(row == dict(reference[name], quotes=reference[name]["quotes"] - contract["quotes_saved"][name])
+                         and (not row["samples"] or name == "legacy" or row["quotes"] == 2 * row["samples"])
+                         for name, row in rows.items())
         elif suite == "defer-audit-history-until-valid-report":
             passed = (all(dict(row, git=reference[name]["git"]) == reference[name] for name, row in rows.items())
                       and all(rows[name]["git"] == reference[name]["git"] for name in contract["preserve"])

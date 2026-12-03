@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "suites": {
+    "reuse-first-matched-sweep-sample": {
+      "scenarios": ["two", "maximum", "saturated", "unknown", "stale", "conditional", "legacy", "mismatch"],
+      "quality": "Evaluate a comparable sweep sample at most once per model without changing serialized reports. Keep candidate-only evaluation and compatibility with unknown, stale and conditional billing. A rejected shared-axis mismatch may do less quote work but must retain its error.",
+      "quotes_saved": {"two": 2, "maximum": 2, "saturated": 2, "unknown": 2, "stale": 2, "conditional": 2, "legacy": 0, "mismatch": 2}
+    }
+  }
+}
