@@ -369,6 +369,7 @@
       "suite": "durable-object-alarm-write-dedup"
     },
     "durable-object-analytics-estimates": {
+      "baseline_commit": "820519b5df47996f48b31c13e5192ac69695d3ba",
       "estimate": {
         "confidence": ".92",
         "effort_usd": 1,
@@ -382,8 +383,12 @@
         "seconds": 45,
         "tokens": 6000
       },
+      "evidence": "rsi/evidence/durable-object-analytics-estimates.json",
+      "evidence_sha256": "d92f6bfd7858502415b6ffbcb87f5a579f3192ecfff82163680b783818f0a7c0",
+      "experiment_elapsed_ms": "73",
       "hypothesis": "A local Durable Objects Analytics import can surface a reviewed request, CPU and footprint snapshot while preventing raw counts or storage maxima from being mistaken for billable usage.",
-      "status": "queued",
+      "protocol_anchor": "5bc08f3f23f8e1427c756e7d68197deb2250c3a5",
+      "status": "accepted",
       "suite": "durable-object-analytics-estimates"
     },
     "durable-object-bounded-cursor": {

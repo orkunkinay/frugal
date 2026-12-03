@@ -1,0 +1,154 @@
+{
+  "baseline_commit": "820519b5df47996f48b31c13e5192ac69695d3ba",
+  "candidate_base": "7015eefecced3f45bc14ecbf5f16f386d22cecfe",
+  "candidate_dirty": false,
+  "elapsed_ms": 73,
+  "passed": true,
+  "protocol_anchor": "5bc08f3f23f8e1427c756e7d68197deb2250c3a5",
+  "protocol_digest": "de85ea70e07778970449e46d70f426899c33e9fd261a1366a915bb3509a6df8e",
+  "rows": {
+    "cli": true,
+    "grouped": "invalid",
+    "missing": {
+      "coverage": "partial",
+      "kind": "observability",
+      "private": false,
+      "sampling": "invocations-adaptive",
+      "scope": "local-review",
+      "units": [
+        "count",
+        "bytes",
+        "provider",
+        "bytes"
+      ],
+      "usage": {
+        "object-account/duration_gb_s": null,
+        "object-account/requests": null,
+        "object-account/sqlite_storage_gb_month": null
+      },
+      "values": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "multiple-accounts": "invalid",
+    "multiple-rows": "invalid",
+    "negative": "invalid",
+    "null-field": {
+      "coverage": "partial",
+      "kind": "observability",
+      "private": false,
+      "sampling": "invocations-adaptive",
+      "scope": "local-review",
+      "units": [
+        "count",
+        "bytes",
+        "provider",
+        "bytes"
+      ],
+      "usage": {
+        "object-account/duration_gb_s": null,
+        "object-account/requests": null,
+        "object-account/sqlite_storage_gb_month": null
+      },
+      "values": [
+        "50",
+        null,
+        null,
+        null
+      ]
+    },
+    "provider-error": "invalid",
+    "reviewed": {
+      "coverage": "partial",
+      "kind": "observability",
+      "private": false,
+      "sampling": "invocations-adaptive",
+      "scope": "local-review",
+      "units": [
+        "count",
+        "bytes",
+        "provider",
+        "bytes"
+      ],
+      "usage": {
+        "object-account/duration_gb_s": null,
+        "object-account/requests": null,
+        "object-account/sqlite_storage_gb_month": null
+      },
+      "values": [
+        "25.5",
+        "48012",
+        "1204500",
+        "10244301"
+      ]
+    },
+    "workers": {
+      "coverage": "partial",
+      "estimates": {
+        "errors": {
+          "unit": "count",
+          "value": "1"
+        },
+        "requests": {
+          "unit": "count",
+          "value": "44"
+        },
+        "subrequests": {
+          "unit": "count",
+          "value": "15"
+        }
+      },
+      "evidence": "inferred",
+      "kind": "observability",
+      "sampling": "adaptive",
+      "scope": "local-review",
+      "source": "Cloudflare Workers GraphQL Analytics",
+      "usage": {
+        "object-account/cpu_ms": {
+          "unit": "ms",
+          "value": null
+        },
+        "object-account/requests": {
+          "unit": "count",
+          "value": null
+        }
+      },
+      "version": 1,
+      "window": {
+        "end": "2026-12-02T00:00:00Z",
+        "start": "2026-12-01T00:00:00Z"
+      }
+    },
+    "wrong-aggregate": "invalid",
+    "zero": {
+      "coverage": "partial",
+      "kind": "observability",
+      "private": false,
+      "sampling": "invocations-adaptive",
+      "scope": "local-review",
+      "units": [
+        "count",
+        "bytes",
+        "provider",
+        "bytes"
+      ],
+      "usage": {
+        "object-account/duration_gb_s": null,
+        "object-account/requests": null,
+        "object-account/sqlite_storage_gb_month": null
+      },
+      "values": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    }
+  },
+  "suite": "durable-object-analytics-estimates",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
