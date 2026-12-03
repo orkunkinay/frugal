@@ -887,29 +887,6 @@
       "status": "accepted",
       "suite": "node-invariant-import-conditions"
     },
-    "node-local-package-import-patterns": {
-      "baseline_commit": "05106c4be692c1e1c29689e1d5bcb36f48a8bcbd",
-      "estimate": {
-        "confidence": ".92",
-        "effort_usd": 2,
-        "experiment_usd": 0,
-        "generalisability": ".89",
-        "impact_usd": 56,
-        "implementation_usd": 6,
-        "information_usd": 25,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 47,
-        "tokens": 6200
-      },
-      "evidence": "rsi/evidence/node-local-package-import-patterns.json",
-      "evidence_sha256": "2d85bd2ea478d423dee54a9634806bde607faf73349fcc84fc3a839bcf438399",
-      "experiment_elapsed_ms": "482",
-      "hypothesis": "Resolve simple local wildcard maps only after comparing exact keys and all pattern priorities. A conditional or blocked higher-priority entry must prevent a false lower-priority cost dependency.",
-      "protocol_anchor": "1eed37855eaf67f60bb7f0f6c003c0f17c9eb197",
-      "status": "accepted",
-      "suite": "node-local-package-import-patterns"
-    },
     "node-provider-package-aliases": {
       "baseline_commit": "511c943a555614be28cc033410bba26370f9b90b",
       "estimate": {
