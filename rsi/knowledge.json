@@ -341,22 +341,6 @@
         "analysis"
       ]
     },
-    "image-width-variants-versus-transfer": {
-      "conditions": "Use matched demand, measured sizes for each candidate encoding, fixed format and quality, and explicit width and per-response byte limits. The synthetic cache model transforms a used variant once and excludes cache units, build work, tier changes and invoice credits.",
-      "evidence": "rsi/evidence/matched-image-width-economics.json",
-      "lesson": "Removing one small width saved one transformation in a fixture but grew transfer from 22 MB to 2,002 MB and the two-meter scenario from $0.0034 to $0.30035. The same change saved money in a sparse fixture. All 200 comparisons matched, and 73 unrestricted cases had no measured variant that met the constraints.",
-      "requires_evidence_topics": [
-        "vercel-images",
-        "images"
-      ],
-      "status": "validated",
-      "tags": [
-        "vercel-images",
-        "images",
-        "caching",
-        "bandwidth"
-      ]
-    },
     "measure-spool-file-and-wal-length": {
       "conditions": "Compare the same local transaction workload and SQLite page size under explicit checkpoint policies. These are sampled file lengths. Reader interference, disk allocation, sync latency, backup duplication and provider storage billing need separate measurements.",
       "evidence": "rsi/evidence/drain-spool-file-footprint.json",
@@ -554,22 +538,6 @@
         "analysis"
       ]
     },
-    "retain-image-tradeoffs-when-rates-unknown": {
-      "conditions": "Use reviewed asset size measurements, a fixed output format and quality, matched per-cohort demand, and explicit pixel and byte bounds. Cache units, delivery pricing tiers, build work and invoice credits need separate analysis.",
-      "evidence": "rsi/evidence/unpriced-image-width-frontier.json",
-      "lesson": "The offline replay returned both one-transform and two-transform choices for the same requests when pricing was absent. Known metered delivery prices selected both widths while an explicitly zero delivery rate selected one. All 100 reference cases matched and 44 retained multiple trade-offs.",
-      "requires_evidence_topics": [
-        "vercel-images",
-        "images"
-      ],
-      "status": "validated",
-      "tags": [
-        "vercel-images",
-        "images",
-        "caching",
-        "bandwidth"
-      ]
-    },
     "reuse-compiled-meter-tariffs-across-readings": {
       "conditions": "Hold account scope, tariff revision and exact eligible charges fixed during one comparison. Scenario readings can narrow reviewed inputs. Preserve unknown upper charges and keep service support limitations explicit.",
       "evidence": "rsi/evidence/prepared-robust-reading-plan.json",
@@ -595,20 +563,6 @@
         "cloudflare",
         "discovery",
         "configuration"
-      ]
-    },
-    "review-framework-image-imports": {
-      "conditions": "Available in full and focused graph scans for direct static Next.js value imports. Check actual loaders, configuration, optimization bypass, deployment and measured usage before estimating charges.",
-      "evidence": "rsi/evidence/next-image-import-evidence.json",
-      "lesson": "Six image import controls surfaced path and line with zero extra source reads. Four absent controls stayed absent. The large fixture reported 64 locations and three omitted.",
-      "requires_evidence_topics": [
-        "images"
-      ],
-      "status": "validated",
-      "tags": [
-        "images",
-        "discovery",
-        "bandwidth"
       ]
     },
     "route-reference-context-by-provider": {

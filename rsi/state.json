@@ -639,29 +639,6 @@
       "status": "queued",
       "suite": null
     },
-    "matched-image-width-economics": {
-      "baseline_commit": "5ad94af1984eef88f4d7db31a9a5f7362c026c12",
-      "estimate": {
-        "confidence": ".95",
-        "effort_usd": 5,
-        "experiment_usd": 0,
-        "generalisability": ".96",
-        "impact_usd": 192,
-        "implementation_usd": 14,
-        "information_usd": 65,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 60,
-        "tokens": 5900
-      },
-      "evidence": "rsi/evidence/matched-image-width-economics.json",
-      "evidence_sha256": "94156b30beff8222448b89d800cd8e26b763948ed9b953acaec6189c9c4976be",
-      "experiment_elapsed_ms": "14",
-      "hypothesis": "Fewer responsive widths can reduce transformation work while increasing delivery cost. Search a bounded width portfolio against reviewed per-response dimensions and sizes, matched demand and optional transfer limits, without assuming image sizes grow monotonically.",
-      "protocol_anchor": "762ac859498bb1039f1bb99923105469cc51300b",
-      "status": "accepted",
-      "suite": "matched-image-width-economics"
-    },
     "measured-telemetry-quality-policy": {
       "baseline_commit": "2ba0a9a9532f4f8b61dc7b4742c748e5acb7d654",
       "estimate": {
@@ -730,29 +707,6 @@
       "protocol_anchor": "10eccb0fb7e570eff6ff7375d3d77d845838a432",
       "status": "accepted",
       "suite": "monotonic-model-transport-deadline"
-    },
-    "next-image-import-evidence": {
-      "baseline_commit": "d1280e6599dfa5428d27242d0ad8e0a675febc3e",
-      "estimate": {
-        "confidence": ".90",
-        "effort_usd": 4,
-        "experiment_usd": 0,
-        "generalisability": ".82",
-        "impact_usd": 95,
-        "implementation_usd": 10,
-        "information_usd": 33,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 55,
-        "tokens": 5300
-      },
-      "evidence": "rsi/evidence/next-image-import-evidence.json",
-      "evidence_sha256": "a48d78ed8e2d2d9cad53af95f546b2ac061df29f529f4a01d4750df8d96db15a",
-      "experiment_elapsed_ms": "27",
-      "hypothesis": "Direct next/image value imports can identify framework image review locations without reading additional files, assuming billed usage, or executing application configuration.",
-      "protocol_anchor": "fd8b2e50350a0dd593c502fc483284b027043f0f",
-      "status": "accepted",
-      "suite": "next-image-import-evidence"
     },
     "outcome-aware-optional-telemetry": {
       "baseline_commit": "028b3f5082bc1ebc739c4960fb260feb5c8c4224",
@@ -1254,29 +1208,6 @@
       "protocol_anchor": "c1e9446df54ea3d87bfc89f5ec66e39619b11aa9",
       "status": "accepted",
       "suite": "unknown-shared-meter-position"
-    },
-    "unpriced-image-width-frontier": {
-      "baseline_commit": "8b87ed5338740faf02890a32c3dee09ac948a19f",
-      "estimate": {
-        "confidence": ".96",
-        "effort_usd": 6,
-        "experiment_usd": 0,
-        "generalisability": ".97",
-        "impact_usd": 184,
-        "implementation_usd": 13,
-        "information_usd": 62,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 72,
-        "tokens": 7350
-      },
-      "evidence": "rsi/evidence/unpriced-image-width-frontier.json",
-      "evidence_sha256": "a9f9b1a666198b9ec3b1c50f7eb44243f2d854d79f244b05d267cf9821550d55",
-      "experiment_elapsed_ms": "15",
-      "hypothesis": "Expose width configurations on the transform and transfer frontier without implying a best architecture when one price or product input is unavailable. Reuse the matched-width prototype and validate explicit dimension and byte contracts through the local CLI.",
-      "protocol_anchor": "2efd3c66384102af7190bab1e32013703112d627",
-      "status": "accepted",
-      "suite": "unpriced-image-width-frontier"
     },
     "usage-bound-budget-cli-gate": {
       "baseline_commit": "1e4494b956a32a9bb2a6c61c33f0248e49ddda17",
