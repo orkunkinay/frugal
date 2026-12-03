@@ -619,6 +619,17 @@
         "bandwidth"
       ]
     },
+    "route-reference-context-by-provider": {
+      "conditions": "A single provider task can open one focused guide. A multi-provider investigation may need more files. Tokenized source text excludes tool framing and actual billing. The skill entrypoint includes direct links at the cost of a longer initial instruction.",
+      "evidence": "rsi/evidence/provider-reference-progressive-paths.json",
+      "lesson": "Eighteen topic bodies and heading destinations matched. Reading the provider index plus a selected guide used 1,717 to 3,149 text tokens instead of 11,523 in the old file.",
+      "status": "validated",
+      "tags": [
+        "context",
+        "overhead",
+        "documentation"
+      ]
+    },
     "scope-guidance-to-product-evidence": {
       "conditions": "Provider names in a static report only establish local evidence. Explicit requested topics remain available. Measure returned bytes as a proxy for context, and account for the number of relevant routes or lessons selected.",
       "evidence": "rsi/evidence/guided-metered-product-lesson-scope.json",

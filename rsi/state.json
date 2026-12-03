@@ -847,6 +847,7 @@
       "suite": "prepared-robust-reading-plan"
     },
     "provider-reference-progressive-paths": {
+      "baseline_commit": "7731d054845dfd2dda83d611a85df94a481ec4e2",
       "estimate": {
         "confidence": ".94",
         "effort_usd": 5,
@@ -860,8 +861,12 @@
         "seconds": 70,
         "tokens": 7000
       },
+      "evidence": "rsi/evidence/provider-reference-progressive-paths.json",
+      "evidence_sha256": "68a7c2517892c86a82760714f88d076fa256e6f495990658a50f9f68366309d0",
+      "experiment_elapsed_ms": "196",
       "hypothesis": "An indexed provider reference can route to one smaller guide while preserving all topics and heading links, reducing file text tokens without adding a runtime dependency.",
-      "status": "queued",
+      "protocol_anchor": "7f4c846e8c455ffefab5b922620c03bcf89a23be",
+      "status": "accepted",
       "suite": "provider-reference-progressive-paths"
     },
     "python-nested-model-retry-signal": {
