@@ -1,0 +1,292 @@
+{
+  "baseline_commit": "569256b879447d0c259e9987bd74eb5499499247",
+  "candidate_base": "f751bdcd843f395446b55df54e98655acfdd5d2d",
+  "candidate_dirty": false,
+  "elapsed_ms": 19,
+  "passed": true,
+  "protocol_anchor": "65c80a62863734d7c8be2d9322b35f609e165b7e",
+  "protocol_digest": "c2594b650d1abf333073edbacad19389f39c95faa8c6357d88a0293747e6cad1",
+  "rows": {
+    "alias": {
+      "base": [
+        "import"
+      ],
+      "details": {
+        "app/api/example/route.ts": {
+          "supabase-realtime-broadcast": [
+            3,
+            "realtime-http-broadcast",
+            [
+              "realtime_messages"
+            ]
+          ],
+          "supabase-realtime-subscriptions": [
+            3,
+            "realtime-subscription",
+            [
+              "realtime_messages",
+              "realtime_peak_connections"
+            ]
+          ]
+        }
+      },
+      "findings": [],
+      "private": false,
+      "reads": 1
+    },
+    "declared-http": {
+      "base": [
+        "import"
+      ],
+      "details": {
+        "app/api/example/route.ts": {
+          "supabase-realtime-broadcast": [
+            4,
+            "realtime-http-broadcast",
+            [
+              "realtime_messages"
+            ]
+          ]
+        }
+      },
+      "findings": [],
+      "private": false,
+      "reads": 1
+    },
+    "declared-subscribe": {
+      "base": [
+        "import"
+      ],
+      "details": {
+        "app/api/example/route.ts": {
+          "supabase-realtime-subscriptions": [
+            5,
+            "realtime-subscription",
+            [
+              "realtime_messages",
+              "realtime_peak_connections"
+            ]
+          ]
+        }
+      },
+      "findings": [],
+      "private": false,
+      "reads": 1
+    },
+    "direct-http": {
+      "base": [
+        "import"
+      ],
+      "details": {
+        "app/api/example/route.ts": {
+          "supabase-realtime-broadcast": [
+            3,
+            "realtime-http-broadcast",
+            [
+              "realtime_messages"
+            ]
+          ]
+        }
+      },
+      "findings": [],
+      "private": false,
+      "reads": 1
+    },
+    "dotted-factory": {
+      "base": [
+        "import"
+      ],
+      "details": {
+        "app/api/example/route.ts": {}
+      },
+      "findings": [],
+      "private": false,
+      "reads": 1
+    },
+    "escaped-channel": {
+      "base": [
+        "import"
+      ],
+      "details": {
+        "app/api/example/route.ts": {}
+      },
+      "findings": [],
+      "private": false,
+      "reads": 1
+    },
+    "escaped-client": {
+      "base": [
+        "import"
+      ],
+      "details": {
+        "app/api/example/route.ts": {}
+      },
+      "findings": [],
+      "private": false,
+      "reads": 1
+    },
+    "implicit-send": {
+      "base": [
+        "import"
+      ],
+      "details": {
+        "app/api/example/route.ts": {}
+      },
+      "findings": [],
+      "private": false,
+      "reads": 1
+    },
+    "masked": {
+      "base": [
+        "import"
+      ],
+      "details": {
+        "app/api/example/route.ts": {}
+      },
+      "findings": [],
+      "private": false,
+      "reads": 1
+    },
+    "mixed-projection": {
+      "base": [
+        "import"
+      ],
+      "details": {
+        "app/api/example/route.ts": {
+          "supabase-realtime-subscriptions": [
+            4,
+            "realtime-subscription",
+            [
+              "realtime_messages",
+              "realtime_peak_connections"
+            ]
+          ]
+        }
+      },
+      "findings": [
+        "wildcard-select"
+      ],
+      "private": false,
+      "reads": 1
+    },
+    "projection-control": {
+      "base": [
+        "import"
+      ],
+      "details": {
+        "app/api/example/route.ts": {}
+      },
+      "findings": [
+        "wildcard-select"
+      ],
+      "private": false,
+      "reads": 1
+    },
+    "separate-routes": {
+      "base": [
+        "import",
+        "import"
+      ],
+      "details": {
+        "app/api/example/route.ts": {
+          "supabase-realtime-broadcast": [
+            3,
+            "realtime-http-broadcast",
+            [
+              "realtime_messages"
+            ]
+          ]
+        },
+        "app/api/socket/route.ts": {
+          "supabase-realtime-subscriptions": [
+            3,
+            "realtime-subscription",
+            [
+              "realtime_messages",
+              "realtime_peak_connections"
+            ]
+          ]
+        }
+      },
+      "findings": [],
+      "private": false,
+      "reads": 2
+    },
+    "shadowed-channel": {
+      "base": [
+        "import"
+      ],
+      "details": {
+        "app/api/example/route.ts": {}
+      },
+      "findings": [],
+      "private": false,
+      "reads": 1
+    },
+    "shadowed-client": {
+      "base": [
+        "import"
+      ],
+      "details": {
+        "app/api/example/route.ts": {}
+      },
+      "findings": [],
+      "private": false,
+      "reads": 1
+    },
+    "subscribed": {
+      "base": [
+        "import"
+      ],
+      "details": {
+        "app/api/example/route.ts": {
+          "supabase-realtime-subscriptions": [
+            3,
+            "realtime-subscription",
+            [
+              "realtime_messages",
+              "realtime_peak_connections"
+            ]
+          ]
+        }
+      },
+      "findings": [],
+      "private": false,
+      "reads": 1
+    },
+    "unopened": {
+      "base": [
+        "import"
+      ],
+      "details": {
+        "app/api/example/route.ts": {}
+      },
+      "findings": [],
+      "private": false,
+      "reads": 1
+    },
+    "unrelated-method": {
+      "base": [
+        "import"
+      ],
+      "details": {
+        "app/api/example/route.ts": {}
+      },
+      "findings": [],
+      "private": false,
+      "reads": 1
+    },
+    "wrong-client": {
+      "base": [],
+      "details": {
+        "app/api/example/route.ts": {}
+      },
+      "findings": [],
+      "private": false,
+      "reads": 1
+    }
+  },
+  "suite": "supabase-realtime-transport-discovery",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

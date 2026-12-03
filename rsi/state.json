@@ -1136,6 +1136,7 @@
       "suite": "supabase-realtime-send-only-transport"
     },
     "supabase-realtime-transport-discovery": {
+      "baseline_commit": "569256b879447d0c259e9987bd74eb5499499247",
       "estimate": {
         "confidence": ".84",
         "effort_usd": 3,
@@ -1149,8 +1150,12 @@
         "seconds": 100,
         "tokens": 7700
       },
+      "evidence": "rsi/evidence/supabase-realtime-transport-discovery.json",
+      "evidence_sha256": "79c85656c261b43aba26f00834be440d1cfc950886e65a218e3590643b8da0ba",
+      "experiment_elapsed_ms": "19",
       "hypothesis": "Tracing explicit SDK broadcasts and subscriptions independently can identify a plausible Realtime connection meter only where source declares a joining path.",
-      "status": "queued",
+      "protocol_anchor": "65c80a62863734d7c8be2d9322b35f609e165b7e",
+      "status": "accepted",
       "suite": "supabase-realtime-transport-discovery"
     },
     "supabase-realtime-usage-rating": {
