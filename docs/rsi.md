@@ -212,6 +212,12 @@ Use the lockfile and temporary directory from the [D1 benchmark setup](#review-r
 FRUGAL_D1_NODE_ROOT="$d1_lab" python3 benchmarks/rsi_durable_alarm.py --anchor f39b43c --baseline c1dc78a
 ```
 
+A single-owner prototype reduced those 64 additional reads to one. It kept every write count and scheduled time, reread storage after forced eviction, and delivered the same two alarms when a completed timestamp was explicitly scheduled again. The paired run took 648 ms and three repeats matched its counters and outcomes. The fixture controls all writes and invalidates the local timestamp on alarm delivery. [Reuse evidence](../rsi/evidence/durable-object-alarm-memo.json)
+
+```sh
+FRUGAL_D1_NODE_ROOT="$d1_lab" python3 benchmarks/rsi_durable_alarm_memo.py --anchor a709080 --baseline 87e2101
+```
+
 ## Supabase cached and uncached egress
 
 The offline adapter split a synthetic 1,100 GB inclusive total into 300 GB uncached and 800 GB cached. It withheld the result when dates or scopes differed, a needed value was missing, or cached traffic exceeded the reported total. Billing evidence remained unknown in the fixture. No Ambleout egress values were inferred from those controls. [Evidence](../rsi/evidence/supabase-egress-split.json) · [Supabase dashboard meter definitions](https://supabase.com/docs/guides/platform/manage-your-usage/egress)
