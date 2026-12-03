@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "account": "storage",
+  "scope": "synthetic-view",
+  "window": {"start": "2026-12-01T00:00:00Z", "end": "2026-12-02T00:00:00Z"},
+  "events": [
+    {"action": "ListObjectsV2", "interface": "S3", "status": 200, "response_content_length": 820},
+    {"action": "GetObject", "interface": "Public", "status": 304, "response_content_length": 0},
+    {"action": "GetObject", "interface": "Workers", "status": null, "response_content_length": 4096},
+    {"action": "HeadObject", "interface": "S3", "status": 200, "response_content_length": null},
+    {"action": "DeleteObject", "interface": "S3", "status": 204, "response_content_length": 0}
+  ]
+}
