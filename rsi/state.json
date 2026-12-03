@@ -961,6 +961,24 @@
       "status": "rejected",
       "suite": "reviewed-shared-meter-ranges"
     },
+    "robust-budget-reading-order": {
+      "estimate": {
+        "confidence": ".94",
+        "effort_usd": 6,
+        "experiment_usd": 0,
+        "generalisability": ".94",
+        "impact_usd": 185,
+        "implementation_usd": 15,
+        "information_usd": 69,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 81,
+        "tokens": 7600
+      },
+      "hypothesis": "A per-scenario dominance gate can stop a first measurement from increasing effort when weights shift within known results. Cache budget decisions for identical observed states and explicitly test the boundary at an unobserved branch.",
+      "status": "queued",
+      "suite": "robust-budget-reading-order"
+    },
     "rounded-marginal-meter-bounds": {
       "baseline_commit": "b91b60af9c4e250a315436685e8dcd603496f217",
       "estimate": {

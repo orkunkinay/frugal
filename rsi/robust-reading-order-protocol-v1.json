@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "suites": {
+    "robust-budget-reading-order": {
+      "scenarios": ["irrelevant-cheap", "cheap-resolves-common", "shifted-demand", "no-single-reading", "already-decided", "unseen-branch", "seeded"],
+      "named": ["irrelevant-cheap", "cheap-resolves-common", "shifted-demand", "no-single-reading", "already-decided", "unseen-branch"],
+      "quality": "Accept a first measurement order only when every listed scenario retains the same final budget decision and no greater effort than cheapest-first. Reuse identical measurement states, check alternate weights over known scenarios, and retain a limitation case for unobserved values.",
+      "trials": 100,
+      "minimum_improved": 25,
+      "maximum_quote_percent": 75
+    }
+  }
+}
