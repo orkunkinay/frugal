@@ -1,6 +1,7 @@
 """Bound feasible starts for one phased, nonpreemptive job."""
 
 from bisect import bisect_left
+from itertools import chain
 
 from .data import identifier, versioned
 
@@ -86,6 +87,13 @@ def allowed_runs(segments, room):
     return runs
 
 
+def append_interval(ranges, first, last):
+    if ranges and first <= ranges[-1][1] + 1:
+        ranges[-1][1] = max(ranges[-1][1], last)
+    else:
+        ranges.append([first, last])
+
+
 def possible_starts(phases, segments, limits, release, deadline):
     feasible = [[release, deadline]]
     for _, _, shortest, longest, demand in reversed(phases):
@@ -100,10 +108,7 @@ def possible_starts(phases, segments, limits, release, deadline):
                 earliest_finish, latest_finish = feasible[index]
                 first = max(begin, earliest_finish - longest)
                 last = min(end, latest_finish) - shortest
-                if starts and first <= starts[-1][1] + 1:
-                    starts[-1][1] = max(starts[-1][1], last)
-                else:
-                    starts.append([first, last])
+                append_interval(starts, first, last)
                 index += 1
         feasible = starts
         if not feasible:
@@ -111,8 +116,7 @@ def possible_starts(phases, segments, limits, release, deadline):
     return [[max(low, release), high] for low, high in feasible if high >= release]
 
 
-def schedule_headroom(document):
-    versioned(document)
+def single_schedule(document):
     scope = identifier(document["scope"])
     horizon, release, deadline = (whole(document[key]) for key in ("through", "release", "deadline"))
     if not release <= deadline <= horizon:
@@ -146,12 +150,61 @@ def schedule_headroom(document):
     guaranteed = retained_intervals(release, latest, unsafe)
     possible = (possible_starts(phases, segments, limits, release, deadline) if variable_duration
                 else retained_intervals(release, latest, impossible))
-    report = dict(version=1, kind="projected", scope=scope, release=release, deadline=deadline,
-                  job_duration=None if variable_duration else longest,
-                  status="feasible" if guaranteed else "unresolved" if possible else "impossible",
+    return dict(version=1, kind="projected", scope=scope, release=release, deadline=deadline,
+                **schedule_summary(guaranteed, possible, shortest, longest))
+
+
+def schedule_summary(guaranteed, possible, shortest, longest):
+    report = dict(status="feasible" if guaranteed else "unresolved" if possible else "impossible",
                   earliest=guaranteed[0][0] if guaranteed else None, guaranteed=guaranteed, possible=possible,
                   guaranteed_count=sum(last - first + 1 for first, last in guaranteed),
-                  possible_count=sum(last - first + 1 for first, last in possible))
-    if variable_duration:
+                  possible_count=sum(last - first + 1 for first, last in possible),
+                  job_duration=longest if shortest == longest else None)
+    if shortest != longest:
         report["job_duration_bounds"] = dict(low=shortest, high=longest)
     return report
+
+
+def intersect_starts(left, right):
+    overlap = []
+    left_index = right_index = 0
+    while left_index < len(left) and right_index < len(right):
+        left_low, left_high = left[left_index]
+        right_low, right_high = right[right_index]
+        low, high = max(left_low, right_low), min(left_high, right_high)
+        if low <= high:
+            overlap.append([low, high])
+        if left_high <= right_high:
+            left_index += 1
+        if right_high <= left_high:
+            right_index += 1
+    return overlap
+
+
+def schedule_headroom(document):
+    versioned(document)
+    if "scenarios" not in document:
+        return single_schedule(document)
+    scenarios = document["scenarios"]
+    if not isinstance(scenarios, dict) or not 1 <= len(scenarios) <= 16 or "phases" in document:
+        raise ValueError("provide 1–16 joint scheduling scenarios or one set of phases")
+    common = {key: value for key, value in document.items() if key != "scenarios"}
+    reports = {}
+    for name, case in scenarios.items():
+        if not isinstance(case, dict) or "phases" not in case or case.keys() - {"phases", "profile"}:
+            raise ValueError("a scheduling scenario supplies phases and an optional background profile")
+        reports[identifier(name)] = single_schedule(dict(common, **case))
+
+    first, *remaining = reports.values()
+    guaranteed = first["guaranteed"]
+    for report in remaining:
+        guaranteed = intersect_starts(guaranteed, report["guaranteed"])
+    possible = []
+    for low, high in sorted(chain.from_iterable(report["possible"] for report in reports.values())):
+        append_interval(possible, low, high)
+    durations = [report.get("job_duration_bounds", dict(low=report["job_duration"], high=report["job_duration"]))
+                 for report in reports.values()]
+    shortest, longest = min(item["low"] for item in durations), max(item["high"] for item in durations)
+    details = {name: {key: report[key] for key in ("status", "earliest", "possible_count")}
+               for name, report in reports.items()}
+    return dict(first, **schedule_summary(guaranteed, possible, shortest, longest), scenarios=details)
