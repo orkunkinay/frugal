@@ -391,6 +391,24 @@
       "status": "accepted",
       "suite": "derive-exact-affine-workload-axis"
     },
+    "durable-object-alarm-memo": {
+      "estimate": {
+        "confidence": ".82",
+        "effort_usd": 2,
+        "experiment_usd": 0,
+        "generalisability": ".74",
+        "impact_usd": 64,
+        "implementation_usd": 7,
+        "information_usd": 22,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 45,
+        "tokens": 6500
+      },
+      "hypothesis": "A sole scheduling owner can reuse confirmed future alarm timestamps while resynchronizing after eviction, expiry and delivery. This may avoid duplicate guard reads without changing due times.",
+      "status": "queued",
+      "suite": "durable-object-alarm-memo"
+    },
     "durable-object-alarm-write-dedup": {
       "baseline_commit": "c1dc78a08b8852624839af561938dc1870a1f6be",
       "estimate": {

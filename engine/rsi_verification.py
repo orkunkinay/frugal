@@ -13,6 +13,11 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "durable-object-alarm-memo": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                  "benchmarks/frozen_checked.py", "engine/git_access.py",
+                                  "benchmarks/d1_local/package-lock.json", "benchmarks/rsi_durable_alarm.py",
+                                  "benchmarks/durable_local/alarm_fixture.mjs", "benchmarks/durable_local/alarm_candidate.mjs",
+                                  "benchmarks/durable_local/alarm_memo_fixture.mjs", "benchmarks/durable_local/alarm_memo_run.mjs"),
     "durable-object-alarm-write-dedup": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                          "benchmarks/frozen_checked.py", "engine/git_access.py",
                                          "benchmarks/d1_local/package-lock.json", "benchmarks/durable_local/alarm_fixture.mjs",
@@ -452,6 +457,7 @@ SUITES = {
     "durable-object-duration-replay": ("rsi/durable-duration-protocol-v1.json", "benchmarks/rsi_durable_duration.py"),
     "durable-object-rated-requests": ("rsi/durable-requests-protocol-v1.json", "benchmarks/rsi_durable_requests.py"),
     "durable-object-alarm-write-dedup": ("rsi/durable-alarm-protocol-v1.json", "benchmarks/rsi_durable_alarm.py"),
+    "durable-object-alarm-memo": ("rsi/durable-alarm-memo-protocol-v1.json", "benchmarks/rsi_durable_alarm_memo.py"),
     "durable-object-compute-tariff": ("rsi/durable-object-compute-protocol-v1.json", "benchmarks/rsi_durable_object_tariff.py"),
     "support-larger-legacy-lesson-snapshots": ("rsi/legacy-lesson-snapshot-protocol-v1.json", "benchmarks/rsi_legacy_lesson_snapshots.py"),
     "bounded-archived-lesson-search": ("rsi/archived-lesson-search-protocol-v1.json", "benchmarks/rsi_archived_lesson_search.py"),
@@ -1390,6 +1396,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None, wo
             from benchmarks.rsi_durable_alarm import compare as compare_durable_alarm
 
             passed = compare_durable_alarm(rows, reference, contract)
+        elif suite == "durable-object-alarm-memo":
+            from benchmarks.rsi_durable_alarm_memo import compare as compare_durable_alarm_memo
+
+            passed = compare_durable_alarm_memo(rows, reference, contract)
         elif suite == "durable-object-paired-duration-bounds":
             from benchmarks.rsi_durable_paired_duration import compare as compare_durable_paired_duration
 

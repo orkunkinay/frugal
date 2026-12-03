@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "suites": {
+    "durable-object-alarm-memo": {
+      "scenarios": ["baseline", "candidate"],
+      "miniflare": "4.20260730.0",
+      "quality": "Within a single scheduling owner, reduce additional getAlarm reads versus the equality guard. Keep all setAlarm and observed schedule results identical. Verify forced eviction, concurrent duplicate calls, explicit clearing, and actual alarm delivery, including reusing a past timestamp only after its first alarm ran.",
+      "cases": {
+        "duplicate": {"states": [10], "repeat": 64, "baseline": [64, 1], "candidate": [1, 1]},
+        "unique": {"states": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46], "baseline": [24, 24], "candidate": [1, 24]},
+        "changes": {"states": [8, 8, 12, 12, 3, null, 3, 1, 1], "baseline": [8, 5], "candidate": [1, 5]},
+        "concurrent": {"states": [9], "baseline": [16, 1], "candidate": [1, 1]},
+        "cold": {"states": [13, 13, 17], "baseline": [3, 2], "candidate": [2, 2]}
+      },
+      "fire": {"reads": 2, "writes": 2, "runs": [1, 2]}
+    }
+  }
+}
