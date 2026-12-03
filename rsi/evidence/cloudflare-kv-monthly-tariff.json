@@ -1,0 +1,207 @@
+{
+  "baseline_commit": "526a478d2c63f79087d52eb109a94f4c2675e778",
+  "candidate_base": "9b33f24551368d04ea3ed0286d831a0b7da751ba",
+  "candidate_dirty": false,
+  "elapsed_ms": 9,
+  "passed": true,
+  "protocol_anchor": "af4d3bab0c88a19df8176b0aa4a05fb7eb404abc",
+  "protocol_digest": "dc339c040776605e730e9287ac380e29defb3badbbdec2f50c7c0bcc9eecab50",
+  "rows": {
+    "catalog": {
+      "others": "89e65d5635e14aafbdff7d91984d07ce6cc71e858d7dbdf42b0136c92145e772",
+      "profile": {
+        "currency": "USD",
+        "fixed": 0,
+        "meters": {
+          "kv_direct_egress_gb": {
+            "tiers": [
+              {
+                "price": "0",
+                "up_to": null
+              }
+            ],
+            "unit": "GB"
+          },
+          "kv_full_month_namespaces": {
+            "included": 1000,
+            "tiers": [
+              {
+                "price": "0.10",
+                "up_to": null
+              }
+            ],
+            "unit": "count"
+          },
+          "kv_keys_deleted": {
+            "included": 1000000,
+            "tiers": [
+              {
+                "per": 1000000,
+                "price": "5.00",
+                "up_to": null
+              }
+            ],
+            "unit": "count"
+          },
+          "kv_keys_read": {
+            "included": 10000000,
+            "tiers": [
+              {
+                "per": 1000000,
+                "price": "0.50",
+                "up_to": null
+              }
+            ],
+            "unit": "count"
+          },
+          "kv_keys_written": {
+            "included": 1000000,
+            "tiers": [
+              {
+                "per": 1000000,
+                "price": "5.00",
+                "up_to": null
+              }
+            ],
+            "unit": "count"
+          },
+          "kv_list_requests": {
+            "included": 1000000,
+            "tiers": [
+              {
+                "per": 1000000,
+                "price": "5.00",
+                "up_to": null
+              }
+            ],
+            "unit": "count"
+          },
+          "kv_storage_gb_month": {
+            "included": 1,
+            "tiers": [
+              {
+                "price": "0.50",
+                "up_to": null
+              }
+            ],
+            "unit": "GB-month"
+          }
+        },
+        "retrieved": "2026-12-03",
+        "sources": [
+          "https://developers.cloudflare.com/kv/platform/pricing/"
+        ],
+        "valid_days": 60
+      },
+      "revision": "2026-12-03.4"
+    },
+    "full-month-all-over": {
+      "charges": [
+        "2",
+        "5",
+        "10",
+        "15",
+        "2",
+        "5",
+        "0"
+      ],
+      "fee": "0",
+      "known": "39",
+      "stale": [],
+      "total": "39",
+      "unknown": []
+    },
+    "generated": {
+      "matched": 100,
+      "oracle": "7a4fdc7d91c08b9c1d3da6eed3b8b937d8c1768e0f1aadb6b3b701185c0fb3ba",
+      "trials": 100
+    },
+    "included": {
+      "charges": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "fee": "0",
+      "known": "0",
+      "stale": [],
+      "total": "0",
+      "unknown": []
+    },
+    "missing-namespace-quantity": {
+      "charges": [
+        "2",
+        "5",
+        "10",
+        "15",
+        "2",
+        null,
+        "0"
+      ],
+      "fee": "0",
+      "known": "34",
+      "stale": [],
+      "total": null,
+      "unknown": [
+        "kv/kv_full_month_namespaces"
+      ]
+    },
+    "one-more": {
+      "charges": [
+        "1/2000000",
+        "1/200000",
+        "1/200000",
+        "1/200000",
+        "1/200",
+        "1/10",
+        "0"
+      ],
+      "fee": "0",
+      "known": "210031/2000000",
+      "stale": [],
+      "total": "210031/2000000",
+      "unknown": []
+    },
+    "stale": {
+      "charges": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "fee": "0",
+      "known": "0",
+      "stale": [
+        "kv"
+      ],
+      "total": "0",
+      "unknown": []
+    },
+    "workers-and-kv": {
+      "charges": [
+        "2",
+        "5",
+        "10",
+        "15",
+        "2",
+        "5",
+        "0"
+      ],
+      "fee": "0",
+      "known": "443/10",
+      "stale": [],
+      "total": "443/10",
+      "unknown": []
+    }
+  },
+  "suite": "cloudflare-kv-monthly-tariff",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

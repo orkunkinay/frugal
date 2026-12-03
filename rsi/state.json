@@ -254,6 +254,7 @@
       "suite": "bounded-import-resolution-reuse"
     },
     "cloudflare-kv-monthly-tariff": {
+      "baseline_commit": "526a478d2c63f79087d52eb109a94f4c2675e778",
       "estimate": {
         "confidence": ".94",
         "effort_usd": 1,
@@ -267,8 +268,12 @@
         "seconds": 90,
         "tokens": 5400
       },
+      "evidence": "rsi/evidence/cloudflare-kv-monthly-tariff.json",
+      "evidence_sha256": "cd48aefc08d54439b5d641a0c989b74fa125aab93d80349d6807b34f144567f4",
+      "experiment_elapsed_ms": "9",
       "hypothesis": "Separately pricing account-wide paid Workers KV can make missing or pooled usage visible without recharging the underlying Workers subscription.",
-      "status": "queued",
+      "protocol_anchor": "af4d3bab0c88a19df8176b0aa4a05fb7eb404abc",
+      "status": "accepted",
       "suite": "cloudflare-kv-monthly-tariff"
     },
     "conserved-outcome-ratio-bounds": {
