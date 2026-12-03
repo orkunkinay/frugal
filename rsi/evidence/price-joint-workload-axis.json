@@ -1,0 +1,168 @@
+{
+  "baseline_commit": "8add314476abf38c4a85f65ebac3c9f4dc58a963",
+  "candidate_base": "3ab995b9b1bfdbf504ba0e78c76deb0006eec3d1",
+  "candidate_dirty": false,
+  "elapsed_ms": 77,
+  "passed": true,
+  "protocol_anchor": "37ee6542a86ff5df23bc23b088bb03d2b90ed0b5",
+  "protocol_digest": "6a0c3700a0bc9683949790f3978f3523bace78a28ef81942ded70abdf2e1bece",
+  "rows": {
+    "cli": {
+      "bands": [
+        [
+          0,
+          57,
+          "lower"
+        ],
+        [
+          58,
+          406964,
+          "higher"
+        ],
+        [
+          406965,
+          1000000,
+          "lower"
+        ]
+      ],
+      "blockers": [
+        [],
+        []
+      ],
+      "evaluations": 11,
+      "meter_evaluations": 44
+    },
+    "credit": {
+      "bands": [
+        [
+          0,
+          1,
+          "same"
+        ],
+        [
+          2,
+          10,
+          "higher"
+        ]
+      ],
+      "blockers": [
+        [],
+        []
+      ],
+      "evaluations": 7,
+      "meter_evaluations": 28
+    },
+    "d1": {
+      "bands": [
+        [
+          0,
+          57,
+          "lower"
+        ],
+        [
+          58,
+          406964,
+          "higher"
+        ],
+        [
+          406965,
+          1000000,
+          "lower"
+        ]
+      ],
+      "blockers": [
+        [],
+        []
+      ],
+      "evaluations": 11,
+      "meter_evaluations": 44
+    },
+    "legacy": {
+      "error": "exact demand requires one varying meter per workload"
+    },
+    "mismatch": {
+      "error": "demand differs or is unavailable in an exact sweep"
+    },
+    "partial": {
+      "bands": [
+        [
+          0,
+          1000000,
+          "unknown"
+        ]
+      ],
+      "blockers": [
+        [],
+        [
+          "incomplete-coverage"
+        ]
+      ],
+      "evaluations": 0,
+      "meter_evaluations": 0
+    },
+    "rounded": {
+      "bands": [
+        [
+          0,
+          10,
+          "unknown"
+        ]
+      ],
+      "blockers": [
+        [
+          "rounded-variable-meter"
+        ],
+        [
+          "rounded-variable-meter"
+        ]
+      ],
+      "evaluations": 0,
+      "meter_evaluations": 0
+    },
+    "single": {
+      "bands": [
+        [
+          0,
+          622222,
+          "lower"
+        ],
+        [
+          622223,
+          1000000,
+          "higher"
+        ]
+      ],
+      "blockers": [
+        [],
+        []
+      ],
+      "evaluations": 4,
+      "meter_evaluations": 8
+    },
+    "stale": {
+      "bands": [
+        [
+          0,
+          1000000,
+          "unknown"
+        ]
+      ],
+      "blockers": [
+        [
+          "stale-pricing"
+        ],
+        [
+          "stale-pricing"
+        ]
+      ],
+      "evaluations": 0,
+      "meter_evaluations": 0
+    },
+    "unknown-common": {
+      "error": "shared usage on the varying meter must be known"
+    }
+  },
+  "suite": "price-joint-workload-axis",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

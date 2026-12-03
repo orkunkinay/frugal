@@ -870,6 +870,7 @@
       "suite": "prepared-robust-reading-plan"
     },
     "price-joint-workload-axis": {
+      "baseline_commit": "8add314476abf38c4a85f65ebac3c9f4dc58a963",
       "estimate": {
         "confidence": ".89",
         "effort_usd": 2,
@@ -883,8 +884,12 @@
         "seconds": 60,
         "tokens": 8500
       },
+      "evidence": "rsi/evidence/price-joint-workload-axis.json",
+      "evidence_sha256": "20f02a513e09065ad3e528b158e5cd096a29e0e5711caec3e794fa8bfa26345f",
+      "experiment_elapsed_ms": "77",
       "hypothesis": "Expose joint affine pricing through an opt-in workload sweep while preserving existing exact and sampled behavior and pooling all account credits.",
-      "status": "queued",
+      "protocol_anchor": "37ee6542a86ff5df23bc23b088bb03d2b90ed0b5",
+      "status": "accepted",
       "suite": "price-joint-workload-axis"
     },
     "priced-meter-demand-ranges": {

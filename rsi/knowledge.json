@@ -393,9 +393,9 @@
       ]
     },
     "pool-credits-before-comparing-joint-demand-growth": {
-      "conditions": "The joint curve prototype requires continuously priced affine meters with matching demand. Build the credit threshold from all eligible meters in one account. Keep independent accounts and unavailable prices separate. Compare actual measured demand before making a production choice.",
+      "conditions": "The joint curve prototype requires continuously priced affine meters with matching demand. Build the credit threshold from all eligible meters in one account. Keep independent accounts and unavailable prices separate. Compare actual measured demand before making a production choice. Set joint to true in an exact workload sweep to check up to 16 varying meters per alternative. Require known model inputs, matched demand and fresh account prices.",
       "evidence": "rsi/evidence/joint-affine-account-curves.json",
-      "lesson": "Eighty exhaustive comparisons matched with 18,532 meter evaluations instead of 93,009. A hypothetical D1 model with two archived inserts per listing batch favored the partial index through 57 batches and from 406,965 onward, with the full index cheaper in between.",
+      "lesson": "Eighty exhaustive comparisons matched with 18,532 meter evaluations instead of 93,009. A hypothetical D1 model with two archived inserts per listing batch favored the partial index through 57 batches and from 406,965 onward, with the full index cheaper in between. The delivered workflow reproduced both D1 transitions with 44 meter evaluations.",
       "status": "validated",
       "tags": [
         "analysis",
@@ -483,7 +483,7 @@
     "quote-reviewed-whole-meter-partitions": {
       "conditions": "Call quote-usage-bounds only after reviewing disjoint meters, one account and unit per group, and one exact total. Account budgets require trusted coverage, fresh prices, and no unidentified charges. Nonlinear or mixed-credit groups keep wider independent bounds.",
       "evidence": "rsi/evidence/reviewed-usage-partition-quotes.json",
-      "lesson": "The local budget gate resolved the synthetic case with a range of $47\u2013$227 instead of $7\u2013$287. Twenty-one controls covered missing and stale tariffs, separate account credits, invalid relationships, exact fractional charges, and the ordinary quote path.",
+      "lesson": "The local budget gate resolved the synthetic case with a range of $47–$227 instead of $7–$287. Twenty-one controls covered missing and stale tariffs, separate account credits, invalid relationships, exact fractional charges, and the ordinary quote path.",
       "status": "validated",
       "tags": [
         "billing",
