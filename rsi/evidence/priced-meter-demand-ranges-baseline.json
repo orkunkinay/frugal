@@ -1,0 +1,26 @@
+{
+  "candidate_base": "0e70b32713284166b05eac51b6b5a30101529a1d",
+  "candidate_dirty": false,
+  "elapsed_ms": 0,
+  "passed": null,
+  "protocol_anchor": "0e70b32713284166b05eac51b6b5a30101529a1d",
+  "protocol_digest": "a7325f35327427dc93b908c5e75b8954262beee9b044477cece5ba00dc56d003",
+  "rows": {
+    "capped": null,
+    "cli": null,
+    "credit": null,
+    "d1": null,
+    "negative": null,
+    "overlap": null,
+    "partial": null,
+    "rounded-fixed": null,
+    "rounded-variable": null,
+    "stale": null,
+    "unknown-fixed": null,
+    "unpriced": null,
+    "wrong-unit": null
+  },
+  "suite": "priced-meter-demand-ranges",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
