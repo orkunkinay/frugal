@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "suites": {
+    "shared-verified-worktree-pin-reads": {
+      "scenarios": [
+        "clean",
+        "already-changed",
+        "changes-after-first-read",
+        "quick",
+        "small",
+        "snapshot"
+      ],
+      "quality": "Reuse successful worktree pin responses inside one full audit and re-read reused files before accepting the report. Preserve exact verdicts for clean audits and preexisting edits, and rerun without reuse if a file changed after its initial comparison. Preserve quick and small audits. Verify repeated reads with controlled live file changes.",
+      "state_commit": "1629373b1d0cea4d3d2949252e21b00dcac1ce2b",
+      "changed_path": "engine/git_access.py",
+      "minimum_reads_saved": 150
+    }
+  }
+}

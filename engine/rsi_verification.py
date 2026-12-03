@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "shared-verified-worktree-pin-reads": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                          "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "conserved-outcome-ratio-bounds": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                        "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "bounded-positive-denominator-policy": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
@@ -373,6 +375,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "shared-verified-worktree-pin-reads": ("rsi/audit-shared-worktree-protocol-v1.json",
+                                          "benchmarks/rsi_audit_shared_worktree_reads.py"),
     "conserved-outcome-ratio-bounds": ("rsi/conserved-outcome-ratio-protocol-v1.json", "benchmarks/rsi_conserved_outcome_ratios.py"),
     "bounded-positive-denominator-policy": ("rsi/bounded-ratio-policy-protocol-v1.json", "benchmarks/rsi_bounded_ratio_policy.py"),
     "bounded-measured-unit-policy": ("rsi/bounded-unit-policy-protocol-v1.json", "benchmarks/rsi_bounded_unit_policy.py"),
@@ -1152,6 +1156,18 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "shared-verified-worktree-pin-reads":
+            clean, previous = rows["clean"], reference["clean"]
+            changed, old_changed = rows["already-changed"], reference["already-changed"]
+            mutation = rows["changes-after-first-read"]
+            passed = (clean["audit"] == previous["audit"] and clean["audit"]["pass_"] is True
+                      and clean["reads"] <= previous["reads"] - contract["minimum_reads_saved"]
+                      and clean["capped_bytes"] < previous["capped_bytes"] and clean["shared_reads"] == 2
+                      and changed["audit"] == old_changed["audit"] and changed["affected_failed"] == changed["affected_checked"]
+                      and mutation["audit"] == changed["audit"] and mutation["affected_failed"] == mutation["affected_checked"]
+                      and reference["changes-after-first-read"]["affected_failed"] < mutation["affected_failed"]
+                      and all(rows[name] == reference[name] for name in ("quick", "small"))
+                      and reference["snapshot"] is None and rows["snapshot"] == [True, True, False, True, False])
         elif suite == "conserved-outcome-ratio-bounds":
             passed = (all(rows[name] == [reference[name][0], expected, expected] and reference[name][1:] == [expected, None]
                           for name, expected in contract["expected"].items())
