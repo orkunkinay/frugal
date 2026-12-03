@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "suites": {
+    "phase-aware-headroom-scheduling": {
+      "scenarios": [
+        "particular-phase",
+        "spill",
+        "uncertain",
+        "not-even-possible",
+        "unknown-then-proven",
+        "zero-increase",
+        "exact-deadline",
+        "too-short",
+        "huge",
+        "unknown-tail",
+        "duplicate-boundary",
+        "inverted",
+        "no-phase",
+        "two-meters",
+        "seeded"
+      ],
+      "trials": 140,
+      "special": {
+        "unknown-tail": {
+          "invalid": true
+        },
+        "duplicate-boundary": {
+          "invalid": true
+        },
+        "inverted": {
+          "invalid": true
+        },
+        "no-phase": {
+          "invalid": true
+        },
+        "huge": {
+          "status": "feasible",
+          "guaranteed": [
+            [
+              999999999991,
+              999999999993
+            ]
+          ],
+          "possible": [
+            [
+              999999999991,
+              999999999993
+            ]
+          ],
+          "earliest": 999999999991,
+          "guaranteed_count": 3,
+          "possible_count": 3
+        }
+      },
+      "quality": "Respect every overlapping tick of every phase within the release and finish deadline. Return all starts that fit and all starts that cannot yet be ruled out. Unknown envelopes never approve a start. Require exact agreement with the per-tick oracle on feasible, impossible and unresolved cases, and solve the sparse trillion-tick control without a horizon loop."
+    }
+  }
+}
