@@ -238,6 +238,12 @@ A local model grouped four requests that mostly waited for external work. Active
 python3 benchmarks/rsi_durable_placement.py --anchor 4246321 --baseline 14cb6c3
 ```
 
+Checking only fully shared and fully separate CPU layouts missed a case where an intermediate layout added 9 ms against an 8 ms allowance. Enumerating the five possible layouts rejected grouping. All 600 seeded cases matched the reference, with wider ranges in 50. Three cases could give a misleading approval at the boundary suggested by the two extremes. None did at the generated limits. The run took 254 ms. The experiment models possible layouts under the same arrival and CPU assumptions. [Isolate layout evidence](../rsi/evidence/durable-object-isolate-layout-bounds.json)
+
+```sh
+python3 benchmarks/rsi_durable_isolate_layout.py --anchor 7fae5aa --baseline 09dffde
+```
+
 ## Supabase cached and uncached egress
 
 The offline adapter split a synthetic 1,100 GB inclusive total into 300 GB uncached and 800 GB cached. It withheld the result when dates or scopes differed, a needed value was missing, or cached traffic exceeded the reported total. Billing evidence remained unknown in the fixture. No Ambleout egress values were inferred from those controls. [Evidence](../rsi/evidence/supabase-egress-split.json) · [Supabase dashboard meter definitions](https://supabase.com/docs/guides/platform/manage-your-usage/egress)
