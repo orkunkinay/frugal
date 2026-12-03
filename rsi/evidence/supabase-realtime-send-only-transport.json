@@ -1,0 +1,255 @@
+{
+  "baseline_commit": "b770b9dbff7e909980f9615dde33be39d9241ea9",
+  "candidate_base": "b770b9dbff7e909980f9615dde33be39d9241ea9",
+  "candidate_dirty": false,
+  "elapsed_ms": 54,
+  "passed": true,
+  "protocol_anchor": "9b865b7f7fb500eb19d29afd7b43cf9626dec90b",
+  "protocol_digest": "1adf1ebd3fa5afddf71eef2fe79d379474dcd004f978b5bc973ec3b740e418b4",
+  "rows": {
+    "already-rest": {
+      "active_after_cleanup": 0,
+      "consumers": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "inbound": [],
+      "messages": 9,
+      "peak": 2,
+      "publisher_deliveries": 0,
+      "publisher_opens": 0,
+      "quotes": {
+        "near-boundary": "0",
+        "spare-allowance": "0"
+      },
+      "receipts": [
+        true,
+        true,
+        true
+      ],
+      "rest": 3,
+      "retained": 0,
+      "sends": 3,
+      "user_deliveries": 6
+    },
+    "forbidden": {
+      "active_after_cleanup": 0,
+      "consumers": [
+        [],
+        []
+      ],
+      "inbound": [],
+      "messages": 0,
+      "peak": 2,
+      "publisher_deliveries": 0,
+      "publisher_opens": 0,
+      "quotes": {
+        "near-boundary": "0",
+        "spare-allowance": "0"
+      },
+      "receipts": [
+        false,
+        false,
+        false
+      ],
+      "rest": 3,
+      "retained": 0,
+      "sends": 0,
+      "user_deliveries": 0
+    },
+    "http-throttled": {
+      "active_after_cleanup": 0,
+      "consumers": [
+        [],
+        []
+      ],
+      "inbound": [],
+      "messages": 0,
+      "peak": 2,
+      "publisher_deliveries": 0,
+      "publisher_opens": 0,
+      "quotes": {
+        "near-boundary": "0",
+        "spare-allowance": "0"
+      },
+      "receipts": [
+        false,
+        false,
+        false
+      ],
+      "rest": 3,
+      "retained": 0,
+      "sends": 0,
+      "user_deliveries": 0
+    },
+    "one-publisher": {
+      "active_after_cleanup": 0,
+      "consumers": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "inbound": [],
+      "messages": 3,
+      "peak": 2,
+      "publisher_deliveries": 0,
+      "publisher_opens": 0,
+      "quotes": {
+        "near-boundary": "0",
+        "spare-allowance": "0"
+      },
+      "receipts": [
+        true
+      ],
+      "rest": 1,
+      "retained": 0,
+      "sends": 1,
+      "user_deliveries": 2
+    },
+    "public-send-only": {
+      "active_after_cleanup": 0,
+      "consumers": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "inbound": [],
+      "messages": 9,
+      "peak": 2,
+      "publisher_deliveries": 0,
+      "publisher_opens": 0,
+      "quotes": {
+        "near-boundary": "0",
+        "spare-allowance": "0"
+      },
+      "receipts": [
+        true,
+        true,
+        true
+      ],
+      "rest": 3,
+      "retained": 0,
+      "sends": 3,
+      "user_deliveries": 6
+    },
+    "required-subscriber": {
+      "active_after_cleanup": 0,
+      "consumers": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "inbound": [
+        2,
+        3
+      ],
+      "messages": 11,
+      "peak": 3,
+      "publisher_deliveries": 2,
+      "publisher_opens": 1,
+      "quotes": {
+        "near-boundary": "12.5",
+        "spare-allowance": "0"
+      },
+      "receipts": [
+        true,
+        true,
+        true
+      ],
+      "rest": 2,
+      "retained": 0,
+      "sends": 3,
+      "user_deliveries": 6
+    },
+    "send-only-private": {
+      "active_after_cleanup": 0,
+      "consumers": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "inbound": [],
+      "messages": 9,
+      "peak": 2,
+      "publisher_deliveries": 0,
+      "publisher_opens": 0,
+      "quotes": {
+        "near-boundary": "0",
+        "spare-allowance": "0"
+      },
+      "receipts": [
+        true,
+        true,
+        true
+      ],
+      "rest": 3,
+      "retained": 0,
+      "sends": 3,
+      "user_deliveries": 6
+    },
+    "visibility-isolation": {
+      "active_after_cleanup": 0,
+      "consumers": [
+        [
+          1,
+          2,
+          3
+        ],
+        []
+      ],
+      "inbound": [],
+      "messages": 6,
+      "peak": 2,
+      "publisher_deliveries": 0,
+      "publisher_opens": 0,
+      "quotes": {
+        "near-boundary": "0",
+        "spare-allowance": "0"
+      },
+      "receipts": [
+        true,
+        true,
+        true
+      ],
+      "rest": 3,
+      "retained": 0,
+      "sends": 3,
+      "user_deliveries": 3
+    }
+  },
+  "suite": "supabase-realtime-send-only-transport",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
