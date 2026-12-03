@@ -1296,6 +1296,24 @@
       "status": "accepted",
       "suite": "usage-bound-budget-cli-gate"
     },
+    "variable-phase-headroom-scheduling": {
+      "estimate": {
+        "confidence": ".85",
+        "effort_usd": 3,
+        "experiment_usd": 0,
+        "generalisability": ".9",
+        "impact_usd": 69,
+        "implementation_usd": 6,
+        "information_usd": 24,
+        "risk": "low",
+        "risk_usd": 1,
+        "seconds": 105,
+        "tokens": 7900
+      },
+      "hypothesis": "Separate universal and existential duration bounds find safe phase starts without treating independent phase overlaps as a jointly feasible schedule.",
+      "status": "queued",
+      "suite": "variable-phase-headroom-scheduling"
+    },
     "vercel-beta-schedule-attribution": {
       "baseline_commit": "16065e8941c57d473c795e8b5252f9842cc5374f",
       "estimate": {

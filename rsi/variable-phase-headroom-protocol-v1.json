@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "suites": {
+    "variable-phase-headroom-scheduling": {
+      "scenarios": [
+        "fixed-exact",
+        "quiet-fit",
+        "known-uniform",
+        "jointly-impossible",
+        "unknown-high",
+        "finish-range",
+        "huge",
+        "too-short",
+        "inverted",
+        "zero-low",
+        "seeded"
+      ],
+      "trials": 140,
+      "minimum_uncertain": 8,
+      "quality": "Guarantee only starts that fit every directly represented duration realization and all background upper envelopes. Find every start with at least one duration realization under reviewed lower envelopes and the deadline. Reject inconsistent per-phase windows, preserve exact-integer behavior and solve a trillion-tick horizon without per-tick iteration.",
+      "special": {
+        "huge": {
+          "status": "feasible",
+          "guaranteed": [
+            [
+              999999999991,
+              999999999991
+            ]
+          ],
+          "possible": [
+            [
+              999999999991,
+              999999999993
+            ]
+          ],
+          "earliest": 999999999991,
+          "guaranteed_count": 1,
+          "possible_count": 3,
+          "job_duration": null,
+          "job_duration_bounds": {
+            "low": 7,
+            "high": 9
+          }
+        },
+        "inverted": {
+          "invalid": true
+        },
+        "zero-low": {
+          "invalid": true
+        }
+      }
+    }
+  }
+}
