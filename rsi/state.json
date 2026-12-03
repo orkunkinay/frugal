@@ -1008,6 +1008,7 @@
       "suite": "r2-storage-daily-peak-accounting"
     },
     "repeated-window-service-coverage": {
+      "baseline_commit": "c417d74851367ab992d2d86680bec448f18048cd",
       "estimate": {
         "confidence": ".93",
         "effort_usd": 6,
@@ -1021,8 +1022,12 @@
         "seconds": 70,
         "tokens": 7350
       },
+      "evidence": "rsi/evidence/repeated-window-service-coverage.json",
+      "evidence_sha256": "51d881f2a1cbcd34305a3efdb12d2c70cfd8befbeae4b478e3d7c4724ae9ea3b",
+      "experiment_elapsed_ms": "16",
       "hypothesis": "Repeated budget windows can perpetuate the same tenant choice even under a sound single-batch selector. Reorder equal-cost equal-deadline optional heads by confirmed service recency, and validate the full trace against throughput, mandatory effects and per-window cost before approving it.",
-      "status": "queued",
+      "protocol_anchor": "f1999a2fd3544b2d8236b0f42b09250579ccc2bb",
+      "status": "accepted",
       "suite": "repeated-window-service-coverage"
     },
     "replay-fingerprint-export-continuity": {
