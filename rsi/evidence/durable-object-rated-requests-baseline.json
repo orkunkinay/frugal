@@ -1,0 +1,30 @@
+{
+  "candidate_base": "7a30fd748f140834541131f3080b7142a4c33667",
+  "candidate_dirty": false,
+  "elapsed_ms": 0,
+  "passed": null,
+  "protocol_anchor": "7a30fd748f140834541131f3080b7142a4c33667",
+  "protocol_digest": "730d86c94a3d7cbebf3d8728896b6f0d960d014e5336e16959abcf23839e0a3b",
+  "rows": {
+    "beyond-limit": null,
+    "boolean": null,
+    "cli": null,
+    "distinct-events": null,
+    "eligible-fractional": null,
+    "fractional-count": null,
+    "hibernating-example": null,
+    "http-example": null,
+    "invalid-field": null,
+    "maximum": null,
+    "missing-field": null,
+    "negative": null,
+    "scaled-example": null,
+    "socket-example": null,
+    "unavailable": null,
+    "uncertain-pricing-block": null,
+    "zero": null
+  },
+  "suite": "durable-object-rated-requests",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
