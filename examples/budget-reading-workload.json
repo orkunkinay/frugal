@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "kind": "measured",
+  "scope": "illustrative-vercel-team-month",
+  "source": "Synthetic complete billing scope with a missing origin reading",
+  "coverage": "complete",
+  "currency": "USD",
+  "accounts": {"web": "vercel-pro-iad1"},
+  "budget": 50,
+  "usage": {
+    "web/origin_gb": {"unit": "GB", "value": null},
+    "web/image_transformations": {"unit": "count", "value": 0},
+    "web/image_cache_reads": {"unit": "unit", "value": 0},
+    "web/image_cache_writes": {"unit": "unit", "value": 0}
+  }
+}

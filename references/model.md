@@ -54,6 +54,8 @@ The example establishes at least $60 in modeled charges against a $50 budget, ev
 
 Add `--require-within` for a CI budget check. It exits successfully when a fresh, complete upper bound fits the declared budget. Proven violations and unresolved bounds return exit code 1, and malformed inputs or a missing budget return code 2. The JSON report is the same as the ordinary quote for valid inputs. Use the normal correctness and demand checks alongside it. [CLI controls](../rsi/evidence/usage-bound-budget-cli-gate.json)
 
+Use `python3 scripts/frugal.py budget-reading-threshold examples/budget-reading-workload.json --meter web/origin_gb --first 0 --last 1000 --as-of 2026-12-03` to find what one missing measurement could establish. Search over whole units in a reviewed range. In the example, a reading up to 833 GB fits the modeled $50 budget, while 834 GB and above exceed it. Changing other usage or allowances can move the cutoff. A null threshold means that one reading cannot establish that result under the current inputs. [Threshold example](../examples/budget-reading-workload.json) · [Validation](../rsi/evidence/prepared-budget-reading-thresholds.json)
+
 ## Billing-cycle forecast
 
 Use [the series example](../examples/series.json). Version 1 has `scope`, reviewed `source`, start and exclusive end dates, and increasing `points` with exclusive `through` dates and cumulative `usage` maps. Include only fully reported counters. Isolate one billing cycle and one consistent scope. The cut-off is the latest complete snapshot. A meter absent at that point remains unknown.
