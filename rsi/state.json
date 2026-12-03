@@ -207,29 +207,6 @@
       "status": "accepted",
       "suite": "bounded-finding-topic-diversity"
     },
-    "bounded-historical-rsi-lookup": {
-      "baseline_commit": "28d839a0d4bafcc53470f6e9e516f59f05b1a5a9",
-      "estimate": {
-        "confidence": ".94",
-        "effort_usd": 4,
-        "experiment_usd": 0,
-        "generalisability": ".97",
-        "impact_usd": 105,
-        "implementation_usd": 14,
-        "information_usd": 50,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 60,
-        "tokens": 7600
-      },
-      "evidence": "rsi/evidence/bounded-historical-rsi-lookup.json",
-      "evidence_sha256": "a640ce6f50cee7d2a8297b674a9b4200835ead445befc994d5debe4b7411f38d",
-      "experiment_elapsed_ms": "857",
-      "hypothesis": "Archiving keeps active context bounded but makes old outcomes harder to recover when the archive receipt is forgotten. Test exact-ID lookup over bounded local history without repeated per-snapshot Git processes or an expanding second database.",
-      "protocol_anchor": "007a27c03fdd673ccb593aca4f37de1f561ada53",
-      "status": "accepted",
-      "suite": "bounded-historical-rsi-lookup"
-    },
     "bounded-serialized-lesson-context": {
       "baseline_commit": "688767603210fc3a90b3670b1afad7cbfa8829c2",
       "estimate": {
@@ -252,29 +229,6 @@
       "protocol_anchor": "b6b64d6f5e522f447532a968a4d151b06eb5cdf2",
       "status": "accepted",
       "suite": "bounded-serialized-lesson-context"
-    },
-    "bounded-worktree-pin-reads": {
-      "baseline_commit": "83204c93712b5ef1353f7f7c2b5aeb32df043af0",
-      "estimate": {
-        "confidence": ".97",
-        "effort_usd": 4,
-        "experiment_usd": 0,
-        "generalisability": ".96",
-        "impact_usd": 121,
-        "implementation_usd": 8,
-        "information_usd": 51,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 55,
-        "tokens": 5950
-      },
-      "evidence": "rsi/evidence/bounded-worktree-pin-reads.json",
-      "evidence_sha256": "ae3c00027cb38d36396b43a0634d28dee120ee24a5b8a0818271df32aa7d1da9",
-      "experiment_elapsed_ms": "2538",
-      "hypothesis": "Bound each mutable working input read to its checked Git pin length plus one byte. A modified file must still fail regardless of whether an exact prefix matches, without reading its entire larger contents.",
-      "protocol_anchor": "e6957e42a518d766cc6686fe784a381833fd54a9",
-      "status": "accepted",
-      "suite": "bounded-worktree-pin-reads"
     },
     "budget-observation-threshold-search": {
       "baseline_commit": "747c0aa75b864b14e470a0db106a2d7810b654ec",
@@ -321,29 +275,6 @@
       "protocol_anchor": "4113b64ff9f86b4c1c6ba6814951f0601840cfba",
       "status": "accepted",
       "suite": "budget-reading-value-order"
-    },
-    "checked-frozen-worktrees": {
-      "baseline_commit": "227f9e72daa1f1bf8c1e666d244f90f65fff644c",
-      "estimate": {
-        "confidence": ".94",
-        "effort_usd": 4,
-        "experiment_usd": 0,
-        "generalisability": ".89",
-        "impact_usd": 83,
-        "implementation_usd": 15,
-        "information_usd": 48,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 57,
-        "tokens": 7600
-      },
-      "evidence": "rsi/evidence/checked-frozen-worktrees.json",
-      "evidence_sha256": "54e7badfdbcf23f7e82438f627207e274e5c44c2d12743fa6b934fe3b2badfe7",
-      "experiment_elapsed_ms": "819",
-      "hypothesis": "A frozen run can consume an untracked input and still claim a clean Git revision. A reviewed runner for new protocols should count ordinary untracked files at both boundaries, suppress implicit Git transport, and preserve historical report checks.",
-      "protocol_anchor": "8a51f880e0580909cc3a871c53d268de13e10336",
-      "status": "accepted",
-      "suite": "checked-frozen-worktrees"
     },
     "cloudflare-observability-byte-pricing": {
       "baseline_commit": "506a22436bde17cbafc16bac1b71f087ad384e6f",
@@ -1121,52 +1052,6 @@
       "protocol_anchor": "160345382c28b8a83ec001d069430f60bc4eef7b",
       "status": "accepted",
       "suite": "shared-drain-spool-retention"
-    },
-    "single-read-pinned-protocol": {
-      "baseline_commit": "a60e2f5b1c15bf253ecb89c8e432e78e82588b8c",
-      "estimate": {
-        "confidence": ".98",
-        "effort_usd": 3,
-        "experiment_usd": 0,
-        "generalisability": ".97",
-        "impact_usd": 105,
-        "implementation_usd": 8,
-        "information_usd": 54,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 54,
-        "tokens": 5500
-      },
-      "evidence": "rsi/evidence/single-read-pinned-protocol.json",
-      "evidence_sha256": "c9b7d12310a19537b17972102d090d60cb7817ea72368abf683676cf49072861",
-      "experiment_elapsed_ms": "217",
-      "hypothesis": "Deep audit reopens an already checked protocol from the working directory to parse it. Evaluate the verified Git bytes directly to avoid repeated reads and keep the evaluation tied to the snapshot that was checked.",
-      "protocol_anchor": "785a41d8fdb0b0a18b59cf425035030e2aef0dd0",
-      "status": "accepted",
-      "suite": "single-read-pinned-protocol"
-    },
-    "site-relevant-price-provenance": {
-      "baseline_commit": "3ffdba438873e0cfebaa999a6baf94effaf78583",
-      "estimate": {
-        "confidence": ".98",
-        "effort_usd": 4,
-        "experiment_usd": 0,
-        "generalisability": ".93",
-        "impact_usd": 84,
-        "implementation_usd": 6,
-        "information_usd": 51,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 47,
-        "tokens": 6000
-      },
-      "evidence": "rsi/evidence/site-relevant-price-provenance.json",
-      "evidence_sha256": "9d94359510cb2996acc53d468e5a23ca40b52928394f15458fa5c45fa1f82398",
-      "experiment_elapsed_ms": "16",
-      "hypothesis": "Unrelated catalog updates repeatedly forced changes to the website's JavaScript comment. Check the exact displayed price profile and retrieval date instead, preserving the actual simulation while catching relevant drift.",
-      "protocol_anchor": "e5a66316b50a2218eac788d1f7b44b1d55af20ab",
-      "status": "accepted",
-      "suite": "site-relevant-price-provenance"
     },
     "sqlite-probe-wall-time": {
       "estimate": {

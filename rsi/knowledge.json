@@ -77,17 +77,6 @@
         "r2"
       ]
     },
-    "bound-working-pin-by-expected-length": {
-      "conditions": "Compare a mutable working input to its pinned immutable bytes and read one byte beyond the expected length to preserve exact EOF checking.",
-      "evidence": "rsi/evidence/bounded-worktree-pin-reads.json",
-      "lesson": "All 357 working pin reads in the matched 61-decision audit became bounded. With a longer replacement protocol the file read fell from 262,956 to 813 bytes and the rejection persisted.",
-      "status": "validated",
-      "tags": [
-        "analysis",
-        "overhead",
-        "evidence"
-      ]
-    },
     "cap-context-by-serialized-lesson-size": {
       "conditions": "The cap applies to the standalone JSON lessons list without the trailing newline, separate from reports, route labels or agent token costs. Use explicit topics and a suitable count cap to prioritize relevant evidence.",
       "evidence": "rsi/evidence/bounded-serialized-lesson-context.json",
@@ -111,17 +100,6 @@
         "analysis"
       ]
     },
-    "check-and-use-the-same-protocol-bytes": {
-      "conditions": "Check the working copy against the pinned protocol before parsing the exact verified bytes. Git history and other working-file checks still apply.",
-      "evidence": "rsi/evidence/single-read-pinned-protocol.json",
-      "lesson": "Deep verification reduced 122 protocol opens to 61 and read 100,189 fewer local bytes on the same 61 decisions. Verdicts matched, and an edited working protocol still failed.",
-      "status": "validated",
-      "tags": [
-        "analysis",
-        "overhead",
-        "evidence"
-      ]
-    },
     "check-deadline-at-transport": {
       "conditions": "Read the current monotonic deadline at the same boundary that reserves physical attempts. Work sent earlier can still finish or be billed. The prototype covers a specific in-process SDK and local event loop.",
       "evidence": "rsi/evidence/monotonic-model-transport-deadline.json",
@@ -143,18 +121,6 @@
         "billing",
         "budget",
         "measurement",
-        "analysis"
-      ]
-    },
-    "checked-offline-benchmark-worktrees": {
-      "conditions": "Use the checked runner for new protocols that require ordinary untracked checks. Keep ignored experiment data and unrelated artifacts outside the checkout when their influence is material. Boundary snapshots supplement reviewed inputs and isolation.",
-      "evidence": "rsi/evidence/checked-frozen-worktrees.json",
-      "lesson": "A local untracked file changed the measured result from two to seven while the old runner reported clean. The checked runner flagged it and files created during evaluation. A missing local pin caused four file transports in the control and zero in the checked run.",
-      "status": "validated",
-      "tags": [
-        "overhead",
-        "reliability",
-        "regression",
         "analysis"
       ]
     },
@@ -342,17 +308,6 @@
         "analysis"
       ]
     },
-    "explicit-recoverable-archival": {
-      "conditions": "Archive only reviewed selections already held in Git history. The receipt identifies where to recover an entry. Summaries describe active state.",
-      "evidence": "rsi/evidence/bounded-archive.json",
-      "lesson": "The reversible archive kept unrelated edits and rejected queued records, uncommitted or altered records, and a batch containing any unsafe selection.",
-      "status": "validated",
-      "tags": [
-        "git",
-        "planning",
-        "quality"
-      ]
-    },
     "image-width-variants-versus-transfer": {
       "conditions": "Use matched demand, measured sizes for each candidate encoding, fixed format and quality, and explicit width and per-response byte limits. The synthetic cache model transforms a used variant once and excludes cache units, build work, tier changes and invoice credits.",
       "evidence": "rsi/evidence/matched-image-width-economics.json",
@@ -535,18 +490,6 @@
         "uncertainty",
         "evidence",
         "architecture"
-      ]
-    },
-    "recover-exact-id-without-index": {
-      "conditions": "Use an exact known identifier and available first-parent checkout history. A miss can mean the revision or byte cap was reached. Active records take precedence, and this command does not rerun archival evidence.",
-      "evidence": "rsi/evidence/bounded-historical-rsi-lookup.json",
-      "lesson": "Archived decisions and lessons are discoverable after their receipt is forgotten. Batched lookup used three Git processes where manual search used five or six. Active queries used none. Restore history separately when the local checkout has insufficient evidence.",
-      "status": "validated",
-      "tags": [
-        "rsi",
-        "git",
-        "overhead",
-        "evidence"
       ]
     },
     "replay-service-rotation-across-windows": {
@@ -745,18 +688,6 @@
         "pricing",
         "budget",
         "analysis"
-      ]
-    },
-    "validate-displayed-profile-not-full-catalog": {
-      "conditions": "Check the exact relevant numbers and published retrieval date, separately from the catalog revision. Update displayed wording and default results when that profile changes.",
-      "evidence": "rsi/evidence/site-relevant-price-provenance.json",
-      "lesson": "Three unrelated catalog mutations no longer required website changes. The check now also caught a subtle rate mismatch, an updated profile date, and drift in the publicly shown date. Simulator code and local asset delivery were preserved.",
-      "status": "validated",
-      "tags": [
-        "pricing",
-        "website",
-        "overhead",
-        "regression"
       ]
     },
     "vercel-fit-both-flat-cdn-allowances": {
