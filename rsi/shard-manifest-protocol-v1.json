@@ -6,7 +6,7 @@
         "warm-stable", "sparse-change", "cold", "all-changed", "authoritative-removal",
         "truncated-index", "corrupt-origin", "corrupt-memory", "foreign-scope"
       ],
-      "quality": "Keep independently required publication contents and scope identical while comparing conditional GETs with a trusted content digest manifest. Preserve previous data after rejection. Count actual HTTP response bodies, status and header bytes and include cold, high-churn, missing and corrupted input cases.",
+      "quality": "Keep independently required publication contents and scope identical while comparing conditional GETs with a trusted content digest manifest. Preserve previous data after rejection. Count actual HTTP response bodies, status and header bytes and include cold, high-churn, missing and corrupted input cases. Omit Content-Length and body on 304 responses.",
       "cases": {
         "warm-stable": {"groups": 8},
         "sparse-change": {"groups": 8, "changes": 1},

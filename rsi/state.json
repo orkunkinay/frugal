@@ -1026,7 +1026,6 @@
       "suite": "serial-worker-headroom-scheduling"
     },
     "shard-manifest-revalidation": {
-      "baseline_commit": "48b032c568e15ac7999119526a190ca298b2c21f",
       "estimate": {
         "confidence": ".88",
         "effort_usd": 2,
@@ -1040,12 +1039,8 @@
         "seconds": 90,
         "tokens": 5400
       },
-      "evidence": "rsi/evidence/shard-manifest-revalidation.json",
-      "evidence_sha256": "ce754ffd2cfb81abf6fef5d7062cf340058192d13805acd9ffac691342d13ae0",
-      "experiment_elapsed_ms": "22",
       "hypothesis": "A trusted digest manifest can avoid individual revalidations on low-churn catalogs while preserving scope and complete publication, with explicit cold and high-churn trade-offs.",
-      "protocol_anchor": "299513ada1370e3b81b88443751202d5408b4267",
-      "status": "accepted",
+      "status": "queued",
       "suite": "shard-manifest-revalidation"
     },
     "single-read-project-aliases": {

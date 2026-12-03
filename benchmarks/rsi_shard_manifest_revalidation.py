@@ -100,7 +100,8 @@ def server_for(active, listed, broken, counters):
             self.wfile = CountedWriter(writer, counters)
             try:
                 self.send_response(status)
-                self.send_header("Content-Length", str(len(body)))
+                if status != 304:
+                    self.send_header("Content-Length", str(len(body)))
                 if tag is not None:
                     self.send_header("ETag", tag)
                 self.end_headers()
@@ -126,7 +127,10 @@ def server_for(active, listed, broken, counters):
 def transfer(connection, path, headers):
     connection.request("GET", path, headers=headers)
     response = connection.getresponse()
-    return response.status, response.getheader("ETag"), response.read()
+    body = response.read()
+    if response.status == 304 and (body or response.getheader("Content-Length") is not None):
+        raise ValueError("fixture 304 must omit Content-Length and the body")
+    return response.status, response.getheader("ETag"), body
 
 
 def from_origin(port, memory, use_manifest, scope):
