@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "suites": {
+    "prepared-robust-reading-plan": {
+      "scenarios": ["irrelevant-cheap", "cheap-resolves-common", "shifted-demand", "no-single-reading", "already-decided", "unseen-branch", "two-accounts", "seeded"],
+      "named": ["irrelevant-cheap", "cheap-resolves-common", "shifted-demand", "no-single-reading", "already-decided", "unseen-branch", "two-accounts"],
+      "quality": "Verify the same robust first reading choices and outcomes while preparing billing metadata and tariff curves once. Preserve independently scoped account credits, absent measurements and sensitivity to the reviewed scenario support.",
+      "trials": 100,
+      "minimum_removed": 1500
+    }
+  }
+}
