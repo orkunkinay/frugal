@@ -60,6 +60,16 @@ Run `python3 scripts/frugal.py quote-usage-bounds examples/reviewed-usage-partit
 
 Use `python3 scripts/frugal.py budget-reading-threshold examples/budget-reading-workload.json --meter web/origin_gb --first 0 --last 1000 --as-of 2026-12-03` to find what one missing measurement could establish. Search over whole units in a reviewed range. In the example, a reading up to 833 GB fits the modeled $50 budget, while 834 GB and above exceed it. Changing other usage or allowances can move the cutoff. A null threshold means that one reading cannot establish that result under the current inputs. [Threshold example](../examples/budget-reading-workload.json) · [Validation](../rsi/evidence/prepared-budget-reading-thresholds.json)
 
+## Understand why a bill changed
+
+Run `python3 scripts/frugal.py attribute-bill-change examples/bill-change.json --pricing examples/bill-change-prices.json`. In the synthetic example the invoice rises $46. The supplied tariff model explains $40 of that change, with $25 attributed to usage and $15 to tariff changes. The other $6 stays unexplained.
+
+Each sample uses the measured usage format with a complete billing cycle, explicit UTC `window`, account aliases in `accounts` and a historical `price_at` date within the cycle. Supply the same scope, accounts, meter meanings and units across both cycles. Choose archived price profiles reviewed for the entire corresponding cycle. This comparison uses one tariff and one set of credits in each cycle. Mid-cycle plan changes require separate evidence and billing calculations.
+
+Frugal prices both usage sets under both tariff sets. It averages the usage effect under the two tariffs and assigns the remaining modeled change to tariffs. The reported interaction gives the difference between the two usage effects and is already reflected in the pair of contributions. Optional same-currency `cost` entries provide settled invoice totals for the same scope. Compare the unexplained amount with separately documented tax, adjustments, credits or charges before attributing it.
+
+Missing, stale or incompatible inputs can leave the split unknown. The calculation identifies modeled contributors at the billing level. Use route and client data to determine why a usage meter changed. [Example usage](../examples/bill-change.json) · [Example tariffs](../examples/bill-change-prices.json) · [Paired evidence](../rsi/evidence/bill-change-attribution.json)
+
 ## Billing-cycle forecast
 
 Use [the series example](../examples/series.json). Version 1 has `scope`, reviewed `source`, start and exclusive end dates, and increasing `points` with exclusive `through` dates and cumulative `usage` maps. Include only fully reported counters. Isolate one billing cycle and one consistent scope. The cut-off is the latest complete snapshot. A meter absent at that point remains unknown.

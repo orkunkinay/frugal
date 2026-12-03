@@ -110,6 +110,16 @@ The recorder reads its pinned protocol, runner, and available frozen baseline in
 
 The two earliest scan baselines previously came from the checkout. An edited copy could invalidate a genuine report or admit a report with matching false counts. The verifier now uses the original committed baselines and retains the prior forecast rejection. An initial fix added a Git invocation for both reports and lost part of the batch savings. The final check reads the original protocol anchor from each pinned baseline report and preserves the 76-call result. [Evidence](../rsi/evidence/legacy-baseline.json)
 
+## Usage and tariff changes
+
+Repricing both usage samples under both tariff sets matched all 96 independent fixtures. Holding only the older tariff produced a different usage contribution in 91 of those deliberately varied cases. In the direction control, older prices implied a $10 drop from the new usage mix. The second tariff implied a $50 increase. Their symmetric usage contribution was $20, and the tariff contribution was another $20. In the separate invoice example, the observed input delta exceeded the modeled delta by $6, which remained unexplained. Cases with an undefined crossed charge withheld the split and retained the supplied invoice delta.
+
+The paired suite took 31 ms locally. The examples use synthetic billing records and prices. Price-volume decomposition has established uses in official statistics. Frugal uses a two-order average over nonlinear tariffs. [Evidence](../rsi/evidence/bill-change-attribution.json) · [Price index theory](https://www.abs.gov.au/statistics/detailed-methodology-information/concepts-sources-methods/2018/price-index-theory#resolving-expenditure-aggregates)
+
+```sh
+python3 benchmarks/rsi_bill_change.py --anchor bcbf33d --baseline f8a982f
+```
+
 ## Historical workload mix replay
 
 Pricing rates jointly keeps trade-offs between meters visible. The substitution fixture gave $160 for each historical mix. If both peaks occurred together for the first time, the estimate was $260, the same as the ordinary high scenario. The ordinary forecast still found a possible crossing of the $200 cap. In the simultaneous-surge fixture, the replay maximum retained the full $280 modeled peak.
