@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "suites": {
+    "tanstack-visibility-freshness-tradeoffs": {
+      "scenarios": [
+        "long-hidden",
+        "strict-first-frame",
+        "background-essential",
+        "stable-visible",
+        "short-focus",
+        "slow-return",
+        "unknown-hidden-demand",
+        "brief-hidden",
+        "window-00",
+        "window-01",
+        "window-02",
+        "window-03",
+        "window-04",
+        "window-05",
+        "window-06",
+        "window-07",
+        "window-08",
+        "window-09",
+        "window-10",
+        "window-11",
+        "window-12",
+        "window-13",
+        "window-14",
+        "window-15",
+        "window-16",
+        "window-17",
+        "window-18",
+        "window-19",
+        "window-20",
+        "window-21",
+        "window-22",
+        "window-23"
+      ],
+      "controls": {
+        "long-hidden": [
+          8,
+          3,
+          0,
+          0,
+          true
+        ],
+        "strict-first-frame": [
+          8,
+          3,
+          0,
+          1,
+          false
+        ],
+        "background-essential": [
+          8,
+          3,
+          0,
+          3,
+          false
+        ],
+        "stable-visible": [
+          8,
+          8,
+          0,
+          0,
+          false
+        ],
+        "short-focus": [
+          5,
+          5,
+          1,
+          1,
+          false
+        ],
+        "slow-return": [
+          6,
+          3,
+          0,
+          1,
+          false
+        ],
+        "unknown-hidden-demand": [
+          8,
+          3,
+          0,
+          0,
+          false
+        ],
+        "brief-hidden": [
+          4,
+          4,
+          0,
+          0,
+          false
+        ]
+      },
+      "library_version": "5.108.4",
+      "minimum_eligible": 2,
+      "minimum_freshness_failures": 2,
+      "quality": "Hold query, demand, latency, sample age and wait requirements fixed. A case qualifies only when both policies meet all original freshness requirements, hidden demand is reviewed, and pausing causes a strict decrease in physical query calls. Preserve expected first-frame, essential background, slow-return, incomplete-demand and no-savings controls."
+    }
+  }
+}

@@ -13,6 +13,9 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "tanstack-visibility-freshness-tradeoffs": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
+                                               "engine/git_access.py", "benchmarks/tanstack_local/focus_refresh.mjs",
+                                               "benchmarks/tanstack_local/package-lock.json", "benchmarks/tanstack_local/package.json"),
     "tanstack-background-polling-signal": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
                                           "engine/git_access.py"),
     "tanstack-shared-polling-wire-savings": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
@@ -521,6 +524,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "tanstack-visibility-freshness-tradeoffs": ("rsi/tanstack-visibility-protocol-v1.json",
+                                               "benchmarks/rsi_tanstack_visibility.py"),
     "tanstack-background-polling-signal": ("rsi/tanstack-background-detection-protocol-v1.json",
                                           "benchmarks/rsi_tanstack_background_detection.py"),
     "tanstack-shared-polling-wire-savings": ("rsi/tanstack-shared-polling-protocol-v1.json",
@@ -1578,6 +1583,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None, wo
             from benchmarks.rsi_node_provider_aliases import compare as compare_node_providers
 
             passed = compare_node_providers(rows, reference, contract)
+        elif suite == "tanstack-visibility-freshness-tradeoffs":
+            from benchmarks.rsi_tanstack_visibility import compare as compare_visibility
+
+            passed = compare_visibility(rows, reference, contract)
         elif suite == "tanstack-background-polling-signal":
             from benchmarks.rsi_tanstack_background_detection import compare as compare_background_polling
 
