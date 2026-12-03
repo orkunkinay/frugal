@@ -14,6 +14,7 @@ from engine.data import as_json
 SUITE = "constrained-queue-pace-selection"
 PROTOCOL = "rsi/queue-pace-selection-protocol-v1.json"
 HARNESS = "benchmarks/rsi_queue_pace_selection.py"
+INPUTS = ("benchmarks/fixtures/empty_queue_pacing.py",)
 BASELINE = (("fixed", 1), ("fixed", 5), ("backoff", 5))
 
 
@@ -149,4 +150,4 @@ def compare(rows, baseline, contract):
 
 
 if __name__ == "__main__":
-    run(ROOT, SUITE, PROTOCOL, HARNESS, measure, compare, description=__doc__)
+    run(ROOT, SUITE, PROTOCOL, HARNESS, measure, compare, description=__doc__, inputs=INPUTS)
