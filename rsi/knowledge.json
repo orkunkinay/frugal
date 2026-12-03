@@ -130,6 +130,21 @@
         "budget"
       ]
     },
+    "check-durable-alarm-duplicate-timestamps": {
+      "conditions": "Use only for the same absolute schedule in one object. Serialize the compare and write and keep earlier and later rescheduling intact. Measure the extra reads, concurrency and handler recovery on the deployed workload. Local API call counts do not establish invoice savings.",
+      "evidence": "rsi/evidence/durable-object-alarm-write-dedup.json",
+      "lesson": "An equality guard reduced 64 duplicate setAlarm calls to one and added 64 getAlarm calls. The distinct schedule kept all 24 writes and added 24 reads. Local concurrent duplicates, clearing, changes and verified eviction preserved the schedule.",
+      "requires_evidence_topics": [
+        "durable-objects"
+      ],
+      "status": "validated",
+      "tags": [
+        "durable-objects",
+        "cloudflare",
+        "reliability",
+        "overhead"
+      ]
+    },
     "check-local-receipts-before-loading-git-history": {
       "conditions": "Apply the usual Git ancestry, pinned-input and final working-file integrity checks as soon as a valid receipt needs them. Skip setup only when cheaper local checks already determine every issue.",
       "evidence": "rsi/evidence/defer-audit-history-until-valid-report.json",
