@@ -1,0 +1,183 @@
+{
+  "baseline_commit": "06a5c05973c8137e9c83e2f105942a28637c6343",
+  "candidate_base": "e27e4aba0078b16ad7127422155bb3a50a8a65d6",
+  "candidate_dirty": false,
+  "elapsed_ms": 126,
+  "passed": true,
+  "protocol_anchor": "e425668e46816713e25b05ec5799ec417254368f",
+  "protocol_digest": "1adc3f4c97c17419f9fcf6864d54126280e03f230b1c6ee962491277666044db",
+  "rows": {
+    "bad-budget": {
+      "error": "boundary refinement limit must be 0\u20131024 stretches"
+    },
+    "default": {
+      "bands": [
+        [
+          0,
+          1000000000000,
+          "unknown"
+        ]
+      ],
+      "blockers": [
+        [
+          "rounded-variable-meter"
+        ],
+        [
+          "rounded-variable-meter"
+        ]
+      ],
+      "evaluations": 0,
+      "segments": null,
+      "unresolved": null
+    },
+    "direct": {
+      "bands": [
+        [
+          0,
+          500000,
+          "higher"
+        ],
+        [
+          500001,
+          1000000000000,
+          "lower"
+        ]
+      ],
+      "blockers": [
+        [],
+        []
+      ],
+      "evaluations": 17,
+      "segments": 4,
+      "unresolved": 0
+    },
+    "direct-cli": {
+      "bands": [
+        [
+          0,
+          500000,
+          "higher"
+        ],
+        [
+          500001,
+          1000000000000,
+          "lower"
+        ]
+      ],
+      "blockers": [
+        [],
+        []
+      ],
+      "evaluations": 17,
+      "segments": 4,
+      "unresolved": 0
+    },
+    "joint": {
+      "error": "rounded refinement requires one varying meter per workload"
+    },
+    "missing": {
+      "bands": [
+        [
+          0,
+          1000000000000,
+          "unknown"
+        ]
+      ],
+      "blockers": [
+        [],
+        [
+          "unknown-fixed-usage"
+        ]
+      ],
+      "evaluations": 0,
+      "segments": 0,
+      "unresolved": 1000000000001
+    },
+    "stale": {
+      "bands": [
+        [
+          0,
+          1000000000000,
+          "unknown"
+        ]
+      ],
+      "blockers": [
+        [
+          "stale-pricing"
+        ],
+        [
+          "stale-pricing"
+        ]
+      ],
+      "evaluations": 0,
+      "segments": 0,
+      "unresolved": 1000000000001
+    },
+    "sweep": {
+      "bands": [
+        [
+          0,
+          500000,
+          "higher"
+        ],
+        [
+          500001,
+          1000000000000,
+          "lower"
+        ]
+      ],
+      "blockers": [
+        [],
+        []
+      ],
+      "evaluations": 17,
+      "segments": 4,
+      "unresolved": 0
+    },
+    "sweep-cli": {
+      "bands": [
+        [
+          0,
+          500000,
+          "higher"
+        ],
+        [
+          500001,
+          1000000000000,
+          "lower"
+        ]
+      ],
+      "blockers": [
+        [],
+        []
+      ],
+      "evaluations": 17,
+      "segments": 4,
+      "unresolved": 0
+    },
+    "zero-budget": {
+      "bands": [
+        [
+          0,
+          1222222,
+          "unknown"
+        ],
+        [
+          1222223,
+          1000000000000,
+          "lower"
+        ]
+      ],
+      "blockers": [
+        [],
+        []
+      ],
+      "evaluations": 7,
+      "segments": 0,
+      "unresolved": 1222223
+    }
+  },
+  "suite": "price-rounded-workload-axis",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

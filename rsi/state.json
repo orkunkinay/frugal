@@ -893,6 +893,7 @@
       "suite": "price-joint-workload-axis"
     },
     "price-rounded-workload-axis": {
+      "baseline_commit": "06a5c05973c8137e9c83e2f105942a28637c6343",
       "estimate": {
         "confidence": ".92",
         "effort_usd": 2,
@@ -906,8 +907,12 @@
         "seconds": 60,
         "tokens": 8200
       },
+      "evidence": "rsi/evidence/price-rounded-workload-axis.json",
+      "evidence_sha256": "c18712251b3455ad9897162b84a0657812877d12171288b48b35ddb4b1083d36",
+      "experiment_elapsed_ms": "126",
       "hypothesis": "Offer bounded rounded-price range refinement through the exact pricing engine and ordinary workload command while preserving existing defaults and evidence checks.",
-      "status": "queued",
+      "protocol_anchor": "e425668e46816713e25b05ec5799ec417254368f",
+      "status": "accepted",
       "suite": "price-rounded-workload-axis"
     },
     "priced-meter-demand-ranges": {

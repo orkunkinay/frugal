@@ -537,9 +537,9 @@
       ]
     },
     "refine-at-billing-block-boundaries": {
-      "conditions": "Refine only where rounded charges have a small bounded number of transition stretches. A dense alternating range stays unknown when it exceeds the budget. Affected usage has to fit the priced tiers.",
+      "conditions": "Refine only where rounded charges have a small bounded number of transition stretches. A dense alternating range stays unknown when it exceeds the budget. Affected usage has to fit the priced tiers. Use the local one-meter option with a fixed refinement budget. Dated price profiles and known fixed account usage are required.",
       "evidence": "rsi/evidence/rounded-crossover-boundary-refinement.json",
-      "lesson": "Four stretches recovered 1,222,223 previously unresolved demand values in an illustrative R2 price comparison. Across 80 seeded cases the refinement established 6,152 of 6,182 directions, up from 6,066 with point refinement, with no disagreement against the oracle.",
+      "lesson": "Four stretches recovered 1,222,223 previously unresolved demand values in an illustrative R2 price comparison. Across 80 seeded cases the refinement established 6,152 of 6,182 directions, up from 6,066 with point refinement, with no disagreement against the oracle. Both local commands reproduced the R2 transition with four refined stretches and 17 bill differences.",
       "status": "validated",
       "tags": [
         "analysis",
