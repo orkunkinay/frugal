@@ -180,6 +180,8 @@ The opt-in retry hint reduced 51 byte-limited admission attempts and 41 spending
 
 Within one admission transaction, decisions can reuse the optional ceiling for the same observed second. A batch with 16 admissions kept all 16 clock readings and reduced ceiling calculations from 64 to one. A batch that crossed the end of the billing cycle rejected the same late request. All seven SQLite controls matched actions, retry dates and ledger state. The paired run took 10 ms. [Pacing reuse evidence](../rsi/evidence/reuse-governor-pacing-limits.json)
 
+Retry hints also reuse calculations while ledger totals stay unchanged. A batch of 16 deferred jobs used three calculations instead of 48. A positive reservation changed the next retry hint from second 77 to second 82, and a zero-cost reservation left it at 77. All nine controls matched clock reads, decisions and ledger state. The paired run took 18 ms. [Retry hint reuse evidence](../rsi/evidence/reuse-unchanged-ledger-retry-hints.json)
+
 ## Offline Cloudflare Workers estimates
 
 The adapter imports a reviewed, ungrouped summary as diagnostic estimates. Nine local fixtures covered decimal counts, real zero, empty data, and GraphQL and scope errors. Billed counts and CPU stayed unknown, and the output excluded the raw provider metadata. No authenticated requests were made. [Evidence](../rsi/evidence/cloudflare-offline-import.json) · [Cloudflare Analytics sampling](https://developers.cloudflare.com/analytics/graphql-api/sampling/)
@@ -846,6 +848,7 @@ python3 benchmarks/rsi_route_trace.py --anchor 8854949
 python3 benchmarks/rsi_python_imports.py --anchor 3fbdd6f
 python3 benchmarks/rsi_paced_retry.py --anchor ef57fc3
 python3 benchmarks/rsi_governor_pacing_reuse.py --anchor 77c0c03 --baseline a24a65e
+python3 benchmarks/rsi_governor_retry_memo.py --anchor d73b89f --baseline f51790f
 python3 benchmarks/rsi_cloudflare_import.py --anchor 8b3d923
 python3 benchmarks/rsi_supabase_egress.py --anchor ad7dfe1
 python3 benchmarks/rsi_deep_audit.py --anchor 6ac3fb0
