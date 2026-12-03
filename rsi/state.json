@@ -230,29 +230,6 @@
       "status": "accepted",
       "suite": "bounded-serialized-lesson-context"
     },
-    "bounded-telemetry-snapshot-buffer": {
-      "baseline_commit": "791209662a4b02b853144599770da041419bb28b",
-      "estimate": {
-        "confidence": ".94",
-        "effort_usd": 4,
-        "experiment_usd": 0,
-        "generalisability": ".96",
-        "impact_usd": 150,
-        "implementation_usd": 10,
-        "information_usd": 52,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 59,
-        "tokens": 7800
-      },
-      "evidence": "rsi/evidence/bounded-telemetry-snapshot-buffer.json",
-      "evidence_sha256": "edf4c1352f21e680c3004b5b3c7b2c64407b689caa0544f3f7bc1b6dcf7e8b6b",
-      "experiment_elapsed_ms": "8",
-      "hypothesis": "Lazy logging can corrupt diagnosis when a closure reads mutable request or retry state at completion. Test a bounded immutable projection that defers serialization, retains exact critical chronology, and spills under pressure.",
-      "protocol_anchor": "8fac84cb113650f1462fee2655b67daddbedefbc",
-      "status": "accepted",
-      "suite": "bounded-telemetry-snapshot-buffer"
-    },
     "bounded-worktree-pin-reads": {
       "baseline_commit": "83204c93712b5ef1353f7f7c2b5aeb32df043af0",
       "estimate": {
@@ -731,29 +708,6 @@
       "status": "accepted",
       "suite": "measured-telemetry-quality-policy"
     },
-    "measured-workload-fingerprint-gate": {
-      "baseline_commit": "078454c061967544695f86bcde135be51ea6e19b",
-      "estimate": {
-        "confidence": ".94",
-        "effort_usd": 2,
-        "experiment_usd": 0,
-        "generalisability": ".93",
-        "impact_usd": 95,
-        "implementation_usd": 10,
-        "information_usd": 32,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 48,
-        "tokens": 6200
-      },
-      "evidence": "rsi/evidence/measured-workload-fingerprint-gate.json",
-      "evidence_sha256": "2b57b15fa15c2ff7718cb13a67066455cfbe1b81b475c3139a1092cfe61b40ff",
-      "experiment_elapsed_ms": "1",
-      "hypothesis": "Equal demand and route-class counts can hide changes to ordered replay inputs. Compare independent workload digests before interpreting measured growth while keeping existing policies and absolute caps intact.",
-      "protocol_anchor": "bc20a0a066f1e247bfe28b6be381bab160be1eb4",
-      "status": "accepted",
-      "suite": "measured-workload-fingerprint-gate"
-    },
     "monotone-usage-charge-bounds": {
       "baseline_commit": "b0e771310717636c2972e0358840dc049a0a0251",
       "estimate": {
@@ -799,29 +753,6 @@
       "protocol_anchor": "10eccb0fb7e570eff6ff7375d3d77d845838a432",
       "status": "accepted",
       "suite": "monotonic-model-transport-deadline"
-    },
-    "observability-retention-peak-replay": {
-      "baseline_commit": "9bed23525c6478b4c4a95ce603fd34f801f67b09",
-      "estimate": {
-        "confidence": ".96",
-        "effort_usd": 4,
-        "experiment_usd": 0,
-        "generalisability": ".96",
-        "impact_usd": 160,
-        "implementation_usd": 10,
-        "information_usd": 49,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 50,
-        "tokens": 6800
-      },
-      "evidence": "rsi/evidence/observability-retention-peak-replay.json",
-      "evidence_sha256": "960fcfee82b09971e70a92c8c7f8f1fdaadc171fdbaed656e7692f0c99737bce",
-      "experiment_elapsed_ms": "16",
-      "hypothesis": "Equal accepted log bytes can cause different storage costs when retention crosses a billing boundary. Reuse daily peak logic and test both cohorts accepted before a cycle and the exact instant one batch expires as another arrives.",
-      "protocol_anchor": "f78a94420c3ce48020573d890198136a18837e09",
-      "status": "accepted",
-      "suite": "observability-retention-peak-replay"
     },
     "outcome-aware-optional-telemetry": {
       "baseline_commit": "028b3f5082bc1ebc739c4960fb260feb5c8c4224",
@@ -891,29 +822,6 @@
       "protocol_anchor": "b89dc3b1969cc4d94e6ebad508bcd89c9aa45270",
       "status": "accepted",
       "suite": "python-nested-model-retry-signal"
-    },
-    "queue-durable-per-message-ack": {
-      "baseline_commit": "d30b21c4089d647510ab2c419e3e1bab9b718fff",
-      "estimate": {
-        "confidence": ".95",
-        "effort_usd": 4,
-        "experiment_usd": 0,
-        "generalisability": ".96",
-        "impact_usd": 185,
-        "implementation_usd": 12,
-        "information_usd": 51,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 58,
-        "tokens": 7700
-      },
-      "evidence": "rsi/evidence/queue-durable-per-message-ack.json",
-      "evidence_sha256": "f96d3b4989f2a1beee255526f98685ef7c71c867afc56f2f602690ce74bfb28d",
-      "experiment_elapsed_ms": "26",
-      "hypothesis": "Acknowledging each message after its durable idempotent effect can shrink retry work without changing completed effects. Test early and late failures, including a failure after the effect commits, and separate queue reads from invocations.",
-      "protocol_anchor": "d168aff2cd760bcf18650c9d0de28fa03903e022",
-      "status": "accepted",
-      "suite": "queue-durable-per-message-ack"
     },
     "queue-payload-reference-total-cost": {
       "baseline_commit": "6f152f8d64414974d7359323af6c5a9f8e797395",

@@ -1,20 +1,5 @@
 {
   "entries": {
-    "ack-after-durable-effect": {
-      "conditions": "Acknowledge only after a durable effect or idempotency hit. The in-process fixture uses one transient fault per batch and an idempotent store. Provider traffic, worker retries, ordering guarantees and concurrent consumers need separate evidence.",
-      "evidence": "rsi/evidence/queue-durable-per-message-ack.json",
-      "lesson": "Individual acknowledgement reduced a late failure from 20 to 12 billed reads and from 40 to 32 total queue operations, while both arms took two invocations. All 100 generated cases preserved completed effects and read savings matched independently counted chunks.",
-      "requires_evidence_topics": [
-        "queues"
-      ],
-      "status": "validated",
-      "tags": [
-        "cloudflare",
-        "queues",
-        "background-jobs",
-        "reliability"
-      ]
-    },
     "ambleout-matched-serving-replay": {
       "conditions": "The same request count is necessary for this gate. The replay uses archived local requests and a simulated CDN. It does not capture all costs or establish realized production savings.",
       "evidence": "rsi/evidence/ambleout-demand.json",
@@ -411,21 +396,6 @@
         "caching"
       ]
     },
-    "observability-carryover-and-daily-peaks": {
-      "conditions": "Replay reviewed account-wide accepted and queryable bytes over UTC days aligned to the billing evidence. Do not assume provider delay, enrichment or retention. A verified subset gives floors only, and adjacent billing cycles need separate shared coverage.",
-      "evidence": "rsi/evidence/observability-retention-peak-replay.json",
-      "lesson": "Equal 120 GB ingestion gave 28 or 8 GB-month of current storage depending on timing. The later trace carried 20 GB-month into the next cycle without new ingestion. The replay matched 90 independent timelines and preserved equal-time expiry semantics.",
-      "requires_evidence_topics": [
-        "observability"
-      ],
-      "status": "validated",
-      "tags": [
-        "billing",
-        "cloudflare",
-        "observability",
-        "storage"
-      ]
-    },
     "omit-inactive-meter-price-reasons": {
       "conditions": "Use conservative usage intervals for declared model values and prune only when a meter stays in one priced segment or block. Withhold pruning for missing or unsupported arithmetic and keep ordinary equation and shared credit signals.",
       "evidence": "rsi/evidence/inactive-tariff-pair-pruning.json",
@@ -676,21 +646,6 @@
         "reliability"
       ]
     },
-    "snapshot-mutable-diagnostic-data-at-source": {
-      "conditions": "Use only short, immutable field projections and preserve per-request order. Overflow emits older records synchronously and limits potential savings. Sink durability, process crashes and provider filtering need separate checks.",
-      "evidence": "rsi/evidence/bounded-telemetry-snapshot-buffer.json",
-      "lesson": "Late evaluation of live mutable state gave incorrect timelines in 42 generated cases. Immutable projections preserved expected bytes in all 100 within the chosen cap and skipped serialization in 43. A healthy seven-stage fixture with capacity three still emitted four oldest snapshots.",
-      "requires_evidence_topics": [
-        "observability"
-      ],
-      "status": "validated",
-      "tags": [
-        "observability",
-        "sampling",
-        "quality",
-        "overhead"
-      ]
-    },
     "supabase-drain-hours-and-package-scopes": {
       "conditions": "Price each drain alias independently and apply egress at the organization scope. Use billed configured hours when possible. Supabase's published hourly rate gives sub-cent modeled values, while displayed invoice rounding is separate. Log Drains are outside the Spend Cap.",
       "evidence": "rsi/evidence/supabase-drain-packaged-cost.json",
@@ -838,18 +793,6 @@
         "regression",
         "measurement",
         "traffic"
-      ]
-    },
-    "workload-input-fingerprints": {
-      "conditions": "Use matching canonicalization and a trusted, non-sensitive manifest for inputs the harness actually sent. Independently test outputs, authorization, freshness and cache setup. Existing count-only archives cannot prove identical inputs.",
-      "evidence": "rsi/evidence/measured-workload-fingerprint-gate.json",
-      "lesson": "Equal request counts and category totals allowed reordered and changed-parameter streams to pass a synthetic cost comparison. An opt-in SHA-256 input match blocked these differences, missing evidence and attempts to cover incomparable runs with numeric exceptions. All 20 controls passed.",
-      "status": "validated",
-      "tags": [
-        "policy",
-        "regression",
-        "measurement",
-        "caching"
       ]
     }
   },
