@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "suites": {
+    "durable-object-placement-search": {
+      "scenarios": ["overlap", "strict-overlap", "cpu", "queueing", "staggered", "one-object", "certified-separate", "generated"],
+      "quality": "Under arbitrary independent baseline and candidate CPU layouts, maximize guaranteed occupied-time reduction with a per-request latency constraint and minimize worst added latency on ties. Partial grouping must show no improvement over checking the full option when all merges are allowed. Independently confirm that a known separation constraint can admit partial groups. Compare quality and replay counts with exhaustive pairings.",
+      "seed": 5082,
+      "trials": 140,
+      "minimum_positive": 4,
+      "replay_factor": 3,
+      "expected": {
+        "overlap": {"reference": {"saving_ms": 303, "delay_ms": 3, "replays": 60}, "reduced": {"saving_ms": 303, "delay_ms": 3, "replays": 16}},
+        "strict-overlap": {"reference": {"saving_ms": 0, "delay_ms": 0, "replays": 60}, "reduced": {"saving_ms": 0, "delay_ms": 0, "replays": 16}},
+        "cpu": {"reference": {"saving_ms": 0, "delay_ms": 0, "replays": 12}, "reduced": {"saving_ms": 0, "delay_ms": 0, "replays": 6}},
+        "queueing": {"reference": {"saving_ms": 0, "delay_ms": 0, "replays": 12}, "reduced": {"saving_ms": 0, "delay_ms": 0, "replays": 6}},
+        "staggered": {"reference": {"saving_ms": 0, "delay_ms": 0, "replays": 12}, "reduced": {"saving_ms": 0, "delay_ms": 0, "replays": 6}},
+        "one-object": {"reference": {"saving_ms": 0, "delay_ms": 0, "replays": 1}, "reduced": {"saving_ms": 0, "delay_ms": 0, "replays": 1}},
+        "certified-separate": {"reference": {"saving_ms": 202, "delay_ms": 1, "replays": 15}, "reduced": {"saving_ms": 202, "delay_ms": 1, "replays": 15}}
+      }
+    }
+  }
+}

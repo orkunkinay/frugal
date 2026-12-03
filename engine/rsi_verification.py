@@ -13,6 +13,11 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "durable-object-placement-search": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
+                                        "engine/git_access.py", "engine/durable_duration.py",
+                                        "benchmarks/rsi_durable_placement.py", "benchmarks/rsi_durable_isolate_layout.py",
+                                        "benchmarks/fixtures/durable_isolates.py",
+                                        "benchmarks/fixtures/durable_placement.py"),
     "durable-object-isolate-layout-bounds": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                             "benchmarks/frozen_checked.py", "engine/git_access.py",
                                             "engine/durable_duration.py", "benchmarks/rsi_durable_placement.py"),
@@ -485,6 +490,8 @@ SUITES = {
     "durable-object-io-placement": ("rsi/durable-placement-protocol-v1.json", "benchmarks/rsi_durable_placement.py"),
     "durable-object-isolate-layout-bounds": ("rsi/durable-isolate-layout-protocol-v1.json",
                                             "benchmarks/rsi_durable_isolate_layout.py"),
+    "durable-object-placement-search": ("rsi/durable-placement-search-protocol-v1.json",
+                                         "benchmarks/rsi_durable_placement_search.py"),
     "durable-object-compute-tariff": ("rsi/durable-object-compute-protocol-v1.json", "benchmarks/rsi_durable_object_tariff.py"),
     "support-larger-legacy-lesson-snapshots": ("rsi/legacy-lesson-snapshot-protocol-v1.json", "benchmarks/rsi_legacy_lesson_snapshots.py"),
     "bounded-archived-lesson-search": ("rsi/archived-lesson-search-protocol-v1.json", "benchmarks/rsi_archived_lesson_search.py"),
@@ -1453,6 +1460,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None, wo
             from benchmarks.rsi_durable_isolate_layout import compare as compare_isolate_bounds
 
             passed = compare_isolate_bounds(rows, reference, contract)
+        elif suite == "durable-object-placement-search":
+            from benchmarks.rsi_durable_placement_search import compare as compare_placement_search
+
+            passed = compare_placement_search(rows, reference, contract)
         elif suite == "durable-object-paired-duration-bounds":
             from benchmarks.rsi_durable_paired_duration import compare as compare_durable_paired_duration
 

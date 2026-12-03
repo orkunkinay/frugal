@@ -529,6 +529,24 @@
       "status": "accepted",
       "suite": "durable-object-paired-duration-bounds"
     },
+    "durable-object-placement-search": {
+      "estimate": {
+        "confidence": ".91",
+        "effort_usd": 2,
+        "experiment_usd": 0,
+        "generalisability": ".85",
+        "impact_usd": 75,
+        "implementation_usd": 7,
+        "information_usd": 30,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 50,
+        "tokens": 6300
+      },
+      "hypothesis": "If every candidate's objects can share one CPU lane, a full group dominates partial groups for worst-case active time and latency. Replaying only it may reproduce exhaustive choices, while verified separate lanes can make intermediate groups worthwhile.",
+      "status": "queued",
+      "suite": "durable-object-placement-search"
+    },
     "durable-object-rated-requests": {
       "baseline_commit": "f32d823258e9ae764019ecfb91cfd9a31d520fe9",
       "estimate": {
