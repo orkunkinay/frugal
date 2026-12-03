@@ -686,6 +686,7 @@
       "suite": "model-retry-outer-provider-signals"
     },
     "monotone-usage-charge-bounds": {
+      "baseline_commit": "b0e771310717636c2972e0358840dc049a0a0251",
       "estimate": {
         "confidence": ".95",
         "effort_usd": 6,
@@ -699,8 +700,12 @@
         "seconds": 82,
         "tokens": 7400
       },
+      "evidence": "rsi/evidence/monotone-usage-charge-bounds.json",
+      "evidence_sha256": "c2943d0cb5e8d5929ef6dbfea101142c3fd8afd39fb93dd9a2bf1ac97aad9bf9",
+      "experiment_elapsed_ms": "16",
       "hypothesis": "Known lower usage bounds sometimes prove a modeled budget is already exceeded even while parts of the bill are missing. Exact monotone tariff endpoints and pooled credits can expose this without forecasting or manufacturing an upper bound.",
-      "status": "queued",
+      "protocol_anchor": "f77adb9222ce418a295ada9add9cfc45b5ecb614",
+      "status": "accepted",
       "suite": "monotone-usage-charge-bounds"
     },
     "monotonic-model-transport-deadline": {

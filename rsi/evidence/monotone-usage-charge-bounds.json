@@ -1,0 +1,86 @@
+{
+  "baseline_commit": "b0e771310717636c2972e0358840dc049a0a0251",
+  "candidate_base": "8439a85255dfb77261c79d43eb7763a78b393712",
+  "candidate_dirty": false,
+  "elapsed_ms": 16,
+  "passed": true,
+  "protocol_anchor": "f77adb9222ce418a295ada9add9cfc45b5ecb614",
+  "protocol_digest": "da0bfde908b07cba7c2504aa1e9a1814c5461bdd9179cfdc4a3b0389b9a517d9",
+  "rows": {
+    "bad-coverage": "invalid",
+    "bad-unit": "invalid",
+    "bounded-complete": [
+      "10",
+      "20",
+      "within",
+      false,
+      1
+    ],
+    "exact-budget": [
+      "10",
+      "10",
+      "within",
+      false,
+      1
+    ],
+    "exceeds-with-missing": [
+      "26",
+      null,
+      "above",
+      false,
+      1
+    ],
+    "missing-fee": [
+      "17",
+      null,
+      "uncertain",
+      false,
+      1
+    ],
+    "missing-rate": [
+      "27",
+      null,
+      "above",
+      false,
+      1
+    ],
+    "partial-cannot-clear": [
+      "10",
+      null,
+      "uncertain",
+      false,
+      1
+    ],
+    "seeded": {
+      "above": 34,
+      "cases": 100,
+      "matched": 100,
+      "targets": "d0aba25d5ef4ac871cda87168ece3f1cd09eedf5e0971b6dc01e03c14a4890e1",
+      "within": 37
+    },
+    "stale": [
+      null,
+      null,
+      "unknown",
+      true,
+      1
+    ],
+    "third-of-a-dollar": [
+      "0.333333333333333333333333333333",
+      "0.333333333333333333333333333334",
+      "above",
+      false,
+      1
+    ],
+    "unknown-vs-zero": [
+      "10",
+      null,
+      "uncertain",
+      false,
+      1
+    ]
+  },
+  "suite": "monotone-usage-charge-bounds",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

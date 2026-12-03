@@ -117,6 +117,18 @@
         "analysis"
       ]
     },
+    "charge-bounds-with-shared-credits": {
+      "conditions": "Use reviewed usage windows, compatible account scope, fresh nonnegative monotone tariffs, and one regular shared credit per account. Partial billing coverage can prove a modeled budget breach, while an upper bound needs complete scope and known priced endpoints.",
+      "evidence": "rsi/evidence/monotone-usage-charge-bounds.json",
+      "lesson": "The incomplete synthetic usage fixture established a $26 model floor above a $20 budget with an unknown upper charge. All 100 whole-unit interval controls matched exhaustive pricing. Exact arithmetic also caught a one-third-dollar charge above its outward-rounded lower display.",
+      "status": "validated",
+      "tags": [
+        "billing",
+        "measurement",
+        "budget",
+        "analysis"
+      ]
+    },
     "check-and-use-the-same-protocol-bytes": {
       "conditions": "Check the working copy against the pinned protocol before parsing the exact verified bytes. Git history and other working-file checks still apply.",
       "evidence": "rsi/evidence/single-read-pinned-protocol.json",
