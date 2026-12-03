@@ -528,6 +528,18 @@
         "reliability"
       ]
     },
+    "replay-service-rotation-across-windows": {
+      "conditions": "Use the same ready jobs, fixed resource budget windows, and strictly comparable cost and deadline groups. Compare later queue effects, mandatory receipts and usage in every window. This is a known offline trace and gives no live fairness guarantee.",
+      "evidence": "rsi/evidence/repeated-window-service-coverage.json",
+      "lesson": "In a persistent contention replay, the same 12 completions spread from 12/0/0 to 4/4/4 at identical resource use. In a case where servicing a tenant unlocked cheaper follow-on jobs, rotation reduced total completions and the gate kept FIFO. Four of 100 generated traces approved rotation.",
+      "status": "validated",
+      "tags": [
+        "background-jobs",
+        "reliability",
+        "budget",
+        "runtime"
+      ]
+    },
     "retain-image-tradeoffs-when-rates-unknown": {
       "conditions": "Use reviewed asset size measurements, a fixed output format and quality, matched per-cohort demand, and explicit pixel and byte bounds. Cache units, delivery pricing tiers, build work and invoice credits need separate analysis.",
       "evidence": "rsi/evidence/unpriced-image-width-frontier.json",
