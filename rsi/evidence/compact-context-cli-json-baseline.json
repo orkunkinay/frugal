@@ -1,0 +1,73 @@
+{
+  "candidate_base": "8a3ada309a0c51616ebb39545a0b416a0d2f3526",
+  "candidate_dirty": false,
+  "elapsed_ms": 1218,
+  "passed": null,
+  "protocol_anchor": "8a3ada309a0c51616ebb39545a0b416a0d2f3526",
+  "protocol_digest": "a22692efad6d7c8317cf971dcda35433aa22fe5d57616f09c1c25d1189929654",
+  "rows": {
+    "brief-scan": {
+      "compact": null,
+      "default": {
+        "bytes": 836,
+        "lines": 39,
+        "payload": "8a1c71b591e9817e4e13d05cc48203bc057009ccc34ad6e5f94ed3547fed87e5",
+        "tokens": {
+          "cl100k_base": 268,
+          "o200k_base": 267
+        }
+      }
+    },
+    "empty-scan": {
+      "compact": null,
+      "default": {
+        "bytes": 196,
+        "lines": 12,
+        "payload": "73d770be9f718bd3f7a7739a2215b48d5a1e5fec9d68c1668cecb3b859d9ec1e",
+        "tokens": {
+          "cl100k_base": 72,
+          "o200k_base": 72
+        }
+      }
+    },
+    "full-scan": {
+      "compact": null,
+      "default": {
+        "bytes": 15323,
+        "lines": 497,
+        "payload": "b9d0b7d0222186229b2c0feb7a9b524b902d66983ac81ef34e03dd059ed64a2f",
+        "tokens": {
+          "cl100k_base": 4379,
+          "o200k_base": 4385
+        }
+      }
+    },
+    "route-lessons": {
+      "compact": null,
+      "default": {
+        "bytes": 674,
+        "lines": 33,
+        "payload": "8b7cb6d09b42798c5cd318cab9a6362040e5e3ddca35e729ea393ab563487968",
+        "tokens": {
+          "cl100k_base": 187,
+          "o200k_base": 188
+        }
+      }
+    },
+    "tag-lessons": {
+      "compact": null,
+      "default": {
+        "bytes": 444,
+        "lines": 21,
+        "payload": "596cd1a1f7099fb5c4f84dc97fe6828779fddabb708474ec8db95ad91d109117",
+        "tokens": {
+          "cl100k_base": 121,
+          "o200k_base": 121
+        }
+      }
+    }
+  },
+  "suite": "compact-context-cli-json",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
