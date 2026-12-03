@@ -5,7 +5,8 @@ from decimal import Context, localcontext
 from fractions import Fraction
 
 from .data import (
-    ZERO, calendar_date, identifier, number, output_hashes, utc_window, versioned, window_seconds, workload_digest,
+    ZERO, calendar_date, decimal_bound, identifier, number, output_hashes, utc_window, versioned, window_seconds,
+    workload_digest,
 )
 
 REGRESSION_OPERATORS = {"max_growth_percent", "max_increase"}
@@ -37,6 +38,20 @@ def metric_values(sample, rule):
     per = rule["per"]
     count = value_of(sample, per["metric"], per["unit"])
     return (value / count, Fraction(value) / Fraction(count)) if count else (None, None)
+
+
+def metric_bounds(sample, rule):
+    metric = rule["metric"]
+    if sample["usage"].get(metric, {}).get("unit") != rule["unit"]:
+        return None
+    bounds = sample.get("usage_bounds", {}).get(metric)
+    if bounds is None or "per" not in rule:
+        return bounds
+    denominator = value_of(sample, rule["per"]["metric"], rule["per"]["unit"])
+    if not denominator:
+        return None
+    denominator = Fraction(denominator)
+    return {edge: None if value is None else Fraction(value) / denominator for edge, value in bounds.items()}
 
 
 def regression_change(value, before, op):
@@ -224,8 +239,7 @@ def _check(policy, candidate, baseline, as_of):
         allow_bounded = rule.get("allow_bounded", False)
         if type(allow_bounded) is not bool:
             raise ValueError("allow_bounded must be a boolean")
-        if allow_bounded and (candidate["kind"] != "measured" or op not in {"max", "min"}
-                              or "per" in rule or rule["metric"] == "cost"):
+        if allow_bounded and (candidate["kind"] != "measured" or op not in {"max", "min"} or rule["metric"] == "cost"):
             raise ValueError("bounded evidence requires an absolute measured usage rule")
         threshold = number(rule["limit"])
         exact_threshold = threshold
@@ -260,14 +274,15 @@ def _check(policy, candidate, baseline, as_of):
             status, approval = constraint_outcome(exact_result, exact_threshold, op, exception)
         else:
             status = "growth-from-zero" if op == "max_growth_percent" and before == ZERO and value is not None else "unknown"
-            if allow_bounded and candidate["usage"].get(rule["metric"], {}).get("unit") == rule["unit"]:
-                bounds = candidate.get("usage_bounds", {}).get(rule["metric"])
+            if allow_bounded:
+                bounds = metric_bounds(candidate, rule)
                 if bounds is not None:
                     status, approval = bounded_outcome(bounds, exact_threshold, op, exception)
         reading = dict(id=rule_id, metric=rule["metric"], observed=value, baseline=before,
                        result=result, limit=threshold, status=status, approval=approval)
         if bounds is not None:
-            reading["bounds"] = dict(bounds)
+            reading["bounds"] = {edge: decimal_bound(value, upper=edge == "high") if isinstance(value, Fraction) else value
+                                 for edge, value in bounds.items()}
         checks.append(reading)
     outcome = dict(version=1, kind=candidate["kind"], scope=candidate["scope"], checks=checks,
                    pass_=all(item["status"] in {"pass", "exception"} for item in checks))
