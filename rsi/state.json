@@ -276,6 +276,24 @@
       "status": "accepted",
       "suite": "bounded-worktree-pin-reads"
     },
+    "budget-observation-threshold-search": {
+      "estimate": {
+        "confidence": ".96",
+        "effort_usd": 5,
+        "experiment_usd": 0,
+        "generalisability": ".96",
+        "impact_usd": 184,
+        "implementation_usd": 12,
+        "information_usd": 64,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 68,
+        "tokens": 7350
+      },
+      "hypothesis": "Budget bounds are monotone in a single reviewed meter. Find which exact meter readings could settle the budget instead of collecting a whole bill or scanning a large quantity grid. Keep an inconclusive middle range when other usage is unavailable.",
+      "status": "queued",
+      "suite": "budget-observation-threshold-search"
+    },
     "checked-frozen-worktrees": {
       "baseline_commit": "227f9e72daa1f1bf8c1e666d244f90f65fff644c",
       "estimate": {

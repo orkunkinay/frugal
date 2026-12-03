@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "suites": {
+    "budget-observation-threshold-search": {
+      "scenarios": ["both-thresholds", "partial-can-prove-above", "other-unknown", "already-over", "already-within", "finite-price-tail", "uncertain-credit", "stale", "large", "seeded"],
+      "named": ["both-thresholds", "partial-can-prove-above", "other-unknown", "already-over", "already-within", "finite-price-tail", "uncertain-credit", "stale", "large"],
+      "quality": "Find the greatest within-budget and least above-budget integer reading for one missing meter under the same reviewed usage and pricing scope. Preserve uncertainty and keep the original input intact. Verify against exhaustive scans on small ranges and bound work on a trillion-value range.",
+      "trials": 100,
+      "large_quote_limit": 52,
+      "maximum_scan_percent": 75,
+      "minimum_cheaper": 60
+    }
+  }
+}
