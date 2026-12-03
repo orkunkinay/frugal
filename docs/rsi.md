@@ -674,6 +674,8 @@ A local batch-order experiment compared FIFO, tenant rotation and dominant resou
 
 The repeated-window replay found that ordering by recent completed service could spread 12 same-cost completions evenly among three tenants. FIFO gave all 12 to one. It also found a counterexample where serving a different equal-cost job left a cheaper follow-on job unavailable, reducing total completions from three to two. The offline gate kept FIFO there and accepted rotation in only four of 100 seeded traces. All 100 matched and the suite took 16 ms. Accepted schedules preserve mandatory receipts and stay at or below FIFO usage in every modeled window. These results require a known trace and say nothing about guarantees under future arrivals. [Repeated service evidence](../rsi/evidence/repeated-window-service-coverage.json)
 
+The structural sensitivity screen found the relevant pair in all 100 labeled fixtures without calling the price calculator. Lexical ordering missed every pair in this deliberately ordered fixture. Separate controls exposed a shared allowance crossing, a shared credit interaction and a denominator with two inputs. One structural allowance suggestion produced a zero effect at the tested endpoints. The 138 ms suite also ran the existing four-corner evaluator. A separate local check screened 4,950 possible pairs in about 2.4 ms and returned eight. The screen is a heuristic for choosing experiments. [Screening evidence](../rsi/evidence/structural-financial-pair-screening.json) · [Preliminary sensitivity experiments](https://doi.org/10.1080/00401706.1991.10484804)
+
 Structured Wrangler declarations identified all seven R2 examples and excluded ten unsupported or irrelevant cases. JSON, JSONC, TOML, named environments and separate workspace projects preserved ordinary Workers discovery and source read counts. The local suite took 11 ms. Config discoveries establish possible resources, with the deployed environment and actual usage requiring separate evidence. [Binding evidence](../rsi/evidence/wrangler-r2-declaration-discovery.json)
 
 The offline R2 Analytics importer groups reviewed action counts as Class A, Class B, free actions, or unclassified attempts. It kept a genuine zero, disclosed possible truncation and suppressed private unknown labels. In the mixed fixture it reported 23 Class A attempts and 25.5 Class B attempts from the adaptive export. All four billed operation quantities stayed unknown. Seventeen controls preserved the ordinary Workers import. The local suite took 1 ms. [Analytics import evidence](../rsi/evidence/r2-action-analytics-import.json) · [Cloudflare operations dataset](https://developers.cloudflare.com/r2/platform/metrics-analytics/#operations-dataset)
@@ -941,6 +943,7 @@ python3 benchmarks/rsi_bounded_pin_reads.py --anchor e6957e4 --baseline 83204c9
 python3 benchmarks/rsi_bounded_usage_quotes.py --anchor f77adb9 --baseline b0e7713
 python3 benchmarks/rsi_batch_service_coverage.py --anchor 01ce177 --baseline 04d8fd3
 python3 benchmarks/rsi_repeated_window_service.py --anchor f1999a2 --baseline c417d74
+python3 benchmarks/rsi_interaction_screening.py --anchor 5750fc8 --baseline ca7d5c0
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
