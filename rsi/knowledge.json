@@ -343,6 +343,21 @@
         "d1"
       ]
     },
+    "measure-a-d1-partial-index-against-full-and-no-index": {
+      "conditions": "Compare the hot filter, history listing, writes to both states and transitions on matched data. Include migration and storage. A historical query may need its own index or may make the full index preferable. These are local D1 simulator counters.",
+      "evidence": "rsi/evidence/d1-partial-index-tradeoff.json",
+      "lesson": "At 5% active, the full and partial indexes both used 56 active-listing reads versus 18,000 unindexed. The partial index halved archived insert writes versus full indexing and used 1,633 archive-listing reads versus 90. All three active shares preserved complete outputs.",
+      "requires_evidence_topics": [
+        "d1"
+      ],
+      "status": "validated",
+      "tags": [
+        "d1",
+        "database",
+        "measurement",
+        "storage"
+      ]
+    },
     "measure-spool-file-and-wal-length": {
       "conditions": "Compare the same local transaction workload and SQLite page size under explicit checkpoint policies. These are sampled file lengths. Reader interference, disk allocation, sync latency, backup duplication and provider storage billing need separate measurements.",
       "evidence": "rsi/evidence/drain-spool-file-footprint.json",
