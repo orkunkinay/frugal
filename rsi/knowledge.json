@@ -725,6 +725,18 @@
         "python"
       ]
     },
+    "use-positive-volume-bounds-for-measured-rates": {
+      "conditions": "Use count bounds from the same reviewed scope and window. Every feasible denominator must be positive. Independent extrema give a conservative interval and may stay open when measurements share a constraint.",
+      "evidence": "rsi/evidence/bounded-positive-denominator-policy.json",
+      "lesson": "One hundred exhaustive interval fixtures matched exactly, and a bounded denominator made 42 previously unknown decisions conclusive. A denominator that could be zero remained unknown, and a correlated equal-rate example stayed open without explicit joint evidence.",
+      "status": "validated",
+      "tags": [
+        "measurement",
+        "budget",
+        "policy",
+        "billing"
+      ]
+    },
     "vercel-fit-both-flat-cdn-allowances": {
       "conditions": "Use one reviewed monthly usage or a projection for eligible covered CDN pools. Confirm provider eligibility, separate accounts, excluded projects, exact windows and future scope. The published add-ons exclude non-CDN charges and do not predict provider transitions.",
       "evidence": "rsi/evidence/vercel-flat-cdn-capacity.json",

@@ -208,6 +208,7 @@
       "suite": "bounded-measured-unit-policy"
     },
     "bounded-positive-denominator-policy": {
+      "baseline_commit": "392179426c91dfc0200a416998d0ae46a4e0aa2d",
       "estimate": {
         "confidence": ".93",
         "effort_usd": 5,
@@ -221,8 +222,12 @@
         "seconds": 70,
         "tokens": 7300
       },
+      "evidence": "rsi/evidence/bounded-positive-denominator-policy.json",
+      "evidence_sha256": "42f4a441cc09e8fe228b4a462573bde095f503469a15ef0ab7cbbfb081580f7e",
+      "experiment_elapsed_ms": "6",
       "hypothesis": "Use independent numerator and strictly positive denominator bounds to settle useful rate constraints with exact rational arithmetic, while preserving uncertainty under correlation or a possible zero denominator.",
-      "status": "queued",
+      "protocol_anchor": "fddcd9a10705631bbe1f52634b1dd65cb5b6a531",
+      "status": "accepted",
       "suite": "bounded-positive-denominator-policy"
     },
     "budget-observation-threshold-search": {

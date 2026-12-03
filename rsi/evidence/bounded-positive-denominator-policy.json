@@ -1,0 +1,108 @@
+{
+  "baseline_commit": "392179426c91dfc0200a416998d0ae46a4e0aa2d",
+  "candidate_base": "91fd9786adaef1f5533e82208189776065cd6618",
+  "candidate_dirty": false,
+  "elapsed_ms": 6,
+  "passed": true,
+  "protocol_anchor": "fddcd9a10705631bbe1f52634b1dd65cb5b6a531",
+  "protocol_digest": "4dd4e53d3142cb03c54aa95c91b32b24419a6faaf4f3bf6372095c35b7e1abc4",
+  "rows": {
+    "both-bounded": [
+      "pass",
+      {
+        "high": "1.5",
+        "low": "0.5"
+      },
+      null
+    ],
+    "correlated-observations": [
+      "unknown",
+      {
+        "high": "40",
+        "low": "0.025"
+      },
+      null
+    ],
+    "denominator-unit": [
+      "unknown",
+      null,
+      null
+    ],
+    "exact-numerator": [
+      "pass",
+      {
+        "high": "0.75",
+        "low": "0.375"
+      },
+      null
+    ],
+    "exact-zero": [
+      "pass",
+      {
+        "high": "0",
+        "low": "0"
+      },
+      null
+    ],
+    "minimum-unknown-high": [
+      "pass",
+      {
+        "high": null,
+        "low": "2"
+      },
+      null
+    ],
+    "ordinary-no-opt-in": [
+      "unknown",
+      null,
+      null
+    ],
+    "pass": [
+      "pass",
+      {
+        "high": "0.6",
+        "low": "0.2"
+      },
+      null
+    ],
+    "repeating-boundary": [
+      "violation",
+      {
+        "high": "0.333333333333333333333333333334",
+        "low": "0.333333333333333333333333333333"
+      },
+      null
+    ],
+    "seeded": {
+      "known": 42,
+      "matched": 100,
+      "possible": 42,
+      "trials": 100
+    },
+    "unknown-denominator-high": [
+      "pass",
+      {
+        "high": "0.75",
+        "low": "0"
+      },
+      null
+    ],
+    "unknown-numerator-high": [
+      "violation",
+      {
+        "high": null,
+        "low": "1"
+      },
+      null
+    ],
+    "unsupported-regression": "invalid",
+    "zero-possible": [
+      "unknown",
+      null,
+      null
+    ]
+  },
+  "suite": "bounded-positive-denominator-policy",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
