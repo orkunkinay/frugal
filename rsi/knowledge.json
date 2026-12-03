@@ -299,6 +299,17 @@
         "analysis"
       ]
     },
+    "find-archived-lessons-by-explicit-topic": {
+      "conditions": "Use a local checkout and explicit tags for historical research. Review the cited revision and evidence before applying old advice. The search has a revision and byte limit, excludes active IDs and returns only the latest known version of each archived lesson.",
+      "evidence": "rsi/evidence/bounded-archived-lesson-search.json",
+      "lesson": "Seven controls recovered eligible archived knowledge in three Git commands. A newer rejection stayed excluded under a validated-only search, malformed newer snapshots stopped traversal and the archived result honored the lesson byte cap.",
+      "status": "validated",
+      "tags": [
+        "analysis",
+        "overhead",
+        "retrieval"
+      ]
+    },
     "inspect-tariff-breakpoints-for-architecture-reversals": {
       "conditions": "The prototype requires reviewed affine quantities and a continuous tariff for one meter per alternative. Fixed charges and residual credits are assumptions. Keep billing blocks, missing rates and unsupported coverage unresolved. Exact model crossings do not establish production cost.",
       "evidence": "rsi/evidence/affine-bill-crossover.json",
@@ -480,7 +491,7 @@
     "quote-reviewed-whole-meter-partitions": {
       "conditions": "Call quote-usage-bounds only after reviewing disjoint meters, one account and unit per group, and one exact total. Account budgets require trusted coverage, fresh prices, and no unidentified charges. Nonlinear or mixed-credit groups keep wider independent bounds.",
       "evidence": "rsi/evidence/reviewed-usage-partition-quotes.json",
-      "lesson": "The local budget gate resolved the synthetic case with a range of $47\u2013$227 instead of $7\u2013$287. Twenty-one controls covered missing and stale tariffs, separate account credits, invalid relationships, exact fractional charges, and the ordinary quote path.",
+      "lesson": "The local budget gate resolved the synthetic case with a range of $47–$227 instead of $7–$287. Twenty-one controls covered missing and stale tariffs, separate account credits, invalid relationships, exact fractional charges, and the ordinary quote path.",
       "status": "validated",
       "tags": [
         "billing",

@@ -116,6 +116,7 @@
       "suite": "async-model-operation-deadline"
     },
     "bounded-archived-lesson-search": {
+      "baseline_commit": "98f57a3b5d0bff880c70cf8aebaf87a993c99cf5",
       "estimate": {
         "confidence": ".9",
         "effort_usd": 2,
@@ -129,8 +130,12 @@
         "seconds": 58,
         "tokens": 7900
       },
+      "evidence": "rsi/evidence/bounded-archived-lesson-search.json",
+      "evidence_sha256": "7cdfaedcf0fbad5a5b95d4bb0f610ce95ceeefaeb9e37797d269ee4faf9f3944",
+      "experiment_elapsed_ms": "1912",
       "hypothesis": "Search bounded local lesson history by explicit tags so archived evidence remains discoverable without enlarging active memory or resurrecting superseded advice.",
-      "status": "queued",
+      "protocol_anchor": "57cb716817ecae7c2c568c99969d2e41af0a9759",
+      "status": "accepted",
       "suite": "bounded-archived-lesson-search"
     },
     "bounded-exact-queue-search": {
