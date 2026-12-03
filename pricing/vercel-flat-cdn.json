@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "revision": "2026-12-03.1",
+  "retrieved": "2026-12-03",
+  "valid_days": 60,
+  "source": "https://vercel.com/docs/pricing/flat-rate-cdn#flat-rate-cdn-tiers",
+  "tiers": [
+    {"id": "included", "requests": 1000000, "transfer_gb": 1000, "monthly_addon_usd": 0},
+    {"id": "10m", "requests": 10000000, "transfer_gb": 50000, "monthly_addon_usd": 20},
+    {"id": "50m", "requests": 50000000, "transfer_gb": 50000, "monthly_addon_usd": 100},
+    {"id": "150m", "requests": 150000000, "transfer_gb": 50000, "monthly_addon_usd": 300}
+  ]
+}

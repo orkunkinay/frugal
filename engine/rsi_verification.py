@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "vercel-flat-cdn-capacity": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                 "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "drain-spool-file-footprint": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                    "benchmarks/frozen_checked.py", "engine/git_access.py",
                                    "benchmarks/fixtures/shared_drain_spool.py", "benchmarks/rsi_shared_drain_spool.py"),
@@ -293,6 +295,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "vercel-flat-cdn-capacity": ("rsi/vercel-flat-cdn-protocol-v1.json", "benchmarks/rsi_vercel_flat_cdn.py"),
     "drain-spool-file-footprint": ("rsi/drain-spool-files-protocol-v1.json", "benchmarks/rsi_drain_spool_files.py"),
     "bounded-finding-topic-diversity": ("rsi/finding-topic-diversity-protocol-v1.json", "benchmarks/rsi_finding_topic_diversity.py"),
     "guided-vercel-image-context": ("rsi/vercel-image-context-protocol-v1.json", "benchmarks/rsi_vercel_image_context.py"),
@@ -1037,6 +1040,14 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
         elif suite == "guided-vercel-image-context":
             passed = (rows == contract["expected"] and all(rows[name] == reference[name] for name in contract["unchanged"])
                       and reference["native"] == [["vercel"], ["general-vercel"]])
+        elif suite == "vercel-flat-cdn-capacity":
+            passed = all(rows[name] == dict(requests_only=reference[name]["requests_only"], assessed=expected)
+                         and reference[name]["assessed"] is None for name, expected in contract["expected"].items())
+            seed, old = rows["seeded"], reference["seeded"]
+            passed &= (rows["sources"] == contract["sources"] and reference["sources"] is None
+                       and seed["cases"] == seed["matched"] == contract["trials"] == old["cases"]
+                       and seed["reference_digest"] == old["reference_digest"]
+                       and seed["request_only_misses"] == old["request_only_misses"] >= contract["minimum_misses"])
         elif suite == "vercel-image-declaration-evidence":
             stable = ("scanned", "brief_reads", "private", "unaffected_report", "crons")
             passed = all(rows[name]["settings"] == expected and rows[name]["omitted"] == reference[name]["omitted"] == 0

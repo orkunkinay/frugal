@@ -90,6 +90,10 @@ def cli():
         command.add_argument("--pricing", help="JSON price profile overrides")
         command.add_argument("--as-of", help="evaluate pricing and exception age on YYYY-MM-DD")
 
+    cdn_capacity = commands.add_parser("inspect-vercel-cdn-capacity", help="check published Flat Rate CDN capacity")
+    cdn_capacity.add_argument("workload")
+    cdn_capacity.add_argument("--as-of", help="evaluate the dated schedule on YYYY-MM-DD")
+
     import_vercel = commands.add_parser("import-vercel", help="normalize offline Vercel Metrics exports")
     import_vercel.add_argument("exports")
 
@@ -184,6 +188,10 @@ def run(args):
         from engine.trace import impact
 
         return impact(scan(args.repo, args.base), max_depth=args.max_depth, max_files=args.max_files), 0
+    if args.command == "inspect-vercel-cdn-capacity":
+        from engine.vercel_flat_cdn import assess_capacity
+
+        return assess_capacity(load(args.workload), load(ROOT / "pricing/vercel-flat-cdn.json"), args.as_of), 0
     if args.command == "import-vercel":
         from engine.imports import vercel_snapshot
 
