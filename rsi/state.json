@@ -254,6 +254,7 @@
       "suite": "bounded-import-resolution-reuse"
     },
     "build-publication-transfer-encoding": {
+      "baseline_commit": "d71c585a4e655caf5c68e80278a02f54f6abe48e",
       "estimate": {
         "confidence": ".88",
         "effort_usd": 1,
@@ -267,8 +268,12 @@
         "seconds": 70,
         "tokens": 4300
       },
+      "evidence": "rsi/evidence/build-publication-transfer-encoding.json",
+      "evidence_sha256": "61834cb41a3c7d7e5bc777eb3c5a4bcddc02321c3a5c710be86774f4bdba8edd",
+      "experiment_elapsed_ms": "47",
       "hypothesis": "Measuring negotiated response encodings can overturn raw byte comparisons of grouped publication and per-category catalog reads without changing route coverage.",
-      "status": "queued",
+      "protocol_anchor": "947b146aa40296b7b150e909489ef6274a53ba81",
+      "status": "accepted",
       "suite": "build-publication-transfer-encoding"
     },
     "ci-full-history-partial-checkout": {
