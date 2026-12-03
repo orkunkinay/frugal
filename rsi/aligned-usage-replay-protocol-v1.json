@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "suites": {
+    "aligned-usage-replay": {
+      "scenarios": ["substitution", "surge", "irregular-credit", "repeat", "sparse", "scope", "unpriced", "stale", "no-profiles", "provisional", "latest-provisional", "missing-interior", "missing-cutoff", "terminal", "event", "invalid-flag", "seeded"],
+      "quality": "Replay at most seven consecutive historical intervals while each vector retains its measured cross-meter combination. For each scenario, project that vector as a constant daily rate over the remaining cycle and independently check tariff rounding, allowances and shared or separate credits. Require at least two aligned windows with final values and complete scope, and skip intervals neighboring incomplete readings. Preserve every ordinary forecast, budget and event output, make no pricing calls for unavailable scenarios and reuse quotes for identical usage. Show a previously unseen meter mix that exceeds the replay maximum while leaving the ordinary budget status intact.",
+      "trials": 80,
+      "statuses": {
+        "substitution": "modeled",
+        "surge": "modeled",
+        "irregular-credit": "modeled",
+        "repeat": "modeled",
+        "sparse": "insufficient-aligned-windows",
+        "scope": "requires-complete-pricing-scope",
+        "unpriced": "requires-current-pricing",
+        "stale": "requires-current-pricing",
+        "no-profiles": "requires-complete-pricing-scope",
+        "provisional": "insufficient-aligned-windows",
+        "latest-provisional": "modeled",
+        "missing-interior": "insufficient-aligned-windows",
+        "missing-cutoff": "requires-complete-cutoff",
+        "terminal": "cycle-complete",
+        "event": "modeled",
+        "invalid-flag": "invalid"
+      },
+      "expected": {
+        "substitution": {"range": ["160", "160"], "ordinary_high": "260", "ordinary_budget": "reaches_limit", "unseen_mix": "260"},
+        "surge": {"range": ["80", "320"], "ordinary_high": "320", "ordinary_budget": "reaches_limit"}
+      }
+    }
+  }
+}
