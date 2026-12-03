@@ -578,6 +578,18 @@
         "bandwidth"
       ]
     },
+    "reuse-compiled-meter-tariffs-across-readings": {
+      "conditions": "Hold account scope, tariff revision and exact eligible charges fixed during one comparison. Scenario readings can narrow reviewed inputs. Preserve unknown upper charges and keep service support limitations explicit.",
+      "evidence": "rsi/evidence/prepared-robust-reading-plan.json",
+      "lesson": "Preparing the pricing state once reduced metadata quote calls from 1,858 to 100 across 100 matched plans. The named cheap-but-irrelevant case compiled three meter curves instead of 21. All decisions, effort rankings and unsupported-branch outcomes matched.",
+      "status": "validated",
+      "tags": [
+        "billing",
+        "budget",
+        "measurement",
+        "overhead"
+      ]
+    },
     "review-declared-queue-delivery-controls": {
       "conditions": "Local Wrangler declarations leave deployment, inherited settings, and billing unverified. Use reviewed account counters to establish deliveries and retry amplification. Names are excluded from generated reports.",
       "evidence": "rsi/evidence/wrangler-queue-declaration-evidence.json",

@@ -1,0 +1,178 @@
+{
+  "baseline_commit": "0c04b33a1b3b3ab81f5bfcc81b8c40112c0c3ff8",
+  "candidate_base": "021874c877d0cf883bc6a1cf9592feb9632824e9",
+  "candidate_dirty": false,
+  "elapsed_ms": 1535,
+  "passed": true,
+  "protocol_anchor": "b2a4dae9cf51ba361e58d18d8bc1a7d94fcc3ddf",
+  "protocol_digest": "4b28d000728118ffe15b2796c909503ac7826aa7ed7cd9f728d1198b5aabab64",
+  "rows": {
+    "already-decided": {
+      "original": {
+        "curves": 3,
+        "plan": {
+          "chosen": null,
+          "strict_paths": 0,
+          "verified_orders": 0
+        },
+        "quotes": 1
+      },
+      "prepared": {
+        "curves": 3,
+        "plan": {
+          "chosen": null,
+          "strict_paths": 0,
+          "verified_orders": 0
+        },
+        "quotes": 1
+      }
+    },
+    "cheap-resolves-common": {
+      "original": {
+        "curves": 18,
+        "plan": {
+          "chosen": "team/a",
+          "strict_paths": 0,
+          "verified_orders": 1
+        },
+        "quotes": 6
+      },
+      "prepared": {
+        "curves": 3,
+        "plan": {
+          "chosen": "team/a",
+          "strict_paths": 0,
+          "verified_orders": 1
+        },
+        "quotes": 1
+      }
+    },
+    "irrelevant-cheap": {
+      "original": {
+        "curves": 21,
+        "plan": {
+          "chosen": "team/b",
+          "strict_paths": 2,
+          "verified_orders": 2
+        },
+        "quotes": 7
+      },
+      "prepared": {
+        "curves": 3,
+        "plan": {
+          "chosen": "team/b",
+          "strict_paths": 2,
+          "verified_orders": 2
+        },
+        "quotes": 1
+      }
+    },
+    "no-single-reading": {
+      "original": {
+        "curves": 21,
+        "plan": {
+          "chosen": "team/a",
+          "strict_paths": 0,
+          "verified_orders": 2
+        },
+        "quotes": 7
+      },
+      "prepared": {
+        "curves": 3,
+        "plan": {
+          "chosen": "team/a",
+          "strict_paths": 0,
+          "verified_orders": 2
+        },
+        "quotes": 1
+      }
+    },
+    "seeded": {
+      "original": {
+        "candidate_quotes": 1858,
+        "cases": 100,
+        "improved": 37,
+        "matched": 100,
+        "oracle_quotes": 5105,
+        "same_outcome": 100,
+        "shifted_heuristic_harm": 2,
+        "targets": "c4e5a2ec056200834cb923dce4fc9eeeea2075263aa219d83b2ac4efe2def807",
+        "worse": 0
+      },
+      "prepared": {
+        "candidate_quotes": 100,
+        "cases": 100,
+        "improved": 37,
+        "matched": 100,
+        "oracle_quotes": 5105,
+        "same_outcome": 100,
+        "shifted_heuristic_harm": 2,
+        "targets": "c4e5a2ec056200834cb923dce4fc9eeeea2075263aa219d83b2ac4efe2def807",
+        "worse": 0
+      }
+    },
+    "shifted-demand": {
+      "original": {
+        "curves": 18,
+        "plan": {
+          "chosen": "team/a",
+          "strict_paths": 0,
+          "verified_orders": 1
+        },
+        "quotes": 6
+      },
+      "prepared": {
+        "curves": 3,
+        "plan": {
+          "chosen": "team/a",
+          "strict_paths": 0,
+          "verified_orders": 1
+        },
+        "quotes": 1
+      }
+    },
+    "two-accounts": {
+      "original": {
+        "curves": 28,
+        "plan": {
+          "chosen": "team/b",
+          "strict_paths": 2,
+          "verified_orders": 2
+        },
+        "quotes": 7
+      },
+      "prepared": {
+        "curves": 4,
+        "plan": {
+          "chosen": "team/b",
+          "strict_paths": 2,
+          "verified_orders": 2
+        },
+        "quotes": 1
+      }
+    },
+    "unseen-branch": {
+      "original": {
+        "curves": 12,
+        "plan": {
+          "chosen": "team/b",
+          "strict_paths": 1,
+          "verified_orders": 2
+        },
+        "quotes": 4
+      },
+      "prepared": {
+        "curves": 3,
+        "plan": {
+          "chosen": "team/b",
+          "strict_paths": 1,
+          "verified_orders": 2
+        },
+        "quotes": 1
+      }
+    }
+  },
+  "suite": "prepared-robust-reading-plan",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
