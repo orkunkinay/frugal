@@ -244,6 +244,12 @@ Checking only fully shared and fully separate CPU layouts missed a case where an
 python3 benchmarks/rsi_durable_isolate_layout.py --anchor 7fae5aa --baseline 09dffde
 ```
 
+If every merge is admissible and all candidate objects could share one CPU lane, partial groups cannot improve the worst-case latency or guaranteed active-time reduction of the full group. The reduced search matched the exhaustive objective in all 140 seeded workloads and cut the number of replays from 8,400 to 2,240. With independent lanes established for the candidate and baseline, a partial grouping saved 202 modeled ms and added at most 1 ms per request where the full grouping exceeded the 2 ms limit. The run took 181 ms. This applies to the stated scheduling model. [Search evidence](../rsi/evidence/durable-object-placement-search.json)
+
+```sh
+python3 benchmarks/rsi_durable_placement_search.py --anchor 8db805d --baseline 26351cc
+```
+
 ## Supabase cached and uncached egress
 
 The offline adapter split a synthetic 1,100 GB inclusive total into 300 GB uncached and 800 GB cached. It withheld the result when dates or scopes differed, a needed value was missing, or cached traffic exceeded the reported total. Billing evidence remained unknown in the fixture. No Ambleout egress values were inferred from those controls. [Evidence](../rsi/evidence/supabase-egress-split.json) · [Supabase dashboard meter definitions](https://supabase.com/docs/guides/platform/manage-your-usage/egress)
