@@ -1,0 +1,269 @@
+{
+  "baseline_commit": "8d7b9a41edfffe24818b38b06cce061876f7d6b9",
+  "candidate_base": "2c7ee4a6122f653b0000214901cd77a45622a68c",
+  "candidate_dirty": false,
+  "elapsed_ms": 1189,
+  "passed": true,
+  "protocol_anchor": "46d3cbb1bd8feefd82832f5ffc610b4c35d42e76",
+  "protocol_digest": "35cae4559182048fa204598aa118b41b26ca2f6c415f3896f6230db00a46fa31",
+  "rows": {
+    "capacity-receipt-loss": {
+      "files": [
+        {
+          "checkpoint_pages": 8,
+          "combined_peak": 106864,
+          "database_after_close": 49152,
+          "database_peak": 49152,
+          "page_bytes": 4096,
+          "samples": 94,
+          "wal_peak": 57712
+        },
+        {
+          "checkpoint_pages": 8,
+          "combined_peak": 94552,
+          "database_after_close": 40960,
+          "database_peak": 40960,
+          "page_bytes": 4096,
+          "samples": 94,
+          "wal_peak": 53592
+        }
+      ],
+      "profile": {
+        "blocked": 12,
+        "count": 24,
+        "quality": true,
+        "reopened": 2,
+        "retained": [
+          14336,
+          12288
+        ],
+        "trace": "89a8e08c5be74f85dd0831956aee31f1863bed10752ee25a78d5b1aa2c7bdc06",
+        "wire": 100352
+      },
+      "verified": true
+    },
+    "dual-append": {
+      "files": [
+        {
+          "checkpoint_pages": 0,
+          "combined_peak": 2377248,
+          "database_after_close": 638976,
+          "database_peak": 638976,
+          "page_bytes": 4096,
+          "samples": 75,
+          "wal_peak": 2373152
+        },
+        {
+          "checkpoint_pages": 0,
+          "combined_peak": 1392568,
+          "database_after_close": 327680,
+          "database_peak": 327680,
+          "page_bytes": 4096,
+          "samples": 75,
+          "wal_peak": 1388472
+        }
+      ],
+      "profile": {
+        "blocked": 0,
+        "count": 24,
+        "quality": true,
+        "reopened": 0,
+        "retained": [
+          576000,
+          288000
+        ],
+        "trace": "a304a155849e8bc555291b4d0b65e42d2850bdbf6f7a248ec0b80a02c43735e6",
+        "wire": 768000
+      },
+      "verified": true
+    },
+    "dual-default": {
+      "files": [
+        {
+          "checkpoint_pages": 1000,
+          "combined_peak": 2377248,
+          "database_after_close": 638976,
+          "database_peak": 638976,
+          "page_bytes": 4096,
+          "samples": 75,
+          "wal_peak": 2373152
+        },
+        {
+          "checkpoint_pages": 1000,
+          "combined_peak": 1392568,
+          "database_after_close": 327680,
+          "database_peak": 327680,
+          "page_bytes": 4096,
+          "samples": 75,
+          "wal_peak": 1388472
+        }
+      ],
+      "profile": {
+        "blocked": 0,
+        "count": 24,
+        "quality": true,
+        "reopened": 0,
+        "retained": [
+          576000,
+          288000
+        ],
+        "trace": "a304a155849e8bc555291b4d0b65e42d2850bdbf6f7a248ec0b80a02c43735e6",
+        "wire": 768000
+      },
+      "verified": true
+    },
+    "dual-frequent": {
+      "files": [
+        {
+          "checkpoint_pages": 8,
+          "combined_peak": 713168,
+          "database_after_close": 638976,
+          "database_peak": 638976,
+          "page_bytes": 4096,
+          "samples": 75,
+          "wal_peak": 74192
+        },
+        {
+          "checkpoint_pages": 8,
+          "combined_peak": 385392,
+          "database_after_close": 327680,
+          "database_peak": 327680,
+          "page_bytes": 4096,
+          "samples": 75,
+          "wal_peak": 57712
+        }
+      ],
+      "profile": {
+        "blocked": 0,
+        "count": 24,
+        "quality": true,
+        "reopened": 0,
+        "retained": [
+          576000,
+          288000
+        ],
+        "trace": "a304a155849e8bc555291b4d0b65e42d2850bdbf6f7a248ec0b80a02c43735e6",
+        "wire": 768000
+      },
+      "verified": true
+    },
+    "one-sink": {
+      "files": [
+        {
+          "checkpoint_pages": 1000,
+          "combined_peak": 782808,
+          "database_after_close": 24576,
+          "database_peak": 24576,
+          "page_bytes": 4096,
+          "samples": 75,
+          "wal_peak": 778712
+        },
+        {
+          "checkpoint_pages": 1000,
+          "combined_peak": 547968,
+          "database_after_close": 24576,
+          "database_peak": 24576,
+          "page_bytes": 4096,
+          "samples": 75,
+          "wal_peak": 543872
+        }
+      ],
+      "profile": {
+        "blocked": 0,
+        "count": 24,
+        "quality": true,
+        "reopened": 0,
+        "retained": [
+          4500,
+          4500
+        ],
+        "trace": "4ffcd9ebc646a9acd92a5304a232d15ee3f5ffa40095b6b27b962b8a5e79f63d",
+        "wire": 12000
+      },
+      "verified": true
+    },
+    "seeded": {
+      "aligned": 30,
+      "cases": 30,
+      "decreases": 30,
+      "increases": 0,
+      "logical_tie_only": 18,
+      "post_close_ties": 0,
+      "reference_digest": "881bc0ae9fc6b0ed18eb83118b8aca5c20cce3075c6fb69a8bcd98c80d484f71",
+      "ties": 0
+    },
+    "small-dual": {
+      "files": [
+        {
+          "checkpoint_pages": 1000,
+          "combined_peak": 721008,
+          "database_after_close": 16384,
+          "database_peak": 16384,
+          "page_bytes": 4096,
+          "samples": 75,
+          "wal_peak": 716912
+        },
+        {
+          "checkpoint_pages": 1000,
+          "combined_peak": 527368,
+          "database_after_close": 16384,
+          "database_peak": 16384,
+          "page_bytes": 4096,
+          "samples": 75,
+          "wal_peak": 523272
+        }
+      ],
+      "profile": {
+        "blocked": 0,
+        "count": 24,
+        "quality": true,
+        "reopened": 0,
+        "retained": [
+          2880,
+          1440
+        ],
+        "trace": "5becf05a144ebc7390c230164384f35efd540bcd203879578260194aa26a59de",
+        "wire": 3840
+      },
+      "verified": true
+    },
+    "small-healthy": {
+      "files": [
+        {
+          "checkpoint_pages": 1000,
+          "combined_peak": 721008,
+          "database_after_close": 16384,
+          "database_peak": 16384,
+          "page_bytes": 4096,
+          "samples": 75,
+          "wal_peak": 716912
+        },
+        {
+          "checkpoint_pages": 1000,
+          "combined_peak": 527368,
+          "database_after_close": 16384,
+          "database_peak": 16384,
+          "page_bytes": 4096,
+          "samples": 75,
+          "wal_peak": 523272
+        }
+      ],
+      "profile": {
+        "blocked": 0,
+        "count": 24,
+        "quality": true,
+        "reopened": 0,
+        "retained": [
+          0,
+          0
+        ],
+        "trace": "3a176bc79904251766b1d13b67ea1ec031cd71f71842855a30c7eb536f49066c",
+        "wire": 3840
+      },
+      "verified": true
+    }
+  },
+  "suite": "drain-spool-file-footprint",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

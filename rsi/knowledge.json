@@ -365,6 +365,21 @@
         "quality"
       ]
     },
+    "measure-spool-file-and-wal-length": {
+      "conditions": "Compare the same local transaction workload and SQLite page size under explicit checkpoint policies. These are sampled file lengths. Reader interference, disk allocation, sync latency, backup duplication and provider storage billing need separate measurements.",
+      "evidence": "rsi/evidence/drain-spool-file-footprint.json",
+      "lesson": "A single-outage fixture had equal retained payload and post-close disks, but the shared spool reduced the open database plus WAL peak from 782,808 to 547,968 bytes. In the large dual outage, the copied spool with frequent checkpoints used 713,168 bytes, less than the shared spool at the default threshold.",
+      "requires_evidence_topics": [
+        "supabase-log-drain"
+      ],
+      "status": "validated",
+      "tags": [
+        "supabase-log-drain",
+        "observability",
+        "storage",
+        "reliability"
+      ]
+    },
     "measured-replay-output-match": {
       "conditions": "Trusted measured runs must hash comparable, deterministic output and share a workload ID. A digest covers only what the replay observed. Unknown and different output cannot use a numeric exception.",
       "evidence": "rsi/evidence/measured-output-match.json",

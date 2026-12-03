@@ -461,6 +461,7 @@
       "suite": "decision-led-joint-credit-refinement"
     },
     "drain-spool-file-footprint": {
+      "baseline_commit": "8d7b9a41edfffe24818b38b06cce061876f7d6b9",
       "estimate": {
         "confidence": ".95",
         "effort_usd": 5,
@@ -474,8 +475,12 @@
         "seconds": 65,
         "tokens": 7000
       },
+      "evidence": "rsi/evidence/drain-spool-file-footprint.json",
+      "evidence_sha256": "39b5ce5a053b3f85b41350c777b1d76ba3839d8b4d6a01088fd294ab0625f354",
+      "experiment_elapsed_ms": "1189",
       "hypothesis": "Logical retained bytes may misestimate actual local SQLite storage for a shared relay. Measure matched main and WAL file lengths at different checkpoint thresholds before recommending an architectural change.",
-      "status": "queued",
+      "protocol_anchor": "46d3cbb1bd8feefd82832f5ffc610b4c35d42e76",
+      "status": "accepted",
       "suite": "drain-spool-file-footprint"
     },
     "guided-metered-product-lesson-scope": {
