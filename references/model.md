@@ -96,6 +96,12 @@ Use a single scope when billing follows one combined peak. Where the provider su
 
 A null input, missing tail or partial billed scope leaves the upper bound open. Use measurements with enough time resolution to detect meaningful overlap. Results describe a projected combined peak under the reviewed envelopes. [Aligned bounds evidence](../rsi/evidence/bound-aligned-peak-overlays.json) · [Coincident demand in energy measurement](https://www.nrel.gov/docs/fy17osti/68566.pdf#page=15)
 
+### Schedule one job within peak capacity
+
+Run `python3 scripts/frugal.py schedule-headroom examples/phased-headroom.json` when a background job can start at several times. Supply a release, finish deadline, and a complete sequence of existing-load segments in integer ticks of your choice. Capacity and demand describe simultaneous resource use. Each existing segment gives `[low, high]` per meter, with null for an unknown upper level. Give the job's phases in order, with their durations and demands.
+
+Frugal checks every phase against all overlapping segments. A guaranteed start fits all supplied upper levels. A possible start has no proven conflict with the supplied lower levels. The result lists inclusive start ranges and the earliest guaranteed one. In the example the only valid start is tick one. It puts the heavy phase in the quiet part of the profile. Verify the demand, forecast quality and deadline before scheduling real work. [Scheduling evidence](../rsi/evidence/phase-aware-headroom-scheduling.json)
+
 ## Compare architectures
 
 [Architecture comparison guide](compare-workloads.md#compare-architectures)

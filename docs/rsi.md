@@ -150,6 +150,14 @@ The overlay bound matched all 120 exhaustively enumerated cases. It reduced the 
 python3 benchmarks/rsi_aligned_peak_overlay.py --anchor e66e052 --baseline 9fd2ef3
 ```
 
+## Phased work within peak capacity
+
+The headroom scheduler projected every phase against the background profile. One fixture had only one valid start, which put its higher-demand phase into the quiet interval. A start-only check would have admitted another fixture even though the job spilled into a busy interval. The solver matched every tested start against a direct replay across 140 generated workloads, including 12 unresolved cases. A trillion-tick scenario returned three valid starts using two profile segments. The suite took 4 ms. The calculation assumes one job and reviewed load levels. [Scheduling evidence](../rsi/evidence/phase-aware-headroom-scheduling.json)
+
+```sh
+python3 benchmarks/rsi_phase_headroom.py --anchor 2424d51 --baseline ee6be5c
+```
+
 ## Shared observer polling
 
 A local Query Core 5.108.4 experiment tested whether consolidation would reduce endpoint fetches. Across 30 matched cases, timer registrations fell from 694 to 255 and callbacks from 286 to 182. Both variants initiated 117 mocked query functions. Three rotating traces shifted fetch times enough to change sampled versions. The network savings hypothesis failed. The test used one application cache key at a time, a synthetic clock and mocked latency. It did not measure browser timer throttling, production traffic or infrastructure charges. [Rejected experiment](../rsi/evidence/tanstack-shared-polling-wire-savings.json) · [TanStack polling semantics](https://tanstack.com/query/latest/docs/framework/react/guides/polling)
