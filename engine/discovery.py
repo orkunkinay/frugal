@@ -187,7 +187,9 @@ POSTGREST_EMBED = re.compile(fr"(?:\.\.\.)?(?:{POSTGREST_NAME}\s*:\s*)?(?P<relat
                             fr"(?:\s*!\s*{POSTGREST_NAME}){{0,2}}")
 POSTGREST_BOUNDARY = re.compile(r'"(?:[^"]|"")*"|[(),*"]')
 POSTGREST_AGGREGATES = {"avg", "count", "max", "min", "sum"}
-IMPORT = re.compile(r"""(?:\bfrom\s*|\bimport\s*\(?\s*|\brequire\(\s*)['"]([@A-Za-z0-9_./-]{1,160})['"]""")
+IMPORT = re.compile(
+    r"""(?:\bfrom\s*|\bimport\s*\(?\s*|\brequire\(\s*)['"](#[@A-Za-z0-9_./-]{1,159}|[@A-Za-z0-9_./-]{1,160})['"]"""
+)
 ROUTE = re.compile(r"(?:^|/)(?:app/(?:.*/)?route|pages/api/.+|workers/[^/]+|functions/.+)\.[^.]+$")
 PAGE = re.compile(r"(?:^|/)app/(?:.*/)?page\.[^.]+$")
 DEPENDENCY_FILES = {"package.json", "package-lock.json", "npm-shrinkwrap.json", "yarn.lock", "pnpm-lock.yaml",
