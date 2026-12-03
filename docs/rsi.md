@@ -246,6 +246,12 @@ The full scanner reuses file size and readability after parsing a TypeScript con
 python3 benchmarks/rsi_tsconfig_reads.py --anchor 4ef4151 --baseline b588d5b
 ```
 
+The detailed import graph also reuses up to 512 resolutions within a scan. A repeated-import fixture needed three lookups instead of 48 with the same 32 edges. All 12 reports matched, including separate project aliases, a changed config on the next scan, Python imports and a workload that exceeded the cache size. With unique imports the number of lookups stayed the same. The paired suite took 31 ms. [Import resolution evidence](../rsi/evidence/bounded-import-resolution-reuse.json)
+
+```sh
+python3 benchmarks/rsi_import_resolution_reuse.py --anchor 2d40d1d --baseline 1061d2b
+```
+
 ## Bounded active history
 
 `archive decision <id>` or `archive lesson <id>` removes explicitly selected entries from active state once Git holds the same records. Decision artifacts must also exist at that commit with the stored checksum. Queued work stays active. The receipt gives the commit and path for recovering the selected entries with `git show`. [Evidence](../rsi/evidence/bounded-archive.json)
