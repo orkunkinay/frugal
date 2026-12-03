@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "bounded-finding-topic-diversity": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                        "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "guided-vercel-image-context": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                     "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "vercel-image-declaration-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -288,6 +290,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "bounded-finding-topic-diversity": ("rsi/finding-topic-diversity-protocol-v1.json", "benchmarks/rsi_finding_topic_diversity.py"),
     "guided-vercel-image-context": ("rsi/vercel-image-context-protocol-v1.json", "benchmarks/rsi_vercel_image_context.py"),
     "vercel-image-declaration-evidence": ("rsi/vercel-image-discovery-protocol-v1.json",
                                           "benchmarks/rsi_vercel_image_discovery.py"),
@@ -1017,6 +1020,16 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "bounded-finding-topic-diversity":
+            passed = all(rows[name] == dict(tags=expected[0], selected=expected[1], visited=expected[2])
+                         for name, expected in contract["expected"].items())
+            seed, old = rows["seeded"], reference["seeded"]
+            passed &= (rows["exact-cap"] == dict(rows["repeat"], selected=[])
+                       and rows["common-prefix"] == reference["common-prefix"] and rows["empty"] == reference["empty"]
+                       and reference["repeat"]["selected"] == ["bb-cache"]
+                       and seed["cases"] == seed["matched"] == seed["selected_match"] == contract["trials"] == old["cases"]
+                       and seed["targets"] == old["targets"] and seed["max_visited"] == 64 and old["max_visited"] == 8
+                       and seed["selected_match"] - old["selected_match"] >= contract["minimum_new"])
         elif suite == "guided-vercel-image-context":
             passed = (rows == contract["expected"] and all(rows[name] == reference[name] for name in contract["unchanged"])
                       and reference["native"] == [["vercel"], ["general-vercel"]])

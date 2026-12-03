@@ -317,10 +317,17 @@ def scan_topics(report):
     topics.update(schedules)
     if scope != "static-imports" and "vercel" in providers and has_native_image_evidence(report):
         topics.update(("images", "vercel-images"))
-    for finding in findings[:8]:
+    contributions = 0
+    for finding in islice(findings, 64):
         rule = finding.get("rule") if isinstance(finding, dict) else None
-        if isinstance(rule, str):
-            topics.update(FINDING_TOPICS.get(rule, ()))
+        if not isinstance(rule, str):
+            continue
+        previous = len(topics)
+        topics.update(FINDING_TOPICS.get(rule, ()))
+        if len(topics) > previous:
+            contributions += 1
+            if contributions == 8:
+                break
     return topics, schedules
 
 
