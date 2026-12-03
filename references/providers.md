@@ -168,6 +168,8 @@ Handle transfer charges separately within the Supabase organization egress scope
 
 If two drains carry identical required streams, include all costs when comparing them with a single drain and an existing relay. The local model kept destination counts equal and included separate charges for onward transfer and relay service. Independently verify per-destination delivery and recovery, and keep the relay's own telemetry out of the stream it receives. [Fanout model](../rsi/evidence/supabase-drain-fanout-total-cost.json) · [Supabase feedback loop warning](https://supabase.com/docs/guides/observability/log-drains)
 
+Validate whether the input can retry an unacknowledged delivery with a stable identity and whether each receiver can deduplicate it. Verify durable buffering and the expected retry horizon on every downstream hop. A single relay adds a shared failure point. The ordered-source local prototype saved retained bytes when both sinks lagged and preserved transport demand. Supabase custom-endpoint ordering and replay were outside this test. [Spool experiment](../rsi/evidence/shared-drain-spool-retention.json) · [OpenTelemetry Collector resilience](https://opentelemetry.io/docs/collector/resiliency/)
+
 ## PostgreSQL query plan evidence
 
 Run `python3 scripts/frugal.py import-postgres-plan examples/postgres-plan.json` on a version 1 envelope with a reviewed `scope`, `source` and one PostgreSQL JSON statement plan under `explain`. Keep the raw capture private. Frugal reads the file locally and reports only allowlisted counters and scan types. Use an existing reviewed capture. PostgreSQL executes the statement when collecting `EXPLAIN ANALYZE`. [PostgreSQL EXPLAIN guide](https://www.postgresql.org/docs/current/using-explain.html)

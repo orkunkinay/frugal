@@ -644,6 +644,8 @@ Two Supabase Log Drains with 100,000 events each needed two separately rounded p
 
 The matched two-destination model saved $20.026 per cycle with a synthetic $40 relay fee. With a $70 fee it cost $9.974 more. Pricing only the removed drain predicted savings in 52 of 90 generated cases where total costs tied or grew. The combined model matched all 90 independent calculations in 41 ms. This comparison includes both transfers and the relay itself. It does not establish that a shared relay meets delivery, latency or fault isolation requirements. [Fanout model evidence](../rsi/evidence/supabase-drain-fanout-total-cost.json)
 
+A local SQLite trial retained one payload until both destinations advanced their own durable cursors. Peak retained payload after delivery fell from 5,000 to 2,500 bytes when both destinations lagged, and stayed at 2,500 when only one lagged. All 60 generated trials matched the copied-payload baseline on transport bytes, attempted payloads, delivery times, final effects and backpressure. Thirty-nine retained fewer bytes and 21 tied. Losing a downstream receipt still caused a repeat send in both arms. The sink fixture used stable identities to deduplicate the effect. The paired suite took 1,084 ms, including both local stores. The test covers ordered ingestion and file reopen on one host. It excluded SQLite page and WAL sizes, abrupt disk failure, concurrent writers and provider retry behavior. [Spool evidence](../rsi/evidence/shared-drain-spool-retention.json) · [OpenTelemetry Collector resilience](https://opentelemetry.io/docs/collector/resiliency/)
+
 Structured Wrangler declarations identified all seven R2 examples and excluded ten unsupported or irrelevant cases. JSON, JSONC, TOML, named environments and separate workspace projects preserved ordinary Workers discovery and source read counts. The local suite took 11 ms. Config discoveries establish possible resources, with the deployed environment and actual usage requiring separate evidence. [Binding evidence](../rsi/evidence/wrangler-r2-declaration-discovery.json)
 
 The offline R2 Analytics importer groups reviewed action counts as Class A, Class B, free actions, or unclassified attempts. It kept a genuine zero, disclosed possible truncation and suppressed private unknown labels. In the mixed fixture it reported 23 Class A attempts and 25.5 Class B attempts from the adaptive export. All four billed operation quantities stayed unknown. Seventeen controls preserved the ordinary Workers import. The local suite took 1 ms. [Analytics import evidence](../rsi/evidence/r2-action-analytics-import.json) · [Cloudflare operations dataset](https://developers.cloudflare.com/r2/platform/metrics-analytics/#operations-dataset)
@@ -896,6 +898,7 @@ python3 benchmarks/rsi_site_price_provenance.py --anchor e5a6631 --baseline 3ffd
 python3 benchmarks/rsi_lesson_byte_budget.py --anchor b6b64d6 --baseline 6887676
 python3 benchmarks/rsi_empty_queue_pacing.py --anchor e49fa87 --baseline 5f61704
 python3 benchmarks/rsi_queue_pace_selection.py --anchor 590c3b6 --baseline 03685d2
+python3 benchmarks/rsi_shared_drain_spool.py --anchor 1603453 --baseline 11a08dc
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
