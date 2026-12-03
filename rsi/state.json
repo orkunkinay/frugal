@@ -1227,52 +1227,6 @@
       "status": "accepted",
       "suite": "tanstack-background-polling-signal"
     },
-    "tanstack-shared-polling-wire-savings": {
-      "baseline_commit": "691c7c347c7d0821843e9003a7d3b9743d563b04",
-      "estimate": {
-        "confidence": ".57",
-        "effort_usd": 2,
-        "experiment_usd": 0,
-        "generalisability": ".68",
-        "impact_usd": 34,
-        "implementation_usd": 2,
-        "information_usd": 20,
-        "risk": "low",
-        "risk_usd": 1,
-        "seconds": 85,
-        "tokens": 6500
-      },
-      "evidence": "rsi/evidence/tanstack-shared-polling-wire-savings.json",
-      "evidence_sha256": "bd2d90549cafbf0db70b90b57a3095ff10d86c45c4ed291fd825cfb2ce7a2bcb",
-      "experiment_elapsed_ms": "81",
-      "hypothesis": "Consolidating TanStack Query observers with identical policies into one poller can reduce endpoint fetches at matched data freshness.",
-      "protocol_anchor": "8832e7892e5fbe652609a829ea1853525470ad73",
-      "status": "rejected",
-      "suite": "tanstack-shared-polling-wire-savings"
-    },
-    "tanstack-visibility-freshness-tradeoffs": {
-      "baseline_commit": "3a1f2069290c87cbdf016e6d5c9c87c0756146a2",
-      "estimate": {
-        "confidence": ".78",
-        "effort_usd": 3,
-        "experiment_usd": 0,
-        "generalisability": ".74",
-        "impact_usd": 48,
-        "implementation_usd": 2,
-        "information_usd": 19,
-        "risk": "low",
-        "risk_usd": 2,
-        "seconds": 95,
-        "tokens": 7100
-      },
-      "evidence": "rsi/evidence/tanstack-visibility-freshness-tradeoffs.json",
-      "evidence_sha256": "9cd5b0da6635a4a498dbd8439d5435f5bf6d65386602d0c00daf661936c52546",
-      "experiment_elapsed_ms": "95",
-      "hypothesis": "Pausing explicit background query polling can save requests when the same required samples meet reviewed freshness and return-time constraints.",
-      "protocol_anchor": "51f2fbf72a181278308403b1ea025b68c4480cf6",
-      "status": "accepted",
-      "suite": "tanstack-visibility-freshness-tradeoffs"
-    },
     "token-usage-partition-handoff": {
       "baseline_commit": "dab062c51bf39c8bcb6ec1fbde1923fbec492fdd",
       "estimate": {
