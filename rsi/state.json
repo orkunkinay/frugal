@@ -529,29 +529,6 @@
       "status": "accepted",
       "suite": "durable-object-isolate-layout-bounds"
     },
-    "durable-object-paired-duration-bounds": {
-      "baseline_commit": "c98f483c97e61ddfe852fac8fe2255c9721cf4ae",
-      "estimate": {
-        "confidence": ".95",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".78",
-        "impact_usd": 51,
-        "implementation_usd": 4,
-        "information_usd": 17,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 45,
-        "tokens": 6200
-      },
-      "evidence": "rsi/evidence/durable-object-paired-duration-bounds.json",
-      "evidence_sha256": "e29a87d678cc9fd90529fbad221fde55ee326993ad4b285bafef2ad44d4d66c6",
-      "experiment_elapsed_ms": "170",
-      "hypothesis": "A shared unknown blocker shifts occupancy in both alternatives. Bound their difference by the nonoverlap of known spans without treating both totals as independent.",
-      "protocol_anchor": "b8aae5dc96d8bc9022e03afc03225d95ac3420df",
-      "status": "accepted",
-      "suite": "durable-object-paired-duration-bounds"
-    },
     "durable-object-placement-search": {
       "baseline_commit": "26351ccd15450fc42c958442f5b0fe2e8ce27d5b",
       "estimate": {
