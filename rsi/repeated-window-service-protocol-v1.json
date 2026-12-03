@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "suites": {
+    "repeated-window-service-coverage": {
+      "scenarios": ["persistent-contention", "same-tick-only", "mandatory-before-rotation", "follower-cost", "different-cost", "different-deadline", "seeded"],
+      "named": ["persistent-contention", "same-tick-only", "mandatory-before-rotation", "follower-cost", "different-cost", "different-deadline"],
+      "quality": "Compare FIFO with alternate ordering only among equal resource and deadline classes. Select rotation only for improved minimum or distinct optional service with no loss of completions, no change to mandatory receipts, and no increase in any interval resource. Retain a counterexample where equal current choices alter later eligibility.",
+      "trials": 100,
+      "minimum_selected": 2,
+      "minimum_adverse": 1
+    }
+  }
+}
