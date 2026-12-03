@@ -971,6 +971,8 @@ def scan(root, base=None, *, focus=False, brief=None):
     cron_configs = {}
     schedule_configs = {}
     custom_routing = set()
+    vercel_images = []
+    vercel_images_omitted = 0
     wrangler_reports = {name: [] for name in WRANGLER_PRODUCTS}
     wrangler_omitted = dict.fromkeys(WRANGLER_PRODUCTS, 0)
 
@@ -1028,6 +1030,13 @@ def scan(root, base=None, *, focus=False, brief=None):
                             config_data = json.loads(source)
                             if not isinstance(config_data, dict):
                                 continue
+                            if "images" in config_data:
+                                from .vercel_images import MAX_DECLARATIONS, declared_images
+
+                                if len(vercel_images) < MAX_DECLARATIONS:
+                                    vercel_images.append(dict(declared_images(config_data), path=name))
+                                else:
+                                    vercel_images_omitted += 1
                             crons = config_data.get("crons")
                             if isinstance(crons, list) and crons:
                                 nodes["schedule:" + name] = "schedule"
@@ -1208,6 +1217,10 @@ def scan(root, base=None, *, focus=False, brief=None):
         report["cron_jobs"] = cron_jobs
     if beta_jobs:
         report["vercel_schedules"] = beta_jobs
+    if vercel_images:
+        report["vercel_image_optimization"] = vercel_images
+    if vercel_images_omitted:
+        report["vercel_image_optimization_omitted"] = vercel_images_omitted
     for product, rows in wrangler_reports.items():
         if rows:
             report[f"cloudflare_{product}"] = rows

@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "vercel-image-declaration-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                          "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "vercel-image-observability-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                            "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "vercel-image-optimization-tariff": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -284,6 +286,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "vercel-image-declaration-evidence": ("rsi/vercel-image-discovery-protocol-v1.json",
+                                          "benchmarks/rsi_vercel_image_discovery.py"),
     "vercel-image-observability-evidence": ("rsi/vercel-image-observability-protocol-v1.json",
                                            "benchmarks/rsi_vercel_image_observability.py"),
     "vercel-image-optimization-tariff": ("rsi/vercel-image-pricing-protocol-v1.json", "benchmarks/rsi_vercel_image_pricing.py"),
@@ -1010,6 +1014,16 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "vercel-image-declaration-evidence":
+            stable = ("scanned", "brief_reads", "private", "unaffected_report", "crons")
+            passed = all(rows[name]["settings"] == expected and rows[name]["omitted"] == reference[name]["omitted"] == 0
+                         and reference[name]["settings"] is None and rows[name]["private"] is True
+                         and all(rows[name][field] == reference[name][field] for field in stable)
+                         for name, expected in contract["expected"].items())
+            large, old = rows["report-cap"], reference["report-cap"]
+            passed &= (len(large["settings"]) == contract["cap"] and large["omitted"] == 68 - contract["cap"]
+                       and old["settings"] is None and old["omitted"] == 0 and large["private"] is True
+                       and all(large[field] == old[field] for field in stable))
         elif suite == "vercel-image-observability-evidence":
             billed = ["image_cache_reads", "image_cache_writes", "image_transformations"]
             passed = (rows["legacy"] == reference["legacy"] and rows["legacy"]["image"] is None
