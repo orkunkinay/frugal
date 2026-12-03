@@ -1,0 +1,145 @@
+{
+  "candidate_base": "aee67429da52b0cab0228e82de7ab87ce940c6d3",
+  "candidate_dirty": false,
+  "elapsed_ms": 1016,
+  "passed": null,
+  "protocol_anchor": "aee67429da52b0cab0228e82de7ab87ce940c6d3",
+  "protocol_digest": "ee5090c6793ca5bd9fcb121a279f1b380ea5426174e4c77323831a246804cbe8",
+  "rows": {
+    "blocked": {
+      "alias_signals": {},
+      "brief": "d72b2e9ab325cc047b2e89afdd3db628294c8e06807e91059d0717e9cc0cacbd",
+      "private": false,
+      "reads": 8,
+      "runtime": [
+        "lib/cost.mjs",
+        "ERR_PACKAGE_IMPORT_NOT_DEFINED"
+      ],
+      "services": [],
+      "via": {}
+    },
+    "default-first": {
+      "alias_signals": {},
+      "brief": "d72b2e9ab325cc047b2e89afdd3db628294c8e06807e91059d0717e9cc0cacbd",
+      "private": false,
+      "reads": 8,
+      "runtime": [
+        "lib/cost.mjs",
+        "lib/cost.mjs"
+      ],
+      "services": [],
+      "via": {}
+    },
+    "default-only": {
+      "alias_signals": {},
+      "brief": "d72b2e9ab325cc047b2e89afdd3db628294c8e06807e91059d0717e9cc0cacbd",
+      "private": false,
+      "reads": 8,
+      "runtime": [
+        "lib/cost.mjs",
+        "lib/cost.mjs"
+      ],
+      "services": [],
+      "via": {}
+    },
+    "diverging": {
+      "alias_signals": {},
+      "brief": "d72b2e9ab325cc047b2e89afdd3db628294c8e06807e91059d0717e9cc0cacbd",
+      "private": false,
+      "reads": 8,
+      "runtime": [
+        "lib/cost.mjs",
+        "lib/other.mjs"
+      ],
+      "services": [],
+      "via": {}
+    },
+    "diverging-providers": {
+      "alias_signals": {},
+      "brief": "d72b2e9ab325cc047b2e89afdd3db628294c8e06807e91059d0717e9cc0cacbd",
+      "private": false,
+      "reads": 8,
+      "runtime": [
+        "node_modules/openai/index.mjs",
+        "node_modules/@upstash/redis/index.mjs"
+      ],
+      "services": [],
+      "via": {}
+    },
+    "integer-key": {
+      "alias_signals": {},
+      "brief": "d72b2e9ab325cc047b2e89afdd3db628294c8e06807e91059d0717e9cc0cacbd",
+      "private": false,
+      "reads": 8,
+      "runtime": [
+        "ERR_INVALID_PACKAGE_CONFIG",
+        "ERR_INVALID_PACKAGE_CONFIG"
+      ],
+      "services": [],
+      "via": {}
+    },
+    "nested": {
+      "alias_signals": {},
+      "brief": "d72b2e9ab325cc047b2e89afdd3db628294c8e06807e91059d0717e9cc0cacbd",
+      "private": false,
+      "reads": 8,
+      "runtime": [
+        "lib/cost.mjs",
+        "lib/cost.mjs"
+      ],
+      "services": [],
+      "via": {}
+    },
+    "no-default": {
+      "alias_signals": {},
+      "brief": "d72b2e9ab325cc047b2e89afdd3db628294c8e06807e91059d0717e9cc0cacbd",
+      "private": false,
+      "reads": 8,
+      "runtime": [
+        "ERR_PACKAGE_IMPORT_NOT_DEFINED",
+        "lib/cost.mjs"
+      ],
+      "services": [],
+      "via": {}
+    },
+    "provider": {
+      "alias_signals": {},
+      "brief": "d72b2e9ab325cc047b2e89afdd3db628294c8e06807e91059d0717e9cc0cacbd",
+      "private": false,
+      "reads": 8,
+      "runtime": [
+        "node_modules/openai/index.mjs",
+        "node_modules/openai/index.mjs"
+      ],
+      "services": [],
+      "via": {}
+    },
+    "same-target": {
+      "alias_signals": {},
+      "brief": "d72b2e9ab325cc047b2e89afdd3db628294c8e06807e91059d0717e9cc0cacbd",
+      "private": false,
+      "reads": 8,
+      "runtime": [
+        "lib/cost.mjs",
+        "lib/cost.mjs"
+      ],
+      "services": [],
+      "via": {}
+    },
+    "wildcard": {
+      "alias_signals": {},
+      "brief": "d72b2e9ab325cc047b2e89afdd3db628294c8e06807e91059d0717e9cc0cacbd",
+      "private": false,
+      "reads": 8,
+      "runtime": [
+        "lib/cost.mjs",
+        "lib/cost.mjs"
+      ],
+      "services": [],
+      "via": {}
+    }
+  },
+  "suite": "node-invariant-import-conditions",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
