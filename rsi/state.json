@@ -956,29 +956,6 @@
       "status": "accepted",
       "suite": "price-rounded-workload-axis"
     },
-    "priced-meter-demand-ranges": {
-      "baseline_commit": "dc17c128b24af7a3893b3234cdf630826f51fb74",
-      "estimate": {
-        "confidence": ".9",
-        "effort_usd": 2,
-        "experiment_usd": 0,
-        "generalisability": ".84",
-        "impact_usd": 62,
-        "implementation_usd": 5,
-        "information_usd": 19,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 55,
-        "tokens": 7600
-      },
-      "evidence": "rsi/evidence/priced-meter-demand-ranges.json",
-      "evidence_sha256": "08740dfdf0026bc5fb47774e7495e89af70f0dd0d02b173cb317a2684b7f4f7a",
-      "experiment_elapsed_ms": "33",
-      "hypothesis": "A local priced comparison can derive fixed charges and residual credits from reviewed account usage and combine them with exact continuous-meter crossover ranges.",
-      "protocol_anchor": "0e70b32713284166b05eac51b6b5a30101529a1d",
-      "status": "accepted",
-      "suite": "priced-meter-demand-ranges"
-    },
     "provider-reference-progressive-paths": {
       "baseline_commit": "7731d054845dfd2dda83d611a85df94a481ec4e2",
       "estimate": {
@@ -1162,29 +1139,6 @@
       "protocol_anchor": "3237392e3be11a36cded8f093222c98c6eac7879",
       "status": "accepted",
       "suite": "rounded-crossover-boundary-refinement"
-    },
-    "rounded-marginal-meter-bounds": {
-      "baseline_commit": "b91b60af9c4e250a315436685e8dcd603496f217",
-      "estimate": {
-        "confidence": ".93",
-        "effort_usd": 5,
-        "experiment_usd": 0,
-        "generalisability": ".87",
-        "impact_usd": 145,
-        "implementation_usd": 19,
-        "information_usd": 51,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 58,
-        "tokens": 7900
-      },
-      "evidence": "rsi/evidence/rounded-marginal-meter-bounds.json",
-      "evidence_sha256": "fdcd29a597b4cabd8c1a68436ca50d324e09bbb9b05b4bc91932039acb887eb4",
-      "experiment_elapsed_ms": "167",
-      "hypothesis": "Monthly rounded tariffs have discrete position effects. Bound the next charge over uncertain usage by checking where block counts or tier slopes change, without walking the blocks in a large usage range.",
-      "protocol_anchor": "e34b0cea3383c38e5a74369ad338911aabfb617c",
-      "status": "accepted",
-      "suite": "rounded-marginal-meter-bounds"
     },
     "scoped-durable-gate-guidance": {
       "baseline_commit": "804652aee780dfa809fd7e174b63cbba6deebd6f",
