@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "suites": {
+    "price-rounded-workload-axis": {
+      "scenarios": ["direct", "direct-cli", "sweep", "sweep-cli", "default", "zero-budget", "stale", "missing", "bad-budget", "joint"],
+      "quality": "Expose bounded one-meter billing-block refinement as an opt-in over reviewed workloads and dated tariffs. Match the published R2 step fixture across local entry points. Preserve unknown ranges without a refinement budget, stale pricing and incomplete inputs. Keep default and joint exact behavior unchanged.",
+      "default": {"bands": [[0, 1000000000000, "unknown"]], "blockers": [["rounded-variable-meter"], ["rounded-variable-meter"]], "segments": null, "unresolved": null, "evaluations": 0},
+      "expected": {
+        "direct": {"bands": [[0, 500000, "higher"], [500001, 1000000000000, "lower"]], "blockers": [[], []], "segments": 4, "unresolved": 0, "evaluations": 17},
+        "zero-budget": {"bands": [[0, 1222222, "unknown"], [1222223, 1000000000000, "lower"]], "blockers": [[], []], "segments": 0, "unresolved": 1222223, "evaluations": 7},
+        "stale": {"bands": [[0, 1000000000000, "unknown"]], "blockers": [["stale-pricing"], ["stale-pricing"]], "segments": 0, "unresolved": 1000000000001, "evaluations": 0},
+        "missing": {"bands": [[0, 1000000000000, "unknown"]], "blockers": [[], ["unknown-fixed-usage"]], "segments": 0, "unresolved": 1000000000001, "evaluations": 0},
+        "bad-budget": {"error": "boundary refinement limit must be 0–1024 stretches"},
+        "joint": {"error": "rounded refinement requires one varying meter per workload"}
+      }
+    }
+  }
+}
