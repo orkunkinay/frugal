@@ -13,6 +13,9 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "robust-budget-reading-order": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                     "benchmarks/frozen_checked.py", "engine/git_access.py",
+                                     "benchmarks/rsi_budget_reading_value.py", "benchmarks/rsi_bounded_usage_quotes.py"),
     "budget-reading-value-order": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                    "benchmarks/frozen_checked.py", "engine/git_access.py",
                                    "benchmarks/rsi_bounded_usage_quotes.py"),
@@ -331,6 +334,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "robust-budget-reading-order": ("rsi/robust-reading-order-protocol-v1.json", "benchmarks/rsi_robust_reading_order.py"),
     "budget-reading-value-order": ("rsi/budget-reading-value-protocol-v1.json", "benchmarks/rsi_budget_reading_value.py"),
     "prepared-budget-reading-thresholds": ("rsi/prepared-budget-threshold-protocol-v1.json",
                                            "benchmarks/rsi_budget_threshold_preparation.py"),
@@ -1089,6 +1093,20 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "robust-budget-reading-order":
+            passed = all(rows[name]["proposed"]["plan"] == rows[name]["reference"]["plan"]
+                         and reference[name]["proposed"] is None
+                         and all(rows[name][key] == reference[name][key] for key in ("cheapest", "robust", "weighted", "reference"))
+                         and rows[name]["robust"]["outcomes"] == rows[name]["cheapest"]["outcomes"]
+                         for name in contract["named"])
+            shift, unseen = rows["shifted-demand"], rows["unseen-branch"]
+            seed, old = rows["seeded"], reference["seeded"]
+            passed &= (shift["robust"]["weighted_effort"] == shift["cheapest"]["weighted_effort"] < shift["weighted"]["weighted_effort"]
+                       and unseen["robust"]["weighted_effort"] > unseen["cheapest"]["weighted_effort"]
+                       and seed["cases"] == seed["matched"] == seed["same_outcome"] == old["cases"] == contract["trials"]
+                       and all(seed[key] == old[key] for key in ("targets", "improved", "worse", "shifted_heuristic_harm", "oracle_quotes"))
+                       and seed["worse"] == 0 and seed["improved"] >= contract["minimum_improved"]
+                       and 0 < seed["candidate_quotes"] * 100 <= seed["oracle_quotes"] * contract["maximum_quote_percent"])
         elif suite == "budget-reading-value-order":
             passed = all(rows[name]["proposed"] == rows[name]["reference"] == reference[name]["reference"]
                          and reference[name]["proposed"] is None
