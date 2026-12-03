@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "kind": "measured",
+  "scope": "illustrative-image-team-month",
+  "source": "Synthetic complete scope with a reviewed total across cache reads and writes",
+  "coverage": "complete",
+  "currency": "USD",
+  "accounts": {"web": "vercel-pro-iad1"},
+  "budget": 28,
+  "usage": {
+    "web/origin_gb": {"unit": "GB", "value": 400},
+    "web/image_transformations": {"unit": "count", "value": 0},
+    "web/image_cache_reads": {"unit": "unit", "value": null},
+    "web/image_cache_writes": {"unit": "unit", "value": null}
+  },
+  "usage_bounds": {
+    "web/image_cache_reads": {"low": 0, "high": 1000000},
+    "web/image_cache_writes": {"low": 0, "high": 1000000}
+  },
+  "usage_partitions": [
+    {"total": 1000000, "meters": ["web/image_cache_reads", "web/image_cache_writes"]}
+  ]
+}
