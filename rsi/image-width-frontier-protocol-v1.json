@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "suites": {
+    "unpriced-image-width-frontier": {
+      "scenarios": ["unpriced", "priced", "free-delivery", "aggregate-cap", "no-safe-width", "coded-size", "private-alias", "zero-count", "reversed-width", "incomplete-rates", "seeded"],
+      "named": ["unpriced", "priced", "free-delivery", "aggregate-cap", "no-safe-width", "coded-size", "private-alias", "zero-count", "reversed-width", "incomplete-rates"],
+      "quality": "Expose the exact nondominated transform and transfer choices for matched image demand. Withhold financial recommendations without both explicit rates, preserve confirmed zero as distinct from absence, and reject malformed prerequisites. Use supplied image measurements only and redact asset aliases.",
+      "trials": 100,
+      "minimum_diverse": 30
+    }
+  }
+}

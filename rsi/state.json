@@ -1232,6 +1232,24 @@
       "status": "accepted",
       "suite": "unknown-shared-meter-position"
     },
+    "unpriced-image-width-frontier": {
+      "estimate": {
+        "confidence": ".96",
+        "effort_usd": 6,
+        "experiment_usd": 0,
+        "generalisability": ".97",
+        "impact_usd": 184,
+        "implementation_usd": 13,
+        "information_usd": 62,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 72,
+        "tokens": 7350
+      },
+      "hypothesis": "Expose width configurations on the transform and transfer frontier without implying a best architecture when one price or product input is unavailable. Reuse the matched-width prototype and validate explicit dimension and byte contracts through the local CLI.",
+      "status": "queued",
+      "suite": "unpriced-image-width-frontier"
+    },
     "vercel-beta-schedule-attribution": {
       "baseline_commit": "16065e8941c57d473c795e8b5252f9842cc5374f",
       "estimate": {
