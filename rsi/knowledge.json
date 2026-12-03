@@ -433,6 +433,18 @@
         "storage"
       ]
     },
+    "optional-batch-coverage-with-completion-floor": {
+      "conditions": "Restrict scheduling to already-ready authorized work with caller-supplied costs. Keep mandatory work fixed, preserve tenant-local order, and compare equal resource limits. Recheck admission in the real governor. Across batches, changing demand or shared ledger contention can alter outcomes.",
+      "evidence": "rsi/evidence/bounded-batch-service-coverage.json",
+      "lesson": "The local selector widened optional service from one tenant to three while keeping eight completions. In 100 cases it broadened service in 38. Five had an alternate order that would lose work. A constrained adverse control kept FIFO at eight rather than three completions.",
+      "status": "validated",
+      "tags": [
+        "background-jobs",
+        "reliability",
+        "budget",
+        "runtime"
+      ]
+    },
     "origin-reuse": {
       "conditions": "Validate regeneration cost, filters, search indexing, and Supabase transfer separately. Production savings remain unmeasured.",
       "evidence": "docs/ambleout.md",

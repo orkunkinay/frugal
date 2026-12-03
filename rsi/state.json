@@ -93,6 +93,7 @@
       "suite": "async-model-operation-deadline"
     },
     "bounded-batch-service-coverage": {
+      "baseline_commit": "04d8fd3239507fba5951a10f9af90f722aa7b0ed",
       "estimate": {
         "confidence": ".94",
         "effort_usd": 6,
@@ -106,8 +107,12 @@
         "seconds": 70,
         "tokens": 7600
       },
+      "evidence": "rsi/evidence/bounded-batch-service-coverage.json",
+      "evidence_sha256": "061b305944d18d9ca9ea2c99a46a58bac08765c8ef6b35513f908a6907823790",
+      "experiment_elapsed_ms": "24",
       "hypothesis": "At the same optional-work budget, evaluating a few batch orders may preserve mandatory effects and complete work for more tenants without sacrificing the baseline completion count. A proposed fair order that loses work must fall back.",
-      "status": "queued",
+      "protocol_anchor": "01ce17768fb8ea455f7a55554c8b044c70fcaac1",
+      "status": "accepted",
       "suite": "bounded-batch-service-coverage"
     },
     "bounded-cache-probe-exploration": {
