@@ -307,7 +307,8 @@ def run(args):
             axis = versioned(load(args.sweep))
             return sweep_workloads(baseline, candidate, profiles, args.demand,
                                    axis["variable"], axis["values"], args.as_of, shared_usage=shared,
-                                   conditional_delta=args.conditional_delta), 0
+                                   conditional_delta=args.conditional_delta,
+                                   apply_to=axis.get("apply_to", "candidate")), 0
         return compare_workloads(baseline, candidate, profiles, args.demand, args.as_of, shared_usage=shared,
                                  conditional_delta=args.conditional_delta), 0
     if args.command == "forecast":

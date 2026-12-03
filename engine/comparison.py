@@ -114,21 +114,33 @@ def compare_workloads(baseline, candidate, profiles, demand, as_of=None, *, shar
 
 
 def sweep_workloads(baseline, candidate, profiles, demand, variable, values, as_of=None, *, shared_usage=None,
-                    conditional_delta=False):
+                    conditional_delta=False, apply_to="candidate"):
     """Locate sampled crossings and ties without assuming monotonic bills."""
+    if apply_to not in ("candidate", "both"):
+        raise ValueError("sweep apply_to must be candidate or both")
     if baseline.get("scenarios") or candidate.get("scenarios"):
         raise ValueError("use models with default assumptions only for a sweep")
     if variable not in candidate.get("variables", {}):
         raise ValueError("sweep variable is not declared by the candidate")
+    if apply_to == "both" and variable not in baseline.get("variables", {}):
+        raise ValueError("shared sweep variable must be declared by both workloads")
     if not isinstance(values, (list, tuple)) or not 2 <= len(values) <= 20:
         raise ValueError("sweep requires 2–20 points")
     values = list(map(number, values))
     if any(left >= right for left, right in zip(values, values[1:])):
         raise ValueError("sweep points must increase strictly")
     labels = {f"sweep-{index}": value for index, value in enumerate(values)}
-    comparison = compare_workloads(dict(baseline, scenarios={name: {} for name in labels}),
-                                   dict(candidate, scenarios={name: {variable: value}
-                                                              for name, value in labels.items()}),
+    changes = {name: {variable: value} for name, value in labels.items()}
+    before = {name: {} for name in labels}
+    if apply_to == "both":
+        def align_default(model):
+            variables = dict(model["variables"])
+            variables[variable] = dict(variables[variable], value=values[0])
+            return dict(model, variables=variables)
+
+        baseline, candidate = align_default(baseline), align_default(candidate)
+        before = changes
+    comparison = compare_workloads(dict(baseline, scenarios=before), dict(candidate, scenarios=changes),
                                    profiles, demand, as_of, shared_usage=shared_usage,
                                    conditional_delta=conditional_delta)
     scenarios = comparison.pop("scenarios")
@@ -144,4 +156,6 @@ def sweep_workloads(baseline, candidate, profiles, demand, variable, values, as_
                 for left, right in zip(points, points[1:])
                 if None not in (left["delta"], right["delta"]) and
                 ((left["delta"] < 0 < right["delta"]) or (right["delta"] < 0 < left["delta"]))]
+    if apply_to == "both":
+        comparison["apply_to"] = apply_to
     return dict(comparison, variable=variable, points=points, brackets=brackets, ties=ties)
