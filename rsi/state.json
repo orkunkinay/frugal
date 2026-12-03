@@ -207,29 +207,6 @@
       "status": "accepted",
       "suite": "bounded-historical-rsi-lookup"
     },
-    "bounded-joint-credit-frontier": {
-      "baseline_commit": "d7b8d9a57efbf6c4dd08af9394b36beb861b9424",
-      "estimate": {
-        "confidence": ".91",
-        "effort_usd": 5,
-        "experiment_usd": 0,
-        "generalisability": ".79",
-        "impact_usd": 63,
-        "implementation_usd": 19,
-        "information_usd": 41,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 58,
-        "tokens": 7700
-      },
-      "evidence": "rsi/evidence/bounded-joint-credit-frontier.json",
-      "evidence_sha256": "3f5f43d2083f66274c6c03b9552d2451bff22a4e2cd79383af6f332dc6e795cf",
-      "experiment_elapsed_ms": "31",
-      "hypothesis": "A grouped upper bill can be loosened by incompatible per-meter maxima. For finite feasible states, retain only nondominated pairs of gross increase and final eligible charge. Stop at a fixed work limit and keep the conservative envelope when exact search is incomplete.",
-      "protocol_anchor": "629f6d3038d16caee482304cc4b28b5ffc8eeab8",
-      "status": "accepted",
-      "suite": "bounded-joint-credit-frontier"
-    },
     "bounded-serialized-lesson-context": {
       "baseline_commit": "688767603210fc3a90b3670b1afad7cbfa8829c2",
       "estimate": {
@@ -505,52 +482,6 @@
       "protocol_anchor": "31d8f79a02268eadae14bdeb5746670eaefb6be4",
       "status": "accepted",
       "suite": "decision-led-joint-credit-refinement"
-    },
-    "direct-messages-cache-meter-import": {
-      "baseline_commit": "3b90b8e001a7d1cd9a08a31b1bf77bf1f6528489",
-      "estimate": {
-        "confidence": ".89",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".86",
-        "impact_usd": 60,
-        "implementation_usd": 8,
-        "information_usd": 20,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 32,
-        "tokens": 3750
-      },
-      "evidence": "rsi/evidence/direct-messages-cache-meter-import.json",
-      "evidence_sha256": "06a19effe7dc3ef08ba1e47160ca6a668027ceb202230e7ccd53d5fff8a71c05",
-      "experiment_elapsed_ms": "1076",
-      "hypothesis": "Import a reviewed Anthropic Messages usage record into the existing disjoint token meters. Match manual normalization for uncached input, cached reads, cache writes by lifetime and output, leaving unavailable values and unrelated billing out of the result.",
-      "protocol_anchor": "722edd497a3011bffd41a79a952f23cb9a4d0d1b",
-      "status": "accepted",
-      "suite": "direct-messages-cache-meter-import"
-    },
-    "direct-responses-cache-meter-import": {
-      "baseline_commit": "eb633fbbe403040ec05926f5afd3c46d9b2d3360",
-      "estimate": {
-        "confidence": ".89",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".89",
-        "impact_usd": 68,
-        "implementation_usd": 9,
-        "information_usd": 22,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 35,
-        "tokens": 4300
-      },
-      "evidence": "rsi/evidence/direct-responses-cache-meter-import.json",
-      "evidence_sha256": "839a5c6f8eea67aef90a4446a3df757086d36191ad014f33fcf6565bc0971208",
-      "experiment_elapsed_ms": "1180",
-      "hypothesis": "Map a reviewed Responses usage record using its inclusive input, explicit cache writes and 30-minute and 12-hour write lifetimes. Verify token totals and reasoning subtotals without treating older missing write details as zero.",
-      "protocol_anchor": "0d208e1f2115b6f3ddaf008d8a5a8c72d15c3cad",
-      "status": "accepted",
-      "suite": "direct-responses-cache-meter-import"
     },
     "guided-metered-product-lesson-scope": {
       "baseline_commit": "1929cab67b47577079a17effaa60246ef5f1b02a",
@@ -1144,29 +1075,6 @@
       "protocol_anchor": "e34b0cea3383c38e5a74369ad338911aabfb617c",
       "status": "accepted",
       "suite": "rounded-marginal-meter-bounds"
-    },
-    "short-recording-critical-section": {
-      "baseline_commit": "932a4d836ed3d376e87c5ee98a1c6a17dfc76269",
-      "estimate": {
-        "confidence": ".94",
-        "effort_usd": 4,
-        "experiment_usd": 0,
-        "generalisability": ".79",
-        "impact_usd": 58,
-        "implementation_usd": 14,
-        "information_usd": 39,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 55,
-        "tokens": 7600
-      },
-      "evidence": "rsi/evidence/short-recording-critical-section.json",
-      "evidence_sha256": "928a509d81dc25bdd34d8d216a3cbd77f444f21e16470d4e5df00830f7b8d261",
-      "experiment_elapsed_ms": "18",
-      "hypothesis": "The recorder holds a write lock while doing independent verification. Verify outside that lock, then atomically recheck the relevant state and report before replacing the latest checkpoint.",
-      "protocol_anchor": "00e33d148304c6f47dee39817e85f67b5e080a87",
-      "status": "accepted",
-      "suite": "short-recording-critical-section"
     },
     "site-relevant-price-provenance": {
       "baseline_commit": "3ffdba438873e0cfebaa999a6baf94effaf78583",
