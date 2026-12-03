@@ -1,0 +1,328 @@
+{
+  "baseline_commit": "c7eee8afa402a25ab1d5a9b7f0aade95ef5f7515",
+  "candidate_base": "4463488629e1e5d74c58b307afd963b94027e182",
+  "candidate_dirty": false,
+  "elapsed_ms": 433,
+  "passed": true,
+  "protocol_anchor": "5f1b14d90bcef40ede47b85ef4441ede04683d60",
+  "protocol_digest": "0084e3ae4c9b1fd1cb11374ca90e8c6c24fb4af1609cc15550a9db31e9b1bf61",
+  "rows": {
+    "baseline": {
+      "early": 0,
+      "forbidden": {
+        "body": {
+          "error": "forbidden"
+        },
+        "cache": "no-store",
+        "content": "application/json",
+        "status": 403
+      },
+      "forwarded": [
+        "independent",
+        "independent",
+        "independent",
+        "independent",
+        "independent",
+        "independent",
+        "independent",
+        "independent",
+        "independent",
+        "independent",
+        "independent",
+        "independent",
+        "refresh",
+        "summary"
+      ],
+      "holds": 1,
+      "missing": {
+        "body": {
+          "error": "not found"
+        },
+        "cache": "no-store",
+        "content": "application/json",
+        "status": 404
+      },
+      "probes": [
+        {
+          "body": {
+            "payload_version": 1,
+            "service": "catalog"
+          },
+          "cache": "no-store",
+          "content": "application/json",
+          "status": 200
+        },
+        {
+          "body": {
+            "payload_version": 1,
+            "service": "catalog"
+          },
+          "cache": "no-store",
+          "content": "application/json",
+          "status": 200
+        },
+        {
+          "body": {
+            "payload_version": 1,
+            "service": "catalog"
+          },
+          "cache": "no-store",
+          "content": "application/json",
+          "status": 200
+        },
+        {
+          "body": {
+            "payload_version": 1,
+            "service": "catalog"
+          },
+          "cache": "no-store",
+          "content": "application/json",
+          "status": 200
+        },
+        {
+          "body": {
+            "payload_version": 1,
+            "service": "catalog"
+          },
+          "cache": "no-store",
+          "content": "application/json",
+          "status": 200
+        },
+        {
+          "body": {
+            "payload_version": 1,
+            "service": "catalog"
+          },
+          "cache": "no-store",
+          "content": "application/json",
+          "status": 200
+        },
+        {
+          "body": {
+            "payload_version": 1,
+            "service": "catalog"
+          },
+          "cache": "no-store",
+          "content": "application/json",
+          "status": 200
+        },
+        {
+          "body": {
+            "payload_version": 1,
+            "service": "catalog"
+          },
+          "cache": "no-store",
+          "content": "application/json",
+          "status": 200
+        },
+        {
+          "body": {
+            "payload_version": 1,
+            "service": "catalog"
+          },
+          "cache": "no-store",
+          "content": "application/json",
+          "status": 200
+        },
+        {
+          "body": {
+            "payload_version": 1,
+            "service": "catalog"
+          },
+          "cache": "no-store",
+          "content": "application/json",
+          "status": 200
+        },
+        {
+          "body": {
+            "payload_version": 1,
+            "service": "catalog"
+          },
+          "cache": "no-store",
+          "content": "application/json",
+          "status": 200
+        },
+        {
+          "body": {
+            "payload_version": 1,
+            "service": "catalog"
+          },
+          "cache": "no-store",
+          "content": "application/json",
+          "status": 200
+        }
+      ],
+      "refresh": {
+        "body": {
+          "version": 1
+        },
+        "cache": "no-store",
+        "content": "application/json",
+        "status": 200
+      },
+      "summary": {
+        "body": {
+          "version": 1
+        },
+        "cache": "no-store",
+        "content": "application/json",
+        "status": 200
+      },
+      "summary_before_release": false
+    },
+    "candidate": {
+      "early": 12,
+      "forbidden": {
+        "body": {
+          "error": "forbidden"
+        },
+        "cache": "no-store",
+        "content": "application/json",
+        "status": 403
+      },
+      "forwarded": [
+        "refresh",
+        "summary"
+      ],
+      "holds": 1,
+      "missing": {
+        "body": {
+          "error": "not found"
+        },
+        "cache": "no-store",
+        "content": "application/json",
+        "status": 404
+      },
+      "probes": [
+        {
+          "body": {
+            "payload_version": 1,
+            "service": "catalog"
+          },
+          "cache": "no-store",
+          "content": "application/json",
+          "status": 200
+        },
+        {
+          "body": {
+            "payload_version": 1,
+            "service": "catalog"
+          },
+          "cache": "no-store",
+          "content": "application/json",
+          "status": 200
+        },
+        {
+          "body": {
+            "payload_version": 1,
+            "service": "catalog"
+          },
+          "cache": "no-store",
+          "content": "application/json",
+          "status": 200
+        },
+        {
+          "body": {
+            "payload_version": 1,
+            "service": "catalog"
+          },
+          "cache": "no-store",
+          "content": "application/json",
+          "status": 200
+        },
+        {
+          "body": {
+            "payload_version": 1,
+            "service": "catalog"
+          },
+          "cache": "no-store",
+          "content": "application/json",
+          "status": 200
+        },
+        {
+          "body": {
+            "payload_version": 1,
+            "service": "catalog"
+          },
+          "cache": "no-store",
+          "content": "application/json",
+          "status": 200
+        },
+        {
+          "body": {
+            "payload_version": 1,
+            "service": "catalog"
+          },
+          "cache": "no-store",
+          "content": "application/json",
+          "status": 200
+        },
+        {
+          "body": {
+            "payload_version": 1,
+            "service": "catalog"
+          },
+          "cache": "no-store",
+          "content": "application/json",
+          "status": 200
+        },
+        {
+          "body": {
+            "payload_version": 1,
+            "service": "catalog"
+          },
+          "cache": "no-store",
+          "content": "application/json",
+          "status": 200
+        },
+        {
+          "body": {
+            "payload_version": 1,
+            "service": "catalog"
+          },
+          "cache": "no-store",
+          "content": "application/json",
+          "status": 200
+        },
+        {
+          "body": {
+            "payload_version": 1,
+            "service": "catalog"
+          },
+          "cache": "no-store",
+          "content": "application/json",
+          "status": 200
+        },
+        {
+          "body": {
+            "payload_version": 1,
+            "service": "catalog"
+          },
+          "cache": "no-store",
+          "content": "application/json",
+          "status": 200
+        }
+      ],
+      "refresh": {
+        "body": {
+          "version": 1
+        },
+        "cache": "no-store",
+        "content": "application/json",
+        "status": 200
+      },
+      "summary": {
+        "body": {
+          "version": 1
+        },
+        "cache": "no-store",
+        "content": "application/json",
+        "status": 200
+      },
+      "summary_before_release": false
+    }
+  },
+  "suite": "durable-object-independent-routing",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
