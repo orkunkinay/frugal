@@ -218,6 +218,14 @@ A single-owner prototype reduced those 64 additional reads to one. It kept every
 FRUGAL_D1_NODE_ROOT="$d1_lab" python3 benchmarks/rsi_durable_alarm_memo.py --anchor a709080 --baseline 87e2101
 ```
 
+## Measure Durable Object page queries
+
+In the local SQLite runtime, five results and one extra row preserved the ordered page and whether more results were ready. The bounded query materialized six records instead of 10,000 on the dense filter. Both unindexed versions still read 20,011 rows. An index that matched the filter and sort reduced this to six reads, increased the database footprint from 159,744 to 344,064 bytes, and doubled row writes on the tested insert. A primary-key-ordered page also reached six reads using its existing order. The five controls passed in 426 ms. These counters describe the local queries and exclude an account invoice and compute charges. [Page query evidence](../rsi/evidence/durable-object-bounded-cursor.json)
+
+```sh
+FRUGAL_D1_NODE_ROOT="$d1_lab" python3 benchmarks/rsi_durable_cursor.py --anchor dd08ac5 --baseline 686d213
+```
+
 ## Supabase cached and uncached egress
 
 The offline adapter split a synthetic 1,100 GB inclusive total into 300 GB uncached and 800 GB cached. It withheld the result when dates or scopes differed, a needed value was missing, or cached traffic exceeded the reported total. Billing evidence remained unknown in the fixture. No Ambleout egress values were inferred from those controls. [Evidence](../rsi/evidence/supabase-egress-split.json) · [Supabase dashboard meter definitions](https://supabase.com/docs/guides/platform/manage-your-usage/egress)
