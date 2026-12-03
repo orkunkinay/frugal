@@ -1,10 +1,10 @@
 {
-  "candidate_base": "8b455d28e7c4ee15429644e3e20e14ebcd374d18",
+  "candidate_base": "46d3cbb1bd8feefd82832f5ffc610b4c35d42e76",
   "candidate_dirty": false,
-  "elapsed_ms": 721,
+  "elapsed_ms": 894,
   "passed": null,
-  "protocol_anchor": "8b455d28e7c4ee15429644e3e20e14ebcd374d18",
-  "protocol_digest": "73ebfd6ec5d38ee5f24ab32bf0154e8374db88c91ffc01695ad62279d1bff3c3",
+  "protocol_anchor": "46d3cbb1bd8feefd82832f5ffc610b4c35d42e76",
+  "protocol_digest": "35cae4559182048fa204598aa118b41b26ca2f6c415f3896f6230db00a46fa31",
   "rows": {
     "capacity-receipt-loss": {
       "files": null,
@@ -12,13 +12,13 @@
         "blocked": 12,
         "count": 24,
         "quality": true,
-        "reopened": 1,
+        "reopened": 2,
         "retained": [
-          12288,
+          14336,
           12288
         ],
-        "trace": "ce63f14d6a9bc95c87c9be231487ce3cb17e1fed881ee2f964e06afae6d61fbb",
-        "wire": 98304
+        "trace": "89a8e08c5be74f85dd0831956aee31f1863bed10752ee25a78d5b1aa2c7bdc06",
+        "wire": 100352
       },
       "verified": null
     },
