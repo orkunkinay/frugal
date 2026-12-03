@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "scope": "example-coupled-batch",
+  "through": 7,
+  "release": 0,
+  "deadline": 7,
+  "capacity": {
+    "connections": 10
+  },
+  "profile": [
+    {
+      "until": 7,
+      "usage": {
+        "connections": [
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "scenarios": {
+    "scenario-0": {
+      "phases": [
+        {
+          "duration": 2,
+          "demand": {
+            "connections": 3
+          }
+        },
+        {
+          "duration": 5,
+          "demand": {
+            "connections": 3
+          }
+        }
+      ]
+    },
+    "scenario-1": {
+      "phases": [
+        {
+          "duration": 5,
+          "demand": {
+            "connections": 3
+          }
+        },
+        {
+          "duration": 2,
+          "demand": {
+            "connections": 3
+          }
+        }
+      ]
+    }
+  }
+}

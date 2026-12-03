@@ -104,6 +104,8 @@ Frugal checks every phase against all overlapping segments. A guaranteed start f
 
 Use `"duration": [2, 5]` for a phase that can take any whole number of ticks in that range. Frugal guarantees a start only if every timing combination fits the upper load estimates and finishes by the deadline. It reports a possible start when at least one complete timing sequence can fit the lower estimates. Phases run consecutively. A possible start can still fail with a longer run or heavier background demand. [Variable timing evidence](../rsi/evidence/variable-phase-headroom-scheduling.json)
 
+When phase timings or background loads vary together, supply named `scenarios`. Each provides its own phases and may override the shared profile. Capacity, release and deadline remain common. The solver intersects guaranteed starts across the supplied scenarios and combines possible starts across them. In [the coupled example](../examples/coupled-headroom.json), both schedules complete in seven ticks even though their phases take different amounts of time. Separate duration ranges would admit a hypothetical ten-tick run. Include credible variation when choosing the scenario set. [Coupled timing evidence](../rsi/evidence/joint-phase-headroom-scenarios.json)
+
 ## Compare architectures
 
 [Architecture comparison guide](compare-workloads.md#compare-architectures)

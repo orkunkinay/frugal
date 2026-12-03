@@ -164,6 +164,12 @@ The variable-duration extension matched all 140 generated tests against exhausti
 python3 benchmarks/rsi_variable_phase_headroom.py --anchor b267fec --baseline 0f47f2c
 ```
 
+For reviewed timing and load patterns that vary together, Frugal now tests one shared start across named scenarios. Two seven-tick runs shared a guaranteed start. Treating the two phase durations independently would allow a ten-tick run and erase that guarantee. A separate control had a valid start in each scenario and no start that worked in both. All 120 generated combinations matched exhaustive enumeration. The paired run took 23 ms. Coverage depends on the supplied scenarios. [Joint timing evidence](../rsi/evidence/joint-phase-headroom-scenarios.json)
+
+```sh
+python3 benchmarks/rsi_joint_phase_scenarios.py --anchor 699d298 --baseline f114cfd
+```
+
 ## Shared observer polling
 
 A local Query Core 5.108.4 experiment tested whether consolidation would reduce endpoint fetches. Across 30 matched cases, timer registrations fell from 694 to 255 and callbacks from 286 to 182. Both variants initiated 117 mocked query functions. Three rotating traces shifted fetch times enough to change sampled versions. The network savings hypothesis failed. The test used one application cache key at a time, a synthetic clock and mocked latency. It did not measure browser timer throttling, production traffic or infrastructure charges. [Rejected experiment](../rsi/evidence/tanstack-shared-polling-wire-savings.json) · [TanStack polling semantics](https://tanstack.com/query/latest/docs/framework/react/guides/polling)
