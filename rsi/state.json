@@ -161,29 +161,6 @@
       "status": "accepted",
       "suite": "bounded-measured-unit-policy"
     },
-    "budget-observation-threshold-search": {
-      "baseline_commit": "747c0aa75b864b14e470a0db106a2d7810b654ec",
-      "estimate": {
-        "confidence": ".96",
-        "effort_usd": 5,
-        "experiment_usd": 0,
-        "generalisability": ".96",
-        "impact_usd": 184,
-        "implementation_usd": 12,
-        "information_usd": 64,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 68,
-        "tokens": 7350
-      },
-      "evidence": "rsi/evidence/budget-observation-threshold-search.json",
-      "evidence_sha256": "b37e4516d9d28b4d2e96da1f800f70816c0e588c9c1b250b9613c0b2b9aa8950",
-      "experiment_elapsed_ms": "115",
-      "hypothesis": "Budget bounds are monotone in a single reviewed meter. Find which exact meter readings could settle the budget instead of collecting a whole bill or scanning a large quantity grid. Keep an inconclusive middle range when other usage is unavailable.",
-      "protocol_anchor": "eeeb0d8006259b89a1e725867aa91af29b650433",
-      "status": "accepted",
-      "suite": "budget-observation-threshold-search"
-    },
     "budget-reading-value-order": {
       "baseline_commit": "7ebe4e5ee357767436e9d50cf1378c0e61c71433",
       "estimate": {
@@ -229,29 +206,6 @@
       "protocol_anchor": "8a3ada309a0c51616ebb39545a0b416a0d2f3526",
       "status": "accepted",
       "suite": "compact-context-cli-json"
-    },
-    "conditional-shared-usage-delta": {
-      "baseline_commit": "994a1838142067220793c0bad9c3829e02d5b68d",
-      "estimate": {
-        "confidence": ".94",
-        "effort_usd": 5,
-        "experiment_usd": 0,
-        "generalisability": ".98",
-        "impact_usd": 180,
-        "implementation_usd": 15,
-        "information_usd": 55,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 59,
-        "tokens": 7900
-      },
-      "evidence": "rsi/evidence/conditional-shared-usage-delta.json",
-      "evidence_sha256": "7b6687177e7d184ba15345f2f863f9204fb33d2d80aa2ca2368e770013828fda",
-      "experiment_elapsed_ms": "41",
-      "hypothesis": "A demonstrably unchanged but unmeasured bill line need not hide the difference between two architectures. Check whether shared credit can change its sign, and leave unrelated unknowns or mismatched usage unresolved.",
-      "protocol_anchor": "b409a64d05764ca02b02af6932adab606f9892c8",
-      "status": "accepted",
-      "suite": "conditional-shared-usage-delta"
     },
     "conserved-linear-usage-charges": {
       "baseline_commit": "c27e8d178b61b2fe99b4b6bc9ecb77373503deb2",
