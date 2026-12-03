@@ -1,0 +1,42 @@
+{
+  "candidate_base": "e425668e46816713e25b05ec5799ec417254368f",
+  "candidate_dirty": false,
+  "elapsed_ms": 1,
+  "passed": null,
+  "protocol_anchor": "e425668e46816713e25b05ec5799ec417254368f",
+  "protocol_digest": "1adc3f4c97c17419f9fcf6864d54126280e03f230b1c6ee962491277666044db",
+  "rows": {
+    "bad-budget": null,
+    "default": {
+      "bands": [
+        [
+          0,
+          1000000000000,
+          "unknown"
+        ]
+      ],
+      "blockers": [
+        [
+          "rounded-variable-meter"
+        ],
+        [
+          "rounded-variable-meter"
+        ]
+      ],
+      "evaluations": 0,
+      "segments": null,
+      "unresolved": null
+    },
+    "direct": null,
+    "direct-cli": null,
+    "joint": null,
+    "missing": null,
+    "stale": null,
+    "sweep": null,
+    "sweep-cli": null,
+    "zero-budget": null
+  },
+  "suite": "price-rounded-workload-axis",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
