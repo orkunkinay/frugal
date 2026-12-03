@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "unpriced-image-width-frontier": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                      "benchmarks/frozen_checked.py", "engine/git_access.py", "benchmarks/rsi_image_width_mix.py"),
     "matched-image-width-economics": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                       "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "vercel-flat-cdn-capacity": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -297,6 +299,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "unpriced-image-width-frontier": ("rsi/image-width-frontier-protocol-v1.json", "benchmarks/rsi_image_width_frontier.py"),
     "matched-image-width-economics": ("rsi/image-width-mix-protocol-v1.json", "benchmarks/rsi_image_width_mix.py"),
     "vercel-flat-cdn-capacity": ("rsi/vercel-flat-cdn-protocol-v1.json", "benchmarks/rsi_vercel_flat_cdn.py"),
     "drain-spool-file-footprint": ("rsi/drain-spool-files-protocol-v1.json", "benchmarks/rsi_drain_spool_files.py"),
@@ -1043,6 +1046,16 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
         elif suite == "guided-vercel-image-context":
             passed = (rows == contract["expected"] and all(rows[name] == reference[name] for name in contract["unchanged"])
                       and reference["native"] == [["vercel"], ["general-vercel"]])
+        elif suite == "unpriced-image-width-frontier":
+            passed = all(rows[name]["actual"] == rows[name]["oracle"] == reference[name]["oracle"]
+                         and reference[name]["actual"] is None for name in contract["named"])
+            seed, old = rows["seeded"], reference["seeded"]
+            passed &= (len(rows["unpriced"]["actual"]["frontier"]) == 2
+                       and rows["unpriced"]["actual"]["selected"] is None
+                       and rows["priced"]["actual"]["selected"]["widths"] == [320, 640]
+                       and rows["free-delivery"]["actual"]["selected"]["widths"] == [640]
+                       and seed["trials"] == seed["exact"] == contract["trials"] == old["trials"]
+                       and seed["targets"] == old["targets"] and seed["diverse"] == old["diverse"] >= contract["minimum_diverse"])
         elif suite == "matched-image-width-economics":
             passed = True
             for name, expected in contract["expected"].items():

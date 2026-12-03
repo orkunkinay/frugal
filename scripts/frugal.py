@@ -59,6 +59,9 @@ def cli():
     queues = commands.add_parser("replay-queue-operations", help="bound billed queue operations from message cohorts")
     queues.add_argument("cohorts")
 
+    image_widths = commands.add_parser("replay-image-widths", help="compare responsive width and delivery trade-offs")
+    image_widths.add_argument("workload")
+
     cache = commands.add_parser("replay-cache", help="model origin work at different LRU cache sizes")
     cache.add_argument("trace")
 
@@ -294,6 +297,10 @@ def run(args):
         from engine.queue_chunks import replay_queue_operations
 
         return replay_queue_operations(load(args.cohorts)), 0
+    if args.command == "replay-image-widths":
+        from engine.image_widths import replay_image_widths
+
+        return replay_image_widths(load(args.workload)), 0
     if args.command == "replay-cache":
         from engine.cache_replay import replay_cache
 
