@@ -1,16 +1,19 @@
 """Conservative whole-demand ranges with bounded billing-block refinement."""
 
 from fractions import Fraction
+from functools import cache
 from math import ceil, floor
 from typing import Callable, NamedTuple
 
-from .affine_crossover import checked_usage, crossover, rational
+from .affine_crossover import checked_usage, crossover, direction_ranges, rational
 from .cost import billing_increment, marginal_tiers, round_billable_excess
 from .marginal import charge_curve
 
 
 class RoundedArm(NamedTuple):
     continuous: dict
+    continuous_cost: Callable[[int | Fraction], Fraction]
+    continuous_knots: list[Fraction]
     surcharge: Fraction
     increment: Fraction | None
     exact: Callable[[int], Fraction]
@@ -40,13 +43,16 @@ def prepare_rounded_arm(variant, first, last):
     ceiling, after_credit = charge_curve(rate, allowance)
     if ceiling is not None and effective(maximum) > ceiling:
         return None
-    price, _ = after_credit(credit)
+    price, price_boundaries = after_credit(credit)
     surcharge = Fraction(0)
     if block is not None and maximum > allowance:
         surcharge = block * max(Fraction(amount) / Fraction(per) for _, amount, per in marginal_tiers(rate["tiers"]))
 
     def exact(point):
         return fixed + price(effective(offset + slope * point))
+
+    def continuous_cost(point):
+        return fixed + price(offset + slope * point)
 
     def boundaries(low, high, limit):
         if block is None or not slope:
@@ -73,7 +79,9 @@ def prepare_rounded_arm(variant, first, last):
             point = next_point
         return changes
 
-    return RoundedArm(dict(variant, tariff=rate, fixed=fixed), surcharge, block, exact, boundaries)
+    knots = [(boundary - offset) / slope for boundary in price_boundaries] if slope else []
+    return RoundedArm(dict(variant, tariff=rate, fixed=fixed), continuous_cost, knots, surcharge, block,
+                      exact, boundaries)
 
 
 def append_band(bands, first, last, label):
@@ -139,12 +147,12 @@ def rounded_ranges(baseline, candidate, first, last, *, limit):
         return dict(bands=[[first, last, "unknown"]], evaluations=0, segments=0)
     if baseline == candidate:
         return dict(bands=[[first, last, "same"]], evaluations=0, segments=0)
+    knots = (*before.continuous_knots, *after.continuous_knots)
     if not before.surcharge and not after.surcharge:
-        return dict(crossover(before.continuous, after.continuous, first, last), segments=0)
-    pessimistic_baseline = dict(before.continuous, fixed=before.continuous["fixed"] + before.surcharge)
-    pessimistic_candidate = dict(after.continuous, fixed=after.continuous["fixed"] + after.surcharge)
-    lower = crossover(pessimistic_baseline, after.continuous, first, last)
-    upper = crossover(before.continuous, pessimistic_candidate, first, last)
+        return dict(direction_ranges(before.continuous_cost, after.continuous_cost, knots, first, last), segments=0)
+    before_cost, after_cost = cache(before.continuous_cost), cache(after.continuous_cost)
+    lower = direction_ranges(lambda point: before_cost(point) + before.surcharge, after_cost, knots, first, last)
+    upper = direction_ranges(before_cost, lambda point: after_cost(point) + after.surcharge, knots, first, last)
     coarse = envelope_bands(lower["bands"], upper["bands"])
     bands, used, checks = refine_bands(coarse, before, after, limit)
     return dict(bands=bands, evaluations=checks + lower["evaluations"] + upper["evaluations"], segments=used)
