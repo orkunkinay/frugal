@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "suites": {
+    "vercel-image-optimization-tariff": {
+      "scenarios": ["hobby-at-limit", "hobby-transform-over", "hobby-read-over", "hobby-write-over", "hobby-missing", "pro-zero", "pro-covered", "pro-pooled", "pro-missing", "pro-future", "pro-expired", "catalog"],
+      "quality": "Price documented image allowances and on-demand iad1 prices without converting requests into cache units. Model images and compute under one account-wide Pro credit. Keep unsupported or unavailable image use unknown and preserve prior non-image rates exactly.",
+      "expected": {
+        "hobby-at-limit": ["0", "0", "0", [], [], ["0", "0", "0"], ["0", "0", "0"]],
+        "hobby-transform-over": [null, "0", "0", ["web/image_transformations"], [], [null, "0", "0"], ["0", "0", "0"]],
+        "hobby-read-over": [null, "0", "0", ["web/image_cache_reads"], [], ["0", null, "0"], ["0", "0", "0"]],
+        "hobby-write-over": [null, "0", "0", ["web/image_cache_writes"], [], ["0", "0", null], ["0", "0", "0"]],
+        "hobby-missing": [null, "0", "0", ["web/image_cache_reads"], [], ["0", null, "0"], ["0", null, "0"]],
+        "pro-zero": ["20", "20", "0", [], [], ["0", "0", "0"], [null, null, null]],
+        "pro-covered": ["20", "20", "15.4", [], [], ["5", "0.4", "4"], [null, null, null]],
+        "pro-pooled": ["27.4", "27.4", "20", [], [], ["5", "0.4", "4"], [null, null, null]],
+        "pro-missing": [null, "23.4", "20", ["web/image_cache_writes"], [], ["5", "0.4", null], [null, null, null]],
+        "pro-future": ["27.4", "27.4", "20", [], ["web"], ["5", "0.4", "4"], [null, null, null]],
+        "pro-expired": ["27.4", "27.4", "20", [], ["web"], ["5", "0.4", "4"], [null, null, null]]
+      },
+      "sources": {
+        "hobby": ["https://vercel.com/docs/image-optimization/limits-and-pricing"],
+        "pro": ["https://vercel.com/docs/image-optimization/limits-and-pricing", "https://vercel.com/docs/pricing/regional-pricing/iad1", "https://vercel.com/docs/plans/pro-plan#monthly-credit"]
+      }
+    }
+  }
+}

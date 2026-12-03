@@ -1255,6 +1255,24 @@
       "status": "accepted",
       "suite": "vercel-beta-schedules"
     },
+    "vercel-image-optimization-tariff": {
+      "estimate": {
+        "confidence": ".97",
+        "effort_usd": 4,
+        "experiment_usd": 0,
+        "generalisability": ".96",
+        "impact_usd": 180,
+        "implementation_usd": 10,
+        "information_usd": 54,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 50,
+        "tokens": 6700
+      },
+      "hypothesis": "Separate image transformations and global cache units from requests and transfer. Reuse the existing Vercel account profiles so image and compute usage receive the monthly credit once, and verify both Hobby limit crossings and Pro credit consumption.",
+      "status": "queued",
+      "suite": "vercel-image-optimization-tariff"
+    },
     "wrangler-observability-declaration-evidence": {
       "baseline_commit": "1f9ee3691fbb3232ebccfcb5062d15874ecd1c6e",
       "estimate": {
