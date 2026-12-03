@@ -279,22 +279,6 @@
         "budget"
       ]
     },
-    "count-documented-r2-failures-separately": {
-      "conditions": "Evaluation prototype uses distinct, matched physical response records alongside delivered success events. Count only documented action and status-code combinations. Check SDK retries, response provenance, coverage and storage class before pricing. No actual bill was measured.",
-      "evidence": "rsi/evidence/r2-hidden-failure-charge-evidence.json",
-      "lesson": "The local replay recovered 43 of 61 missed Class A quota breaches across 100 cases. A contention trace showed one logged write and 16 counted Class A attempts. Ambiguous 4xx and 5xx exposures stayed unresolved.",
-      "requires_evidence_topics": [
-        "r2"
-      ],
-      "status": "validated",
-      "tags": [
-        "r2",
-        "cloudflare",
-        "billing",
-        "measurement",
-        "observability"
-      ]
-    },
     "distinct-relevant-finding-topics": {
       "conditions": "Retain existing finding order. Guided retrieval inspects at most 64 findings and stops after eight expand the known topics. Results beyond the window still need deliberate review, and the byte cap remains separate.",
       "evidence": "rsi/evidence/bounded-finding-topic-diversity.json",
@@ -304,21 +288,6 @@
         "context",
         "analysis",
         "overhead"
-      ]
-    },
-    "distinguish-r2-from-generic-s3-endpoint": {
-      "conditions": "Look for direct module-level S3Client configuration with a supported explicit host. Aliases and simple account templates are supported. Environment-only options, dynamic construction and other clients need user evidence. Static evidence does not establish calls or storage billing.",
-      "evidence": "rsi/evidence/cloudflare-r2-sdk-endpoint-evidence.json",
-      "lesson": "Eight explicit R2 cases added a distinct service signal in full and brief scans without extra file reads. Twelve controls with other, ambiguous, or indirect endpoints stayed unchanged. The report kept account, endpoint and credential strings private.",
-      "requires_evidence_topics": [
-        "r2"
-      ],
-      "status": "validated",
-      "tags": [
-        "cloudflare",
-        "r2",
-        "storage",
-        "discovery"
       ]
     },
     "drain-relay-break-even-at-equal-destinations": {
@@ -737,22 +706,6 @@
         "pricing",
         "budget",
         "analysis"
-      ]
-    },
-    "trace-explicit-boto3-r2-client": {
-      "conditions": "Inspect supported direct module-level boto3 S3 initialization and stable imports. Review environment-provided hosts, runtime factories, SDK wrappers and observed usage separately.",
-      "evidence": "rsi/evidence/cloudflare-r2-boto3-endpoint-evidence.json",
-      "lesson": "Six Python R2 fixtures gained a provider and graph signal with the same file reads, parse count and findings. Thirteen other cases stayed unchanged, and account and credential strings were absent from reports.",
-      "requires_evidence_topics": [
-        "r2"
-      ],
-      "status": "validated",
-      "tags": [
-        "cloudflare",
-        "r2",
-        "storage",
-        "discovery",
-        "python"
       ]
     },
     "use-positive-volume-bounds-for-measured-rates": {

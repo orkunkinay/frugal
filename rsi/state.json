@@ -299,52 +299,6 @@
       "status": "accepted",
       "suite": "cloudflare-queues-monthly-pricing"
     },
-    "cloudflare-r2-boto3-endpoint-evidence": {
-      "baseline_commit": "e7a1627227dcf48967334f335d09a42b3b0fb128",
-      "estimate": {
-        "confidence": ".9",
-        "effort_usd": 5,
-        "experiment_usd": 0,
-        "generalisability": ".94",
-        "impact_usd": 104,
-        "implementation_usd": 13,
-        "information_usd": 37,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 65,
-        "tokens": 6500
-      },
-      "evidence": "rsi/evidence/cloudflare-r2-boto3-endpoint-evidence.json",
-      "evidence_sha256": "c1b962b43e1e511e945378d4c8f9aaa5f5152cb5c64c373546fda2d9d872912b",
-      "experiment_elapsed_ms": "17",
-      "hypothesis": "Reuse the Python AST scan to recognize equivalent direct boto3 S3 endpoints, covering externally hosted Python without broadening generic boto3 into R2.",
-      "protocol_anchor": "311a5693fc5fc75720f00281daa978c81f87892c",
-      "status": "accepted",
-      "suite": "cloudflare-r2-boto3-endpoint-evidence"
-    },
-    "cloudflare-r2-sdk-endpoint-evidence": {
-      "baseline_commit": "d2290e66b5db3e8f5975b997af731426bbaa47e0",
-      "estimate": {
-        "confidence": ".89",
-        "effort_usd": 5,
-        "experiment_usd": 0,
-        "generalisability": ".92",
-        "impact_usd": 108,
-        "implementation_usd": 14,
-        "information_usd": 43,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 65,
-        "tokens": 6900
-      },
-      "evidence": "rsi/evidence/cloudflare-r2-sdk-endpoint-evidence.json",
-      "evidence_sha256": "49df0bf622235b853cf4780807f02cba223351d795376d421017df7725e13b8d",
-      "experiment_elapsed_ms": "75",
-      "hypothesis": "A supported literal S3 endpoint configured on a directly imported client can distinguish Cloudflare R2 from generic object storage outside Workers without revealing credentials or reading extra files.",
-      "protocol_anchor": "53031408e5c97679e491ed6331f683ab733338fe",
-      "status": "accepted",
-      "suite": "cloudflare-r2-sdk-endpoint-evidence"
-    },
     "compact-context-cli-json": {
       "baseline_commit": "8e1ef22c07d7fe8815f7693b1da39e4de2bc1d2a",
       "estimate": {
@@ -529,6 +483,24 @@
       "status": "accepted",
       "suite": "d1-query-row-evidence"
     },
+    "d1-storage-database-tariff": {
+      "estimate": {
+        "confidence": ".94",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".68",
+        "impact_usd": 26,
+        "implementation_usd": 2,
+        "information_usd": 9,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 16,
+        "tokens": 2200
+      },
+      "hypothesis": "Add dated D1 storage and full-month database tariffs so reviewed inventory changes can be evaluated alongside row charges and one Workers fee.",
+      "status": "queued",
+      "suite": "d1-storage-database-tariff"
+    },
     "decision-led-joint-credit-refinement": {
       "baseline_commit": "0870c199838679373f935c26988fd3a0a41bc624",
       "estimate": {
@@ -551,24 +523,6 @@
       "protocol_anchor": "31d8f79a02268eadae14bdeb5746670eaefb6be4",
       "status": "accepted",
       "suite": "decision-led-joint-credit-refinement"
-    },
-    "d1-storage-database-tariff": {
-      "estimate": {
-        "confidence": ".94",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".68",
-        "impact_usd": 26,
-        "implementation_usd": 2,
-        "information_usd": 9,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 16,
-        "tokens": 2200
-      },
-      "hypothesis": "Add dated D1 storage and full-month database tariffs so reviewed inventory changes can be evaluated alongside row charges and one Workers fee.",
-      "status": "queued",
-      "suite": "d1-storage-database-tariff"
     },
     "defer-audit-history-until-valid-report": {
       "baseline_commit": "0628a3977723116d6ba2bd90580d357ddf23d998",
@@ -955,29 +909,6 @@
       "protocol_anchor": "3872b7b7e9e5a582352a6f183d879dcb68a8ec02",
       "status": "accepted",
       "suite": "queue-per-message-chunk-accounting"
-    },
-    "r2-hidden-failure-charge-evidence": {
-      "baseline_commit": "830c9c2c692236dbcbc5f321ec1bcb10a19f6a99",
-      "estimate": {
-        "confidence": ".94",
-        "effort_usd": 5,
-        "experiment_usd": 0,
-        "generalisability": ".89",
-        "impact_usd": 126,
-        "implementation_usd": 11,
-        "information_usd": 46,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 64,
-        "tokens": 6600
-      },
-      "evidence": "rsi/evidence/r2-hidden-failure-charge-evidence.json",
-      "evidence_sha256": "526a4a5b1c48a963422e2fafb5300ec75d3b9889b90356aefe8d024aaa26a90c",
-      "experiment_elapsed_ms": "6",
-      "hypothesis": "A reviewed count of documented physical R2 failure responses can establish spend-relevant work hidden by delivered access logs without treating every failed request as charged.",
-      "protocol_anchor": "486fe0971ab66ac3bf47db8d5e54a920e7b55d3d",
-      "status": "accepted",
-      "suite": "r2-hidden-failure-charge-evidence"
     },
     "r2-partial-data-access-evidence": {
       "baseline_commit": "b4123abe7028c94ec540bc79609d60bf56bc0764",
