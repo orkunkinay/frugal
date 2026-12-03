@@ -35,6 +35,7 @@ MAX_ENTRIES = 40_000
 MAX_DIRECTORIES = 2000
 MAX_SCAN_BYTES = 64 * 1024 * 1024
 MAX_SIGNALS_PER_FILE = 256
+MAX_ALIAS_PREFIXES = 32
 
 # Rule text is fixed. Reports never contain snippets or literal values from source.
 RULES = {
@@ -1030,6 +1031,20 @@ def local_aliases(source):
             all(isinstance(item, str) and not Path(item).is_absolute() for item in targets)]
 
 
+def local_import_prefixes(aliases):
+    """Reject impossible aliases only when the complete screen is small."""
+    prefixes = set()
+    for entries in aliases.values():
+        for alias, _, _ in entries:
+            prefix = alias.partition("*")[0]
+            if not prefix:
+                return None
+            prefixes.add(prefix)
+            if len(prefixes) > MAX_ALIAS_PREFIXES:
+                return None
+    return ("./", "../", *sorted(prefixes))
+
+
 def resolve_import(directory, module, aliases, root, names):
     targets = [(directory, module)] if module.startswith(("./", "../")) else []
     if not targets:
@@ -1098,6 +1113,7 @@ def scan(root, base=None, *, focus=False, brief=None):
                         aliases[path.parent] = local_aliases(source)
                 except (ValueError, AttributeError, RecursionError):
                     pass
+    import_screen = local_import_prefixes(aliases) if build_graph else None
     hosting_roots = {}
     cron_configs = {}
     schedule_configs = {}
@@ -1316,9 +1332,12 @@ def scan(root, base=None, *, focus=False, brief=None):
                 signal(name, line, vercel, "schedule-sdk")
             if not build_graph:
                 continue
-            imported = (resolve_python_import(path, package, root, names)
-                        if path.suffix == ".py" and package.startswith(".")
-                        else project_import(path.parent, package))
+            if path.suffix == ".py" and package.startswith("."):
+                imported = resolve_python_import(path, package, root, names)
+            elif import_screen is None or package.startswith(import_screen):
+                imported = project_import(path.parent, package)
+            else:
+                continue
             if imported:
                 nodes[file_id] = "file"
                 nodes["file:" + imported] = "file"
