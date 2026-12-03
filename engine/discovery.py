@@ -81,6 +81,11 @@ RULES = {
                      "Separate public stable data from request-specific rendering and check cache eligibility.",
                      "Static variants introduce regeneration and possible staleness. Preserve authentication and SEO.",
                      "Compare cache status, pairwise output correctness, origin bytes, and function invocations."),
+    "static-build-fetch": ("medium", "medium", "medium", "A static route parameter generator explicitly calls fetch with an HTTP URL.",
+                           "builds × parent parameter sets × uncached downstream calls and response bytes",
+                           "Measure per-group reads and compare a complete route publication when the same public scope and freshness permit.",
+                           "Fewer requests can carry more bytes. Incomplete publication can omit required pages.",
+                           "Compare local build call and body counters and verify every independently expected exported route."),
     "cache-bypass": ("medium", "medium", "medium", "A fetch specifies no-store.",
                      "fetches × uncached fraction × downstream bytes and execution",
                      "Investigate a bounded cache only where keying and staleness are safe.",
@@ -158,7 +163,7 @@ JS_PATTERNS = {
 }
 # Masking erases source text with spaces, so it cannot create these literals.
 JS_SOURCE_MARKERS = tuple(dict.fromkeys((
-    "import", "from", "require", "process.env.", "for", ".map", "setInterval",
+    "import", "from", "require", "process.env.", "for", ".map", "setInterval", "generateStaticParams",
     *(marker for markers, _ in JS_PATTERNS.values() for marker in markers),
 )))
 JS_NAME = r"[A-Za-z_$][\w$]{0,63}"
@@ -1350,6 +1355,11 @@ def scan(root, base=None, *, focus=False, brief=None):
 
                 observations.extend(("durable-object-external-gate", bisect_right(starts, position))
                                     for position in islice(gated_external_waits(source, code), MAX_SIGNALS_PER_FILE + 1))
+            if "generateStaticParams" in code and "fetch" in code:
+                from .next_build import build_fetches
+
+                observations.extend(("static-build-fetch", bisect_right(starts, position))
+                                    for position in islice(build_fetches(name, source, code), MAX_SIGNALS_PER_FILE + 1))
             projections, bodyless = (), ()
             if "@supabase/" in source and ("select" in code or "channel" in code):
                 projections, bodyless, transports, limited = supabase_operations(code, source)
