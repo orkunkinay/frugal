@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "conserved-linear-usage-charges": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                      "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "bounded-exact-queue-search": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                    "benchmarks/frozen_checked.py", "engine/git_access.py", "benchmarks/rsi_scheduler.py"),
     "next-image-import-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -342,6 +344,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "conserved-linear-usage-charges": ("rsi/conserved-usage-protocol-v1.json", "benchmarks/rsi_conserved_usage.py"),
     "bounded-exact-queue-search": ("rsi/short-plan-search-protocol-v1.json", "benchmarks/rsi_short_plan_search.py"),
     "next-image-import-evidence": ("rsi/next-image-import-protocol-v1.json", "benchmarks/rsi_next_image_imports.py"),
     "prepared-robust-reading-plan": ("rsi/prepared-reading-plan-protocol-v1.json", "benchmarks/rsi_prepared_reading_plan.py"),
@@ -1104,6 +1107,15 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "conserved-linear-usage-charges":
+            passed = all(len(cases) == len(reference[name]) and all(
+                row["actual"] == row["target"] and dict(row, actual=None) == old
+                for row, old in zip(cases, reference[name])) for name, cases in rows.items())
+            seeded = rows["seeded"]
+            passed &= (len(seeded) == contract["trials"] and all(
+                rows[name][0]["actual"] == target for name, target in contract["expected"].items()) and sum(
+                row["box"][2] == "uncertain" and row["actual"][2] != "uncertain" for row in seeded
+            ) >= contract["minimum_resolved"])
         elif suite == "bounded-exact-queue-search":
             passed = all(len(cases) == len(reference[name]) and all(
                 candidate["exact"] is True and candidate["digest"] == old["digest"] and old["branches"] == 0

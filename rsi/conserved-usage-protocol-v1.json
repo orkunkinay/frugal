@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "suites": {
+    "conserved-linear-usage-charges": {
+      "scenarios": ["within", "above", "different-caps", "same-price", "credit-covers", "repeating-rate", "impossible", "large-total", "seeded"],
+      "quality": "Evaluate an exact conserved whole-unit partition with linear nonnegative prices and the same credit eligibility for all its buckets. Compare with independent exhaustive allocation and interval-only pricing. Reject impossible allocations, preserve exact rational cutoffs, and test a large total without enumerating units.",
+      "expected": {
+        "within": ["40", "220", "within"],
+        "above": ["40", "220", "above"],
+        "same-price": ["34", "34", "within"],
+        "credit-covers": ["0", "0", "within"],
+        "repeating-rate": ["1/3", "2/3", "within"],
+        "impossible": "invalid",
+        "large-total": ["1999999999990", "5999999999990", "within"]
+      },
+      "trials": 100,
+      "minimum_resolved": 10
+    }
+  }
+}
