@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "suites": {
+    "drain-spool-file-footprint": {
+      "scenarios": ["small-healthy", "small-dual", "one-sink", "dual-default", "dual-frequent", "dual-append", "capacity-receipt-loss", "seeded"],
+      "named": ["small-healthy", "small-dual", "one-sink", "dual-default", "dual-frequent", "dual-append", "capacity-receipt-loss"],
+      "quality": "Keep identical acknowledged payloads, delivery times and network attempts. Sample same-host main file and WAL lengths using 4 KiB pages under published checkpoint variants. Retain cases where logical bytes do not predict the file-size direction and compare checkpoint timing separately from payload sharing.",
+      "trials": 30,
+      "minimum_decreases": 20,
+      "minimum_logical_ties": 3
+    }
+  }
+}
