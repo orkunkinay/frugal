@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "suites": {
+    "supabase-realtime-transport-discovery": {
+      "scenarios": [
+        "direct-http",
+        "subscribed",
+        "declared-http",
+        "declared-subscribe",
+        "alias",
+        "unopened",
+        "implicit-send",
+        "dotted-factory",
+        "wrong-client",
+        "escaped-client",
+        "escaped-channel",
+        "shadowed-client",
+        "shadowed-channel",
+        "masked",
+        "projection-control",
+        "mixed-projection",
+        "unrelated-method",
+        "separate-routes"
+      ],
+      "expected": {
+        "direct-http": {
+          "app/api/example/route.ts": {
+            "supabase-realtime-broadcast": [
+              3,
+              "realtime-http-broadcast",
+              [
+                "realtime_messages"
+              ]
+            ]
+          }
+        },
+        "subscribed": {
+          "app/api/example/route.ts": {
+            "supabase-realtime-subscriptions": [
+              3,
+              "realtime-subscription",
+              [
+                "realtime_messages",
+                "realtime_peak_connections"
+              ]
+            ]
+          }
+        },
+        "declared-http": {
+          "app/api/example/route.ts": {
+            "supabase-realtime-broadcast": [
+              4,
+              "realtime-http-broadcast",
+              [
+                "realtime_messages"
+              ]
+            ]
+          }
+        },
+        "declared-subscribe": {
+          "app/api/example/route.ts": {
+            "supabase-realtime-subscriptions": [
+              5,
+              "realtime-subscription",
+              [
+                "realtime_messages",
+                "realtime_peak_connections"
+              ]
+            ]
+          }
+        },
+        "alias": {
+          "app/api/example/route.ts": {
+            "supabase-realtime-broadcast": [
+              3,
+              "realtime-http-broadcast",
+              [
+                "realtime_messages"
+              ]
+            ],
+            "supabase-realtime-subscriptions": [
+              3,
+              "realtime-subscription",
+              [
+                "realtime_messages",
+                "realtime_peak_connections"
+              ]
+            ]
+          }
+        },
+        "mixed-projection": {
+          "app/api/example/route.ts": {
+            "supabase-realtime-subscriptions": [
+              4,
+              "realtime-subscription",
+              [
+                "realtime_messages",
+                "realtime_peak_connections"
+              ]
+            ]
+          }
+        },
+        "separate-routes": {
+          "app/api/example/route.ts": {
+            "supabase-realtime-broadcast": [
+              3,
+              "realtime-http-broadcast",
+              [
+                "realtime_messages"
+              ]
+            ]
+          },
+          "app/api/socket/route.ts": {
+            "supabase-realtime-subscriptions": [
+              3,
+              "realtime-subscription",
+              [
+                "realtime_messages",
+                "realtime_peak_connections"
+              ]
+            ]
+          }
+        }
+      },
+      "quality": "Trace explicit REST broadcasts and joined channels from reviewed SDK client bindings as separate potential meter sets. Preserve unrelated queries and provider imports and source reads. Neither an unjoined channel, an implicit sender, a shadowed or escaped reference nor masked text establishes transport evidence."
+    }
+  }
+}

@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "supabase-realtime-transport-discovery": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
+                                              "engine/git_access.py"),
     "supabase-realtime-send-only-transport": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
                                               "engine/git_access.py", "benchmarks/supabase_realtime_local/publishers.mjs",
                                               "benchmarks/supabase_realtime_local/package-lock.json",
@@ -532,6 +534,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "supabase-realtime-transport-discovery": ("rsi/supabase-realtime-discovery-protocol-v1.json",
+                                              "benchmarks/rsi_supabase_realtime_discovery.py"),
     "supabase-realtime-send-only-transport": ("rsi/supabase-send-only-protocol-v1.json",
                                               "benchmarks/rsi_supabase_send_only.py"),
     "supabase-realtime-usage-rating": ("rsi/supabase-realtime-rating-protocol-v1.json",
@@ -1597,6 +1601,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None, wo
             from benchmarks.rsi_node_provider_aliases import compare as compare_node_providers
 
             passed = compare_node_providers(rows, reference, contract)
+        elif suite == "supabase-realtime-transport-discovery":
+            from benchmarks.rsi_supabase_realtime_discovery import compare as compare_supabase_transport
+
+            passed = compare_supabase_transport(rows, reference, contract)
         elif suite == "supabase-realtime-send-only-transport":
             from benchmarks.rsi_supabase_send_only import compare as compare_supabase_send_only
 
