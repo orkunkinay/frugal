@@ -1,0 +1,56 @@
+{
+  "candidate_base": "25dbfbbf403d6f4df24c8088829b1271a912b7fa",
+  "candidate_dirty": false,
+  "elapsed_ms": 1,
+  "passed": null,
+  "protocol_anchor": "25dbfbbf403d6f4df24c8088829b1271a912b7fa",
+  "protocol_digest": "c48f05ae0caae54644218fe570783e695e1f65fd8db9f7fd3434b857d8958369",
+  "rows": {
+    "cli": null,
+    "coupled-windows": {
+      "period_average_fits": true,
+      "result": null
+    },
+    "flexible": {
+      "period_average_fits": true,
+      "result": null
+    },
+    "forced-over-two-days": {
+      "period_average_fits": true,
+      "result": null
+    },
+    "generated": {
+      "matched": 0,
+      "oracle": "c1a490ecc9905b1ae357138564f42f4233b58e65d2c412ebc6929f48e59c2efe",
+      "trials": 120
+    },
+    "guaranteed": {
+      "period_average_fits": true,
+      "result": null
+    },
+    "incomplete": {
+      "period_average_fits": false,
+      "result": null
+    },
+    "invalid": null,
+    "large": {
+      "period_average_fits": true,
+      "result": null
+    },
+    "midnight-crossing": {
+      "period_average_fits": true,
+      "result": null
+    },
+    "partial-exceeds": {
+      "period_average_fits": false,
+      "result": null
+    },
+    "zero": {
+      "period_average_fits": true,
+      "result": null
+    }
+  },
+  "suite": "daily-quota-window-bounds",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
