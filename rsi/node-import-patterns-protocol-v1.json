@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "suites": {
+    "node-local-package-import-patterns": {
+      "scenarios": ["simple", "long-prefix", "long-suffix", "nested-capture", "replace-twice", "empty-capture", "blocked-exact", "conditional-exact", "conditional-pattern", "unsafe-capture", "trailing-slash", "exact", "partial-map"],
+      "quality": "Use the same exact-key and wildcard specificity order as Node for safe local targets. A selected conditional or null mapping must suppress broader simple patterns. Validate captured path segments and reject trailing slash specifiers. Preserve existing read counts, and avoid wildcard inference from incomplete package maps.",
+      "expected": {
+        "simple": {"imports": ["lib/cost.mjs"], "runtime": "lib/cost.mjs"},
+        "long-prefix": {"imports": ["chosen/cost.mjs"], "runtime": "chosen/cost.mjs"},
+        "long-suffix": {"imports": ["chosen/cost.mjs"], "runtime": "chosen/cost.mjs"},
+        "nested-capture": {"imports": ["chosen/alpha/cost.mjs"], "runtime": "chosen/alpha/cost.mjs"},
+        "replace-twice": {"imports": ["chosen/cost/copy-cost.mjs"], "runtime": "chosen/cost/copy-cost.mjs"},
+        "empty-capture": {"imports": [], "runtime": "ERR_PACKAGE_IMPORT_NOT_DEFINED"},
+        "blocked-exact": {"imports": [], "runtime": "ERR_PACKAGE_IMPORT_NOT_DEFINED"},
+        "conditional-exact": {"imports": [], "runtime": "chosen/cost.mjs"},
+        "conditional-pattern": {"imports": [], "runtime": "chosen/cost.mjs"},
+        "unsafe-capture": {"imports": [], "runtime": "ERR_INVALID_MODULE_SPECIFIER"},
+        "trailing-slash": {"imports": [], "runtime": "ERR_INVALID_MODULE_SPECIFIER"},
+        "exact": {"imports": ["lib/cost.mjs"], "runtime": "lib/cost.mjs"},
+        "partial-map": {"imports": [], "runtime": "lib/cost.mjs", "truncated": true}
+      }
+    }
+  }
+}
