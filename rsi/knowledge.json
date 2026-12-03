@@ -417,6 +417,17 @@
         "storage"
       ]
     },
+    "omit-inactive-meter-price-reasons": {
+      "conditions": "Use conservative usage intervals for declared model values and prune only when a meter stays in one priced segment or block. Withhold pruning for missing or unsupported arithmetic and keep ordinary equation and shared credit signals.",
+      "evidence": "rsi/evidence/inactive-tariff-pair-pruning.json",
+      "lesson": "The optional pass removed 59 of 100 inactive allowance cases and retained all nonzero price interactions in the controlled workload. It preserved potential effects at valid tier and billing-block transitions and called no scenario price calculations.",
+      "status": "validated",
+      "tags": [
+        "analysis",
+        "billing",
+        "measurement"
+      ]
+    },
     "optional-batch-coverage-with-completion-floor": {
       "conditions": "Restrict scheduling to already-ready authorized work with caller-supplied costs. Keep mandatory work fixed, preserve tenant-local order, and compare equal resource limits. Recheck admission in the real governor. Across batches, changing demand or shared ledger contention can alter outcomes.",
       "evidence": "rsi/evidence/bounded-batch-service-coverage.json",

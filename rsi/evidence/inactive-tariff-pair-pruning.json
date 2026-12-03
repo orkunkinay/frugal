@@ -1,0 +1,187 @@
+{
+  "baseline_commit": "67759d9088c06c3189cc718e43dedb93e621a600",
+  "candidate_base": "6176a979def203a06d4d4be6d57ef4058704227e",
+  "candidate_dirty": false,
+  "elapsed_ms": 9,
+  "passed": true,
+  "protocol_anchor": "d2c355df35b3eee877f9e1a3c4de347214d40e32",
+  "protocol_digest": "6822bb27ab8a1ba4de97f3d7b76a02f13724897f51061e1be47425a91edb27bb",
+  "rows": {
+    "above": {
+      "inactive_meters": 1,
+      "original": [
+        [
+          "meter-pricing"
+        ]
+      ],
+      "pruned": [],
+      "quote_calls": 0
+    },
+    "at-bottom": {
+      "inactive_meters": 1,
+      "original": [
+        [
+          "meter-pricing"
+        ]
+      ],
+      "pruned": [],
+      "quote_calls": 0
+    },
+    "at-top": {
+      "inactive_meters": 1,
+      "original": [
+        [
+          "meter-pricing"
+        ]
+      ],
+      "pruned": [],
+      "quote_calls": 0
+    },
+    "below": {
+      "inactive_meters": 1,
+      "original": [
+        [
+          "meter-pricing"
+        ]
+      ],
+      "pruned": [],
+      "quote_calls": 0
+    },
+    "credit-still-active": {
+      "inactive_meters": 1,
+      "original": [
+        [
+          "account-credit",
+          "meter-pricing"
+        ]
+      ],
+      "pruned": [
+        [
+          "account-credit"
+        ]
+      ],
+      "quote_calls": 0
+    },
+    "crosses-blocks": {
+      "inactive_meters": 0,
+      "original": [
+        [
+          "meter-pricing"
+        ]
+      ],
+      "pruned": [
+        [
+          "meter-pricing"
+        ]
+      ],
+      "quote_calls": 0
+    },
+    "crossing": {
+      "inactive_meters": 0,
+      "original": [
+        [
+          "meter-pricing"
+        ]
+      ],
+      "pruned": [
+        [
+          "meter-pricing"
+        ]
+      ],
+      "quote_calls": 0
+    },
+    "denominator-gap": {
+      "inactive_meters": 0,
+      "original": [
+        [
+          "meter-pricing",
+          "nonlinear-term"
+        ]
+      ],
+      "pruned": [
+        [
+          "meter-pricing",
+          "nonlinear-term"
+        ]
+      ],
+      "quote_calls": 0
+    },
+    "fixed-block": {
+      "inactive_meters": 1,
+      "original": [
+        [
+          "meter-pricing"
+        ]
+      ],
+      "pruned": [],
+      "quote_calls": 0
+    },
+    "missing-value": {
+      "inactive_meters": 0,
+      "original": [
+        [
+          "meter-pricing"
+        ]
+      ],
+      "pruned": [
+        [
+          "meter-pricing"
+        ]
+      ],
+      "quote_calls": 0
+    },
+    "nonlinear-term": {
+      "inactive_meters": 1,
+      "original": [
+        [
+          "meter-pricing",
+          "nonlinear-term"
+        ]
+      ],
+      "pruned": [
+        [
+          "nonlinear-term"
+        ]
+      ],
+      "quote_calls": 0
+    },
+    "repeating-quotient": {
+      "inactive_meters": 0,
+      "original": [
+        [
+          "meter-pricing"
+        ]
+      ],
+      "pruned": [
+        [
+          "meter-pricing"
+        ]
+      ],
+      "quote_calls": 0
+    },
+    "seeded": {
+      "cases": 100,
+      "false_pruned": 0,
+      "matches": 100,
+      "removed": 59,
+      "targets": "31b8aba996aaf5f4dc80f1de972aac1aa4953b8608d3acb142c6de0e0c1c3de9"
+    },
+    "tier-boundary": {
+      "inactive_meters": 0,
+      "original": [
+        [
+          "meter-pricing"
+        ]
+      ],
+      "pruned": [
+        [
+          "meter-pricing"
+        ]
+      ],
+      "quote_calls": 0
+    }
+  },
+  "suite": "inactive-tariff-pair-pruning",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
