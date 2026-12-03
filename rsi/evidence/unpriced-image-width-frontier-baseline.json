@@ -1,0 +1,260 @@
+{
+  "candidate_base": "2efd3c66384102af7190bab1e32013703112d627",
+  "candidate_dirty": false,
+  "elapsed_ms": 10,
+  "passed": null,
+  "protocol_anchor": "2efd3c66384102af7190bab1e32013703112d627",
+  "protocol_digest": "502b22f1c565c88136a1d86cdb05ca0abac04d2b2654d9ea4ec31a76f15d0ac2",
+  "rows": {
+    "aggregate-cap": {
+      "actual": null,
+      "oracle": {
+        "cases": 2,
+        "feasible_menus": 1,
+        "frontier": [
+          {
+            "transfer_bytes": 2224,
+            "variants": 2,
+            "widths": [
+              320,
+              640
+            ]
+          }
+        ],
+        "full_menu": {
+          "transfer_bytes": 2224,
+          "variants": 2,
+          "widths": [
+            320,
+            640
+          ]
+        },
+        "private": true,
+        "selected": null,
+        "status": "feasible",
+        "total_requests": 2
+      }
+    },
+    "coded-size": {
+      "actual": null,
+      "oracle": {
+        "cases": 2,
+        "feasible_menus": 2,
+        "frontier": [
+          {
+            "transfer_bytes": 153600,
+            "variants": 1,
+            "widths": [
+              640
+            ]
+          }
+        ],
+        "full_menu": {
+          "transfer_bytes": 159600,
+          "variants": 2,
+          "widths": [
+            320,
+            640
+          ]
+        },
+        "private": true,
+        "selected": null,
+        "status": "feasible",
+        "total_requests": 32
+      }
+    },
+    "free-delivery": {
+      "actual": null,
+      "oracle": {
+        "cases": 2,
+        "feasible_menus": 2,
+        "frontier": [
+          {
+            "transfer_bytes": 2002000000,
+            "variants": 1,
+            "widths": [
+              640
+            ]
+          },
+          {
+            "transfer_bytes": 22000000,
+            "variants": 2,
+            "widths": [
+              320,
+              640
+            ]
+          }
+        ],
+        "full_menu": {
+          "transfer_bytes": 22000000,
+          "variants": 2,
+          "widths": [
+            320,
+            640
+          ]
+        },
+        "private": true,
+        "selected": {
+          "modeled_usd": "0.00005",
+          "transfer_bytes": 2002000000,
+          "variants": 1,
+          "widths": [
+            640
+          ]
+        },
+        "status": "feasible",
+        "total_requests": 10010
+      }
+    },
+    "incomplete-rates": {
+      "actual": null,
+      "oracle": "invalid"
+    },
+    "no-safe-width": {
+      "actual": null,
+      "oracle": {
+        "cases": 1,
+        "feasible_menus": 0,
+        "frontier": [],
+        "full_menu": null,
+        "private": true,
+        "selected": null,
+        "status": "no-known-feasible-menu",
+        "total_requests": 1
+      }
+    },
+    "priced": {
+      "actual": null,
+      "oracle": {
+        "cases": 2,
+        "feasible_menus": 2,
+        "frontier": [
+          {
+            "transfer_bytes": 2002000000,
+            "variants": 1,
+            "widths": [
+              640
+            ]
+          },
+          {
+            "transfer_bytes": 22000000,
+            "variants": 2,
+            "widths": [
+              320,
+              640
+            ]
+          }
+        ],
+        "full_menu": {
+          "transfer_bytes": 22000000,
+          "variants": 2,
+          "widths": [
+            320,
+            640
+          ]
+        },
+        "private": true,
+        "selected": {
+          "modeled_usd": "0.0034",
+          "transfer_bytes": 22000000,
+          "variants": 2,
+          "widths": [
+            320,
+            640
+          ]
+        },
+        "status": "feasible",
+        "total_requests": 10010
+      }
+    },
+    "private-alias": {
+      "actual": null,
+      "oracle": {
+        "cases": 2,
+        "feasible_menus": 2,
+        "frontier": [
+          {
+            "transfer_bytes": 2002000000,
+            "variants": 1,
+            "widths": [
+              640
+            ]
+          },
+          {
+            "transfer_bytes": 22000000,
+            "variants": 2,
+            "widths": [
+              320,
+              640
+            ]
+          }
+        ],
+        "full_menu": {
+          "transfer_bytes": 22000000,
+          "variants": 2,
+          "widths": [
+            320,
+            640
+          ]
+        },
+        "private": true,
+        "selected": null,
+        "status": "feasible",
+        "total_requests": 10010
+      }
+    },
+    "reversed-width": {
+      "actual": null,
+      "oracle": "invalid"
+    },
+    "seeded": {
+      "diverse": 44,
+      "exact": 0,
+      "targets": "e12934f689ca8229904b62fc3180475377458e9809defe7714c3bca8de771140",
+      "trials": 100
+    },
+    "unpriced": {
+      "actual": null,
+      "oracle": {
+        "cases": 2,
+        "feasible_menus": 2,
+        "frontier": [
+          {
+            "transfer_bytes": 2002000000,
+            "variants": 1,
+            "widths": [
+              640
+            ]
+          },
+          {
+            "transfer_bytes": 22000000,
+            "variants": 2,
+            "widths": [
+              320,
+              640
+            ]
+          }
+        ],
+        "full_menu": {
+          "transfer_bytes": 22000000,
+          "variants": 2,
+          "widths": [
+            320,
+            640
+          ]
+        },
+        "private": true,
+        "selected": null,
+        "status": "feasible",
+        "total_requests": 10010
+      }
+    },
+    "zero-count": {
+      "actual": null,
+      "oracle": "invalid"
+    }
+  },
+  "suite": "unpriced-image-width-frontier",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
