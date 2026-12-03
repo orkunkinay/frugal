@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "suites": {
+    "wrangler-durable-object-export-evidence": {
+      "scenarios": ["mixed", "toml-only", "tombstone", "invalid", "escaped", "capped", "non-object", "commented", "wrong-file", "bindings-only"],
+      "quality": "Recognize redacted declarative Durable Object class intents by written scope. Preserve live backend distinctions, receiving and retiring intents, invalid transitions and mixed legacy migrations. Never convert an export declaration into a possible compute meter or actual deployment count. Keep unrelated scan output and original read and parser entrypoint call counts.",
+      "expected": {
+        "mixed": {"entries": ["worker/wrangler.jsonc"], "visible": true, "slices": [["root", 1, 1, 1, 1, 1, 1, 0, false], ["environment", 0, 1, 0, 0, 0, 0, 0, false]]},
+        "toml-only": {"entries": ["wrangler.toml"], "visible": true, "slices": [["root", 1, 0, 0, 0, 0, 0, 0, false]]},
+        "tombstone": {"entries": ["wrangler.json"], "visible": true, "slices": [["root", 0, 0, 0, 1, 0, 0, 0, false]]},
+        "invalid": {"entries": ["wrangler.json"], "visible": true, "slices": [["root", 0, 0, 0, 1, 0, 0, 7, true]]},
+        "escaped": {"entries": ["wrangler.json"], "visible": true, "slices": [["root", 1, 0, 0, 0, 0, 0, 0, false]]},
+        "capped": {"entries": ["wrangler.toml"], "visible": true, "slices": [["environment", 1, 0, 0, 0, 0, 0, 0, false], ["environment", 1, 0, 0, 0, 0, 0, 0, false]], "count": 64, "omitted": 3},
+        "non-object": {},
+        "commented": {},
+        "wrong-file": {},
+        "bindings-only": {"visible": true}
+      }
+    }
+  }
+}
