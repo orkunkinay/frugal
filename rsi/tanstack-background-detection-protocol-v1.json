@@ -23,6 +23,7 @@
         "wrong-package",
         "different-hook",
         "shadow-argument",
+        "shadow-after-limit",
         "qualified",
         "called-factory",
         "manual-poll",

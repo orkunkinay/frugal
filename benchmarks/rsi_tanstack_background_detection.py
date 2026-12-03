@@ -43,6 +43,7 @@ def source(name):
         "wrong-package": IMPORT.replace("@tanstack/react-query", "./other") + f"useQuery({CONFIG});",
         "different-hook": IMPORT.replace("useQuery", "useSuspenseQuery") + f"useSuspenseQuery({CONFIG});",
         "shadow-argument": IMPORT + f"function local(useQuery) {{ return useQuery({CONFIG}); }}",
+        "shadow-after-limit": IMPORT + f"useQuery({CONFIG});\n" * 257 + "function nested(useQuery) {}",
         "qualified": IMPORT + f"helpers.useQuery({CONFIG});",
         "called-factory": IMPORT + f"useQuery(configure({CONFIG}));",
         "manual-poll": 'setInterval(() => fetch("/PRIVATE_QUERY_FIXTURE"), 1000);',
@@ -62,13 +63,14 @@ def measure(contract):
             root.mkdir()
             path = root / "component.ts"
             path.write_text(source(name), encoding="utf-8")
-            with patch.object(Path, "read_bytes", autospec=True, side_effect=Path.read_bytes) as read:
-                result = discovery.scan(root)
+            with patch.object(discovery, "read_source", wraps=discovery.read_source) as read:
+                result, brief = discovery.scan(root), discovery.scan(root, brief=3)
                 reads = read.call_count
             findings = result["findings"]
             rows[name] = dict(lines=[item["line"] for item in findings if item["rule"] == "background-query-polling"],
                               rest=[item["rule"] for item in findings if item["rule"] != "background-query-polling"],
-                              reads=reads, private="PRIVATE_QUERY_FIXTURE" in as_json(result))
+                              brief_lines=[item["line"] for item in brief["findings"] if item["rule"] == "background-query-polling"],
+                              reads=reads, private="PRIVATE_QUERY_FIXTURE" in as_json([result, brief]))
     return rows
 
 
@@ -76,7 +78,7 @@ def compare(rows, baseline, contract):
     for name, row in rows.items():
         prior = baseline[name]
         if (prior["lines"] or row["lines"] != contract["expected"].get(name, [])
-                or row["reads"] != prior["reads"] or row["private"] or row["rest"] != prior["rest"]):
+                or row["brief_lines"] != row["lines"] or row["reads"] != prior["reads"] or row["reads"] != 2 or row["private"] or row["rest"] != prior["rest"]):
             return False
     return rows["manual-poll"]["rest"] == ["network-timer"]
 
