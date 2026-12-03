@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "workload": "illustrative-image-delivery",
+  "scope": "vercel-team-month",
+  "coverage": "partial",
+  "currency": "USD",
+  "accounts": {"web": "vercel-pro-iad1"},
+  "required_meters": {
+    "web/origin_gb": "GB",
+    "web/image_transformations": "count",
+    "web/image_cache_reads": "unit",
+    "web/image_cache_writes": "unit"
+  },
+  "variables": {
+    "origin": {"value": 300, "evidence": "assumed", "source": "Illustrative account origin usage"},
+    "transforms": {"value": 100000, "evidence": "assumed", "source": "Illustrative billed transforms"},
+    "global_reads": {"value": 1000000, "evidence": "assumed", "source": "Illustrative billed global cache read units"},
+    "cache_writes": {"value": 1000000, "evidence": "assumed", "source": "Illustrative billed global cache write units"}
+  },
+  "terms": [
+    {"meter": "web/origin_gb", "unit": "GB", "expression": "origin", "source": "Compute origin transfer"},
+    {"meter": "web/image_transformations", "unit": "count", "expression": "transforms", "source": "Image optimization"},
+    {"meter": "web/image_cache_reads", "unit": "unit", "expression": "global_reads", "source": "Global image cache"},
+    {"meter": "web/image_cache_writes", "unit": "unit", "expression": "cache_writes", "source": "Global image cache"}
+  ]
+}
