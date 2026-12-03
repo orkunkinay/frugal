@@ -24,7 +24,7 @@ BOTH_SINKS = dict(ONE_SINK, b=(1, 19))
 
 def traces():
     def work(size, outages, *, capacity=24, fail=False):
-        return (list(range(24)), [size] * 24, outages, capacity, 3 if fail else None, ("a", 12) if fail else None)
+        return (list(range(24)), [size] * 24, outages, capacity, 3 if fail else None, ("b", 5) if fail else None)
 
     return {
         "small-healthy": (work(80, {}), 1000),
