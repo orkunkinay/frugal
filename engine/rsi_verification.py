@@ -4,7 +4,7 @@ import hashlib
 import json
 from subprocess import SubprocessError
 
-from .data import commit_hash, identifier, load, number, versioned
+from .data import commit_hash, decode_json, identifier, number, versioned
 
 
 BASELINE_FREE_SUITES = {"forecast", "regime-confirmation"}
@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "single-read-pinned-protocol": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                    "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "unpriced-image-width-frontier": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                       "benchmarks/frozen_checked.py", "engine/git_access.py", "benchmarks/rsi_image_width_mix.py"),
     "matched-image-width-economics": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -299,6 +301,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "single-read-pinned-protocol": ("rsi/pinned-protocol-reads-v1.json", "benchmarks/rsi_pinned_protocol_reads.py"),
     "unpriced-image-width-frontier": ("rsi/image-width-frontier-protocol-v1.json", "benchmarks/rsi_image_width_frontier.py"),
     "matched-image-width-economics": ("rsi/image-width-mix-protocol-v1.json", "benchmarks/rsi_image_width_mix.py"),
     "vercel-flat-cdn-capacity": ("rsi/vercel-flat-cdn-protocol-v1.json", "benchmarks/rsi_vercel_flat_cdn.py"),
@@ -813,7 +816,7 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
         digest.update(pinned)
     if digest.hexdigest() != evidence["protocol_digest"]:
         raise ValueError("report fingerprint does not match the pinned evaluation")
-    protocol = load(root / protocol_path)
+    protocol = decode_json(protocol_bytes)
     contract = protocol["suites"][suite]
     rows = evidence["rows"]
     if set(rows) != set(contract["scenarios"]) or type(evidence["passed"]) is not bool:
@@ -1033,6 +1036,19 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "single-read-pinned-protocol":
+            passed = all(rows[name]["result"] == reference[name]["result"]
+                         and rows[name]["result"]["issues"] == issues
+                         and rows[name]["tracked_protocols"] == reference[name]["tracked_protocols"]
+                         for name, issues in contract["expected_issues"].items())
+            passed &= (all(rows[name] == reference[name] for name in ("quick", "changed-worktree"))
+                       and rows["quick"]["reads"] == dict(opens=0, bytes=0)
+                       and rows["changed-worktree"]["reads"]["opens"] == 1
+                       and rows["full"]["result"]["checked"] >= contract["minimum_decisions"]
+                       and all(rows[name]["reads"]["opens"] == rows[name]["result"]["checked"]
+                               and rows[name]["reads"]["opens"] * 2 == reference[name]["reads"]["opens"]
+                               and rows[name]["reads"]["bytes"] * 2 == reference[name]["reads"]["bytes"]
+                               for name in ("full", "single")))
         elif suite == "bounded-finding-topic-diversity":
             passed = all(rows[name] == dict(tags=expected[0], selected=expected[1], visited=expected[2])
                          for name, expected in contract["expected"].items())
