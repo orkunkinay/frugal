@@ -99,3 +99,12 @@ When one object owns all scheduling, an instance-local timestamp can also avoid 
 ### Measure SQLite pages and index trade-offs
 
 If the consumer only needs one page and a flag for more results, request the page plus one row with a stable order. Read `rowsRead` and `rowsWritten` after the bounded cursor is fully consumed synchronously. These counters can rise as rows are consumed, and an unindexed sort can scan the table before returning any row. Test the index against real filters and include additional writes and storage. [Cursor API](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/#sqlexec) · [SQLite query planning](https://www.sqlite.org/queryplanner.html#searching_and_sorting_at_the_same_time) · [Local page benchmark](../docs/rsi.md#measure-durable-object-page-queries)
+
+Run `import-cloudflare-durable-sql <file>` to convert an offline export into a usage snapshot. Provide one record per cursor, an independently reviewed `expected_cursors` count, and account and scope aliases. Use `final` for a fully consumed cursor, `partial` for an earlier observation, and `failed` for a failed cursor. Use null when the expected count or a counter is unavailable. Keep SQL, returned data and object identifiers out of the export. The snapshot carries row counts for the reviewed operation scope. [Example cursor export](../examples/durable-sqlite-cursors.json) · [Example policy](../examples/durable-sqlite-policy.json)
+
+```sh
+snapshot=$(mktemp)
+python3 scripts/frugal.py import-cloudflare-durable-sql examples/durable-sqlite-cursors.json > "$snapshot"
+python3 scripts/frugal.py check examples/durable-sqlite-policy.json "$snapshot" --kind measured
+rm "$snapshot"
+```

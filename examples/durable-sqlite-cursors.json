@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "account": "durable-objects",
+  "scope": "local-first-page-replay",
+  "workload": "reviewed-first-page",
+  "window": {"start": "2026-12-01T00:00:00Z", "end": "2026-12-02T00:00:00Z"},
+  "expected_cursors": 1,
+  "cursors": [
+    {"status": "final", "rowsRead": 6, "rowsWritten": 0}
+  ]
+}

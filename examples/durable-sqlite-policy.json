@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "scope": "local-first-page-replay",
+  "workload": "reviewed-first-page",
+  "constraints": [
+    {
+      "id": "cap-reviewed-page-reads",
+      "metric": "durable-objects/sqlite_rows_read",
+      "unit": "count",
+      "op": "max",
+      "limit": 10,
+      "allow_bounded": true
+    }
+  ]
+}

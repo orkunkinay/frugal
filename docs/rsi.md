@@ -226,6 +226,8 @@ In the local SQLite runtime, five results and one extra row preserved the ordere
 FRUGAL_D1_NODE_ROOT="$d1_lab" python3 benchmarks/rsi_durable_cursor.py --anchor dd08ac5 --baseline 686d213
 ```
 
+A follow-up kept early observations as lower bounds. A 10-read policy passed on six final reads, stayed undecided on one early read, and rejected the complete 10,011-read query. It also rejected an unfinished query once the observed lower bound already exceeded 10. The 15 controls took 71 ms including the import CLI. [Cursor policy evidence](../rsi/evidence/durable-object-cursor-evidence.json)
+
 ## Supabase cached and uncached egress
 
 The offline adapter split a synthetic 1,100 GB inclusive total into 300 GB uncached and 800 GB cached. It withheld the result when dates or scopes differed, a needed value was missing, or cached traffic exceeded the reported total. Billing evidence remained unknown in the fixture. No Ambleout egress values were inferred from those controls. [Evidence](../rsi/evidence/supabase-egress-split.json) · [Supabase dashboard meter definitions](https://supabase.com/docs/guides/platform/manage-your-usage/egress)
