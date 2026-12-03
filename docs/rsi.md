@@ -313,6 +313,8 @@ python3 benchmarks/profile_import_scan.py
 
 The matched profiling run compared three revisions over 12 repeats per 240-file fixture. At first, caching increased median CPU in the unique-import fixture from 30.4 to 32.1 ms. Screening reduced it to 21.7 ms. The mixed fixture went from 57.8 to 29.5 ms across both changes. On that unique fixture, peak traced Python allocation was 632,325 bytes originally, 1,009,539 with caching, and 640,328 with screening. The leading-wildcard fixture bypassed screening and gained most of its speed from caching. All reports matched. These are local samples from one machine. [Timing and allocation samples](../rsi/evidence/import-scan-overhead-profile.json)
 
+The scanner also traces configured TypeScript aliases beginning with `#`. Four fixtures recovered both the route's provider dependency and the effect of editing its helper. Five controls preserved relative imports, ignored masked or malformed specifiers, and kept the nearest project scope. Source reads stayed the same. TypeScript path mappings describe resolution in source and do not establish runtime behavior. [Alias evidence](../rsi/evidence/hash-prefixed-typescript-aliases.json) · [TypeScript paths](https://www.typescriptlang.org/tsconfig/paths.html)
+
 ## Bounded active history
 
 `archive decision <id>` or `archive lesson <id>` removes explicitly selected entries from active state once Git holds the same records. Decision artifacts must also exist at that commit with the stored checksum. Queued work stays active. The receipt gives the commit and path for recovering the selected entries with `git show`. [Evidence](../rsi/evidence/bounded-archive.json)
