@@ -1,0 +1,222 @@
+{
+  "candidate_base": "311a5693fc5fc75720f00281daa978c81f87892c",
+  "candidate_dirty": false,
+  "elapsed_ms": 39,
+  "passed": null,
+  "protocol_anchor": "311a5693fc5fc75720f00281daa978c81f87892c",
+  "protocol_digest": "35d2b9a193468df56100b34cb88881e8d0321dabce3f5b798be718af97435b0b",
+  "rows": {
+    "alias": {
+      "counts": [
+        2,
+        2
+      ],
+      "evidence": [],
+      "graph_edge": false,
+      "ordinary": "c54ca62b0834570e54746ad3e75894f5013e6d8337653a0b3b9c6803ab69e8d1",
+      "private": true,
+      "providers": []
+    },
+    "before-import": {
+      "counts": [
+        2,
+        2
+      ],
+      "evidence": [],
+      "graph_edge": false,
+      "ordinary": "c54ca62b0834570e54746ad3e75894f5013e6d8337653a0b3b9c6803ab69e8d1",
+      "private": true,
+      "providers": []
+    },
+    "different-host": {
+      "counts": [
+        2,
+        2
+      ],
+      "evidence": [],
+      "graph_edge": false,
+      "ordinary": "c54ca62b0834570e54746ad3e75894f5013e6d8337653a0b3b9c6803ab69e8d1",
+      "private": true,
+      "providers": []
+    },
+    "duplicate": {
+      "counts": [
+        2,
+        2
+      ],
+      "evidence": [],
+      "graph_edge": false,
+      "ordinary": "c54ca62b0834570e54746ad3e75894f5013e6d8337653a0b3b9c6803ab69e8d1",
+      "private": true,
+      "providers": []
+    },
+    "dynamic-endpoint": {
+      "counts": [
+        2,
+        2
+      ],
+      "evidence": [],
+      "graph_edge": false,
+      "ordinary": "c54ca62b0834570e54746ad3e75894f5013e6d8337653a0b3b9c6803ab69e8d1",
+      "private": true,
+      "providers": []
+    },
+    "fedramp": {
+      "counts": [
+        2,
+        2
+      ],
+      "evidence": [],
+      "graph_edge": false,
+      "ordinary": "c54ca62b0834570e54746ad3e75894f5013e6d8337653a0b3b9c6803ab69e8d1",
+      "private": true,
+      "providers": []
+    },
+    "formatted": {
+      "counts": [
+        2,
+        2
+      ],
+      "evidence": [],
+      "graph_edge": false,
+      "ordinary": "c54ca62b0834570e54746ad3e75894f5013e6d8337653a0b3b9c6803ab69e8d1",
+      "private": true,
+      "providers": []
+    },
+    "invalid-js-style": {
+      "counts": [
+        2,
+        2
+      ],
+      "evidence": [],
+      "graph_edge": false,
+      "ordinary": "c54ca62b0834570e54746ad3e75894f5013e6d8337653a0b3b9c6803ab69e8d1",
+      "private": true,
+      "providers": []
+    },
+    "keyword": {
+      "counts": [
+        2,
+        2
+      ],
+      "evidence": [],
+      "graph_edge": false,
+      "ordinary": "c54ca62b0834570e54746ad3e75894f5013e6d8337653a0b3b9c6803ab69e8d1",
+      "private": true,
+      "providers": []
+    },
+    "nested": {
+      "counts": [
+        2,
+        2
+      ],
+      "evidence": [],
+      "graph_edge": false,
+      "ordinary": "c54ca62b0834570e54746ad3e75894f5013e6d8337653a0b3b9c6803ab69e8d1",
+      "private": true,
+      "providers": []
+    },
+    "other-service": {
+      "counts": [
+        2,
+        2
+      ],
+      "evidence": [],
+      "graph_edge": false,
+      "ordinary": "c54ca62b0834570e54746ad3e75894f5013e6d8337653a0b3b9c6803ab69e8d1",
+      "private": true,
+      "providers": []
+    },
+    "patched": {
+      "counts": [
+        2,
+        2
+      ],
+      "evidence": [],
+      "graph_edge": false,
+      "ordinary": "c54ca62b0834570e54746ad3e75894f5013e6d8337653a0b3b9c6803ab69e8d1",
+      "private": true,
+      "providers": []
+    },
+    "quoted": {
+      "counts": [
+        2,
+        2
+      ],
+      "evidence": [],
+      "graph_edge": false,
+      "ordinary": "c54ca62b0834570e54746ad3e75894f5013e6d8337653a0b3b9c6803ab69e8d1",
+      "private": true,
+      "providers": []
+    },
+    "relative": {
+      "counts": [
+        2,
+        2
+      ],
+      "evidence": [],
+      "graph_edge": false,
+      "ordinary": "c54ca62b0834570e54746ad3e75894f5013e6d8337653a0b3b9c6803ab69e8d1",
+      "private": true,
+      "providers": []
+    },
+    "secret": {
+      "counts": [
+        2,
+        2
+      ],
+      "evidence": [],
+      "graph_edge": false,
+      "ordinary": "c54ca62b0834570e54746ad3e75894f5013e6d8337653a0b3b9c6803ab69e8d1",
+      "private": true,
+      "providers": []
+    },
+    "shadow": {
+      "counts": [
+        2,
+        2
+      ],
+      "evidence": [],
+      "graph_edge": false,
+      "ordinary": "c54ca62b0834570e54746ad3e75894f5013e6d8337653a0b3b9c6803ab69e8d1",
+      "private": true,
+      "providers": []
+    },
+    "spoofed-host": {
+      "counts": [
+        2,
+        2
+      ],
+      "evidence": [],
+      "graph_edge": false,
+      "ordinary": "c54ca62b0834570e54746ad3e75894f5013e6d8337653a0b3b9c6803ab69e8d1",
+      "private": true,
+      "providers": []
+    },
+    "unbound": {
+      "counts": [
+        2,
+        2
+      ],
+      "evidence": [],
+      "graph_edge": false,
+      "ordinary": "c54ca62b0834570e54746ad3e75894f5013e6d8337653a0b3b9c6803ab69e8d1",
+      "private": true,
+      "providers": []
+    },
+    "unknown-options": {
+      "counts": [
+        2,
+        2
+      ],
+      "evidence": [],
+      "graph_edge": false,
+      "ordinary": "c54ca62b0834570e54746ad3e75894f5013e6d8337653a0b3b9c6803ab69e8d1",
+      "private": true,
+      "providers": []
+    }
+  },
+  "suite": "cloudflare-r2-boto3-endpoint-evidence",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
