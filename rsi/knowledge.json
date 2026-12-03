@@ -480,7 +480,7 @@
     "quote-reviewed-whole-meter-partitions": {
       "conditions": "Call quote-usage-bounds only after reviewing disjoint meters, one account and unit per group, and one exact total. Account budgets require trusted coverage, fresh prices, and no unidentified charges. Nonlinear or mixed-credit groups keep wider independent bounds.",
       "evidence": "rsi/evidence/reviewed-usage-partition-quotes.json",
-      "lesson": "The local budget gate resolved the synthetic case with a range of $47–$227 instead of $7–$287. Twenty-one controls covered missing and stale tariffs, separate account credits, invalid relationships, exact fractional charges, and the ordinary quote path.",
+      "lesson": "The local budget gate resolved the synthetic case with a range of $47\u2013$227 instead of $7\u2013$287. Twenty-one controls covered missing and stale tariffs, separate account credits, invalid relationships, exact fractional charges, and the ordinary quote path.",
       "status": "validated",
       "tags": [
         "billing",
@@ -754,18 +754,6 @@
         "pricing",
         "budget",
         "analysis"
-      ]
-    },
-    "use-positive-volume-bounds-for-measured-rates": {
-      "conditions": "Use count bounds from the same reviewed scope and window. Every feasible denominator must be positive. Independent extrema give a conservative interval and may stay open when measurements share a constraint.",
-      "evidence": "rsi/evidence/bounded-positive-denominator-policy.json",
-      "lesson": "One hundred exhaustive interval fixtures matched exactly, and a bounded denominator made 42 previously unknown decisions conclusive. A denominator that could be zero remained unknown, and a correlated equal-rate example stayed open without explicit joint evidence.",
-      "status": "validated",
-      "tags": [
-        "measurement",
-        "budget",
-        "policy",
-        "billing"
       ]
     },
     "vercel-fit-both-flat-cdn-allowances": {

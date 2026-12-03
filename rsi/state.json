@@ -115,29 +115,6 @@
       "status": "accepted",
       "suite": "async-model-operation-deadline"
     },
-    "bounded-cache-probe-exploration": {
-      "baseline_commit": "0c45464efa6f0aeb5125c6d237da05c3c5e5000c",
-      "estimate": {
-        "confidence": ".92",
-        "effort_usd": 4,
-        "experiment_usd": 0,
-        "generalisability": ".86",
-        "impact_usd": 72,
-        "implementation_usd": 14,
-        "information_usd": 48,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 55,
-        "tokens": 7800
-      },
-      "evidence": "rsi/evidence/bounded-cache-probe-exploration.json",
-      "evidence_sha256": "c7d521bf4fb8f5f09f049e3a70e22d920ffd17a1dcfd4636bcf9c303b0bbbf11",
-      "experiment_elapsed_ms": "37",
-      "hypothesis": "Use a small per-window exploration reserve and credit only demonstrated avoided full reads. Preserve TTL behavior during churn while recovering version-check savings when demand stabilizes, and test violated price assumptions explicitly.",
-      "protocol_anchor": "1fc2b0090f4c813f05a3b59e577eeae727290d62",
-      "status": "accepted",
-      "suite": "bounded-cache-probe-exploration"
-    },
     "bounded-exact-queue-search": {
       "baseline_commit": "81d21f7c52accbb4e69c45c06a3d49fb96f04467",
       "estimate": {
@@ -413,29 +390,6 @@
       "protocol_anchor": "95e793e042ae42aac202e5b9f6193ff80580a461",
       "status": "accepted",
       "suite": "cumulative-outcome-counter-import"
-    },
-    "cumulative-outcome-telemetry": {
-      "baseline_commit": "5a042d6087322ad95325f53b9cdf1c31f03c0f28",
-      "estimate": {
-        "confidence": ".91",
-        "effort_usd": 6,
-        "experiment_usd": 0,
-        "generalisability": ".94",
-        "impact_usd": 140,
-        "implementation_usd": 16,
-        "information_usd": 52,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 74,
-        "tokens": 8000
-      },
-      "evidence": "rsi/evidence/cumulative-outcome-telemetry.json",
-      "evidence_sha256": "4e07d92cbca187794b26063924d767a720db4cc159acbca0b0e2a7b4e7d1f42b",
-      "experiment_elapsed_ms": "13",
-      "hypothesis": "Bounded cumulative outcome counters can preserve the small set of diagnostic counts across intermediate delivery loss at lower emitted volume, when independent generation end evidence exists.",
-      "protocol_anchor": "a1485caf6bdddad148f7abb58f3ef684b02bc975",
-      "status": "accepted",
-      "suite": "cumulative-outcome-telemetry"
     },
     "d1-partial-index-tradeoff": {
       "baseline_commit": "fbdf256bb36314d69ab41e60c097481cccf22b98",
