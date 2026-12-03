@@ -691,6 +691,7 @@
       "suite": "joint-affine-account-curves"
     },
     "joint-phase-headroom-scenarios": {
+      "baseline_commit": "f114cfd146ddaa1217caf24731cc81bbf9379533",
       "estimate": {
         "confidence": ".87",
         "effort_usd": 3,
@@ -704,8 +705,12 @@
         "seconds": 105,
         "tokens": 7650
       },
+      "evidence": "rsi/evidence/joint-phase-headroom-scenarios.json",
+      "evidence_sha256": "5e9640cc3b14deca66d518683196baa9b1ae8f124c57d2fb1e1c3a6adae0caec",
+      "experiment_elapsed_ms": "23",
       "hypothesis": "Pairing reviewed timing and load patterns lets one start be tested across credible conditions without fabricating impossible phase combinations.",
-      "status": "queued",
+      "protocol_anchor": "699d298d0d5238bd255d11bd2579a85aeb63ed95",
+      "status": "accepted",
       "suite": "joint-phase-headroom-scenarios"
     },
     "long-lived-index": {

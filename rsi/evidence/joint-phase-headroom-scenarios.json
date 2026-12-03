@@ -1,0 +1,368 @@
+{
+  "baseline_commit": "f114cfd146ddaa1217caf24731cc81bbf9379533",
+  "candidate_base": "d68fc6c51c813efc4ed6ece5763794d8c6502efc",
+  "candidate_dirty": false,
+  "elapsed_ms": 23,
+  "passed": true,
+  "protocol_anchor": "699d298d0d5238bd255d11bd2579a85aeb63ed95",
+  "protocol_digest": "6ab3c043a45bb679f6ef680848f71207c9fb430019f9a40c1904e6cd156ec15e",
+  "rows": {
+    "conflicting-phases": {
+      "actual": {
+        "invalid": true
+      },
+      "reference": null
+    },
+    "correlated-duration": {
+      "actual": {
+        "earliest": 0,
+        "guaranteed": [
+          [
+            0,
+            0
+          ]
+        ],
+        "guaranteed_count": 1,
+        "job_duration": 7,
+        "possible": [
+          [
+            0,
+            0
+          ]
+        ],
+        "possible_count": 1,
+        "scenarios": {
+          "scenario-0": {
+            "earliest": 0,
+            "possible_count": 1,
+            "status": "feasible"
+          },
+          "scenario-1": {
+            "earliest": 0,
+            "possible_count": 1,
+            "status": "feasible"
+          }
+        },
+        "status": "feasible"
+      },
+      "reference": {
+        "earliest": 0,
+        "guaranteed": [
+          [
+            0,
+            0
+          ]
+        ],
+        "guaranteed_count": 1,
+        "job_duration": 7,
+        "possible": [
+          [
+            0,
+            0
+          ]
+        ],
+        "possible_count": 1,
+        "scenarios": {
+          "scenario-0": {
+            "earliest": 0,
+            "possible_count": 1,
+            "status": "feasible"
+          },
+          "scenario-1": {
+            "earliest": 0,
+            "possible_count": 1,
+            "status": "feasible"
+          }
+        },
+        "status": "feasible"
+      }
+    },
+    "disjoint": {
+      "actual": {
+        "earliest": null,
+        "guaranteed": [],
+        "guaranteed_count": 0,
+        "job_duration": 2,
+        "possible": [
+          [
+            0,
+            0
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "possible_count": 2,
+        "scenarios": {
+          "scenario-0": {
+            "earliest": 0,
+            "possible_count": 1,
+            "status": "feasible"
+          },
+          "scenario-1": {
+            "earliest": 4,
+            "possible_count": 1,
+            "status": "feasible"
+          }
+        },
+        "status": "unresolved"
+      },
+      "reference": {
+        "earliest": null,
+        "guaranteed": [],
+        "guaranteed_count": 0,
+        "job_duration": 2,
+        "possible": [
+          [
+            0,
+            0
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "possible_count": 2,
+        "scenarios": {
+          "scenario-0": {
+            "earliest": 0,
+            "possible_count": 1,
+            "status": "feasible"
+          },
+          "scenario-1": {
+            "earliest": 4,
+            "possible_count": 1,
+            "status": "feasible"
+          }
+        },
+        "status": "unresolved"
+      }
+    },
+    "empty": {
+      "actual": {
+        "invalid": true
+      },
+      "reference": null
+    },
+    "huge": {
+      "actual": {
+        "earliest": 999999999991,
+        "guaranteed": [
+          [
+            999999999991,
+            999999999991
+          ]
+        ],
+        "guaranteed_count": 1,
+        "job_duration": null,
+        "job_duration_bounds": {
+          "high": 9,
+          "low": 7
+        },
+        "possible": [
+          [
+            999999999991,
+            999999999993
+          ]
+        ],
+        "possible_count": 3,
+        "scenarios": {
+          "scenario-0": {
+            "earliest": 999999999991,
+            "possible_count": 3,
+            "status": "feasible"
+          },
+          "scenario-1": {
+            "earliest": 999999999991,
+            "possible_count": 1,
+            "status": "feasible"
+          }
+        },
+        "status": "feasible"
+      },
+      "reference": null
+    },
+    "inconsistent-deadline": {
+      "actual": {
+        "invalid": true
+      },
+      "reference": null
+    },
+    "legacy": {
+      "actual": {
+        "earliest": 0,
+        "guaranteed": [
+          [
+            0,
+            0
+          ]
+        ],
+        "guaranteed_count": 1,
+        "job_duration": 7,
+        "possible": [
+          [
+            0,
+            0
+          ]
+        ],
+        "possible_count": 1,
+        "status": "feasible"
+      },
+      "reference": {
+        "earliest": 0,
+        "guaranteed": [
+          [
+            0,
+            0
+          ]
+        ],
+        "guaranteed_count": 1,
+        "job_duration": 7,
+        "possible": [
+          [
+            0,
+            0
+          ]
+        ],
+        "possible_count": 1,
+        "status": "feasible"
+      }
+    },
+    "mixed-duration": {
+      "actual": {
+        "earliest": 0,
+        "guaranteed": [
+          [
+            0,
+            0
+          ]
+        ],
+        "guaranteed_count": 1,
+        "job_duration": null,
+        "job_duration_bounds": {
+          "high": 7,
+          "low": 3
+        },
+        "possible": [
+          [
+            0,
+            4
+          ]
+        ],
+        "possible_count": 5,
+        "scenarios": {
+          "scenario-0": {
+            "earliest": 0,
+            "possible_count": 5,
+            "status": "feasible"
+          },
+          "scenario-1": {
+            "earliest": 0,
+            "possible_count": 1,
+            "status": "feasible"
+          }
+        },
+        "status": "feasible"
+      },
+      "reference": {
+        "earliest": 0,
+        "guaranteed": [
+          [
+            0,
+            0
+          ]
+        ],
+        "guaranteed_count": 1,
+        "job_duration": null,
+        "job_duration_bounds": {
+          "high": 7,
+          "low": 3
+        },
+        "possible": [
+          [
+            0,
+            4
+          ]
+        ],
+        "possible_count": 5,
+        "scenarios": {
+          "scenario-0": {
+            "earliest": 0,
+            "possible_count": 5,
+            "status": "feasible"
+          },
+          "scenario-1": {
+            "earliest": 0,
+            "possible_count": 1,
+            "status": "feasible"
+          }
+        },
+        "status": "feasible"
+      }
+    },
+    "seeded": {
+      "cases": 120,
+      "matched": 120,
+      "oracle": "27553ade7edc9f1e2b049390c4fbfdf2d79d466eda764df58aed2455215727c8",
+      "separated": 118
+    },
+    "unknown-upper": {
+      "actual": {
+        "earliest": null,
+        "guaranteed": [],
+        "guaranteed_count": 0,
+        "job_duration": 2,
+        "possible": [
+          [
+            0,
+            5
+          ]
+        ],
+        "possible_count": 6,
+        "scenarios": {
+          "scenario-0": {
+            "earliest": 0,
+            "possible_count": 6,
+            "status": "feasible"
+          },
+          "scenario-1": {
+            "earliest": null,
+            "possible_count": 6,
+            "status": "unresolved"
+          }
+        },
+        "status": "unresolved"
+      },
+      "reference": {
+        "earliest": null,
+        "guaranteed": [],
+        "guaranteed_count": 0,
+        "job_duration": 2,
+        "possible": [
+          [
+            0,
+            5
+          ]
+        ],
+        "possible_count": 6,
+        "scenarios": {
+          "scenario-0": {
+            "earliest": 0,
+            "possible_count": 6,
+            "status": "feasible"
+          },
+          "scenario-1": {
+            "earliest": null,
+            "possible_count": 6,
+            "status": "unresolved"
+          }
+        },
+        "status": "unresolved"
+      }
+    }
+  },
+  "suite": "joint-phase-headroom-scenarios",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
