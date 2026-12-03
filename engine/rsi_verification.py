@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "structural-financial-pair-screening": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                           "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "repeated-window-service-coverage": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                          "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "bounded-batch-service-coverage": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -309,6 +311,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "structural-financial-pair-screening": ("rsi/interaction-screening-protocol-v1.json",
+                                           "benchmarks/rsi_interaction_screening.py"),
     "repeated-window-service-coverage": ("rsi/repeated-window-service-protocol-v1.json",
                                          "benchmarks/rsi_repeated_window_service.py"),
     "bounded-batch-service-coverage": ("rsi/batch-service-coverage-protocol-v1.json",
@@ -1056,6 +1060,12 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "structural-financial-pair-screening":
+            passed = all(rows[name] == expected and reference[name] is None for name, expected in contract["expected"].items())
+            seed, old = rows["seeded"], reference["seeded"]
+            passed &= (seed["cases"] == seed["matched"] == contract["trials"] == old["cases"]
+                       and seed["lexical_misses"] == old["lexical_misses"] == contract["trials"]
+                       and seed["targets"] == old["targets"])
         elif suite == "repeated-window-service-coverage":
             passed = all(rows[name]["proposed"] == reference[name]["expected"] == rows[name]["expected"]
                          and reference[name]["proposed"] is None

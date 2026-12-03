@@ -92,7 +92,11 @@ def cli():
     usage_bounds = commands.add_parser("quote-usage-bounds", help="bound charges from reviewed usage intervals")
     usage_bounds.add_argument("measurement")
 
-    for command in (estimates, projection, gate, paired, marginal, usage_bounds):
+    interaction_screen = commands.add_parser("suggest-interaction-pairs", help="screen model assumptions for joint sensitivity")
+    interaction_screen.add_argument("workload")
+    interaction_screen.add_argument("--limit", type=int, default=3)
+
+    for command in (estimates, projection, gate, paired, marginal, usage_bounds, interaction_screen):
         command.add_argument("--pricing", help="JSON price profile overrides")
         command.add_argument("--as-of", help="evaluate pricing and exception age on YYYY-MM-DD")
 
@@ -280,6 +284,10 @@ def run(args):
         series = versioned(load(args.series))
         profiles = pricing_profiles(args.pricing) if "accounts" in series or args.pricing else None
         return forecast(series, profiles, args.as_of), 0
+    if args.command == "suggest-interaction-pairs":
+        from engine.interaction_screen import suggest_pairs
+
+        return suggest_pairs(load(args.workload), pricing_profiles(args.pricing), args.as_of, limit=args.limit), 0
     if args.command == "quote-usage-bounds":
         from engine.usage_quotes import quote_usage_bounds
 

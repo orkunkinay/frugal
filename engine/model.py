@@ -12,7 +12,7 @@ OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast
 EVIDENCE = {"measured", "inferred", "assumed"}
 
 
-def expression(text, allowed, *, signed=False):
+def expression(text, allowed, *, signed=False, on_syntax=None):
     if not isinstance(text, str) or not 0 < len(text) <= 320:
         raise ValueError("invalid expression length")
     tree = ast.parse(text, mode="eval")
@@ -38,6 +38,8 @@ def expression(text, allowed, *, signed=False):
         raise ValueError("expressions accept declared variables and decimal arithmetic only")
 
     compiled = compile_node(tree.body)
+    if on_syntax is not None:
+        on_syntax(tree.body)
 
     def evaluate(env):
         try:
