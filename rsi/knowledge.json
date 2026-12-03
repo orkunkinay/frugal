@@ -550,6 +550,22 @@
         "reliability"
       ]
     },
+    "retain-image-tradeoffs-when-rates-unknown": {
+      "conditions": "Use reviewed asset size measurements, a fixed output format and quality, matched per-cohort demand, and explicit pixel and byte bounds. Cache units, delivery pricing tiers, build work and invoice credits need separate analysis.",
+      "evidence": "rsi/evidence/unpriced-image-width-frontier.json",
+      "lesson": "The offline replay returned both one-transform and two-transform choices for the same requests when pricing was absent. Known metered delivery prices selected both widths while an explicitly zero delivery rate selected one. All 100 reference cases matched and 44 retained multiple trade-offs.",
+      "requires_evidence_topics": [
+        "vercel-images",
+        "images"
+      ],
+      "status": "validated",
+      "tags": [
+        "vercel-images",
+        "images",
+        "caching",
+        "bandwidth"
+      ]
+    },
     "review-declared-queue-delivery-controls": {
       "conditions": "Local Wrangler declarations leave deployment, inherited settings, and billing unverified. Use reviewed account counters to establish deliveries and retry amplification. Names are excluded from generated reports.",
       "evidence": "rsi/evidence/wrangler-queue-declaration-evidence.json",
