@@ -54,6 +54,9 @@ def cli():
     peaks = commands.add_parser("bound-peaks", help="bound shared peaks from aligned component extrema")
     peaks.add_argument("trace")
 
+    daily = commands.add_parser("check-daily-quota", help="bound per-day operation counts across reported UTC windows")
+    daily.add_argument("usage")
+
     bill_change = commands.add_parser("attribute-bill-change", help="split modeled bill changes into usage and tariffs")
     bill_change.add_argument("comparison")
     bill_change.add_argument("--pricing", help="JSON price profile overrides for both historical tariff sets")
@@ -384,6 +387,10 @@ def run(args):
         from engine.peak_overlay import bound_peak_overlay
 
         return bound_peak_overlay(load(args.trace)), 0
+    if args.command == "check-daily-quota":
+        from engine.daily_quota import daily_quota
+
+        return daily_quota(load(args.usage)), 0
     if args.command == "attribute-bill-change":
         from engine.bill_change import attribute_bill_change
 
