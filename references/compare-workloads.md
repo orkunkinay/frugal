@@ -12,7 +12,7 @@ Measure response-body bytes after the encoding your client actually negotiates. 
 
 Run `python3 scripts/frugal.py check-route-publication examples/route-publication.json` before a static build that consumes a route publication. Supply the required route keys and generation from a separate authority. Use the same key representation in both inventories. The command reports missing and unexpected counts without printing keys. Missing generations or incomplete coverage can leave the decision unresolved. Both unresolved and failed checks exit with status 1, so they can block a build without starting it. [Runnable example](../examples/route-publication.json) · [Gate evidence](../rsi/evidence/route-publication-quality-gate.json)
 
-Keep the reviewed snapshot fixed for the build. Recheck the final exported routes and required page behavior independently. A route inventory cannot validate rendered content, permissions or data freshness on its own. The complete candidate's `output_sha256.public_routes` uses an order-independent fingerprint for [measured output checks](policy.md).
+Stage the reviewed snapshot in a build-owned directory and consume those same bytes through compilation. In the local experiment an upstream replacement after review had no effect on the staged build. The renderer could still omit a page, which the post-build check caught. Keep independent checks on exported routes, rendered content, permissions and data freshness. The complete candidate's `output_sha256.public_routes` uses an order-independent fingerprint for [measured output checks](policy.md). [Next.js handoff replay](../rsi/evidence/next-publication-preflight.json)
 
 ### Compare uncertain alternatives
 

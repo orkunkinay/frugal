@@ -996,6 +996,8 @@ In a loopback HTTP replay, four gzip responses used 146 body bytes. One flat pub
 
 An early route publication check matched every late verdict across 120 generated inventories. It skipped 111 modeled build starts on the fixture's deliberately mixed inputs, including same-size substitutions, missing required pages and unavailable generations. Seven invalid inputs were rejected and three CLI controls preserved exit behavior. The 105 ms replay verifies gate decisions and modeled starts. It does not estimate how often a production build receives an invalid catalog. [Publication gate evidence](../rsi/evidence/route-publication-quality-gate.json) · [Runnable example](../examples/route-publication.json)
 
+The follow-up exercised the gate with real Next.js static exports. Four late checks ran four compilers, while the early version ran three. It rejected a truncated snapshot before compilation. When the upstream snapshot changed after review, staging the reviewed bytes produced both required pages. The late-only build used the changed snapshot and produced one page. A renderer that deliberately dropped a page still failed the post-build check after a valid preflight. The candidate replay took 21.75 seconds across four cases. These are local compiler launches and output checks. [Static build preflight evidence](../rsi/evidence/next-publication-preflight.json)
+
 To reproduce, install the optional, locked Next.js and React fixture dependencies in a disposable directory and run the benchmark from the repository. The framework packages are loaded only for this fixture. The lock also covers the framework's optional platform and image dependencies with their upstream licences. The replay makes catalog requests on loopback with framework telemetry disabled.
 
 ```sh
@@ -1003,6 +1005,7 @@ fixture_dir=$(mktemp -d)
 cp benchmarks/next_build_local/package*.json "$fixture_dir/"
 (cd -P "$fixture_dir" && npm ci --ignore-scripts --no-audit --no-fund)
 FRUGAL_NEXT_BUILD_ROOT="$fixture_dir" python3 benchmarks/rsi_next_build_routes.py --anchor 2a6cc05 --baseline f9b1618
+FRUGAL_NEXT_BUILD_ROOT="$fixture_dir" python3 benchmarks/rsi_next_publication_preflight.py --anchor 6eced26 --baseline 789688b
 ```
 
 Two fixtures had the same message count and an average payload of 64 KB. The uniform fixture used six billed operations. The fixture with a message above the cutoff used nine. A ten-message batch with one retry per message and three empty pulls modeled 83 operations. The replay matched all 100 independently enumerated chunk and metadata cases. It left the upper total open for incomplete coverage and unknown empty pulls. The 16 controls and seeded cases took 29 ms. These figures use explicit operation and size assumptions. [Chunk evidence](../rsi/evidence/queue-per-message-chunk-accounting.json)
