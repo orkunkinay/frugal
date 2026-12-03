@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "suites": {
+    "durable-object-analytics-estimates": {
+      "scenarios": ["workers", "reviewed", "zero", "missing", "null-field", "multiple-accounts", "provider-error", "grouped", "multiple-rows", "wrong-aggregate", "negative", "cli"],
+      "quality": "Read one reviewed account and up to one ungrouped summary per documented Durable Objects dataset. Keep adaptive invocation counts, reported CPU and peak storage apart from priced request equivalents, duration and storage time. Preserve zero, unavailable data and redaction. Leave the established Workers adapter identical.",
+      "report": {
+        "coverage": "partial",
+        "kind": "observability",
+        "sampling": "invocations-adaptive",
+        "scope": "local-review",
+        "units": ["count", "bytes", "provider", "bytes"],
+        "usage": {"object-account/requests": null, "object-account/duration_gb_s": null, "object-account/sqlite_storage_gb_month": null},
+        "private": false
+      },
+      "estimates": {
+        "reviewed": ["25.5", "48012", "1204500", "10244301"],
+        "zero": ["0", "0", "0", "0"],
+        "missing": [null, null, null, null],
+        "null-field": ["50", null, null, null]
+      },
+      "invalid": ["multiple-accounts", "provider-error", "grouped", "multiple-rows", "wrong-aggregate", "negative"]
+    }
+  }
+}
