@@ -864,6 +864,24 @@
       "status": "accepted",
       "suite": "node-local-package-import-patterns"
     },
+    "node-provider-package-aliases": {
+      "estimate": {
+        "confidence": ".93",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".88",
+        "impact_usd": 54,
+        "implementation_usd": 4,
+        "information_usd": 22,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 45,
+        "tokens": 5600
+      },
+      "hypothesis": "An external package alias can expose the provider used by a route without guessing a local file or broadening provider evidence beyond the existing recognized package catalogue.",
+      "status": "queued",
+      "suite": "node-provider-package-aliases"
+    },
     "price-joint-workload-axis": {
       "baseline_commit": "8add314476abf38c4a85f65ebac3c9f4dc58a963",
       "estimate": {

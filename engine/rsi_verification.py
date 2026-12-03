@@ -13,6 +13,9 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "node-provider-package-aliases": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
+                                      "engine/git_access.py", "benchmarks/rsi_node_import_patterns.py",
+                                      "benchmarks/rsi_node_package_imports.py"),
     "node-local-package-import-patterns": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
                                            "engine/git_access.py", "benchmarks/rsi_node_package_imports.py"),
     "node-exact-local-package-imports": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
@@ -527,6 +530,7 @@ SUITES = {
     "hash-prefixed-typescript-aliases": ("rsi/hash-path-alias-protocol-v1.json", "benchmarks/rsi_hash_path_alias.py"),
     "node-exact-local-package-imports": ("rsi/node-package-imports-protocol-v1.json", "benchmarks/rsi_node_package_imports.py"),
     "node-local-package-import-patterns": ("rsi/node-import-patterns-protocol-v1.json", "benchmarks/rsi_node_import_patterns.py"),
+    "node-provider-package-aliases": ("rsi/node-provider-aliases-protocol-v1.json", "benchmarks/rsi_node_provider_aliases.py"),
     "durable-object-compute-tariff": ("rsi/durable-object-compute-protocol-v1.json", "benchmarks/rsi_durable_object_tariff.py"),
     "support-larger-legacy-lesson-snapshots": ("rsi/legacy-lesson-snapshot-protocol-v1.json", "benchmarks/rsi_legacy_lesson_snapshots.py"),
     "bounded-archived-lesson-search": ("rsi/archived-lesson-search-protocol-v1.json", "benchmarks/rsi_archived_lesson_search.py"),
@@ -1535,6 +1539,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None, wo
             from benchmarks.rsi_node_import_patterns import compare as compare_node_patterns
 
             passed = compare_node_patterns(rows, reference, contract)
+        elif suite == "node-provider-package-aliases":
+            from benchmarks.rsi_node_provider_aliases import compare as compare_node_providers
+
+            passed = compare_node_providers(rows, reference, contract)
         elif suite == "durable-object-paired-duration-bounds":
             from benchmarks.rsi_durable_paired_duration import compare as compare_durable_paired_duration
 

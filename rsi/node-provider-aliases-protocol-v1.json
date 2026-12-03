@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "suites": {
+    "node-provider-package-aliases": {
+      "scenarios": ["ai-exact", "redis-exact", "host-wildcard", "local-target", "unknown-package", "scope-boundary", "conditional", "blocked", "builtin"],
+      "quality": "Attribute supported external package aliases to the importing source line and reuse existing provider recognition. Validate the route with local resolver controls. Avoid exposure of alias names, invented source edges, extra file reads, and changes to the brief scan. Keep unsupported and blocked maps unresolved.",
+      "added": ["ai-exact", "redis-exact", "host-wildcard"],
+      "expected": {
+        "ai-exact": {"services": ["ai-api"], "runtime": "node_modules/openai/index.mjs"},
+        "redis-exact": {"services": ["hosted-cache"], "runtime": "node_modules/@upstash/redis/index.mjs"},
+        "host-wildcard": {"services": ["vercel"], "runtime": "node_modules/@vercel/analytics/index.mjs"},
+        "local-target": {"services": ["ai-api"], "runtime": "lib/cost.mjs"},
+        "unknown-package": {"services": [], "runtime": "node_modules/unrecognized-package/index.mjs"},
+        "scope-boundary": {"services": [], "runtime": "ERR_PACKAGE_IMPORT_NOT_DEFINED"},
+        "conditional": {"services": [], "runtime": "node_modules/@upstash/redis/index.mjs"},
+        "blocked": {"services": [], "runtime": "ERR_PACKAGE_IMPORT_NOT_DEFINED"},
+        "builtin": {"services": []}
+      }
+    }
+  }
+}
