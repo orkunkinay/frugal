@@ -13,6 +13,9 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "price-joint-workload-axis": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
+                                  "engine/git_access.py", "examples/d1-index-sweep/full.json",
+                                  "examples/d1-index-sweep/partial.json", "examples/d1-index-sweep/shared-usage.json"),
     "joint-affine-account-curves": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
                                      "engine/git_access.py", "benchmarks/rsi_affine_bill_crossover.py",
                                      "rsi/evidence/d1-partial-index-tradeoff.json"),
@@ -403,6 +406,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "price-joint-workload-axis": ("rsi/joint-workload-axis-protocol-v1.json", "benchmarks/rsi_joint_workload_axis.py"),
     "joint-affine-account-curves": ("rsi/joint-affine-curves-protocol-v1.json", "benchmarks/rsi_joint_affine_curves.py"),
     "derive-exact-affine-workload-axis": ("rsi/exact-workload-axis-protocol-v1.json", "benchmarks/rsi_exact_workload_axis.py"),
     "priced-meter-demand-ranges": ("rsi/meter-demand-price-protocol-v1.json", "benchmarks/rsi_meter_demand_prices.py"),
@@ -1265,6 +1269,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None, wo
             from benchmarks.rsi_joint_affine_curves import compare as compare_joint_curves
 
             passed = compare_joint_curves(rows, reference, contract)
+        elif suite == "price-joint-workload-axis":
+            from benchmarks.rsi_joint_workload_axis import compare as compare_joint_workload_axis
+
+            passed = compare_joint_workload_axis(rows, reference, contract)
         elif suite == "defer-audit-history-until-valid-report":
             passed = (all(dict(row, git=reference[name]["git"]) == reference[name] for name, row in rows.items())
                       and all(rows[name]["git"] == reference[name]["git"] for name in contract["preserve"])

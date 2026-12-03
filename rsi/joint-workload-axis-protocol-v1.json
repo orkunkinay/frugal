@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "suites": {
+    "price-joint-workload-axis": {
+      "scenarios": ["d1", "single", "credit", "rounded", "stale", "partial", "mismatch", "unknown-common", "legacy", "cli"],
+      "quality": "Opt into exact workload comparisons with several affine meters and account-level credits. Preserve bounded pricing work and require matched demand. Exercise a D1 shape with two real modeled transitions, a fixed eligible charge, rounded tariff limits and the existing single-meter path.",
+      "legacy": {"error": "exact demand requires one varying meter per workload"},
+      "expected": {
+        "d1": {"bands": [[0, 57, "lower"], [58, 406964, "higher"], [406965, 1000000, "lower"]], "blockers": [[], []], "max_evaluations": 16, "max_meter_evaluations": 60},
+        "cli": {"bands": [[0, 57, "lower"], [58, 406964, "higher"], [406965, 1000000, "lower"]], "blockers": [[], []], "max_evaluations": 16, "max_meter_evaluations": 60},
+        "single": {"bands": [[0, 622222, "lower"], [622223, 1000000, "higher"]], "blockers": [[], []], "max_evaluations": 8, "max_meter_evaluations": 16},
+        "credit": {"bands": [[0, 1, "same"], [2, 10, "higher"]], "blockers": [[], []], "max_evaluations": 16, "max_meter_evaluations": 60},
+        "rounded": {"bands": [[0, 10, "unknown"]], "blockers": [["rounded-variable-meter"], ["rounded-variable-meter"]], "max_evaluations": 0, "max_meter_evaluations": 0},
+        "stale": {"bands": [[0, 1000000, "unknown"]], "blockers": [["stale-pricing"], ["stale-pricing"]], "max_evaluations": 0, "max_meter_evaluations": 0},
+        "partial": {"bands": [[0, 1000000, "unknown"]], "blockers": [[], ["incomplete-coverage"]], "max_evaluations": 0, "max_meter_evaluations": 0},
+        "mismatch": {"error": "demand differs or is unavailable in an exact sweep"},
+        "unknown-common": {"error": "shared usage on the varying meter must be known"}
+      }
+    }
+  }
+}
