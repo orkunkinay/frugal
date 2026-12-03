@@ -626,6 +626,21 @@
         "analysis"
       ]
     },
+    "shared-spool-overlapping-backlogs": {
+      "conditions": "Require an ordered source with stable identifiers, durable writes before upstream acknowledgement, idempotent destinations, independent sink progress and bounded backlog. Local SQLite reopen covers one host and a single writer. Verify provider retry, identity, availability and persistence requirements separately.",
+      "evidence": "rsi/evidence/shared-drain-spool-retention.json",
+      "lesson": "Storing one body per event halved peak retained payload (5,000 to 2,500 bytes) when both destinations were unavailable. Peak retained payload stayed at 2,500 bytes when only one lagged. All 60 trials kept matched receipts, transport attempts, freshness and backpressure. Transfer was unchanged.",
+      "requires_evidence_topics": [
+        "supabase-log-drain"
+      ],
+      "status": "validated",
+      "tags": [
+        "supabase",
+        "supabase-log-drain",
+        "observability",
+        "reliability"
+      ]
+    },
     "snapshot-mutable-diagnostic-data-at-source": {
       "conditions": "Use only short, immutable field projections and preserve per-request order. Overflow emits older records synchronously and limits potential savings. Sink durability, process crashes and provider filtering need separate checks.",
       "evidence": "rsi/evidence/bounded-telemetry-snapshot-buffer.json",

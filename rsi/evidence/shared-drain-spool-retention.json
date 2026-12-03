@@ -1,0 +1,323 @@
+{
+  "baseline_commit": "11a08dc951bdc29ac6e3add406edac4ee1d8ac48",
+  "candidate_base": "f7ccada89c28b0a0413b2c9e55f37a52385e7f49",
+  "candidate_dirty": false,
+  "elapsed_ms": 1084,
+  "passed": true,
+  "protocol_anchor": "160345382c28b8a83ec001d069430f60bc4eef7b",
+  "protocol_digest": "c0a6737b43f05cfdb9fba44f3a769a629ba2dabf8c14bda86349d51ad6f75f49",
+  "rows": {
+    "capacity": {
+      "candidate": {
+        "attempted": {
+          "a": 12,
+          "b": 12
+        },
+        "blocked": 7,
+        "complete": true,
+        "delivered": {
+          "a": 12,
+          "b": 12
+        },
+        "maximum_lag": {
+          "a": 10,
+          "b": 10
+        },
+        "peak_bytes": 1000,
+        "pending": 0,
+        "reopened": 0,
+        "retained_bytes": 1000,
+        "source_receipts": 12,
+        "verified_effects": "2f27687955089d5c71838a706f927561cf265dae04a90f44149dbc5ed34f48d6",
+        "verified_transport": "515334ae7f8b37383d18bee1bcae056763f4b40c1144c599ac1bb005a1901c8c",
+        "wire_bytes": 6000
+      },
+      "control": {
+        "attempted": {
+          "a": 12,
+          "b": 12
+        },
+        "blocked": 7,
+        "complete": true,
+        "delivered": {
+          "a": 12,
+          "b": 12
+        },
+        "maximum_lag": {
+          "a": 10,
+          "b": 10
+        },
+        "peak_bytes": 2000,
+        "pending": 0,
+        "reopened": 0,
+        "retained_bytes": 2000,
+        "source_receipts": 12,
+        "verified_effects": "2f27687955089d5c71838a706f927561cf265dae04a90f44149dbc5ed34f48d6",
+        "verified_transport": "515334ae7f8b37383d18bee1bcae056763f4b40c1144c599ac1bb005a1901c8c",
+        "wire_bytes": 6000
+      }
+    },
+    "dual-outage": {
+      "candidate": {
+        "attempted": {
+          "a": 12,
+          "b": 12
+        },
+        "blocked": 0,
+        "complete": true,
+        "delivered": {
+          "a": 12,
+          "b": 12
+        },
+        "maximum_lag": {
+          "a": 10,
+          "b": 10
+        },
+        "peak_bytes": 2750,
+        "pending": 0,
+        "reopened": 0,
+        "retained_bytes": 2500,
+        "source_receipts": 12,
+        "verified_effects": "2f27687955089d5c71838a706f927561cf265dae04a90f44149dbc5ed34f48d6",
+        "verified_transport": "515334ae7f8b37383d18bee1bcae056763f4b40c1144c599ac1bb005a1901c8c",
+        "wire_bytes": 6000
+      },
+      "control": {
+        "attempted": {
+          "a": 12,
+          "b": 12
+        },
+        "blocked": 0,
+        "complete": true,
+        "delivered": {
+          "a": 12,
+          "b": 12
+        },
+        "maximum_lag": {
+          "a": 10,
+          "b": 10
+        },
+        "peak_bytes": 5500,
+        "pending": 0,
+        "reopened": 0,
+        "retained_bytes": 5000,
+        "source_receipts": 12,
+        "verified_effects": "2f27687955089d5c71838a706f927561cf265dae04a90f44149dbc5ed34f48d6",
+        "verified_transport": "515334ae7f8b37383d18bee1bcae056763f4b40c1144c599ac1bb005a1901c8c",
+        "wire_bytes": 6000
+      }
+    },
+    "healthy": {
+      "candidate": {
+        "attempted": {
+          "a": 12,
+          "b": 12
+        },
+        "blocked": 0,
+        "complete": true,
+        "delivered": {
+          "a": 12,
+          "b": 12
+        },
+        "maximum_lag": {
+          "a": 0,
+          "b": 0
+        },
+        "peak_bytes": 250,
+        "pending": 0,
+        "reopened": 0,
+        "retained_bytes": 0,
+        "source_receipts": 12,
+        "verified_effects": "0b7956786d571993448f7ef94be6ad8c91e214966f9ad80ac914f3105ca596ab",
+        "verified_transport": "0cb177a430fa54a9b1534ad12cf0ab3faf7349489ed52cd395f788891c1acc3a",
+        "wire_bytes": 6000
+      },
+      "control": {
+        "attempted": {
+          "a": 12,
+          "b": 12
+        },
+        "blocked": 0,
+        "complete": true,
+        "delivered": {
+          "a": 12,
+          "b": 12
+        },
+        "maximum_lag": {
+          "a": 0,
+          "b": 0
+        },
+        "peak_bytes": 500,
+        "pending": 0,
+        "reopened": 0,
+        "retained_bytes": 0,
+        "source_receipts": 12,
+        "verified_effects": "0b7956786d571993448f7ef94be6ad8c91e214966f9ad80ac914f3105ca596ab",
+        "verified_transport": "0cb177a430fa54a9b1534ad12cf0ab3faf7349489ed52cd395f788891c1acc3a",
+        "wire_bytes": 6000
+      }
+    },
+    "isolated-restart": {
+      "candidate": {
+        "attempted": {
+          "a": 12,
+          "b": 13
+        },
+        "blocked": 0,
+        "complete": true,
+        "delivered": {
+          "a": 12,
+          "b": 12
+        },
+        "maximum_lag": {
+          "a": 10,
+          "b": 2
+        },
+        "peak_bytes": 2500,
+        "pending": 0,
+        "reopened": 2,
+        "retained_bytes": 2250,
+        "source_receipts": 12,
+        "verified_effects": "011aafd01dc752e687ae9907ddc7a0584f716598fb5daba888a932b0abb98542",
+        "verified_transport": "ca3278fb7bcd8c1507c6b1abec025ee2f44065edac6608a0f6f78dc9c3d11d3f",
+        "wire_bytes": 6250
+      },
+      "control": {
+        "attempted": {
+          "a": 12,
+          "b": 13
+        },
+        "blocked": 0,
+        "complete": true,
+        "delivered": {
+          "a": 12,
+          "b": 12
+        },
+        "maximum_lag": {
+          "a": 10,
+          "b": 2
+        },
+        "peak_bytes": 3000,
+        "pending": 0,
+        "reopened": 2,
+        "retained_bytes": 2500,
+        "source_receipts": 12,
+        "verified_effects": "011aafd01dc752e687ae9907ddc7a0584f716598fb5daba888a932b0abb98542",
+        "verified_transport": "ca3278fb7bcd8c1507c6b1abec025ee2f44065edac6608a0f6f78dc9c3d11d3f",
+        "wire_bytes": 6250
+      }
+    },
+    "receipt-loss": {
+      "candidate": {
+        "attempted": {
+          "a": 13,
+          "b": 12
+        },
+        "blocked": 0,
+        "complete": true,
+        "delivered": {
+          "a": 12,
+          "b": 12
+        },
+        "maximum_lag": {
+          "a": 2,
+          "b": 2
+        },
+        "peak_bytes": 500,
+        "pending": 0,
+        "reopened": 2,
+        "retained_bytes": 250,
+        "source_receipts": 12,
+        "verified_effects": "e896ecfe1503ab284dcaffe81f9212f89e01fea64fef375d144600b1d09a4968",
+        "verified_transport": "e0e82fb4a329112dc12de59ea847ceae282b89c1c000d591eda8897f7cdb057c",
+        "wire_bytes": 6250
+      },
+      "control": {
+        "attempted": {
+          "a": 13,
+          "b": 12
+        },
+        "blocked": 0,
+        "complete": true,
+        "delivered": {
+          "a": 12,
+          "b": 12
+        },
+        "maximum_lag": {
+          "a": 2,
+          "b": 2
+        },
+        "peak_bytes": 1000,
+        "pending": 0,
+        "reopened": 2,
+        "retained_bytes": 500,
+        "source_receipts": 12,
+        "verified_effects": "e896ecfe1503ab284dcaffe81f9212f89e01fea64fef375d144600b1d09a4968",
+        "verified_transport": "e0e82fb4a329112dc12de59ea847ceae282b89c1c000d591eda8897f7cdb057c",
+        "wire_bytes": 6250
+      }
+    },
+    "seeded": {
+      "cases": 60,
+      "gated": 20,
+      "matched": 60,
+      "reference_digest": "bf16da82a64cf0d67d0bcbc5e1ce4aff0659daef6b74395a980f82a2fdcb1aee",
+      "restarts": 54,
+      "retained_less": 39,
+      "retention_ties": 21
+    },
+    "single-outage": {
+      "candidate": {
+        "attempted": {
+          "a": 12,
+          "b": 12
+        },
+        "blocked": 0,
+        "complete": true,
+        "delivered": {
+          "a": 12,
+          "b": 12
+        },
+        "maximum_lag": {
+          "a": 10,
+          "b": 0
+        },
+        "peak_bytes": 2750,
+        "pending": 0,
+        "reopened": 0,
+        "retained_bytes": 2500,
+        "source_receipts": 12,
+        "verified_effects": "c64248ef2f3ba33b83fd0bec8ffac79d9f5bb207d9e8abca0583dcb038ac5cae",
+        "verified_transport": "ad990c25fee30a5259073d3d56a4784b205274d97130d1deb9491d0627543076",
+        "wire_bytes": 6000
+      },
+      "control": {
+        "attempted": {
+          "a": 12,
+          "b": 12
+        },
+        "blocked": 0,
+        "complete": true,
+        "delivered": {
+          "a": 12,
+          "b": 12
+        },
+        "maximum_lag": {
+          "a": 10,
+          "b": 0
+        },
+        "peak_bytes": 3000,
+        "pending": 0,
+        "reopened": 0,
+        "retained_bytes": 2500,
+        "source_receipts": 12,
+        "verified_effects": "c64248ef2f3ba33b83fd0bec8ffac79d9f5bb207d9e8abca0583dcb038ac5cae",
+        "verified_transport": "ad990c25fee30a5259073d3d56a4784b205274d97130d1deb9491d0627543076",
+        "wire_bytes": 6000
+      }
+    }
+  },
+  "suite": "shared-drain-spool-retention",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
