@@ -32,10 +32,10 @@ def fixture(name):
     hz=size*3
     data=dict(version=1,scope="prepared-profile-test",through=hz,release=0,deadline=hz,capacity=caps,
               profile=profile(size,caps))
-    if name in {"legacy","changed-between-runs"}:
+    if name == "legacy":
         data["phases"]=job(5,caps)
         return data
-    n=16 if name=="wide" else 4
+    n=16 if name=="wide" else 2 if name=="changed-between-runs" else 4
     data["scenarios"]={f"case-{index}":dict(phases=job(2+index,caps)) for index in range(n)}
     if name in {"alternating","all-overrides","unused-shared-invalid","override-failure"}:
         keys=tuple(data["scenarios"])
