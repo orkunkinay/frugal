@@ -199,6 +199,7 @@ class Governor:
                 return self.state(execute)
 
             active = {}
+            optional_limits = {}
             history = None
             if len(requests) > 1:
                 keys = tuple(dict.fromkeys(item[2] for item in requests))
@@ -207,8 +208,8 @@ class Governor:
                     f"SELECT key, operation, action FROM frugal_admissions WHERE key IN ({placeholders})", keys)
                 history = {key: (operation, action) for key, operation, action in existing.fetchall()}
             reservations = []
-            decisions = [self._admit_in_transaction(execute, budget_state, active, history, reservations, *item,
-                                                    retry_hint=retry_hint) for item in requests]
+            decisions = [self._admit_in_transaction(execute, budget_state, active, history, reservations,
+                                                    optional_limits, *item, retry_hint=retry_hint) for item in requests]
             if reservations:
                 placeholders = ", ".join("(?, ?, ?, ?, ?, ?, NULL)" for _ in reservations)
                 values = tuple(value for row in reservations for value in row)
@@ -217,7 +218,7 @@ class Governor:
                 execute("UPDATE frugal_cycles SET total = ? WHERE start = ?", (compact(total), self.start))
             return decisions
 
-    def _admit_in_transaction(self, execute, budget_state, active, history, reservations,
+    def _admit_in_transaction(self, execute, budget_state, active, history, reservations, optional_limits,
                               operation, choices, key_hash, *, retry_hint):
         retry_at = None
         previous = (history.get(key_hash) if history is not None else
@@ -238,7 +239,10 @@ class Governor:
             cost = rule["cost"]
             limit = self.dims
             if rule["priority"] == "optional":
-                limit = self.optional_limit(now)
+                limit = optional_limits.get(now)
+                if limit is None:
+                    limit = self.optional_limit(now)
+                    optional_limits[now] = limit
             if any(cost[key] > 0 and total[key] + external[key] + cost[key] > limit[key]
                    for key in self.dims):
                 if can_hint:
