@@ -414,6 +414,24 @@
       "status": "accepted",
       "suite": "continuous-marginal-meter-bounds"
     },
+    "cumulative-outcome-counter-import": {
+      "estimate": {
+        "confidence": ".93",
+        "effort_usd": 6,
+        "experiment_usd": 0,
+        "generalisability": ".95",
+        "impact_usd": 137,
+        "implementation_usd": 18,
+        "information_usd": 48,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 74,
+        "tokens": 7800
+      },
+      "hypothesis": "Import scoped cumulative outcome snapshots into the measured policy path, using independently closed generations for finite limits without fabricating complete bills.",
+      "status": "queued",
+      "suite": "cumulative-outcome-counter-import"
+    },
     "cumulative-outcome-telemetry": {
       "baseline_commit": "5a042d6087322ad95325f53b9cdf1c31f03c0f28",
       "estimate": {

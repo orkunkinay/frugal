@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "suites": {
+    "cumulative-outcome-counter-import": {
+      "scenarios": ["partial", "exact", "out-of-order", "conflict", "decreasing", "missing-epoch", "unknown-close", "over-closure", "undeclared", "unexpected-dimension", "incorrect-count", "invalid-number", "real-zero", "gate", "cli"],
+      "quality": "Convert outcome snapshots for explicitly claimed producer generations into measured per-outcome limits. Deduplicate equal snapshots, reject unsupported dimensions, and propagate conflicts and unavailable close counts. Finite upper limits require independent closure totals for every generation. Preserve partial billing scope and validate the normal policy evaluator.",
+      "expected": {
+        "partial": ["partial", [null, null], [{"low": 2, "high": 4}, {"low": 1, "high": 3}], [{"total": 5, "meters": ["app/ok", "app/errors"]}], {"generations": 1, "complete_generations": 0, "conflicting_generations": 0, "known_outcomes": 3, "unobserved_outcomes": 2}],
+        "exact": ["partial", [3, 2], [null, null], null, {"generations": 1, "complete_generations": 1, "conflicting_generations": 0, "known_outcomes": 5, "unobserved_outcomes": 0}],
+        "out-of-order": ["partial", [3, 2], [null, null], null, {"generations": 1, "complete_generations": 1, "conflicting_generations": 0, "known_outcomes": 5, "unobserved_outcomes": 0}],
+        "conflict": ["partial", [null, null], [{"low": 0, "high": null}, {"low": 0, "high": null}], null, {"generations": 1, "complete_generations": 0, "conflicting_generations": 1, "known_outcomes": 0, "unobserved_outcomes": null}],
+        "decreasing": ["partial", [null, null], [{"low": 0, "high": null}, {"low": 0, "high": null}], null, {"generations": 1, "complete_generations": 0, "conflicting_generations": 1, "known_outcomes": 0, "unobserved_outcomes": null}],
+        "missing-epoch": ["partial", [null, null], [{"low": 2, "high": 8}, {"low": 1, "high": 7}], [{"total": 9, "meters": ["app/ok", "app/errors"]}], {"generations": 2, "complete_generations": 0, "conflicting_generations": 0, "known_outcomes": 3, "unobserved_outcomes": 6}],
+        "unknown-close": ["partial", [null, null], [{"low": 2, "high": null}, {"low": 1, "high": null}], null, {"generations": 1, "complete_generations": 0, "conflicting_generations": 0, "known_outcomes": 3, "unobserved_outcomes": null}],
+        "over-closure": ["partial", [null, null], [{"low": 0, "high": null}, {"low": 0, "high": null}], null, {"generations": 1, "complete_generations": 0, "conflicting_generations": 1, "known_outcomes": 0, "unobserved_outcomes": null}],
+        "undeclared": "invalid",
+        "unexpected-dimension": "invalid",
+        "incorrect-count": "invalid",
+        "invalid-number": "invalid",
+        "real-zero": ["partial", [0, 0], [null, null], null, {"generations": 1, "complete_generations": 1, "conflicting_generations": 0, "known_outcomes": 0, "unobserved_outcomes": 0}],
+        "gate": ["violation", "unknown", "pass"],
+        "cli": ["partial", [null, null], [{"low": 2, "high": 4}, {"low": 1, "high": 3}], [{"total": 5, "meters": ["app/ok", "app/errors"]}], {"generations": 1, "complete_generations": 0, "conflicting_generations": 0, "known_outcomes": 3, "unobserved_outcomes": 2}]
+      }
+    }
+  }
+}
