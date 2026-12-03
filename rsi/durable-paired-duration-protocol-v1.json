@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "suites": {
+    "durable-object-paired-duration-bounds": {
+      "scenarios": ["shared-only", "before-hold", "overlapping-extras", "before-unknown", "share-and-wake-unknown", "both-extras-unknown", "exact", "multiple", "seeded"],
+      "quality": "Bound baseline-minus-candidate billable duration while preserving shared unknown wall-clock occupancy. Match an exhaustive oracle over feasible completions and keep individual estimates unchanged. Missing candidate or baseline work remains independently uncertain.",
+      "seed": 44029,
+      "trials": 80,
+      "minimum_tightened": 12,
+      "expected": {
+        "shared-only": [0, 0],
+        "before-hold": [0, 6],
+        "overlapping-extras": [-3, 4],
+        "before-unknown": [-3, 5],
+        "share-and-wake-unknown": [-4, 6],
+        "both-extras-unknown": [-8, 8],
+        "exact": [5, 5],
+        "multiple": [-3, 10]
+      }
+    }
+  }
+}

@@ -529,6 +529,24 @@
       "status": "accepted",
       "suite": "durable-object-duration-replay"
     },
+    "durable-object-paired-duration-bounds": {
+      "estimate": {
+        "confidence": ".95",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".78",
+        "impact_usd": 51,
+        "implementation_usd": 4,
+        "information_usd": 17,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 45,
+        "tokens": 6200
+      },
+      "hypothesis": "A shared unknown blocker shifts occupancy in both alternatives. Bound their difference by the nonoverlap of known spans without treating both totals as independent.",
+      "status": "queued",
+      "suite": "durable-object-paired-duration-bounds"
+    },
     "guided-metered-product-lesson-scope": {
       "baseline_commit": "1929cab67b47577079a17effaa60246ef5f1b02a",
       "estimate": {
