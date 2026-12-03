@@ -750,6 +750,7 @@
       "suite": "materialized-in-flight-slots"
     },
     "next-static-route-catalog": {
+      "baseline_commit": "f9b1618212d920ad7f61f480d18b8e065a1a1d23",
       "estimate": {
         "confidence": ".88",
         "effort_usd": 2,
@@ -763,8 +764,12 @@
         "seconds": 115,
         "tokens": 7100
       },
+      "evidence": "rsi/evidence/next-static-route-catalog.json",
+      "evidence_sha256": "06068ad20e1bbc0fdf349b0843874aaf0535d0300235bc3a87cd74c6c735c558",
+      "experiment_elapsed_ms": "12905",
       "hypothesis": "One complete catalog publication can preserve all exported Next.js routes and eliminate per-group build reads, with a measurable response-size trade-off and failure controls.",
-      "status": "queued",
+      "protocol_anchor": "2a6cc05bbe8643180c61cb031f0e530d7890aab0",
+      "status": "accepted",
       "suite": "next-static-route-catalog"
     },
     "phase-aware-headroom-scheduling": {

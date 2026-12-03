@@ -1,0 +1,73 @@
+{
+  "baseline_commit": "f9b1618212d920ad7f61f480d18b8e065a1a1d23",
+  "candidate_base": "f9b1618212d920ad7f61f480d18b8e065a1a1d23",
+  "candidate_dirty": false,
+  "elapsed_ms": 12905,
+  "passed": true,
+  "protocol_anchor": "2a6cc05bbe8643180c61cb031f0e530d7890aab0",
+  "protocol_digest": "c2ebc4d80e20cb5bcc197b124526c7695277edabec28cdf2fc47206989a8e992",
+  "rows": {
+    "catalog": {
+      "build_ok": true,
+      "calls": [
+        {
+          "body_bytes": 193,
+          "path": "/publication"
+        }
+      ],
+      "content_hash": "16063f6a336888cf83556f640698e016211a9fe0dc42de12406f9d383c769a02",
+      "fallback": false,
+      "page_content_preserved": true,
+      "paths": [
+        "/collections/east/apple",
+        "/collections/east/pear",
+        "/collections/north/beet",
+        "/collections/north/kale",
+        "/collections/north/mint",
+        "/collections/west/cherry"
+      ]
+    },
+    "empty-group": {
+      "build_ok": true,
+      "calls": [
+        {
+          "body_bytes": 193,
+          "path": "/publication"
+        }
+      ],
+      "content_hash": "16063f6a336888cf83556f640698e016211a9fe0dc42de12406f9d383c769a02",
+      "fallback": false,
+      "page_content_preserved": true,
+      "paths": [
+        "/collections/east/apple",
+        "/collections/east/pear",
+        "/collections/north/beet",
+        "/collections/north/kale",
+        "/collections/north/mint",
+        "/collections/west/cherry"
+      ]
+    },
+    "truncated-publication": {
+      "build_ok": true,
+      "calls": [
+        {
+          "body_bytes": 160,
+          "path": "/publication"
+        }
+      ],
+      "content_hash": "56094e0997a5f4491d6eece7c6c386abd64865764ff9f682d355f0fb619e182b",
+      "fallback": false,
+      "page_content_preserved": true,
+      "paths": [
+        "/collections/east/apple",
+        "/collections/east/pear",
+        "/collections/north/beet",
+        "/collections/north/kale",
+        "/collections/north/mint"
+      ]
+    }
+  },
+  "suite": "next-static-route-catalog",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
