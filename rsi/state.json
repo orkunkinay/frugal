@@ -571,6 +571,7 @@
       "suite": null
     },
     "matched-image-width-economics": {
+      "baseline_commit": "5ad94af1984eef88f4d7db31a9a5f7362c026c12",
       "estimate": {
         "confidence": ".95",
         "effort_usd": 5,
@@ -584,8 +585,12 @@
         "seconds": 60,
         "tokens": 5900
       },
+      "evidence": "rsi/evidence/matched-image-width-economics.json",
+      "evidence_sha256": "94156b30beff8222448b89d800cd8e26b763948ed9b953acaec6189c9c4976be",
+      "experiment_elapsed_ms": "14",
       "hypothesis": "Fewer responsive widths can reduce transformation work while increasing delivery cost. Search a bounded width portfolio against reviewed per-response dimensions and sizes, matched demand and optional transfer limits, without assuming image sizes grow monotonically.",
-      "status": "queued",
+      "protocol_anchor": "762ac859498bb1039f1bb99923105469cc51300b",
+      "status": "accepted",
       "suite": "matched-image-width-economics"
     },
     "measured-telemetry-quality-policy": {

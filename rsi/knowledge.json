@@ -365,6 +365,22 @@
         "quality"
       ]
     },
+    "image-width-variants-versus-transfer": {
+      "conditions": "Use matched demand, measured sizes for each candidate encoding, fixed format and quality, and explicit width and per-response byte limits. The synthetic cache model transforms a used variant once and excludes cache units, build work, tier changes and invoice credits.",
+      "evidence": "rsi/evidence/matched-image-width-economics.json",
+      "lesson": "Removing one small width saved one transformation in a fixture but grew transfer from 22 MB to 2,002 MB and the two-meter scenario from $0.0034 to $0.30035. The same change saved money in a sparse fixture. All 200 comparisons matched, and 73 unrestricted cases had no measured variant that met the constraints.",
+      "requires_evidence_topics": [
+        "vercel-images",
+        "images"
+      ],
+      "status": "validated",
+      "tags": [
+        "vercel-images",
+        "images",
+        "caching",
+        "bandwidth"
+      ]
+    },
     "measure-spool-file-and-wal-length": {
       "conditions": "Compare the same local transaction workload and SQLite page size under explicit checkpoint policies. These are sampled file lengths. Reader interference, disk allocation, sync latency, backup duplication and provider storage billing need separate measurements.",
       "evidence": "rsi/evidence/drain-spool-file-footprint.json",
