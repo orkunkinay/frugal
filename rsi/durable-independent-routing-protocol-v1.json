@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "suites": {
+    "durable-object-independent-routing": {
+      "scenarios": ["baseline", "candidate"],
+      "miniflare": "4.20260730.0",
+      "quality": "Verify that moving a pure fixed response outside a Durable Object can avoid both object calls and wait behind a gated refresh. Require exact matching body, status and cache behavior. Preserve authorization and invalid route handling, and require dependent data to see the same committed state after release.",
+      "probe_count": 12,
+      "probe": {"status": 200, "body": {"service": "catalog", "payload_version": 1}, "cache": "no-store", "content": "application/json"},
+      "responses": {
+        "refresh": {"status": 200, "body": {"version": 1}, "cache": "no-store", "content": "application/json"},
+        "summary": {"status": 200, "body": {"version": 1}, "cache": "no-store", "content": "application/json"},
+        "forbidden": {"status": 403, "body": {"error": "forbidden"}, "cache": "no-store", "content": "application/json"},
+        "missing": {"status": 404, "body": {"error": "not found"}, "cache": "no-store", "content": "application/json"}
+      },
+      "baseline": {
+        "early": 0,
+        "forwarded": ["independent", "independent", "independent", "independent", "independent", "independent", "independent", "independent", "independent", "independent", "independent", "independent", "refresh", "summary"]
+      },
+      "candidate": {"early": 12, "forwarded": ["refresh", "summary"]}
+    }
+  }
+}

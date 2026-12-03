@@ -460,6 +460,24 @@
       "status": "accepted",
       "suite": "durable-object-duration-replay"
     },
+    "durable-object-independent-routing": {
+      "estimate": {
+        "confidence": ".89",
+        "effort_usd": 2,
+        "experiment_usd": 0,
+        "generalisability": ".84",
+        "impact_usd": 74,
+        "implementation_usd": 6,
+        "information_usd": 27,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 50,
+        "tokens": 6200
+      },
+      "hypothesis": "A route with demonstrated independence from object state can skip a billable object hop and avoid a gated operation, while preserving outer authorization and state-dependent behavior.",
+      "status": "queued",
+      "suite": "durable-object-independent-routing"
+    },
     "durable-object-io-placement": {
       "baseline_commit": "14cb6c324b2d50c8f53ec9ed5a58dfafc4c7a3ed",
       "estimate": {
