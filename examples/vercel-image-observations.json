@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "account": "web",
+  "scope": "example-image-observability-window",
+  "source": "Synthetic aggregate metric exports",
+  "window": {"start": "2026-12-01T00:00:00Z", "end": "2026-12-02T00:00:00Z"},
+  "image_exports": {
+    "transformed": {"summary": [{"vercel_image_transformation_count_count": 1000}]},
+    "source_bytes": {"summary": [{"vercel_image_transformation_source_size_bytes_sum": 50000000}]},
+    "optimized_bytes": {"summary": [{"vercel_image_transformation_optimized_size_bytes_sum": 12000000}]}
+  }
+}
