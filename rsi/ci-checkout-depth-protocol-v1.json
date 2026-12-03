@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "suites": {
+    "ci-tip-checkout-depth": {
+      "scenarios": ["workflow", "push", "merge"],
+      "source_commit": "0112293b2c951dc4bb7c8bfb5008b1fd20d2eab1",
+      "commands": [
+        "python3 -m unittest discover -s tests -v",
+        "python3 benchmarks/run.py",
+        "python3 scripts/frugal.py check examples/frugal.json examples/workload.json --kind projected --as-of 2026-11-30"
+      ],
+      "unit_tests": 69,
+      "quality": "Keep CI triggers, permissions, action pin and all command results unchanged. Compare the pushed tip and a synthetic two-parent pull-request merge through local Git file transport. Require at least half the received pack bytes to be avoided on each pinned reference. Ignore benchmark wall timing when checking parity."
+    }
+  }
+}

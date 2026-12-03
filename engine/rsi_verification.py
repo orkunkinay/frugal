@@ -53,6 +53,8 @@ FROZEN_INPUTS = {
                                    "engine/git_access.py", "benchmarks/d1_local/package-lock.json",
                                    "benchmarks/d1_local/kv_list_run.mjs", "benchmarks/d1_local/kv_list_worker.mjs",
                                    "benchmarks/d1_local/package.json", "benchmarks/local_miniflare.py"),
+    "ci-tip-checkout-depth": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
+                              "engine/git_access.py"),
     "tanstack-visibility-freshness-tradeoffs": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
                                                "engine/git_access.py", "benchmarks/tanstack_local/focus_refresh.mjs",
                                                "benchmarks/tanstack_local/package-lock.json", "benchmarks/tanstack_local/package.json"),
@@ -596,6 +598,7 @@ SUITES = {
                                     "benchmarks/rsi_cloudflare_kv_binding.py"),
     "cloudflare-kv-list-metadata": ("rsi/cloudflare-kv-list-metadata-protocol-v1.json",
                                    "benchmarks/rsi_cloudflare_kv_list_metadata.py"),
+    "ci-tip-checkout-depth": ("rsi/ci-checkout-depth-protocol-v1.json", "benchmarks/rsi_ci_checkout_depth.py"),
     "tanstack-visibility-freshness-tradeoffs": ("rsi/tanstack-visibility-protocol-v1.json",
                                                "benchmarks/rsi_tanstack_visibility.py"),
     "tanstack-background-polling-signal": ("rsi/tanstack-background-detection-protocol-v1.json",
@@ -1719,6 +1722,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None, wo
             from benchmarks.rsi_cloudflare_kv_list_metadata import compare as compare_kv_list_metadata
 
             passed = compare_kv_list_metadata(rows, reference, contract)
+        elif suite == "ci-tip-checkout-depth":
+            from benchmarks.rsi_ci_checkout_depth import compare as compare_ci_depth
+
+            passed = compare_ci_depth(rows, reference, contract)
         elif suite == "tanstack-visibility-freshness-tradeoffs":
             from benchmarks.rsi_tanstack_visibility import compare as compare_visibility
 
