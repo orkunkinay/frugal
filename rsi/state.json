@@ -529,6 +529,24 @@
       "status": "accepted",
       "suite": "decision-led-joint-credit-refinement"
     },
+    "defer-audit-history-until-valid-report": {
+      "estimate": {
+        "confidence": ".96",
+        "effort_usd": 4,
+        "experiment_usd": 0,
+        "generalisability": ".89",
+        "impact_usd": 92,
+        "implementation_usd": 10,
+        "information_usd": 33,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 64,
+        "tokens": 6800
+      },
+      "hypothesis": "Avoid local Git history walks and immutable pin lookup for audits in which no local evidence reaches the frozen decision stage. Preserve ordinary audit command counts and issues.",
+      "status": "queued",
+      "suite": "defer-audit-history-until-valid-report"
+    },
     "drain-spool-file-footprint": {
       "baseline_commit": "8d7b9a41edfffe24818b38b06cce061876f7d6b9",
       "estimate": {

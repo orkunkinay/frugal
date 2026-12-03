@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "defer-audit-history-until-valid-report": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                              "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "shared-verified-worktree-pin-reads": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                           "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "conserved-outcome-ratio-bounds": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -375,6 +377,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "defer-audit-history-until-valid-report": ("rsi/lazy-audit-history-protocol-v1.json", "benchmarks/rsi_lazy_audit_history.py"),
     "shared-verified-worktree-pin-reads": ("rsi/audit-shared-worktree-protocol-v1.json",
                                           "benchmarks/rsi_audit_shared_worktree_reads.py"),
     "conserved-outcome-ratio-bounds": ("rsi/conserved-outcome-ratio-protocol-v1.json", "benchmarks/rsi_conserved_outcome_ratios.py"),
@@ -1183,6 +1186,12 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None, wo
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "defer-audit-history-until-valid-report":
+            passed = (all(dict(row, git=reference[name]["git"]) == reference[name] for name, row in rows.items())
+                      and all(rows[name]["git"] == reference[name]["git"] for name in contract["preserve"])
+                      and all(not rows[name]["git"] and reference[name]["git"]
+                              and set(rows[name]["outcome"]["issues"].values()) == {issue}
+                              for name, issue in contract["early_failures"].items()))
         elif suite == "shared-verified-worktree-pin-reads":
             clean, previous = rows["clean"], reference["clean"]
             changed, old_changed = rows["already-changed"], reference["already-changed"]

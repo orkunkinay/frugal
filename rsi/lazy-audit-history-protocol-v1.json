@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "suites": {
+    "defer-audit-history-until-valid-report": {
+      "scenarios": [
+        "clean",
+        "quick",
+        "mixed",
+        "checksum",
+        "missing-report",
+        "malformed-json",
+        "invalid-envelope"
+      ],
+      "quality": "Defer all Git history and pin preparation until one checked local evidence report needs a frozen verdict. Preserve every issue, every evidence file read, and the ordinary clean, mixed and quick command counts.",
+      "state_commit": "1629373b1d0cea4d3d2949252e21b00dcac1ce2b",
+      "preserve": [
+        "clean",
+        "quick",
+        "mixed"
+      ],
+      "early_failures": {
+        "checksum": "checksum-mismatch",
+        "missing-report": "unavailable-artifact",
+        "malformed-json": "invalid-artifact",
+        "invalid-envelope": "invalid-artifact"
+      }
+    }
+  }
+}
