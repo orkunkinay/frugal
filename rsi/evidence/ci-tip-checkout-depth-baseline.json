@@ -1,0 +1,52 @@
+{
+  "candidate_base": "8f531ba41e49df5f186cecf8bb7e3a449b23b907",
+  "candidate_dirty": false,
+  "elapsed_ms": 16607,
+  "passed": null,
+  "protocol_anchor": "8f531ba41e49df5f186cecf8bb7e3a449b23b907",
+  "protocol_digest": "9e4a5ae84af74dc13ae567751b064a9a7475c0a52f99a8ebdd775767333abbac",
+  "rows": {
+    "merge": {
+      "checks": {
+        "benchmark": "479dbf5b28f0815bd77a1e5ab73cae4a2548bc232402e5607dc5bdd54f94c1bb",
+        "budget": "fc924f273ec19f732c0e51d7c03413c3e19ec630258ed05debbf69ce56a2c592",
+        "budget_passed": true,
+        "cases": "85f4de515cab1a434a596288eff86ef733691b96bbeaee250de57f91c3d9e862",
+        "failed_cases": [],
+        "tests": 69,
+        "unit_exit": 0,
+        "unit_passed": 69
+      },
+      "commits": 1924,
+      "correct_tip": true,
+      "pack_bytes": 10333499,
+      "parents": 2,
+      "shallow": false
+    },
+    "push": {
+      "checks": {
+        "benchmark": "479dbf5b28f0815bd77a1e5ab73cae4a2548bc232402e5607dc5bdd54f94c1bb",
+        "budget": "fc924f273ec19f732c0e51d7c03413c3e19ec630258ed05debbf69ce56a2c592",
+        "budget_passed": true,
+        "cases": "85f4de515cab1a434a596288eff86ef733691b96bbeaee250de57f91c3d9e862",
+        "failed_cases": [],
+        "tests": 69,
+        "unit_exit": 0,
+        "unit_passed": 69
+      },
+      "commits": 1922,
+      "correct_tip": true,
+      "pack_bytes": 10203913,
+      "parents": 1,
+      "shallow": false
+    },
+    "workflow": {
+      "declared_depth": 0,
+      "tried_depth": 0,
+      "unchanged": "4c61c95f683dfe1236cd3419b1e094a74c011f01bf331c996870687ae80a019a"
+    }
+  },
+  "suite": "ci-tip-checkout-depth",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
