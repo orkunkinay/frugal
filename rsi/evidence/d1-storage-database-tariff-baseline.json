@@ -1,0 +1,29 @@
+{
+  "candidate_base": "29f005edbff613e8f42d678a745cee3a02cd1dde",
+  "candidate_dirty": false,
+  "elapsed_ms": 7,
+  "passed": null,
+  "protocol_anchor": "29f005edbff613e8f42d678a745cee3a02cd1dde",
+  "protocol_digest": "75af4daf903b29b1f269c985347867f4bc6703b4f6ff1446aa438abfa5e9d256",
+  "rows": {
+    "allowance": null,
+    "bad-unit": null,
+    "database-example": null,
+    "existing": {
+      "digest": "61a106b32a9ceba556c72a78bc7c599c1efa14a5f0f9ea97c35c146934004654",
+      "quote": [
+        "7.501",
+        [],
+        []
+      ]
+    },
+    "joint": null,
+    "sources": null,
+    "stale": null,
+    "storage-only": null,
+    "unknown-count": null
+  },
+  "suite": "d1-storage-database-tariff",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
