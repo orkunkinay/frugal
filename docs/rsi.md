@@ -121,6 +121,12 @@ npm ci --prefix "$trial_dir" --ignore-scripts --no-audit --no-fund
 FRUGAL_TANSTACK_NODE_ROOT="$trial_dir" python3 benchmarks/rsi_tanstack_shared_polling.py --anchor 8832e78 --baseline 691c7c3
 ```
 
+The follow-up scanner detected five source sites with explicitly enabled background polling. All 25 fixtures preserved source reads and unrelated findings in full and brief scans. Default or disabled polling, ambiguous options, apparent shadowing and private literals stayed out of the findings. The paired run took 41 ms. Source declarations identify candidates for measurement. [Detection evidence](../rsi/evidence/tanstack-background-polling-signal.json)
+
+```sh
+python3 benchmarks/rsi_tanstack_background_detection.py --anchor dc3a33f --baseline f2ca830
+```
+
 ## Unchanged cycle state
 
 On both local SQLite and local PostgreSQL, six of 14 cases per store skipped a redundant cycle write. Zero-unit admissions retained their durable keys and in-flight limits. Exact settlements retained their receipts and released capacity. A batch with an offsetting refund and overrun retained the write that freezes the cycle. Forced receipt and cycle-update failures still rolled back the whole transaction. The 28 paired controls took 2.08 s including disposable database setup. [Write evidence](../rsi/evidence/skip-unchanged-cycle-writes.json)
