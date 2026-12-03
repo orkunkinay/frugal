@@ -892,6 +892,24 @@
       "status": "accepted",
       "suite": "r2-partial-data-access-evidence"
     },
+    "r2-response-failure-handoff": {
+      "estimate": {
+        "confidence": ".93",
+        "effort_usd": 5,
+        "experiment_usd": 0,
+        "generalisability": ".86",
+        "impact_usd": 119,
+        "implementation_usd": 11,
+        "information_usd": 41,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 66,
+        "tokens": 6900
+      },
+      "hypothesis": "Add an optional scope-matched R2 response evidence section to the offline importer while keeping accounting incomplete and without revising legacy observations.",
+      "status": "queued",
+      "suite": "r2-response-failure-handoff"
+    },
     "r2-storage-daily-peak-accounting": {
       "baseline_commit": "5d5080d3912b2fb80b1d65b9799b084f23525721",
       "estimate": {

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "suites": {
+    "r2-response-failure-handoff": {
+      "scenarios": ["legacy", "direct", "no-access-events", "window-mismatch", "account-mismatch", "scope-mismatch", "extra-fields", "negative", "fractional", "duplicate", "success-response", "unknown-code", "unknown-action", "large-group", "empty-groups", "cli"],
+      "quality": "Attach reviewed physical R2 failure response groups from the same account, scope and UTC window. Keep only documented billing categories and unresolved counts. Preserve every original access observation, partial coverage and unavailable billed meters. Reject conflicting groups, non-failure responses and unredacted inputs.",
+      "expected": {
+        "direct": [[32, 18, 12, 2], true, "partial", true],
+        "no-access-events": [[32, 18, 12, 2], true, "partial", true],
+        "window-mismatch": "invalid",
+        "account-mismatch": "invalid",
+        "scope-mismatch": "invalid",
+        "extra-fields": "invalid",
+        "negative": "invalid",
+        "fractional": "invalid",
+        "duplicate": "invalid",
+        "success-response": "invalid",
+        "unknown-code": [[10, 0, 0, 10], true, "partial", true],
+        "unknown-action": [[10, 0, 0, 10], true, "partial", true],
+        "large-group": [[999999999999, 999999999999, 0, 0], true, "partial", true],
+        "empty-groups": [[0, 0, 0, 0], true, "partial", true],
+        "cli": [[32, 18, 12, 2], true, "partial", true]
+      }
+    }
+  }
+}
