@@ -1,0 +1,128 @@
+{
+  "baseline_commit": "dab062c51bf39c8bcb6ec1fbde1923fbec492fdd",
+  "candidate_base": "3b33e5a051793f86822ba563a60ff68c570e2cd4",
+  "candidate_dirty": false,
+  "elapsed_ms": 71,
+  "passed": true,
+  "protocol_anchor": "e98be4d2694abb773c24216f44e0eb3c5c3b1b8d",
+  "protocol_digest": "2ccc42a0fc4f386975dc13dba7fe36ebb768992186defbd5c8498fd7721e0e96",
+  "rows": {
+    "cli": {
+      "coverage": "partial",
+      "groups": [
+        {
+          "meters": [
+            "model/cache_write_ephemeral_1h_tokens",
+            "model/cache_write_ephemeral_5m_tokens"
+          ],
+          "total": 8
+        }
+      ],
+      "preserved": true
+    },
+    "combined-only": {
+      "coverage": "partial",
+      "groups": [],
+      "preserved": true
+    },
+    "handoff": {
+      "after": [
+        "140",
+        null,
+        "above"
+      ],
+      "before": [
+        "80",
+        null,
+        "uncertain"
+      ]
+    },
+    "inclusive": {
+      "coverage": "partial",
+      "groups": [
+        {
+          "meters": [
+            "model/cache_write_tokens",
+            "model/uncached_input_tokens"
+          ],
+          "total": 60
+        }
+      ],
+      "preserved": true
+    },
+    "invalid": "invalid",
+    "known-buckets": {
+      "coverage": "partial",
+      "groups": [],
+      "preserved": true
+    },
+    "messages": {
+      "coverage": "partial",
+      "groups": [
+        {
+          "meters": [
+            "model/cache_write_ephemeral_1h_tokens",
+            "model/cache_write_ephemeral_5m_tokens"
+          ],
+          "total": 8
+        }
+      ],
+      "preserved": true
+    },
+    "responses": {
+      "coverage": "partial",
+      "groups": [
+        {
+          "meters": [
+            "model/cache_write_ttl_12h_tokens",
+            "model/cache_write_ttl_30m_tokens",
+            "model/uncached_input_tokens"
+          ],
+          "total": 60
+        }
+      ],
+      "preserved": true
+    },
+    "split": {
+      "coverage": "partial",
+      "groups": [
+        {
+          "meters": [
+            "model/cache_write_long_tokens",
+            "model/cache_write_short_tokens"
+          ],
+          "total": 30
+        },
+        {
+          "meters": [
+            "model/cache_read_tokens",
+            "model/uncached_input_tokens"
+          ],
+          "total": 70
+        }
+      ],
+      "preserved": true
+    },
+    "write-only": {
+      "coverage": "partial",
+      "groups": [
+        {
+          "meters": [
+            "model/cache_write_long_tokens",
+            "model/cache_write_short_tokens"
+          ],
+          "total": 30
+        }
+      ],
+      "preserved": true
+    },
+    "zero-remainder": {
+      "coverage": "partial",
+      "groups": [],
+      "preserved": true
+    }
+  },
+  "suite": "token-usage-partition-handoff",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

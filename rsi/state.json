@@ -1164,6 +1164,7 @@
       "suite": "supabase-drain-packaged-cost"
     },
     "token-usage-partition-handoff": {
+      "baseline_commit": "dab062c51bf39c8bcb6ec1fbde1923fbec492fdd",
       "estimate": {
         "confidence": ".92",
         "effort_usd": 4,
@@ -1177,8 +1178,12 @@
         "seconds": 65,
         "tokens": 6500
       },
+      "evidence": "rsi/evidence/token-usage-partition-handoff.json",
+      "evidence_sha256": "9fc867d423b55d52a6bb9b433a979697f9a918830d10210e7e1ad017827ad4da",
+      "experiment_elapsed_ms": "71",
       "hypothesis": "Carry verified token accounting totals through the importer as explicit disjoint usage partitions so manual transcription is unnecessary and partial evidence remains partial.",
-      "status": "queued",
+      "protocol_anchor": "e98be4d2694abb773c24216f44e0eb3c5c3b1b8d",
+      "status": "accepted",
       "suite": "token-usage-partition-handoff"
     },
     "unknown-shared-meter-position": {

@@ -400,6 +400,18 @@
         "overhead"
       ]
     },
+    "preserve-verified-token-partition-totals": {
+      "conditions": "Use opt-in token partitions from reviewed usage for one model and rate class. Known cache-write totals can constrain unknown lifetimes separately. Pass a local tariff and reconcile other meters separately; the importer keeps partial coverage.",
+      "evidence": "rsi/evidence/token-usage-partition-handoff.json",
+      "lesson": "Eleven controls preserved ordinary token fields and added only supported disjoint totals. In a local synthetic pricing handoff a known input total raised the priced lower bound from $80 to $140 and settled the $130 breach while the upper bill stayed unknown.",
+      "status": "validated",
+      "tags": [
+        "billing",
+        "ai",
+        "measurement",
+        "budget"
+      ]
+    },
     "price-conserved-meter-allocations": {
       "conditions": "Use one verified same-scope total and nonoverlapping buckets. This prototype covers whole counts, linear rates and a common credit eligibility contract. Check stale prices, missing fee, coverage, nonlinear pricing and cross-group dependencies separately.",
       "evidence": "rsi/evidence/conserved-linear-usage-charges.json",
