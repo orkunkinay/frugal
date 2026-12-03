@@ -726,29 +726,6 @@
       "status": "queued",
       "suite": "materialized-in-flight-slots"
     },
-    "model-reference-progressive-paths": {
-      "baseline_commit": "6c19ee1b286ad45c109b816b1f52715232d29a12",
-      "estimate": {
-        "confidence": ".96",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".88",
-        "impact_usd": 53,
-        "implementation_usd": 3,
-        "information_usd": 13,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 37,
-        "tokens": 4200
-      },
-      "evidence": "rsi/evidence/model-reference-progressive-paths.json",
-      "evidence_sha256": "83555990bd4c0557844c6fa1a37170692b16c066399ea3b1f86b91f4a360654f",
-      "experiment_elapsed_ms": "379",
-      "hypothesis": "Separate architecture comparisons and delivery replays from the growing model guide. Preserve every documented topic and its old anchor while reducing text supplied for a focused task.",
-      "protocol_anchor": "0654a66ed08abebb2deddfce17e90996502de036",
-      "status": "accepted",
-      "suite": "model-reference-progressive-paths"
-    },
     "phase-aware-headroom-scheduling": {
       "baseline_commit": "ee6be5c0037a3b2804773dfed473bef7db084215",
       "estimate": {
