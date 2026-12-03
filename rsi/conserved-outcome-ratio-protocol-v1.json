@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "suites": {
+    "conserved-outcome-ratio-bounds": {
+      "scenarios": ["forces-positive", "narrows-rate", "proves-breach", "still-possible-zero", "unavailable-ceilings", "invalid", "large", "seeded"],
+      "quality": "Compare an exact conserved total of disjoint integer outcomes with independent limits. Validate exact minimum and maximum feasible ratios by enumeration, reject impossible totals, and keep undefined ratios unresolved if any feasible denominator is zero. The large control must avoid unit enumeration.",
+      "trials": 100,
+      "minimum_resolved": 10,
+      "expected": {
+        "forces-positive": ["1/8", "8", "within"],
+        "narrows-rate": ["0", "2", "within"],
+        "proves-breach": ["1/3", "7", "above"],
+        "still-possible-zero": null,
+        "unavailable-ceilings": null,
+        "invalid": "invalid",
+        "large": ["499999999999", "999999999999", "within"]
+      }
+    }
+  }
+}

@@ -437,6 +437,24 @@
       "status": "accepted",
       "suite": "conserved-linear-usage-charges"
     },
+    "conserved-outcome-ratio-bounds": {
+      "estimate": {
+        "confidence": ".94",
+        "effort_usd": 5,
+        "experiment_usd": 0,
+        "generalisability": ".95",
+        "impact_usd": 134,
+        "implementation_usd": 12,
+        "information_usd": 48,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 72,
+        "tokens": 7200
+      },
+      "hypothesis": "An independently known total over mutually exclusive outcomes can tighten both a numerator and a denominator before a policy decision. Prove which previously unknown rates are decidable without smoothing away real zero-volume cases.",
+      "status": "queued",
+      "suite": "conserved-outcome-ratio-bounds"
+    },
     "continuous-marginal-meter-bounds": {
       "baseline_commit": "9ad931419bdd51a8b76eec406c380870ce685b0f",
       "estimate": {

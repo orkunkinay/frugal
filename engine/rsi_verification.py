@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "conserved-outcome-ratio-bounds": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                       "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "bounded-positive-denominator-policy": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
                                              "engine/git_access.py", "benchmarks/rsi_bounded_unit_policy.py"),
     "bounded-measured-unit-policy": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -371,6 +373,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "conserved-outcome-ratio-bounds": ("rsi/conserved-outcome-ratio-protocol-v1.json", "benchmarks/rsi_conserved_outcome_ratios.py"),
     "bounded-positive-denominator-policy": ("rsi/bounded-ratio-policy-protocol-v1.json", "benchmarks/rsi_bounded_ratio_policy.py"),
     "bounded-measured-unit-policy": ("rsi/bounded-unit-policy-protocol-v1.json", "benchmarks/rsi_bounded_unit_policy.py"),
     "cumulative-outcome-counter-import": ("rsi/outcome-counter-import-protocol-v1.json",
@@ -1149,6 +1152,12 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "conserved-outcome-ratio-bounds":
+            passed = (all(rows[name] == [reference[name][0], expected, expected] and reference[name][1:] == [expected, None]
+                          for name, expected in contract["expected"].items())
+                      and rows["seeded"] == dict(reference["seeded"], checked=contract["trials"])
+                      and rows["seeded"]["cases"] == contract["trials"]
+                      and rows["seeded"]["resolved"] >= contract["minimum_resolved"])
         elif suite == "bounded-positive-denominator-policy":
             passed = (all(rows[name] == expected for name, expected in contract["expected"].items())
                       and all(rows[name] == reference[name] for name in contract["unchanged"])
