@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "suites": {
+    "bounded-batch-service-coverage": {
+      "scenarios": ["broadens", "throughput-tradeoff", "mandatory", "complementary", "resource-balanced", "no-skipping", "fully-covered", "mandatory-impossible", "seeded"],
+      "named": ["broadens", "throughput-tradeoff", "mandatory", "complementary", "resource-balanced", "no-skipping", "fully-covered", "mandatory-impossible"],
+      "quality": "Consider three orders over the same ready jobs and two resource limits. Preserve every mandatory effect and order within each tenant. Choose broader optional tenant service only when at least as many optional jobs complete as FIFO. Replay the named choices through the existing metered SQLite governor.",
+      "trials": 100,
+      "minimum_broader": 25,
+      "minimum_adverse": 3,
+      "minimum_dominant": 1
+    }
+  }
+}
