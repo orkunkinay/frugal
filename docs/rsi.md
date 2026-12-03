@@ -668,6 +668,8 @@ A responsive image replay tested width choices against matched demand, permitted
 
 The local responsive image replay now exposes choices that trade fewer transformations for more delivered bytes. With no rates, it preserved both choices in the popular-small fixture. Billed delivery at the supplied rate selected both widths. An explicit zero delivery rate selected the single-width configuration. All 100 cases matched the independent enumeration, and 44 had multiple choices. The suite took 15 ms. A separate local check of 255 possible configurations across 256 cohorts took about 14 ms. Verify real visual quality, cache behavior and full billing before adopting a menu. [Width frontier evidence](../rsi/evidence/unpriced-image-width-frontier.json) · [Runnable example](../examples/image-width-workload.json)
 
+Reviewed usage intervals can now establish a budget result before the full modeled charge is known. A synthetic partial case proved at least $26 against a $20 budget and kept the upper bound unavailable. One hundred controls matched exhaustive tier, rounding and shared credit calculations. The one-third-dollar edge case compared exact arithmetic before rounding bounds for display. The suite took 16 ms and loaded account pricing metadata once per case. The quoted bounds apply to the modeled tariffs and scoped inputs. [Charge interval evidence](../rsi/evidence/monotone-usage-charge-bounds.json) · [Runnable example](../examples/reviewed-usage-bounds.json)
+
 Structured Wrangler declarations identified all seven R2 examples and excluded ten unsupported or irrelevant cases. JSON, JSONC, TOML, named environments and separate workspace projects preserved ordinary Workers discovery and source read counts. The local suite took 11 ms. Config discoveries establish possible resources, with the deployed environment and actual usage requiring separate evidence. [Binding evidence](../rsi/evidence/wrangler-r2-declaration-discovery.json)
 
 The offline R2 Analytics importer groups reviewed action counts as Class A, Class B, free actions, or unclassified attempts. It kept a genuine zero, disclosed possible truncation and suppressed private unknown labels. In the mixed fixture it reported 23 Class A attempts and 25.5 Class B attempts from the adaptive export. All four billed operation quantities stayed unknown. Seventeen controls preserved the ordinary Workers import. The local suite took 1 ms. [Analytics import evidence](../rsi/evidence/r2-action-analytics-import.json) · [Cloudflare operations dataset](https://developers.cloudflare.com/r2/platform/metrics-analytics/#operations-dataset)
@@ -932,6 +934,7 @@ python3 benchmarks/rsi_image_width_mix.py --anchor 762ac85 --baseline 5ad94af
 python3 benchmarks/rsi_image_width_frontier.py --anchor 2efd3c6 --baseline 8b87ed5
 python3 benchmarks/rsi_pinned_protocol_reads.py --anchor 785a41d --baseline a60e2f5
 python3 benchmarks/rsi_bounded_pin_reads.py --anchor e6957e4 --baseline 83204c9
+python3 benchmarks/rsi_bounded_usage_quotes.py --anchor f77adb9 --baseline b0e7713
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.

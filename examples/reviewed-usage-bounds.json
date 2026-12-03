@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "kind": "measured",
+  "scope": "illustrative-web-team-month",
+  "source": "Synthetic reviewed counter bounds",
+  "coverage": "partial",
+  "currency": "USD",
+  "accounts": {"web": "vercel-pro-iad1"},
+  "budget": 50,
+  "usage": {
+    "web/origin_gb": {"unit": "GB", "value": null},
+    "web/image_cache_writes": {"unit": "unit", "value": null}
+  },
+  "usage_bounds": {
+    "web/origin_gb": {"low": 1000, "high": null}
+  }
+}

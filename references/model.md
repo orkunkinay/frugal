@@ -46,6 +46,12 @@ For an eligible meter, optionally provide `other_eligible_gross` with `low` and 
 
 For a change that affects multiple meters with the same monthly credit, put all changes into the same `compare-workloads` scenario. In a local control, two $8 additions each fit a $10 credit when quoted individually. The whole account's modeled cost still rose by $6. [Joint credit experiment](../rsi/evidence/joint-increment-shared-credit.json)
 
+## Budget checks with incomplete usage
+
+Run `python3 scripts/frugal.py quote-usage-bounds examples/reviewed-usage-bounds.json --as-of 2026-12-03` to price exact quantities or reviewed lower and upper bounds for one account and billing window. Use the measured usage format with explicit `coverage`, `accounts`, `currency` and an optional `budget`. Keep unknown usage null and supply any independently supported bounds in `usage_bounds`. A lower bound may also come from a suitable reviewed reconciliation export. Preserve the separation between raw, estimated and billed inputs.
+
+The example establishes at least $60 in modeled charges against a $50 budget, even though image billing is unknown. A clear result within budget requires complete scope, available upper bounds and fresh tariffs. The tool applies one modeled credit per account and compares exact charges before rounding bounds outward. Use one currency and include every applicable billing account. Provider adjustments and terms outside the modeled tariff still require review. [Input example](../examples/reviewed-usage-bounds.json) · [Validation](../rsi/evidence/monotone-usage-charge-bounds.json)
+
 ## Billing-cycle forecast
 
 Use [the series example](../examples/series.json). Version 1 has `scope`, reviewed `source`, start and exclusive end dates, and increasing `points` with exclusive `through` dates and cumulative `usage` maps. Include only fully reported counters. Isolate one billing cycle and one consistent scope. The cut-off is the latest complete snapshot. A meter absent at that point remains unknown.
