@@ -139,6 +139,7 @@
       "suite": "bounded-archived-lesson-search"
     },
     "bounded-import-resolution-reuse": {
+      "baseline_commit": "1061d2bae051e1b962f560014e8a4b94000425ea",
       "estimate": {
         "confidence": ".94",
         "effort_usd": 1,
@@ -152,8 +153,12 @@
         "seconds": 42,
         "tokens": 5000
       },
+      "evidence": "rsi/evidence/bounded-import-resolution-reuse.json",
+      "evidence_sha256": "58d1cbe0347e64232e0428d6844e9fdbcd2a2cc94bd8b5cd607d12aa7eb7c2ad",
+      "experiment_elapsed_ms": "31",
       "hypothesis": "A bounded per-scan lookup by importer directory and module can avoid redundant project graph resolution without leaking results across alias scopes or sessions.",
-      "status": "queued",
+      "protocol_anchor": "2d40d1dd2d907644d26a976f96ee87f7e335459d",
+      "status": "accepted",
       "suite": "bounded-import-resolution-reuse"
     },
     "conserved-outcome-ratio-bounds": {

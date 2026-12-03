@@ -570,9 +570,9 @@
       ]
     },
     "reuse-alias-source-metadata-within-scan": {
-      "conditions": "Use only in one scan. Retain readable UTF-8 byte counts, parse project aliases before resolving imports, and preserve path-based signals and unreadable-file accounting. A brief scan only reads these files once already.",
+      "conditions": "Use only in one scan. Retain readable UTF-8 byte counts, parse project aliases before resolving imports, and preserve path-based signals and unreadable-file accounting. A brief scan only reads these files once already. Reuse import results only by directory and module within the same frozen graph inventory. Cap stored outcomes and discard them when the scan ends.",
       "evidence": "rsi/evidence/single-read-project-aliases.json",
-      "lesson": "The full scanner read each already-parsed TypeScript config once. In a 24-project fixture the source reads fell from 48 to 24 and repeated decoded bytes fell by 197,880. The 15 scan reports matched, including alias links across the byte cap and focused inventory.",
+      "lesson": "The full scanner read each already-parsed TypeScript config once. In a 24-project fixture the source reads fell from 48 to 24 and repeated decoded bytes fell by 197,880. The 15 scan reports matched, including alias links across the byte cap and focused inventory. A 512-entry directory cache reduced resolution calls from 48 to three in a repeated-import fixture. Twelve scans preserved every report and file read, including changed configuration and a case that forced eviction.",
       "status": "validated",
       "tags": [
         "discovery",
