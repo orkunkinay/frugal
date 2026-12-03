@@ -56,7 +56,26 @@ def bound_partial_input(values, write_meters, *, total, cached, writes, write_mi
     return bounds, sorted(zeros)
 
 
-def normalize_token_usage(document, *, include_bounds=False):
+def token_partitions(account, values, write_meters, total, writes):
+    partitions = []
+    ordinary = ("uncached_input_tokens", "cache_read_tokens")
+
+    def add(amount, meters):
+        unresolved = sorted(meter for meter in meters if values[meter] is None)
+        if len(unresolved) > 1:
+            remaining = amount - sum(values[meter] for meter in meters if values[meter] is not None)
+            partitions.append(dict(total=remaining, meters=[f"{account}/{meter}" for meter in unresolved]))
+
+    if writes is not None:
+        add(writes, write_meters)
+        if total is not None:
+            add(total - writes, ordinary)
+    elif total is not None:
+        add(total, (*ordinary, *write_meters))
+    return partitions
+
+
+def normalize_token_usage(document, *, include_bounds=False, include_partitions=False):
     """Build non-overlapping text token meters without interpreting tariffs."""
     versioned(document)
     required = {"version", "scope", "source", "account", "input_accounting", "input_tokens",
@@ -91,7 +110,7 @@ def normalize_token_usage(document, *, include_bounds=False):
         total_input = reported + cached + writes if known else None
     values = dict(uncached_input_tokens=uncached, cache_read_tokens=cached, output_tokens=output, **write_meters)
     bounds, zeros = {}, []
-    if include_bounds:
+    if include_bounds or include_partitions:
         bounds, zeros = bound_partial_input(values, write_meters, total=total_input, cached=cached,
                                           writes=writes, write_minimum=write_minimum)
         if writes is None and all(values[key] is not None for key in write_meters):
@@ -105,6 +124,10 @@ def normalize_token_usage(document, *, include_bounds=False):
                   workload=workload, usage=usage, diagnostics=diagnostics)
     if bounds:
         result["usage_bounds"] = {f"{account}/{key}": limits for key, limits in bounds.items()}
+    if include_partitions:
+        partitions = token_partitions(account, values, write_meters, total_input, writes)
+        if partitions:
+            result["usage_partitions"] = partitions
     if zeros:
         diagnostics["zero_from_input_totals"] = zeros
     if "window" in document:
@@ -131,7 +154,7 @@ def usage_details(value, allowed, label):
     return value
 
 
-def normalize_anthropic_messages(document, *, include_bounds=False):
+def normalize_anthropic_messages(document, *, include_bounds=False, include_partitions=False):
     """Read a reviewed Messages usage object with separate cache lifetimes."""
     reviewed, usage = reviewed_provider_usage(
         document, {"input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens",
@@ -142,10 +165,10 @@ def normalize_anthropic_messages(document, *, include_bounds=False):
                     output_tokens=usage.get("output_tokens"), cache_read_tokens=usage.get("cache_read_input_tokens"),
                     cache_write_tokens=usage.get("cache_creation_input_tokens"),
                     cache_write_buckets={name: creation.get(field) for name, field in lifetimes.items()})
-    return normalize_token_usage(reviewed, include_bounds=include_bounds)
+    return normalize_token_usage(reviewed, include_bounds=include_bounds, include_partitions=include_partitions)
 
 
-def normalize_openai_responses(document, *, include_bounds=False):
+def normalize_openai_responses(document, *, include_bounds=False, include_partitions=False):
     """Read reviewed inclusive Responses usage and disjoint billed token classes."""
     reviewed, usage = reviewed_provider_usage(
         document, {"input_tokens", "output_tokens", "input_tokens_details", "output_tokens_details", "total_tokens"})
@@ -160,7 +183,7 @@ def normalize_openai_responses(document, *, include_bounds=False):
     if aggregate is not None and (known > aggregate or (None not in (input_count, output_count) and known != aggregate)):
         raise ValueError("response token totals do not reconcile")
     derived = None
-    if include_bounds and aggregate is not None:
+    if (include_bounds or include_partitions) and aggregate is not None:
         if input_count is None and output_count is not None:
             input_count = aggregate - output_count
             derived = "input_tokens"
@@ -173,7 +196,7 @@ def normalize_openai_responses(document, *, include_bounds=False):
                     cache_read_tokens=inputs.get("cached_tokens"), cache_write_tokens=inputs.get("cache_write_tokens"),
                     reasoning_tokens=outputs.get("reasoning_tokens"),
                     cache_write_buckets={name: creation.get(field) for name, field in lifetimes.items()})
-    result = normalize_token_usage(reviewed, include_bounds=include_bounds)
+    result = normalize_token_usage(reviewed, include_bounds=include_bounds, include_partitions=include_partitions)
     if derived is not None:
         result["diagnostics"]["derived_response_token_subtotal"] = derived
     return result
