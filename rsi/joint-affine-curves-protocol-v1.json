@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "suites": {
+    "joint-affine-account-curves": {
+      "scenarios": ["pool-once", "pooled-knot", "independent-pools", "capped", "rounded", "joint-d1", "seeded"],
+      "quality": "Build exact demand ranges from several correlated affine quantities. Apply each account credit once across eligible meters. Include a credit threshold caused by the combined meter charges. Preserve independent accounts and unknown tariff coverage. Match an exhaustive separate pricing oracle and bound meter evaluation work.",
+      "seed": 77147,
+      "trials": 80,
+      "work_factor": 2,
+      "large_eval_limit": 100,
+      "expected": {
+        "pool-once": [[0, 1, "same"], [2, 10, "higher"]],
+        "pooled-knot": [[0, 1, "higher"], [2, 2, "same"], [3, 13, "lower"], [14, 14, "same"], [15, 20, "higher"]],
+        "independent-pools": [[0, 2, "same"], [3, 10, "lower"]],
+        "capped": [[0, 3, "lower"], [4, 4, "same"], [5, 8, "higher"], [9, 15, "unknown"]],
+        "rounded": [[0, 15, "unknown"]],
+        "joint-d1": [[0, 57, "lower"], [58, 406964, "higher"], [406965, 1000000000000, "lower"]]
+      }
+    }
+  }
+}

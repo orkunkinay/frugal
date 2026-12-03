@@ -690,6 +690,24 @@
       "status": "accepted",
       "suite": "inactive-tariff-pair-pruning"
     },
+    "joint-affine-account-curves": {
+      "estimate": {
+        "confidence": ".84",
+        "effort_usd": 2,
+        "experiment_usd": 0,
+        "generalisability": ".91",
+        "impact_usd": 68,
+        "implementation_usd": 6,
+        "information_usd": 23,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 60,
+        "tokens": 8500
+      },
+      "hypothesis": "Joint linear resource growth can change the winning architecture more than once. Build the combined account charge curve with a single credit pool rather than pricing correlated meters independently.",
+      "status": "queued",
+      "suite": "joint-affine-account-curves"
+    },
     "joint-increment-shared-credit": {
       "baseline_commit": "c5b0413b5fae23b300d2f00bfc2279ac79ad2a53",
       "estimate": {
