@@ -1,0 +1,148 @@
+{
+  "baseline_commit": "747c0aa75b864b14e470a0db106a2d7810b654ec",
+  "candidate_base": "c7eac95c7a46588bedb8a1104d1e0a9cc906f9aa",
+  "candidate_dirty": false,
+  "elapsed_ms": 115,
+  "passed": true,
+  "protocol_anchor": "eeeb0d8006259b89a1e725867aa91af29b650433",
+  "protocol_digest": "e16e6fd14497ac134c5d47d37386fc0a27d384a8d341d3faa9bfe9dda75d5b2c",
+  "rows": {
+    "already-over": {
+      "proposed": {
+        "quotes": 1,
+        "thresholds": {
+          "above_from": 0,
+          "within_through": null
+        }
+      },
+      "reference": {
+        "above_from": 0,
+        "within_through": null
+      },
+      "scan_calls": 51
+    },
+    "already-within": {
+      "proposed": {
+        "quotes": 1,
+        "thresholds": {
+          "above_from": null,
+          "within_through": 8
+        }
+      },
+      "reference": {
+        "above_from": null,
+        "within_through": 8
+      },
+      "scan_calls": 5
+    },
+    "both-thresholds": {
+      "proposed": {
+        "quotes": 8,
+        "thresholds": {
+          "above_from": 15,
+          "within_through": 14
+        }
+      },
+      "reference": {
+        "above_from": 15,
+        "within_through": 14
+      },
+      "scan_calls": 51
+    },
+    "finite-price-tail": {
+      "proposed": {
+        "quotes": 8,
+        "thresholds": {
+          "above_from": null,
+          "within_through": 10
+        }
+      },
+      "reference": {
+        "above_from": null,
+        "within_through": 10
+      },
+      "scan_calls": 51
+    },
+    "large": {
+      "proposed": {
+        "quotes": 42,
+        "thresholds": {
+          "above_from": 15,
+          "within_through": 14
+        }
+      },
+      "reference": {
+        "above_from": 15,
+        "within_through": 14
+      },
+      "scan_calls": null
+    },
+    "other-unknown": {
+      "proposed": {
+        "quotes": 12,
+        "thresholds": {
+          "above_from": 15,
+          "within_through": null
+        }
+      },
+      "reference": {
+        "above_from": 15,
+        "within_through": null
+      },
+      "scan_calls": 51
+    },
+    "partial-can-prove-above": {
+      "proposed": {
+        "quotes": 12,
+        "thresholds": {
+          "above_from": 15,
+          "within_through": null
+        }
+      },
+      "reference": {
+        "above_from": 15,
+        "within_through": null
+      },
+      "scan_calls": 51
+    },
+    "seeded": {
+      "brute_calls": 1252,
+      "cases": 100,
+      "matched": 100,
+      "quotes": 531,
+      "saved": 98,
+      "targets": "1b9f0808a5f5ec77de31c60e43079342a366a02d15341914a1f46a3ee6b20973"
+    },
+    "stale": {
+      "proposed": {
+        "quotes": 1,
+        "thresholds": {
+          "above_from": null,
+          "within_through": null
+        }
+      },
+      "reference": {
+        "above_from": null,
+        "within_through": null
+      },
+      "scan_calls": 51
+    },
+    "uncertain-credit": {
+      "proposed": {
+        "quotes": 11,
+        "thresholds": {
+          "above_from": 15,
+          "within_through": 0
+        }
+      },
+      "reference": {
+        "above_from": 15,
+        "within_through": 0
+      },
+      "scan_calls": 41
+    }
+  },
+  "suite": "budget-observation-threshold-search",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

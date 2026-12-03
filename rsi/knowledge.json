@@ -39,6 +39,18 @@
         "architecture"
       ]
     },
+    "ask-for-a-budget-decisive-reading": {
+      "conditions": "Use one target meter with explicitly reviewed whole-unit bounds, monotone metered pricing, matched coverage and a declared budget. Unobserved costs can still prevent an under-budget conclusion. These are conditional what-if results.",
+      "evidence": "rsi/evidence/budget-observation-threshold-search.json",
+      "lesson": "The fixture separated a safe reading of at most 14 from a breach at 15 or more. The prototype matched all 100 exhaustive references and cut quote calls from 1,252 to 531. The trillion-sized search used 42 quote calls, while already-resolved cases used one.",
+      "status": "validated",
+      "tags": [
+        "billing",
+        "budget",
+        "measurement",
+        "analysis"
+      ]
+    },
     "ask-for-billing-headroom-when-it-matters": {
       "conditions": "Prototype for one flat rounded rate, no changing eligible credit, a baseline above included quantities, and a known independent delta under matched demand. Use the full modeled billing scope. An absolute worst-case regret ceiling is not expected savings or actual evidence-collection cost.",
       "evidence": "rsi/evidence/decision-aware-billing-block-evidence.json",
