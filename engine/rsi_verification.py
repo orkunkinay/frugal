@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "d1-query-row-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                              "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "defer-audit-history-until-valid-report": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                               "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "shared-verified-worktree-pin-reads": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -377,6 +379,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "d1-query-row-evidence": ("rsi/d1-row-metadata-protocol-v1.json", "benchmarks/rsi_d1_row_metadata.py"),
     "defer-audit-history-until-valid-report": ("rsi/lazy-audit-history-protocol-v1.json", "benchmarks/rsi_lazy_audit_history.py"),
     "shared-verified-worktree-pin-reads": ("rsi/audit-shared-worktree-protocol-v1.json",
                                           "benchmarks/rsi_audit_shared_worktree_reads.py"),
@@ -1186,6 +1189,8 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None, wo
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "d1-query-row-evidence":
+            passed = rows == contract["expected"] and all(value is None for value in reference.values())
         elif suite == "defer-audit-history-until-valid-report":
             passed = (all(dict(row, git=reference[name]["git"]) == reference[name] for name, row in rows.items())
                       and all(rows[name]["git"] == reference[name]["git"] for name in contract["preserve"])

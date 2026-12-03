@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "suites": {
+    "d1-query-row-evidence": {
+      "scenarios": ["complete", "missing-statement", "null-expected", "partial-meta", "failed", "no-meta", "real-zero", "excess", "private-result", "private-meta", "negative", "fraction", "invalid-status", "measured-policy", "cli"],
+      "quality": "Import only reviewed row counts from D1 statement responses. Keep missing operations, failed statements and unavailable metadata out of exact totals. Preserve a confirmed zero, workload and output fingerprints, and partial billing scope. Reject raw query or result data and exercise both the CLI and a measured release gate.",
+      "expected": {
+        "complete": [[5045, 3], [null, null], [2, 2, 0, 0], "partial", true],
+        "missing-statement": [[null, null], [{"low": 5000, "high": null}, {"low": 0, "high": null}], [2, 1, 0, 1], "partial", true],
+        "null-expected": [[null, null], [{"low": 5045, "high": null}, {"low": 3, "high": null}], [null, 2, 0, null], "partial", true],
+        "partial-meta": [[null, 3], [{"low": 5000, "high": null}, null], [2, 2, 0, 0], "partial", true],
+        "failed": [[null, null], [{"low": 5000, "high": null}, {"low": 0, "high": null}], [2, 2, 1, 0], "partial", true],
+        "no-meta": [[null, null], [{"low": 5000, "high": null}, {"low": 0, "high": null}], [2, 2, 0, 0], "partial", true],
+        "real-zero": [[0, 0], [null, null], [0, 0, 0, 0], "partial", true],
+        "excess": "invalid",
+        "private-result": "invalid",
+        "private-meta": "invalid",
+        "negative": "invalid",
+        "fraction": "invalid",
+        "invalid-status": "invalid",
+        "measured-policy": [[["pass", "-4990"], ["violation", "5"]], {"results": "matched"}, false],
+        "cli": [[5045, 3], [null, null], [2, 2, 0, 0], "partial", true]
+      }
+    }
+  }
+}
