@@ -979,6 +979,24 @@
       "status": "accepted",
       "suite": "scoped-durable-gate-guidance"
     },
+    "serial-worker-headroom-scheduling": {
+      "estimate": {
+        "confidence": ".87",
+        "effort_usd": 3,
+        "experiment_usd": 0,
+        "generalisability": ".92",
+        "impact_usd": 63,
+        "implementation_usd": 6,
+        "information_usd": 21,
+        "risk": "low",
+        "risk_usd": 1,
+        "seconds": 105,
+        "tokens": 7700
+      },
+      "hypothesis": "A bounded single-worker scheduler can combine individual headroom start windows without overlapping jobs or dropping work.",
+      "status": "queued",
+      "suite": "serial-worker-headroom-scheduling"
+    },
     "single-read-project-aliases": {
       "baseline_commit": "b588d5b49adee5ab546211f14ff452d920d8667e",
       "estimate": {

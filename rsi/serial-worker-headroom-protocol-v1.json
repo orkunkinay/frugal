@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "suites": {
+    "serial-worker-headroom-scheduling": {
+      "scenarios": [
+        "reorder",
+        "overlap",
+        "uncertain",
+        "worker-ready-later",
+        "all-required",
+        "uncovered-proven",
+        "empty",
+        "zero-duration",
+        "huge",
+        "seeded"
+      ],
+      "special": {
+        "uncovered-proven": {
+          "invalid": true
+        },
+        "empty": {
+          "invalid": true
+        },
+        "zero-duration": {
+          "invalid": true
+        },
+        "huge": {
+          "status": "feasible",
+          "ends": [
+            999999999988,
+            999999999988
+          ],
+          "valid": true
+        }
+      },
+      "trials": 100,
+      "quality": "Retain all supplied jobs, single-worker concurrency and inclusive permitted starts. Find a minimum finish time for the guaranteed or optimistic model where each is feasible. No individual fit proves a simultaneous plan. Match a direct exhaustive schedule enumerator and solve a trillion-tick wall-clock position with twelve jobs without iterating every tick."
+    }
+  }
+}
