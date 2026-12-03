@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "suites": {
+    "token-usage-partition-handoff": {
+      "scenarios": ["inclusive", "split", "write-only", "known-buckets", "zero-remainder", "invalid", "messages", "responses", "combined-only", "cli", "handoff"],
+      "quality": "Emit optional disjoint exact totals for unresolved billed token classes in a reviewed report. Preserve known quantities, independence of output, unknowns, and partial coverage. Compare the ordinary bounds and CLI output, and use the stronger total to establish an exceeded fictional budget without claiming a complete bill.",
+      "expected": {
+        "inclusive": {"groups": [{"total": 60, "meters": ["model/cache_write_tokens", "model/uncached_input_tokens"]}], "preserved": true, "coverage": "partial"},
+        "split": {"groups": [{"total": 30, "meters": ["model/cache_write_long_tokens", "model/cache_write_short_tokens"]}, {"total": 70, "meters": ["model/cache_read_tokens", "model/uncached_input_tokens"]}], "preserved": true, "coverage": "partial"},
+        "write-only": {"groups": [{"total": 30, "meters": ["model/cache_write_long_tokens", "model/cache_write_short_tokens"]}], "preserved": true, "coverage": "partial"},
+        "known-buckets": {"groups": [], "preserved": true, "coverage": "partial"},
+        "zero-remainder": {"groups": [], "preserved": true, "coverage": "partial"},
+        "invalid": "invalid",
+        "messages": {"groups": [{"total": 8, "meters": ["model/cache_write_ephemeral_1h_tokens", "model/cache_write_ephemeral_5m_tokens"]}], "preserved": true, "coverage": "partial"},
+        "responses": {"groups": [{"total": 60, "meters": ["model/cache_write_ttl_12h_tokens", "model/cache_write_ttl_30m_tokens", "model/uncached_input_tokens"]}], "preserved": true, "coverage": "partial"},
+        "combined-only": {"groups": [], "preserved": true, "coverage": "partial"},
+        "cli": {"groups": [{"total": 8, "meters": ["model/cache_write_ephemeral_1h_tokens", "model/cache_write_ephemeral_5m_tokens"]}], "preserved": true, "coverage": "partial"},
+        "handoff": {"before": ["80", null, "uncertain"], "after": ["140", null, "above"]}
+      }
+    }
+  }
+}
