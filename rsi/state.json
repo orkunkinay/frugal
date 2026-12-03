@@ -207,29 +207,6 @@
       "status": "accepted",
       "suite": "constant-cost-workload-axis"
     },
-    "continuous-marginal-meter-bounds": {
-      "baseline_commit": "9ad931419bdd51a8b76eec406c380870ce685b0f",
-      "estimate": {
-        "confidence": ".96",
-        "effort_usd": 4,
-        "experiment_usd": 0,
-        "generalisability": ".94",
-        "impact_usd": 175,
-        "implementation_usd": 16,
-        "information_usd": 48,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 58,
-        "tokens": 7900
-      },
-      "evidence": "rsi/evidence/continuous-marginal-meter-bounds.json",
-      "evidence_sha256": "31c1ff6efd425277216a830912075999676c989d8e2009aaa7ebf2d19dcbbeb2",
-      "experiment_elapsed_ms": "31",
-      "hypothesis": "A pricing interval computed from usage endpoints alone can miss a higher or lower marginal price within the interval. Evaluate all relevant tier crossings and retain explicit unknowns for incomplete, stale or unbounded rounded pricing.",
-      "protocol_anchor": "f1e3f9fe2968d9ae8b337a30ecf55fb8e243dc62",
-      "status": "accepted",
-      "suite": "continuous-marginal-meter-bounds"
-    },
     "d1-partial-index-tradeoff": {
       "baseline_commit": "fbdf256bb36314d69ab41e60c097481cccf22b98",
       "estimate": {
@@ -702,29 +679,6 @@
       "protocol_anchor": "0654a66ed08abebb2deddfce17e90996502de036",
       "status": "accepted",
       "suite": "model-reference-progressive-paths"
-    },
-    "monotone-usage-charge-bounds": {
-      "baseline_commit": "b0e771310717636c2972e0358840dc049a0a0251",
-      "estimate": {
-        "confidence": ".95",
-        "effort_usd": 6,
-        "experiment_usd": 0,
-        "generalisability": ".98",
-        "impact_usd": 197,
-        "implementation_usd": 16,
-        "information_usd": 66,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 82,
-        "tokens": 7400
-      },
-      "evidence": "rsi/evidence/monotone-usage-charge-bounds.json",
-      "evidence_sha256": "c2943d0cb5e8d5929ef6dbfea101142c3fd8afd39fb93dd9a2bf1ac97aad9bf9",
-      "experiment_elapsed_ms": "16",
-      "hypothesis": "Known lower usage bounds sometimes prove a modeled budget is already exceeded even while parts of the bill are missing. Exact monotone tariff endpoints and pooled credits can expose this without forecasting or manufacturing an upper bound.",
-      "protocol_anchor": "f77adb9222ce418a295ada9add9cfc45b5ecb614",
-      "status": "accepted",
-      "suite": "monotone-usage-charge-bounds"
     },
     "monotonic-model-transport-deadline": {
       "baseline_commit": "0fd7654d2a542a1b0558ac910ce2cd98d919e045",
