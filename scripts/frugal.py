@@ -142,6 +142,9 @@ def cli():
     import_d1 = commands.add_parser("import-cloudflare-d1", help="normalize redacted D1 statement row counts")
     import_d1.add_argument("export")
 
+    import_durable_sql = commands.add_parser("import-cloudflare-durable-sql", help="normalize redacted SQLite cursor counters")
+    import_durable_sql.add_argument("export")
+
     import_queues = commands.add_parser("import-cloudflare-queues", help="normalize offline Queues Analytics estimates")
     import_queues.add_argument("export")
 
@@ -256,6 +259,10 @@ def run(args):
         from engine.d1 import query_measurement
 
         return query_measurement(load(args.export)), 0
+    if args.command == "import-cloudflare-durable-sql":
+        from engine.durable_sql import cursor_measurement
+
+        return cursor_measurement(load(args.export)), 0
     if args.command == "import-cloudflare-queues":
         from engine.queue_analytics import queue_snapshot
 
