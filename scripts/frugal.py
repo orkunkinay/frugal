@@ -161,6 +161,9 @@ def cli():
     import_r2_access = commands.add_parser("import-r2-access-log", help="summarize redacted Cloudflare R2 access log observations")
     import_r2_access.add_argument("export")
 
+    realtime = commands.add_parser("rate-supabase-realtime", help="combine message deliveries and project connection peaks")
+    realtime.add_argument("evidence")
+
     import_supabase = commands.add_parser("import-supabase", help="split reviewed Supabase dashboard egress")
     import_supabase.add_argument("export")
 
@@ -286,6 +289,10 @@ def run(args):
         from engine.r2 import access_log_snapshot
 
         return access_log_snapshot(load(args.export)), 0
+    if args.command == "rate-supabase-realtime":
+        from engine.supabase_realtime import rate_realtime
+
+        return rate_realtime(load(args.evidence)), 0
     if args.command == "import-supabase":
         from engine.imports import supabase_snapshot
 
