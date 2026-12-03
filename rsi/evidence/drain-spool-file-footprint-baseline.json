@@ -1,0 +1,135 @@
+{
+  "candidate_base": "8b455d28e7c4ee15429644e3e20e14ebcd374d18",
+  "candidate_dirty": false,
+  "elapsed_ms": 721,
+  "passed": null,
+  "protocol_anchor": "8b455d28e7c4ee15429644e3e20e14ebcd374d18",
+  "protocol_digest": "73ebfd6ec5d38ee5f24ab32bf0154e8374db88c91ffc01695ad62279d1bff3c3",
+  "rows": {
+    "capacity-receipt-loss": {
+      "files": null,
+      "profile": {
+        "blocked": 12,
+        "count": 24,
+        "quality": true,
+        "reopened": 1,
+        "retained": [
+          12288,
+          12288
+        ],
+        "trace": "ce63f14d6a9bc95c87c9be231487ce3cb17e1fed881ee2f964e06afae6d61fbb",
+        "wire": 98304
+      },
+      "verified": null
+    },
+    "dual-append": {
+      "files": null,
+      "profile": {
+        "blocked": 0,
+        "count": 24,
+        "quality": true,
+        "reopened": 0,
+        "retained": [
+          576000,
+          288000
+        ],
+        "trace": "a304a155849e8bc555291b4d0b65e42d2850bdbf6f7a248ec0b80a02c43735e6",
+        "wire": 768000
+      },
+      "verified": null
+    },
+    "dual-default": {
+      "files": null,
+      "profile": {
+        "blocked": 0,
+        "count": 24,
+        "quality": true,
+        "reopened": 0,
+        "retained": [
+          576000,
+          288000
+        ],
+        "trace": "a304a155849e8bc555291b4d0b65e42d2850bdbf6f7a248ec0b80a02c43735e6",
+        "wire": 768000
+      },
+      "verified": null
+    },
+    "dual-frequent": {
+      "files": null,
+      "profile": {
+        "blocked": 0,
+        "count": 24,
+        "quality": true,
+        "reopened": 0,
+        "retained": [
+          576000,
+          288000
+        ],
+        "trace": "a304a155849e8bc555291b4d0b65e42d2850bdbf6f7a248ec0b80a02c43735e6",
+        "wire": 768000
+      },
+      "verified": null
+    },
+    "one-sink": {
+      "files": null,
+      "profile": {
+        "blocked": 0,
+        "count": 24,
+        "quality": true,
+        "reopened": 0,
+        "retained": [
+          4500,
+          4500
+        ],
+        "trace": "4ffcd9ebc646a9acd92a5304a232d15ee3f5ffa40095b6b27b962b8a5e79f63d",
+        "wire": 12000
+      },
+      "verified": null
+    },
+    "seeded": {
+      "aligned": 0,
+      "cases": 30,
+      "decreases": 0,
+      "increases": 0,
+      "logical_tie_only": 0,
+      "post_close_ties": 0,
+      "reference_digest": "881bc0ae9fc6b0ed18eb83118b8aca5c20cce3075c6fb69a8bcd98c80d484f71",
+      "ties": 0
+    },
+    "small-dual": {
+      "files": null,
+      "profile": {
+        "blocked": 0,
+        "count": 24,
+        "quality": true,
+        "reopened": 0,
+        "retained": [
+          2880,
+          1440
+        ],
+        "trace": "5becf05a144ebc7390c230164384f35efd540bcd203879578260194aa26a59de",
+        "wire": 3840
+      },
+      "verified": null
+    },
+    "small-healthy": {
+      "files": null,
+      "profile": {
+        "blocked": 0,
+        "count": 24,
+        "quality": true,
+        "reopened": 0,
+        "retained": [
+          0,
+          0
+        ],
+        "trace": "3a176bc79904251766b1d13b67ea1ec031cd71f71842855a30c7eb536f49066c",
+        "wire": 3840
+      },
+      "verified": null
+    }
+  },
+  "suite": "drain-spool-file-footprint",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
