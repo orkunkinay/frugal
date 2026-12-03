@@ -106,6 +106,12 @@ Use `"duration": [2, 5]` for a phase that can take any whole number of ticks in 
 
 When phase timings or background loads vary together, supply named `scenarios`. Each provides its own phases and may override the shared profile. Capacity, release and deadline remain common. The solver intersects guaranteed starts across the supplied scenarios and combines possible starts across them. In [the coupled example](../examples/coupled-headroom.json), both schedules complete in seven ticks even though their phases take different amounts of time. Separate duration ranges would admit a hypothetical ten-tick run. Include credible variation when choosing the scenario set. [Coupled timing evidence](../rsi/evidence/joint-phase-headroom-scenarios.json)
 
+### Combine jobs on one worker
+
+Run `python3 scripts/frugal.py schedule-one-worker examples/serial-headroom.json` for up to twelve fixed-duration jobs that share one worker. Give each job its duration and inclusive `guaranteed` and `possible` start ranges, obtained from a common background profile and reviewed capacity. Every job must complete. The planner finds an earliest possible finish for a complete nonoverlapping schedule. In the example the worker starts the second listed job first to use its earlier window.
+
+Ensure that one job's effects do not invalidate another job's headroom assumptions. Possible starts can describe optimistic placements under lower load. Review environmental consistency before using such a plan. [Serial worker evidence](../rsi/evidence/serial-worker-headroom-scheduling.json)
+
 ## Compare architectures
 
 [Architecture comparison guide](compare-workloads.md#compare-architectures)

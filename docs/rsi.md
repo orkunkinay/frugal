@@ -176,6 +176,12 @@ The next pass shared preparation of the background profile within a multi-scenar
 python3 benchmarks/rsi_prepare_schedule_profile.py --anchor c78175e --baseline 26f55c4
 ```
 
+The serial worker planner found a schedule for all jobs in an out-of-order control and rejected a collision between individually feasible jobs. All 100 generated schedules matched exhaustive replay. The solver also handled twelve jobs with start times near a trillion ticks. The paired run took 20 ms. The planner assumes fixed durations and one worker. [Serial scheduling evidence](../rsi/evidence/serial-worker-headroom-scheduling.json)
+
+```sh
+python3 benchmarks/rsi_serial_worker_headroom.py --anchor 57f8eed --baseline a24d8fc
+```
+
 ## Shared observer polling
 
 A local Query Core 5.108.4 experiment tested whether consolidation would reduce endpoint fetches. Across 30 matched cases, timer registrations fell from 694 to 255 and callbacks from 286 to 182. Both variants initiated 117 mocked query functions. Three rotating traces shifted fetch times enough to change sampled versions. The network savings hypothesis failed. The test used one application cache key at a time, a synthetic clock and mocked latency. It did not measure browser timer throttling, production traffic or infrastructure charges. [Rejected experiment](../rsi/evidence/tanstack-shared-polling-wire-savings.json) · [TanStack polling semantics](https://tanstack.com/query/latest/docs/framework/react/guides/polling)

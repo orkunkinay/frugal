@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "scope": "example-serial-batch",
+  "available": 0,
+  "jobs": {
+    "later": {
+      "duration": 2,
+      "guaranteed": [
+        [
+          3,
+          3
+        ]
+      ],
+      "possible": [
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    "early": {
+      "duration": 2,
+      "guaranteed": [
+        [
+          0,
+          0
+        ]
+      ],
+      "possible": [
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  }
+}
