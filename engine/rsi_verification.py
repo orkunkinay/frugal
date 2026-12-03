@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "bounded-measured-unit-policy": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                     "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "cumulative-outcome-counter-import": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                           "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "cumulative-outcome-telemetry": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -367,6 +369,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "bounded-measured-unit-policy": ("rsi/bounded-unit-policy-protocol-v1.json", "benchmarks/rsi_bounded_unit_policy.py"),
     "cumulative-outcome-counter-import": ("rsi/outcome-counter-import-protocol-v1.json",
                                           "benchmarks/rsi_outcome_counter_import.py"),
     "cumulative-outcome-telemetry": ("rsi/cumulative-outcomes-protocol-v1.json", "benchmarks/rsi_cumulative_outcomes.py"),
@@ -1143,6 +1146,12 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "bounded-measured-unit-policy":
+            passed = (all(rows[name] == target for name, target in contract["expected"].items())
+                      and all(rows[name] == reference[name] for name in contract["unchanged"])
+                      and reference["pass"] == "invalid" and reference["cli"] == [2, None]
+                      and rows["seeded"] == dict(reference["seeded"], exact=contract["trials"], invalid=0)
+                      and reference["seeded"]["invalid"] == contract["trials"])
         elif suite == "cumulative-outcome-counter-import":
             passed = rows == contract["expected"] and all(value is None for value in reference.values())
         elif suite == "cumulative-outcome-telemetry":

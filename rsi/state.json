@@ -184,6 +184,24 @@
       "status": "accepted",
       "suite": "bounded-finding-topic-diversity"
     },
+    "bounded-measured-unit-policy": {
+      "estimate": {
+        "confidence": ".94",
+        "effort_usd": 5,
+        "experiment_usd": 0,
+        "generalisability": ".96",
+        "impact_usd": 132,
+        "implementation_usd": 13,
+        "information_usd": 43,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 70,
+        "tokens": 7200
+      },
+      "hypothesis": "Allow exact positive volume to normalize reviewed usage bounds into a per-operation policy without rounding errors or implying unknown limits are satisfied.",
+      "status": "queued",
+      "suite": "bounded-measured-unit-policy"
+    },
     "budget-observation-threshold-search": {
       "baseline_commit": "747c0aa75b864b14e470a0db106a2d7810b654ec",
       "estimate": {

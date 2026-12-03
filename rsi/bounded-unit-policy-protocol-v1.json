@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "suites": {
+    "bounded-measured-unit-policy": {
+      "scenarios": ["pass", "proof-of-violation", "uncertain", "known-lower", "unknown-upper", "repeating-boundary", "min-pass", "min-violation", "zero-denominator", "bounded-denominator", "wrong-unit", "reserve", "active-exception", "expired-exception", "ordinary-no-opt-in", "ordinary-exact", "absolute-bound", "unsupported-regression", "seeded", "cli"],
+      "quality": "Opt in to measured absolute per-unit limits for a bounded numerator and an independently exact positive denominator. Decide with exact arithmetic and display outward bounds. Keep unavailable, zero and independently bounded denominators unresolved. Preserve existing unbounded, absolute and regression behavior and verified approvals.",
+      "trials": 100,
+      "unchanged": ["ordinary-no-opt-in", "ordinary-exact", "absolute-bound", "unsupported-regression"],
+      "expected": {
+        "pass": ["pass", {"low": "0.2", "high": "0.6"}, null],
+        "proof-of-violation": ["violation", {"low": "0.2", "high": "0.6"}, null],
+        "uncertain": ["unknown", {"low": "0.2", "high": "0.6"}, null],
+        "known-lower": ["violation", {"low": "0.5", "high": null}, null],
+        "unknown-upper": ["unknown", {"low": "0.5", "high": null}, null],
+        "repeating-boundary": ["violation", {"low": "0.333333333333333333333333333333", "high": "0.333333333333333333333333333334"}, null],
+        "min-pass": ["pass", {"low": "0.2", "high": "0.6"}, null],
+        "min-violation": ["violation", {"low": "0.2", "high": "0.6"}, null],
+        "zero-denominator": ["unknown", null, null],
+        "bounded-denominator": ["unknown", null, null],
+        "wrong-unit": ["unknown", null, null],
+        "reserve": ["pass", {"low": "0.2", "high": "0.6"}, null],
+        "active-exception": ["exception", {"low": "0.2", "high": "0.6"}, "reviewed-increase"],
+        "expired-exception": ["unknown", {"low": "0.2", "high": "0.6"}, null],
+        "cli": [0, ["pass", {"low": "0.2", "high": "0.6"}, null]]
+      }
+    }
+  }
+}
