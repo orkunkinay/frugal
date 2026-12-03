@@ -55,6 +55,9 @@ FROZEN_INPUTS = {
                                    "benchmarks/d1_local/package.json", "benchmarks/local_miniflare.py"),
     "ci-tip-checkout-depth": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
                               "engine/git_access.py"),
+    "ci-full-history-partial-checkout": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                         "benchmarks/frozen_checked.py", "engine/git_access.py",
+                                         "benchmarks/rsi_ci_checkout_depth.py"),
     "daily-quota-window-bounds": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
                                   "engine/git_access.py"),
     "daily-quota-unavoidable-operations": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -604,6 +607,8 @@ SUITES = {
     "cloudflare-kv-list-metadata": ("rsi/cloudflare-kv-list-metadata-protocol-v1.json",
                                    "benchmarks/rsi_cloudflare_kv_list_metadata.py"),
     "ci-tip-checkout-depth": ("rsi/ci-checkout-depth-protocol-v1.json", "benchmarks/rsi_ci_checkout_depth.py"),
+    "ci-full-history-partial-checkout": ("rsi/ci-partial-checkout-protocol-v1.json",
+                                         "benchmarks/rsi_ci_partial_checkout.py"),
     "daily-quota-window-bounds": ("rsi/daily-quota-windows-protocol-v1.json", "benchmarks/rsi_daily_quota_windows.py"),
     "daily-quota-unavoidable-operations": ("rsi/daily-quota-unplaced-protocol-v1.json",
                                            "benchmarks/rsi_daily_quota_unplaced.py"),
@@ -1734,6 +1739,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None, wo
             from benchmarks.rsi_ci_checkout_depth import compare as compare_ci_depth
 
             passed = compare_ci_depth(rows, reference, contract)
+        elif suite == "ci-full-history-partial-checkout":
+            from benchmarks.rsi_ci_partial_checkout import compare as compare_partial_checkout
+
+            passed = compare_partial_checkout(rows, reference, contract)
         elif suite == "daily-quota-window-bounds":
             from benchmarks.rsi_daily_quota_windows import compare as compare_daily_quota
 

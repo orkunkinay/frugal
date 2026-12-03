@@ -253,6 +253,24 @@
       "status": "accepted",
       "suite": "bounded-import-resolution-reuse"
     },
+    "ci-full-history-partial-checkout": {
+      "estimate": {
+        "confidence": ".89",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".83",
+        "impact_usd": 20,
+        "implementation_usd": 1,
+        "information_usd": 15,
+        "risk": "low",
+        "risk_usd": 1,
+        "seconds": 80,
+        "tokens": 4600
+      },
+      "hypothesis": "Keeping full Git history while filtering file contents during transfer can preserve evidence checks and reduce bytes when verification uses materialized current files.",
+      "status": "queued",
+      "suite": "ci-full-history-partial-checkout"
+    },
     "ci-tip-checkout-depth": {
       "baseline_commit": "916ae28b8e3c196c0258b0fbe50f9358d8d5a309",
       "estimate": {
@@ -505,29 +523,6 @@
       "protocol_anchor": "41efa39f069c554b19c8b918031202a537a5f62e",
       "status": "accepted",
       "suite": "derive-exact-affine-workload-axis"
-    },
-    "durable-object-compute-tariff": {
-      "baseline_commit": "397a3d4c395cf02bf4ad21c18a866092f7e35c66",
-      "estimate": {
-        "confidence": ".97",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".79",
-        "impact_usd": 49,
-        "implementation_usd": 2,
-        "information_usd": 18,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 22,
-        "tokens": 3300
-      },
-      "evidence": "rsi/evidence/durable-object-compute-tariff.json",
-      "evidence_sha256": "fe6ce585e967d477e2aade01f3586b57dff8209ecac1ab89be2e41bdcc52596f",
-      "experiment_elapsed_ms": "1",
-      "hypothesis": "Published Durable Object compute examples can validate a dated profile for request and duration overages with block rounding, using one Workers subscription.",
-      "protocol_anchor": "5aa223bfe3d61b5809c80f2dcdf90dafc67ba054",
-      "status": "accepted",
-      "suite": "durable-object-compute-tariff"
     },
     "durable-object-io-placement": {
       "baseline_commit": "14cb6c324b2d50c8f53ec9ed5a58dfafc4c7a3ed",

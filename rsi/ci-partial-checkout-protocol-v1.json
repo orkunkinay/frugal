@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "suites": {
+    "ci-full-history-partial-checkout": {
+      "scenarios": ["workflow", "push", "merge"],
+      "source_commit": "0112293b2c951dc4bb7c8bfb5008b1fd20d2eab1",
+      "commands": [
+        "python3 -m unittest discover -s tests -v",
+        "python3 benchmarks/run.py",
+        "python3 scripts/frugal.py check examples/frugal.json examples/workload.json --kind projected --as-of 2026-11-30"
+      ],
+      "unit_tests": 69,
+      "max_pack_percent": 55,
+      "quality": "Retain full reachable history and the selected push or merge commit. Materialize the checked-out tree and prove all verification works with Git transport disabled after checkout. Preserve trigger, permission, action pin, commands and outputs. Count all received Git pack bytes including checkout hydration."
+    }
+  }
+}
