@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "suites": {
+    "d1-partial-index-tradeoff": {
+      "scenarios": ["5", "50", "95"],
+      "quality": "Across three active populations, a partial listing index must preserve the complete ordered outputs and final state, cut active reads by half versus no index, and stay near the full index on active reads. It must record the expected archive listing regression and separate new, archived and transitioned writes. Compare local D1 counters and index storage under locked Miniflare. This is evidence about the fixture and cannot approve a production migration.",
+      "miniflare": "4.20260730.0",
+      "final_rows": 6160,
+      "active_read_factor": 2,
+      "full_read_margin": 5,
+      "archive_regression_factor": 2,
+      "archive_write_factor": 2,
+      "small_storage_factor": 2
+    }
+  }
+}

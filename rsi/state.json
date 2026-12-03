@@ -460,6 +460,24 @@
       "status": "accepted",
       "suite": "cumulative-outcome-telemetry"
     },
+    "d1-partial-index-tradeoff": {
+      "estimate": {
+        "confidence": ".8",
+        "effort_usd": 2,
+        "experiment_usd": 0,
+        "generalisability": ".78",
+        "impact_usd": 43,
+        "implementation_usd": 3,
+        "information_usd": 14,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 45,
+        "tokens": 5800
+      },
+      "hypothesis": "A full-index recommendation for a hot D1 listing may be dominated by a partial index when historical rows receive many writes and few reads. Compare both designs with no index at multiple active shares, and measure the historical-read trade-off separately.",
+      "status": "queued",
+      "suite": "d1-partial-index-tradeoff"
+    },
     "d1-query-row-evidence": {
       "baseline_commit": "afae0a6769ff062ac5469ddbcc0d546d19473842",
       "estimate": {
