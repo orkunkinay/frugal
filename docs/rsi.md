@@ -640,6 +640,8 @@ An opt-in per-operation policy can divide a reviewed usage interval by an indepe
 
 The follow-up accepts positive denominator ranges. All 100 generated decisions matched exhaustive allocation, and 42 previously unknown cases became conclusive. A possible zero denominator stayed unknown. Reviewed correlation between otherwise independent ranges would still matter when the larger range crosses a limit. The suite took 6 ms. Use the earlier candidate `edf0286` to reproduce the original unsupported-denominator control. [Bounded ratio evidence](../rsi/evidence/bounded-positive-denominator-policy.json)
 
+A separate prototype used a verified total over exclusive outcomes to refine both sides of a ratio. It matched 100 exhaustive controls and found seven new decisions. The frozen adoption threshold was ten, so the prototype was reverted. A possible zero denominator stayed unresolved. The reported result applies to the generated workload distribution. Reproduce the rejected candidate at `0a1c945`. [Rejected refinement evidence](../rsi/evidence/conserved-outcome-ratio-bounds.json)
+
 The Cloudflare Queues tariff reproduced the published $35.60 and $239.60 operation examples. Separate controls established the shared operation allowance, the additional queue charge, and unknown totals when account queue counts are missing. The nine controls took 1 ms. Pricing uses provided operation counts and keeps compute and downstream charges separate. [Queues evidence](../rsi/evidence/cloudflare-queues-monthly-pricing.json) · [Official pricing](https://developers.cloudflare.com/queues/platform/pricing/)
 
 Two fixtures had the same message count and an average payload of 64 KB. The uniform fixture used six billed operations. The fixture with a message above the cutoff used nine. A ten-message batch with one retry per message and three empty pulls modeled 83 operations. The replay matched all 100 independently enumerated chunk and metadata cases. It left the upper total open for incomplete coverage and unknown empty pulls. The 16 controls and seeded cases took 29 ms. These figures use explicit operation and size assumptions. [Chunk evidence](../rsi/evidence/queue-per-message-chunk-accounting.json)
@@ -965,6 +967,7 @@ python3 benchmarks/rsi_cumulative_outcomes.py --anchor a1485ca --baseline 5a042d
 python3 benchmarks/rsi_outcome_counter_import.py --anchor 95e793e --baseline 20404a9
 python3 benchmarks/rsi_bounded_unit_policy.py --anchor 9cbe3a3 --baseline a109924
 python3 benchmarks/rsi_bounded_ratio_policy.py --anchor fddcd9a --baseline 3921794
+python3 benchmarks/rsi_conserved_outcome_ratios.py --anchor c9fa8ee --baseline 182b1e8
 python3 benchmarks/rsi_cloudflare_queues_pricing.py --anchor 952fe33 --baseline 7165cca
 python3 benchmarks/rsi_queue_message_chunks.py --anchor 3872b7b --baseline a37083d
 python3 benchmarks/rsi_queue_ack_isolation.py --anchor d168aff --baseline d30b21c
