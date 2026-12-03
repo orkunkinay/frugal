@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "suites": {
+    "next-image-import-evidence": {
+      "quality": "Recognize common direct Next.js image value imports with path and line only. Keep types, unrelated modules, re-exports and unsupported dynamic forms outside the signal. Report imports even when an individual image bypasses optimization. Preserve files read, compact output, graph, findings and provider attribution.",
+      "expected": {
+        "default": [1],
+        "named": [1],
+        "mixed": [1],
+        "style": [2],
+        "non-runtime": [],
+        "irrelevant": [],
+        "lookalikes": [],
+        "unsupported": [],
+        "unoptimized": [1],
+        "focused": [1]
+      }
+    }
+  }
+}

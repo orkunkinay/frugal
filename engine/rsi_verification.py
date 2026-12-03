@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "next-image-import-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                   "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "prepared-robust-reading-plan": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                      "benchmarks/frozen_checked.py", "engine/git_access.py",
                                      "benchmarks/rsi_robust_reading_order.py",
@@ -338,6 +340,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "next-image-import-evidence": ("rsi/next-image-import-protocol-v1.json", "benchmarks/rsi_next_image_imports.py"),
     "prepared-robust-reading-plan": ("rsi/prepared-reading-plan-protocol-v1.json", "benchmarks/rsi_prepared_reading_plan.py"),
     "robust-budget-reading-order": ("rsi/robust-reading-order-protocol-v1.json", "benchmarks/rsi_robust_reading_order.py"),
     "budget-reading-value-order": ("rsi/budget-reading-value-protocol-v1.json", "benchmarks/rsi_budget_reading_value.py"),
@@ -1098,6 +1101,14 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "next-image-import-evidence":
+            passed = all(rows[name]["imports"] == ([dict(path="entry.tsx", line=line) for line in lines] or None)
+                         and rows[name]["omitted"] == 0 for name, lines in contract["expected"].items())
+            capped = rows["cap"]
+            passed &= (capped["imports"] == [dict(path=f"src{index:03d}.tsx", line=1) for index in range(64)]
+                       and capped["omitted"] == 3 and all(
+                           dict(row, imports=None, omitted=0) == reference[name] and row["private"] is True
+                           for name, row in rows.items()))
         elif suite == "prepared-robust-reading-plan":
             passed = all(rows[name]["original"] == reference[name]["original"] and reference[name]["prepared"] is None
                          and rows[name]["prepared"]["plan"] == rows[name]["original"]["plan"]
