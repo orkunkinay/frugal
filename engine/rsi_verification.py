@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "tanstack-background-polling-signal": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
+                                          "engine/git_access.py"),
     "tanstack-shared-polling-wire-savings": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
                                             "engine/git_access.py", "benchmarks/tanstack_local/polling.mjs",
                                             "benchmarks/tanstack_local/package-lock.json", "benchmarks/tanstack_local/package.json"),
@@ -519,6 +521,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "tanstack-background-polling-signal": ("rsi/tanstack-background-detection-protocol-v1.json",
+                                          "benchmarks/rsi_tanstack_background_detection.py"),
     "tanstack-shared-polling-wire-savings": ("rsi/tanstack-shared-polling-protocol-v1.json",
                                             "benchmarks/rsi_tanstack_shared_polling.py"),
     "skip-exact-settlement-cycle-reads": ("rsi/exact-settlement-reads-protocol-v1.json",
@@ -1574,6 +1578,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None, wo
             from benchmarks.rsi_node_provider_aliases import compare as compare_node_providers
 
             passed = compare_node_providers(rows, reference, contract)
+        elif suite == "tanstack-background-polling-signal":
+            from benchmarks.rsi_tanstack_background_detection import compare as compare_background_polling
+
+            passed = compare_background_polling(rows, reference, contract)
         elif suite == "tanstack-shared-polling-wire-savings":
             from benchmarks.rsi_tanstack_shared_polling import compare as compare_tanstack
 

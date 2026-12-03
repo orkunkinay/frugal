@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "suites": {
+    "tanstack-background-polling-signal": {
+      "scenarios": [
+        "direct",
+        "aliased",
+        "two-sites",
+        "foreground-default",
+        "foreground-explicit",
+        "no-interval",
+        "disabled",
+        "unknown-enabled",
+        "dynamic",
+        "zero",
+        "timer-overflow",
+        "spread",
+        "computed",
+        "duplicate",
+        "nested-only",
+        "comment-only",
+        "string-only",
+        "wrong-package",
+        "different-hook",
+        "shadow-argument",
+        "qualified",
+        "called-factory",
+        "manual-poll",
+        "bounded-nesting"
+      ],
+      "expected": {
+        "direct": [
+          2
+        ],
+        "aliased": [
+          2
+        ],
+        "two-sites": [
+          2,
+          3
+        ],
+        "bounded-nesting": [
+          2
+        ]
+      },
+      "quality": "Find direct named TanStack React useQuery calls with bounded literal positive intervals, explicit background true and no unknown disabling or overriding options. Ignore shadowed calls, text and uncertain behavior. Preserve unrelated findings and source reads, and keep repository literals out of evidence."
+    }
+  }
+}

@@ -1227,6 +1227,24 @@
       "status": "accepted",
       "suite": "support-larger-legacy-lesson-snapshots"
     },
+    "tanstack-background-polling-signal": {
+      "estimate": {
+        "confidence": ".85",
+        "effort_usd": 2,
+        "experiment_usd": 0,
+        "generalisability": ".79",
+        "impact_usd": 53,
+        "implementation_usd": 4,
+        "information_usd": 18,
+        "risk": "low",
+        "risk_usd": 1,
+        "seconds": 85,
+        "tokens": 6500
+      },
+      "hypothesis": "Explicit TanStack background polling settings can provide a more actionable source signal than counting shared timers.",
+      "status": "queued",
+      "suite": "tanstack-background-polling-signal"
+    },
     "tanstack-shared-polling-wire-savings": {
       "baseline_commit": "691c7c347c7d0821843e9003a7d3b9743d563b04",
       "estimate": {
