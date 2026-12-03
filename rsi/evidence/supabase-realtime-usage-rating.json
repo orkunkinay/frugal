@@ -1,0 +1,277 @@
+{
+  "baseline_commit": "ce18ebef4d156ec626ad5f050d63826acf77500a",
+  "candidate_base": "d02431323c20afb1d19b9961e12250617f6196b8",
+  "candidate_dirty": false,
+  "elapsed_ms": 16,
+  "passed": true,
+  "protocol_anchor": "cce505fb6221bf78f0cc548a423ca59499b5dfc1",
+  "protocol_digest": "2f819e1b09497737223629dbc1a45e0f6ee57fca4a6577948fedd8659c6a11e0",
+  "rows": {
+    "duplicate-date": {
+      "actual": {
+        "invalid": true
+      },
+      "naive": 450
+    },
+    "duplicate-project": {
+      "actual": {
+        "invalid": true
+      },
+      "naive": 450
+    },
+    "empty-observations": {
+      "actual": {
+        "bounds": [
+          {
+            "high": null,
+            "low": 0
+          },
+          {
+            "high": null,
+            "low": 0
+          }
+        ],
+        "charges": [
+          "0",
+          null
+        ],
+        "coverage": "partial",
+        "decision": "uncertain",
+        "exact": [
+          null,
+          null
+        ],
+        "kind": "measured",
+        "private": false
+      },
+      "naive": 0
+    },
+    "fractional": {
+      "actual": {
+        "invalid": true
+      },
+      "naive": 450
+    },
+    "missing-delivery": {
+      "actual": {
+        "bounds": [
+          {
+            "high": null,
+            "low": 5100000
+          },
+          null
+        ],
+        "charges": [
+          "12.5",
+          null
+        ],
+        "coverage": "partial",
+        "decision": "above",
+        "exact": [
+          null,
+          900
+        ],
+        "kind": "measured",
+        "private": false
+      },
+      "naive": 450
+    },
+    "missing-peak": {
+      "actual": {
+        "bounds": [
+          null,
+          {
+            "high": null,
+            "low": 450
+          }
+        ],
+        "charges": [
+          "2.5",
+          null
+        ],
+        "coverage": "partial",
+        "decision": "uncertain",
+        "exact": [
+          5100000,
+          null
+        ],
+        "kind": "measured",
+        "private": false
+      },
+      "naive": 450
+    },
+    "non-overlapping": {
+      "actual": {
+        "bounds": [
+          null,
+          null
+        ],
+        "charges": [
+          "12.5",
+          "12.5"
+        ],
+        "coverage": "complete",
+        "decision": "above",
+        "exact": [
+          5100000,
+          900
+        ],
+        "kind": "measured",
+        "private": false
+      },
+      "naive": 450
+    },
+    "partial-messages": {
+      "actual": {
+        "bounds": [
+          {
+            "high": null,
+            "low": 5100000
+          },
+          null
+        ],
+        "charges": [
+          "12.5",
+          null
+        ],
+        "coverage": "partial",
+        "decision": "above",
+        "exact": [
+          null,
+          900
+        ],
+        "kind": "measured",
+        "private": false
+      },
+      "naive": 450
+    },
+    "partial-peaks": {
+      "actual": {
+        "bounds": [
+          null,
+          {
+            "high": null,
+            "low": 900
+          }
+        ],
+        "charges": [
+          "12.5",
+          null
+        ],
+        "coverage": "partial",
+        "decision": "above",
+        "exact": [
+          5100000,
+          null
+        ],
+        "kind": "measured",
+        "private": false
+      },
+      "naive": 450
+    },
+    "projected": {
+      "actual": {
+        "bounds": [
+          null,
+          null
+        ],
+        "coverage": "complete",
+        "exact": [
+          5100000,
+          900
+        ],
+        "kind": "projected",
+        "private": false
+      },
+      "naive": 450
+    },
+    "published-peaks": {
+      "actual": {
+        "bounds": [
+          null,
+          null
+        ],
+        "charges": [
+          "0",
+          "0"
+        ],
+        "coverage": "complete",
+        "decision": "within",
+        "exact": [
+          1800000,
+          250
+        ],
+        "kind": "measured",
+        "private": false
+      },
+      "naive": 240
+    },
+    "seeded": {
+      "cases": 100,
+      "false_free": 0,
+      "lower_peak_cohorts": 95,
+      "matched": 100,
+      "oracle": "9fba0a6a5bdebd5794ec82db14827501487245f442106a1f3f634eb0f0970ccd"
+    },
+    "truncated-cycle": {
+      "actual": {
+        "bounds": [
+          null,
+          {
+            "high": null,
+            "low": 900
+          }
+        ],
+        "charges": [
+          "12.5",
+          null
+        ],
+        "coverage": "partial",
+        "decision": "above",
+        "exact": [
+          5100000,
+          null
+        ],
+        "kind": "measured",
+        "private": false
+      },
+      "naive": 450
+    },
+    "unknown-project": {
+      "actual": {
+        "invalid": true
+      },
+      "naive": 450
+    },
+    "wrong-cycle": {
+      "actual": {
+        "invalid": true
+      },
+      "naive": 450
+    },
+    "zero": {
+      "actual": {
+        "bounds": [
+          null,
+          null
+        ],
+        "charges": [
+          "0",
+          "0"
+        ],
+        "coverage": "complete",
+        "decision": "within",
+        "exact": [
+          0,
+          0
+        ],
+        "kind": "measured",
+        "private": false
+      },
+      "naive": 0
+    }
+  },
+  "suite": "supabase-realtime-usage-rating",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
