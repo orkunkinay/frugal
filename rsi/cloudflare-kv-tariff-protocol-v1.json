@@ -1,0 +1,185 @@
+{
+  "version": 1,
+  "suites": {
+    "cloudflare-kv-monthly-tariff": {
+      "quality": "Price account-wide paid Workers KV quantities at the published marginal rates. Do not add a base subscription, prorate partially present namespaces, model Free daily limits, infer a missing value, or change existing profiles.",
+      "sources": [
+        "https://developers.cloudflare.com/kv/platform/pricing/"
+      ],
+      "trials": 100,
+      "inputs": {
+        "included": [
+          [
+            10000000,
+            1000000,
+            1000000,
+            1000000,
+            1,
+            1000,
+            400
+          ]
+        ],
+        "one-more": [
+          [
+            10000001,
+            1000001,
+            1000001,
+            1000001,
+            "1.01",
+            1001,
+            400
+          ]
+        ],
+        "full-month-all-over": [
+          [
+            14000000,
+            2000000,
+            3000000,
+            4000000,
+            5,
+            1050,
+            800
+          ]
+        ],
+        "missing-namespace-quantity": [
+          [
+            14000000,
+            2000000,
+            3000000,
+            4000000,
+            5,
+            null,
+            800
+          ]
+        ],
+        "stale": [
+          [
+            10000000,
+            1000000,
+            1000000,
+            1000000,
+            1,
+            1000,
+            400
+          ],
+          "2027-12-03"
+        ],
+        "workers-and-kv": [
+          [
+            14000000,
+            2000000,
+            3000000,
+            4000000,
+            5,
+            1050,
+            800
+          ],
+          "2026-12-03",
+          true
+        ]
+      },
+      "expected": {
+        "included": {
+          "total": "0",
+          "charges": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "unknown": [],
+          "stale": [],
+          "known": "0",
+          "fee": "0"
+        },
+        "one-more": {
+          "total": "210031/2000000",
+          "charges": [
+            "1/2000000",
+            "1/200000",
+            "1/200000",
+            "1/200000",
+            "1/200",
+            "1/10",
+            "0"
+          ],
+          "unknown": [],
+          "stale": [],
+          "known": "210031/2000000",
+          "fee": "0"
+        },
+        "full-month-all-over": {
+          "total": "39",
+          "charges": [
+            "2",
+            "5",
+            "10",
+            "15",
+            "2",
+            "5",
+            "0"
+          ],
+          "unknown": [],
+          "stale": [],
+          "known": "39",
+          "fee": "0"
+        },
+        "missing-namespace-quantity": {
+          "total": null,
+          "charges": [
+            "2",
+            "5",
+            "10",
+            "15",
+            "2",
+            null,
+            "0"
+          ],
+          "unknown": [
+            "kv/kv_full_month_namespaces"
+          ],
+          "stale": [],
+          "known": "34",
+          "fee": "0"
+        },
+        "stale": {
+          "total": "0",
+          "charges": [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "unknown": [],
+          "stale": [
+            "kv"
+          ],
+          "known": "0",
+          "fee": "0"
+        },
+        "workers-and-kv": {
+          "total": "443/10",
+          "charges": [
+            "2",
+            "5",
+            "10",
+            "15",
+            "2",
+            "5",
+            "0"
+          ],
+          "unknown": [],
+          "stale": [],
+          "known": "443/10",
+          "fee": "0"
+        }
+      }
+    }
+  }
+}

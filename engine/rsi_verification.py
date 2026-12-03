@@ -41,6 +41,8 @@ FROZEN_INPUTS = {
                                        "engine/git_access.py"),
     "supabase-realtime-packages": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
                                    "engine/git_access.py"),
+    "cloudflare-kv-monthly-tariff": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
+                                    "engine/git_access.py"),
     "tanstack-visibility-freshness-tradeoffs": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
                                                "engine/git_access.py", "benchmarks/tanstack_local/focus_refresh.mjs",
                                                "benchmarks/tanstack_local/package-lock.json", "benchmarks/tanstack_local/package.json"),
@@ -576,6 +578,8 @@ SUITES = {
                                        "benchmarks/rsi_supabase_realtime_rating.py"),
     "supabase-realtime-packages": ("rsi/supabase-realtime-tariff-protocol-v1.json",
                                    "benchmarks/rsi_supabase_realtime_tariff.py"),
+    "cloudflare-kv-monthly-tariff": ("rsi/cloudflare-kv-tariff-protocol-v1.json",
+                                    "benchmarks/rsi_cloudflare_kv_tariff.py"),
     "tanstack-visibility-freshness-tradeoffs": ("rsi/tanstack-visibility-protocol-v1.json",
                                                "benchmarks/rsi_tanstack_visibility.py"),
     "tanstack-background-polling-signal": ("rsi/tanstack-background-detection-protocol-v1.json",
@@ -1683,6 +1687,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None, wo
             from benchmarks.rsi_supabase_realtime_tariff import compare as compare_realtime_tariff
 
             passed = compare_realtime_tariff(rows, reference, contract)
+        elif suite == "cloudflare-kv-monthly-tariff":
+            from benchmarks.rsi_cloudflare_kv_tariff import compare as compare_kv_tariff
+
+            passed = compare_kv_tariff(rows, reference, contract)
         elif suite == "tanstack-visibility-freshness-tradeoffs":
             from benchmarks.rsi_tanstack_visibility import compare as compare_visibility
 
