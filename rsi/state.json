@@ -414,6 +414,24 @@
       "status": "accepted",
       "suite": "conditional-shared-usage-delta"
     },
+    "constrained-queue-pace-selection": {
+      "estimate": {
+        "confidence": ".96",
+        "effort_usd": 5,
+        "experiment_usd": 0,
+        "generalisability": ".94",
+        "impact_usd": 180,
+        "implementation_usd": 12,
+        "information_usd": 62,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 64,
+        "tokens": 8100
+      },
+      "hypothesis": "A small search over cadences can avoid more empty reads than an anecdotal shortlist if it enforces percentile and maximum delivery waits on every matched trace, including different arrival phases and outages.",
+      "status": "queued",
+      "suite": "constrained-queue-pace-selection"
+    },
     "continuous-marginal-meter-bounds": {
       "baseline_commit": "9ad931419bdd51a8b76eec406c380870ce685b0f",
       "estimate": {

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "suites": {
+    "constrained-queue-pace-selection": {
+      "scenarios": ["idle", "wide-isolated", "tight-burst", "hard-tail", "outage-impossible", "restart-burst", "phase-variation", "seeded"],
+      "named": ["idle", "wide-isolated", "tight-burst", "hard-tail", "outage-impossible", "restart-burst", "phase-variation"],
+      "quality": "Find the lowest modeled empty-read count among sixteen fixed and bounded backoff cadences that preserve every FIFO delivery and satisfy both freshness limits on every trace. Compare to the best feasible cadence in a fixed shortlist of three, and withhold a choice on an infeasible restart trace.",
+      "trials": 100,
+      "minimum_fewer": 40,
+      "minimum_unreachable": 8
+    }
+  }
+}
