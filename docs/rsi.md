@@ -202,6 +202,16 @@ Paired bounds handle unknown intervals shared by both designs. Across 80 exhaust
 python3 benchmarks/rsi_durable_paired_duration.py --anchor b8aae5d --baseline c98f483
 ```
 
+## Reproduce Durable Object alarm scheduling
+
+A local SQLite-backed object kept the expected schedule after each request, after clearing an alarm, and after a forced eviction. Comparing the stored timestamp before setting it reduced 64 identical writes to one and added 64 reads. The 16 concurrent duplicate intents also performed one write. All 24 distinct times required a write and an additional read each. The paired run took 1.588 seconds. These are counts of methods invoked by the test. [Alarm evidence](../rsi/evidence/durable-object-alarm-write-dedup.json)
+
+Use the lockfile and temporary directory from the [D1 benchmark setup](#review-reads-and-writes-on-d1).
+
+```sh
+FRUGAL_D1_NODE_ROOT="$d1_lab" python3 benchmarks/rsi_durable_alarm.py --anchor f39b43c --baseline c1dc78a
+```
+
 ## Supabase cached and uncached egress
 
 The offline adapter split a synthetic 1,100 GB inclusive total into 300 GB uncached and 800 GB cached. It withheld the result when dates or scopes differed, a needed value was missing, or cached traffic exceeded the reported total. Billing evidence remained unknown in the fixture. No Ambleout egress values were inferred from those controls. [Evidence](../rsi/evidence/supabase-egress-split.json) · [Supabase dashboard meter definitions](https://supabase.com/docs/guides/platform/manage-your-usage/egress)
