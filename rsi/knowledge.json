@@ -454,6 +454,17 @@
         "architecture"
       ]
     },
+    "prune-credit-only-with-comparable-charge-bounds": {
+      "conditions": "Use exactly bounded eligible charges, matched billing scope and a fresh fixed credit. A partial scope can establish a fully consumed credit from the known floor. Establishing an unused credit throughout the range requires complete upper coverage.",
+      "evidence": "rsi/evidence/inactive-credit-pool-screening.json",
+      "lesson": "Screening removed 45 of 100 modeled shared-credit suggestions while retaining all interactions in the exhaustive controlled evaluations. The controls covered rounded charges, ineligible background usage, unknown meters and independent nonlinear terms.",
+      "status": "validated",
+      "tags": [
+        "analysis",
+        "billing",
+        "measurement"
+      ]
+    },
     "queue-cadence-with-freshness-gates": {
       "conditions": "Use a set of representative arrival traces, including bursts, idle and recovery, with per-trace p95 and maximum wait. Trace sums weight each supplied window once. Immediate FIFO service and one planned outage per window are modeling assumptions.",
       "evidence": "rsi/evidence/constrained-queue-pace-selection.json",

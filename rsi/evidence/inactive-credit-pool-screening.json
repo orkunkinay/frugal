@@ -1,0 +1,177 @@
+{
+  "baseline_commit": "5dbed29e8035b8f63924ba92739e0adb700d47cd",
+  "candidate_base": "5d4a229c82430fbd6a08ccfe569ccb46edcb6d96",
+  "candidate_dirty": false,
+  "elapsed_ms": 12,
+  "passed": true,
+  "protocol_anchor": "27bc7a137418a71d5d2592d3d9b90d0d04aeea75",
+  "protocol_digest": "2110c17d3b65a6a82fbb487acf1d7304069b5124d07d7ee0f5a14fad58d48dba",
+  "rows": {
+    "complete-above": {
+      "default": [
+        [
+          "account-credit"
+        ]
+      ],
+      "inactive": 1,
+      "quote_calls": 0,
+      "reasons": []
+    },
+    "complete-below": {
+      "default": [
+        [
+          "account-credit"
+        ]
+      ],
+      "inactive": 1,
+      "quote_calls": 0,
+      "reasons": []
+    },
+    "crossing": {
+      "default": [
+        [
+          "account-credit"
+        ]
+      ],
+      "inactive": 0,
+      "quote_calls": 0,
+      "reasons": [
+        [
+          "account-credit"
+        ]
+      ]
+    },
+    "equation-retained": {
+      "default": [
+        [
+          "account-credit",
+          "nonlinear-term"
+        ]
+      ],
+      "inactive": 1,
+      "quote_calls": 0,
+      "reasons": [
+        [
+          "nonlinear-term"
+        ]
+      ]
+    },
+    "ineligible-background": {
+      "default": [
+        [
+          "account-credit"
+        ]
+      ],
+      "inactive": 0,
+      "quote_calls": 0,
+      "reasons": [
+        [
+          "account-credit"
+        ]
+      ]
+    },
+    "known-background": {
+      "default": [
+        [
+          "account-credit"
+        ]
+      ],
+      "inactive": 1,
+      "quote_calls": 0,
+      "reasons": []
+    },
+    "partial-above": {
+      "default": [
+        [
+          "account-credit"
+        ]
+      ],
+      "inactive": 1,
+      "quote_calls": 0,
+      "reasons": []
+    },
+    "partial-below": {
+      "default": [
+        [
+          "account-credit"
+        ]
+      ],
+      "inactive": 0,
+      "quote_calls": 0,
+      "reasons": [
+        [
+          "account-credit"
+        ]
+      ]
+    },
+    "rounded-lower": {
+      "default": [
+        [
+          "account-credit"
+        ]
+      ],
+      "inactive": 1,
+      "quote_calls": 0,
+      "reasons": []
+    },
+    "seeded": {
+      "cases": 100,
+      "exact": 100,
+      "inactive": 45,
+      "prior": 0,
+      "targets": "d840352306f671e3b371fb6ab7beccebcac5b8c055c4906d431119e853a2a9bc",
+      "wrong": 0
+    },
+    "touch-lower-edge": {
+      "default": [
+        [
+          "account-credit"
+        ]
+      ],
+      "inactive": 1,
+      "quote_calls": 0,
+      "reasons": []
+    },
+    "touch-upper-edge": {
+      "default": [
+        [
+          "account-credit"
+        ]
+      ],
+      "inactive": 1,
+      "quote_calls": 0,
+      "reasons": []
+    },
+    "unknown-rate": {
+      "default": [
+        [
+          "account-credit"
+        ]
+      ],
+      "inactive": 0,
+      "quote_calls": 0,
+      "reasons": [
+        [
+          "account-credit"
+        ]
+      ]
+    },
+    "unknown-required": {
+      "default": [
+        [
+          "account-credit"
+        ]
+      ],
+      "inactive": 0,
+      "quote_calls": 0,
+      "reasons": [
+        [
+          "account-credit"
+        ]
+      ]
+    }
+  },
+  "suite": "inactive-credit-pool-screening",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

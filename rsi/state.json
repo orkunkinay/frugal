@@ -576,6 +576,7 @@
       "suite": "guided-vercel-image-context"
     },
     "inactive-credit-pool-screening": {
+      "baseline_commit": "5dbed29e8035b8f63924ba92739e0adb700d47cd",
       "estimate": {
         "confidence": ".95",
         "effort_usd": 5,
@@ -589,8 +590,12 @@
         "seconds": 73,
         "tokens": 7370
       },
+      "evidence": "rsi/evidence/inactive-credit-pool-screening.json",
+      "evidence_sha256": "f3aec565482faaf753a7aa358777dd3f0bd56f376dc29daf7031eedefbbc7d2f",
+      "experiment_elapsed_ms": "12",
       "hypothesis": "Unused structural credit cues can be narrowed with exact cumulative eligible charge bounds. Treat incomplete scopes asymmetrically: a known lower bound can prove full consumption, but proving the credit stays unused needs complete upper coverage.",
-      "status": "queued",
+      "protocol_anchor": "27bc7a137418a71d5d2592d3d9b90d0d04aeea75",
+      "status": "accepted",
       "suite": "inactive-credit-pool-screening"
     },
     "inactive-tariff-pair-pruning": {
