@@ -1251,6 +1251,7 @@
       "suite": "support-larger-legacy-lesson-snapshots"
     },
     "tanstack-shared-polling-wire-savings": {
+      "baseline_commit": "691c7c347c7d0821843e9003a7d3b9743d563b04",
       "estimate": {
         "confidence": ".57",
         "effort_usd": 2,
@@ -1264,8 +1265,12 @@
         "seconds": 85,
         "tokens": 6500
       },
+      "evidence": "rsi/evidence/tanstack-shared-polling-wire-savings.json",
+      "evidence_sha256": "bd2d90549cafbf0db70b90b57a3095ff10d86c45c4ed291fd825cfb2ce7a2bcb",
+      "experiment_elapsed_ms": "81",
       "hypothesis": "Consolidating TanStack Query observers with identical policies into one poller can reduce endpoint fetches at matched data freshness.",
-      "status": "queued",
+      "protocol_anchor": "8832e7892e5fbe652609a829ea1853525470ad73",
+      "status": "rejected",
       "suite": "tanstack-shared-polling-wire-savings"
     },
     "token-usage-partition-handoff": {
