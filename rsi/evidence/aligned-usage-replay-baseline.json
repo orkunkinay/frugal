@@ -1,0 +1,221 @@
+{
+  "candidate_base": "ae859a2309119f2272cb5ba3c7813f6898fb04bc",
+  "candidate_dirty": false,
+  "elapsed_ms": 80,
+  "passed": null,
+  "protocol_anchor": "ae859a2309119f2272cb5ba3c7813f6898fb04bc",
+  "protocol_digest": "d885476f4bb65c0307f7cd5e7851ea31d43a9f8d2adef3c8fc54d26a1a5f16dd",
+  "rows": {
+    "event": {
+      "calls": 7,
+      "ordinary": "4fefa879d3e9ca66d81da95b9e28f2117f893b58f28101c6a3b702a20fcb1d56",
+      "ordinary_budget": "reaches_limit",
+      "ordinary_high": "260",
+      "target": [
+        [
+          "2026-12-02",
+          "2026-12-03",
+          "160"
+        ],
+        [
+          "2026-12-03",
+          "2026-12-04",
+          "160"
+        ],
+        [
+          "2026-12-04",
+          "2026-12-05",
+          "160"
+        ]
+      ]
+    },
+    "invalid-flag": {
+      "calls": 6,
+      "ordinary": "a97479d6f91386cae10513d2a681f4a3713b5b64b6b7f5ba1ee27ec3fe93d737",
+      "ordinary_budget": "reaches_limit",
+      "ordinary_high": "260"
+    },
+    "irregular-credit": {
+      "calls": 3,
+      "ordinary": "5d12445a50d73dd163ebefc677ae256b37b5a9685d2facf08499d59963e18abd",
+      "ordinary_budget": "beyond_cycle",
+      "ordinary_high": "36",
+      "target": [
+        [
+          "2026-12-02",
+          "2026-12-05",
+          "31"
+        ],
+        [
+          "2026-12-05",
+          "2026-12-07",
+          "28"
+        ],
+        [
+          "2026-12-07",
+          "2026-12-08",
+          "23"
+        ]
+      ]
+    },
+    "latest-provisional": {
+      "calls": 6,
+      "ordinary": "9cc8d4bf99faf1991eb68afc2d1535e549c3781aa3e83506a596b86a5022ec3b",
+      "ordinary_budget": "reaches_limit",
+      "ordinary_high": "260"
+    },
+    "missing-cutoff": {
+      "calls": 3,
+      "ordinary": "44ef1aa53c9f85786a75b490303e373ecfb317a963c11b04c127f370a5c54f1b",
+      "ordinary_budget": "unknown",
+      "ordinary_high": null
+    },
+    "missing-interior": {
+      "calls": 6,
+      "ordinary": "a97479d6f91386cae10513d2a681f4a3713b5b64b6b7f5ba1ee27ec3fe93d737",
+      "ordinary_budget": "reaches_limit",
+      "ordinary_high": "260"
+    },
+    "no-profiles": {
+      "calls": 0,
+      "ordinary": "6ba4641c2f2d9af3e898661185f999460a7fca31bb5d2013fadb37fceeba0210",
+      "ordinary_budget": null,
+      "ordinary_high": null
+    },
+    "provisional": {
+      "calls": 5,
+      "ordinary": "ef4ee33d0629c0f9d489a8f11e894fd3f21f531f210d3b8f1cd645ea8d04acc9",
+      "ordinary_budget": "reaches_limit",
+      "ordinary_high": "210"
+    },
+    "repeat": {
+      "calls": 8,
+      "ordinary": "02d6cb08191df01ebfa8d6bc77d5eec60846266cb083a2a17824aa93786f1fff",
+      "ordinary_budget": "reaches_limit",
+      "ordinary_high": "238",
+      "target": [
+        [
+          "2026-12-07",
+          "2026-12-08",
+          "238"
+        ],
+        [
+          "2026-12-08",
+          "2026-12-09",
+          "238"
+        ],
+        [
+          "2026-12-09",
+          "2026-12-10",
+          "238"
+        ],
+        [
+          "2026-12-10",
+          "2026-12-11",
+          "238"
+        ],
+        [
+          "2026-12-11",
+          "2026-12-12",
+          "238"
+        ],
+        [
+          "2026-12-12",
+          "2026-12-13",
+          "238"
+        ],
+        [
+          "2026-12-13",
+          "2026-12-14",
+          "238"
+        ]
+      ]
+    },
+    "scope": {
+      "calls": 3,
+      "ordinary": "16a4ccb736ba653fa8cac53ee82446ff2b5fe39533f05a16cd4c43eeb092ffe3",
+      "ordinary_budget": "unknown",
+      "ordinary_high": "260"
+    },
+    "seeded": {
+      "cases": 80,
+      "matched": 0,
+      "ordinary_calls": 621,
+      "targets": "bfb6eee55931983ca49b3bdacdd9b0a6c6029d94b36804c9cb10cc15d7c814f6"
+    },
+    "sparse": {
+      "calls": 3,
+      "ordinary": "fee9f28471ce3000160de669bcffe0f78fe39b7b8112d12f9dc1e69f9adacb2b",
+      "ordinary_budget": "beyond_cycle",
+      "ordinary_high": "120"
+    },
+    "stale": {
+      "calls": 3,
+      "ordinary": "fc5f956de24aed7b48bf755440977056a8a1149e659f7e5f93a16a64a3e62156",
+      "ordinary_budget": "unknown",
+      "ordinary_high": "260"
+    },
+    "substitution": {
+      "calls": 6,
+      "ordinary": "a97479d6f91386cae10513d2a681f4a3713b5b64b6b7f5ba1ee27ec3fe93d737",
+      "ordinary_budget": "reaches_limit",
+      "ordinary_high": "260",
+      "target": [
+        [
+          "2026-12-02",
+          "2026-12-03",
+          "160"
+        ],
+        [
+          "2026-12-03",
+          "2026-12-04",
+          "160"
+        ],
+        [
+          "2026-12-04",
+          "2026-12-05",
+          "160"
+        ]
+      ],
+      "unseen_mix": "260"
+    },
+    "surge": {
+      "calls": 6,
+      "ordinary": "4e7c4cadcebf69de3950eea44ffd72a79833035c8e8d0baf807f09898ecbce00",
+      "ordinary_budget": "reaches_limit",
+      "ordinary_high": "280",
+      "target": [
+        [
+          "2026-12-02",
+          "2026-12-03",
+          "280"
+        ],
+        [
+          "2026-12-03",
+          "2026-12-04",
+          "80"
+        ],
+        [
+          "2026-12-04",
+          "2026-12-05",
+          "280"
+        ]
+      ]
+    },
+    "terminal": {
+      "calls": 1,
+      "ordinary": "db5622ade817da0ce8ad08a888bb2c779d190cc971d2073c55c100ab394ba56d",
+      "ordinary_budget": "beyond_cycle",
+      "ordinary_high": "60"
+    },
+    "unpriced": {
+      "calls": 3,
+      "ordinary": "3c3b1380fa9ba22e389447585d0be7b1a0603cab3c797553656b3256654b298d",
+      "ordinary_budget": "unknown",
+      "ordinary_high": null
+    }
+  },
+  "suite": "aligned-usage-replay",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
