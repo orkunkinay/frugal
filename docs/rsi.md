@@ -190,6 +190,8 @@ The adapter imports a reviewed, ungrouped summary as diagnostic estimates. Nine 
 
 The dated compute profile reproduced the provider's four examples at $5.15, $142.95, $419.30 and $20.65 including one Workers subscription each. Eleven controls preserved existing tariffs, showed the first chargeable blocks, and kept an unavailable duration unknown. The local calculation took 1 ms. The examples illustrate distinct workloads and their supplied durations. [Tariff evidence](../rsi/evidence/durable-object-compute-tariff.json) · [Provider examples](https://developers.cloudflare.com/durable-objects/platform/pricing/#compute-billing-examples)
 
+A local replay now counts overlapping billable intervals once per Durable Object. It matched 120 generated occupancy cases. Removing an idle socket hold reduced a fixture from 100 ms to 4 ms. A separate blocker erased the benefit in another case, and extra wake work changed a third from 5 ms to 25 ms. Missing intervals kept the result bounded. The paired run took 46 ms including the CLI. These are projections over supplied traces. [Duration evidence](../rsi/evidence/durable-object-duration-replay.json) · [Provider workflow](../references/providers-cloudflare.md#replay-billable-duration)
+
 ## Supabase cached and uncached egress
 
 The offline adapter split a synthetic 1,100 GB inclusive total into 300 GB uncached and 800 GB cached. It withheld the result when dates or scopes differed, a needed value was missing, or cached traffic exceeded the reported total. Billing evidence remained unknown in the fixture. No Ambleout egress values were inferred from those controls. [Evidence](../rsi/evidence/supabase-egress-split.json) · [Supabase dashboard meter definitions](https://supabase.com/docs/guides/platform/manage-your-usage/egress)
@@ -861,6 +863,7 @@ python3 benchmarks/rsi_governor_pacing_reuse.py --anchor 77c0c03 --baseline a24a
 python3 benchmarks/rsi_governor_retry_memo.py --anchor d73b89f --baseline f51790f
 python3 benchmarks/rsi_cloudflare_import.py --anchor 8b3d923
 python3 benchmarks/rsi_durable_object_tariff.py --anchor 5aa223b --baseline 397a3d4
+python3 benchmarks/rsi_durable_duration.py --anchor d88d101 --baseline 2d1405a
 python3 benchmarks/rsi_supabase_egress.py --anchor ad7dfe1
 python3 benchmarks/rsi_deep_audit.py --anchor 6ac3fb0
 python3 benchmarks/rsi_progress_summary.py --anchor 55973fa

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "scope": "illustrative-websocket-rooms",
+  "window_ms": 60000,
+  "objects": [
+    {
+      "activity": [[1000, 1800], [1500, 2600]],
+      "standard_connections": [[0, 60000]],
+      "other_blockers": [[32000, 36000]],
+      "extra_wake_work": [[2600, 3100]]
+    },
+    {
+      "activity": [[1700, 2200]],
+      "standard_connections": [],
+      "other_blockers": [],
+      "extra_wake_work": []
+    }
+  ]
+}
