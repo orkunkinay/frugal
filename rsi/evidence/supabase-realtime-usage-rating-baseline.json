@@ -1,0 +1,80 @@
+{
+  "candidate_base": "62be919468a3fbb14478ddc5fe4dd0bfa97d5222",
+  "candidate_dirty": false,
+  "elapsed_ms": 3,
+  "passed": null,
+  "protocol_anchor": "62be919468a3fbb14478ddc5fe4dd0bfa97d5222",
+  "protocol_digest": "0646b88b9a6910e72456b787797a9abcc7996cd626e0a4d4b858905286e7e037",
+  "rows": {
+    "duplicate-date": {
+      "actual": null,
+      "naive": 450
+    },
+    "duplicate-project": {
+      "actual": null,
+      "naive": 450
+    },
+    "empty-observations": {
+      "actual": null,
+      "naive": 0
+    },
+    "fractional": {
+      "actual": null,
+      "naive": 450
+    },
+    "missing-delivery": {
+      "actual": null,
+      "naive": 450
+    },
+    "missing-peak": {
+      "actual": null,
+      "naive": 450
+    },
+    "non-overlapping": {
+      "actual": null,
+      "naive": 450
+    },
+    "partial-messages": {
+      "actual": null,
+      "naive": 450
+    },
+    "partial-peaks": {
+      "actual": null,
+      "naive": 450
+    },
+    "projected": {
+      "actual": null,
+      "naive": 450
+    },
+    "published-peaks": {
+      "actual": null,
+      "naive": 240
+    },
+    "seeded": {
+      "cases": 100,
+      "false_free": 0,
+      "lower_peak_cohorts": 95,
+      "matched": 0,
+      "oracle": "9fba0a6a5bdebd5794ec82db14827501487245f442106a1f3f634eb0f0970ccd"
+    },
+    "truncated-cycle": {
+      "actual": null,
+      "naive": 450
+    },
+    "unknown-project": {
+      "actual": null,
+      "naive": 450
+    },
+    "wrong-cycle": {
+      "actual": null,
+      "naive": 450
+    },
+    "zero": {
+      "actual": null,
+      "naive": 0
+    }
+  },
+  "suite": "supabase-realtime-usage-rating",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
