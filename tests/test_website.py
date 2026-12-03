@@ -86,6 +86,10 @@ class WebsiteTests(unittest.TestCase):
             "forecast": f"~{error:.0f}%",
         }.items():
             self.assertIn(f'data-bench="{metric}">{value}<', self.html)
+        context = json.loads((ROOT / "rsi/evidence/compact-context-cli-json.json").read_text(encoding="utf-8"))
+        brief = context["rows"]["brief-scan"]
+        before, after = (brief[mode]["tokens"]["o200k_base"] for mode in ("default", "compact"))
+        self.assertIn(f"short audit report from {before} to {after} tokens", self.html)
 
     def test_pricing_example_matches_the_catalog_snapshot(self):
         book = json.loads((ROOT / "pricing/catalog.json").read_text(encoding="utf-8"))
