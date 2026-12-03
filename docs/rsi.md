@@ -304,6 +304,15 @@ The detailed import graph also reuses up to 512 resolutions within a scan. A rep
 python3 benchmarks/rsi_import_resolution_reuse.py --anchor 2d40d1d --baseline 1061d2b
 ```
 
+A bounded prefix screen then skipped bare imports that could not match any configured alias. The cache churn fixture fell from 514 resolution calls to one. All 16 scans kept the same graph and file reads. A leading wildcard or a large prefix set still goes through normal resolution. Use the earlier experiment's recorded revision to reproduce its original resolver counts. [Prefix screen evidence](../rsi/evidence/bounded-alias-prefix-screen.json)
+
+```sh
+python3 benchmarks/rsi_alias_prefix_screen.py --anchor 0db980a --baseline 91fed59
+python3 benchmarks/profile_import_scan.py
+```
+
+The matched profiling run compared three revisions over 12 repeats per 240-file fixture. At first, caching increased median CPU in the unique-import fixture from 30.4 to 32.1 ms. Screening reduced it to 21.7 ms. The mixed fixture went from 57.8 to 29.5 ms across both changes. On that unique fixture, peak traced Python allocation was 632,325 bytes originally, 1,009,539 with caching, and 640,328 with screening. The leading-wildcard fixture bypassed screening and gained most of its speed from caching. All reports matched. These are local samples from one machine. [Timing and allocation samples](../rsi/evidence/import-scan-overhead-profile.json)
+
 ## Bounded active history
 
 `archive decision <id>` or `archive lesson <id>` removes explicitly selected entries from active state once Git holds the same records. Decision artifacts must also exist at that commit with the stored checksum. Queued work stays active. The receipt gives the commit and path for recovering the selected entries with `git show`. [Evidence](../rsi/evidence/bounded-archive.json)
