@@ -200,6 +200,7 @@ class Governor:
 
             active = {}
             optional_limits = {}
+            retry_times = {} if retry_hint else None
             history = None
             if len(requests) > 1:
                 keys = tuple(dict.fromkeys(item[2] for item in requests))
@@ -209,7 +210,7 @@ class Governor:
                 history = {key: (operation, action) for key, operation, action in existing.fetchall()}
             reservations = []
             decisions = [self._admit_in_transaction(execute, budget_state, active, history, reservations,
-                                                    optional_limits, *item, retry_hint=retry_hint) for item in requests]
+                                                    optional_limits, retry_times, *item) for item in requests]
             if reservations:
                 placeholders = ", ".join("(?, ?, ?, ?, ?, ?, NULL)" for _ in reservations)
                 values = tuple(value for row in reservations for value in row)
@@ -218,8 +219,8 @@ class Governor:
                 execute("UPDATE frugal_cycles SET total = ? WHERE start = ?", (compact(total), self.start))
             return decisions
 
-    def _admit_in_transaction(self, execute, budget_state, active, history, reservations, optional_limits,
-                              operation, choices, key_hash, *, retry_hint):
+    def _admit_in_transaction(self, execute, budget_state, active, history, reservations, optional_limits, retry_times,
+                              operation, choices, key_hash):
         retry_at = None
         previous = (history.get(key_hash) if history is not None else
                     execute("SELECT operation, action FROM frugal_admissions WHERE key = ?", (key_hash,)).fetchone())
@@ -233,8 +234,8 @@ class Governor:
         total, external, frozen = budget_state()
         if frozen:
             return Decision("frozen")
-        can_hint = retry_hint and all(rule["priority"] == "optional" and "max_in_flight" not in rule
-                                      for rule in choices.values())
+        can_hint = retry_times is not None and all(rule["priority"] == "optional" and "max_in_flight" not in rule
+                                                    for rule in choices.values())
         for action, rule in choices.items():
             cost = rule["cost"]
             limit = self.dims
@@ -246,7 +247,10 @@ class Governor:
             if any(cost[key] > 0 and total[key] + external[key] + cost[key] > limit[key]
                    for key in self.dims):
                 if can_hint:
-                    earliest = self.paced_retry_at(cost, total, external)
+                    slot = (operation, action)
+                    if slot not in retry_times:
+                        retry_times[slot] = self.paced_retry_at(cost, total, external)
+                    earliest = retry_times[slot]
                     if earliest is not None and (retry_at is None or earliest < retry_at):
                         retry_at = earliest
                 continue
@@ -269,6 +273,9 @@ class Governor:
                 active[slot] += 1
             for key, units in cost.items():
                 total[key] += units
+            if retry_times and any(cost.values()):
+                # A positive reservation changes the totals used in every retry hint.
+                retry_times.clear()
             return Decision("admitted", action, receipt)
         return Decision("deferred", retry_at=retry_at)
 
