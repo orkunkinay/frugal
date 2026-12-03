@@ -238,6 +238,14 @@ In a controlled example the app used 80 GB before and 40 GB after, both within t
 
 The reverse trace linked changed TypeScript helpers and Python modules to the relevant routes and workers. Its seven fixtures preserved the original source-read counts and surfaced a deleted helper as unmapped. The first fixture version put a Python library under `workers/`, where the existing heuristic treats it as an entrypoint. The revised fixture places it in `lib/` and was frozen before candidate implementation. [Evidence](../rsi/evidence/diff-entrypoint-impact.json)
 
+## Read TypeScript project configs once
+
+The full scanner reuses file size and readability after parsing a TypeScript config. Across 15 scans all output fingerprints matched, including import links in nested projects and at the byte cutoff. A 24-project fixture needed 24 source reads instead of 48 and avoided rereading 197,880 bytes of decoded source. The paired suite took 27 ms. [Config read evidence](../rsi/evidence/single-read-project-aliases.json)
+
+```sh
+python3 benchmarks/rsi_tsconfig_reads.py --anchor 4ef4151 --baseline b588d5b
+```
+
 ## Bounded active history
 
 `archive decision <id>` or `archive lesson <id>` removes explicitly selected entries from active state once Git holds the same records. Decision artifacts must also exist at that commit with the stored checksum. Queued work stays active. The receipt gives the commit and path for recovering the selected entries with `git show`. [Evidence](../rsi/evidence/bounded-archive.json)
