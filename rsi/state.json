@@ -139,6 +139,7 @@
       "suite": "async-model-operation-deadline"
     },
     "bill-change-attribution": {
+      "baseline_commit": "f8a982f95ab5d44209b2e263141958f6d704662d",
       "estimate": {
         "confidence": ".85",
         "effort_usd": 3,
@@ -152,8 +153,12 @@
         "seconds": 110,
         "tokens": 9750
       },
+      "evidence": "rsi/evidence/bill-change-attribution.json",
+      "evidence_sha256": "3bab0de7986bd8ead847a752827acf2f5007278fc3b06e0464e79a8f4fcb9fb5",
+      "experiment_elapsed_ms": "31",
       "hypothesis": "Crossing two billing cycles' measured usage with both archived tariffs separates modeled usage and tariff changes while leaving unmodeled invoice deltas visible.",
-      "status": "queued",
+      "protocol_anchor": "bcbf33d3d60173e3953c685d25ddd781db9269b6",
+      "status": "accepted",
       "suite": "bill-change-attribution"
     },
     "bounded-alias-prefix-screen": {

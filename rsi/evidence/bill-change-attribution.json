@@ -1,0 +1,472 @@
+{
+  "baseline_commit": "f8a982f95ab5d44209b2e263141958f6d704662d",
+  "candidate_base": "752b573e636e00cefa95f3c77334e0398ce31849",
+  "candidate_dirty": false,
+  "elapsed_ms": 31,
+  "passed": true,
+  "protocol_anchor": "bcbf33d3d60173e3953c685d25ddd781db9269b6",
+  "protocol_digest": "87f5b4e5646cf512e989de80aa84936c15ed7df18791bab2ddbc3953c0b29467",
+  "rows": {
+    "account": {
+      "observed": {
+        "blockers": [
+          "different-accounts"
+        ],
+        "invoice": null,
+        "status": "unknown"
+      },
+      "oracle": {
+        "components": {
+          "delta": "40",
+          "interaction": "10",
+          "tariff": "15",
+          "usage": "25"
+        },
+        "totals": [
+          "20",
+          "40",
+          "30",
+          "60"
+        ]
+      },
+      "unchanged": true
+    },
+    "counter-null": {
+      "observed": {
+        "blockers": [
+          "missing-usage"
+        ],
+        "invoice": null,
+        "status": "unknown"
+      },
+      "oracle": {
+        "components": {
+          "delta": "40",
+          "interaction": "10",
+          "tariff": "15",
+          "usage": "25"
+        },
+        "totals": [
+          "20",
+          "40",
+          "30",
+          "60"
+        ]
+      },
+      "unchanged": true
+    },
+    "date": {
+      "observed": {
+        "blockers": [
+          "tariff-date-outside-cycle"
+        ],
+        "invoice": null,
+        "status": "unknown"
+      },
+      "oracle": {
+        "components": {
+          "delta": "40",
+          "interaction": "10",
+          "tariff": "15",
+          "usage": "25"
+        },
+        "totals": [
+          "20",
+          "40",
+          "30",
+          "60"
+        ]
+      },
+      "unchanged": true
+    },
+    "direction": {
+      "observed": {
+        "blockers": [],
+        "components": {
+          "delta": "40",
+          "interaction": "60",
+          "tariff": "20",
+          "usage": "20"
+        },
+        "invoice": null,
+        "status": "comparable",
+        "totals": [
+          "20",
+          "10",
+          "10",
+          "60"
+        ]
+      },
+      "oracle": {
+        "components": {
+          "delta": "40",
+          "interaction": "60",
+          "tariff": "20",
+          "usage": "20"
+        },
+        "totals": [
+          "20",
+          "10",
+          "10",
+          "60"
+        ]
+      },
+      "unchanged": true
+    },
+    "fixed-credit": {
+      "observed": {
+        "blockers": [],
+        "components": {
+          "delta": "-10",
+          "interaction": "0",
+          "tariff": "-10",
+          "usage": "0"
+        },
+        "invoice": null,
+        "status": "comparable",
+        "totals": [
+          "30",
+          "30",
+          "20",
+          "20"
+        ]
+      },
+      "oracle": {
+        "components": {
+          "delta": "-10",
+          "interaction": "0",
+          "tariff": "-10",
+          "usage": "0"
+        },
+        "totals": [
+          "30",
+          "30",
+          "20",
+          "20"
+        ]
+      },
+      "unchanged": true
+    },
+    "invoice": {
+      "observed": {
+        "blockers": [],
+        "components": {
+          "delta": "40",
+          "interaction": "10",
+          "tariff": "15",
+          "usage": "25"
+        },
+        "invoice": [
+          "46",
+          "6"
+        ],
+        "status": "comparable",
+        "totals": [
+          "20",
+          "40",
+          "30",
+          "60"
+        ]
+      },
+      "oracle": {
+        "components": {
+          "delta": "40",
+          "interaction": "10",
+          "tariff": "15",
+          "usage": "25"
+        },
+        "totals": [
+          "20",
+          "40",
+          "30",
+          "60"
+        ]
+      },
+      "unchanged": true
+    },
+    "invoice-currency": {
+      "observed": {
+        "blockers": [],
+        "components": {
+          "delta": "40",
+          "interaction": "10",
+          "tariff": "15",
+          "usage": "25"
+        },
+        "invoice": null,
+        "invoice_blocker": "different-invoice-currency",
+        "status": "comparable",
+        "totals": [
+          "20",
+          "40",
+          "30",
+          "60"
+        ]
+      },
+      "oracle": {
+        "components": {
+          "delta": "40",
+          "interaction": "10",
+          "tariff": "15",
+          "usage": "25"
+        },
+        "totals": [
+          "20",
+          "40",
+          "30",
+          "60"
+        ]
+      },
+      "unchanged": true
+    },
+    "linear": {
+      "observed": {
+        "blockers": [],
+        "components": {
+          "delta": "40",
+          "interaction": "10",
+          "tariff": "15",
+          "usage": "25"
+        },
+        "invoice": null,
+        "status": "comparable",
+        "totals": [
+          "20",
+          "40",
+          "30",
+          "60"
+        ]
+      },
+      "oracle": {
+        "components": {
+          "delta": "40",
+          "interaction": "10",
+          "tariff": "15",
+          "usage": "25"
+        },
+        "totals": [
+          "20",
+          "40",
+          "30",
+          "60"
+        ]
+      },
+      "unchanged": true
+    },
+    "meter-missing": {
+      "observed": {
+        "blockers": [
+          "different-meters"
+        ],
+        "invoice": null,
+        "status": "unknown"
+      },
+      "oracle": {
+        "components": {
+          "delta": "40",
+          "interaction": "10",
+          "tariff": "15",
+          "usage": "25"
+        },
+        "totals": [
+          "20",
+          "40",
+          "30",
+          "60"
+        ]
+      },
+      "unchanged": true
+    },
+    "partial": {
+      "observed": {
+        "blockers": [
+          "incomplete-coverage"
+        ],
+        "invoice": null,
+        "status": "unknown"
+      },
+      "oracle": {
+        "components": {
+          "delta": "40",
+          "interaction": "10",
+          "tariff": "15",
+          "usage": "25"
+        },
+        "totals": [
+          "20",
+          "40",
+          "30",
+          "60"
+        ]
+      },
+      "unchanged": true
+    },
+    "scope": {
+      "observed": {
+        "blockers": [
+          "different-scope"
+        ],
+        "invoice": null,
+        "status": "unknown"
+      },
+      "oracle": {
+        "components": {
+          "delta": "40",
+          "interaction": "10",
+          "tariff": "15",
+          "usage": "25"
+        },
+        "totals": [
+          "20",
+          "40",
+          "30",
+          "60"
+        ]
+      },
+      "unchanged": true
+    },
+    "seeded": {
+      "cases": 96,
+      "matched": 96,
+      "naive_differs": 91,
+      "oracle": "5269c89ec78b4d47e40d16289dd5660531c980099a5b81e88e57a8902b96db0f",
+      "shared_credit": 92
+    },
+    "stale": {
+      "observed": {
+        "blockers": [
+          "stale-pricing"
+        ],
+        "invoice": null,
+        "status": "unknown"
+      },
+      "oracle": {
+        "components": {
+          "delta": "40",
+          "interaction": "10",
+          "tariff": "15",
+          "usage": "25"
+        },
+        "totals": [
+          "20",
+          "40",
+          "30",
+          "60"
+        ]
+      },
+      "unchanged": true
+    },
+    "unit": {
+      "observed": {
+        "blockers": [
+          "different-units"
+        ],
+        "invoice": null,
+        "status": "unknown"
+      },
+      "oracle": {
+        "components": {
+          "delta": "40",
+          "interaction": "10",
+          "tariff": "15",
+          "usage": "25"
+        },
+        "totals": [
+          "20",
+          "40",
+          "30",
+          "60"
+        ]
+      },
+      "unchanged": true
+    },
+    "unpriced-cross": {
+      "observed": {
+        "blockers": [
+          "unpriced-quote"
+        ],
+        "invoice": [
+          "46",
+          null
+        ],
+        "status": "unknown"
+      },
+      "oracle": {
+        "components": {
+          "delta": "40",
+          "interaction": "10",
+          "tariff": "15",
+          "usage": "25"
+        },
+        "totals": [
+          "20",
+          "40",
+          "30",
+          "60"
+        ]
+      },
+      "unchanged": true
+    },
+    "usage-only": {
+      "observed": {
+        "blockers": [],
+        "components": {
+          "delta": "20",
+          "interaction": "0",
+          "tariff": "0",
+          "usage": "20"
+        },
+        "invoice": null,
+        "status": "comparable",
+        "totals": [
+          "20",
+          "40",
+          "20",
+          "40"
+        ]
+      },
+      "oracle": {
+        "components": {
+          "delta": "20",
+          "interaction": "0",
+          "tariff": "0",
+          "usage": "20"
+        },
+        "totals": [
+          "20",
+          "40",
+          "20",
+          "40"
+        ]
+      },
+      "unchanged": true
+    },
+    "window": {
+      "observed": {
+        "blockers": [
+          "nonsequential-cycles"
+        ],
+        "invoice": null,
+        "status": "unknown"
+      },
+      "oracle": {
+        "components": {
+          "delta": "40",
+          "interaction": "10",
+          "tariff": "15",
+          "usage": "25"
+        },
+        "totals": [
+          "20",
+          "40",
+          "30",
+          "60"
+        ]
+      },
+      "unchanged": true
+    }
+  },
+  "suite": "bill-change-attribution",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
