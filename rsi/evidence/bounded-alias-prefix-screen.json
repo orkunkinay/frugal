@@ -1,0 +1,190 @@
+{
+  "baseline_commit": "91fed591daca9945984eefbbba7ebc095721509e",
+  "candidate_base": "e6ab0f98eaeeef02ec83d64a4b07573d2301861f",
+  "candidate_dirty": false,
+  "elapsed_ms": 22,
+  "passed": true,
+  "protocol_anchor": "0db980a6cad991fc68656acc96b542e6c285bc4c",
+  "protocol_digest": "415fa08d850bb4e1a96a0af2466cf575c39d15476eca04819dae5d36042cd1bf",
+  "rows": {
+    "cache-churn": [
+      {
+        "calls": 1,
+        "links": 2,
+        "python_calls": 0,
+        "report": "aecf1ee6b9c105f8ddebc0e026f04afd0bacf834d75b285d0c635fb1b7edf2e1",
+        "sources": 7,
+        "targets": [
+          "file:src/helper.ts"
+        ],
+        "truncated": false
+      },
+      {
+        "calls": 0,
+        "links": 0,
+        "python_calls": 0,
+        "report": "8e7a71f5fa7510c40d9e156c4a27574f930007ba29d4e2531d558bfb83549142",
+        "sources": 7,
+        "targets": [],
+        "truncated": false
+      }
+    ],
+    "exact": [
+      {
+        "calls": 2,
+        "links": 1,
+        "python_calls": 0,
+        "report": "6b5af6110479d921486c340ae091d8fba1a3b0d864c84b4fa3394e666d09747d",
+        "sources": 3,
+        "targets": [
+          "file:lib/client.ts"
+        ],
+        "truncated": false
+      },
+      {
+        "calls": 0,
+        "links": 0,
+        "python_calls": 0,
+        "report": "1774a8ae02c99f1650df197cfbc9975de7292da3a44b8d73900221e747141f54",
+        "sources": 3,
+        "targets": [],
+        "truncated": false
+      }
+    ],
+    "external": [
+      {
+        "calls": 0,
+        "links": 0,
+        "python_calls": 0,
+        "report": "bd0f7b5e5c0a533b5fd3617c6c18ceb38fbecfbd02377f088c6d60f473e62933",
+        "sources": 1,
+        "targets": [],
+        "truncated": false
+      },
+      {
+        "calls": 0,
+        "links": 0,
+        "python_calls": 0,
+        "report": "7be8904796d6b95f2510e96599831bf3a9ccf4cf5d0823da6af406b568550b89",
+        "sources": 1,
+        "targets": [],
+        "truncated": false
+      }
+    ],
+    "leading-star": [
+      {
+        "calls": 2,
+        "links": 1,
+        "python_calls": 0,
+        "report": "173705b99ab0495589ed7ab7ad4d214d5895842539c5b488ba012d8731505b62",
+        "sources": 3,
+        "targets": [
+          "file:lib/@private.ts"
+        ],
+        "truncated": false
+      },
+      {
+        "calls": 0,
+        "links": 0,
+        "python_calls": 0,
+        "report": "1774a8ae02c99f1650df197cfbc9975de7292da3a44b8d73900221e747141f54",
+        "sources": 3,
+        "targets": [],
+        "truncated": false
+      }
+    ],
+    "nested-scopes": [
+      {
+        "calls": 4,
+        "links": 2,
+        "python_calls": 0,
+        "report": "b9ce33c20bbd817141d121ec47e8e75e8b046e7fd9f81bfefa72b7a211bb64a6",
+        "sources": 6,
+        "targets": [
+          "file:child/lib/item.ts",
+          "file:root/item.ts"
+        ],
+        "truncated": false
+      },
+      {
+        "calls": 0,
+        "links": 0,
+        "python_calls": 0,
+        "report": "b070335a6bc466d4a9fd79094a72421d9e08d28160d6d2b6647d1b1bba0c4661",
+        "sources": 6,
+        "targets": [],
+        "truncated": false
+      }
+    ],
+    "prefix": [
+      {
+        "calls": 2,
+        "links": 2,
+        "python_calls": 0,
+        "report": "872cc238010d4271ab43e3e8556cd6f13bdd56e055508818d264b0d9050f86ef",
+        "sources": 4,
+        "targets": [
+          "file:lib/data.ts",
+          "file:src/helper.ts"
+        ],
+        "truncated": false
+      },
+      {
+        "calls": 0,
+        "links": 0,
+        "python_calls": 0,
+        "report": "71b44941469e4792806e89553644c83e237737aedff528fe363623af7f4fd4de",
+        "sources": 4,
+        "targets": [],
+        "truncated": false
+      }
+    ],
+    "python": [
+      {
+        "calls": 0,
+        "links": 1,
+        "python_calls": 2,
+        "report": "94ef1fae04299dfcb2c93bc51f4d675fd4c01694f820343283d5f702eadde407",
+        "sources": 2,
+        "targets": [
+          "file:pkg/helper.py"
+        ],
+        "truncated": false
+      },
+      {
+        "calls": 0,
+        "links": 0,
+        "python_calls": 0,
+        "report": "b42fe911de26232ebab1583b39d56751ee8ff35c8ea459328b2c0fc7f23a77e1",
+        "sources": 2,
+        "targets": [],
+        "truncated": false
+      }
+    ],
+    "too-many-prefixes": [
+      {
+        "calls": 2,
+        "links": 1,
+        "python_calls": 0,
+        "report": "2cce758e7695f25083ec9c0b88429ca413a915cb8e1fe275c5dfbeaae6786db5",
+        "sources": 3,
+        "targets": [
+          "file:lib/item.ts"
+        ],
+        "truncated": false
+      },
+      {
+        "calls": 0,
+        "links": 0,
+        "python_calls": 0,
+        "report": "1774a8ae02c99f1650df197cfbc9975de7292da3a44b8d73900221e747141f54",
+        "sources": 3,
+        "targets": [],
+        "truncated": false
+      }
+    ]
+  },
+  "suite": "bounded-alias-prefix-screen",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
