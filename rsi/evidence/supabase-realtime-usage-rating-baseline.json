@@ -1,10 +1,10 @@
 {
-  "candidate_base": "62be919468a3fbb14478ddc5fe4dd0bfa97d5222",
+  "candidate_base": "cce505fb6221bf78f0cc548a423ca59499b5dfc1",
   "candidate_dirty": false,
   "elapsed_ms": 3,
   "passed": null,
-  "protocol_anchor": "62be919468a3fbb14478ddc5fe4dd0bfa97d5222",
-  "protocol_digest": "0646b88b9a6910e72456b787797a9abcc7996cd626e0a4d4b858905286e7e037",
+  "protocol_anchor": "cce505fb6221bf78f0cc548a423ca59499b5dfc1",
+  "protocol_digest": "2f819e1b09497737223629dbc1a45e0f6ee57fca4a6577948fedd8659c6a11e0",
   "rows": {
     "duplicate-date": {
       "actual": null,
