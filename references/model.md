@@ -207,7 +207,7 @@ python3 scripts/frugal.py compare-meter-demand examples/d1-index-sweep/exact.jso
 
 Supply a common demand unit, whole-number bounds, and one varying meter per alternative. Each meter uses `offset + per_demand × demand`. Include known usage sharing the meter's allowance in its offset. List all other relevant account usage, including credit-eligible meters, under `fixed_usage`. Use `coverage: "complete"` only when the quantities and accounts cover the intended scope. Frugal applies each account's fee, allowance and remaining credit to the supplied volumes.
 
-The result gives inclusive ranges where the candidate is cheaper, tied, more expensive or unknown. With the D1 example's assumed volumes and monthly headroom, the partial index is cheaper through 622,222 batches and the full index is cheaper from 622,223. Rates must be fresh, and the varying meter must use continuous pricing. Rounded fixed meters are supported. Missing rates or cost inputs leave affected ranges unknown. Use a sampled workload sweep for nonlinear usage or multiple changing meters. [Annotated evidence](../rsi/evidence/priced-meter-demand-ranges.json)
+The result gives inclusive ranges where the candidate is cheaper, tied, more expensive or unknown. With the D1 example's assumed volumes and monthly headroom, the partial index is cheaper through 622,222 batches and the full index is cheaper from 622,223. Rates must be fresh, and the varying meter must use continuous pricing. Rounded fixed meters are supported. Missing rates or cost inputs leave affected ranges unknown. [Annotated evidence](../rsi/evidence/priced-meter-demand-ranges.json)
 
 You can also reuse the same workload files as a sampled comparison. Set `"mode": "exact"` with `first` and `last` in the sweep file.
 
@@ -218,6 +218,8 @@ python3 scripts/frugal.py compare-workloads examples/d1-index-sweep/full.json \
 ```
 
 Each workload needs one linearly changing meter and a matching demand metric equal to the sweep variable. Frugal checks that the equations stay linear and keep exact decimal precision over the supplied range. An unknown offset on the varying meter needs a reviewed value or a sampled comparison. [Extraction evidence](../rsi/evidence/derive-exact-affine-workload-axis.json)
+
+For several linearly changing meters, include `"joint": true` in the exact axis file. Frugal supports up to 16 varying meters per workload and applies each account credit once. Measure all shared demand drivers, including both archive listings and inserts in the D1 example. When both increase together, the partial index can be cheaper at low and high demand while the full index costs less in the middle. Use a sampled sweep when usage is nonlinear or a varying meter uses rounded billing units. [Joint workload fixture](../benchmarks/rsi_joint_workload_axis.py) · [Paired evidence](../rsi/evidence/price-joint-workload-axis.json)
 
 ## Forecast a scheduled event
 
