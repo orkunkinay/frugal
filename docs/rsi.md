@@ -110,6 +110,17 @@ The recorder reads its pinned protocol, runner, and available frozen baseline in
 
 The two earliest scan baselines previously came from the checkout. An edited copy could invalidate a genuine report or admit a report with matching false counts. The verifier now uses the original committed baselines and retains the prior forecast rejection. An initial fix added a Git invocation for both reports and lost part of the batch savings. The final check reads the original protocol anchor from each pinned baseline report and preserves the 76-call result. [Evidence](../rsi/evidence/legacy-baseline.json)
 
+## Unchanged cycle state
+
+On both local SQLite and local PostgreSQL, six of 14 cases per store skipped a redundant cycle write. Zero-unit admissions retained their durable keys and in-flight limits. Exact settlements retained their receipts and released capacity. A batch with an offsetting refund and overrun retained the write that freezes the cycle. Forced receipt and cycle-update failures still rolled back the whole transaction. The 28 paired controls took 2.08 s including disposable database setup. [Write evidence](../rsi/evidence/skip-unchanged-cycle-writes.json)
+
+A follow-up omitted the cycle read in five of 12 cases per store. Two workers simultaneously settling the same receipt used one receipt update and zero cycle reads. A changed settlement following an exact one still used one cycle read and preserved the correct total. The 24 controls took 1.14 s locally. The experiments count database statements. Storage write amplification, production latency and invoice impact remain unmeasured. [Read evidence](../rsi/evidence/skip-exact-settlement-cycle-reads.json)
+
+```sh
+python3 benchmarks/rsi_unchanged_cycle_writes.py --anchor 4ee6e16 --baseline 5eb4132
+python3 benchmarks/rsi_exact_settlement_reads.py --anchor fae7e38 --baseline 3161cc5
+```
+
 ## Usage and tariff changes
 
 Repricing both usage samples under both tariff sets matched all 96 independent fixtures. Holding only the older tariff produced a different usage contribution in 91 of those deliberately varied cases. In the direction control, older prices implied a $10 drop from the new usage mix. The second tariff implied a $50 increase. Their symmetric usage contribution was $20, and the tariff contribution was another $20. In the separate invoice example, the observed input delta exceeded the modeled delta by $6, which remained unexplained. Cases with an undefined crossed charge withheld the split and retained the supplied invoice delta.
