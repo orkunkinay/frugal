@@ -178,6 +178,8 @@ The Ambleout source check then compared 534 historical files and 551 updated fil
 
 The opt-in retry hint reduced 51 byte-limited admission attempts and 41 spending-limited attempts to two each. The first eligible times and ledger results stayed the same. Essential, frozen, in-flight, and rollover controls received no hint. Competing work kept a job deferred at its original hint time, so the caller must recheck admission and preserve its deadline. [Evidence](../rsi/evidence/paced-retry.json)
 
+Within one admission transaction, decisions can reuse the optional ceiling for the same observed second. A batch with 16 admissions kept all 16 clock readings and reduced ceiling calculations from 64 to one. A batch that crossed the end of the billing cycle rejected the same late request. All seven SQLite controls matched actions, retry dates and ledger state. The paired run took 10 ms. [Pacing reuse evidence](../rsi/evidence/reuse-governor-pacing-limits.json)
+
 ## Offline Cloudflare Workers estimates
 
 The adapter imports a reviewed, ungrouped summary as diagnostic estimates. Nine local fixtures covered decimal counts, real zero, empty data, and GraphQL and scope errors. Billed counts and CPU stayed unknown, and the output excluded the raw provider metadata. No authenticated requests were made. [Evidence](../rsi/evidence/cloudflare-offline-import.json) · [Cloudflare Analytics sampling](https://developers.cloudflare.com/analytics/graphql-api/sampling/)
@@ -843,6 +845,7 @@ python3 benchmarks/rsi_optional_pricebook.py --anchor 4d0ef8a
 python3 benchmarks/rsi_route_trace.py --anchor 8854949
 python3 benchmarks/rsi_python_imports.py --anchor 3fbdd6f
 python3 benchmarks/rsi_paced_retry.py --anchor ef57fc3
+python3 benchmarks/rsi_governor_pacing_reuse.py --anchor 77c0c03 --baseline a24a65e
 python3 benchmarks/rsi_cloudflare_import.py --anchor 8b3d923
 python3 benchmarks/rsi_supabase_egress.py --anchor ad7dfe1
 python3 benchmarks/rsi_deep_audit.py --anchor 6ac3fb0
