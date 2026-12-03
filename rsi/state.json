@@ -1387,6 +1387,24 @@
       "protocol_anchor": "400052055026126699cb8145b8e90507fa4ec5e5",
       "status": "accepted",
       "suite": "wrangler-d1-binding-evidence"
+    },
+    "wrangler-durable-object-binding-evidence": {
+      "estimate": {
+        "confidence": ".96",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".83",
+        "impact_usd": 59,
+        "implementation_usd": 4,
+        "information_usd": 19,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 45,
+        "tokens": 5400
+      },
+      "hypothesis": "Structured Wrangler bindings can reveal Durable Object compute surfaces and trigger scoped guidance without additional source reads or private identifiers.",
+      "status": "queued",
+      "suite": "wrangler-durable-object-binding-evidence"
     }
   },
   "protocol_anchor": "6f9b9a5f0063cd519d3cbb89ae9b0370d0e06e36",

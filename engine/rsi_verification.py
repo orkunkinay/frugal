@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "wrangler-durable-object-binding-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                                 "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "durable-object-paired-duration-bounds": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
                                               "engine/git_access.py", "benchmarks/rsi_durable_duration.py"),
     "durable-object-duration-replay": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
@@ -463,6 +465,8 @@ SUITES = {
     "matched-demand-cost-sweep": ("rsi/matched-demand-sweep-protocol-v1.json", "benchmarks/rsi_matched_demand_sweep.py"),
     "d1-partial-index-tradeoff": ("rsi/d1-partial-index-protocol-v1.json", "benchmarks/rsi_d1_partial_index.py"),
     "wrangler-d1-binding-evidence": ("rsi/d1-binding-protocol-v1.json", "benchmarks/rsi_d1_binding.py"),
+    "wrangler-durable-object-binding-evidence": ("rsi/durable-object-binding-protocol-v1.json",
+                                                 "benchmarks/rsi_durable_binding.py"),
     "d1-storage-database-tariff": ("rsi/d1-storage-price-protocol-v1.json", "benchmarks/rsi_d1_storage_prices.py"),
     "d1-query-row-evidence": ("rsi/d1-row-metadata-protocol-v1.json", "benchmarks/rsi_d1_row_metadata.py"),
     "defer-audit-history-until-valid-report": ("rsi/lazy-audit-history-protocol-v1.json", "benchmarks/rsi_lazy_audit_history.py"),
@@ -1290,6 +1294,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None, wo
             passed = (rows["existing"] == reference["existing"]
                       and all(rows[name] == expected and reference[name] is None
                               for name, expected in contract["expected"].items()))
+        elif suite == "wrangler-durable-object-binding-evidence":
+            from benchmarks.rsi_durable_binding import compare as compare_durable_bindings
+
+            passed = compare_durable_bindings(rows, reference, contract)
         elif suite == "d1-partial-index-tradeoff":
             from benchmarks.rsi_d1_partial_index import compare as compare_d1_indexes
 

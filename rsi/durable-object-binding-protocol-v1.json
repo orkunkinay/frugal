@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "suites": {
+    "wrangler-durable-object-binding-evidence": {
+      "scenarios": ["mixed", "environment", "escaped", "unresolved-target", "capped", "nested", "absent", "commented", "wrong-shape", "wrong-binding", "wrong-file", "export-only"],
+      "quality": "Detect structured Wrangler Durable Object bindings without adding file reads or parser invocations. Require name and class_name and report only redacted counts by scope. Separate same Worker, cross-Worker, and unresolved declarations. Keep exports outside this binding-only test, expose both compute meters as possible, and require a Durable Object signal for scoped guidance.",
+      "meters": ["duration_gb_s", "requests"],
+      "expected": {
+        "mixed": {"paths": ["worker/wrangler.jsonc"], "counts": [["root", 2, 1, 1, 0], ["environment", 1, 0, 1, 0]]},
+        "environment": {"paths": ["worker/wrangler.toml"], "counts": [["environment", 1, 1, 0, 0]]},
+        "escaped": {"paths": ["wrangler.json"], "counts": [["root", 1, 1, 0, 0]]},
+        "unresolved-target": {"paths": ["wrangler.json"], "counts": [["root", 5, 0, 1, 4]]},
+        "capped": {"paths": ["wrangler.toml"], "counts": [["environment", 1, 1, 0, 0], ["environment", 1, 1, 0, 0]], "size": 64, "omitted": 3},
+        "nested": {},
+        "absent": {},
+        "commented": {},
+        "wrong-shape": {},
+        "wrong-binding": {},
+        "wrong-file": {},
+        "export-only": {}
+      }
+    }
+  }
+}
