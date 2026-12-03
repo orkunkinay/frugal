@@ -138,52 +138,6 @@
       "status": "accepted",
       "suite": "bounded-archived-lesson-search"
     },
-    "compact-context-cli-json": {
-      "baseline_commit": "8e1ef22c07d7fe8815f7693b1da39e4de2bc1d2a",
-      "estimate": {
-        "confidence": ".95",
-        "effort_usd": 3,
-        "experiment_usd": 0,
-        "generalisability": ".96",
-        "impact_usd": 93,
-        "implementation_usd": 9,
-        "information_usd": 42,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 65,
-        "tokens": 6200
-      },
-      "evidence": "rsi/evidence/compact-context-cli-json.json",
-      "evidence_sha256": "8d4adf772ad3c2aed6f955fd7de14fe04562e9a735e0660052dd4da115d0065b",
-      "experiment_elapsed_ms": "1079",
-      "hypothesis": "Opt-in compact JSON should reduce actual local tokenizer counts for scans and lesson retrieval without dropping fields, changing defaults, or adding runtime dependencies.",
-      "protocol_anchor": "8a3ada309a0c51616ebb39545a0b416a0d2f3526",
-      "status": "accepted",
-      "suite": "compact-context-cli-json"
-    },
-    "conserved-linear-usage-charges": {
-      "baseline_commit": "c27e8d178b61b2fe99b4b6bc9ecb77373503deb2",
-      "estimate": {
-        "confidence": ".94",
-        "effort_usd": 5,
-        "experiment_usd": 0,
-        "generalisability": ".91",
-        "impact_usd": 125,
-        "implementation_usd": 11,
-        "information_usd": 43,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 60,
-        "tokens": 6200
-      },
-      "evidence": "rsi/evidence/conserved-linear-usage-charges.json",
-      "evidence_sha256": "4c92bc16f0762f2613160263773371a89b85c078e615cd8c7bc3e045e63f8ed5",
-      "experiment_elapsed_ms": "23",
-      "hypothesis": "A verified usage total can tighten a budget proof when several linear-rate buckets are unknown but represent mutually exclusive portions of that same total.",
-      "protocol_anchor": "914a7dad34c6eac654b79b3db1cceda41c870320",
-      "status": "accepted",
-      "suite": "conserved-linear-usage-charges"
-    },
     "conserved-outcome-ratio-bounds": {
       "baseline_commit": "182b1e8546c51362fc9444b853488856758e11aa",
       "estimate": {
