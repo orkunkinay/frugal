@@ -278,11 +278,14 @@ PROVIDER_TOPICS = {
     "cloudflare-observability": ("cloudflare", "observability"),
     "cloudflare-queues": ("cloudflare", "queues"),
     "cloudflare-d1": ("cloudflare", "d1", "database"),
+    "cloudflare-durable-objects": ("cloudflare", "durable-objects"),
     "supabase-log-drain": ("supabase", "supabase-log-drain", "observability"),
     "postgres": ("database",), "hosted-cache": ("caching",), "object-storage": ("storage", "bandwidth"),
     "background-jobs": ("reliability",), "ai-api": ("ai",),
 }
-METERED_PRODUCT_TOPICS = frozenset(("d1", "r2", "observability", "queues", "supabase-log-drain", "vercel-images"))
+METERED_PRODUCT_TOPICS = frozenset((
+    "d1", "r2", "observability", "queues", "durable-objects", "supabase-log-drain", "vercel-images",
+))
 FINDING_TOPICS = {
     "loop-query": ("analysis", "database"), "wildcard-select": ("database", "bandwidth"),
     "eager-async-gather": ("asyncio", "overhead"),

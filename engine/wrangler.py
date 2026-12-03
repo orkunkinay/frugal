@@ -12,10 +12,11 @@ COMMENTS = re.compile(f"({JSON_STRING})|//[^\n\r]*|/\\*[\\s\\S]*?\\*/")
 TRAILING_COMMAS = re.compile(rf"({JSON_STRING})|,(?=\s*[\]}}])")
 TELEMETRY_ORDER = ("enabled", "invocation_logs", "head_sampling_rate", "persist", "destinations")
 QUEUE_LIMITS = {"max_batch_size": (1, 100), "max_batch_timeout": (0, 60), "max_retries": (0, 100)}
+WRANGLER_MARKERS = ("r2_buckets", "observability", "queues", "d1_databases", "durable_objects", "\\")
 
 
 def wrangler_sections(filename, source):
-    if not any(marker in source for marker in ("r2_buckets", "observability", "queues", "d1_databases", "\\")):
+    if not any(marker in source for marker in WRANGLER_MARKERS):
         return
     try:
         if filename == "wrangler.toml":
@@ -163,13 +164,35 @@ def d1_declaration(raw):
                  database_id_unresolved=unresolved) if total else {})
 
 
+def durable_object_declaration(raw):
+    bindings = raw.get("bindings") if isinstance(raw, dict) else None
+    if not isinstance(bindings, list):
+        return {}
+    same_worker = cross_worker = unresolved = 0
+    for item in bindings:
+        if not isinstance(item, dict) or not present_name(item.get("name")) or not present_name(item.get("class_name")):
+            continue
+        if "script_name" not in item and "environment" not in item:
+            same_worker += 1
+        elif present_name(item.get("script_name")) and ("environment" not in item or present_name(item["environment"])):
+            cross_worker += 1
+        else:
+            unresolved += 1
+    total = same_worker + cross_worker + unresolved
+    if not total:
+        return {}
+    return dict(binding_declarations=total, same_worker_declarations=same_worker,
+                cross_worker_declarations=cross_worker, unresolved_target_declarations=unresolved)
+
+
 def wrangler_declarations(filename, source, limits):
     has_r2 = False
     counts, rows = dict.fromkeys(limits, 0), {name: [] for name in limits}
     for scope, section in wrangler_sections(filename, source):
         has_r2 = has_r2 or r2_binding(section)
         for name, field, inspect in (("observability", "observability", telemetry_declaration),
-                                     ("queues", "queues", queue_declaration), ("d1", "d1_databases", d1_declaration)):
+                                     ("queues", "queues", queue_declaration), ("d1", "d1_databases", d1_declaration),
+                                     ("durable_objects", "durable_objects", durable_object_declaration)):
             detail = inspect(section.get(field))
             if detail:
                 counts[name] += 1

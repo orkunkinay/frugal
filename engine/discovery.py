@@ -13,13 +13,15 @@ import subprocess
 import tempfile
 
 from .providers import (
-    CLOUDFLARE_D1, CLOUDFLARE_OBSERVABILITY, CLOUDFLARE_QUEUES, CLOUDFLARE_R2, PROVIDERS, WRANGLER_CONFIGS,
+    CLOUDFLARE_D1, CLOUDFLARE_DURABLE_OBJECTS, CLOUDFLARE_OBSERVABILITY, CLOUDFLARE_QUEUES, CLOUDFLARE_R2,
+    PROVIDERS, WRANGLER_CONFIGS,
     provider_for,
 )
 
 WRANGLER_PRODUCTS = {"observability": (CLOUDFLARE_OBSERVABILITY, "observability-settings"),
                      "queues": (CLOUDFLARE_QUEUES, "queue-declaration"),
-                     "d1": (CLOUDFLARE_D1, "d1-binding")}
+                     "d1": (CLOUDFLARE_D1, "d1-binding"),
+                     "durable_objects": (CLOUDFLARE_DURABLE_OBJECTS, "durable-object-binding")}
 
 CODE = {".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx", ".py"}
 JS_CODE = CODE - {".py"}
