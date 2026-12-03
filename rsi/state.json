@@ -962,6 +962,7 @@
       "suite": "reviewed-shared-meter-ranges"
     },
     "robust-budget-reading-order": {
+      "baseline_commit": "3ebed7badf75da79218f369515c226a114dab835",
       "estimate": {
         "confidence": ".94",
         "effort_usd": 6,
@@ -975,8 +976,12 @@
         "seconds": 81,
         "tokens": 7600
       },
+      "evidence": "rsi/evidence/robust-budget-reading-order.json",
+      "evidence_sha256": "349441f6cfb2439b56c8a31c174e4e18fca8cf91bc14c96b090c8c855b578899",
+      "experiment_elapsed_ms": "777",
       "hypothesis": "A per-scenario dominance gate can stop a first measurement from increasing effort when weights shift within known results. Cache budget decisions for identical observed states and explicitly test the boundary at an unobserved branch.",
-      "status": "queued",
+      "protocol_anchor": "bc2747f583d22323f6b58a2210445cf7e4b1e9e8",
+      "status": "accepted",
       "suite": "robust-budget-reading-order"
     },
     "rounded-marginal-meter-bounds": {

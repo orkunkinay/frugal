@@ -550,6 +550,18 @@
         "policy"
       ]
     },
+    "require-scenario-by-scenario-reading-improvement": {
+      "conditions": "Compare each known set of observed meter values under both orders. Use the same measurement efforts and scope, and cache only exactly identical evidence inputs. A new meter outcome outside the tested support can still raise effort.",
+      "evidence": "rsi/evidence/robust-budget-reading-order.json",
+      "lesson": "A per-scenario gate preserved all 100 decisions after reweighting known scenarios. It improved 37 workloads with no cost increases on those values and used 1,858 price calls rather than 5,105. An unobserved branch still raised effort from 23 to 61.",
+      "status": "validated",
+      "tags": [
+        "billing",
+        "budget",
+        "measurement",
+        "analysis"
+      ]
+    },
     "retain-image-tradeoffs-when-rates-unknown": {
       "conditions": "Use reviewed asset size measurements, a fixed output format and quality, matched per-cohort demand, and explicit pixel and byte bounds. Cache units, delivery pricing tiers, build work and invoice credits need separate analysis.",
       "evidence": "rsi/evidence/unpriced-image-width-frontier.json",
