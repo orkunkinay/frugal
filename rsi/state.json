@@ -415,6 +415,7 @@
       "suite": "conditional-shared-usage-delta"
     },
     "constrained-queue-pace-selection": {
+      "baseline_commit": "03685d29ba17cc3ade2634a03f4e729efbed3c8b",
       "estimate": {
         "confidence": ".96",
         "effort_usd": 5,
@@ -428,8 +429,12 @@
         "seconds": 64,
         "tokens": 8100
       },
+      "evidence": "rsi/evidence/constrained-queue-pace-selection.json",
+      "evidence_sha256": "11870bb1a99debd0131fd445a46e4d167de8e10dd84b83c0af418559729dcb41",
+      "experiment_elapsed_ms": "240",
       "hypothesis": "A small search over cadences can avoid more empty reads than an anecdotal shortlist if it enforces percentile and maximum delivery waits on every matched trace, including different arrival phases and outages.",
-      "status": "queued",
+      "protocol_anchor": "590c3b62b7daf43947f136dcc33d3836f6d9b106",
+      "status": "accepted",
       "suite": "constrained-queue-pace-selection"
     },
     "continuous-marginal-meter-bounds": {

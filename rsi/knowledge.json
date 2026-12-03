@@ -472,6 +472,21 @@
         "overhead"
       ]
     },
+    "queue-cadence-with-freshness-gates": {
+      "conditions": "Use a set of representative arrival traces, including bursts, idle and recovery, with per-trace p95 and maximum wait. Trace sums weight each supplied window once. Immediate FIFO service and one planned outage per window are modeling assumptions.",
+      "evidence": "rsi/evidence/constrained-queue-pace-selection.json",
+      "lesson": "Searching 16 cadences reduced empty reads in 63 of 100 simulated trace sets versus the three-cadence shortlist. No tested cadence met all targets for 16 sets. Tight burst plus isolated traffic used 65 versus 185 empty reads with the same deliveries, while a loose idle-only window chose a fixed cadence.",
+      "requires_evidence_topics": [
+        "queues"
+      ],
+      "status": "validated",
+      "tags": [
+        "cloudflare",
+        "queues",
+        "background-jobs",
+        "freshness"
+      ]
+    },
     "queue-chunks-before-aggregation": {
       "conditions": "Use accepted messages under the documented 128 KB limit including metadata, decimal 64 KB chunks, one billing scope and reviewed per-message operation assumptions. Unknown empty pulls or partial cohort coverage leave the upper total open.",
       "evidence": "rsi/evidence/queue-per-message-chunk-accounting.json",

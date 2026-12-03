@@ -1,0 +1,515 @@
+{
+  "baseline_commit": "03685d29ba17cc3ade2634a03f4e729efbed3c8b",
+  "candidate_base": "4472ea2c132de6e294b78500b448665d8e8a3fa8",
+  "candidate_dirty": false,
+  "elapsed_ms": 240,
+  "passed": true,
+  "protocol_anchor": "590c3b62b7daf43947f136dcc33d3836f6d9b106",
+  "protocol_digest": "2d9d3397c40c2156e73d1edee4aad7042b9559181e43ab98d4e31a9cdd1f6e88",
+  "rows": {
+    "hard-tail": {
+      "baseline": {
+        "empty_reads": 8,
+        "outcomes": [
+          {
+            "committed": 91,
+            "complete": true,
+            "empty_reads": 8,
+            "maximum_wait": 0,
+            "p95_wait": 0
+          }
+        ],
+        "selected": [
+          "backoff",
+          5
+        ]
+      },
+      "candidate": {
+        "empty_reads": 7,
+        "outcomes": [
+          {
+            "committed": 91,
+            "complete": true,
+            "empty_reads": 7,
+            "maximum_wait": 1,
+            "p95_wait": 0
+          }
+        ],
+        "selected": [
+          "backoff",
+          6
+        ]
+      },
+      "reference": {
+        "empty_reads": 7,
+        "outcomes": [
+          {
+            "committed": 91,
+            "complete": true,
+            "empty_reads": 7,
+            "maximum_wait": 1,
+            "p95_wait": 0
+          }
+        ],
+        "selected": [
+          "backoff",
+          6
+        ]
+      },
+      "tail_rejected": 3
+    },
+    "idle": {
+      "baseline": {
+        "empty_reads": 20,
+        "outcomes": [
+          {
+            "committed": 0,
+            "complete": true,
+            "empty_reads": 20,
+            "maximum_wait": 0,
+            "p95_wait": 0
+          }
+        ],
+        "selected": [
+          "fixed",
+          5
+        ]
+      },
+      "candidate": {
+        "empty_reads": 13,
+        "outcomes": [
+          {
+            "committed": 0,
+            "complete": true,
+            "empty_reads": 13,
+            "maximum_wait": 0,
+            "p95_wait": 0
+          }
+        ],
+        "selected": [
+          "fixed",
+          8
+        ]
+      },
+      "reference": {
+        "empty_reads": 13,
+        "outcomes": [
+          {
+            "committed": 0,
+            "complete": true,
+            "empty_reads": 13,
+            "maximum_wait": 0,
+            "p95_wait": 0
+          }
+        ],
+        "selected": [
+          "fixed",
+          8
+        ]
+      },
+      "tail_rejected": 0
+    },
+    "outage-impossible": {
+      "baseline": {
+        "empty_reads": null,
+        "outcomes": [],
+        "selected": null
+      },
+      "candidate": {
+        "empty_reads": null,
+        "outcomes": [],
+        "selected": null
+      },
+      "reference": {
+        "empty_reads": null,
+        "outcomes": [],
+        "selected": null
+      },
+      "tail_rejected": 0
+    },
+    "phase-variation": {
+      "baseline": {
+        "empty_reads": 384,
+        "outcomes": [
+          {
+            "committed": 4,
+            "complete": true,
+            "empty_reads": 96,
+            "maximum_wait": 0,
+            "p95_wait": 0
+          },
+          {
+            "committed": 4,
+            "complete": true,
+            "empty_reads": 96,
+            "maximum_wait": 0,
+            "p95_wait": 0
+          },
+          {
+            "committed": 4,
+            "complete": true,
+            "empty_reads": 96,
+            "maximum_wait": 0,
+            "p95_wait": 0
+          },
+          {
+            "committed": 4,
+            "complete": true,
+            "empty_reads": 96,
+            "maximum_wait": 0,
+            "p95_wait": 0
+          }
+        ],
+        "selected": [
+          "fixed",
+          1
+        ]
+      },
+      "candidate": {
+        "empty_reads": 120,
+        "outcomes": [
+          {
+            "committed": 4,
+            "complete": true,
+            "empty_reads": 30,
+            "maximum_wait": 2,
+            "p95_wait": 2
+          },
+          {
+            "committed": 4,
+            "complete": true,
+            "empty_reads": 30,
+            "maximum_wait": 1,
+            "p95_wait": 1
+          },
+          {
+            "committed": 4,
+            "complete": true,
+            "empty_reads": 30,
+            "maximum_wait": 0,
+            "p95_wait": 0
+          },
+          {
+            "committed": 4,
+            "complete": true,
+            "empty_reads": 30,
+            "maximum_wait": 2,
+            "p95_wait": 2
+          }
+        ],
+        "selected": [
+          "fixed",
+          3
+        ]
+      },
+      "reference": {
+        "empty_reads": 120,
+        "outcomes": [
+          {
+            "committed": 4,
+            "complete": true,
+            "empty_reads": 30,
+            "maximum_wait": 2,
+            "p95_wait": 2
+          },
+          {
+            "committed": 4,
+            "complete": true,
+            "empty_reads": 30,
+            "maximum_wait": 1,
+            "p95_wait": 1
+          },
+          {
+            "committed": 4,
+            "complete": true,
+            "empty_reads": 30,
+            "maximum_wait": 0,
+            "p95_wait": 0
+          },
+          {
+            "committed": 4,
+            "complete": true,
+            "empty_reads": 30,
+            "maximum_wait": 2,
+            "p95_wait": 2
+          }
+        ],
+        "selected": [
+          "fixed",
+          3
+        ]
+      },
+      "tail_rejected": 0
+    },
+    "restart-burst": {
+      "baseline": {
+        "empty_reads": 22,
+        "outcomes": [
+          {
+            "committed": 36,
+            "complete": true,
+            "empty_reads": 2,
+            "maximum_wait": 9,
+            "p95_wait": 9
+          },
+          {
+            "committed": 52,
+            "complete": true,
+            "empty_reads": 20,
+            "maximum_wait": 7,
+            "p95_wait": 7
+          }
+        ],
+        "selected": [
+          "backoff",
+          5
+        ]
+      },
+      "candidate": {
+        "empty_reads": 17,
+        "outcomes": [
+          {
+            "committed": 36,
+            "complete": true,
+            "empty_reads": 2,
+            "maximum_wait": 9,
+            "p95_wait": 9
+          },
+          {
+            "committed": 52,
+            "complete": true,
+            "empty_reads": 15,
+            "maximum_wait": 7,
+            "p95_wait": 7
+          }
+        ],
+        "selected": [
+          "backoff",
+          8
+        ]
+      },
+      "reference": {
+        "empty_reads": 17,
+        "outcomes": [
+          {
+            "committed": 36,
+            "complete": true,
+            "empty_reads": 2,
+            "maximum_wait": 9,
+            "p95_wait": 9
+          },
+          {
+            "committed": 52,
+            "complete": true,
+            "empty_reads": 15,
+            "maximum_wait": 7,
+            "p95_wait": 7
+          }
+        ],
+        "selected": [
+          "backoff",
+          8
+        ]
+      },
+      "tail_rejected": 0
+    },
+    "seeded": {
+      "cases": 100,
+      "fewer": 63,
+      "hard_tail": 11,
+      "matched": 100,
+      "recovered": 0,
+      "reference_digest": "41763fead4394e8fb0fd60206ffb01647a9c3ddfb40b66efec27fb0f7674ef7b",
+      "unreachable": 16
+    },
+    "tight-burst": {
+      "baseline": {
+        "empty_reads": 185,
+        "outcomes": [
+          {
+            "committed": 52,
+            "complete": true,
+            "empty_reads": 89,
+            "maximum_wait": 5,
+            "p95_wait": 5
+          },
+          {
+            "committed": 4,
+            "complete": true,
+            "empty_reads": 96,
+            "maximum_wait": 0,
+            "p95_wait": 0
+          }
+        ],
+        "selected": [
+          "fixed",
+          1
+        ]
+      },
+      "candidate": {
+        "empty_reads": 65,
+        "outcomes": [
+          {
+            "committed": 52,
+            "complete": true,
+            "empty_reads": 31,
+            "maximum_wait": 5,
+            "p95_wait": 5
+          },
+          {
+            "committed": 4,
+            "complete": true,
+            "empty_reads": 34,
+            "maximum_wait": 1,
+            "p95_wait": 1
+          }
+        ],
+        "selected": [
+          "backoff",
+          3
+        ]
+      },
+      "reference": {
+        "empty_reads": 65,
+        "outcomes": [
+          {
+            "committed": 52,
+            "complete": true,
+            "empty_reads": 31,
+            "maximum_wait": 5,
+            "p95_wait": 5
+          },
+          {
+            "committed": 4,
+            "complete": true,
+            "empty_reads": 34,
+            "maximum_wait": 1,
+            "p95_wait": 1
+          }
+        ],
+        "selected": [
+          "backoff",
+          3
+        ]
+      },
+      "tail_rejected": 0
+    },
+    "wide-isolated": {
+      "baseline": {
+        "empty_reads": 64,
+        "outcomes": [
+          {
+            "committed": 4,
+            "complete": true,
+            "empty_reads": 16,
+            "maximum_wait": 4,
+            "p95_wait": 4
+          },
+          {
+            "committed": 4,
+            "complete": true,
+            "empty_reads": 16,
+            "maximum_wait": 3,
+            "p95_wait": 3
+          },
+          {
+            "committed": 4,
+            "complete": true,
+            "empty_reads": 16,
+            "maximum_wait": 2,
+            "p95_wait": 2
+          },
+          {
+            "committed": 4,
+            "complete": true,
+            "empty_reads": 16,
+            "maximum_wait": 1,
+            "p95_wait": 1
+          }
+        ],
+        "selected": [
+          "fixed",
+          5
+        ]
+      },
+      "candidate": {
+        "empty_reads": 36,
+        "outcomes": [
+          {
+            "committed": 4,
+            "complete": true,
+            "empty_reads": 9,
+            "maximum_wait": 7,
+            "p95_wait": 7
+          },
+          {
+            "committed": 4,
+            "complete": true,
+            "empty_reads": 9,
+            "maximum_wait": 6,
+            "p95_wait": 6
+          },
+          {
+            "committed": 4,
+            "complete": true,
+            "empty_reads": 9,
+            "maximum_wait": 7,
+            "p95_wait": 7
+          },
+          {
+            "committed": 4,
+            "complete": true,
+            "empty_reads": 9,
+            "maximum_wait": 6,
+            "p95_wait": 6
+          }
+        ],
+        "selected": [
+          "fixed",
+          8
+        ]
+      },
+      "reference": {
+        "empty_reads": 36,
+        "outcomes": [
+          {
+            "committed": 4,
+            "complete": true,
+            "empty_reads": 9,
+            "maximum_wait": 7,
+            "p95_wait": 7
+          },
+          {
+            "committed": 4,
+            "complete": true,
+            "empty_reads": 9,
+            "maximum_wait": 6,
+            "p95_wait": 6
+          },
+          {
+            "committed": 4,
+            "complete": true,
+            "empty_reads": 9,
+            "maximum_wait": 7,
+            "p95_wait": 7
+          },
+          {
+            "committed": 4,
+            "complete": true,
+            "empty_reads": 9,
+            "maximum_wait": 6,
+            "p95_wait": 6
+          }
+        ],
+        "selected": [
+          "fixed",
+          8
+        ]
+      },
+      "tail_rejected": 0
+    }
+  },
+  "suite": "constrained-queue-pace-selection",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
