@@ -1,0 +1,190 @@
+{
+  "baseline_commit": "10e2fdbf474f29a3a83ef0f6452e42263dd581a7",
+  "candidate_base": "07fff9c6016fc501e112e0fab768644922b1eb45",
+  "candidate_dirty": false,
+  "elapsed_ms": 4,
+  "passed": true,
+  "protocol_anchor": "6c2fcbb6626bfc862aaad513c8bac6d2895c3b99",
+  "protocol_digest": "30dc8d1e2adeaa4fd92a5aa1ce435965ff840bc65f04947365a06788b87ef8ae",
+  "rows": {
+    "can-reschedule": {
+      "certificate": [],
+      "certificate_valid": true,
+      "unchanged": {
+        "coverage": "complete",
+        "limit": 5,
+        "peak": {
+          "lower": 5,
+          "upper": 10
+        },
+        "status": "allocation-dependent",
+        "witness": null
+      },
+      "unplaced": {
+        "lower": 0,
+        "upper": 0
+      }
+    },
+    "generated": {
+      "certificates_valid": 140,
+      "matched": 140,
+      "oracle": "845a68ab953e9871cc21524ad6c8834fdc6c213656eab7bc81c095a8c4fb637f",
+      "prior": "7132ee20c330dd18e30d0c89df2409ad3f20f6e21a14e5deb8fdfc6b071106e6",
+      "single_witness_insufficient": 14,
+      "trials": 140
+    },
+    "joint-pressure": {
+      "certificate": [
+        {
+          "capacity": 15,
+          "end": "2026-12-04T00:00:00Z",
+          "known_count": 16,
+          "start": "2026-12-01T00:00:00Z"
+        }
+      ],
+      "certificate_valid": true,
+      "unchanged": {
+        "coverage": "complete",
+        "limit": 5,
+        "peak": {
+          "lower": 6,
+          "upper": 16
+        },
+        "status": "exceeds",
+        "witness": {
+          "capacity": 15,
+          "end": "2026-12-04T00:00:00Z",
+          "known_count": 16,
+          "start": "2026-12-01T00:00:00Z"
+        }
+      },
+      "unplaced": {
+        "lower": 1,
+        "upper": 1
+      }
+    },
+    "large": {
+      "certificate": [
+        {
+          "capacity": 62000000000000000000000000,
+          "end": "2027-02-01T00:00:00Z",
+          "known_count": 62000000000000000000000001,
+          "start": "2026-12-01T00:00:00Z"
+        }
+      ],
+      "certificate_valid": true,
+      "unchanged": {
+        "coverage": "complete",
+        "limit": 1000000000000000000000000,
+        "peak": {
+          "lower": 1000000000000000000000001,
+          "upper": 62000000000000000000000001
+        },
+        "status": "exceeds",
+        "witness": {
+          "capacity": 62000000000000000000000000,
+          "end": "2027-02-01T00:00:00Z",
+          "known_count": 62000000000000000000000001,
+          "start": "2026-12-01T00:00:00Z"
+        }
+      },
+      "unplaced": {
+        "lower": 1,
+        "upper": 1
+      }
+    },
+    "partial": {
+      "certificate": [
+        {
+          "capacity": 5,
+          "end": "2026-12-02T00:00:00Z",
+          "known_count": 10,
+          "start": "2026-12-01T00:00:00Z"
+        },
+        {
+          "capacity": 5,
+          "end": "2026-12-04T00:00:00Z",
+          "known_count": 10,
+          "start": "2026-12-03T00:00:00Z"
+        }
+      ],
+      "certificate_valid": true,
+      "unchanged": {
+        "coverage": "partial",
+        "limit": 5,
+        "peak": {
+          "lower": 10,
+          "upper": null
+        },
+        "status": "exceeds",
+        "witness": {
+          "capacity": 5,
+          "end": "2026-12-04T00:00:00Z",
+          "known_count": 10,
+          "start": "2026-12-03T00:00:00Z"
+        }
+      },
+      "unplaced": {
+        "lower": 10,
+        "upper": null
+      }
+    },
+    "two-spikes": {
+      "certificate": [
+        {
+          "capacity": 5,
+          "end": "2026-12-02T00:00:00Z",
+          "known_count": 10,
+          "start": "2026-12-01T00:00:00Z"
+        },
+        {
+          "capacity": 5,
+          "end": "2026-12-04T00:00:00Z",
+          "known_count": 10,
+          "start": "2026-12-03T00:00:00Z"
+        }
+      ],
+      "certificate_valid": true,
+      "unchanged": {
+        "coverage": "complete",
+        "limit": 5,
+        "peak": {
+          "lower": 10,
+          "upper": 10
+        },
+        "status": "exceeds",
+        "witness": {
+          "capacity": 5,
+          "end": "2026-12-04T00:00:00Z",
+          "known_count": 10,
+          "start": "2026-12-03T00:00:00Z"
+        }
+      },
+      "unplaced": {
+        "lower": 10,
+        "upper": 10
+      }
+    },
+    "zero": {
+      "certificate": [],
+      "certificate_valid": true,
+      "unchanged": {
+        "coverage": "complete",
+        "limit": 0,
+        "peak": {
+          "lower": 0,
+          "upper": 0
+        },
+        "status": "within",
+        "witness": null
+      },
+      "unplaced": {
+        "lower": 0,
+        "upper": 0
+      }
+    }
+  },
+  "suite": "daily-quota-unavoidable-operations",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

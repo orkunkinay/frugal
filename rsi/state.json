@@ -415,6 +415,7 @@
       "suite": "d1-partial-index-tradeoff"
     },
     "daily-quota-unavoidable-operations": {
+      "baseline_commit": "10e2fdbf474f29a3a83ef0f6452e42263dd581a7",
       "estimate": {
         "confidence": ".89",
         "effort_usd": 1,
@@ -428,8 +429,12 @@
         "seconds": 75,
         "tokens": 5000
       },
+      "evidence": "rsi/evidence/daily-quota-unavoidable-operations.json",
+      "evidence_sha256": "65e2ab48fc1bf1dcb5ff4f4a4190d92cf05ddeba4eefc8233245183e327aa235",
+      "experiment_elapsed_ms": "4",
       "hypothesis": "Combining disjoint overloaded windows can give an exact minimum count of operations that cannot fit a daily quota, even when one witness would understate the shortfall.",
-      "status": "queued",
+      "protocol_anchor": "6c2fcbb6626bfc862aaad513c8bac6d2895c3b99",
+      "status": "accepted",
       "suite": "daily-quota-unavoidable-operations"
     },
     "daily-quota-window-bounds": {
