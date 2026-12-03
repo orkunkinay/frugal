@@ -733,6 +733,18 @@
         "regression"
       ]
     },
+    "vercel-image-declared-variant-combinations": {
+      "conditions": "Use declared widths, qualities and formats as a starting point. Effective Next.js or deployment configuration, Accept normalization, caches, expiry, demand and client quality determine actual work.",
+      "evidence": "rsi/evidence/vercel-image-declaration-evidence.json",
+      "lesson": "The native Vercel fixture reported 12 explicit width, quality and format combinations and its cache TTL. The same scan kept allowlist values private, read no extra files and preserved the existing graph and brief report.",
+      "status": "validated",
+      "tags": [
+        "vercel",
+        "images",
+        "caching",
+        "discovery"
+      ]
+    },
     "vercel-image-processed-bytes-not-delivery": {
       "conditions": "Use reviewed ungrouped production exports for the same explicit window, scope and supported aggregation. Cache reads and write units need billing evidence. Sum-of-size counters describe image processing, not metered client transfer or origin traffic.",
       "evidence": "rsi/evidence/vercel-image-observability-evidence.json",

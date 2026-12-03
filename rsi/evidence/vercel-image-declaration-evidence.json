@@ -1,0 +1,850 @@
+{
+  "baseline_commit": "b35b22003c8bdcb083518fd1c2167c9189440103",
+  "candidate_base": "1abcf399dbaf46215ee7000ba4595c5967a13937",
+  "candidate_dirty": false,
+  "elapsed_ms": 29,
+  "passed": true,
+  "protocol_anchor": "8ab49af056fa41f09b84cf1a52c7ebd20c0ee823",
+  "protocol_digest": "b6f031aee287af777a775d8784cb7ae366d2523461c48be67880a4a9d1054c71",
+  "rows": {
+    "complete": {
+      "brief_reads": [
+        "app/api/update/route.ts",
+        "vercel.json"
+      ],
+      "crons": 1,
+      "omitted": 0,
+      "private": true,
+      "scanned": [
+        "app/api/update/route.ts",
+        "vercel.json"
+      ],
+      "settings": [
+        {
+          "declared_combinations": 12,
+          "formats": [
+            "image/avif",
+            "image/webp"
+          ],
+          "local_pattern_count": 1,
+          "minimum_cache_ttl_seconds": 1200,
+          "path": "vercel.json",
+          "qualities": [
+            75,
+            90
+          ],
+          "remote_pattern_count": 1,
+          "unresolved": [],
+          "widths": [
+            640,
+            1080,
+            1920
+          ]
+        }
+      ],
+      "unaffected_report": "e1de6fa23e642665a436d930ee4f94622ad1fd14f83155a1a4b4651b01aea08d"
+    },
+    "empty-patterns": {
+      "brief_reads": [
+        "vercel.json"
+      ],
+      "crons": 0,
+      "omitted": 0,
+      "private": true,
+      "scanned": [
+        "vercel.json"
+      ],
+      "settings": [
+        {
+          "local_pattern_count": 0,
+          "path": "vercel.json",
+          "remote_pattern_count": 0,
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        }
+      ],
+      "unaffected_report": "082f4fde4ea94bbb87fb5f404e9f86d33cc42299017ea9cd141838f7aa5a31e6"
+    },
+    "focused": {
+      "brief_reads": [
+        "vercel.json"
+      ],
+      "crons": 1,
+      "omitted": 0,
+      "private": true,
+      "scanned": [
+        "vercel.json"
+      ],
+      "settings": [
+        {
+          "declared_combinations": 12,
+          "formats": [
+            "image/avif",
+            "image/webp"
+          ],
+          "local_pattern_count": 1,
+          "minimum_cache_ttl_seconds": 1200,
+          "path": "vercel.json",
+          "qualities": [
+            75,
+            90
+          ],
+          "remote_pattern_count": 1,
+          "unresolved": [],
+          "widths": [
+            640,
+            1080,
+            1920
+          ]
+        }
+      ],
+      "unaffected_report": "4bb36aab6d832c85dc3e30795ad56e80d09143be702fae6012443b82d5b0fb8b"
+    },
+    "invalid-document": {
+      "brief_reads": [
+        "vercel.json"
+      ],
+      "crons": 0,
+      "omitted": 0,
+      "private": true,
+      "scanned": [
+        "vercel.json"
+      ],
+      "settings": null,
+      "unaffected_report": "082f4fde4ea94bbb87fb5f404e9f86d33cc42299017ea9cd141838f7aa5a31e6"
+    },
+    "invalid-object": {
+      "brief_reads": [
+        "vercel.json"
+      ],
+      "crons": 0,
+      "omitted": 0,
+      "private": true,
+      "scanned": [
+        "vercel.json"
+      ],
+      "settings": [
+        {
+          "path": "vercel.json",
+          "unresolved": [
+            "images"
+          ]
+        }
+      ],
+      "unaffected_report": "082f4fde4ea94bbb87fb5f404e9f86d33cc42299017ea9cd141838f7aa5a31e6"
+    },
+    "missing-widths": {
+      "brief_reads": [
+        "vercel.json"
+      ],
+      "crons": 0,
+      "omitted": 0,
+      "private": true,
+      "scanned": [
+        "vercel.json"
+      ],
+      "settings": [
+        {
+          "minimum_cache_ttl_seconds": 0,
+          "path": "vercel.json",
+          "qualities": [
+            75
+          ],
+          "unresolved": [
+            "sizes"
+          ]
+        }
+      ],
+      "unaffected_report": "082f4fde4ea94bbb87fb5f404e9f86d33cc42299017ea9cd141838f7aa5a31e6"
+    },
+    "nested": {
+      "brief_reads": [
+        "app/vercel.json",
+        "next.config.js"
+      ],
+      "crons": 0,
+      "omitted": 0,
+      "private": true,
+      "scanned": [
+        "app/vercel.json",
+        "next.config.js"
+      ],
+      "settings": [
+        {
+          "minimum_cache_ttl_seconds": 60,
+          "path": "app/vercel.json",
+          "unresolved": [],
+          "widths": [
+            960
+          ]
+        }
+      ],
+      "unaffected_report": "d721074e93ba4d308b86f2dca3c7258723977d495bcfccc6d081b465be5a3492"
+    },
+    "plain": {
+      "brief_reads": [
+        "vercel.json"
+      ],
+      "crons": 0,
+      "omitted": 0,
+      "private": true,
+      "scanned": [
+        "vercel.json"
+      ],
+      "settings": null,
+      "unaffected_report": "082f4fde4ea94bbb87fb5f404e9f86d33cc42299017ea9cd141838f7aa5a31e6"
+    },
+    "report-cap": {
+      "brief_reads": [
+        "app-000/vercel.json",
+        "app-001/vercel.json",
+        "app-002/vercel.json",
+        "app-003/vercel.json",
+        "app-004/vercel.json",
+        "app-005/vercel.json",
+        "app-006/vercel.json",
+        "app-007/vercel.json",
+        "app-008/vercel.json",
+        "app-009/vercel.json",
+        "app-010/vercel.json",
+        "app-011/vercel.json",
+        "app-012/vercel.json",
+        "app-013/vercel.json",
+        "app-014/vercel.json",
+        "app-015/vercel.json",
+        "app-016/vercel.json",
+        "app-017/vercel.json",
+        "app-018/vercel.json",
+        "app-019/vercel.json",
+        "app-020/vercel.json",
+        "app-021/vercel.json",
+        "app-022/vercel.json",
+        "app-023/vercel.json",
+        "app-024/vercel.json",
+        "app-025/vercel.json",
+        "app-026/vercel.json",
+        "app-027/vercel.json",
+        "app-028/vercel.json",
+        "app-029/vercel.json",
+        "app-030/vercel.json",
+        "app-031/vercel.json",
+        "app-032/vercel.json",
+        "app-033/vercel.json",
+        "app-034/vercel.json",
+        "app-035/vercel.json",
+        "app-036/vercel.json",
+        "app-037/vercel.json",
+        "app-038/vercel.json",
+        "app-039/vercel.json",
+        "app-040/vercel.json",
+        "app-041/vercel.json",
+        "app-042/vercel.json",
+        "app-043/vercel.json",
+        "app-044/vercel.json",
+        "app-045/vercel.json",
+        "app-046/vercel.json",
+        "app-047/vercel.json",
+        "app-048/vercel.json",
+        "app-049/vercel.json",
+        "app-050/vercel.json",
+        "app-051/vercel.json",
+        "app-052/vercel.json",
+        "app-053/vercel.json",
+        "app-054/vercel.json",
+        "app-055/vercel.json",
+        "app-056/vercel.json",
+        "app-057/vercel.json",
+        "app-058/vercel.json",
+        "app-059/vercel.json",
+        "app-060/vercel.json",
+        "app-061/vercel.json",
+        "app-062/vercel.json",
+        "app-063/vercel.json",
+        "app-064/vercel.json",
+        "app-065/vercel.json",
+        "app-066/vercel.json",
+        "app-067/vercel.json"
+      ],
+      "crons": 0,
+      "omitted": 4,
+      "private": true,
+      "scanned": [
+        "app-000/vercel.json",
+        "app-001/vercel.json",
+        "app-002/vercel.json",
+        "app-003/vercel.json",
+        "app-004/vercel.json",
+        "app-005/vercel.json",
+        "app-006/vercel.json",
+        "app-007/vercel.json",
+        "app-008/vercel.json",
+        "app-009/vercel.json",
+        "app-010/vercel.json",
+        "app-011/vercel.json",
+        "app-012/vercel.json",
+        "app-013/vercel.json",
+        "app-014/vercel.json",
+        "app-015/vercel.json",
+        "app-016/vercel.json",
+        "app-017/vercel.json",
+        "app-018/vercel.json",
+        "app-019/vercel.json",
+        "app-020/vercel.json",
+        "app-021/vercel.json",
+        "app-022/vercel.json",
+        "app-023/vercel.json",
+        "app-024/vercel.json",
+        "app-025/vercel.json",
+        "app-026/vercel.json",
+        "app-027/vercel.json",
+        "app-028/vercel.json",
+        "app-029/vercel.json",
+        "app-030/vercel.json",
+        "app-031/vercel.json",
+        "app-032/vercel.json",
+        "app-033/vercel.json",
+        "app-034/vercel.json",
+        "app-035/vercel.json",
+        "app-036/vercel.json",
+        "app-037/vercel.json",
+        "app-038/vercel.json",
+        "app-039/vercel.json",
+        "app-040/vercel.json",
+        "app-041/vercel.json",
+        "app-042/vercel.json",
+        "app-043/vercel.json",
+        "app-044/vercel.json",
+        "app-045/vercel.json",
+        "app-046/vercel.json",
+        "app-047/vercel.json",
+        "app-048/vercel.json",
+        "app-049/vercel.json",
+        "app-050/vercel.json",
+        "app-051/vercel.json",
+        "app-052/vercel.json",
+        "app-053/vercel.json",
+        "app-054/vercel.json",
+        "app-055/vercel.json",
+        "app-056/vercel.json",
+        "app-057/vercel.json",
+        "app-058/vercel.json",
+        "app-059/vercel.json",
+        "app-060/vercel.json",
+        "app-061/vercel.json",
+        "app-062/vercel.json",
+        "app-063/vercel.json",
+        "app-064/vercel.json",
+        "app-065/vercel.json",
+        "app-066/vercel.json",
+        "app-067/vercel.json"
+      ],
+      "settings": [
+        {
+          "path": "app-000/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-001/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-002/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-003/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-004/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-005/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-006/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-007/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-008/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-009/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-010/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-011/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-012/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-013/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-014/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-015/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-016/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-017/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-018/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-019/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-020/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-021/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-022/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-023/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-024/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-025/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-026/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-027/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-028/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-029/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-030/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-031/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-032/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-033/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-034/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-035/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-036/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-037/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-038/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-039/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-040/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-041/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-042/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-043/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-044/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-045/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-046/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-047/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-048/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-049/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-050/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-051/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-052/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-053/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-054/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-055/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-056/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-057/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-058/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-059/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-060/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-061/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-062/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        },
+        {
+          "path": "app-063/vercel.json",
+          "unresolved": [],
+          "widths": [
+            320
+          ]
+        }
+      ],
+      "unaffected_report": "5c109da03d5770bcc6833a8cbc6925f626b02f1ce9fe6e4cbf1c420a6c103168"
+    },
+    "unsupported-controls": {
+      "brief_reads": [
+        "vercel.json"
+      ],
+      "crons": 0,
+      "omitted": 0,
+      "private": true,
+      "scanned": [
+        "vercel.json"
+      ],
+      "settings": [
+        {
+          "formats": [
+            "image/webp"
+          ],
+          "path": "vercel.json",
+          "qualities": [
+            75
+          ],
+          "unresolved": [
+            "sizes"
+          ]
+        }
+      ],
+      "unaffected_report": "082f4fde4ea94bbb87fb5f404e9f86d33cc42299017ea9cd141838f7aa5a31e6"
+    },
+    "wrong-types": {
+      "brief_reads": [
+        "vercel.json"
+      ],
+      "crons": 0,
+      "omitted": 0,
+      "private": true,
+      "scanned": [
+        "vercel.json"
+      ],
+      "settings": [
+        {
+          "path": "vercel.json",
+          "unresolved": [
+            "formats",
+            "localPatterns",
+            "minimumCacheTTL",
+            "qualities",
+            "remotePatterns",
+            "sizes"
+          ]
+        }
+      ],
+      "unaffected_report": "082f4fde4ea94bbb87fb5f404e9f86d33cc42299017ea9cd141838f7aa5a31e6"
+    }
+  },
+  "suite": "vercel-image-declaration-evidence",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
