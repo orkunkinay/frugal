@@ -142,6 +142,8 @@ if (!["individual", "shared"].includes(strategy)) throw new Error("choose a know
 for (const [name, fixture] of Object.entries(experimentFixtures())) {
   const { samples, ...row } = await simulate(fixture, strategy);
   reports[name] = { ...row, sampled: samples.length,
-    samples_sha256: createHash("sha256").update(JSON.stringify(samples)).digest("hex") };
+    samples_sha256: createHash("sha256").update(JSON.stringify(samples)).digest("hex"),
+    values_sha256: createHash("sha256").update(JSON.stringify(samples.map(([time, value]) => [time, value]))).digest("hex"),
+  };
 }
 process.stdout.write(JSON.stringify(reports));

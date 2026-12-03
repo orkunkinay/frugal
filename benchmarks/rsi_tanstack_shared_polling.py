@@ -36,15 +36,16 @@ def measure(contract, strategy):
 
 
 def compare(rows, baseline, contract):
-    if any(row["samples_sha256"] != baseline[name]["samples_sha256"] or row["sampled"] != baseline[name]["sampled"]
-           or row["registrations"] > baseline[name]["registrations"] for name, row in rows.items()):
-        raise ValueError("pooled polling failed the matched-demand and observed output checks")
     for name, expected in contract["checks"].items():
         before, after = baseline[name], rows[name]
         if ([len(before["fetches"]), before["registrations"], after["registrations"]] != expected
                 or not before["sampled"] or before["ticks"] < len(before["fetches"])):
             raise ValueError("local timer control differs from the expected environment")
-    if any(len(row["fetches"]) > len(baseline[name]["fetches"]) for name, row in rows.items()):
+    if any(row["sampled"] != baseline[name]["sampled"] for name, row in rows.items()):
+        raise ValueError("candidate did not receive the frozen observation workload")
+    if any(row["samples_sha256"] != baseline[name]["samples_sha256"]
+           or row["registrations"] > baseline[name]["registrations"]
+           or len(row["fetches"]) > len(baseline[name]["fetches"]) for name, row in rows.items()):
         return False
     return sum(len(baseline[name]["fetches"]) - len(row["fetches"]) for name, row in rows.items()) >= contract["minimum_fetch_savings"]
 
