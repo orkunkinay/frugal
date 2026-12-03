@@ -1,0 +1,91 @@
+{
+  "candidate_base": "4a4cdefef61a57d3379de639f93969c26881240e",
+  "candidate_dirty": false,
+  "elapsed_ms": 0,
+  "passed": null,
+  "protocol_anchor": "4a4cdefef61a57d3379de639f93969c26881240e",
+  "protocol_digest": "702de138731b69d99582430bb02b878301ed7e267049845c45a36f5b76542b7b",
+  "rows": {
+    "adaptive-baseline": {
+      "actions": {
+        "DeleteObject": "7",
+        "GetObject": "20.5",
+        "HeadObject": "5",
+        "ListObjects": "20",
+        "PutObject": "3"
+      },
+      "coverage": "partial",
+      "estimates": {
+        "class_a_attempts": {
+          "known_value": "23",
+          "unit": "count",
+          "value": "23"
+        },
+        "class_b_attempts": {
+          "known_value": "25.5",
+          "unit": "count",
+          "value": "25.5"
+        },
+        "free_action_attempts": {
+          "known_value": "7",
+          "unit": "count",
+          "value": "7"
+        },
+        "unclassified_attempts": {
+          "known_value": null,
+          "unit": "count",
+          "value": null
+        }
+      },
+      "evidence": "inferred",
+      "kind": "observability",
+      "missing_request_groups": 0,
+      "possibly_truncated": false,
+      "sampling": "adaptive",
+      "scope": "reviewed-asset-traffic",
+      "source": "Cloudflare R2 GraphQL Analytics",
+      "unclassified_groups": 0,
+      "usage": {
+        "storage/infrequent_class_a": {
+          "unit": "count",
+          "value": null
+        },
+        "storage/infrequent_class_b": {
+          "unit": "count",
+          "value": null
+        },
+        "storage/standard_class_a": {
+          "unit": "count",
+          "value": null
+        },
+        "storage/standard_class_b": {
+          "unit": "count",
+          "value": null
+        }
+      },
+      "version": 1,
+      "window": {
+        "end": "2026-11-03T00:00:00Z",
+        "start": "2026-11-01T00:00:00Z"
+      }
+    },
+    "cli": null,
+    "failed-billed": null,
+    "failed-not-chargeable": null,
+    "fractional-length": null,
+    "mixed": null,
+    "negative-length": null,
+    "none": null,
+    "not-modified": null,
+    "nullable": null,
+    "too-many": null,
+    "unknown-action": null,
+    "unknown-interface": null,
+    "unknown-multipart-usage": null,
+    "unsafe-fields": null,
+    "weird-status": null
+  },
+  "suite": "r2-partial-data-access-evidence",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
