@@ -103,3 +103,41 @@ def price_segment_inactive(rate, limits):
     if increment is not None:
         return low == high
     return not any(low < cutoff < high for cutoff in cutoffs)
+
+
+def credit_pool_inactive(profile, meters, *, complete):
+    from .usage_quotes import meter_charges
+
+    credit = Fraction(number(profile["credit"]))
+    gross_low = gross_high = Fraction(0)
+    for meter, evidence in meters.items():
+        rate = profile["meters"].get(meter)
+        if rate is None:
+            complete = False
+            continue
+        if not rate.get("credit_eligible", False):
+            continue
+        if evidence is None or evidence[1] is None or evidence[0] != rate["unit"]:
+            complete = False
+            continue
+        lower, upper = meter_charges(rate, evidence[0], *evidence[1])
+        gross_low += lower
+        if upper is None:
+            complete = False
+        else:
+            gross_high += upper
+    return gross_low >= credit or (complete and gross_high <= credit)
+
+
+def inactive_credit_scopes(document, available, intervals, groups):
+    by_account = {scope: {} for scope, names in groups.items() if len(names) >= 2}
+    for (scope, meter), evidence in intervals.items():
+        if scope in by_account:
+            by_account[scope][meter] = evidence
+    for key in document.get("required_meters", {}):
+        scope, separator, meter = key.partition("/")
+        if separator and scope in by_account:
+            by_account[scope].setdefault(meter, None)
+    return {scope for scope, evidence in by_account.items()
+            if available[scope]["currency"] == document.get("currency")
+            and credit_pool_inactive(available[scope], evidence, complete=document.get("coverage") == "complete")}

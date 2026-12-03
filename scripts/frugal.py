@@ -95,7 +95,7 @@ def cli():
     interaction_screen = commands.add_parser("suggest-interaction-pairs", help="screen model assumptions for joint sensitivity")
     interaction_screen.add_argument("workload")
     interaction_screen.add_argument("--limit", type=int, default=3)
-    interaction_screen.add_argument("--prune-inactive", action="store_true", help="omit meter reasons with no price step in range")
+    interaction_screen.add_argument("--prune-inactive", action="store_true", help="omit price reasons when the tariff branch cannot change")
 
     for command in (estimates, projection, gate, paired, marginal, usage_bounds, interaction_screen):
         command.add_argument("--pricing", help="JSON price profile overrides")

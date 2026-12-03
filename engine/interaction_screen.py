@@ -70,7 +70,7 @@ def suggest_pairs(document, profiles=None, as_of=None, *, limit=3, prune_inactiv
     meter_intervals = {}
     inactive_meters = 0
     if prune_inactive:
-        from .interaction_intervals import add_usage, interval, price_segment_inactive, samples
+        from .interaction_intervals import add_usage, inactive_credit_scopes, interval, price_segment_inactive, samples
 
         variable_intervals = samples(variables)
 
@@ -117,9 +117,11 @@ def suggest_pairs(document, profiles=None, as_of=None, *, limit=3, prune_inactiv
                     reasons[pair].add("meter-pricing")
         if rate.get("credit_eligible") and number(profile.get("credit", 0)):
             credit_variables[scope].update(names)
-    for names in credit_variables.values():
-        for pair in combinations(sorted(names), 2):
-            reasons[pair].add("account-credit")
+    inactive_pools = inactive_credit_scopes(document, available, meter_intervals, credit_variables) if prune_inactive else set()
+    for scope, names in credit_variables.items():
+        if scope not in inactive_pools:
+            for pair in combinations(sorted(names), 2):
+                reasons[pair].add("account-credit")
 
     ordered = sorted(reasons, key=lambda pair: (-len(reasons[pair]), "nonlinear-term" not in reasons[pair], pair))
     pairs = [dict(variables=list(pair), reasons=sorted(reasons[pair])) for pair in ordered[:limit]]
@@ -128,4 +130,5 @@ def suggest_pairs(document, profiles=None, as_of=None, *, limit=3, prune_inactiv
                   pairs=pairs)
     if prune_inactive:
         report["inactive_meters"] = inactive_meters
+        report["inactive_credit_pools"] = len(inactive_pools)
     return report

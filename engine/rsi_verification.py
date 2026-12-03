@@ -13,6 +13,9 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "inactive-credit-pool-screening": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                      "benchmarks/frozen_checked.py", "engine/git_access.py",
+                                      "benchmarks/rsi_interaction_screening.py"),
     "inactive-tariff-pair-pruning": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                      "benchmarks/frozen_checked.py", "engine/git_access.py",
                                      "benchmarks/rsi_interaction_screening.py"),
@@ -314,6 +317,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "inactive-credit-pool-screening": ("rsi/inactive-credit-pool-protocol-v1.json", "benchmarks/rsi_inactive_shared_credit.py"),
     "inactive-tariff-pair-pruning": ("rsi/inactive-tariff-screen-protocol-v1.json", "benchmarks/rsi_inactive_tariff_screen.py"),
     "structural-financial-pair-screening": ("rsi/interaction-screening-protocol-v1.json",
                                            "benchmarks/rsi_interaction_screening.py"),
@@ -1064,6 +1068,14 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "inactive-credit-pool-screening":
+            passed = all(rows[name] == dict(default=reference[name]["default"], reasons=expected[0],
+                                            inactive=expected[1], quote_calls=0)
+                         and reference[name]["inactive"] is None for name, expected in contract["expected"].items())
+            seed, old = rows["seeded"], reference["seeded"]
+            passed &= (seed["cases"] == seed["exact"] == old["cases"] == old["prior"] == contract["trials"]
+                       and seed["targets"] == old["targets"] and seed["wrong"] == 0
+                       and seed["inactive"] >= contract["minimum_inactive"])
         elif suite == "inactive-tariff-pair-pruning":
             passed = all(rows[name] == dict(original=reference[name]["original"], pruned=expected[0],
                                             inactive_meters=expected[1], quote_calls=0)
