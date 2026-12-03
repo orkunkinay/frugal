@@ -633,6 +633,10 @@ The opt-in joint workload sweep kept both transitions with 11 bill differences a
 
 Joint exact mode now accepts a fixed-cost alternative at the same demand. In the synthetic comparison a $5 fixed fee tied with $1 per session at five sessions and became cheaper from six. Comparing two fixed-cost plans across one trillion possible sessions used zero varying-meter evaluations. The nine controls took 49 ms and kept stale prices and missing charges unresolved. [Fixed-cost evidence](../rsi/evidence/constant-cost-workload-axis.json)
 
+### Bound price directions across billing blocks
+
+A separate prototype bounds the extra charge from rounding, then checks small unresolved ranges at exact points. Across 80 seeded workloads it established 5,942 of 6,042 directions with no disagreement against the exhaustive oracle. A trillion-position fixture needed ten analytic and five exact comparisons. A different fixture with alternating prices remained unresolved under its point budget, and a meter whose rounded usage could exceed its published tiers stayed unknown. The paired run took 154 ms including the oracle. This remains a one-meter experiment. [Rounded comparison evidence](../rsi/evidence/rounded-demand-crossover-bounds.json)
+
 ## Price discrete monthly billing units
 
 A priced meter can now round its monthly post-allowance quantity once before marginal pricing. In the million-operation fixture, one physical operation above the allowance occupied one billing block. The quote kept the observed overage of one beside the billable quantity of one million. Fifteen named cases and 120 rational comparisons covered exact boundaries, tiers, credits and unavailable prices. Exact decimals down to 30 places and legacy quote output matched. The local suite took 6 ms. [Rounding evidence](../rsi/evidence/rounded-monthly-billable-quantities.json) · [R2 billing units](https://developers.cloudflare.com/r2/pricing/)
@@ -1028,6 +1032,7 @@ python3 benchmarks/rsi_exact_workload_axis.py --anchor 41efa39 --baseline ebe913
 python3 benchmarks/rsi_joint_affine_curves.py --anchor d7f42e5 --baseline 0478e20
 python3 benchmarks/rsi_joint_workload_axis.py --anchor 37ee654 --baseline 8add314
 python3 benchmarks/rsi_constant_cost_workload.py --anchor 88ac703 --baseline 5e94a75
+python3 benchmarks/rsi_rounded_crossover_bounds.py --anchor e32f297 --baseline 6eb5077
 python3 benchmarks/rsi_cloudflare_queues_pricing.py --anchor 952fe33 --baseline 7165cca
 python3 benchmarks/rsi_queue_message_chunks.py --anchor 3872b7b --baseline a37083d
 python3 benchmarks/rsi_queue_ack_isolation.py --anchor d168aff --baseline d30b21c
