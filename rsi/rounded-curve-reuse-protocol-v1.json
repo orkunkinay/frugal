@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "suites": {
+    "reuse-rounded-pricing-curves": {
+      "scenarios": ["r2-blocks", "million-wide", "declining", "fractional-blocks", "sparse-oscillation", "dense-oscillation", "bounded-walk", "capped", "continuous", "identical", "seeded"],
+      "quality": "Reuse exact continuous tariff evaluation between both rounded surcharge envelopes. Keep all reported bands, budgets and difference evaluation counts byte-equivalent, and preserve unchanged unsupported and identical cases. Measure actual tariff curve preparations and gross charge evaluations separately from output statistics.",
+      "seed": 62618,
+      "trials": 80,
+      "budget": 24,
+      "seeded_minimum_build_saving": 180,
+      "seeded_minimum_check_saving": 160,
+      "named": {
+        "r2-blocks": {"builds_saved": 4, "minimum_checks_saved": 1},
+        "million-wide": {"builds_saved": 4, "minimum_checks_saved": 0},
+        "declining": {"builds_saved": 4, "minimum_checks_saved": 0},
+        "fractional-blocks": {"builds_saved": 4, "minimum_checks_saved": 0},
+        "sparse-oscillation": {"builds_saved": 4, "minimum_checks_saved": 0},
+        "dense-oscillation": {"builds_saved": 4, "minimum_checks_saved": 1},
+        "bounded-walk": {"builds_saved": 4, "minimum_checks_saved": 0},
+        "capped": {"builds_saved": 0, "minimum_checks_saved": 0},
+        "continuous": {"builds_saved": 2, "minimum_checks_saved": 0},
+        "identical": {"builds_saved": 0, "minimum_checks_saved": 0}
+      }
+    }
+  }
+}
