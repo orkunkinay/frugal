@@ -1,0 +1,156 @@
+{
+  "candidate_base": "a70908015f4ff7ca55af69223ccab84dfdebca63",
+  "candidate_dirty": false,
+  "elapsed_ms": 589,
+  "passed": null,
+  "protocol_anchor": "a70908015f4ff7ca55af69223ccab84dfdebca63",
+  "protocol_digest": "284d87094ba206254a3e319f775934a26dd778fdb0173153a95db99cdec66b96",
+  "rows": {
+    "baseline": {
+      "changes": {
+        "reads": 8,
+        "states": [
+          8,
+          8,
+          12,
+          12,
+          3,
+          null,
+          3,
+          1,
+          1
+        ],
+        "writes": 5
+      },
+      "cold": {
+        "evicted": true,
+        "reads": 3,
+        "states": [
+          13,
+          13,
+          17
+        ],
+        "writes": 2
+      },
+      "concurrent": {
+        "reads": 16,
+        "states": [
+          9
+        ],
+        "writes": 1
+      },
+      "duplicate": {
+        "reads": 64,
+        "states": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "writes": 1
+      },
+      "fire": {
+        "reads": 2,
+        "runs": [
+          1,
+          2
+        ],
+        "writes": 2
+      },
+      "unique": {
+        "reads": 24,
+        "states": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20,
+          22,
+          24,
+          26,
+          28,
+          30,
+          32,
+          34,
+          36,
+          38,
+          40,
+          42,
+          44,
+          46
+        ],
+        "writes": 24
+      }
+    },
+    "candidate": null
+  },
+  "suite": "durable-object-alarm-memo",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
