@@ -91,6 +91,7 @@ def cli():
 
     usage_bounds = commands.add_parser("quote-usage-bounds", help="bound charges from reviewed usage intervals")
     usage_bounds.add_argument("measurement")
+    usage_bounds.add_argument("--require-within", action="store_true", help="fail unless priced bounds establish budget compliance")
 
     interaction_screen = commands.add_parser("suggest-interaction-pairs", help="screen model assumptions for joint sensitivity")
     interaction_screen.add_argument("workload")
@@ -293,7 +294,10 @@ def run(args):
     if args.command == "quote-usage-bounds":
         from engine.usage_quotes import quote_usage_bounds
 
-        return quote_usage_bounds(load(args.measurement), pricing_profiles(args.pricing), args.as_of), 0
+        result = quote_usage_bounds(load(args.measurement), pricing_profiles(args.pricing), args.as_of,
+                                    require_budget=args.require_within)
+        status = int(args.require_within and result["budget"]["status"] != "within")
+        return result, status
     if args.command == "marginal-price":
         from engine.marginal import marginal_quote
 

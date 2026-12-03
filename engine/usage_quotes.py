@@ -70,7 +70,7 @@ def accounted_bounds(profiles, accounts, usage, bounds, metadata):
     return total_low, total_high, sorted(missing)
 
 
-def quote_usage_bounds(document, profiles, as_of=None):
+def quote_usage_bounds(document, profiles, as_of=None, *, require_budget=False):
     versioned(document)
     if document.get("kind") != "measured" or document.get("coverage") not in ("partial", "complete"):
         raise ValueError("usage bounds require reviewed measured usage and explicit coverage")
@@ -78,6 +78,8 @@ def quote_usage_bounds(document, profiles, as_of=None):
     if not isinstance(accounts, dict) or not accounts:
         raise ValueError("usage bounds require at least one billing account")
     review = measurement(document)
+    if require_budget and "budget" not in document:
+        raise ValueError("budget enforcement requires a declared budget")
     cap = number(document["budget"]) if "budget" in document else None
     metadata = quote(profiles, accounts, {}, document["currency"], as_of)
     low, high = None, None

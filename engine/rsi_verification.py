@@ -13,6 +13,9 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "usage-bound-budget-cli-gate": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                    "benchmarks/frozen_checked.py", "engine/git_access.py",
+                                    "benchmarks/rsi_bounded_usage_quotes.py"),
     "inactive-credit-pool-screening": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                       "benchmarks/frozen_checked.py", "engine/git_access.py",
                                       "benchmarks/rsi_interaction_screening.py"),
@@ -317,6 +320,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "usage-bound-budget-cli-gate": ("rsi/usage-budget-cli-gate-protocol-v1.json",
+                                    "benchmarks/rsi_usage_budget_cli_gate.py"),
     "inactive-credit-pool-screening": ("rsi/inactive-credit-pool-protocol-v1.json", "benchmarks/rsi_inactive_shared_credit.py"),
     "inactive-tariff-pair-pruning": ("rsi/inactive-tariff-screen-protocol-v1.json", "benchmarks/rsi_inactive_tariff_screen.py"),
     "structural-financial-pair-screening": ("rsi/interaction-screening-protocol-v1.json",
@@ -1068,6 +1073,16 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "usage-bound-budget-cli-gate":
+            passed = all(rows[name]["advisory"] == reference[name]["advisory"]
+                         and rows[name]["advisory"]["code"] == expected[0]
+                         and rows[name]["enforce"]["code"] == expected[1]
+                         and rows[name]["enforce"]["status"] == expected[2]
+                         and reference[name]["enforce"]["code"] == 2
+                         and (rows[name]["enforce"]["digest"] == rows[name]["advisory"]["digest"] is not None
+                              if expected[1] != 2 else rows[name]["enforce"]["digest"] is None)
+                         for name, expected in contract["expected"].items())
+            passed &= rows["missing-budget"]["enforce"]["missing_budget_message"] is True
         elif suite == "inactive-credit-pool-screening":
             passed = all(rows[name] == dict(default=reference[name]["default"], reasons=expected[0],
                                             inactive=expected[1], quote_calls=0)
