@@ -36,6 +36,22 @@
         "analysis"
       ]
     },
+    "attach-redacted-r2-failure-counts-by-scope": {
+      "conditions": "Use redacted counts of reviewed physical R2 failure responses from the matching account, bucket scope and UTC window. Record physical attempts across retries. Keep timeouts, undocumented billing and billed storage class uncertain.",
+      "evidence": "rsi/evidence/r2-response-failure-handoff.json",
+      "lesson": "Sixteen cases kept earlier partial access observations unchanged and rejected mismatched or duplicate groups. The mixed export classified 18 documented Class A errors, 12 authentication exclusions and two unresolved responses.",
+      "requires_evidence_topics": [
+        "r2"
+      ],
+      "status": "validated",
+      "tags": [
+        "r2",
+        "cloudflare",
+        "billing",
+        "observability",
+        "measurement"
+      ]
+    },
     "billing-block-marginal-bounds": {
       "conditions": "Account for the monthly allowance before rounding and use the complete tariff for the feasible meter range. Model all usage that shares the allowance, leave stale or incomplete rates unknown, and combine proposed operations before treating marginal savings as aggregate savings.",
       "evidence": "rsi/evidence/rounded-marginal-meter-bounds.json",

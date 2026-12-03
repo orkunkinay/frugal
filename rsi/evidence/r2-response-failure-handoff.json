@@ -1,0 +1,149 @@
+{
+  "baseline_commit": "ceb43e7aa13b52af7c56d5e290068a021b97de87",
+  "candidate_base": "e6c540d9f3e81dee985a21c8acb4dc7e33af279b",
+  "candidate_dirty": false,
+  "elapsed_ms": 39,
+  "passed": true,
+  "protocol_anchor": "04ea0603fdb326aa65ae412f17b42f8055c3f397",
+  "protocol_digest": "253df7a2cf858c115590c09a5ea0e9412f8d7094aeb45103881072c083f3e927",
+  "rows": {
+    "account-mismatch": "invalid",
+    "cli": [
+      [
+        32,
+        18,
+        12,
+        2
+      ],
+      true,
+      "partial",
+      true
+    ],
+    "direct": [
+      [
+        32,
+        18,
+        12,
+        2
+      ],
+      true,
+      "partial",
+      true
+    ],
+    "duplicate": "invalid",
+    "empty-groups": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      true,
+      "partial",
+      true
+    ],
+    "extra-fields": "invalid",
+    "fractional": "invalid",
+    "large-group": [
+      [
+        999999999999,
+        999999999999,
+        0,
+        0
+      ],
+      true,
+      "partial",
+      true
+    ],
+    "legacy": {
+      "action_classes": {
+        "class_a": 3,
+        "class_b": 2,
+        "free_action": 1,
+        "unclassified": 1
+      },
+      "coverage": "partial",
+      "events": 7,
+      "evidence": "measured-export-counts",
+      "interfaces": {
+        "API": 1,
+        "Public": 1,
+        "S3": 4,
+        "Workers": 1,
+        "unrecognized": 0
+      },
+      "kind": "observability",
+      "not_modified": 1,
+      "response_content_length": {
+        "known_nonzero_bytes": 165,
+        "missing_or_zero": 2
+      },
+      "scope": "private-scope",
+      "source": "Cloudflare R2 Data Access Logs",
+      "status_unavailable": 1,
+      "usage": {
+        "storage/infrequent_class_a": {
+          "unit": "count",
+          "value": null
+        },
+        "storage/infrequent_class_b": {
+          "unit": "count",
+          "value": null
+        },
+        "storage/standard_class_a": {
+          "unit": "count",
+          "value": null
+        },
+        "storage/standard_class_b": {
+          "unit": "count",
+          "value": null
+        }
+      },
+      "version": 1,
+      "window": {
+        "end": "2026-12-02T00:00:00Z",
+        "start": "2026-12-01T00:00:00Z"
+      }
+    },
+    "negative": "invalid",
+    "no-access-events": [
+      [
+        32,
+        18,
+        12,
+        2
+      ],
+      true,
+      "partial",
+      true
+    ],
+    "scope-mismatch": "invalid",
+    "success-response": "invalid",
+    "unknown-action": [
+      [
+        10,
+        0,
+        0,
+        10
+      ],
+      true,
+      "partial",
+      true
+    ],
+    "unknown-code": [
+      [
+        10,
+        0,
+        0,
+        10
+      ],
+      true,
+      "partial",
+      true
+    ],
+    "window-mismatch": "invalid"
+  },
+  "suite": "r2-response-failure-handoff",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
