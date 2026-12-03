@@ -15,18 +15,6 @@
         "reliability"
       ]
     },
-    "additive-window-reconciliation": {
-      "conditions": "Apply to finalized nonnegative additive quantities with the same scope, meter, unit and evidence kind. Check the reporting semantics and exact window before treating a bound as billing data. A gap can leave the upper bound unknown.",
-      "evidence": "rsi/evidence/overlapping-meter-window-bounds.json",
-      "lesson": "In a synthetic comparison, overlapping totals of 30 and 50 implied 50\u201380 over the full window, and an independently observed overlap of 20 resolved 60 exactly. All 80 seeded small traffic cases matched an exhaustive oracle.",
-      "status": "validated",
-      "tags": [
-        "measurement",
-        "billing",
-        "overhead",
-        "analysis"
-      ]
-    },
     "ambleout-matched-serving-replay": {
       "conditions": "The same request count is necessary for this gate. The replay uses archived local requests and a simulated CDN. It does not capture all costs or establish realized production savings.",
       "evidence": "rsi/evidence/ambleout-demand.json",
@@ -234,22 +222,6 @@
         "concurrency"
       ]
     },
-    "conditional-r2-write-effect-versus-attempts": {
-      "conditions": "The source documents billing for a failed authorized conditional PutObject. The fixture models immutable versions and local request joining. Keep scope and expected digest in the key, authorize first, and account for independent workers, receipt loss and external coordination separately.",
-      "evidence": "rsi/evidence/r2-conditional-publish-attempt-cost.json",
-      "lesson": "Sixteen concurrent callers produced one committed effect in both arms. Worker-local reuse used one attempt and no verification reads instead of 16 attempts and 15 reads. Four worker instances still made four attempts. Content conflicts and denials stayed intact.",
-      "requires_evidence_topics": [
-        "r2"
-      ],
-      "status": "validated",
-      "tags": [
-        "cloudflare",
-        "r2",
-        "storage",
-        "runtime",
-        "pricing"
-      ]
-    },
     "cooperative-model-operation-deadline": {
       "conditions": "Apply one monotonic caller deadline around the whole cooperative operation alongside physical attempt limits. Distinguish work already sent and verify behavior when lower layers suppress cancellation.",
       "evidence": "rsi/evidence/async-model-operation-deadline.json",
@@ -328,18 +300,6 @@
         "forecast",
         "growth",
         "traffic"
-      ]
-    },
-    "exact-postgrest-count-work": {
-      "conditions": "This is local PostgreSQL 14.20 execution evidence and static Supabase syntax. Profile real filters, indexes and output requirements. Use planned or cached values only when consumers tolerate estimation or staleness.",
-      "evidence": "rsi/evidence/supabase-exact-count-cost-signal.json",
-      "lesson": "An exact count on a nonindexed 20,000-row fixture examined the whole relation, while an indexed exact lookup examined one. After a simulated change the planner estimated 300 matches and the exact query returned 10,100. Six supported literal options now produce a separate count signal.",
-      "status": "validated",
-      "tags": [
-        "supabase",
-        "database",
-        "overhead",
-        "analysis"
       ]
     },
     "explicit-python-model-retry-layers": {
@@ -675,19 +635,6 @@
         "sampling",
         "quality",
         "overhead"
-      ]
-    },
-    "statement-invariant-rls-measurement": {
-      "conditions": "Only consider a trusted stable helper whose value is independent of each row. Use real restricted roles and test missing identity, prepared plan reuse, and row-dependent rules. Counts were measured in a controlled PostgreSQL fixture.",
-      "evidence": "rsi/evidence/rls-statement-invariant-helper-work.json",
-      "lesson": "The row-independent helper went from 20,001 to one tracked calls for the same visible rows. Reusing a prepared query with changed identity needed two calls and produced both exact row sets. A correlated helper still ran 20,000 times.",
-      "status": "validated",
-      "tags": [
-        "supabase",
-        "database",
-        "security",
-        "measurement",
-        "analysis"
       ]
     },
     "supabase-drain-hours-and-package-scopes": {
