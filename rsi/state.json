@@ -1003,6 +1003,7 @@
       "suite": "serial-worker-headroom-scheduling"
     },
     "shard-manifest-delta": {
+      "baseline_commit": "c0eedfc89e15ab4616a131e44160150b8d6b7e75",
       "estimate": {
         "confidence": ".90",
         "effort_usd": 1,
@@ -1016,8 +1017,12 @@
         "seconds": 85,
         "tokens": 5200
       },
+      "evidence": "rsi/evidence/shard-manifest-delta.json",
+      "evidence_sha256": "2abea186d0f6929f961651b40b7e392c78bb126d195b665987a29a8cdc46a0e2",
+      "experiment_elapsed_ms": "26",
       "hypothesis": "An exact-base manifest patch can reduce encoded catalog metadata on sparse updates while retaining completeness and falling back to the full descriptor when smaller or necessary.",
-      "status": "queued",
+      "protocol_anchor": "002a996ef1b17b92b5ec424ddc74ea85ae40267f",
+      "status": "accepted",
       "suite": "shard-manifest-delta"
     },
     "shard-manifest-http-transport": {
