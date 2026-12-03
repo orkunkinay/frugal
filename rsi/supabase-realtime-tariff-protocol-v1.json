@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "suites": {
+    "supabase-realtime-packages": {
+      "scenarios": [
+        "included",
+        "one-more-message",
+        "one-more-connection",
+        "published-examples",
+        "end-of-packages",
+        "next-packages",
+        "free-exact",
+        "free-message-exceeded",
+        "free-connection-exceeded",
+        "missing-message",
+        "missing-connection",
+        "stale",
+        "egress-profile",
+        "seeded"
+      ],
+      "trials": 100,
+      "quality": "Apply the official organization quotas, package rates and rounded excess for both Realtime meters. Keep missing or exceeded capped allowances unknown. The added scoped profiles omit the base subscription and leave the established egress profiles unchanged. The comparison uses exact half-dollar units.",
+      "inputs": {
+        "included": [
+          "supabase-realtime-pro-overages",
+          5000000,
+          500,
+          "2026-12-03"
+        ],
+        "one-more-message": [
+          "supabase-realtime-pro-overages",
+          5000001,
+          500,
+          "2026-12-03"
+        ],
+        "one-more-connection": [
+          "supabase-realtime-pro-overages",
+          5000000,
+          501,
+          "2026-12-03"
+        ],
+        "published-examples": [
+          "supabase-realtime-pro-overages",
+          8500000,
+          1700,
+          "2026-12-03"
+        ],
+        "end-of-packages": [
+          "supabase-realtime-pro-overages",
+          6000000,
+          1500,
+          "2026-12-03"
+        ],
+        "next-packages": [
+          "supabase-realtime-pro-overages",
+          6000001,
+          1501,
+          "2026-12-03"
+        ],
+        "free-exact": [
+          "supabase-realtime-free-allowances",
+          2000000,
+          200,
+          "2026-12-03"
+        ],
+        "free-message-exceeded": [
+          "supabase-realtime-free-allowances",
+          2000001,
+          200,
+          "2026-12-03"
+        ],
+        "free-connection-exceeded": [
+          "supabase-realtime-free-allowances",
+          2000000,
+          201,
+          "2026-12-03"
+        ],
+        "missing-message": [
+          "supabase-realtime-pro-overages",
+          null,
+          500,
+          "2026-12-03"
+        ],
+        "missing-connection": [
+          "supabase-realtime-pro-overages",
+          5000001,
+          null,
+          "2026-12-03"
+        ],
+        "stale": [
+          "supabase-realtime-pro-overages",
+          6000001,
+          1501,
+          "2027-12-03"
+        ]
+      },
+      "expected": {
+        "included": [
+          0,
+          [
+            0,
+            0
+          ],
+          false
+        ],
+        "one-more-message": [
+          5,
+          [
+            5,
+            0
+          ],
+          false
+        ],
+        "one-more-connection": [
+          20,
+          [
+            0,
+            20
+          ],
+          false
+        ],
+        "published-examples": [
+          60,
+          [
+            20,
+            40
+          ],
+          false
+        ],
+        "end-of-packages": [
+          25,
+          [
+            5,
+            20
+          ],
+          false
+        ],
+        "next-packages": [
+          50,
+          [
+            10,
+            40
+          ],
+          false
+        ],
+        "free-exact": [
+          0,
+          [
+            0,
+            0
+          ],
+          false
+        ],
+        "free-message-exceeded": [
+          null,
+          [
+            null,
+            0
+          ],
+          false
+        ],
+        "free-connection-exceeded": [
+          null,
+          [
+            0,
+            null
+          ],
+          false
+        ],
+        "missing-message": [
+          null,
+          [
+            null,
+            0
+          ],
+          false
+        ],
+        "missing-connection": [
+          null,
+          [
+            5,
+            null
+          ],
+          false
+        ],
+        "stale": [
+          50,
+          [
+            10,
+            40
+          ],
+          true
+        ]
+      }
+    }
+  }
+}

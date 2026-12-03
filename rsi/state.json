@@ -1158,6 +1158,24 @@
       "status": "queued",
       "suite": null
     },
+    "supabase-realtime-packages": {
+      "estimate": {
+        "confidence": ".94",
+        "effort_usd": 2,
+        "experiment_usd": 0,
+        "generalisability": ".78",
+        "impact_usd": 58,
+        "implementation_usd": 3,
+        "information_usd": 17,
+        "risk": "low",
+        "risk_usd": 1,
+        "seconds": 72,
+        "tokens": 5200
+      },
+      "hypothesis": "Dated supplemental tariffs expose the step cost of Supabase Realtime messages and project peak connections without treating exceeded free allowances as free overage.",
+      "status": "queued",
+      "suite": "supabase-realtime-packages"
+    },
     "support-larger-legacy-lesson-snapshots": {
       "baseline_commit": "d438a8842840048f310f544d3008e22c3f85f7c5",
       "estimate": {
