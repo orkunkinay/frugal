@@ -39,7 +39,7 @@ def source(name):
         "duplicate": IMPORT + f"useQuery({CONFIG[:-1]}, refetchIntervalInBackground: false}});",
         "nested-only": IMPORT + f"useQuery({{meta: {CONFIG}, refetchInterval: 1000}});",
         "comment-only": IMPORT + f"// useQuery({CONFIG})\nconst message = 'PRIVATE_QUERY_FIXTURE';",
-        "string-only": IMPORT + f"const example = \`useQuery({CONFIG})\`;",
+        "string-only": IMPORT + f"const example = {chr(96)}useQuery({CONFIG}){chr(96)};",
         "wrong-package": IMPORT.replace("@tanstack/react-query", "./other") + f"useQuery({CONFIG});",
         "different-hook": IMPORT.replace("useQuery", "useSuspenseQuery") + f"useSuspenseQuery({CONFIG});",
         "shadow-argument": IMPORT + f"function local(useQuery) {{ return useQuery({CONFIG}); }}",
@@ -50,7 +50,7 @@ def source(name):
                            ' queryFn: async () => ({result: await fetch("/PRIVATE_QUERY_FIXTURE"), other: true}),'
                            'refetchInterval: 4000, refetchIntervalInBackground: true, });',
     }
-    return cases[name].replace("\\`", "`")
+    return cases[name]
 
 
 def measure(contract):
