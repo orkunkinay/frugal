@@ -1,0 +1,103 @@
+{
+  "candidate_base": "2a6cc05bbe8643180c61cb031f0e530d7890aab0",
+  "candidate_dirty": false,
+  "elapsed_ms": 21000,
+  "passed": null,
+  "protocol_anchor": "2a6cc05bbe8643180c61cb031f0e530d7890aab0",
+  "protocol_digest": "c2ebc4d80e20cb5bcc197b124526c7695277edabec28cdf2fc47206989a8e992",
+  "rows": {
+    "catalog": {
+      "build_ok": true,
+      "calls": [
+        {
+          "body_bytes": 23,
+          "path": "/groups"
+        },
+        {
+          "body_bytes": 16,
+          "path": "/items/east"
+        },
+        {
+          "body_bytes": 22,
+          "path": "/items/north"
+        },
+        {
+          "body_bytes": 10,
+          "path": "/items/west"
+        }
+      ],
+      "content_hash": "16063f6a336888cf83556f640698e016211a9fe0dc42de12406f9d383c769a02",
+      "fallback": false,
+      "page_content_preserved": true,
+      "paths": [
+        "/collections/east/apple",
+        "/collections/east/pear",
+        "/collections/north/beet",
+        "/collections/north/kale",
+        "/collections/north/mint",
+        "/collections/west/cherry"
+      ]
+    },
+    "empty-group": {
+      "build_ok": false,
+      "calls": [
+        {
+          "body_bytes": 34,
+          "path": "/groups"
+        },
+        {
+          "body_bytes": 16,
+          "path": "/items/east"
+        },
+        {
+          "body_bytes": 22,
+          "path": "/items/north"
+        },
+        {
+          "body_bytes": 10,
+          "path": "/items/west"
+        },
+        {
+          "body_bytes": 2,
+          "path": "/items/unlisted"
+        }
+      ],
+      "failure": "empty-child-parameter-list"
+    },
+    "truncated-publication": {
+      "build_ok": true,
+      "calls": [
+        {
+          "body_bytes": 23,
+          "path": "/groups"
+        },
+        {
+          "body_bytes": 16,
+          "path": "/items/east"
+        },
+        {
+          "body_bytes": 22,
+          "path": "/items/north"
+        },
+        {
+          "body_bytes": 10,
+          "path": "/items/west"
+        }
+      ],
+      "content_hash": "16063f6a336888cf83556f640698e016211a9fe0dc42de12406f9d383c769a02",
+      "fallback": false,
+      "page_content_preserved": true,
+      "paths": [
+        "/collections/east/apple",
+        "/collections/east/pear",
+        "/collections/north/beet",
+        "/collections/north/kale",
+        "/collections/north/mint",
+        "/collections/west/cherry"
+      ]
+    }
+  },
+  "suite": "next-static-route-catalog",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
