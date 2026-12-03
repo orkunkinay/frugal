@@ -100,6 +100,11 @@ RULES = {
                          "Check the matcher and skip static or irrelevant paths if safe.",
                          "Narrowing scope can bypass required authentication or routing.",
                          "Compare middleware matches, CPU, and authorization for representative route classes."),
+    "durable-object-external-gate": ("medium", "medium", "medium", "A Durable Object request waits on a fetch while holding its event gate.",
+                                    "blocked events per object × external wait duration",
+                                    "Check whether authorized, state-independent work can be served before the object hop.",
+                                    "Keep state-dependent work ordered and preserve authorization, cache behavior, and freshness.",
+                                    "Replay independent and state-dependent requests during a held operation and compare responses and object calls."),
     "image-transform": ("medium", "medium", "medium", "A route calls an image transformation or image proxy helper.",
                         "transform requests × miss fraction; key cardinality drives reuse",
                         "Normalize transform variants, precompute stable assets, or cache responses safely.",
@@ -1274,6 +1279,11 @@ def scan(root, base=None, *, focus=False, brief=None):
                     truncated = True
                 observations.extend(("network-timer", bisect_right(starts, marker.start()))
                                     for marker in timers[:MAX_SIGNALS_PER_FILE] if js_timer_network(code, source, marker))
+            if "blockConcurrencyWhile" in code and "cloudflare:workers" in source:
+                from .durable_gates import gated_external_waits
+
+                observations.extend(("durable-object-external-gate", bisect_right(starts, position))
+                                    for position in islice(gated_external_waits(source, code), MAX_SIGNALS_PER_FILE + 1))
             projections, bodyless = (), ()
             if "@supabase/" in source and "select" in code:
                 projections, bodyless, limited = supabase_projections(code, source)

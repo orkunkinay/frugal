@@ -55,6 +55,22 @@ class DiscoveryTests(unittest.TestCase):
         self.assertTrue(data["truncated"])
         self.assertEqual(data["findings"], [])
 
+    def test_durable_gate_ignores_an_uninvoked_expression_callback(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "worker.ts").write_text(
+                'import { DurableObject } from "cloudflare:workers";\n'
+                'class Worker extends DurableObject {\n'
+                '  async fetch() {\n'
+                '    const deferred = async () =>\n'
+                '      await this.ctx.blockConcurrencyWhile(async () => { await fetch("https://example.invalid"); });\n'
+                '    return new Response(null);\n'
+                '  }\n'
+                '}\n',
+                encoding="utf-8",
+            )
+            self.assertFalse(any(row["rule"] == "durable-object-external-gate" for row in scan(root)["findings"]))
+
     def test_supabase_default_projection_requires_a_direct_factory_initializer(self):
         cases = {
             "direct": "const client = createClient('example', 'test');",
