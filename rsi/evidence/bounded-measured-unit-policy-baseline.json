@@ -1,0 +1,56 @@
+{
+  "candidate_base": "9cbe3a394037992717a35133d9206c534d56c8a0",
+  "candidate_dirty": false,
+  "elapsed_ms": 330,
+  "passed": null,
+  "protocol_anchor": "9cbe3a394037992717a35133d9206c534d56c8a0",
+  "protocol_digest": "a8fad8192baf59d60a14c2eb1b5dd03983d65b0b035fa0a7f6a0db9bce3d68cc",
+  "rows": {
+    "absolute-bound": [
+      "pass",
+      {
+        "high": "3",
+        "low": "1"
+      },
+      null
+    ],
+    "active-exception": "invalid",
+    "bounded-denominator": "invalid",
+    "cli": [
+      2,
+      null
+    ],
+    "expired-exception": "invalid",
+    "known-lower": "invalid",
+    "min-pass": "invalid",
+    "min-violation": "invalid",
+    "ordinary-exact": [
+      "pass",
+      null,
+      null
+    ],
+    "ordinary-no-opt-in": [
+      "unknown",
+      null,
+      null
+    ],
+    "pass": "invalid",
+    "proof-of-violation": "invalid",
+    "repeating-boundary": "invalid",
+    "reserve": "invalid",
+    "seeded": {
+      "exact": 0,
+      "invalid": 100,
+      "pass_count": 32,
+      "trials": 100
+    },
+    "uncertain": "invalid",
+    "unknown-upper": "invalid",
+    "unsupported-regression": "invalid",
+    "wrong-unit": "invalid",
+    "zero-denominator": "invalid"
+  },
+  "suite": "bounded-measured-unit-policy",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
