@@ -1,0 +1,72 @@
+{
+  "candidate_base": "ba28e160808db6142fd403ee38801ca14adc8198",
+  "candidate_dirty": false,
+  "elapsed_ms": 1,
+  "passed": null,
+  "protocol_anchor": "ba28e160808db6142fd403ee38801ca14adc8198",
+  "protocol_digest": "c2ec11c34d005e262c7682224720dbaabd186b6a541ba3401327e8b7303aa3b7",
+  "rows": {
+    "bytes-drive-up": {
+      "assessed": null,
+      "requests_only": "included"
+    },
+    "bytes-outside": {
+      "assessed": null,
+      "requests_only": "included"
+    },
+    "eligibility-unknown": {
+      "assessed": null,
+      "requests_only": "included"
+    },
+    "excluded": {
+      "assessed": null,
+      "requests_only": "included"
+    },
+    "included": {
+      "assessed": null,
+      "requests_only": "included"
+    },
+    "invalid-fractional-count": {
+      "assessed": null,
+      "requests_only": "included"
+    },
+    "invalid-reversed": {
+      "assessed": null,
+      "requests_only": "included"
+    },
+    "lower-outside": {
+      "assessed": null,
+      "requests_only": "included"
+    },
+    "requests-drive-up": {
+      "assessed": null,
+      "requests_only": "50m"
+    },
+    "requests-outside": {
+      "assessed": null,
+      "requests_only": null
+    },
+    "seeded": {
+      "cases": 100,
+      "matched": 0,
+      "reference_digest": "5cfee4e873e6b851b1bb2788a1aef7f80c0cf4ce6936475b2d9c2f72b6cb5f2d",
+      "request_only_misses": 61
+    },
+    "sources": null,
+    "stale": {
+      "assessed": null,
+      "requests_only": "included"
+    },
+    "transfer-unavailable": {
+      "assessed": null,
+      "requests_only": "included"
+    },
+    "uncertain-bounded": {
+      "assessed": null,
+      "requests_only": "10m"
+    }
+  },
+  "suite": "vercel-flat-cdn-capacity",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
