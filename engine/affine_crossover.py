@@ -49,18 +49,29 @@ def crossover(baseline, candidate, first, last):
     validate_range(first, last)
     before, left_knots = priced_arm(baseline, first, last)
     after, right_knots = priced_arm(candidate, first, last)
-    points = sorted({first, last, *(point for point in (*left_knots, *right_knots) if first < point < last)})
+    return direction_ranges(before, after, (*left_knots, *right_knots), first, last)
+
+
+def curve_points(knots, first, last):
+    return sorted({first, last, *(point for point in knots if first < point < last)})
+
+
+def zero_crossings(evaluate, points):
+    for low, high in zip(points, points[1:]):
+        start, end = evaluate(low), evaluate(high)
+        if start is not None and end is not None and start * end < 0:
+            yield low - start * (high - low) / (end - start)
+
+
+def direction_ranges(before, after, knots, first, last):
+    points = curve_points(knots, first, last)
 
     @cache
     def delta(point):
         left, right = before(point), after(point)
         return None if left is None or right is None else right - left
 
-    crossings = []
-    for low, high in zip(points, points[1:]):
-        start, end = delta(low), delta(high)
-        if start is not None and end is not None and start * end < 0:
-            crossings.append(low - start * (high - low) / (end - start))
+    crossings = list(zero_crossings(delta, points))
     # At an integral boundary, distinguish the boundary itself from both neighboring ranges.
     starts = {first, last + 1}
     for boundary in (*points, *crossings):
