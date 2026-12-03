@@ -1,0 +1,283 @@
+{
+  "baseline_commit": "6eb50772a530fc63b70eb0cf30cd074e1d2c2c74",
+  "candidate_base": "d2d4daef2dbb1680318540a29251a8f3a4bbebab",
+  "candidate_dirty": false,
+  "elapsed_ms": 154,
+  "passed": true,
+  "protocol_anchor": "e32f297439c54c0c5f457f5f32dcf7dbc9c09ba0",
+  "protocol_digest": "70fa4248bf847f5add32b8e027a81a40c1c02c53e214bd63226ed8671e6d2b3f",
+  "rows": {
+    "analytic-only": {
+      "budget": 0,
+      "candidate": {
+        "analytic_evaluations": 10,
+        "bands": [
+          [
+            0,
+            4,
+            "higher"
+          ],
+          [
+            5,
+            9,
+            "unknown"
+          ],
+          [
+            10,
+            1000000000000,
+            "lower"
+          ]
+        ],
+        "exact_evaluations": 0,
+        "unresolved_points": 5
+      },
+      "previous": [
+        [
+          0,
+          1000000000000,
+          "unknown"
+        ]
+      ]
+    },
+    "bounded-large": {
+      "budget": 8,
+      "candidate": {
+        "analytic_evaluations": 10,
+        "bands": [
+          [
+            0,
+            6,
+            "higher"
+          ],
+          [
+            7,
+            1000000000000,
+            "lower"
+          ]
+        ],
+        "exact_evaluations": 5,
+        "unresolved_points": 0
+      },
+      "previous": [
+        [
+          0,
+          1000000000000,
+          "unknown"
+        ]
+      ]
+    },
+    "capped-known": {
+      "budget": 10,
+      "candidate": {
+        "analytic_evaluations": 8,
+        "bands": [
+          [
+            0,
+            0,
+            "lower"
+          ],
+          [
+            1,
+            4,
+            "same"
+          ],
+          [
+            5,
+            8,
+            "higher"
+          ]
+        ],
+        "exact_evaluations": 5,
+        "unresolved_points": 0
+      },
+      "previous": [
+        [
+          0,
+          8,
+          "unknown"
+        ]
+      ]
+    },
+    "capped-unknown": {
+      "budget": 10,
+      "candidate": {
+        "analytic_evaluations": 0,
+        "bands": [
+          [
+            0,
+            9,
+            "unknown"
+          ]
+        ],
+        "exact_evaluations": 0,
+        "unresolved_points": 10
+      },
+      "previous": [
+        [
+          0,
+          9,
+          "unknown"
+        ]
+      ]
+    },
+    "credit-clipping": {
+      "budget": 10,
+      "candidate": {
+        "analytic_evaluations": 12,
+        "bands": [
+          [
+            0,
+            0,
+            "same"
+          ],
+          [
+            1,
+            3,
+            "higher"
+          ],
+          [
+            4,
+            4,
+            "same"
+          ],
+          [
+            5,
+            7,
+            "higher"
+          ],
+          [
+            8,
+            8,
+            "same"
+          ]
+        ],
+        "exact_evaluations": 9,
+        "unresolved_points": 0
+      },
+      "previous": [
+        [
+          0,
+          8,
+          "unknown"
+        ]
+      ]
+    },
+    "identical": {
+      "budget": 0,
+      "candidate": {
+        "analytic_evaluations": 0,
+        "bands": [
+          [
+            0,
+            1000000000000,
+            "same"
+          ]
+        ],
+        "exact_evaluations": 0,
+        "unresolved_points": 0
+      },
+      "previous": [
+        [
+          0,
+          1000000000000,
+          "unknown"
+        ]
+      ]
+    },
+    "oscillation": {
+      "budget": 8,
+      "candidate": {
+        "analytic_evaluations": 6,
+        "bands": [
+          [
+            0,
+            100,
+            "unknown"
+          ]
+        ],
+        "exact_evaluations": 0,
+        "unresolved_points": 101
+      },
+      "previous": [
+        [
+          0,
+          100,
+          "unknown"
+        ]
+      ]
+    },
+    "recover-ties": {
+      "budget": 32,
+      "candidate": {
+        "analytic_evaluations": 6,
+        "bands": [
+          [
+            0,
+            0,
+            "same"
+          ],
+          [
+            1,
+            3,
+            "higher"
+          ],
+          [
+            4,
+            4,
+            "same"
+          ],
+          [
+            5,
+            7,
+            "higher"
+          ],
+          [
+            8,
+            8,
+            "same"
+          ],
+          [
+            9,
+            11,
+            "higher"
+          ],
+          [
+            12,
+            12,
+            "same"
+          ],
+          [
+            13,
+            15,
+            "higher"
+          ],
+          [
+            16,
+            16,
+            "same"
+          ]
+        ],
+        "exact_evaluations": 17,
+        "unresolved_points": 0
+      },
+      "previous": [
+        [
+          0,
+          16,
+          "unknown"
+        ]
+      ]
+    },
+    "seeded": {
+      "analytic_evaluations": 2041,
+      "exact_evaluations": 399,
+      "incorrect": 0,
+      "points": 6042,
+      "proved": 5942,
+      "tested": 80
+    }
+  },
+  "suite": "rounded-demand-crossover-bounds",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

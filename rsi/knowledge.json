@@ -65,6 +65,18 @@
         "analysis"
       ]
     },
+    "bound-billing-block-rounding-before-refining": {
+      "conditions": "The experiment requires one reviewed affine meter per alternative and priced coverage over the whole range. The surcharge bound accounts for the largest applicable price per unit. Do not infer a direction over unresolved oscillations or a provider cap.",
+      "evidence": "rsi/evidence/rounded-demand-crossover-bounds.json",
+      "lesson": "Bounded point refinement certified 5,942 of 6,042 generated demand readings without contradicting the exact oracle. A trillion-point artificial range needed ten analytic and five exact comparisons. The rest stayed unknown.",
+      "status": "validated",
+      "tags": [
+        "analysis",
+        "architecture",
+        "billing",
+        "pricing"
+      ]
+    },
     "bound-unknown-billing-position": {
       "conditions": "Use one common nonnegative account quantity, known local quantities, and fresh additive meter rates. A priced tail is required when current usage has no upper bound. Changed credit-eligible meters with active credits remain unresolved. Distinct meter bounds can be conservative when positions are linked.",
       "evidence": "rsi/evidence/unknown-shared-meter-position.json",

@@ -1169,6 +1169,7 @@
       "suite": "robust-budget-reading-order"
     },
     "rounded-demand-crossover-bounds": {
+      "baseline_commit": "6eb50772a530fc63b70eb0cf30cd074e1d2c2c74",
       "estimate": {
         "confidence": ".8",
         "effort_usd": 2,
@@ -1182,8 +1183,12 @@
         "seconds": 55,
         "tokens": 8000
       },
+      "evidence": "rsi/evidence/rounded-demand-crossover-bounds.json",
+      "evidence_sha256": "f4b33843705ba03176d8bccfb8524a6c673804edfda15dec89d694dc6bdbe0a8",
+      "experiment_elapsed_ms": "154",
       "hypothesis": "Bound the extra charge of rounding to certify broad architecture cost ranges, then verify only small unresolved bands under a fixed local evaluation limit.",
-      "status": "queued",
+      "protocol_anchor": "e32f297439c54c0c5f457f5f32dcf7dbc9c09ba0",
+      "status": "accepted",
       "suite": "rounded-demand-crossover-bounds"
     },
     "rounded-marginal-meter-bounds": {
