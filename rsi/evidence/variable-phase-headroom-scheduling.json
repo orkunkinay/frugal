@@ -1,0 +1,317 @@
+{
+  "baseline_commit": "0f47f2c4d41524b9efe5ddb56b7c18e6ccc7b3a0",
+  "candidate_base": "4b983ae12df16fdaa3fb4586ea6e5240d5b5a384",
+  "candidate_dirty": false,
+  "elapsed_ms": 12,
+  "passed": true,
+  "protocol_anchor": "b267fec49d4dac20ffdf45c6856cb615b643247f",
+  "protocol_digest": "e7a95b60e3d63f572da66ad4c9f1ff7c54cb101a3db5bfadd4d6d953a963120f",
+  "rows": {
+    "finish-range": {
+      "reference": {
+        "earliest": null,
+        "guaranteed": [],
+        "guaranteed_count": 0,
+        "job_duration": null,
+        "job_duration_bounds": {
+          "high": 8,
+          "low": 3
+        },
+        "possible": [
+          [
+            0,
+            0
+          ]
+        ],
+        "possible_count": 1,
+        "status": "unresolved"
+      },
+      "result": {
+        "earliest": null,
+        "guaranteed": [],
+        "guaranteed_count": 0,
+        "job_duration": null,
+        "job_duration_bounds": {
+          "high": 8,
+          "low": 3
+        },
+        "possible": [
+          [
+            0,
+            0
+          ]
+        ],
+        "possible_count": 1,
+        "status": "unresolved"
+      }
+    },
+    "fixed-exact": {
+      "reference": {
+        "earliest": 1,
+        "guaranteed": [
+          [
+            1,
+            1
+          ]
+        ],
+        "guaranteed_count": 1,
+        "job_duration": 5,
+        "possible": [
+          [
+            1,
+            1
+          ]
+        ],
+        "possible_count": 1,
+        "status": "feasible"
+      },
+      "result": {
+        "earliest": 1,
+        "guaranteed": [
+          [
+            1,
+            1
+          ]
+        ],
+        "guaranteed_count": 1,
+        "job_duration": 5,
+        "possible": [
+          [
+            1,
+            1
+          ]
+        ],
+        "possible_count": 1,
+        "status": "feasible"
+      }
+    },
+    "huge": {
+      "reference": null,
+      "result": {
+        "earliest": 999999999991,
+        "guaranteed": [
+          [
+            999999999991,
+            999999999991
+          ]
+        ],
+        "guaranteed_count": 1,
+        "job_duration": null,
+        "job_duration_bounds": {
+          "high": 9,
+          "low": 7
+        },
+        "possible": [
+          [
+            999999999991,
+            999999999993
+          ]
+        ],
+        "possible_count": 3,
+        "status": "feasible"
+      }
+    },
+    "inverted": {
+      "reference": null,
+      "result": {
+        "invalid": true
+      }
+    },
+    "jointly-impossible": {
+      "reference": {
+        "earliest": null,
+        "guaranteed": [],
+        "guaranteed_count": 0,
+        "job_duration": null,
+        "job_duration_bounds": {
+          "high": 5,
+          "low": 3
+        },
+        "possible": [],
+        "possible_count": 0,
+        "status": "impossible"
+      },
+      "result": {
+        "earliest": null,
+        "guaranteed": [],
+        "guaranteed_count": 0,
+        "job_duration": null,
+        "job_duration_bounds": {
+          "high": 5,
+          "low": 3
+        },
+        "possible": [],
+        "possible_count": 0,
+        "status": "impossible"
+      }
+    },
+    "known-uniform": {
+      "reference": {
+        "earliest": 0,
+        "guaranteed": [
+          [
+            0,
+            11
+          ]
+        ],
+        "guaranteed_count": 12,
+        "job_duration": null,
+        "job_duration_bounds": {
+          "high": 9,
+          "low": 3
+        },
+        "possible": [
+          [
+            0,
+            17
+          ]
+        ],
+        "possible_count": 18,
+        "status": "feasible"
+      },
+      "result": {
+        "earliest": 0,
+        "guaranteed": [
+          [
+            0,
+            11
+          ]
+        ],
+        "guaranteed_count": 12,
+        "job_duration": null,
+        "job_duration_bounds": {
+          "high": 9,
+          "low": 3
+        },
+        "possible": [
+          [
+            0,
+            17
+          ]
+        ],
+        "possible_count": 18,
+        "status": "feasible"
+      }
+    },
+    "quiet-fit": {
+      "reference": {
+        "earliest": null,
+        "guaranteed": [],
+        "guaranteed_count": 0,
+        "job_duration": null,
+        "job_duration_bounds": {
+          "high": 5,
+          "low": 3
+        },
+        "possible": [
+          [
+            1,
+            3
+          ]
+        ],
+        "possible_count": 3,
+        "status": "unresolved"
+      },
+      "result": {
+        "earliest": null,
+        "guaranteed": [],
+        "guaranteed_count": 0,
+        "job_duration": null,
+        "job_duration_bounds": {
+          "high": 5,
+          "low": 3
+        },
+        "possible": [
+          [
+            1,
+            3
+          ]
+        ],
+        "possible_count": 3,
+        "status": "unresolved"
+      }
+    },
+    "seeded": {
+      "cases": 140,
+      "exact_durations": 18,
+      "matched": 140,
+      "oracle": "3c3adedcbf8964e2efc259d1621cdb6fd96b7d7dd4eeec2642dfe6a0dfc72b81",
+      "with_uncertainty": 103
+    },
+    "too-short": {
+      "reference": {
+        "earliest": null,
+        "guaranteed": [],
+        "guaranteed_count": 0,
+        "job_duration": null,
+        "job_duration_bounds": {
+          "high": 9,
+          "low": 4
+        },
+        "possible": [],
+        "possible_count": 0,
+        "status": "impossible"
+      },
+      "result": {
+        "earliest": null,
+        "guaranteed": [],
+        "guaranteed_count": 0,
+        "job_duration": null,
+        "job_duration_bounds": {
+          "high": 9,
+          "low": 4
+        },
+        "possible": [],
+        "possible_count": 0,
+        "status": "impossible"
+      }
+    },
+    "unknown-high": {
+      "reference": {
+        "earliest": null,
+        "guaranteed": [],
+        "guaranteed_count": 0,
+        "job_duration": null,
+        "job_duration_bounds": {
+          "high": 7,
+          "low": 3
+        },
+        "possible": [
+          [
+            0,
+            6
+          ]
+        ],
+        "possible_count": 7,
+        "status": "unresolved"
+      },
+      "result": {
+        "earliest": null,
+        "guaranteed": [],
+        "guaranteed_count": 0,
+        "job_duration": null,
+        "job_duration_bounds": {
+          "high": 7,
+          "low": 3
+        },
+        "possible": [
+          [
+            0,
+            6
+          ]
+        ],
+        "possible_count": 7,
+        "status": "unresolved"
+      }
+    },
+    "zero-low": {
+      "reference": null,
+      "result": {
+        "invalid": true
+      }
+    }
+  },
+  "suite": "variable-phase-headroom-scheduling",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
