@@ -1,0 +1,250 @@
+{
+  "baseline_commit": "2fafd4f7769f17544132d4ad82fdc2405c9f2bea",
+  "candidate_base": "bb36c59e2fccc769fe07d4620dcc9adc223fefe3",
+  "candidate_dirty": false,
+  "elapsed_ms": 13,
+  "passed": true,
+  "protocol_anchor": "866b780e69358031ae96942f1b4d2c506692f033",
+  "protocol_digest": "d6074907f441cb501e93b48c88c8ccb3deb2b26ad5847dc63a3b39afa36950a1",
+  "rows": {
+    "bindings-only": {
+      "clean": true,
+      "count": 0,
+      "entries": [],
+      "linked": true,
+      "meters": 2,
+      "omitted": 0,
+      "original": "6edaa71f16d381e4def6403014291b4b6b75fb4419bdbef04d5e891276134cf0",
+      "parses": 2,
+      "reads": 2,
+      "slices": [],
+      "visible": true
+    },
+    "capped": {
+      "clean": true,
+      "count": 64,
+      "entries": [
+        "wrangler.toml"
+      ],
+      "linked": true,
+      "meters": 0,
+      "omitted": 3,
+      "original": "22075260f1115259d84e3ef1c38001f3f12244b15fc1319dbc84fc47c9a88065",
+      "parses": 2,
+      "reads": 2,
+      "slices": [
+        [
+          "environment",
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          false
+        ],
+        [
+          "environment",
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          false
+        ]
+      ],
+      "visible": true
+    },
+    "commented": {
+      "clean": true,
+      "count": 0,
+      "entries": [],
+      "linked": true,
+      "meters": 0,
+      "omitted": 0,
+      "original": "90439352860a96f7aa713200e94e35342c78f541546fea2dceb113cc6aa405cd",
+      "parses": 2,
+      "reads": 2,
+      "slices": [],
+      "visible": false
+    },
+    "escaped": {
+      "clean": true,
+      "count": 1,
+      "entries": [
+        "wrangler.json"
+      ],
+      "linked": true,
+      "meters": 0,
+      "omitted": 0,
+      "original": "e6849f6752abd951882e87b1843951d3511f8bc95342539c161fc357df0528c3",
+      "parses": 2,
+      "reads": 2,
+      "slices": [
+        [
+          "root",
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          false
+        ]
+      ],
+      "visible": true
+    },
+    "invalid": {
+      "clean": true,
+      "count": 1,
+      "entries": [
+        "wrangler.json"
+      ],
+      "linked": true,
+      "meters": 0,
+      "omitted": 0,
+      "original": "e6849f6752abd951882e87b1843951d3511f8bc95342539c161fc357df0528c3",
+      "parses": 2,
+      "reads": 2,
+      "slices": [
+        [
+          "root",
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          7,
+          true
+        ]
+      ],
+      "visible": true
+    },
+    "mixed": {
+      "clean": true,
+      "count": 2,
+      "entries": [
+        "worker/wrangler.jsonc"
+      ],
+      "linked": true,
+      "meters": 2,
+      "omitted": 0,
+      "original": "880ea07fa835e8ab17bf42f3ef244dd076b593abd8d95160b7e3232e1ce52674",
+      "parses": 2,
+      "reads": 2,
+      "slices": [
+        [
+          "root",
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          false
+        ],
+        [
+          "environment",
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          false
+        ]
+      ],
+      "visible": true
+    },
+    "non-object": {
+      "clean": true,
+      "count": 0,
+      "entries": [],
+      "linked": true,
+      "meters": 0,
+      "omitted": 0,
+      "original": "e6849f6752abd951882e87b1843951d3511f8bc95342539c161fc357df0528c3",
+      "parses": 2,
+      "reads": 2,
+      "slices": [],
+      "visible": false
+    },
+    "tombstone": {
+      "clean": true,
+      "count": 1,
+      "entries": [
+        "wrangler.json"
+      ],
+      "linked": true,
+      "meters": 0,
+      "omitted": 0,
+      "original": "e6849f6752abd951882e87b1843951d3511f8bc95342539c161fc357df0528c3",
+      "parses": 2,
+      "reads": 2,
+      "slices": [
+        [
+          "root",
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          false
+        ]
+      ],
+      "visible": true
+    },
+    "toml-only": {
+      "clean": true,
+      "count": 1,
+      "entries": [
+        "wrangler.toml"
+      ],
+      "linked": true,
+      "meters": 0,
+      "omitted": 0,
+      "original": "22075260f1115259d84e3ef1c38001f3f12244b15fc1319dbc84fc47c9a88065",
+      "parses": 2,
+      "reads": 2,
+      "slices": [
+        [
+          "root",
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          false
+        ]
+      ],
+      "visible": true
+    },
+    "wrong-file": {
+      "clean": true,
+      "count": 0,
+      "entries": [],
+      "linked": true,
+      "meters": 0,
+      "omitted": 0,
+      "original": "8a717255086f2a9d8cf1555ea0eeba87e44e582621e981f58b51d5575b9292ca",
+      "parses": 0,
+      "reads": 0,
+      "slices": [],
+      "visible": false
+    }
+  },
+  "suite": "wrangler-durable-object-export-evidence",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

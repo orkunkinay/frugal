@@ -1435,6 +1435,7 @@
       "suite": "wrangler-durable-object-binding-evidence"
     },
     "wrangler-durable-object-export-evidence": {
+      "baseline_commit": "2fafd4f7769f17544132d4ad82fdc2405c9f2bea",
       "estimate": {
         "confidence": ".9",
         "effort_usd": 1,
@@ -1448,8 +1449,12 @@
         "seconds": 45,
         "tokens": 6000
       },
+      "evidence": "rsi/evidence/wrangler-durable-object-export-evidence.json",
+      "evidence_sha256": "bb9d7d1d75e243ce940bd71a58c3240d746b8376b8ceff69e74e03abac226ac4",
+      "experiment_elapsed_ms": "13",
       "hypothesis": "Declarative Wrangler class exports can identify SQLite storage and lifecycle intents even without a binding, while leaving actual deployments and usage unknown.",
-      "status": "queued",
+      "protocol_anchor": "866b780e69358031ae96942f1b4d2c506692f033",
+      "status": "accepted",
       "suite": "wrangler-durable-object-export-evidence"
     }
   },

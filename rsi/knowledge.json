@@ -357,7 +357,7 @@
       ]
     },
     "measure-cursor-work-beyond-page-size": {
-      "conditions": "Keep stable ordering and an extra row to preserve has-more. Capture row counters after fully consuming the bounded cursor synchronously. Profile the real filter and include index write and storage overhead before comparing costs. Import early counts as lower bounds and use one reviewed record per cursor. Require matching workload and output evidence to compare regressions.",
+      "conditions": "Keep stable ordering and an extra row to preserve has-more. Capture row counters after fully consuming the bounded cursor synchronously. Profile the real filter and include index write and storage overhead before comparing costs. Import early counts as lower bounds and use one reviewed record per cursor. Require matching workload and output evidence to compare regressions. Review declarative exports for a SQLite storage clue. Confirm the actual deployment and effective environment before collecting usage. Transfers and retirement rows describe lifecycle intent.",
       "evidence": "rsi/evidence/durable-object-bounded-cursor.json",
       "lesson": "A five-row page and one sentinel reduced materialization from 10,000 records to six while the unindexed sort still read 20,011. A matching covering index reduced that case to six reads and added one write per insert and 184,320 local database bytes. In the natural primary-key order the limit reached six reads without an added index. In a measured rule, one read from a partly consumed cursor stayed undecided. Six final reads passed and later or already-excessive counters failed the same 10-read rule.",
       "requires_evidence_topics": [
