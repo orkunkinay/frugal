@@ -1,0 +1,72 @@
+{
+  "candidate_base": "57f8eed82f25ed61cad1bdc2a08f16e2d61a2793",
+  "candidate_dirty": false,
+  "elapsed_ms": 10,
+  "passed": null,
+  "protocol_anchor": "57f8eed82f25ed61cad1bdc2a08f16e2d61a2793",
+  "protocol_digest": "a13111f2a6f95f870a7ce47b6ccb02d53aad3f7bfc78e0caa713a204bb831147",
+  "rows": {
+    "all-required": {
+      "result": null,
+      "target": [
+        null,
+        null
+      ]
+    },
+    "empty": {
+      "result": null,
+      "target": null
+    },
+    "huge": {
+      "result": null,
+      "target": null
+    },
+    "overlap": {
+      "result": null,
+      "target": [
+        null,
+        null
+      ]
+    },
+    "reorder": {
+      "result": null,
+      "target": [
+        5,
+        5
+      ]
+    },
+    "seeded": {
+      "cases": 100,
+      "feasible": 55,
+      "impossible": 29,
+      "matched": 0,
+      "oracle": "a0e7370b0a4f5215dc1461334b7de03e28f6d0326a26b5b16fdc248a44e820e8",
+      "unresolved": 16
+    },
+    "uncertain": {
+      "result": null,
+      "target": [
+        null,
+        5
+      ]
+    },
+    "uncovered-proven": {
+      "result": null,
+      "target": null
+    },
+    "worker-ready-later": {
+      "result": null,
+      "target": [
+        8,
+        8
+      ]
+    },
+    "zero-duration": {
+      "result": null,
+      "target": null
+    }
+  },
+  "suite": "serial-worker-headroom-scheduling",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
