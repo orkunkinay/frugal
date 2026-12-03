@@ -218,21 +218,6 @@
         "pricing"
       ]
     },
-    "compare-telemetry-with-protected-diagnostics": {
-      "conditions": "Use trusted test-runner bytes at the bill-relevant stage and independently verify the scope and stage of each metric. An output fingerprint can establish invariant records but cannot authenticate resource meter inputs.",
-      "evidence": "rsi/evidence/measured-telemetry-quality-policy.json",
-      "lesson": "The example rejects cheaper telemetry when critical diagnostics or audit data are dropped, including when an exception approved extra bytes. An intentionally wrong gzip byte total still passed even though actual uncompressed bytes exceeded the cap.",
-      "requires_evidence_topics": [
-        "observability"
-      ],
-      "status": "validated",
-      "tags": [
-        "observability",
-        "quality",
-        "policy",
-        "billing"
-      ]
-    },
     "compare-unknown-common-costs": {
       "conditions": "Use complete models with matched scope, workload demand and billing profiles. The missing fee or shared usage must be common. Keep bill totals unknown. Shared eligible credit can leave the preferred architecture unresolved.",
       "evidence": "rsi/evidence/conditional-shared-usage-delta.json",
