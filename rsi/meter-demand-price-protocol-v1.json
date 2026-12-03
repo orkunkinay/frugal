@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "suites": {
+    "priced-meter-demand-ranges": {
+      "scenarios": ["credit", "unknown-fixed", "partial", "wrong-unit", "overlap", "stale", "unpriced", "negative", "rounded-fixed", "rounded-variable", "capped", "d1", "cli"],
+      "quality": "Apply one exact linearly changing meter per arm to reviewed monthly usage and dated price profiles. Account for credit already consumed, unaffected account costs and rounded static meters. Preserve unknown usage, stale and missing rates, and insufficient coverage. Exercise the CLI with published D1 tariffs and keep huge domains bounded.",
+      "large_eval_limit": 8,
+      "expected": {
+        "credit": ["projected", "USD", "2026-12-03", [[0, 3, "higher"], [4, 4, "same"], [5, 10, "lower"]], [[], []], [true, true]],
+        "unknown-fixed": ["projected", "USD", "2026-12-03", [[0, 10, "unknown"]], [[], ["unknown-fixed-usage"]], [true, true]],
+        "partial": ["projected", "USD", "2026-12-03", [[0, 10, "unknown"]], [[], ["incomplete-coverage"]], [true, true]],
+        "wrong-unit": "invalid",
+        "overlap": "invalid",
+        "stale": ["projected", "USD", "2027-03-01", [[0, 10, "unknown"]], [["stale-pricing"], ["stale-pricing"]], [true, true]],
+        "unpriced": ["projected", "USD", "2026-12-03", [[0, 10, "unknown"]], [[], ["unpriced-variable-meter"]], [true, true]],
+        "negative": "invalid",
+        "rounded-fixed": ["projected", "USD", "2026-12-03", [[0, 3, "lower"], [4, 4, "same"], [5, 10, "higher"]], [[], []], [true, true]],
+        "rounded-variable": ["projected", "USD", "2026-12-03", [[0, 10, "unknown"]], [["rounded-variable-meter"], ["rounded-variable-meter"]], [true, true]],
+        "capped": ["projected", "USD", "2026-12-03", [[0, 3, "lower"], [4, 4, "same"], [5, 8, "higher"], [9, 15, "unknown"]], [[], []], [true, true]],
+        "d1": ["projected", "USD", "2026-12-03", [[0, 622222, "lower"], [622223, 1000000000000, "higher"]], [[], []], [true, true]],
+        "cli": ["projected", "USD", "2026-12-03", [[0, 622222, "lower"], [622223, 1000000000000, "higher"]], [[], []], [true, true]]
+      }
+    }
+  }
+}

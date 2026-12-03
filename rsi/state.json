@@ -846,6 +846,24 @@
       "status": "accepted",
       "suite": "prepared-robust-reading-plan"
     },
+    "priced-meter-demand-ranges": {
+      "estimate": {
+        "confidence": ".9",
+        "effort_usd": 2,
+        "experiment_usd": 0,
+        "generalisability": ".84",
+        "impact_usd": 62,
+        "implementation_usd": 5,
+        "information_usd": 19,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 55,
+        "tokens": 7600
+      },
+      "hypothesis": "A local priced comparison can derive fixed charges and residual credits from reviewed account usage and combine them with exact continuous-meter crossover ranges.",
+      "status": "queued",
+      "suite": "priced-meter-demand-ranges"
+    },
     "provider-reference-progressive-paths": {
       "baseline_commit": "7731d054845dfd2dda83d611a85df94a481ec4e2",
       "estimate": {
