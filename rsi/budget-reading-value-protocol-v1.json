@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "suites": {
+    "budget-reading-value-order": {
+      "scenarios": ["irrelevant-cheap", "cheap-resolves-common", "shifted-demand", "no-single-reading", "already-decided", "seeded", "shifted"],
+      "named": ["irrelevant-cheap", "cheap-resolves-common", "shifted-demand", "no-single-reading", "already-decided"],
+      "quality": "Choose a first measurement from the user-supplied scenario weights and declared measurement effort. Keep definitive budget decisions equal to cheapest-first. Preserve uncertainty when no single reading can resolve it and record unfavorable outcomes under a different scenario mix.",
+      "trials": 100,
+      "minimum_cheaper": 30,
+      "minimum_dearer": 1
+    }
+  }
+}
