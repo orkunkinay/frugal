@@ -245,6 +245,17 @@
         "concurrency"
       ]
     },
+    "conserved-rate-bounds-missed-adoption-bar": {
+      "conditions": "A tight result requires reviewed disjoint whole-count categories with one exact total. These cases are generated and provide no production event distribution. Revisit only with evidence that the remaining uncertain decisions are operationally material.",
+      "evidence": "rsi/evidence/conserved-outcome-ratio-bounds.json",
+      "lesson": "Conservation matched all 100 exhaustive ratio ranges but resolved only seven new decisions against the frozen ten-case integration threshold. The prototype was reverted and ordinary bounds stayed in use.",
+      "status": "rejected",
+      "tags": [
+        "measurement",
+        "policy",
+        "budget"
+      ]
+    },
     "cooperative-model-operation-deadline": {
       "conditions": "Apply one monotonic caller deadline around the whole cooperative operation alongside physical attempt limits. Distinguish work already sent and verify behavior when lower layers suppress cancellation.",
       "evidence": "rsi/evidence/async-model-operation-deadline.json",
