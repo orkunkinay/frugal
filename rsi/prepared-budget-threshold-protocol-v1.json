@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "suites": {
+    "prepared-budget-reading-thresholds": {
+      "scenarios": ["both-thresholds", "partial-can-prove-above", "other-unknown", "already-over", "already-within", "finite-price-tail", "uncertain-credit", "stale", "large", "independent-account-credit", "seeded"],
+      "named": ["both-thresholds", "partial-can-prove-above", "other-unknown", "already-over", "already-within", "finite-price-tail", "uncertain-credit", "stale", "large", "independent-account-credit"],
+      "quality": "Hold other meter intervals and applicable leftover credit fixed. Prepare scope metadata once per reading search. Match the exhaustive grid and the previous quote-per-observation prototype across partial, rounded, stale and independent account cases.",
+      "trials": 100,
+      "large_point_limit": 52,
+      "minimum_quote_saving": 350
+    }
+  }
+}
