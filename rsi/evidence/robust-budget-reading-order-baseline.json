@@ -1,0 +1,216 @@
+{
+  "candidate_base": "bc2747f583d22323f6b58a2210445cf7e4b1e9e8",
+  "candidate_dirty": false,
+  "elapsed_ms": 636,
+  "passed": null,
+  "protocol_anchor": "bc2747f583d22323f6b58a2210445cf7e4b1e9e8",
+  "protocol_digest": "33ab23c158465388e1cd5b03969abc17dbd52c1b586b077297a46a9929ad1531",
+  "rows": {
+    "already-decided": {
+      "cheapest": {
+        "outcomes": [
+          "above",
+          "above"
+        ],
+        "weighted_effort": 0
+      },
+      "proposed": null,
+      "reference": {
+        "plan": {
+          "chosen": null,
+          "strict_paths": 0,
+          "verified_orders": 0
+        },
+        "quotes": 1
+      },
+      "robust": {
+        "outcomes": [
+          "above",
+          "above"
+        ],
+        "weighted_effort": 0
+      },
+      "weighted": {
+        "outcomes": [
+          "above",
+          "above"
+        ],
+        "weighted_effort": 0
+      }
+    },
+    "cheap-resolves-common": {
+      "cheapest": {
+        "outcomes": [
+          "above",
+          "above"
+        ],
+        "weighted_effort": 23
+      },
+      "proposed": null,
+      "reference": {
+        "plan": {
+          "chosen": "team/a",
+          "strict_paths": 0,
+          "verified_orders": 1
+        },
+        "quotes": 11
+      },
+      "robust": {
+        "outcomes": [
+          "above",
+          "above"
+        ],
+        "weighted_effort": 23
+      },
+      "weighted": {
+        "outcomes": [
+          "above",
+          "above"
+        ],
+        "weighted_effort": 23
+      }
+    },
+    "irrelevant-cheap": {
+      "cheapest": {
+        "outcomes": [
+          "within",
+          "above"
+        ],
+        "weighted_effort": 16
+      },
+      "proposed": null,
+      "reference": {
+        "plan": {
+          "chosen": "team/b",
+          "strict_paths": 2,
+          "verified_orders": 2
+        },
+        "quotes": 11
+      },
+      "robust": {
+        "outcomes": [
+          "within",
+          "above"
+        ],
+        "weighted_effort": 12
+      },
+      "weighted": {
+        "outcomes": [
+          "within",
+          "above"
+        ],
+        "weighted_effort": 12
+      }
+    },
+    "no-single-reading": {
+      "cheapest": {
+        "outcomes": [
+          "uncertain",
+          "uncertain"
+        ],
+        "weighted_effort": 63
+      },
+      "proposed": null,
+      "reference": {
+        "plan": {
+          "chosen": "team/a",
+          "strict_paths": 0,
+          "verified_orders": 2
+        },
+        "quotes": 13
+      },
+      "robust": {
+        "outcomes": [
+          "uncertain",
+          "uncertain"
+        ],
+        "weighted_effort": 63
+      },
+      "weighted": {
+        "outcomes": [
+          "uncertain",
+          "uncertain"
+        ],
+        "weighted_effort": 63
+      }
+    },
+    "seeded": {
+      "candidate_quotes": 0,
+      "cases": 100,
+      "improved": 37,
+      "matched": 0,
+      "oracle_quotes": 5105,
+      "same_outcome": 100,
+      "shifted_heuristic_harm": 2,
+      "targets": "c4e5a2ec056200834cb923dce4fc9eeeea2075263aa219d83b2ac4efe2def807",
+      "worse": 0
+    },
+    "shifted-demand": {
+      "cheapest": {
+        "outcomes": [
+          "above",
+          "above"
+        ],
+        "weighted_effort": 23
+      },
+      "proposed": null,
+      "reference": {
+        "plan": {
+          "chosen": "team/a",
+          "strict_paths": 0,
+          "verified_orders": 1
+        },
+        "quotes": 11
+      },
+      "robust": {
+        "outcomes": [
+          "above",
+          "above"
+        ],
+        "weighted_effort": 23
+      },
+      "weighted": {
+        "outcomes": [
+          "above",
+          "above"
+        ],
+        "weighted_effort": 61
+      }
+    },
+    "unseen-branch": {
+      "cheapest": {
+        "outcomes": [
+          "above",
+          "above"
+        ],
+        "weighted_effort": 23
+      },
+      "proposed": null,
+      "reference": {
+        "plan": {
+          "chosen": "team/b",
+          "strict_paths": 1,
+          "verified_orders": 2
+        },
+        "quotes": 6
+      },
+      "robust": {
+        "outcomes": [
+          "above",
+          "above"
+        ],
+        "weighted_effort": 61
+      },
+      "weighted": {
+        "outcomes": [
+          "above",
+          "above"
+        ],
+        "weighted_effort": 61
+      }
+    }
+  },
+  "suite": "robust-budget-reading-order",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
