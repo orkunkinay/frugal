@@ -819,6 +819,7 @@
       "suite": "model-reference-progressive-paths"
     },
     "phase-aware-headroom-scheduling": {
+      "baseline_commit": "ee6be5c0037a3b2804773dfed473bef7db084215",
       "estimate": {
         "confidence": ".88",
         "effort_usd": 3,
@@ -832,8 +833,12 @@
         "seconds": 100,
         "tokens": 7800
       },
+      "evidence": "rsi/evidence/phase-aware-headroom-scheduling.json",
+      "evidence_sha256": "02d6cb177cc834330946675e29216019f900325fa074da391dbfc0ec897fa810",
+      "experiment_elapsed_ms": "4",
       "hypothesis": "Projecting background headroom across complete job phases finds safe start intervals and avoids the false approvals or rejections of start-only and fixed-maximum scheduling.",
-      "status": "queued",
+      "protocol_anchor": "2424d512692dcc47b7adfb7d4fb4e60303532140",
+      "status": "accepted",
       "suite": "phase-aware-headroom-scheduling"
     },
     "price-joint-workload-axis": {

@@ -1,0 +1,339 @@
+{
+  "baseline_commit": "ee6be5c0037a3b2804773dfed473bef7db084215",
+  "candidate_base": "3ac66cb4197461f7405d169e67c3b8065d8c7879",
+  "candidate_dirty": false,
+  "elapsed_ms": 4,
+  "passed": true,
+  "protocol_anchor": "2424d512692dcc47b7adfb7d4fb4e60303532140",
+  "protocol_digest": "705c10768c62114c07d99f69f1cabf6110c9546b06b55fd158aca16b053fc7e9",
+  "rows": {
+    "duplicate-boundary": {
+      "reference": null,
+      "result": {
+        "invalid": true
+      }
+    },
+    "exact-deadline": {
+      "reference": {
+        "earliest": 4,
+        "guaranteed": [
+          [
+            4,
+            4
+          ]
+        ],
+        "guaranteed_count": 1,
+        "possible": [
+          [
+            4,
+            4
+          ]
+        ],
+        "possible_count": 1,
+        "status": "feasible"
+      },
+      "result": {
+        "earliest": 4,
+        "guaranteed": [
+          [
+            4,
+            4
+          ]
+        ],
+        "guaranteed_count": 1,
+        "possible": [
+          [
+            4,
+            4
+          ]
+        ],
+        "possible_count": 1,
+        "status": "feasible"
+      }
+    },
+    "huge": {
+      "reference": null,
+      "result": {
+        "earliest": 999999999991,
+        "guaranteed": [
+          [
+            999999999991,
+            999999999993
+          ]
+        ],
+        "guaranteed_count": 3,
+        "possible": [
+          [
+            999999999991,
+            999999999993
+          ]
+        ],
+        "possible_count": 3,
+        "status": "feasible"
+      }
+    },
+    "inverted": {
+      "reference": null,
+      "result": {
+        "invalid": true
+      }
+    },
+    "no-phase": {
+      "reference": null,
+      "result": {
+        "invalid": true
+      }
+    },
+    "not-even-possible": {
+      "reference": {
+        "earliest": null,
+        "guaranteed": [],
+        "guaranteed_count": 0,
+        "possible": [],
+        "possible_count": 0,
+        "status": "impossible"
+      },
+      "result": {
+        "earliest": null,
+        "guaranteed": [],
+        "guaranteed_count": 0,
+        "possible": [],
+        "possible_count": 0,
+        "status": "impossible"
+      }
+    },
+    "particular-phase": {
+      "reference": {
+        "earliest": 1,
+        "guaranteed": [
+          [
+            1,
+            1
+          ]
+        ],
+        "guaranteed_count": 1,
+        "possible": [
+          [
+            1,
+            1
+          ]
+        ],
+        "possible_count": 1,
+        "status": "feasible"
+      },
+      "result": {
+        "earliest": 1,
+        "guaranteed": [
+          [
+            1,
+            1
+          ]
+        ],
+        "guaranteed_count": 1,
+        "possible": [
+          [
+            1,
+            1
+          ]
+        ],
+        "possible_count": 1,
+        "status": "feasible"
+      }
+    },
+    "seeded": {
+      "cases": 140,
+      "feasible": 5,
+      "impossible": 123,
+      "matched": 140,
+      "oracle": "656116bb44433fec0f67fa236a82f6d4055c5339df9e6ba2d56cc3cf6e1cfe61",
+      "unresolved": 12
+    },
+    "spill": {
+      "reference": {
+        "earliest": null,
+        "guaranteed": [],
+        "guaranteed_count": 0,
+        "possible": [],
+        "possible_count": 0,
+        "status": "impossible"
+      },
+      "result": {
+        "earliest": null,
+        "guaranteed": [],
+        "guaranteed_count": 0,
+        "possible": [],
+        "possible_count": 0,
+        "status": "impossible"
+      }
+    },
+    "too-short": {
+      "reference": {
+        "earliest": null,
+        "guaranteed": [],
+        "guaranteed_count": 0,
+        "possible": [],
+        "possible_count": 0,
+        "status": "impossible"
+      },
+      "result": {
+        "earliest": null,
+        "guaranteed": [],
+        "guaranteed_count": 0,
+        "possible": [],
+        "possible_count": 0,
+        "status": "impossible"
+      }
+    },
+    "two-meters": {
+      "reference": {
+        "earliest": 2,
+        "guaranteed": [
+          [
+            2,
+            4
+          ]
+        ],
+        "guaranteed_count": 3,
+        "possible": [
+          [
+            2,
+            4
+          ]
+        ],
+        "possible_count": 3,
+        "status": "feasible"
+      },
+      "result": {
+        "earliest": 2,
+        "guaranteed": [
+          [
+            2,
+            4
+          ]
+        ],
+        "guaranteed_count": 3,
+        "possible": [
+          [
+            2,
+            4
+          ]
+        ],
+        "possible_count": 3,
+        "status": "feasible"
+      }
+    },
+    "uncertain": {
+      "reference": {
+        "earliest": null,
+        "guaranteed": [],
+        "guaranteed_count": 0,
+        "possible": [
+          [
+            0,
+            2
+          ]
+        ],
+        "possible_count": 3,
+        "status": "unresolved"
+      },
+      "result": {
+        "earliest": null,
+        "guaranteed": [],
+        "guaranteed_count": 0,
+        "possible": [
+          [
+            0,
+            2
+          ]
+        ],
+        "possible_count": 3,
+        "status": "unresolved"
+      }
+    },
+    "unknown-tail": {
+      "reference": null,
+      "result": {
+        "invalid": true
+      }
+    },
+    "unknown-then-proven": {
+      "reference": {
+        "earliest": 4,
+        "guaranteed": [
+          [
+            4,
+            6
+          ]
+        ],
+        "guaranteed_count": 3,
+        "possible": [
+          [
+            0,
+            6
+          ]
+        ],
+        "possible_count": 7,
+        "status": "feasible"
+      },
+      "result": {
+        "earliest": 4,
+        "guaranteed": [
+          [
+            4,
+            6
+          ]
+        ],
+        "guaranteed_count": 3,
+        "possible": [
+          [
+            0,
+            6
+          ]
+        ],
+        "possible_count": 7,
+        "status": "feasible"
+      }
+    },
+    "zero-increase": {
+      "reference": {
+        "earliest": 4,
+        "guaranteed": [
+          [
+            4,
+            6
+          ]
+        ],
+        "guaranteed_count": 3,
+        "possible": [
+          [
+            4,
+            6
+          ]
+        ],
+        "possible_count": 3,
+        "status": "feasible"
+      },
+      "result": {
+        "earliest": 4,
+        "guaranteed": [
+          [
+            4,
+            6
+          ]
+        ],
+        "guaranteed_count": 3,
+        "possible": [
+          [
+            4,
+            6
+          ]
+        ],
+        "possible_count": 3,
+        "status": "feasible"
+      }
+    }
+  },
+  "suite": "phase-aware-headroom-scheduling",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
