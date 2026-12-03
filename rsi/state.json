@@ -230,6 +230,24 @@
       "status": "accepted",
       "suite": "bounded-telemetry-snapshot-buffer"
     },
+    "bounded-worktree-pin-reads": {
+      "estimate": {
+        "confidence": ".97",
+        "effort_usd": 4,
+        "experiment_usd": 0,
+        "generalisability": ".96",
+        "impact_usd": 121,
+        "implementation_usd": 8,
+        "information_usd": 51,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 55,
+        "tokens": 5950
+      },
+      "hypothesis": "Bound each mutable working input read to its checked Git pin length plus one byte. A modified file must still fail regardless of whether an exact prefix matches, without reading its entire larger contents.",
+      "status": "queued",
+      "suite": "bounded-worktree-pin-reads"
+    },
     "checked-frozen-worktrees": {
       "baseline_commit": "227f9e72daa1f1bf8c1e666d244f90f65fff644c",
       "estimate": {

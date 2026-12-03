@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "suites": {
+    "bounded-worktree-pin-reads": {
+      "scenarios": ["full", "quick", "single", "long-protocol", "long-runner", "long-fixture", "same-size-change"],
+      "quality": "Read at most the Git-pinned length plus one byte of each working protocol, runner or helper. Preserve all exact comparisons, reject same-length alterations or longer contents, and preserve ordinary audit outcomes.",
+      "state_revision": "f38552e",
+      "target": "unpriced-image-width-frontier",
+      "minimum_decisions": 60,
+      "extra_bytes": 262144,
+      "extended": ["long-protocol", "long-runner", "long-fixture"],
+      "expected_issues": {
+        "full": {},
+        "quick": {},
+        "single": {},
+        "long-protocol": {"unpriced-image-width-frontier": "frozen-check-failed"},
+        "long-runner": {"unpriced-image-width-frontier": "frozen-check-failed"},
+        "long-fixture": {"unpriced-image-width-frontier": "frozen-check-failed"},
+        "same-size-change": {"unpriced-image-width-frontier": "frozen-check-failed"}
+      }
+    }
+  }
+}
