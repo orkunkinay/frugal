@@ -986,6 +986,19 @@ The daily quota check found a certain breach for 200,001 projected KV reads that
 
 The check now quantifies the smallest number of operations that must move or be reduced. With ten operations on each of two separated days and a limit of five per day, the old single witness proved a shortfall of five. Two disjoint windows proved a total of ten. One witness understated the shortfall in 14 of 140 generated cases. All 140 exact counts and interval explanations matched, with existing peak bounds and statuses preserved. With partial coverage, ten remained a lower bound. The replay took 4 ms. [Shortfall evidence](../rsi/evidence/daily-quota-unavoidable-operations.json)
 
+## Count catalog reads during static builds
+
+A locked Next.js 16.4.6 static export requested a group list and three separate item lists. One complete catalog publication reduced four requests to one, from 71 to 193 response-body bytes, while preserving the six required pages and their visible route content. The per-group build failed for an empty child group. A complete publication still exported the six pages. A truncated publication built successfully with five pages, which the independent route list caught. The 12.91-second candidate replay uses a local catalog and fresh build directories. It does not measure production build time, publication cost, network compression or a hosting invoice. [Build evidence](../rsi/evidence/next-static-route-catalog.json) · [Framework static export documentation](https://nextjs.org/docs/app/building-your-application/deploying/static-exports)
+
+To reproduce, install the optional, locked Next.js and React fixture dependencies in a disposable directory and run the benchmark from the repository. The framework packages are loaded only for this fixture. The lock also covers the framework's optional platform and image dependencies with their upstream licences. The replay makes catalog requests on loopback with framework telemetry disabled.
+
+```sh
+fixture_dir=$(mktemp -d)
+cp benchmarks/next_build_local/package*.json "$fixture_dir/"
+(cd -P "$fixture_dir" && npm ci --ignore-scripts --no-audit --no-fund)
+FRUGAL_NEXT_BUILD_ROOT="$fixture_dir" python3 benchmarks/rsi_next_build_routes.py --anchor 2a6cc05 --baseline f9b1618
+```
+
 Two fixtures had the same message count and an average payload of 64 KB. The uniform fixture used six billed operations. The fixture with a message above the cutoff used nine. A ten-message batch with one retry per message and three empty pulls modeled 83 operations. The replay matched all 100 independently enumerated chunk and metadata cases. It left the upper total open for incomplete coverage and unknown empty pulls. The 16 controls and seeded cases took 29 ms. These figures use explicit operation and size assumptions. [Chunk evidence](../rsi/evidence/queue-per-message-chunk-accounting.json)
 
 Acknowledging each message after its durable effect reduced a late failure from 20 to 12 billed reads and 40 to 32 total queue operations. Both arms still took two worker invocations. A fault after the effect committed produced the same final state using an idempotent store. All 100 seeded comparisons preserved completed effects, and 88 reduced billed reads. The six controls and seeded cases took 26 ms. This models one transient fault per batch with a local queue and store. [Acknowledgement evidence](../rsi/evidence/queue-durable-per-message-ack.json) · [Cloudflare acknowledgement behavior](https://developers.cloudflare.com/queues/configuration/batching-retries/#explicit-acknowledgement-and-retries)
