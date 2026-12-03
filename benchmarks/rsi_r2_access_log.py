@@ -72,7 +72,7 @@ def evaluate(name):
     importer = getattr(r2, "access_log_snapshot", None)
     if name == "adaptive-baseline":
         recorded = decode_json((ROOT / "examples/r2-actions.json").read_bytes())
-        return r2.operations_snapshot(recorded)
+        return decode_json(as_json(r2.operations_snapshot(recorded)).encode())
     if importer is None:
         return None
     params = fixtures(name)
