@@ -690,29 +690,6 @@
       "status": "accepted",
       "suite": "durable-object-rpc-session-shapes"
     },
-    "guided-metered-product-lesson-scope": {
-      "baseline_commit": "1929cab67b47577079a17effaa60246ef5f1b02a",
-      "estimate": {
-        "confidence": ".96",
-        "effort_usd": 4,
-        "experiment_usd": 0,
-        "generalisability": ".98",
-        "impact_usd": 150,
-        "implementation_usd": 12,
-        "information_usd": 51,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 60,
-        "tokens": 8000
-      },
-      "evidence": "rsi/evidence/guided-metered-product-lesson-scope.json",
-      "evidence_sha256": "9cf61576e488fbb8778740a29b3d4fd138f9c87d03aab0288d320d5d5fdf55ce",
-      "experiment_elapsed_ms": "6",
-      "hypothesis": "More provider coverage can make a generic cloud signal return irrelevant advice. Add product evidence prerequisites and rank observed product topics first, then test short scan outputs, explicit user choices, and old retrieval behavior.",
-      "protocol_anchor": "de5f5a905467b35b48a7b3907edf2e7889ee7453",
-      "status": "accepted",
-      "suite": "guided-metered-product-lesson-scope"
-    },
     "hash-prefixed-typescript-aliases": {
       "baseline_commit": "a9d47bb5db9fc6c7fd588eed0fc010e7c80f9f1e",
       "estimate": {
@@ -1116,29 +1093,6 @@
       "protocol_anchor": "c2ba28e936791fc36e6d0078e3b3a8d8fe230c69",
       "status": "rejected",
       "suite": "reviewed-shared-meter-ranges"
-    },
-    "reviewed-usage-partition-quotes": {
-      "baseline_commit": "a17525a04581ca2a2ebed441679179f101d1a8e8",
-      "estimate": {
-        "confidence": ".91",
-        "effort_usd": 6,
-        "experiment_usd": 0,
-        "generalisability": ".86",
-        "impact_usd": 132,
-        "implementation_usd": 17,
-        "information_usd": 48,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 78,
-        "tokens": 8000
-      },
-      "evidence": "rsi/evidence/reviewed-usage-partition-quotes.json",
-      "evidence_sha256": "81bbac7a5de92fc1fbdd62984506d32413f709124812513a98eff4a59a2ff2dc",
-      "experiment_elapsed_ms": "79",
-      "hypothesis": "Add a bounded explicit partition to usage quotes so conserved measurements can settle budgets through the same local CLI gate while unsupported price terms preserve independent conservative bounds.",
-      "protocol_anchor": "96a7b1b551b17a1b60118f2de0098eafcd4134ed",
-      "status": "accepted",
-      "suite": "reviewed-usage-partition-quotes"
     },
     "rounded-crossover-boundary-refinement": {
       "baseline_commit": "b82c7260e93d5bacb9d9e99ed408a3a181cd8adf",
