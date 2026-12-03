@@ -322,29 +322,6 @@
       "status": "accepted",
       "suite": "cloudflare-observability-byte-pricing"
     },
-    "cloudflare-queue-action-attribution": {
-      "baseline_commit": "dd153b536517e0e1794061c296e97aab8c74cb3b",
-      "estimate": {
-        "confidence": ".95",
-        "effort_usd": 4,
-        "experiment_usd": 0,
-        "generalisability": ".94",
-        "impact_usd": 163,
-        "implementation_usd": 11,
-        "information_usd": 56,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 59,
-        "tokens": 7600
-      },
-      "evidence": "rsi/evidence/cloudflare-queue-action-attribution.json",
-      "evidence_sha256": "ac4c44c40e9236b11be6a82b2bb1f49c5567f5651bd4854d463c8216b2ebff57",
-      "experiment_elapsed_ms": "1",
-      "hypothesis": "Separate queue writes, reads and deletes for attribution, and reconcile each estimate against its independent ungrouped total. Test partial values and sampled disagreements without treating them as unexplained invoice quantities.",
-      "protocol_anchor": "4951aca8f0d617310e4cba88d68d7669dd0afee9",
-      "status": "accepted",
-      "suite": "cloudflare-queue-action-attribution"
-    },
     "cloudflare-queue-analytics-evidence": {
       "baseline_commit": "59e5916f96f936d76ed3c02f7a3b3feb64525069",
       "estimate": {
@@ -915,29 +892,6 @@
       "status": "accepted",
       "suite": "queue-per-message-chunk-accounting"
     },
-    "queue-pointer-lifetime-contract": {
-      "baseline_commit": "fe7d1e78df290f6190e156f291fa8993cf61d5f6",
-      "estimate": {
-        "confidence": ".95",
-        "effort_usd": 4,
-        "experiment_usd": 0,
-        "generalisability": ".98",
-        "impact_usd": 175,
-        "implementation_usd": 12,
-        "information_usd": 53,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 58,
-        "tokens": 7900
-      },
-      "evidence": "rsi/evidence/queue-pointer-lifetime-contract.json",
-      "evidence_sha256": "2eca9fa7313e77c4e17361769d312914742f8e8193f6d91664b161b153dd0092",
-      "experiment_elapsed_ms": "1",
-      "hypothesis": "Existing-object reuse is cheaper only if the original event survives overwrite, retries and expiration. Test immutable pointers with a verified retention horizon and an inline fallback when a safe reference cannot be established.",
-      "protocol_anchor": "b16166abddee211f6ce947fed82fff93c0d5ab30",
-      "status": "accepted",
-      "suite": "queue-pointer-lifetime-contract"
-    },
     "r2-class-switch-shared-usage": {
       "baseline_commit": "503ee03067a397cb1fa78b270593c6df9600c83b",
       "estimate": {
@@ -1370,29 +1324,6 @@
       "status": "accepted",
       "suite": "vercel-image-optimization-tariff"
     },
-    "wrangler-observability-declaration-evidence": {
-      "baseline_commit": "1f9ee3691fbb3232ebccfcb5062d15874ecd1c6e",
-      "estimate": {
-        "confidence": ".94",
-        "effort_usd": 4,
-        "experiment_usd": 0,
-        "generalisability": ".94",
-        "impact_usd": 145,
-        "implementation_usd": 10,
-        "information_usd": 46,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 58,
-        "tokens": 7400
-      },
-      "evidence": "rsi/evidence/wrangler-observability-declaration-evidence.json",
-      "evidence_sha256": "152e34d70cbb13d777b3b20922f2fcab16ca41a5f24cbdd2e0770f5b93401833",
-      "experiment_elapsed_ms": "11",
-      "hypothesis": "Discover locally declared observability collection settings before making byte-cost recommendations. Verify root and environment boundaries, malformed values, explicit export, lack of deployment proof, and no secret identifiers or extra file reads.",
-      "protocol_anchor": "7edd8486444512008f2761222e2c505b7b1d7f7b",
-      "status": "accepted",
-      "suite": "wrangler-observability-declaration-evidence"
-    },
     "wrangler-queue-declaration-evidence": {
       "baseline_commit": "b8be27bbc7ddfbe5cc10b0c1037206089aa7c712",
       "estimate": {
@@ -1415,29 +1346,6 @@
       "protocol_anchor": "6eada955e59a9a8afd75c1c2f1af07c2997ce172",
       "status": "accepted",
       "suite": "wrangler-queue-declaration-evidence"
-    },
-    "wrangler-r2-declaration-discovery": {
-      "baseline_commit": "9013b4173b1f2395213388cd27cbe13a5154b037",
-      "estimate": {
-        "confidence": ".93",
-        "effort_usd": 3,
-        "experiment_usd": 0,
-        "generalisability": ".92",
-        "impact_usd": 81,
-        "implementation_usd": 12,
-        "information_usd": 23,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 53,
-        "tokens": 7400
-      },
-      "evidence": "rsi/evidence/wrangler-r2-declaration-discovery.json",
-      "evidence_sha256": "5435b5067b8eb65aa93277ea2462d001b51296ce7705615a2dcc3f8a1134572b",
-      "experiment_elapsed_ms": "11",
-      "hypothesis": "Wrangler files can identify R2 costs before metrics are available. Detect structured declarations, retain project scope and standard Workers discovery, and verify format and privacy controls without extra source reads.",
-      "protocol_anchor": "a3a988049521f4756c1ba8a842549ae45e2bf89a",
-      "status": "accepted",
-      "suite": "wrangler-r2-declaration-discovery"
     }
   },
   "protocol_anchor": "6f9b9a5f0063cd519d3cbb89ae9b0370d0e06e36",

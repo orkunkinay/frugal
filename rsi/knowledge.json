@@ -51,21 +51,6 @@
         "architecture"
       ]
     },
-    "attribute-queue-actions-as-sampled-estimates": {
-      "conditions": "Use the same reviewed account, filtering and window for the independent total and the ActionType query. A difference between adaptive estimates can reflect sampling, incompatible filters or incomplete data. Use actual Billable Usage for invoices.",
-      "evidence": "rsi/evidence/cloudflare-queue-action-attribution.json",
-      "lesson": "Action estimates showed reads, writes and deletes separately. One fixture had 150,000 fewer grouped operations and one 100,000 more than the independent estimate; partial or truncated inputs withheld a residual.",
-      "requires_evidence_topics": [
-        "queues"
-      ],
-      "status": "validated",
-      "tags": [
-        "queues",
-        "cloudflare",
-        "measurement",
-        "billing"
-      ]
-    },
     "billing-block-marginal-bounds": {
       "conditions": "Account for the monthly allowance before rounding and use the complete tariff for the feasible meter range. Model all usage that shares the allowance, leave stale or incomplete rates unknown, and combine proposed operations before treating marginal savings as aggregate savings.",
       "evidence": "rsi/evidence/rounded-marginal-meter-bounds.json",
@@ -535,21 +520,6 @@
         "evidence"
       ]
     },
-    "reference-only-immutable-payloads-through-retry-horizon": {
-      "conditions": "Confirm authorized access and retained immutable content through the full delivery and retry horizon. Use inline payloads only when already available and support their queue cost. Missing or corrupt pinned data requires an explicit failure route. The fixture assumes trusted message dispatch and does not provide distributed retention guarantees.",
-      "evidence": "rsi/evidence/queue-pointer-lifetime-contract.json",
-      "lesson": "A mutable reference violated 78 of 90 generated contracts. Scoped immutable fetches and inline fallback met all 90. A reference with insufficient lifetime used no object read but returned to the original inline payload cost.",
-      "requires_evidence_topics": [
-        "queues"
-      ],
-      "status": "validated",
-      "tags": [
-        "cloudflare",
-        "queues",
-        "architecture",
-        "reliability"
-      ]
-    },
     "replay-service-rotation-across-windows": {
       "conditions": "Use the same ready jobs, fixed resource budget windows, and strictly comparable cost and deadline groups. Compare later queue effects, mandatory receipts and usage in every window. This is a known offline trace and gives no live fairness guarantee.",
       "evidence": "rsi/evidence/repeated-window-service-coverage.json",
@@ -591,21 +561,6 @@
         "cloudflare",
         "discovery",
         "configuration"
-      ]
-    },
-    "review-declared-workers-telemetry": {
-      "conditions": "Repository declarations do not establish the deployed environment, defaults, effective inheritance, or accepted bytes. Check export costs and preserve operational and security signals before changing sampling or persistence.",
-      "evidence": "rsi/evidence/wrangler-observability-declaration-evidence.json",
-      "lesson": "Wrangler JSON, JSONC, and TOML can expose independent log and trace controls in a local scan. All 14 fixtures preserved existing reads and graph evidence after removing the new details. Destination and environment names remained private.",
-      "requires_evidence_topics": [
-        "observability"
-      ],
-      "status": "validated",
-      "tags": [
-        "cloudflare",
-        "observability",
-        "configuration",
-        "discovery"
       ]
     },
     "scope-guidance-to-product-evidence": {
@@ -847,21 +802,6 @@
         "regression",
         "measurement",
         "caching"
-      ]
-    },
-    "wrangler-r2-binding-evidence": {
-      "conditions": "A structured Wrangler declaration is configuration evidence across supported syntaxes and named environments. Verify the selected environment, storage class and actual call path independently. Generic S3 client packages cannot establish R2 on their own.",
-      "evidence": "rsi/evidence/wrangler-r2-declaration-discovery.json",
-      "lesson": "Seven positive declarations produced scoped R2 evidence and ten negatives avoided attribution. Full and brief scans needed the same file reads and preserved generic Workers and storage output without copying bucket names.",
-      "requires_evidence_topics": [
-        "r2"
-      ],
-      "status": "validated",
-      "tags": [
-        "cloudflare",
-        "r2",
-        "storage",
-        "analysis"
       ]
     }
   },
