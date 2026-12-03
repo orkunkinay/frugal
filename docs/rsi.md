@@ -696,6 +696,8 @@ The provider reference now links to focused guides. All 18 topic bodies and head
 
 Eight direct R2 S3 client fixtures now select the R2 service in full and brief scans of JavaScript or TypeScript. Twelve controls, including lookalike hosts and dynamic options, stayed unchanged. Existing Wrangler binding evidence, file reads and ordinary findings were preserved. The full report adds a graph edge and keeps endpoint and credential strings private. The paired suite took 75 ms. [Redacted discovery evidence](../rsi/evidence/cloudflare-r2-sdk-endpoint-evidence.json) · [Official endpoint forms](https://developers.cloudflare.com/r2/api/tokens/)
 
+The Python follow-up found six explicit `boto3` configurations and kept 13 other cases unchanged. Full and brief scans each read and parsed the same source file once. The cases included aliases, conflicting bindings and secret-like literals. The suite took 17 ms, and the JavaScript endpoint controls still passed. [Python discovery evidence](../rsi/evidence/cloudflare-r2-boto3-endpoint-evidence.json)
+
 Full and focused scans now point to direct Next.js image value imports, including the image props helper. Six positive fixtures gained locations, four other fixtures stayed empty, and the large fixture reported 64 locations and three omitted. File reads, providers, graph, findings and compact output stayed identical. The paired suite took 27 ms. The import identifies where to check loaders and image settings before estimating usage. [Paired discovery evidence](../rsi/evidence/next-image-import-evidence.json)
 
 A local batch-order experiment compared FIFO, tenant rotation and dominant resource share for two resource limits. It selected broader optional service in 38 of 100 generated batches, and all 99 feasible batches kept at least the FIFO completion count. One case could not fit its mandatory work. In a named replay, eight jobs served three tenants instead of one at the same usage. In the adverse replay a broader order would have completed only three jobs, so it kept FIFO at eight. The named accepted orders passed through the existing SQLite governor, and the paired suite took 24 ms. It covers already-ready batches with known costs. Global fairness, workload value, live deadlines and production contention require separate evidence. [Batch coverage evidence](../rsi/evidence/bounded-batch-service-coverage.json) · [Dominant Resource Fairness](https://www.usenix.org/conference/nsdi11/dominant-resource-fairness-fair-allocation-multiple-resource-types)
@@ -992,6 +994,7 @@ python3 benchmarks/rsi_token_partitions.py --anchor e98be4d --baseline dab062c
 python3 benchmarks/rsi_compact_tool_json.py --anchor 8a3ada3 --baseline 8e1ef22
 python3 benchmarks/rsi_provider_reference_paths.py --anchor 7f4c846 --baseline 7731d05
 python3 benchmarks/rsi_r2_sdk_endpoint.py --anchor 5303140 --baseline d2290e6
+python3 benchmarks/rsi_r2_boto3_endpoint.py --anchor 311a569 --baseline e7a1627
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
