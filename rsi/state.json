@@ -253,6 +253,24 @@
       "status": "accepted",
       "suite": "bounded-import-resolution-reuse"
     },
+    "build-publication-transfer-encoding": {
+      "estimate": {
+        "confidence": ".88",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".90",
+        "impact_usd": 37,
+        "implementation_usd": 3,
+        "information_usd": 17,
+        "risk": "low",
+        "risk_usd": 1,
+        "seconds": 70,
+        "tokens": 4300
+      },
+      "hypothesis": "Measuring negotiated response encodings can overturn raw byte comparisons of grouped publication and per-category catalog reads without changing route coverage.",
+      "status": "queued",
+      "suite": "build-publication-transfer-encoding"
+    },
     "ci-full-history-partial-checkout": {
       "baseline_commit": "01d30e418cbb4da862625bbd23f9d3d769cdaed2",
       "estimate": {
@@ -528,29 +546,6 @@
       "protocol_anchor": "41efa39f069c554b19c8b918031202a537a5f62e",
       "status": "accepted",
       "suite": "derive-exact-affine-workload-axis"
-    },
-    "durable-object-rated-requests": {
-      "baseline_commit": "f32d823258e9ae764019ecfb91cfd9a31d520fe9",
-      "estimate": {
-        "confidence": ".91",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".81",
-        "impact_usd": 57,
-        "implementation_usd": 4,
-        "information_usd": 19,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 45,
-        "tokens": 5500
-      },
-      "evidence": "rsi/evidence/durable-object-rated-requests.json",
-      "evidence_sha256": "9f6465ce952db7e1443914b2eb121923b580575adb6a4f6db1362fea7aa625cb",
-      "experiment_elapsed_ms": "38",
-      "hypothesis": "Disjoint request counts and reviewed WebSocket categories can reproduce public billing examples and retain uncertainty at a billing-block boundary.",
-      "protocol_anchor": "7a30fd748f140834541131f3080b7142a4c33667",
-      "status": "accepted",
-      "suite": "durable-object-rated-requests"
     },
     "durable-object-rpc-session-shapes": {
       "baseline_commit": "d52c2e2361f067c479c4d4d9ef1fe9a294f66696",

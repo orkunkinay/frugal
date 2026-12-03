@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "suites": {
+    "build-publication-transfer-encoding": {
+      "scenarios": [
+        "small-identity", "small-gzip", "small-threshold", "forced-identity", "large-threshold",
+        "selected-group", "high-entropy", "truncated-publication"
+      ],
+      "quality": "Compare real loopback HTTP response-body bytes and all required catalog results under identical request scopes and negotiation. Preserve counterexamples for fewer requests, high-entropy bodies, selective reads, and incomplete publication. Record decoded and encoded sizes separately, keeping provider estimates outside this test.",
+      "cases": {
+        "small-identity": {"catalog": [3, 0, false], "gzip": false},
+        "small-gzip": {"catalog": [3, 0, false], "threshold": 0},
+        "small-threshold": {"catalog": [3, 0, false], "threshold": 1024},
+        "forced-identity": {"catalog": [3, 0, false], "threshold": 0, "gzip": false},
+        "large-threshold": {"catalog": [12, 20, false], "threshold": 1024},
+        "selected-group": {"catalog": [12, 20, false], "threshold": 0, "first_groups": 1},
+        "high-entropy": {"catalog": [12, 20, true], "threshold": 0},
+        "truncated-publication": {"catalog": [3, 0, false], "threshold": 0, "truncated": true}
+      },
+      "verdicts": {
+        "small-identity": {"old_calls": 4, "old_compressed": 0, "matched": true, "compressed": 0,
+          "encoded_body": {"flat": "larger", "grouped": "larger"}},
+        "small-gzip": {"old_calls": 4, "old_compressed": 4, "matched": true, "compressed": 1,
+          "encoded_body": {"flat": "smaller", "grouped": "smaller"}},
+        "small-threshold": {"old_calls": 4, "old_compressed": 0, "matched": true, "compressed": 0,
+          "encoded_body": {"flat": "larger", "grouped": "larger"}},
+        "forced-identity": {"old_calls": 4, "old_compressed": 0, "matched": true, "compressed": 0,
+          "encoded_body": {"flat": "larger", "grouped": "larger"}},
+        "large-threshold": {"old_calls": 13, "old_compressed": 0, "matched": true, "compressed": 1,
+          "encoded_body": {"flat": "smaller", "grouped": "smaller"}},
+        "selected-group": {"old_calls": 2, "old_compressed": 2, "matched": true, "compressed": 1,
+          "encoded_body": {"flat": "larger", "grouped": "within-eight"}},
+        "high-entropy": {"old_calls": 13, "old_compressed": 13, "matched": true, "compressed": 1,
+          "encoded_body": {"flat": "larger", "grouped": "smaller"}},
+        "truncated-publication": {"old_calls": 4, "old_compressed": 4, "matched": false, "compressed": 1,
+          "encoded_body": {"flat": "smaller", "grouped": "smaller"}}
+      }
+    }
+  }
+}

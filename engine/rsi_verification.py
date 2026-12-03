@@ -63,6 +63,8 @@ FROZEN_INPUTS = {
                                   "benchmarks/next_build_local/package-lock.json", "benchmarks/next_build_local/package.json"),
     "next-static-build-fetch-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                          "benchmarks/frozen_checked.py", "engine/git_access.py"),
+    "build-publication-transfer-encoding": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                            "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "daily-quota-window-bounds": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
                                   "engine/git_access.py"),
     "daily-quota-unavoidable-operations": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -617,6 +619,8 @@ SUITES = {
     "next-static-route-catalog": ("rsi/next-build-routes-protocol-v1.json", "benchmarks/rsi_next_build_routes.py"),
     "next-static-build-fetch-evidence": ("rsi/next-build-fetch-protocol-v1.json",
                                          "benchmarks/rsi_next_build_fetch_signal.py"),
+    "build-publication-transfer-encoding": ("rsi/publication-transfer-encoding-protocol-v1.json",
+                                            "benchmarks/rsi_publication_transfer_encoding.py"),
     "daily-quota-window-bounds": ("rsi/daily-quota-windows-protocol-v1.json", "benchmarks/rsi_daily_quota_windows.py"),
     "daily-quota-unavoidable-operations": ("rsi/daily-quota-unplaced-protocol-v1.json",
                                            "benchmarks/rsi_daily_quota_unplaced.py"),
@@ -1759,6 +1763,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None, wo
             from benchmarks.rsi_next_build_fetch_signal import compare as compare_next_build_fetch
 
             passed = compare_next_build_fetch(rows, reference, contract)
+        elif suite == "build-publication-transfer-encoding":
+            from benchmarks.rsi_publication_transfer_encoding import compare as compare_publication_transfer
+
+            passed = compare_publication_transfer(rows, reference, contract)
         elif suite == "daily-quota-window-bounds":
             from benchmarks.rsi_daily_quota_windows import compare as compare_daily_quota
 
