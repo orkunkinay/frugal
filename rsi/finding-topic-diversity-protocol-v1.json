@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "suites": {
+    "bounded-finding-topic-diversity": {
+      "scenarios": [
+        "repeat",
+        "last-in-cap",
+        "beyond-cap",
+        "unrecognized",
+        "common-prefix",
+        "same-topics",
+        "eight-contributions",
+        "empty",
+        "exact-cap",
+        "seeded"
+      ],
+      "quality": "Consider the first 64 findings and stop after eight findings expand the set of known topics. Preserve priority, the byte cap, existing behavior for short distinct findings, and withhold evidence beyond both caps.",
+      "trials": 100,
+      "minimum_new": 45,
+      "expected": {
+        "repeat": [
+          [
+            "ai",
+            "analysis",
+            "caching",
+            "database",
+            "freshness"
+          ],
+          [
+            "aa-ai",
+            "bb-cache",
+            "cc-database"
+          ],
+          14
+        ],
+        "last-in-cap": [
+          [
+            "ai",
+            "caching",
+            "freshness"
+          ],
+          [
+            "aa-ai",
+            "bb-cache"
+          ],
+          64
+        ],
+        "beyond-cap": [
+          [
+            "caching",
+            "freshness"
+          ],
+          [
+            "bb-cache"
+          ],
+          64
+        ],
+        "unrecognized": [
+          [
+            "ai"
+          ],
+          [
+            "aa-ai"
+          ],
+          19
+        ],
+        "common-prefix": [
+          [
+            "ai",
+            "analysis",
+            "caching",
+            "database",
+            "freshness"
+          ],
+          [
+            "aa-ai",
+            "bb-cache",
+            "cc-database"
+          ],
+          3
+        ],
+        "same-topics": [
+          [
+            "ai",
+            "bandwidth",
+            "database"
+          ],
+          [
+            "aa-ai",
+            "cc-database"
+          ],
+          13
+        ],
+        "eight-contributions": [
+          [
+            "ai",
+            "analysis",
+            "architecture",
+            "asyncio",
+            "bandwidth",
+            "caching",
+            "database",
+            "freshness",
+            "overhead",
+            "reliability",
+            "traffic"
+          ],
+          [
+            "aa-ai",
+            "bb-cache",
+            "cc-database"
+          ],
+          8
+        ],
+        "empty": [
+          [],
+          [],
+          0
+        ]
+      }
+    }
+  }
+}

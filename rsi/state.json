@@ -184,6 +184,24 @@
       "status": "accepted",
       "suite": "bounded-empty-queue-polling"
     },
+    "bounded-finding-topic-diversity": {
+      "estimate": {
+        "confidence": ".96",
+        "effort_usd": 5,
+        "experiment_usd": 0,
+        "generalisability": ".97",
+        "impact_usd": 149,
+        "implementation_usd": 11,
+        "information_usd": 54,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 60,
+        "tokens": 6500
+      },
+      "hypothesis": "Repeated high-ranked findings can crowd out unrelated cost causes in the first eight rows. Inspect at most 64 rows and count only distinct topic contributions toward the limit; preserve the text budget and skip unrelated evidence.",
+      "status": "queued",
+      "suite": "bounded-finding-topic-diversity"
+    },
     "bounded-historical-rsi-lookup": {
       "baseline_commit": "28d839a0d4bafcc53470f6e9e516f59f05b1a5a9",
       "estimate": {
