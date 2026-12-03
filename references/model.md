@@ -199,6 +199,16 @@ python3 scripts/frugal.py compare-workloads examples/d1-index-sweep/full.json \
 
 This example varies monthly demand for three archived listings per batch while holding new archived inserts and all common usage fixed. It uses local D1 row and storage measurements with assumed monthly volumes. With the modeled allowances already in use, the partial index is cheaper at 600,000 batches and more expensive at 650,000. [Matched samples and headroom controls](../rsi/evidence/matched-demand-cost-sweep.json) · [Local measurements](../docs/rsi.md#compare-partial-and-full-indexes)
 
+## Compare an exact demand range
+
+```sh
+python3 scripts/frugal.py compare-meter-demand examples/d1-index-sweep/exact.json --as-of 2026-12-03
+```
+
+Supply a common demand unit, whole-number bounds, and one varying meter per alternative. Each meter uses `offset + per_demand × demand`. Include known usage sharing the meter's allowance in its offset. List all other relevant account usage, including credit-eligible meters, under `fixed_usage`. Use `coverage: "complete"` only when the quantities and accounts cover the intended scope. Frugal applies each account's fee, allowance and remaining credit to the supplied volumes.
+
+The result gives inclusive ranges where the candidate is cheaper, tied, more expensive or unknown. With the D1 example's assumed volumes and monthly headroom, the partial index is cheaper through 622,222 batches and the full index is cheaper from 622,223. Rates must be fresh, and the varying meter must use continuous pricing. Rounded fixed meters are supported. Missing rates or cost inputs leave affected ranges unknown. Use a sampled workload sweep for nonlinear usage or multiple changing meters. [Annotated evidence](../rsi/evidence/priced-meter-demand-ranges.json)
+
 ## Forecast a scheduled event
 
 To price a scenario separately from the ordinary forecast, add an `events` list to the series document:

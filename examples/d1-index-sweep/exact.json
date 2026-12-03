@@ -1,0 +1,64 @@
+{
+  "baseline": {
+    "accounts": {
+      "inventory": "cloudflare-d1-storage-paid",
+      "worker": "cloudflare-workers-paid"
+    },
+    "coverage": "complete",
+    "fixed_usage": {
+      "inventory/d1_databases": {
+        "unit": "count",
+        "value": 1
+      },
+      "inventory/d1_storage_gb_month": {
+        "unit": "GB-month",
+        "value": "5.000253952"
+      },
+      "worker/d1_rows_written": {
+        "unit": "count",
+        "value": 51920000
+      }
+    },
+    "variable_meter": {
+      "meter": "worker/d1_rows_read",
+      "offset": 25005600000,
+      "per_demand": 90,
+      "unit": "count"
+    }
+  },
+  "candidate": {
+    "accounts": {
+      "inventory": "cloudflare-d1-storage-paid",
+      "worker": "cloudflare-workers-paid"
+    },
+    "coverage": "complete",
+    "fixed_usage": {
+      "inventory/d1_databases": {
+        "unit": "count",
+        "value": 1
+      },
+      "inventory/d1_storage_gb_month": {
+        "unit": "GB-month",
+        "value": "5.000135168"
+      },
+      "worker/d1_rows_written": {
+        "unit": "count",
+        "value": 50960000
+      }
+    },
+    "variable_meter": {
+      "meter": "worker/d1_rows_read",
+      "offset": 25005600000,
+      "per_demand": 1633,
+      "unit": "count"
+    }
+  },
+  "currency": "USD",
+  "demand": {
+    "first": 0,
+    "last": 1000000,
+    "unit": "batch"
+  },
+  "scope": "illustrative",
+  "version": 1
+}
