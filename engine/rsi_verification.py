@@ -13,6 +13,9 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "budget-observation-threshold-search": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                          "benchmarks/frozen_checked.py", "engine/git_access.py",
+                                          "benchmarks/rsi_bounded_usage_quotes.py"),
     "usage-bound-budget-cli-gate": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                     "benchmarks/frozen_checked.py", "engine/git_access.py",
                                     "benchmarks/rsi_bounded_usage_quotes.py"),
@@ -320,6 +323,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "budget-observation-threshold-search": ("rsi/budget-observation-threshold-protocol-v1.json",
+                                          "benchmarks/rsi_budget_observation_threshold.py"),
     "usage-bound-budget-cli-gate": ("rsi/usage-budget-cli-gate-protocol-v1.json",
                                     "benchmarks/rsi_usage_budget_cli_gate.py"),
     "inactive-credit-pool-screening": ("rsi/inactive-credit-pool-protocol-v1.json", "benchmarks/rsi_inactive_shared_credit.py"),
@@ -1073,6 +1078,18 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "budget-observation-threshold-search":
+            passed = all(rows[name]["reference"] == rows[name]["proposed"]["thresholds"] == reference[name]["reference"]
+                         and reference[name]["proposed"] is None and rows[name]["scan_calls"] == reference[name]["scan_calls"]
+                         for name in contract["named"])
+            seed, old = rows["seeded"], reference["seeded"]
+            passed &= (rows["both-thresholds"]["proposed"]["thresholds"] == {"within_through": 14, "above_from": 15}
+                       and rows["already-over"]["proposed"]["quotes"] == rows["already-within"]["proposed"]["quotes"] == 1
+                       and 0 < rows["large"]["proposed"]["quotes"] <= contract["large_quote_limit"]
+                       and seed["cases"] == seed["matched"] == old["cases"] == contract["trials"]
+                       and seed["targets"] == old["targets"] and seed["brute_calls"] == old["brute_calls"]
+                       and 0 < seed["quotes"] * 100 <= seed["brute_calls"] * contract["maximum_scan_percent"]
+                       and seed["saved"] >= contract["minimum_cheaper"])
         elif suite == "usage-bound-budget-cli-gate":
             passed = all(rows[name]["advisory"] == reference[name]["advisory"]
                          and rows[name]["advisory"]["code"] == expected[0]
