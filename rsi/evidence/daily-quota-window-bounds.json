@@ -1,0 +1,99 @@
+{
+  "baseline_commit": "711a1b6684879640a36b38a5ad32b92978cee19e",
+  "candidate_base": "8a3636d7c3074ec6b420cab75468a6c3b2b984eb",
+  "candidate_dirty": false,
+  "elapsed_ms": 60,
+  "passed": true,
+  "protocol_anchor": "25dbfbbf403d6f4df24c8088829b1271a912b7fa",
+  "protocol_digest": "c48f05ae0caae54644218fe570783e695e1f65fd8db9f7fd3434b857d8958369",
+  "rows": {
+    "cli": true,
+    "coupled-windows": {
+      "period_average_fits": true,
+      "result": [
+        6,
+        16,
+        "exceeds"
+      ]
+    },
+    "flexible": {
+      "period_average_fits": true,
+      "result": [
+        75000,
+        150000,
+        "allocation-dependent"
+      ]
+    },
+    "forced-over-two-days": {
+      "period_average_fits": true,
+      "result": [
+        100001,
+        200001,
+        "exceeds"
+      ],
+      "witness": {
+        "capacity": 200000,
+        "end": "2026-12-03T00:00:00Z",
+        "known_count": 200001,
+        "start": "2026-12-01T00:00:00Z"
+      }
+    },
+    "generated": {
+      "matched": 120,
+      "oracle": "c1a490ecc9905b1ae357138564f42f4233b58e65d2c412ebc6929f48e59c2efe",
+      "trials": 120
+    },
+    "guaranteed": {
+      "period_average_fits": true,
+      "result": [
+        34,
+        100,
+        "within"
+      ]
+    },
+    "incomplete": {
+      "period_average_fits": false,
+      "result": [
+        5,
+        null,
+        "unresolved"
+      ]
+    },
+    "invalid": 9,
+    "large": {
+      "period_average_fits": true,
+      "result": [
+        1000000000000000000000000,
+        62000000000000000000000000,
+        "allocation-dependent"
+      ]
+    },
+    "midnight-crossing": {
+      "period_average_fits": true,
+      "result": [
+        5,
+        10,
+        "allocation-dependent"
+      ]
+    },
+    "partial-exceeds": {
+      "period_average_fits": false,
+      "result": [
+        101,
+        null,
+        "exceeds"
+      ]
+    },
+    "zero": {
+      "period_average_fits": true,
+      "result": [
+        0,
+        0,
+        "within"
+      ]
+    }
+  },
+  "suite": "daily-quota-window-bounds",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

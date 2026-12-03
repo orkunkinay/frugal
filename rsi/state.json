@@ -415,6 +415,7 @@
       "suite": "d1-partial-index-tradeoff"
     },
     "daily-quota-window-bounds": {
+      "baseline_commit": "711a1b6684879640a36b38a5ad32b92978cee19e",
       "estimate": {
         "confidence": ".90",
         "effort_usd": 2,
@@ -428,8 +429,12 @@
         "seconds": 100,
         "tokens": 6300
       },
+      "evidence": "rsi/evidence/daily-quota-window-bounds.json",
+      "evidence_sha256": "781f3d7de8f3a6d9a6dcf12517d1cd33d9de1f22ca3726568dbff2affc626137",
+      "experiment_elapsed_ms": "60",
       "hypothesis": "A daily quota check using reviewed operation windows can prove or bound overload when equivalent monthly totals would hide a burst.",
-      "status": "queued",
+      "protocol_anchor": "25dbfbbf403d6f4df24c8088829b1271a912b7fa",
+      "status": "accepted",
       "suite": "daily-quota-window-bounds"
     },
     "decision-led-joint-credit-refinement": {
