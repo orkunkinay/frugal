@@ -116,7 +116,7 @@ def compare(rows, baseline, contract):
 
 def measure(contract):
     with TemporaryDirectory() as directory:
-        root = Path(directory)
+        root = Path(directory).resolve()
         return {name: inspect(root / name, FIXTURES[name]) for name in contract["scenarios"]}
 
 
