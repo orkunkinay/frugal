@@ -644,6 +644,18 @@
         "overhead"
       ]
     },
+    "separate-d1-scanned-rows-from-write-work": {
+      "conditions": "Use reviewed statement metadata with matched demand and outputs. Deduplicate collection and record the expected execution count independently. Excluded or failed statements leave lower bounds and invoices require separate evidence.",
+      "evidence": "rsi/evidence/d1-query-row-evidence.json",
+      "lesson": "The D1 importer passed 15 controls. In the synthetic comparison, measured policy reported 4,990 fewer rows read and five additional writes with matching outputs. The independent no-growth write gate rejected the change.",
+      "status": "validated",
+      "tags": [
+        "cloudflare",
+        "database",
+        "measurement",
+        "policy"
+      ]
+    },
     "separate-delivered-r2-events-from-billing": {
       "conditions": "Use existing nonoverlapping redacted R2 log exports. They omit HTTP errors and may omit successful requests. A zero declared length can mean unavailable, and Workers may lack HTTP status. Review separate billed meters and the costs of log ingestion.",
       "evidence": "rsi/evidence/r2-partial-data-access-evidence.json",

@@ -1,0 +1,207 @@
+{
+  "baseline_commit": "afae0a6769ff062ac5469ddbcc0d546d19473842",
+  "candidate_base": "f69c326344f59a9ce9cf9815d8fcab0f0bf9e6a0",
+  "candidate_dirty": false,
+  "elapsed_ms": 35,
+  "passed": true,
+  "protocol_anchor": "73344a84c5e702c284e9bd521d18d8fee843b166",
+  "protocol_digest": "5c958a11df48d3b3752cdfad3c7c2fac8797a14f519eda7e2169ac1132dac5b5",
+  "rows": {
+    "cli": [
+      [
+        5045,
+        3
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        2,
+        2,
+        0,
+        0
+      ],
+      "partial",
+      true
+    ],
+    "complete": [
+      [
+        5045,
+        3
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        2,
+        2,
+        0,
+        0
+      ],
+      "partial",
+      true
+    ],
+    "excess": "invalid",
+    "failed": [
+      [
+        null,
+        null
+      ],
+      [
+        {
+          "high": null,
+          "low": 5000
+        },
+        {
+          "high": null,
+          "low": 0
+        }
+      ],
+      [
+        2,
+        2,
+        1,
+        0
+      ],
+      "partial",
+      true
+    ],
+    "fraction": "invalid",
+    "invalid-status": "invalid",
+    "measured-policy": [
+      [
+        [
+          "pass",
+          "-4990"
+        ],
+        [
+          "violation",
+          "5"
+        ]
+      ],
+      {
+        "results": "matched"
+      },
+      false
+    ],
+    "missing-statement": [
+      [
+        null,
+        null
+      ],
+      [
+        {
+          "high": null,
+          "low": 5000
+        },
+        {
+          "high": null,
+          "low": 0
+        }
+      ],
+      [
+        2,
+        1,
+        0,
+        1
+      ],
+      "partial",
+      true
+    ],
+    "negative": "invalid",
+    "no-meta": [
+      [
+        null,
+        null
+      ],
+      [
+        {
+          "high": null,
+          "low": 5000
+        },
+        {
+          "high": null,
+          "low": 0
+        }
+      ],
+      [
+        2,
+        2,
+        0,
+        0
+      ],
+      "partial",
+      true
+    ],
+    "null-expected": [
+      [
+        null,
+        null
+      ],
+      [
+        {
+          "high": null,
+          "low": 5045
+        },
+        {
+          "high": null,
+          "low": 3
+        }
+      ],
+      [
+        null,
+        2,
+        0,
+        null
+      ],
+      "partial",
+      true
+    ],
+    "partial-meta": [
+      [
+        null,
+        3
+      ],
+      [
+        {
+          "high": null,
+          "low": 5000
+        },
+        null
+      ],
+      [
+        2,
+        2,
+        0,
+        0
+      ],
+      "partial",
+      true
+    ],
+    "private-meta": "invalid",
+    "private-result": "invalid",
+    "real-zero": [
+      [
+        0,
+        0
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      "partial",
+      true
+    ]
+  },
+  "suite": "d1-query-row-evidence",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
