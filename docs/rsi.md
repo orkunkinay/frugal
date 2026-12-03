@@ -110,6 +110,17 @@ The recorder reads its pinned protocol, runner, and available frozen baseline in
 
 The two earliest scan baselines previously came from the checkout. An edited copy could invalidate a genuine report or admit a report with matching false counts. The verifier now uses the original committed baselines and retains the prior forecast rejection. An initial fix added a Git invocation for both reports and lost part of the batch savings. The final check reads the original protocol anchor from each pinned baseline report and preserves the 76-call result. [Evidence](../rsi/evidence/legacy-baseline.json)
 
+## Supabase Realtime allowances
+
+The supplemental package profiles matched all 100 independently calculated rates and the published billing examples. They keep charge-free included usage distinct from unknown overages on the Free plan. The modeled $10 message charge at 8.5 million messages and $20 connection charge at 1,700 summed peak connections exclude base and compute charges. [Tariff controls](../rsi/evidence/supabase-realtime-packages.json)
+
+The follow-up counts each project's highest successful connection reading before summing the peaks. In a non-overlap fixture, two projects each reached 450 connections, with a maximum simultaneous count of 450. The billed basis was 900. Combined with 5.1 million messages, the modeled Realtime charge was $12.50. All 100 generated cases matched independent totals and prices. The simultaneous maximum was lower in 95 cases. Incomplete message or connection input left the upper bound open. The local pricing and aggregation controls took 3 ms and 16 ms respectively. [Aggregation evidence](../rsi/evidence/supabase-realtime-usage-rating.json) · [Supabase project peak rules](https://supabase.com/docs/guides/platform/manage-your-usage/realtime-peak-connections)
+
+```sh
+python3 benchmarks/rsi_supabase_realtime_tariff.py --anchor c7dc3ac --baseline a96bdc7
+python3 benchmarks/rsi_supabase_realtime_rating.py --anchor cce505f --baseline ce18ebe
+```
+
 ## Shared observer polling
 
 A local Query Core 5.108.4 experiment tested whether consolidation would reduce endpoint fetches. Across 30 matched cases, timer registrations fell from 694 to 255 and callbacks from 286 to 182. Both variants initiated 117 mocked query functions. Three rotating traces shifted fetch times enough to change sampled versions. The network savings hypothesis failed. The test used one application cache key at a time, a synthetic clock and mocked latency. It did not measure browser timer throttling, production traffic or infrastructure charges. [Rejected experiment](../rsi/evidence/tanstack-shared-polling-wire-savings.json) · [TanStack polling semantics](https://tanstack.com/query/latest/docs/framework/react/guides/polling)
@@ -125,6 +136,14 @@ The follow-up scanner detected five source sites with explicitly enabled backgro
 
 ```sh
 python3 benchmarks/rsi_tanstack_background_detection.py --anchor dc3a33f --baseline f2ca830
+```
+
+Under one controlled visibility profile, pausing background polling preserved all declared freshness targets while reducing eight query calls to three. Returning to the page added two mock milliseconds of waiting. The stricter first-frame case missed one requirement and the required background case missed three. Across all 32 traces, six complete cases met the same requirements and saved 21 calls. Nineteen traces lost at least one successful freshness check. No application defaults were changed. [Visibility replay](../rsi/evidence/tanstack-visibility-freshness-tradeoffs.json)
+
+With the locked TanStack runtime installed as above, use:
+
+```sh
+FRUGAL_TANSTACK_NODE_ROOT="$trial_dir" python3 benchmarks/rsi_tanstack_visibility.py --anchor 51f2fbf --baseline 3a1f206
 ```
 
 ## Unchanged cycle state

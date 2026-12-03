@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "kind": "measured",
+  "scope": "synthetic-realtime-account",
+  "source": "reviewed-fixture",
+  "account": "org",
+  "profile": "supabase-realtime-pro-overages",
+  "budget": 12,
+  "window": {
+    "start": "2026-11-01T00:00:00Z",
+    "end": "2026-11-03T00:00:00Z"
+  },
+  "messages": {
+    "coverage": "complete",
+    "counts": {
+      "postgres_deliveries": 4000000,
+      "broadcast_sends": 600000,
+      "broadcast_deliveries": 500000,
+      "other_rated_messages": 0
+    }
+  },
+  "connections": {
+    "coverage": "complete",
+    "projects": [
+      "listings",
+      "project-1"
+    ],
+    "buckets": [
+      {
+        "through": "2026-11-02T00:00:00Z",
+        "peaks": {
+          "project-1": 0,
+          "listings": 450
+        }
+      },
+      {
+        "through": "2026-11-03T00:00:00Z",
+        "peaks": {
+          "project-1": 450,
+          "listings": 0
+        }
+      }
+    ]
+  }
+}

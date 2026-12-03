@@ -12,6 +12,19 @@ The Usage dashboard's total egress includes cached traffic. Its separate cached 
 
 Run `python3 scripts/frugal.py import-supabase envelope.json` on a reviewed transcription. Use the reconciliation format below with an extra `account` alias and no `required` field. Record `account/total_egress_gb` and `account/cached_egress_gb` in `GB` as `observability`. The command keeps the original readings under `reported` and puts the split under `estimates`. If the cached value is missing or incompatible, uncached usage stays unknown. Keep a separate billing source for gating actual cost.
 
+## Measure and price Realtime
+
+Supabase bills message deliveries and the sum of each project's peak successful connections for the billing cycle. For database changes, count every delivered copy. For Broadcast, count the original send and every delivery, including server subscribers and self-delivery when enabled. Supply a separate reviewed count for Presence and other rated messages. Report that class as unknown when you only have raw events. [Message usage](https://supabase.com/docs/guides/platform/manage-your-usage/realtime-messages) · [Connection peaks](https://supabase.com/docs/guides/platform/manage-your-usage/realtime-peak-connections)
+
+Use one organization alias and one billing window with `rate-supabase-realtime`. Supply the reviewed disjoint message counters and the participating project aliases. Each `buckets` item covers the previous endpoint through its `through` time and provides each project's maximum in the interval. Use explicit nulls or leave absent peaks unreported. Indicate partial coverage if readings are sampled, projects are missing, or messages do not cover the full window. The tool returns lower bounds for incomplete meters. Tag models as `projected` and reviewed measurements as `measured`.
+
+```sh
+python3 scripts/frugal.py rate-supabase-realtime examples/supabase-realtime-usage.json > /tmp/realtime-usage.json
+python3 scripts/frugal.py quote-usage-bounds /tmp/realtime-usage.json --as-of 2026-12-03
+```
+
+The synthetic example totals 5.1 million Realtime messages and 900 project peak connections, with modeled overages of $12.50. The two project peaks happen in different buckets. A single organization-wide simultaneous peak would have missed the $10 connection charge. The Free profile covers its included usage and leaves excess charges unknown. The paid overage profile omits the subscription, compute and egress. Price those separately under the same organization and cycle, and confirm that the plan allows the modeled usage. Realtime data sent to clients can also incur egress. [Realtime tariff](https://supabase.com/docs/guides/realtime/pricing) · [Egress definitions](https://supabase.com/docs/guides/platform/manage-your-usage/egress#realtime-egress) · [Composition evidence](../rsi/evidence/supabase-realtime-usage-rating.json)
+
 ## Price Supabase Log Drains
 
 Run `python3 scripts/frugal.py estimate examples/supabase-log-drain-workload.json --as-of 2026-12-02` to price configured hours and event packages. Use one `supabase-log-drain` alias per configured drain and keep its hours and events separate from other drains. Supply reviewed billed hours if usage spans multiple activation periods. Supabase rounds partial hours and separately bills whole million-event packages. The posted hourly rate can produce fractional cents in estimates. [Official add-on tariff](https://supabase.com/docs/guides/platform/manage-your-usage/log-drains)
