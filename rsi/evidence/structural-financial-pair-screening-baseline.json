@@ -1,0 +1,29 @@
+{
+  "candidate_base": "5750fc8b4b244bc584e185cb2b3318d4c8c8f0d0",
+  "candidate_dirty": false,
+  "elapsed_ms": 1,
+  "passed": null,
+  "protocol_anchor": "5750fc8b4b244bc584e185cb2b3318d4c8c8f0d0",
+  "protocol_digest": "2f0de2e95f5843261d7b08beac949afd5c7a798ee749a9db3f2905d0f709ac6d",
+  "rows": {
+    "allowance-inactive": null,
+    "bounded": null,
+    "denominator": null,
+    "fixed-factor": null,
+    "invalid-syntax": null,
+    "product": null,
+    "purely-additive": null,
+    "seeded": {
+      "cases": 100,
+      "lexical_misses": 100,
+      "matched": 0,
+      "targets": "fbf047d0653cd386266e6a2f399a5e0858ae546e109d7ff78b9115770c563bfe"
+    },
+    "separate-with-credit": null,
+    "stale-pricing": null,
+    "sum-through-allowance": null
+  },
+  "suite": "structural-financial-pair-screening",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
