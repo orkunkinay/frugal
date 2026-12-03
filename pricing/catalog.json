@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": "2026-12-03.1",
+  "revision": "2026-12-03.2",
   "profiles": {
     "vercel-hobby": {
       "currency": "USD",
@@ -279,6 +279,37 @@
               "up_to": null,
               "price": "1",
               "per": 1000000
+            }
+          ]
+        }
+      }
+    },
+    "cloudflare-d1-storage-paid": {
+      "currency": "USD",
+      "retrieved": "2026-12-03",
+      "valid_days": 60,
+      "fixed": 0,
+      "sources": [
+        "https://developers.cloudflare.com/d1/platform/pricing/"
+      ],
+      "meters": {
+        "d1_storage_gb_month": {
+          "unit": "GB-month",
+          "included": 5,
+          "tiers": [
+            {
+              "up_to": null,
+              "price": "0.75"
+            }
+          ]
+        },
+        "d1_databases": {
+          "unit": "count",
+          "included": 100000,
+          "tiers": [
+            {
+              "up_to": null,
+              "price": "0.10"
             }
           ]
         }
