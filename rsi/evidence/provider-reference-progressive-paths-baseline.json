@@ -1,0 +1,127 @@
+{
+  "candidate_base": "a7199063455070a64c388d7677b8600fc073d57d",
+  "candidate_dirty": false,
+  "elapsed_ms": 665,
+  "passed": null,
+  "protocol_anchor": "a7199063455070a64c388d7677b8600fc073d57d",
+  "protocol_digest": "a4484113d2bedf154e3c19a9d30d146cf3f9161e122f5a4f4d723d32093b9689",
+  "rows": {
+    "add-or-update-a-provider": {
+      "body_retained": true,
+      "digest": "bd2193d4108c27ac5a7025e26854c2e6d00d25a83ed5ff1a4fd2130a4e61e181",
+      "external": null,
+      "tokens": 11523
+    },
+    "check-how-much-ranked-routes-explain": {
+      "body_retained": true,
+      "digest": "c60ad96bc6305307855df94f9a429a8bae089ff8eef0973fa67921dff46b2fca",
+      "external": null,
+      "tokens": 11523
+    },
+    "check-vercel-flat-rate-cdn-capacity": {
+      "body_retained": true,
+      "digest": "a56816769e7bb7e4d4451af2999771ac0e258212523a308121fe61412bd51c3c",
+      "external": null,
+      "tokens": 11523
+    },
+    "cloudflare-workers-analytics": {
+      "body_retained": true,
+      "digest": "ca422e07ab60b9020013ee6852c1c9f41d3080ef79853b0b4f71add0d35971ea",
+      "external": null,
+      "tokens": 11523
+    },
+    "compare-storage-commitments-by-cohort": {
+      "body_retained": true,
+      "digest": "dc4cf35230a2f690f0f6eccfe00c6b92577db8ca368ce08abd383f9aa0acf646",
+      "external": null,
+      "tokens": 11523
+    },
+    "import-r2-operation-analytics": {
+      "body_retained": true,
+      "digest": "2de5a61059cfbea9603a13497551ca55b6a92ac785f90f112bebf4e422b3a3b0",
+      "external": null,
+      "tokens": 11523
+    },
+    "overview": {
+      "body_retained": true,
+      "digest": "64419db5144100d99830b7c69e2d7e27981591318f9f728af0eb10816ad3b552",
+      "external": null,
+      "tokens": 11523
+    },
+    "postgresql-query-plan-evidence": {
+      "body_retained": true,
+      "digest": "b4e10cc6da6598bffb601aa2f83bcd3ae2bd1de05361774ac45467b6aed1f462",
+      "external": null,
+      "tokens": 11523
+    },
+    "price-cloudflare-observability": {
+      "body_retained": true,
+      "digest": "31c743c9f39cb292ad83f81e567d285648d7d4f8c49dcbcbf9b0e99a950832ef",
+      "external": null,
+      "tokens": 11523
+    },
+    "price-cloudflare-queues": {
+      "body_retained": true,
+      "digest": "6521536d2dc6876fc6b072b223edfb529c1ec0dd2fe25fb2e8ae7b29d545e059",
+      "external": null,
+      "tokens": 11523
+    },
+    "price-cloudflare-r2-storage": {
+      "body_retained": true,
+      "digest": "5cd6fdeb66ee225149dd859644794dd6cd36d5167acdb9368fc4d06382a4d353",
+      "external": null,
+      "tokens": 11523
+    },
+    "price-supabase-log-drains": {
+      "body_retained": true,
+      "digest": "1659d08a841f98d06f770da08bf5bfbdb4917d8db679ac0a20fafaa96a2b33c4",
+      "external": null,
+      "tokens": 11523
+    },
+    "price-vercel-image-optimization": {
+      "body_retained": true,
+      "digest": "3530d930f9d7aae4504e5eeb8cd3105aaf045d3b9acf3cf9ccf7a7dce68290f9",
+      "external": null,
+      "tokens": 11523
+    },
+    "reconcile-measurements-before-pricing": {
+      "body_retained": true,
+      "digest": "5ac517355ba30887dafb998a22d54a0c7490f7116de954da16d1ebfe6ebb4562",
+      "external": null,
+      "tokens": 11523
+    },
+    "replay-standard-storage-peaks": {
+      "body_retained": true,
+      "digest": "724752c6c35dc1dff6caa8d541564f999fb61a82c62cff74ccaf66619d1a7eb7",
+      "external": null,
+      "tokens": 11523
+    },
+    "review-text-inference-token-usage": {
+      "body_retained": true,
+      "digest": "38c42bb2c1c80eed011720dc4895f047867d8d3c01c6d46b16d1cd7ea656c1be",
+      "external": null,
+      "tokens": 11523
+    },
+    "supabase-dashboard-egress": {
+      "body_retained": true,
+      "digest": "eb6cd03b048ba0525b945b3a5196115c800f2a3ae51b927165430b5eab33a8c9",
+      "external": null,
+      "tokens": 11523
+    },
+    "trace-a-particular-route": {
+      "body_retained": true,
+      "digest": "ed487164ce1372e6fde1701610b7a6ebc4f8c73a6dfbd20543692dad064ae442",
+      "external": null,
+      "tokens": 11523
+    },
+    "vercel-collection": {
+      "body_retained": true,
+      "digest": "ade1a2853f76ede1d432f60143aa3d802af5de5d37d2ac43599a53d536448557",
+      "external": null,
+      "tokens": 11523
+    }
+  },
+  "suite": "provider-reference-progressive-paths",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
