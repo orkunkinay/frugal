@@ -691,6 +691,7 @@
       "suite": "inactive-tariff-pair-pruning"
     },
     "joint-affine-account-curves": {
+      "baseline_commit": "0478e207c132c646eadf357c6f2e1cd1aff324e1",
       "estimate": {
         "confidence": ".84",
         "effort_usd": 2,
@@ -704,8 +705,12 @@
         "seconds": 60,
         "tokens": 8500
       },
+      "evidence": "rsi/evidence/joint-affine-account-curves.json",
+      "evidence_sha256": "a349d8daacfcf4441cba2ffeb0dd01c7a18b7d05bbd649cc858903040fcdc99c",
+      "experiment_elapsed_ms": "726",
       "hypothesis": "Joint linear resource growth can change the winning architecture more than once. Build the combined account charge curve with a single credit pool rather than pricing correlated meters independently.",
-      "status": "queued",
+      "protocol_anchor": "d7f42e5471c57d2efd99aaad33e981d34cb2f684",
+      "status": "accepted",
       "suite": "joint-affine-account-curves"
     },
     "joint-increment-shared-credit": {

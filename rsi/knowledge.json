@@ -403,6 +403,19 @@
         "architecture"
       ]
     },
+    "pool-credits-before-comparing-joint-demand-growth": {
+      "conditions": "The joint curve prototype requires continuously priced affine meters with matching demand. Build the credit threshold from all eligible meters in one account. Keep independent accounts and unavailable prices separate. Compare actual measured demand before making a production choice.",
+      "evidence": "rsi/evidence/joint-affine-account-curves.json",
+      "lesson": "Eighty exhaustive comparisons matched with 18,532 meter evaluations instead of 93,009. A hypothetical D1 model with two archived inserts per listing batch favored the partial index through 57 batches and from 406,965 onward, with the full index cheaper in between.",
+      "status": "validated",
+      "tags": [
+        "analysis",
+        "architecture",
+        "billing",
+        "d1",
+        "pricing"
+      ]
+    },
     "preserve-verified-token-partition-totals": {
       "conditions": "Use opt-in token partitions from reviewed usage for one model and rate class. Known cache-write totals can constrain unknown lifetimes separately. Pass a local tariff and reconcile other meters separately; the importer keeps partial coverage.",
       "evidence": "rsi/evidence/token-usage-partition-handoff.json",
