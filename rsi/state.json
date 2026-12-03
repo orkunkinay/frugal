@@ -727,6 +727,7 @@
       "suite": "materialized-in-flight-slots"
     },
     "next-static-build-fetch-evidence": {
+      "baseline_commit": "8d684859461656ecf2b80659fa4e4ff34c0a0d75",
       "estimate": {
         "confidence": ".88",
         "effort_usd": 2,
@@ -740,8 +741,12 @@
         "seconds": 90,
         "tokens": 5900
       },
+      "evidence": "rsi/evidence/next-static-build-fetch-evidence.json",
+      "evidence_sha256": "01451406141b59b19cd214b3e92486c3af1db73fedf04dd2f8e22f88046f36b7",
+      "experiment_elapsed_ms": "32",
       "hypothesis": "A narrowly scoped static signal can locate directly visible HTTP fetches during Next.js route generation without extra source reads or mistaking runtime page requests for build work.",
-      "status": "queued",
+      "protocol_anchor": "bb5e3eeab7838d4231cd499f49d1b864ffb680c1",
+      "status": "accepted",
       "suite": "next-static-build-fetch-evidence"
     },
     "next-static-route-catalog": {
