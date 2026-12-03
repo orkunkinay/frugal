@@ -9,5 +9,15 @@
     {"action": "GetObject", "interface": "Workers", "status": null, "response_content_length": 4096},
     {"action": "HeadObject", "interface": "S3", "status": 200, "response_content_length": null},
     {"action": "DeleteObject", "interface": "S3", "status": 204, "response_content_length": 0}
-  ]
+  ],
+  "failure_responses": {
+    "account": "storage",
+    "scope": "synthetic-view",
+    "window": {"start": "2026-12-01T00:00:00Z", "end": "2026-12-02T00:00:00Z"},
+    "groups": [
+      {"action": "PutObject", "status": 412, "error_code": "PreconditionFailed", "count": 15},
+      {"action": "PutObject", "status": 403, "error_code": "AccessDenied", "count": 2},
+      {"action": "PutObject", "status": 503, "error_code": null, "count": 1}
+    ]
+  }
 }
