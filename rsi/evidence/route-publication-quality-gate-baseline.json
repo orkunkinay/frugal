@@ -1,0 +1,56 @@
+{
+  "candidate_base": "28d94eadbe110001b13957d9478231f4e2b1575b",
+  "candidate_dirty": false,
+  "elapsed_ms": 1,
+  "passed": null,
+  "protocol_anchor": "28d94eadbe110001b13957d9478231f4e2b1575b",
+  "protocol_digest": "3e85f4027aedd08da03a76c8b18ed022505a55130666c158c9c5c16c5a8dfb3e",
+  "rows": {
+    "cli": null,
+    "generated": {
+      "cases": 120,
+      "oracle": "16be8eaeb35b1713257ed6b1f62342320f4fb2310ccf4336b0a448bcf5731722",
+      "parity": 120,
+      "skipped": 0
+    },
+    "incomplete": {
+      "details": null,
+      "starts": 1,
+      "status": "unresolved"
+    },
+    "invalid": null,
+    "reordered": {
+      "details": null,
+      "starts": 1,
+      "status": "pass"
+    },
+    "revision-mismatch": {
+      "details": null,
+      "starts": 1,
+      "status": "fail"
+    },
+    "same-count-substitution": {
+      "details": null,
+      "starts": 1,
+      "status": "fail"
+    },
+    "truncated": {
+      "details": null,
+      "starts": 1,
+      "status": "fail"
+    },
+    "unexpected-partial": {
+      "details": null,
+      "starts": 1,
+      "status": "fail"
+    },
+    "unknown-revision": {
+      "details": null,
+      "starts": 1,
+      "status": "unresolved"
+    }
+  },
+  "suite": "route-publication-quality-gate",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
