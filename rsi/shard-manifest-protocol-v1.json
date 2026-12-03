@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "suites": {
+    "shard-manifest-revalidation": {
+      "scenarios": [
+        "warm-stable", "sparse-change", "cold", "all-changed", "authoritative-removal",
+        "truncated-index", "corrupt-origin", "corrupt-memory", "foreign-scope"
+      ],
+      "quality": "Keep independently required publication contents and scope identical while comparing conditional GETs with a trusted content digest manifest. Preserve previous data after rejection. Count actual HTTP response bodies, status and header bytes and include cold, high-churn, missing and corrupted input cases.",
+      "cases": {
+        "warm-stable": {"groups": 8},
+        "sparse-change": {"groups": 8, "changes": 1},
+        "cold": {"groups": 8, "cold": true},
+        "all-changed": {"groups": 8, "changes": 8},
+        "authoritative-removal": {"groups": 8, "remove": true},
+        "truncated-index": {"groups": 8, "omit_entry": true},
+        "corrupt-origin": {"groups": 8, "corrupt_origin": true},
+        "corrupt-memory": {"groups": 8, "corrupt_memory": true},
+        "foreign-scope": {"groups": 8, "deny": true}
+      },
+      "criteria": {
+        "warm-stable": {"requests": [9, 1], "reason": null, "response_bytes": "lower"},
+        "sparse-change": {"requests": [9, 2], "reason": null, "response_bytes": "lower"},
+        "cold": {"requests": [9, 9], "reason": null, "response_bytes": "higher"},
+        "all-changed": {"requests": [9, 9], "reason": null, "response_bytes": "higher"},
+        "authoritative-removal": {"requests": [8, 1], "reason": null, "response_bytes": "lower"},
+        "truncated-index": {"requests": [8, 1], "reason": "incomplete-publication"},
+        "corrupt-origin": {"requests": [9, 2], "reason": "corrupt-response"},
+        "corrupt-memory": {"requests": [9, 2], "reason": null, "response_bytes": "lower"},
+        "foreign-scope": {"requests": [1, 1], "reason": "scope-denied"}
+      }
+    }
+  }
+}
