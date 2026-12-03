@@ -13,6 +13,9 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "constrained-queue-pace-selection": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                         "benchmarks/frozen_checked.py", "engine/git_access.py",
+                                         "benchmarks/fixtures/empty_queue_pacing.py"),
     "bounded-empty-queue-polling": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                    "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "bounded-serialized-lesson-context": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -275,6 +278,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "constrained-queue-pace-selection": ("rsi/queue-pace-selection-protocol-v1.json",
+                                         "benchmarks/rsi_queue_pace_selection.py"),
     "bounded-empty-queue-polling": ("rsi/empty-queue-pacing-protocol-v1.json",
                                    "benchmarks/rsi_empty_queue_pacing.py"),
     "bounded-serialized-lesson-context": ("rsi/lesson-byte-budget-protocol-v1.json",
@@ -995,6 +1000,21 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "constrained-queue-pace-selection":
+            passed = all(rows[name]["candidate"] == rows[name]["reference"]
+                         and reference[name]["candidate"] is None
+                         and all(rows[name][key] == reference[name][key] for key in ("reference", "baseline", "tail_rejected"))
+                         for name in contract["named"])
+            seeded, old = rows["seeded"], reference["seeded"]
+            passed &= (rows["idle"]["candidate"]["selected"] == ["fixed", 8]
+                       and rows["tight-burst"]["candidate"]["selected"][0] == "backoff"
+                       and rows["outage-impossible"]["candidate"]["selected"] is None
+                       and rows["hard-tail"]["tail_rejected"] > 0
+                       and rows["restart-burst"]["candidate"]["selected"] is not None
+                       and seeded["cases"] == seeded["matched"] == contract["trials"]
+                       and all(seeded[key] == old[key] for key in ("reference_digest", "unreachable", "hard_tail"))
+                       and contract["minimum_fewer"] <= seeded["fewer"] <= seeded["cases"] - seeded["unreachable"]
+                       and contract["minimum_unreachable"] <= seeded["unreachable"] <= seeded["cases"])
         elif suite == "bounded-empty-queue-polling":
             passed = all(rows[name]["adaptive"] == rows[name]["reference"] and rows[name]["adaptive"]["same"] is True
                          and reference[name]["adaptive"] is None
