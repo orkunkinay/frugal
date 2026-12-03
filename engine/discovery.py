@@ -44,6 +44,12 @@ RULES = {
                       "Pause on hidden tabs, deduplicate, or use change events.",
                       "Pausing increases staleness. Push adds connections and reconnect work.",
                       "Record requests per visible and hidden session over a fixed duration."),
+    "background-query-polling": ("medium", "high", "low",
+                                 "A TanStack React query explicitly enables recurring background refresh.",
+                                 "active query keys across clients × hidden seconds / interval × delivered fetch fraction",
+                                 "Count physical fetches during hidden sessions. Review whether background updates are required.",
+                                 "Pausing refresh can delay time-sensitive data. Verify the first result after returning to the page.",
+                                 "Replay known visibility changes and count actual query function calls with matching freshness."),
     "loop-query": ("medium", "high", "medium", "A loop body contains a query or outbound request.",
                    "requests × items × calls per item",
                    "Batch lookups, bound per-item work, or use a joined query.",
@@ -1312,6 +1318,11 @@ def scan(root, base=None, *, focus=False, brief=None):
                     truncated = True
                 observations.extend(("network-timer", bisect_right(starts, marker.start()))
                                     for marker in timers[:MAX_SIGNALS_PER_FILE] if js_timer_network(code, source, marker))
+            if "refetchIntervalInBackground" in source and "@tanstack/react-query" in source:
+                from .tanstack import background_polling_sites
+
+                observations.extend(("background-query-polling", bisect_right(starts, position))
+                                    for position in islice(background_polling_sites(source, code), MAX_SIGNALS_PER_FILE + 1))
             if "blockConcurrencyWhile" in code and "cloudflare:workers" in source:
                 from .durable_gates import gated_external_waits
 
