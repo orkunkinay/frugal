@@ -654,6 +654,8 @@ Native Vercel discovery now reads declared image controls from existing `vercel.
 
 Guided retrieval now selects image lessons from native Vercel width declarations or an explicit image topic. Generic scans and custom transformer signals continued to return general guidance. The 12 controls took 4 ms and preserved explicit focus, the byte cap and trace attribution. Using the active lesson sets at `c7596eb` and `7ae7f44`, the pretty-printed response for a generic Vercel report fell from 3,774 to 2,246 bytes. The image fixture selected all three relevant lessons when the limit allowed them. These are serialized context bytes. [Guidance evidence](../rsi/evidence/guided-vercel-image-context.json)
 
+The first eight high-ranked findings can repeat the same problem and hide guidance for another cost driver. Guided retrieval now examines at most 64 findings and stops after eight add new topics. The generated fixture returned the expected guidance in 100 of 100 cases, up from 33. Short inputs and the exact response byte cap still matched. The suite took 3 ms. The change is bounded by the supplied report and does not measure how often production audits contain this pattern. [Finding coverage evidence](../rsi/evidence/bounded-finding-topic-diversity.json)
+
 Structured Wrangler declarations identified all seven R2 examples and excluded ten unsupported or irrelevant cases. JSON, JSONC, TOML, named environments and separate workspace projects preserved ordinary Workers discovery and source read counts. The local suite took 11 ms. Config discoveries establish possible resources, with the deployed environment and actual usage requiring separate evidence. [Binding evidence](../rsi/evidence/wrangler-r2-declaration-discovery.json)
 
 The offline R2 Analytics importer groups reviewed action counts as Class A, Class B, free actions, or unclassified attempts. It kept a genuine zero, disclosed possible truncation and suppressed private unknown labels. In the mixed fixture it reported 23 Class A attempts and 25.5 Class B attempts from the adaptive export. All four billed operation quantities stayed unknown. Seventeen controls preserved the ordinary Workers import. The local suite took 1 ms. [Analytics import evidence](../rsi/evidence/r2-action-analytics-import.json) · [Cloudflare operations dataset](https://developers.cloudflare.com/r2/platform/metrics-analytics/#operations-dataset)
@@ -911,6 +913,7 @@ python3 benchmarks/rsi_vercel_image_pricing.py --anchor 94ad79d --baseline 71534
 python3 benchmarks/rsi_vercel_image_observability.py --anchor 2271c9d --baseline 3e968da
 python3 benchmarks/rsi_vercel_image_discovery.py --anchor 8ab49af --baseline b35b220
 python3 benchmarks/rsi_vercel_image_context.py --anchor 30796d4 --baseline 03ccf67
+python3 benchmarks/rsi_finding_topic_diversity.py --anchor 0fcfb78 --baseline f131cb2
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
