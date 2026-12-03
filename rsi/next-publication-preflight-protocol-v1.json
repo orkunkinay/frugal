@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "suites": {
+    "next-publication-preflight": {
+      "scenarios": ["complete", "truncated", "changed-upstream", "renderer-drops"],
+      "quality": "Compile genuine locked Next.js static exports with and without a preflight. Skip the compiler for a provably truncated input, keep full output for a build consuming the exact reviewed bytes after upstream changes, and continue rejecting missing renderer output after a valid preflight.",
+      "next": "16.4.6",
+      "reference": {"generation": "catalog-7", "route_keys": ["/catalog/amber", "/catalog/blue"]},
+      "cases": {
+        "complete": {"initial": ["/catalog/amber", "/catalog/blue"]},
+        "truncated": {"initial": ["/catalog/amber"]},
+        "changed-upstream": {"initial": ["/catalog/amber", "/catalog/blue"], "replacement": ["/catalog/amber"]},
+        "renderer-drops": {"initial": ["/catalog/amber", "/catalog/blue"], "renderer_drops": true}
+      },
+      "expected": {
+        "complete": [
+          ["pass", 1, 2, null, "pass", false, true],
+          ["pass", 1, 2, "pass", "pass", false, true]
+        ],
+        "truncated": [
+          ["fail", 1, 1, null, "fail", false, true],
+          ["fail", 0, null, "fail", null, false, null]
+        ],
+        "changed-upstream": [
+          ["fail", 1, 1, null, "fail", true, true],
+          ["pass", 1, 2, "pass", "pass", true, false]
+        ],
+        "renderer-drops": [
+          ["fail", 1, 1, null, "fail", false, true],
+          ["fail", 1, 1, "pass", "fail", false, true]
+        ]
+      }
+    }
+  }
+}

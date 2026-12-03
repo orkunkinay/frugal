@@ -703,6 +703,24 @@
       "status": "queued",
       "suite": "materialized-in-flight-slots"
     },
+    "next-publication-preflight": {
+      "estimate": {
+        "confidence": ".93",
+        "effort_usd": 2,
+        "experiment_usd": 0,
+        "generalisability": ".83",
+        "impact_usd": 41,
+        "implementation_usd": 4,
+        "information_usd": 16,
+        "risk": "low",
+        "risk_usd": 2,
+        "seconds": 100,
+        "tokens": 5600
+      },
+      "hypothesis": "An early check and isolated handoff of the exact reviewed route snapshot can avoid wasted real compiler work and keep downstream rendered-route validation intact.",
+      "status": "queued",
+      "suite": "next-publication-preflight"
+    },
     "next-static-build-fetch-evidence": {
       "baseline_commit": "8d684859461656ecf2b80659fa4e4ff34c0a0d75",
       "estimate": {
@@ -1410,29 +1428,6 @@
       "protocol_anchor": "94ad79da46ba2867569f679743d23a9c4a4886cc",
       "status": "accepted",
       "suite": "vercel-image-optimization-tariff"
-    },
-    "wrangler-durable-object-export-evidence": {
-      "baseline_commit": "2fafd4f7769f17544132d4ad82fdc2405c9f2bea",
-      "estimate": {
-        "confidence": ".9",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".79",
-        "impact_usd": 58,
-        "implementation_usd": 5,
-        "information_usd": 22,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 45,
-        "tokens": 6000
-      },
-      "evidence": "rsi/evidence/wrangler-durable-object-export-evidence.json",
-      "evidence_sha256": "bb9d7d1d75e243ce940bd71a58c3240d746b8376b8ceff69e74e03abac226ac4",
-      "experiment_elapsed_ms": "13",
-      "hypothesis": "Declarative Wrangler class exports can identify SQLite storage and lifecycle intents even without a binding, while leaving actual deployments and usage unknown.",
-      "protocol_anchor": "866b780e69358031ae96942f1b4d2c506692f033",
-      "status": "accepted",
-      "suite": "wrangler-durable-object-export-evidence"
     },
     "wrangler-kv-binding-evidence": {
       "baseline_commit": "651494193dd1b90ceffd29c141f92d128766e102",

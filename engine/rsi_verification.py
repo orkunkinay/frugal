@@ -67,6 +67,9 @@ FROZEN_INPUTS = {
                                             "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "route-publication-quality-gate": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                        "benchmarks/frozen_checked.py", "engine/git_access.py"),
+    "next-publication-preflight": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
+                                    "engine/git_access.py", "benchmarks/next_build_local/package-lock.json",
+                                    "benchmarks/next_build_local/package.json"),
     "daily-quota-window-bounds": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
                                   "engine/git_access.py"),
     "daily-quota-unavoidable-operations": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -625,6 +628,8 @@ SUITES = {
                                             "benchmarks/rsi_publication_transfer_encoding.py"),
     "route-publication-quality-gate": ("rsi/route-publication-gate-protocol-v1.json",
                                        "benchmarks/rsi_route_publication_gate.py"),
+    "next-publication-preflight": ("rsi/next-publication-preflight-protocol-v1.json",
+                                    "benchmarks/rsi_next_publication_preflight.py"),
     "daily-quota-window-bounds": ("rsi/daily-quota-windows-protocol-v1.json", "benchmarks/rsi_daily_quota_windows.py"),
     "daily-quota-unavoidable-operations": ("rsi/daily-quota-unplaced-protocol-v1.json",
                                            "benchmarks/rsi_daily_quota_unplaced.py"),
@@ -1775,6 +1780,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None, wo
             from benchmarks.rsi_route_publication_gate import compare as compare_route_publication
 
             passed = compare_route_publication(rows, reference, contract)
+        elif suite == "next-publication-preflight":
+            from benchmarks.rsi_next_publication_preflight import compare as compare_next_preflight
+
+            passed = compare_next_preflight(rows, reference, contract)
         elif suite == "daily-quota-window-bounds":
             from benchmarks.rsi_daily_quota_windows import compare as compare_daily_quota
 
