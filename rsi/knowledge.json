@@ -292,6 +292,20 @@
         "retrieval"
       ]
     },
+    "historical-workload-mix": {
+      "conditions": "Use final aligned counters across a complete priced scope. A traffic mix that has not occurred can exceed the replay range. Keep the ordinary budget scenario available.",
+      "evidence": "rsi/evidence/aligned-usage-replay.json",
+      "lesson": "Replay the daily rates from the same historical window together. A synthetic workload swap cost $160 per observed mix while concurrent peaks projected $260. All 80 tariff calculations matched.",
+      "requires_evidence_topics": [
+        "historical-mix"
+      ],
+      "status": "validated",
+      "tags": [
+        "historical-mix",
+        "forecasting",
+        "pricing"
+      ]
+    },
     "inspect-tariff-breakpoints-for-architecture-reversals": {
       "conditions": "The prototype requires reviewed affine quantities and a continuous tariff for one meter per alternative. Fixed charges and residual credits are assumptions. Keep billing blocks, missing rates and unsupported coverage unresolved. Exact model crossings do not establish production cost.",
       "evidence": "rsi/evidence/affine-bill-crossover.json",
@@ -706,6 +720,20 @@
         "cloudflare",
         "measurement",
         "observability"
+      ]
+    },
+    "separate-usage-from-tariff-changes": {
+      "conditions": "Use the same billing scope and meter units, final counters, and archived prices reviewed for both whole cycles. Leave unknown crossed quotes and invoice residuals visible.",
+      "evidence": "rsi/evidence/bill-change-attribution.json",
+      "lesson": "Quote each cycle's usage under both reviewed tariffs. In one synthetic case the older rate alone implied a $10 usage decrease, while averaging the two orders assigned a $20 increase to usage.",
+      "requires_evidence_topics": [
+        "bill-change"
+      ],
+      "status": "validated",
+      "tags": [
+        "bill-change",
+        "pricing",
+        "analysis"
       ]
     },
     "shared-credit-multi-meter-increase": {
