@@ -179,7 +179,17 @@
           "known": "443/10",
           "fee": "0"
         }
-      }
+      },
+      "scenarios": [
+        "included",
+        "one-more",
+        "full-month-all-over",
+        "missing-namespace-quantity",
+        "stale",
+        "workers-and-kv",
+        "catalog",
+        "generated"
+      ]
     }
   }
 }
