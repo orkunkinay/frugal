@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "suites": {
+    "reuse-governor-pacing-limits": {
+      "scenarios": ["fallback", "essential", "deferred", "same-second", "boundary", "duplicates", "frozen"],
+      "quality": "Reuse an optional spending ceiling only for the same observed second inside one transaction. Preserve individual clock reads, chosen actions, retry guidance, in-flight limits, duplicate handling, cycle boundaries and durable accounting. Do no extra threshold work for essential or frozen decisions.",
+      "threshold_calls": {"fallback": [4, 1], "essential": [0, 0], "deferred": [3, 1], "same-second": [64, 1], "boundary": [10, 3], "duplicates": [5, 1], "frozen": [0, 0]},
+      "clock_calls": {"fallback": 1, "essential": 1, "deferred": 1, "same-second": 16, "boundary": 4, "duplicates": 2, "frozen": 2},
+      "decisions": {
+        "fallback": [["admitted", "cached", null, true]],
+        "essential": [["admitted", "required", null, true]],
+        "deferred": [["deferred", null, 77, false]],
+        "boundary": [["admitted", "cached", null, true], ["admitted", "cached", null, true], ["admitted", "regular", null, true], ["outside-cycle", null, null, false]],
+        "duplicates": [["admitted", "cached", null, true], ["duplicate", "cached", null, false], ["admitted", "empty", null, true]],
+        "frozen": [["frozen", null, null, false]]
+      }
+    }
+  }
+}

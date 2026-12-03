@@ -1030,6 +1030,24 @@
       "status": "accepted",
       "suite": "reuse-first-matched-sweep-sample"
     },
+    "reuse-governor-pacing-limits": {
+      "estimate": {
+        "confidence": ".97",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".9",
+        "impact_usd": 39,
+        "implementation_usd": 3,
+        "information_usd": 13,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 28,
+        "tokens": 4000
+      },
+      "hypothesis": "Within a locked admission transaction reuse a pacing limit for identical observed timestamps, while keeping the full budget state and clock checks per decision.",
+      "status": "queued",
+      "suite": "reuse-governor-pacing-limits"
+    },
     "reuse-rounded-pricing-curves": {
       "baseline_commit": "76bc71279a74c781f1931c11b650bb7672891ee5",
       "estimate": {
