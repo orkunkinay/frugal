@@ -456,6 +456,17 @@
         "measurement"
       ]
     },
+    "prune-exact-short-queue-groups": {
+      "conditions": "Use an exact search for at most 12 individually feasible hypotheses. Test complete plan identity and preserve visit order. The bounds are independent across resources and the value objective. No measured financial benefit.",
+      "evidence": "rsi/evidence/bounded-exact-queue-search.json",
+      "lesson": "All 88 plans retained the same priorities and budgets. The 80 generated controls fell from 62,794 exhaustive groups to 3,851 combined exact search visits, including any unchanged small-case enumeration.",
+      "status": "validated",
+      "tags": [
+        "scheduling",
+        "overhead",
+        "budget"
+      ]
+    },
     "queue-cadence-with-freshness-gates": {
       "conditions": "Use a set of representative arrival traces, including bursts, idle and recovery, with per-trace p95 and maximum wait. Trace sums weight each supplied window once. Immediate FIFO service and one planned outage per window are modeling assumptions.",
       "evidence": "rsi/evidence/constrained-queue-pace-selection.json",

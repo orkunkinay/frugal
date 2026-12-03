@@ -1,0 +1,648 @@
+{
+  "baseline_commit": "81d21f7c52accbb4e69c45c06a3d49fb96f04467",
+  "candidate_base": "84cfcafa114414b964af869e8b3b8290964e4376",
+  "candidate_dirty": false,
+  "elapsed_ms": 164,
+  "passed": true,
+  "protocol_anchor": "45768920abb93f42296fbe6f01fdd24c67988815",
+  "protocol_digest": "422d18f4b4df5d704fa2ca43e57671ef9640bad9fd43369906b8059c55ecbdda",
+  "rows": {
+    "all-fit": [
+      {
+        "branches": 0,
+        "digest": "6a7292fe708fef233b7973829c5b327527bc9789640b95f1cc9b35f5ea1b2f07",
+        "exact": true,
+        "groups": 0,
+        "median_us": 59.7
+      }
+    ],
+    "equal-value": [
+      {
+        "branches": 10,
+        "digest": "8371aa2bf2137c7b6653d40fc7a28dbd5cd7d3ac0f4a824f00cd086a5dd41ca1",
+        "exact": true,
+        "groups": 0,
+        "median_us": 116.2
+      }
+    ],
+    "fractional": [
+      {
+        "branches": 130,
+        "digest": "16528aee067927711f61b3746c5d2504c3d5b676ff9ccdaac994d9522138e729",
+        "exact": true,
+        "groups": 0,
+        "median_us": 175.0
+      }
+    ],
+    "large-limit": [
+      {
+        "branches": 154,
+        "digest": "ae0bb62b86ed68dcaacc52dea52faec57d4c1baf31761e9ed7902922b5856d9b",
+        "exact": true,
+        "groups": 0,
+        "median_us": 173.0
+      }
+    ],
+    "large-queue": [
+      {
+        "branches": 0,
+        "digest": "41bde0b326bd44eb6933ea3ebe2ba8495257450b6c3601084967862fd757d9fa",
+        "exact": true,
+        "groups": 0,
+        "median_us": 314.0
+      }
+    ],
+    "late-optimum": [
+      {
+        "branches": 81,
+        "digest": "98058e725dbb575817f880110d2578e18b2640f27aa5f035ba563ff343b63b0e",
+        "exact": true,
+        "groups": 0,
+        "median_us": 141.6
+      }
+    ],
+    "seeded": [
+      {
+        "branches": 22,
+        "digest": "328a68b3bb578d18b33654bf96adaaa247f7866e52bae98eabae928326fc4e8a",
+        "exact": true,
+        "groups": 0,
+        "median_us": 99.1
+      },
+      {
+        "branches": 93,
+        "digest": "9483b61f81d40a668bcc9e5341fabf984e3470dc0a5eb74233590d46a5c338c6",
+        "exact": true,
+        "groups": 0,
+        "median_us": 165.9
+      },
+      {
+        "branches": 0,
+        "digest": "baa9a6fb57707cd86330f1f5014369c4abf7745b86a059cf1b4d915de225a8ae",
+        "exact": true,
+        "groups": 10,
+        "median_us": 77.2
+      },
+      {
+        "branches": 41,
+        "digest": "7001eb95f8811d9d93c82278a5428de2c184ef33ec770333fb604a6411c9930d",
+        "exact": true,
+        "groups": 0,
+        "median_us": 135.6
+      },
+      {
+        "branches": 49,
+        "digest": "1b55b89d3d30f35be90a5235840ad7c323e79753952e1f5ec8bde3bcf0572e32",
+        "exact": true,
+        "groups": 0,
+        "median_us": 134.2
+      },
+      {
+        "branches": 35,
+        "digest": "671c3d9db5dfac714866b74c4997a7d0ad25bbd4ce0c4a15d2e80a3da293a65f",
+        "exact": true,
+        "groups": 0,
+        "median_us": 121.9
+      },
+      {
+        "branches": 0,
+        "digest": "b7e3aa172f34e6eb242870b9e5d701838f3a3bac8d83ac38df4f18849adacfa3",
+        "exact": true,
+        "groups": 11,
+        "median_us": 83.9
+      },
+      {
+        "branches": 51,
+        "digest": "7a8b605e3b6ed3961b36766f23ccddf5b05692e97943b3b40fce24165a8ecd21",
+        "exact": true,
+        "groups": 0,
+        "median_us": 131.6
+      },
+      {
+        "branches": 33,
+        "digest": "89cfbdfa8e0acc98b60e009509d3285b2fa2bc5bf6f000488e205eeaa59279f3",
+        "exact": true,
+        "groups": 0,
+        "median_us": 114.6
+      },
+      {
+        "branches": 30,
+        "digest": "aa73f3dd4fea3c4fe78577fa6554f9305dec4f44d528059eef467d7c1d3818f4",
+        "exact": true,
+        "groups": 0,
+        "median_us": 112.0
+      },
+      {
+        "branches": 0,
+        "digest": "967cd7963430c10ee3b709b11e7b74faa6c1df85a77891630fd6644aace00874",
+        "exact": true,
+        "groups": 66,
+        "median_us": 114.2
+      },
+      {
+        "branches": 23,
+        "digest": "4597f1cece4251b9287fffa60a84baa53f6a4ddab24b41f59c6edd3e758debbe",
+        "exact": true,
+        "groups": 0,
+        "median_us": 127.0
+      },
+      {
+        "branches": 63,
+        "digest": "f75da345679c49665e9c1a7bfc4ff889ce451ed0bae429f036ff22ce5af8c3cf",
+        "exact": true,
+        "groups": 0,
+        "median_us": 128.7
+      },
+      {
+        "branches": 33,
+        "digest": "c2c6f37e90ed5eed6b739ca07eb3c829fd7f4d2c83f6ea8ba873b6e1404a753a",
+        "exact": true,
+        "groups": 0,
+        "median_us": 96.4
+      },
+      {
+        "branches": 0,
+        "digest": "c66a67974f5b5c355f06e3594f448a13f91ba399dc01dd3e41ff33d5db8bce25",
+        "exact": true,
+        "groups": 98,
+        "median_us": 104.7
+      },
+      {
+        "branches": 24,
+        "digest": "b29b653720f508f4d829396fe82e3a35f48d722268f739b27328827ff08d324f",
+        "exact": true,
+        "groups": 0,
+        "median_us": 85.1
+      },
+      {
+        "branches": 0,
+        "digest": "ad161ad4c05782519157534e8c31dde1e31d23d0cdeb2ee9bd0dd32fe94e9caa",
+        "exact": true,
+        "groups": 12,
+        "median_us": 99.9
+      },
+      {
+        "branches": 0,
+        "digest": "7493dfb46902087cf0dc22a0fbd25cc913999630848462c9a961493919421df8",
+        "exact": true,
+        "groups": 45,
+        "median_us": 83.4
+      },
+      {
+        "branches": 0,
+        "digest": "b5cbd647c1620063ca98f9cc77509950965b91096d28efe034e8579d801f10d0",
+        "exact": true,
+        "groups": 127,
+        "median_us": 120.6
+      },
+      {
+        "branches": 37,
+        "digest": "69ddb40cd9c72db6b465a650fbd1ec63e5f7c5ff21e063c9272eb4444a440d91",
+        "exact": true,
+        "groups": 0,
+        "median_us": 101.2
+      },
+      {
+        "branches": 91,
+        "digest": "5f6a78ba77cc2f8b5c8b13b5c963c6f01731ca7ae8ba5660c67550ce7affdbf2",
+        "exact": true,
+        "groups": 0,
+        "median_us": 156.8
+      },
+      {
+        "branches": 0,
+        "digest": "44ac3f0fdd7d6766f4f72747cffd227d8778943061e52a99a10f4522a305bdcd",
+        "exact": true,
+        "groups": 298,
+        "median_us": 179.5
+      },
+      {
+        "branches": 0,
+        "digest": "417b6c5ebc84e9e19d11558d1380d705ee8589b3b2e4810b267e4597602752c2",
+        "exact": true,
+        "groups": 129,
+        "median_us": 116.4
+      },
+      {
+        "branches": 54,
+        "digest": "3f51cb4feccdc788ad2922280f81e6398261e324cb251617fa2b57d75cca82a1",
+        "exact": true,
+        "groups": 0,
+        "median_us": 140.6
+      },
+      {
+        "branches": 43,
+        "digest": "504df34f913abf5d74fddc38b55b3a21f1c3a8bf7380a4bee194f031effcd9dd",
+        "exact": true,
+        "groups": 0,
+        "median_us": 103.7
+      },
+      {
+        "branches": 0,
+        "digest": "ce8c0d189e1655c9a76ee982f0790958cf16a306cc5be470fa97bed2930432d7",
+        "exact": true,
+        "groups": 298,
+        "median_us": 236.7
+      },
+      {
+        "branches": 20,
+        "digest": "37275831cad7ca6f7fd31cc1adc0854f5cb571b967dc495beeafdb8d3e6fb102",
+        "exact": true,
+        "groups": 0,
+        "median_us": 94.8
+      },
+      {
+        "branches": 16,
+        "digest": "eaa9fd333d0729b70b5968e4e507fae26006bb5aaf8ccafffdc686168d44e9a9",
+        "exact": true,
+        "groups": 0,
+        "median_us": 105.0
+      },
+      {
+        "branches": 59,
+        "digest": "2b67bbb877012e01bbad533f2383cf0f76a7c1703f11d9c2fe19e5d53dbfe8d8",
+        "exact": true,
+        "groups": 0,
+        "median_us": 120.5
+      },
+      {
+        "branches": 19,
+        "digest": "f6de4b82512e0cb6247fab1ec991f0c9a869c1dc66cc63d064704f1c16010e08",
+        "exact": true,
+        "groups": 0,
+        "median_us": 84.8
+      },
+      {
+        "branches": 20,
+        "digest": "ceef3af64e107a20e45c00a2395d33c0031d5846bd980b9242ab949e8a08a16a",
+        "exact": true,
+        "groups": 0,
+        "median_us": 96.0
+      },
+      {
+        "branches": 20,
+        "digest": "0878cbca3304fd7efc0ee5344409fde8cc70cc0d2be7c4bda9886b5aa535d186",
+        "exact": true,
+        "groups": 0,
+        "median_us": 120.1
+      },
+      {
+        "branches": 0,
+        "digest": "22309dcdf02651e43182d06aa06d37a30651136248765e70cadd77bd2e2403ac",
+        "exact": true,
+        "groups": 78,
+        "median_us": 115.2
+      },
+      {
+        "branches": 61,
+        "digest": "53164d881cbfc9984cf4dc183799d7534ec6a30df8c7a4d503f2c022ab730dba",
+        "exact": true,
+        "groups": 0,
+        "median_us": 147.0
+      },
+      {
+        "branches": 0,
+        "digest": "ca76d7d128cb49431b635cccfa6b0903e6602830a6d7acc17fdaee260a442770",
+        "exact": true,
+        "groups": 98,
+        "median_us": 102.3
+      },
+      {
+        "branches": 0,
+        "digest": "c0052cec6f7b3473fa77da51cac7ed7363353b6ff65bfe600b4606a3f6dc6c73",
+        "exact": true,
+        "groups": 11,
+        "median_us": 89.6
+      },
+      {
+        "branches": 0,
+        "digest": "99529b12539e54985218f70efbf3b4b32d13690c462091fa8eee28b985b9b661",
+        "exact": true,
+        "groups": 8,
+        "median_us": 65.5
+      },
+      {
+        "branches": 19,
+        "digest": "24b68398e2aa9cf75a5c9c6b2515551e85d8f8756de4ca0b1dafc98b2a009214",
+        "exact": true,
+        "groups": 0,
+        "median_us": 115.8
+      },
+      {
+        "branches": 50,
+        "digest": "b73bf6e268e48bf77be681aac565f09958bb82239f88fb2505df68b25a62d3fc",
+        "exact": true,
+        "groups": 0,
+        "median_us": 118.0
+      },
+      {
+        "branches": 37,
+        "digest": "1323e0770a280aa7a51325bb95fefcb14e0bf2bf7562b415089806d5753de8dd",
+        "exact": true,
+        "groups": 0,
+        "median_us": 93.1
+      },
+      {
+        "branches": 44,
+        "digest": "cf2c3fd5f06ec3aa524da3779e6514d1921d5f9e694551d8a05e08b7476f26a4",
+        "exact": true,
+        "groups": 0,
+        "median_us": 129.7
+      },
+      {
+        "branches": 0,
+        "digest": "3cd1e2546810617f6a519d623f78a404fc684df9573ce5447da80f16ae2a98e9",
+        "exact": true,
+        "groups": 10,
+        "median_us": 83.0
+      },
+      {
+        "branches": 37,
+        "digest": "0e5b222e5e46b528edf739e23c084f58dc2bba63551e9c16b79de9a061cec9ef",
+        "exact": true,
+        "groups": 0,
+        "median_us": 115.1
+      },
+      {
+        "branches": 54,
+        "digest": "1b7ad1b9bb48d54d0d602f57dafa438a7c9315d4a91d1098f250b6d1b1646ee9",
+        "exact": true,
+        "groups": 0,
+        "median_us": 127.2
+      },
+      {
+        "branches": 19,
+        "digest": "bf052b297deae02d20ef0fd35513c81f7245c345b4b4a10aa464a3e4b2adec1a",
+        "exact": true,
+        "groups": 0,
+        "median_us": 91.3
+      },
+      {
+        "branches": 14,
+        "digest": "46d95cc88647cc9c108fd1ef6a4758e8b89a111032fd0cd0923a275c1b6542c4",
+        "exact": true,
+        "groups": 0,
+        "median_us": 88.9
+      },
+      {
+        "branches": 0,
+        "digest": "699048a101dcb982d58e86111b3309891a743bb7428b19789b9e5994be539eb7",
+        "exact": true,
+        "groups": 92,
+        "median_us": 92.9
+      },
+      {
+        "branches": 0,
+        "digest": "425de9dccc7f978f6bf948c416434ea3911046f7bcce6a87b35845d5ab758f8b",
+        "exact": true,
+        "groups": 9,
+        "median_us": 70.4
+      },
+      {
+        "branches": 0,
+        "digest": "23f7c2f0ba787229d21bce635ee270cb1adb2a724e2292cce165d3b29e9929ca",
+        "exact": true,
+        "groups": 55,
+        "median_us": 92.5
+      },
+      {
+        "branches": 50,
+        "digest": "a032aeb6a60f0fe5c1e1b6a631510ab5abd88e763081ae63e7c98de91788a244",
+        "exact": true,
+        "groups": 0,
+        "median_us": 118.8
+      },
+      {
+        "branches": 58,
+        "digest": "721f65e7865545c69e1a8072f34c43c577bda43a1070d1483d79b13b90da9f15",
+        "exact": true,
+        "groups": 0,
+        "median_us": 122.5
+      },
+      {
+        "branches": 0,
+        "digest": "112e0b23aee2df1a0c2c5a14d3cede3904c5f8b9e937465f659531128621a0ef",
+        "exact": true,
+        "groups": 9,
+        "median_us": 73.8
+      },
+      {
+        "branches": 52,
+        "digest": "15ec1e57363e1311b3bf0e1412338dde9b279b42bcdfe62e44b907c1cefeb260",
+        "exact": true,
+        "groups": 0,
+        "median_us": 104.9
+      },
+      {
+        "branches": 61,
+        "digest": "7e20c78400dc0e75353aac4ebbcd4f54d2894246dbffc451f05d11c9f92f8ee4",
+        "exact": true,
+        "groups": 0,
+        "median_us": 139.9
+      },
+      {
+        "branches": 18,
+        "digest": "986d3a41bea2679c5cd8e9c5e71e42908f4b64ec6c6b3855cd294e25b1ccc8bc",
+        "exact": true,
+        "groups": 0,
+        "median_us": 92.4
+      },
+      {
+        "branches": 58,
+        "digest": "0160e488daabb5d60dff3d89b83ad681cd6faab02d0a75e6cffedd1384644ec4",
+        "exact": true,
+        "groups": 0,
+        "median_us": 159.1
+      },
+      {
+        "branches": 17,
+        "digest": "24fed8d979744f353a8e60aa9a5935d522b2e53865766c1a17030cc7e75b9add",
+        "exact": true,
+        "groups": 0,
+        "median_us": 83.3
+      },
+      {
+        "branches": 0,
+        "digest": "40c6e87b5e51e330db181586e4badc698e70f85adbb8c0d8db80aee3dc3ae70e",
+        "exact": true,
+        "groups": 66,
+        "median_us": 103.5
+      },
+      {
+        "branches": 46,
+        "digest": "ae61386316c95792bc098f9126b320755285196cd55b22b3cecbdb96f52dde10",
+        "exact": true,
+        "groups": 0,
+        "median_us": 119.5
+      },
+      {
+        "branches": 16,
+        "digest": "b7b7772f0694dfbd1cc551634ee3f778a1188ca18f1f2621f4104d0bdfaf7f92",
+        "exact": true,
+        "groups": 0,
+        "median_us": 82.8
+      },
+      {
+        "branches": 0,
+        "digest": "9dea6d725fe6bebcf4105862b942a2884f18d49e8533c8a329a1f34363bb1277",
+        "exact": true,
+        "groups": 8,
+        "median_us": 64.3
+      },
+      {
+        "branches": 23,
+        "digest": "062dfa7e4575a0ee0c33c7849f0bf21eb9bf6b46f36ee0e597e5724eef2292e9",
+        "exact": true,
+        "groups": 0,
+        "median_us": 86.5
+      },
+      {
+        "branches": 61,
+        "digest": "b46811e712fa5613fecb5c92bd00bcf050ff3f013e2ec71ef12680ca48512d94",
+        "exact": true,
+        "groups": 0,
+        "median_us": 106.7
+      },
+      {
+        "branches": 41,
+        "digest": "e4d8404ae3ecbaf46142e90c90b7398846baf963e9e5ff0c912df0ede1732ffc",
+        "exact": true,
+        "groups": 0,
+        "median_us": 103.4
+      },
+      {
+        "branches": 38,
+        "digest": "61c7cf7f278a70b538ee2f6960aaee2f0605961db4adb4fdaf81ffd386a9f178",
+        "exact": true,
+        "groups": 0,
+        "median_us": 99.6
+      },
+      {
+        "branches": 23,
+        "digest": "79c279dcad74e9899c66ab51cd8922b30c773dddd642a33b84e358ce559b9be3",
+        "exact": true,
+        "groups": 0,
+        "median_us": 95.1
+      },
+      {
+        "branches": 0,
+        "digest": "86c9b3184df8f325ddd9f09265045a74b2e7d9827b7d5576e09735b0bcbf36ae",
+        "exact": true,
+        "groups": 9,
+        "median_us": 71.7
+      },
+      {
+        "branches": 25,
+        "digest": "08b8a1f10028e5ef766fd422dc700b741acceb22833a0155449234b32e4d9b57",
+        "exact": true,
+        "groups": 0,
+        "median_us": 107.5
+      },
+      {
+        "branches": 39,
+        "digest": "ac6bec5755848bd16878b58d79286c296052cdb94810ae6c076296622693a30a",
+        "exact": true,
+        "groups": 0,
+        "median_us": 102.0
+      },
+      {
+        "branches": 0,
+        "digest": "3d778482c0eede1919f95b9a936a05336d07b024822f01bad634bc1ce82e254a",
+        "exact": true,
+        "groups": 7,
+        "median_us": 57.9
+      },
+      {
+        "branches": 15,
+        "digest": "567fd3a0d5c70b43365125fecdceb81ed7c7c67cf1b7543dc45b1801e1d1a63b",
+        "exact": true,
+        "groups": 0,
+        "median_us": 83.2
+      },
+      {
+        "branches": 23,
+        "digest": "5747cd2388d5ead35db8e246719379b79d89d682b2d78fbc2f7f99576fcb8ad7",
+        "exact": true,
+        "groups": 0,
+        "median_us": 85.5
+      },
+      {
+        "branches": 53,
+        "digest": "8725336ea4bec6c785c4b5ad2519d8118d6fd8c6d1bdaae5d885d6b1014052c7",
+        "exact": true,
+        "groups": 0,
+        "median_us": 139.5
+      },
+      {
+        "branches": 0,
+        "digest": "52b5adc6dd2db2ead2ef47e3b5f88daa59772b3d2a8704251f753da00c16bc87",
+        "exact": true,
+        "groups": 45,
+        "median_us": 84.8
+      },
+      {
+        "branches": 35,
+        "digest": "2d41ddfd06c61d4cd6ef215734d163750349bae580897975e321b722b0d3e5a8",
+        "exact": true,
+        "groups": 0,
+        "median_us": 109.7
+      },
+      {
+        "branches": 0,
+        "digest": "f343f23d7ef32cc6600c66ee5b085e4f4ba2bf5e8c3a99845c7e500b73d5f257",
+        "exact": true,
+        "groups": 175,
+        "median_us": 148.1
+      },
+      {
+        "branches": 17,
+        "digest": "b0888fe85891e77b651e7c6b3617b8527556de167a8c5ae2318915b7e4cbe834",
+        "exact": true,
+        "groups": 0,
+        "median_us": 83.0
+      },
+      {
+        "branches": 37,
+        "digest": "8393e966c7bf9bbaa1fcc70876be5fbb67f76367532866faa91c4e6870144824",
+        "exact": true,
+        "groups": 0,
+        "median_us": 113.7
+      },
+      {
+        "branches": 0,
+        "digest": "ee279c1bb49b3866872c6f3e5ad2b651580669033cc4c84fe34996f0fb298fa7",
+        "exact": true,
+        "groups": 28,
+        "median_us": 64.8
+      },
+      {
+        "branches": 32,
+        "digest": "a4b8961b002f668289e5b4643986364e10e54a52d2a04e956ff046d7786da1ef",
+        "exact": true,
+        "groups": 0,
+        "median_us": 134.5
+      }
+    ],
+    "small": [
+      {
+        "branches": 0,
+        "digest": "ea1fe945771f2e55f34641a55d28360388e4ada214a8b3f43d3416e572da034a",
+        "exact": true,
+        "groups": 7,
+        "median_us": 29.2
+      }
+    ],
+    "tight": [
+      {
+        "branches": 212,
+        "digest": "72de4766346ec69554e6f92db0db9cdffa491aa52c300693592dcbd3c34761d1",
+        "exact": true,
+        "groups": 0,
+        "median_us": 192.1
+      }
+    ]
+  },
+  "suite": "bounded-exact-queue-search",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
