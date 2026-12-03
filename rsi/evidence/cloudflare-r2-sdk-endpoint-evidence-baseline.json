@@ -1,0 +1,321 @@
+{
+  "candidate_base": "53031408e5c97679e491ed6331f683ab733338fe",
+  "candidate_dirty": false,
+  "elapsed_ms": 86,
+  "passed": null,
+  "protocol_anchor": "53031408e5c97679e491ed6331f683ab733338fe",
+  "protocol_digest": "192f8e5619db5debd5892a097cd8cec09ae4b8ab65d732e1c42d5b8efec895c5",
+  "rows": {
+    "aliased": {
+      "brief_reads": [
+        "client.ts"
+      ],
+      "findings": [],
+      "full_reads": [
+        "client.ts"
+      ],
+      "graph_edge": false,
+      "private": true,
+      "providers": [
+        "object-storage"
+      ],
+      "signals": []
+    },
+    "comment": {
+      "brief_reads": [
+        "client.ts"
+      ],
+      "findings": [],
+      "full_reads": [
+        "client.ts"
+      ],
+      "graph_edge": false,
+      "private": true,
+      "providers": [
+        "object-storage"
+      ],
+      "signals": []
+    },
+    "computed": {
+      "brief_reads": [
+        "client.ts"
+      ],
+      "findings": [],
+      "full_reads": [
+        "client.ts"
+      ],
+      "graph_edge": false,
+      "private": true,
+      "providers": [
+        "object-storage"
+      ],
+      "signals": []
+    },
+    "duplicate": {
+      "brief_reads": [
+        "client.ts"
+      ],
+      "findings": [],
+      "full_reads": [
+        "client.ts"
+      ],
+      "graph_edge": false,
+      "private": true,
+      "providers": [
+        "object-storage"
+      ],
+      "signals": []
+    },
+    "environment-only": {
+      "brief_reads": [
+        "client.ts"
+      ],
+      "findings": [],
+      "full_reads": [
+        "client.ts"
+      ],
+      "graph_edge": false,
+      "private": true,
+      "providers": [
+        "object-storage"
+      ],
+      "signals": []
+    },
+    "fedramp": {
+      "brief_reads": [
+        "client.ts"
+      ],
+      "findings": [],
+      "full_reads": [
+        "client.ts"
+      ],
+      "graph_edge": false,
+      "private": true,
+      "providers": [
+        "object-storage"
+      ],
+      "signals": []
+    },
+    "focused": {
+      "brief_reads": [
+        "client.ts"
+      ],
+      "findings": [],
+      "full_reads": [
+        "client.ts"
+      ],
+      "graph_edge": false,
+      "private": true,
+      "providers": [
+        "object-storage"
+      ],
+      "signals": []
+    },
+    "generic-client": {
+      "brief_reads": [
+        "client.ts"
+      ],
+      "findings": [],
+      "full_reads": [
+        "client.ts"
+      ],
+      "graph_edge": false,
+      "private": true,
+      "providers": [],
+      "signals": []
+    },
+    "host-in-path": {
+      "brief_reads": [
+        "client.ts"
+      ],
+      "findings": [],
+      "full_reads": [
+        "client.ts"
+      ],
+      "graph_edge": false,
+      "private": true,
+      "providers": [
+        "object-storage"
+      ],
+      "signals": []
+    },
+    "late-override": {
+      "brief_reads": [
+        "client.ts"
+      ],
+      "findings": [],
+      "full_reads": [
+        "client.ts"
+      ],
+      "graph_edge": false,
+      "private": true,
+      "providers": [
+        "object-storage"
+      ],
+      "signals": []
+    },
+    "mixed-binding": {
+      "brief_reads": [
+        "client.ts",
+        "wrangler.json"
+      ],
+      "findings": [],
+      "full_reads": [
+        "client.ts",
+        "wrangler.json"
+      ],
+      "graph_edge": false,
+      "private": true,
+      "providers": [
+        "cloudflare",
+        "cloudflare-r2",
+        "object-storage"
+      ],
+      "signals": [
+        {
+          "kind": "r2-binding",
+          "line": 1,
+          "path": "wrangler.json"
+        }
+      ]
+    },
+    "nested-options": {
+      "brief_reads": [
+        "client.ts"
+      ],
+      "findings": [],
+      "full_reads": [
+        "client.ts"
+      ],
+      "graph_edge": false,
+      "private": true,
+      "providers": [
+        "object-storage"
+      ],
+      "signals": []
+    },
+    "non-value-import": {
+      "brief_reads": [
+        "client.ts"
+      ],
+      "findings": [],
+      "full_reads": [
+        "client.ts"
+      ],
+      "graph_edge": false,
+      "private": true,
+      "providers": [
+        "object-storage"
+      ],
+      "signals": []
+    },
+    "other-jurisdiction": {
+      "brief_reads": [
+        "client.ts"
+      ],
+      "findings": [],
+      "full_reads": [
+        "client.ts"
+      ],
+      "graph_edge": false,
+      "private": true,
+      "providers": [
+        "object-storage"
+      ],
+      "signals": []
+    },
+    "property-string": {
+      "brief_reads": [
+        "client.ts"
+      ],
+      "findings": [],
+      "full_reads": [
+        "client.ts"
+      ],
+      "graph_edge": false,
+      "private": true,
+      "providers": [
+        "object-storage"
+      ],
+      "signals": []
+    },
+    "shadowed": {
+      "brief_reads": [
+        "client.ts"
+      ],
+      "findings": [],
+      "full_reads": [
+        "client.ts"
+      ],
+      "graph_edge": false,
+      "private": true,
+      "providers": [
+        "object-storage"
+      ],
+      "signals": []
+    },
+    "spoofed-host": {
+      "brief_reads": [
+        "client.ts"
+      ],
+      "findings": [],
+      "full_reads": [
+        "client.ts"
+      ],
+      "graph_edge": false,
+      "private": true,
+      "providers": [
+        "object-storage"
+      ],
+      "signals": []
+    },
+    "standard": {
+      "brief_reads": [
+        "client.ts"
+      ],
+      "findings": [],
+      "full_reads": [
+        "client.ts"
+      ],
+      "graph_edge": false,
+      "private": true,
+      "providers": [
+        "object-storage"
+      ],
+      "signals": []
+    },
+    "template": {
+      "brief_reads": [
+        "client.ts"
+      ],
+      "findings": [],
+      "full_reads": [
+        "client.ts"
+      ],
+      "graph_edge": false,
+      "private": true,
+      "providers": [
+        "object-storage"
+      ],
+      "signals": []
+    },
+    "us": {
+      "brief_reads": [
+        "client.ts"
+      ],
+      "findings": [],
+      "full_reads": [
+        "client.ts"
+      ],
+      "graph_edge": false,
+      "private": true,
+      "providers": [
+        "object-storage"
+      ],
+      "signals": []
+    }
+  },
+  "suite": "cloudflare-r2-sdk-endpoint-evidence",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
