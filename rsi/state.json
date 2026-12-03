@@ -1140,6 +1140,24 @@
       "status": "accepted",
       "suite": "rounded-marginal-meter-bounds"
     },
+    "single-read-project-aliases": {
+      "estimate": {
+        "confidence": ".96",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".95",
+        "impact_usd": 28,
+        "implementation_usd": 3,
+        "information_usd": 12,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 40,
+        "tokens": 4500
+      },
+      "hypothesis": "Reusing validated source sizes for project configs can remove duplicate local reads without retaining contents or changing graph and byte-cap behavior.",
+      "status": "queued",
+      "suite": "single-read-project-aliases"
+    },
     "sqlite-probe-wall-time": {
       "estimate": {
         "confidence": ".31",

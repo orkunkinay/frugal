@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "suites": {
+    "single-read-project-aliases": {
+      "scenarios": ["ordinary", "scopes", "unreadable", "after-limit", "config-at-limit", "no-config", "monorepo"],
+      "quality": "Preserve byte-for-byte scan output and import topology while eliminating only duplicate project configuration reads. Preserve brief behavior, focused inventory where a project config is missing, invalid and unreadable files, and UTF-8 accounting at the aggregate byte cap.",
+      "cases": {
+        "ordinary": {"modes": {
+          "full": {"saved": 1, "imports": [["file:app/page.ts", "file:lib/feature.ts"]]},
+          "brief": {"saved": 0}
+        }},
+        "scopes": {"modes": {
+          "full": {"saved": 3, "imports": [["file:app/page.ts", "file:lib/feature.ts"], ["file:nested/app/page.ts", "file:nested/lib/feature.ts"]], "entrypoint": true},
+          "brief": {"saved": 0},
+          "focus": {"saved": 1, "imports": [["file:nested/app/page.ts", "file:nested/lib/feature.ts"]]}
+        }},
+        "unreadable": {"modes": {
+          "full": {"saved": 5, "imports": [["file:app/page.ts", "file:lib/feature.ts"]]},
+          "brief": {"saved": 0}
+        }},
+        "after-limit": {"cap": 30, "modes": {
+          "full": {"saved": 0, "imports": [["file:app/page.ts", "file:lib/feature.ts"]], "truncated": true},
+          "brief": {"saved": 0, "truncated": true}
+        }},
+        "config-at-limit": {"cap": 33, "modes": {
+          "full": {"saved": 1, "truncated": true},
+          "brief": {"saved": 0, "truncated": true}
+        }},
+        "no-config": {"modes": {"full": {"saved": 0}, "brief": {"saved": 0}}},
+        "monorepo": {"modes": {"full": {"saved": 24}, "brief": {"saved": 0}}}
+      }
+    }
+  }
+}
