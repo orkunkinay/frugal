@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "suites": {
+    "structural-financial-pair-screening": {
+      "scenarios": [
+        "product",
+        "sum-through-allowance",
+        "separate-with-credit",
+        "denominator",
+        "purely-additive",
+        "allowance-inactive",
+        "stale-pricing",
+        "fixed-factor",
+        "bounded",
+        "invalid-syntax",
+        "seeded"
+      ],
+      "quality": "Suggest bounded pairs from nonlinear terms, shared nonlinear meters and fresh credit pools without quoting or running the numeric model. Preserve independently confirmed price and use interactions, and retain a structural suggestion with zero measured interaction at the chosen endpoints.",
+      "trials": 100,
+      "expected": {
+        "product": [
+          1,
+          0,
+          [
+            [
+              [
+                "frequency",
+                "scale"
+              ],
+              [
+                "nonlinear-term"
+              ]
+            ]
+          ],
+          0,
+          1
+        ],
+        "sum-through-allowance": [
+          1,
+          0,
+          [
+            [
+              [
+                "left",
+                "right"
+              ],
+              [
+                "meter-pricing"
+              ]
+            ]
+          ],
+          0,
+          1
+        ],
+        "separate-with-credit": [
+          1,
+          0,
+          [
+            [
+              [
+                "left",
+                "right"
+              ],
+              [
+                "account-credit"
+              ]
+            ]
+          ],
+          0,
+          1
+        ],
+        "denominator": [
+          1,
+          0,
+          [
+            [
+              [
+                "left",
+                "right"
+              ],
+              [
+                "nonlinear-term"
+              ]
+            ]
+          ],
+          0,
+          1
+        ],
+        "purely-additive": [
+          0,
+          0,
+          [],
+          0,
+          null
+        ],
+        "allowance-inactive": [
+          1,
+          0,
+          [
+            [
+              [
+                "left",
+                "right"
+              ],
+              [
+                "meter-pricing"
+              ]
+            ]
+          ],
+          0,
+          0
+        ],
+        "stale-pricing": [
+          0,
+          0,
+          [],
+          0,
+          null
+        ],
+        "fixed-factor": [
+          0,
+          0,
+          [],
+          0,
+          null
+        ],
+        "bounded": [
+          3,
+          2,
+          [
+            [
+              [
+                "a",
+                "x"
+              ],
+              [
+                "nonlinear-term"
+              ]
+            ]
+          ],
+          0,
+          1
+        ],
+        "invalid-syntax": "invalid"
+      }
+    }
+  }
+}
