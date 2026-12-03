@@ -218,18 +218,6 @@
         "pricing"
       ]
     },
-    "compare-unknown-common-costs": {
-      "conditions": "Use complete models with matched scope, workload demand and billing profiles. The missing fee or shared usage must be common. Keep bill totals unknown. Shared eligible credit can leave the preferred architecture unresolved.",
-      "evidence": "rsi/evidence/conditional-shared-usage-delta.json",
-      "lesson": "Explicitly common unknown charges produced correct cost difference ranges in 100 synthetic comparisons where both bills remained unknown. A difference was actionable in 92. In the matched R2 example an unchanged missing Class B reading preserved a modeled saving of $4.85.",
-      "status": "validated",
-      "tags": [
-        "architecture",
-        "billing",
-        "uncertainty",
-        "model"
-      ]
-    },
     "concurrent-immutable-reuse": {
       "conditions": "Here each authorization and latest-version lookup still runs before reuse. The prototype assumes authorization at request entry, immutable reads and a process-local cache. Treat it as unverified for production costs, durable revocation guarantees and multiple workers.",
       "evidence": "rsi/evidence/concurrent-revision.json",
