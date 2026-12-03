@@ -1,0 +1,104 @@
+{
+  "baseline_commit": "26351ccd15450fc42c958442f5b0fe2e8ce27d5b",
+  "candidate_base": "77883487137c2b7cabf5684729f829522f3e0572",
+  "candidate_dirty": false,
+  "elapsed_ms": 181,
+  "passed": true,
+  "protocol_anchor": "8db805d0e7e8cccefc8f5891bdd3094dcfdbdf28",
+  "protocol_digest": "164b3cf0fbca337b077deebe585cc05972e83054ffd1341d4793103a36f84ff5",
+  "rows": {
+    "certified-separate": {
+      "reduced": {
+        "delay_ms": 1,
+        "replays": 15,
+        "saving_ms": 202
+      },
+      "reference": {
+        "delay_ms": 1,
+        "replays": 15,
+        "saving_ms": 202
+      }
+    },
+    "cpu": {
+      "reduced": {
+        "delay_ms": 0,
+        "replays": 6,
+        "saving_ms": 0
+      },
+      "reference": {
+        "delay_ms": 0,
+        "replays": 12,
+        "saving_ms": 0
+      }
+    },
+    "generated": {
+      "agree": 140,
+      "new_replays": 2240,
+      "old_replays": 8400,
+      "positive": 6
+    },
+    "one-object": {
+      "reduced": {
+        "delay_ms": 0,
+        "replays": 1,
+        "saving_ms": 0
+      },
+      "reference": {
+        "delay_ms": 0,
+        "replays": 1,
+        "saving_ms": 0
+      }
+    },
+    "overlap": {
+      "reduced": {
+        "delay_ms": 3,
+        "replays": 16,
+        "saving_ms": 303
+      },
+      "reference": {
+        "delay_ms": 3,
+        "replays": 60,
+        "saving_ms": 303
+      }
+    },
+    "queueing": {
+      "reduced": {
+        "delay_ms": 0,
+        "replays": 6,
+        "saving_ms": 0
+      },
+      "reference": {
+        "delay_ms": 0,
+        "replays": 12,
+        "saving_ms": 0
+      }
+    },
+    "staggered": {
+      "reduced": {
+        "delay_ms": 0,
+        "replays": 6,
+        "saving_ms": 0
+      },
+      "reference": {
+        "delay_ms": 0,
+        "replays": 12,
+        "saving_ms": 0
+      }
+    },
+    "strict-overlap": {
+      "reduced": {
+        "delay_ms": 0,
+        "replays": 16,
+        "saving_ms": 0
+      },
+      "reference": {
+        "delay_ms": 0,
+        "replays": 60,
+        "saving_ms": 0
+      }
+    }
+  },
+  "suite": "durable-object-placement-search",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
