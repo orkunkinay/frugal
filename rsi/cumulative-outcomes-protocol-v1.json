@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "suites": {
+    "cumulative-outcome-telemetry": {
+      "scenarios": ["warm", "early-loss", "last-loss", "restart-gap", "missing-epoch", "duplicate-reorder", "conflict", "unverified-closure", "sparse", "seeded"],
+      "quality": "Compare the same four outcome counters over explicitly scoped producer generations. Preserve exact counts with observed closing snapshots and reject conflicting sequences. Leave missing closes and generations partial. Measure emitted serialized bytes before delivery. Retain the sparse workload where cumulative metadata is larger. Per-request diagnostics remain a separate stream.",
+      "trials": 80,
+      "minimum_recovered": 30,
+      "expected": {
+        "warm": [[25, 25, 25, 25], true, 0],
+        "early-loss": [[25, 25, 25, 25], true, 0],
+        "last-loss": [[3, 3, 4, 4], false, 0],
+        "restart-gap": [[4, 4, 3, 3], false, 0],
+        "missing-epoch": [[2, 2, 2, 2], false, 0],
+        "duplicate-reorder": [[4, 4, 4, 4], true, 0],
+        "conflict": [[2, 2, 2, 2], false, 1],
+        "unverified-closure": [[4, 4, 4, 4], false, 0],
+        "sparse": [[1, 0, 0, 0], true, 0]
+      }
+    }
+  }
+}

@@ -414,6 +414,24 @@
       "status": "accepted",
       "suite": "continuous-marginal-meter-bounds"
     },
+    "cumulative-outcome-telemetry": {
+      "estimate": {
+        "confidence": ".91",
+        "effort_usd": 6,
+        "experiment_usd": 0,
+        "generalisability": ".94",
+        "impact_usd": 140,
+        "implementation_usd": 16,
+        "information_usd": 52,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 74,
+        "tokens": 8000
+      },
+      "hypothesis": "Bounded cumulative outcome counters can preserve the small set of diagnostic counts across intermediate delivery loss at lower emitted volume, when independent generation end evidence exists.",
+      "status": "queued",
+      "suite": "cumulative-outcome-telemetry"
+    },
     "decision-led-joint-credit-refinement": {
       "baseline_commit": "0870c199838679373f935c26988fd3a0a41bc624",
       "estimate": {
