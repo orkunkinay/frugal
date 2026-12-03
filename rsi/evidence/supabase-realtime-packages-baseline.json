@@ -1,0 +1,31 @@
+{
+  "candidate_base": "c7dc3acd251c03ccd443f57c377ff7311ccc838b",
+  "candidate_dirty": false,
+  "elapsed_ms": 1,
+  "passed": null,
+  "protocol_anchor": "c7dc3acd251c03ccd443f57c377ff7311ccc838b",
+  "protocol_digest": "a6e19c3a0ca2e488eab1a5a4bf0ed3391b38d2287fc3eac85bc9d27246e6c8c3",
+  "rows": {
+    "egress-profile": "f2bc53660342ba6763e6393e03d576819be59a7712d566c5832acf01b004c817",
+    "end-of-packages": null,
+    "free-connection-exceeded": null,
+    "free-exact": null,
+    "free-message-exceeded": null,
+    "included": null,
+    "missing-connection": null,
+    "missing-message": null,
+    "next-packages": null,
+    "one-more-connection": null,
+    "one-more-message": null,
+    "published-examples": null,
+    "seeded": {
+      "cases": 100,
+      "matched": 0,
+      "oracle": "ff11e953b0bc6f13cde65738a9ac72fd696c971951ac642aaa7a4d969fd24c4d"
+    },
+    "stale": null
+  },
+  "suite": "supabase-realtime-packages",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
