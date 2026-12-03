@@ -391,6 +391,24 @@
       "status": "accepted",
       "suite": "derive-exact-affine-workload-axis"
     },
+    "durable-object-alarm-write-dedup": {
+      "estimate": {
+        "confidence": ".85",
+        "effort_usd": 2,
+        "experiment_usd": 0,
+        "generalisability": ".84",
+        "impact_usd": 62,
+        "implementation_usd": 6,
+        "information_usd": 23,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 45,
+        "tokens": 6000
+      },
+      "hypothesis": "An atomic equality guard on durable alarm timestamps can reduce repeated writes without drifting schedules. Distinct timestamps should expose the trade-off from extra reads.",
+      "status": "queued",
+      "suite": "durable-object-alarm-write-dedup"
+    },
     "durable-object-compute-tariff": {
       "baseline_commit": "397a3d4c395cf02bf4ad21c18a866092f7e35c66",
       "estimate": {

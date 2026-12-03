@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "suites": {
+    "durable-object-alarm-write-dedup": {
+      "scenarios": ["baseline", "candidate"],
+      "miniflare": "4.20260730.0",
+      "quality": "On local SQLite-backed objects, preserve every scheduled timestamp, earlier and later rescheduling, clearing, parallel identical intents, and persisted state after verified eviction. Count added alarm reads separately from avoided setAlarm writes. Require no write reduction in the all-distinct workload and do not infer an invoice or a latency improvement.",
+      "cases": {
+        "duplicate": {"states": [10], "repeat": 64, "baseline": [0, 64], "candidate": [64, 1]},
+        "unique": {"states": [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46], "baseline": [0, 24], "candidate": [24, 24]},
+        "changes": {"states": [8, 8, 12, 12, 3, null, 3, 1, 1], "baseline": [0, 8], "candidate": [8, 5]},
+        "concurrent": {"states": [9], "baseline": [0, 16], "candidate": [16, 1]},
+        "cold": {"states": [13, 13, 17], "baseline": [0, 3], "candidate": [3, 2]}
+      }
+    }
+  }
+}
