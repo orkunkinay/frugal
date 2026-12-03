@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "suites": {
+    "durable-object-rpc-session-shapes": {
+      "scenarios": ["baseline", "batch", "view", "projected_request_charges"],
+      "miniflare": "4.20260730.0",
+      "quality": "Compare exact output, selection order, independent account scopes, empty requests, permission checks and declared application failures in a real local RPC runtime. Count top-level calls, calls on returned handles, and requested disposal. Compare modeled request blocks with different account headroom and leave real billing and transport retries unmeasured.",
+      "repeat": 8,
+      "prior_usage": [0, 1000000, 1999998],
+      "charges": {"baseline": ["0", "0.15", "0.3"], "batch": ["0", "0.15", "0.15"], "view": ["0", "0.15", "0.15"]},
+      "cases": {
+        "full": {"response": {"status": 200, "selection": [["title", "Alpha"], ["count", 6], ["version", 2]]}, "baseline": [3, 0, 0], "batch": [1, 0, 0], "view": [1, 3, 1]},
+        "ordered": {"response": {"status": 200, "selection": [["version", 4], ["title", "Beta"], ["count", 0]]}, "baseline": [3, 0, 0], "batch": [1, 0, 0], "view": [1, 3, 1]},
+        "single": {"response": {"status": 200, "selection": [["count", 6]]}, "baseline": [1, 0, 0], "batch": [1, 0, 0], "view": [1, 0, 0]},
+        "empty": {"response": {"status": 200, "selection": []}, "baseline": [0, 0, 0], "batch": [0, 0, 0], "view": [0, 0, 0]},
+        "fault": {"response": {"status": 502, "error": "unavailable"}, "baseline": [2, 0, 0], "batch": [1, 0, 0], "view": [1, 2, 1]},
+        "invalid": {"response": {"status": 400, "error": "invalid request"}, "baseline": [0, 0, 0], "batch": [0, 0, 0], "view": [0, 0, 0]},
+        "denied": {"response": {"status": 403, "error": "forbidden"}, "baseline": [0, 0, 0], "batch": [0, 0, 0], "view": [0, 0, 0]}
+      }
+    }
+  }
+}

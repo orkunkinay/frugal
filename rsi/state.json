@@ -644,6 +644,24 @@
       "status": "accepted",
       "suite": "durable-object-rated-requests"
     },
+    "durable-object-rpc-session-shapes": {
+      "estimate": {
+        "confidence": ".89",
+        "effort_usd": 2,
+        "experiment_usd": 0,
+        "generalisability": ".87",
+        "impact_usd": 72,
+        "implementation_usd": 6,
+        "information_usd": 27,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 50,
+        "tokens": 6200
+      },
+      "hypothesis": "A bulk call or scoped returned RPC handle can preserve an ordered read workload while reducing separately rated sessions. Check account price blocks and explicit faults before proposing either approach.",
+      "status": "queued",
+      "suite": "durable-object-rpc-session-shapes"
+    },
     "guided-metered-product-lesson-scope": {
       "baseline_commit": "1929cab67b47577079a17effaa60246ef5f1b02a",
       "estimate": {
