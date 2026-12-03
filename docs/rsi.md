@@ -688,6 +688,8 @@ A conserved-total prototype priced an unknown split across known linear rates. W
 
 The usage quote gate now accepts explicitly reviewed totals with those constraints. The CLI fixture tightened its $7–$287 estimate to $47–$227 and cleared a $230 cap. All 21 controls matched, including overlapping and incompatible meters, pools in separate accounts, stale prices, and a rational charge infinitesimally above its displayed lower bound. The paired suite took 79 ms. [Quote gate evidence](../rsi/evidence/reviewed-usage-partition-quotes.json)
 
+The token importer can now pass disjoint unresolved input and cache-write totals to the same quote command. Eleven controls matched and kept the earlier token counters and partial coverage. In the synthetic handoff the lower charge rose from $80 to $140, enough to establish a $130 breach while the upper charge stayed unknown. The local replay took 71 ms, including two CLI calls. [Token handoff evidence](../rsi/evidence/token-usage-partition-handoff.json)
+
 Full and focused scans now point to direct Next.js image value imports, including the image props helper. Six positive fixtures gained locations, four other fixtures stayed empty, and the large fixture reported 64 locations and three omitted. File reads, providers, graph, findings and compact output stayed identical. The paired suite took 27 ms. The import identifies where to check loaders and image settings before estimating usage. [Paired discovery evidence](../rsi/evidence/next-image-import-evidence.json)
 
 A local batch-order experiment compared FIFO, tenant rotation and dominant resource share for two resource limits. It selected broader optional service in 38 of 100 generated batches, and all 99 feasible batches kept at least the FIFO completion count. One case could not fit its mandatory work. In a named replay, eight jobs served three tenants instead of one at the same usage. In the adverse replay a broader order would have completed only three jobs, so it kept FIFO at eight. The named accepted orders passed through the existing SQLite governor, and the paired suite took 24 ms. It covers already-ready batches with known costs. Global fairness, workload value, live deadlines and production contention require separate evidence. [Batch coverage evidence](../rsi/evidence/bounded-batch-service-coverage.json) · [Dominant Resource Fairness](https://www.usenix.org/conference/nsdi11/dominant-resource-fairness-fair-allocation-multiple-resource-types)
@@ -980,6 +982,7 @@ python3 benchmarks/rsi_next_image_imports.py --anchor fd8b2e5 --baseline d1280e6
 python3 benchmarks/rsi_short_plan_search.py --anchor 4576892 --baseline 81d21f7
 python3 benchmarks/rsi_conserved_usage.py --anchor 914a7da --baseline c27e8d1
 python3 benchmarks/rsi_usage_partitions.py --anchor 96a7b1b --baseline a17525a
+python3 benchmarks/rsi_token_partitions.py --anchor e98be4d --baseline dab062c
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
