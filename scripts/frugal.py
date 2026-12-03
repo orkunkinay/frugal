@@ -48,6 +48,9 @@ def cli():
     headroom = commands.add_parser("schedule-headroom", help="find starts that fit phased work within peak capacity")
     headroom.add_argument("workload")
 
+    serial = commands.add_parser("schedule-one-worker", help="find one nonoverlapping schedule for all supplied jobs")
+    serial.add_argument("workload")
+
     peaks = commands.add_parser("bound-peaks", help="bound shared peaks from aligned component extrema")
     peaks.add_argument("trace")
 
@@ -373,6 +376,10 @@ def run(args):
         from engine.phase_headroom import schedule_headroom
 
         return schedule_headroom(load(args.workload)), 0
+    if args.command == "schedule-one-worker":
+        from engine.serial_headroom import schedule_serial
+
+        return schedule_serial(load(args.workload)), 0
     if args.command == "bound-peaks":
         from engine.peak_overlay import bound_peak_overlay
 
