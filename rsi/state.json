@@ -115,6 +115,24 @@
       "status": "accepted",
       "suite": "async-model-operation-deadline"
     },
+    "bounded-archived-lesson-search": {
+      "estimate": {
+        "confidence": ".9",
+        "effort_usd": 2,
+        "experiment_usd": 0,
+        "generalisability": ".86",
+        "impact_usd": 44,
+        "implementation_usd": 6,
+        "information_usd": 18,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 58,
+        "tokens": 7900
+      },
+      "hypothesis": "Search bounded local lesson history by explicit tags so archived evidence remains discoverable without enlarging active memory or resurrecting superseded advice.",
+      "status": "queued",
+      "suite": "bounded-archived-lesson-search"
+    },
     "bounded-exact-queue-search": {
       "baseline_commit": "81d21f7c52accbb4e69c45c06a3d49fb96f04467",
       "estimate": {

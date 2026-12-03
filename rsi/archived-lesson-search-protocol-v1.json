@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "suites": {
+    "bounded-archived-lesson-search": {
+      "scenarios": ["matching", "validated", "budget", "revision", "bytes", "malformed", "no-matches"],
+      "quality": "Offer a separate opt-in search of local archived lessons by explicit tags. Keep active IDs out of the archive result and mark the newest known historical revision. A rejected lesson must not reappear as validated. Stop at unreadable history, limit work and serialized lesson bytes, and leave ordinary active retrieval unchanged.",
+      "expected": {
+        "matching": {"ids": ["strategy", "latest", "retired"], "statuses": ["validated", "validated", "rejected"], "history": "complete", "snapshots": 3},
+        "validated": {"ids": ["strategy", "latest"], "statuses": ["validated", "validated"], "history": "complete", "snapshots": 3},
+        "budget": {"ids": ["latest"], "statuses": ["validated"], "history": "complete", "snapshots": 3},
+        "revision": {"ids": [], "statuses": [], "history": "revision-limit", "snapshots": 1},
+        "bytes": {"ids": [], "statuses": [], "history": "byte-limit", "snapshots": 4},
+        "malformed": {"ids": ["recent"], "statuses": ["validated"], "history": "incomplete-local-history", "snapshots": 2},
+        "no-matches": {"ids": [], "statuses": [], "history": "complete", "snapshots": 3}
+      }
+    }
+  }
+}

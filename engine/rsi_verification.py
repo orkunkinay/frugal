@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "bounded-archived-lesson-search": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
+                                       "engine/git_access.py", "benchmarks/rsi_historical_lookup.py"),
     "model-reference-progressive-paths": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
                                           "engine/git_access.py", "benchmarks/rsi_provider_reference_paths.py"),
     "reuse-unchanged-ledger-retry-hints": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
@@ -428,6 +430,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "bounded-archived-lesson-search": ("rsi/archived-lesson-search-protocol-v1.json", "benchmarks/rsi_archived_lesson_search.py"),
     "model-reference-progressive-paths": ("rsi/model-reference-path-protocol-v1.json", "benchmarks/rsi_model_reference_paths.py"),
     "reuse-unchanged-ledger-retry-hints": ("rsi/governor-retry-memo-protocol-v1.json", "benchmarks/rsi_governor_retry_memo.py"),
     "reuse-governor-pacing-limits": ("rsi/governor-pacing-reuse-protocol-v1.json", "benchmarks/rsi_governor_pacing_reuse.py"),
@@ -1336,6 +1339,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None, wo
             from benchmarks.rsi_model_reference_paths import compare as compare_model_reference_paths
 
             passed = compare_model_reference_paths(rows, reference, contract)
+        elif suite == "bounded-archived-lesson-search":
+            from benchmarks.rsi_archived_lesson_search import compare as compare_archived_lesson_search
+
+            passed = compare_archived_lesson_search(rows, reference, contract)
         elif suite == "defer-audit-history-until-valid-report":
             passed = (all(dict(row, git=reference[name]["git"]) == reference[name] for name, row in rows.items())
                       and all(rows[name]["git"] == reference[name]["git"] for name in contract["preserve"])
