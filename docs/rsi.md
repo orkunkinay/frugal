@@ -321,6 +321,11 @@ For Node package maps the scanner uses the nearest reviewed manifest, including 
 python3 benchmarks/rsi_node_import_patterns.py --anchor 1eed378 --baseline 05106c4
 ```
 
+
+The provider alias trial recovered three source-line signals for recognized AI, Redis and Vercel dependencies. A declaration elsewhere in the repository, a privately named package or a malformed target did not create a route-level link. All nine paired fixtures preserved source reads. [Provider alias evidence](../rsi/evidence/node-provider-package-aliases.json)
+
+The conditional trial recovered five links where a flat map selects an invariant target. Its 11 fixtures matched the expected dependencies and retained the same read counts. Node ran each fixture with its ordinary conditions and with an extra condition enabled. Diverging maps, maps without a default, blocked branches and nested conditions remain unresolved. The paired run took 890 ms including the Node processes. Reproduce earlier Node trials from the product revision recorded in each report. [Condition evidence](../rsi/evidence/node-invariant-import-conditions.json)
+
 ## Bounded active history
 
 `archive decision <id>` or `archive lesson <id>` removes explicitly selected entries from active state once Git holds the same records. Decision artifacts must also exist at that commit with the stored checksum. Queued work stays active. The receipt gives the commit and path for recovering the selected entries with `git show`. [Evidence](../rsi/evidence/bounded-archive.json)
