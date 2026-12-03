@@ -1,0 +1,277 @@
+{
+  "candidate_base": "d9ccb3946de234eaada4b8e88afeeb0804933d07",
+  "candidate_dirty": false,
+  "elapsed_ms": 27,
+  "passed": null,
+  "protocol_anchor": "d9ccb3946de234eaada4b8e88afeeb0804933d07",
+  "protocol_digest": "aa65ef5a1bf2db1fc567db9d88d981ada2ef137e7f14896aebee6f13866aba97",
+  "rows": {
+    "body-fetch": {
+      "brief_lines": [],
+      "graph": true,
+      "lines": [],
+      "other": "b6b1f1f4a8cba4b4cf201079dbb2022665a3e9a353c8e42ef2615a6a8e922e10",
+      "private": false,
+      "reads": 2,
+      "selected": [
+        false,
+        false
+      ]
+    },
+    "catch-all": {
+      "brief_lines": [],
+      "graph": true,
+      "lines": [],
+      "other": "33d48fc1cc503082200ded52dcb563c6cb2f3e92fe5a9eca52bace43334e4bda",
+      "private": false,
+      "reads": 2,
+      "selected": [
+        false,
+        false
+      ]
+    },
+    "comment": {
+      "brief_lines": [],
+      "graph": true,
+      "lines": [],
+      "other": "b6b1f1f4a8cba4b4cf201079dbb2022665a3e9a353c8e42ef2615a6a8e922e10",
+      "private": false,
+      "reads": 2,
+      "selected": [
+        false,
+        false
+      ]
+    },
+    "existing-finding": {
+      "brief_lines": [],
+      "graph": true,
+      "lines": [],
+      "other": "ab2c79adaddd5e83a37549ed86399ddcda692376f5569b2dfda648846e720cc2",
+      "private": false,
+      "reads": 2,
+      "selected": [
+        false,
+        false
+      ]
+    },
+    "global-override": {
+      "brief_lines": [],
+      "graph": true,
+      "lines": [],
+      "other": "b6b1f1f4a8cba4b4cf201079dbb2022665a3e9a353c8e42ef2615a6a8e922e10",
+      "private": false,
+      "reads": 2,
+      "selected": [
+        false,
+        false
+      ]
+    },
+    "incomplete": {
+      "brief_lines": [],
+      "graph": true,
+      "lines": [],
+      "other": "b6b1f1f4a8cba4b4cf201079dbb2022665a3e9a353c8e42ef2615a6a8e922e10",
+      "private": false,
+      "reads": 2,
+      "selected": [
+        false,
+        false
+      ]
+    },
+    "indirect-helper": {
+      "brief_lines": [],
+      "graph": true,
+      "lines": [],
+      "other": "b6b1f1f4a8cba4b4cf201079dbb2022665a3e9a353c8e42ef2615a6a8e922e10",
+      "private": false,
+      "reads": 2,
+      "selected": [
+        false,
+        false
+      ]
+    },
+    "local-declaration": {
+      "brief_lines": [],
+      "graph": true,
+      "lines": [],
+      "other": "b6b1f1f4a8cba4b4cf201079dbb2022665a3e9a353c8e42ef2615a6a8e922e10",
+      "private": false,
+      "reads": 2,
+      "selected": [
+        false,
+        false
+      ]
+    },
+    "local-parameter": {
+      "brief_lines": [],
+      "graph": true,
+      "lines": [],
+      "other": "b6b1f1f4a8cba4b4cf201079dbb2022665a3e9a353c8e42ef2615a6a8e922e10",
+      "private": false,
+      "reads": 2,
+      "selected": [
+        false,
+        false
+      ]
+    },
+    "named-import": {
+      "brief_lines": [],
+      "graph": true,
+      "lines": [],
+      "other": "b6b1f1f4a8cba4b4cf201079dbb2022665a3e9a353c8e42ef2615a6a8e922e10",
+      "private": false,
+      "reads": 2,
+      "selected": [
+        false,
+        false
+      ]
+    },
+    "nested-unused": {
+      "brief_lines": [],
+      "graph": true,
+      "lines": [],
+      "other": "b6b1f1f4a8cba4b4cf201079dbb2022665a3e9a353c8e42ef2615a6a8e922e10",
+      "private": false,
+      "reads": 2,
+      "selected": [
+        false,
+        false
+      ]
+    },
+    "non-network": {
+      "brief_lines": [],
+      "graph": true,
+      "lines": [],
+      "other": "b6b1f1f4a8cba4b4cf201079dbb2022665a3e9a353c8e42ef2615a6a8e922e10",
+      "private": false,
+      "reads": 2,
+      "selected": [
+        false,
+        false
+      ]
+    },
+    "ordinary-function": {
+      "brief_lines": [],
+      "graph": true,
+      "lines": [],
+      "other": "b6b1f1f4a8cba4b4cf201079dbb2022665a3e9a353c8e42ef2615a6a8e922e10",
+      "private": false,
+      "reads": 2,
+      "selected": [
+        false,
+        false
+      ]
+    },
+    "outside-app": {
+      "brief_lines": [],
+      "graph": true,
+      "lines": [],
+      "other": "868b12b936f3224e7e039c9de0a5b2698d77d446b3fceb001837e4f19c0b17e7",
+      "private": false,
+      "reads": 2,
+      "selected": [
+        false,
+        false
+      ]
+    },
+    "oversized-body": {
+      "brief_lines": [],
+      "graph": true,
+      "lines": [],
+      "other": "b6b1f1f4a8cba4b4cf201079dbb2022665a3e9a353c8e42ef2615a6a8e922e10",
+      "private": false,
+      "reads": 2,
+      "selected": [
+        false,
+        false
+      ]
+    },
+    "parent-layout": {
+      "brief_lines": [],
+      "graph": true,
+      "lines": [],
+      "other": "868b12b936f3224e7e039c9de0a5b2698d77d446b3fceb001837e4f19c0b17e7",
+      "private": false,
+      "reads": 2,
+      "selected": [
+        false,
+        false
+      ]
+    },
+    "regular-page-fetch": {
+      "brief_lines": [],
+      "graph": true,
+      "lines": [],
+      "other": "b6b1f1f4a8cba4b4cf201079dbb2022665a3e9a353c8e42ef2615a6a8e922e10",
+      "private": false,
+      "reads": 2,
+      "selected": [
+        false,
+        false
+      ]
+    },
+    "route-handler": {
+      "brief_lines": [],
+      "graph": true,
+      "lines": [],
+      "other": "61741e9be69e6c7c65d0d240bc5bdf0f2794fa890ca2e309cb082816de0f6abf",
+      "private": false,
+      "reads": 2,
+      "selected": [
+        false,
+        false
+      ]
+    },
+    "static-filename": {
+      "brief_lines": [],
+      "graph": true,
+      "lines": [],
+      "other": "5a5fd38775b6b1061b4283a8891fc3698ba7c5157127ae5bb6b0314555f3212e",
+      "private": false,
+      "reads": 2,
+      "selected": [
+        false,
+        false
+      ]
+    },
+    "string": {
+      "brief_lines": [],
+      "graph": true,
+      "lines": [],
+      "other": "b6b1f1f4a8cba4b4cf201079dbb2022665a3e9a353c8e42ef2615a6a8e922e10",
+      "private": false,
+      "reads": 2,
+      "selected": [
+        false,
+        false
+      ]
+    },
+    "two-statements": {
+      "brief_lines": [],
+      "graph": true,
+      "lines": [],
+      "other": "b6b1f1f4a8cba4b4cf201079dbb2022665a3e9a353c8e42ef2615a6a8e922e10",
+      "private": false,
+      "reads": 2,
+      "selected": [
+        false,
+        false
+      ]
+    },
+    "url-not-literal": {
+      "brief_lines": [],
+      "graph": true,
+      "lines": [],
+      "other": "b6b1f1f4a8cba4b4cf201079dbb2022665a3e9a353c8e42ef2615a6a8e922e10",
+      "private": false,
+      "reads": 2,
+      "selected": [
+        false,
+        false
+      ]
+    }
+  },
+  "suite": "next-static-build-fetch-evidence",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
