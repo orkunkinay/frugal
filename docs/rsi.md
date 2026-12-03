@@ -186,6 +186,8 @@ Retry hints also reuse calculations while ledger totals stay unchanged. A batch 
 
 The adapter imports a reviewed, ungrouped summary as diagnostic estimates. Nine local fixtures covered decimal counts, real zero, empty data, and GraphQL and scope errors. Billed counts and CPU stayed unknown, and the output excluded the raw provider metadata. No authenticated requests were made. [Evidence](../rsi/evidence/cloudflare-offline-import.json) · [Cloudflare Analytics sampling](https://developers.cloudflare.com/analytics/graphql-api/sampling/)
 
+The Durable Objects importer keeps request estimates, reported CPU and peak storage separate from rated requests, billed duration and monthly storage. Twelve controls checked zero and missing values, scope, malformed groups, redaction, the CLI and compatibility with the Workers adapter. The paired run took 73 ms. [Durable Object Analytics evidence](../rsi/evidence/durable-object-analytics-estimates.json)
+
 ## Reproduce Durable Object compute pricing
 
 Wrangler discovery surfaced potential compute meters and selected Durable Object guidance on the five fixtures with binding evidence. The remaining seven controls returned none. Every case kept the same config reads and calls to the parser entrypoint. Its content filter now admits Durable Object configs for decoding. Reports omitted identifying names and capped scope details at 64. The paired run took 15 ms. [Binding evidence](../rsi/evidence/wrangler-durable-object-binding-evidence.json) · [Provider workflow](../references/providers-cloudflare.md#find-durable-object-bindings)

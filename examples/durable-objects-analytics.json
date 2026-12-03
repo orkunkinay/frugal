@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "account": "example-account",
+  "scope": "reviewed-object-namespace",
+  "window": {"start": "2026-12-01T00:00:00Z", "end": "2026-12-02T00:00:00Z"},
+  "response": {
+    "data": {
+      "viewer": {
+        "accounts": [
+          {
+            "durableObjectsInvocationsAdaptiveGroups": [{"sum": {"requests": 25.5, "responseBodySize": 48012}}],
+            "durableObjectsPeriodicGroups": [{"sum": {"cpuTime": 1204500}}],
+            "durableObjectsStorageGroups": [{"max": {"storedBytes": 10244301}}]
+          }
+        ]
+      }
+    }
+  }
+}
