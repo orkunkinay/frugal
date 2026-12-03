@@ -13,6 +13,9 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "joint-phase-headroom-scenarios": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
+                                       "engine/git_access.py", "benchmarks/rsi_phase_headroom.py",
+                                       "benchmarks/rsi_variable_phase_headroom.py"),
     "variable-phase-headroom-scheduling": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
                                             "engine/git_access.py", "benchmarks/rsi_phase_headroom.py"),
     "phase-aware-headroom-scheduling": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
@@ -542,6 +545,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "joint-phase-headroom-scenarios": ("rsi/joint-phase-headroom-protocol-v1.json",
+                                       "benchmarks/rsi_joint_phase_scenarios.py"),
     "variable-phase-headroom-scheduling": ("rsi/variable-phase-headroom-protocol-v1.json",
                                             "benchmarks/rsi_variable_phase_headroom.py"),
     "phase-aware-headroom-scheduling": ("rsi/phase-headroom-protocol-v1.json",
@@ -1617,6 +1622,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None, wo
             from benchmarks.rsi_node_provider_aliases import compare as compare_node_providers
 
             passed = compare_node_providers(rows, reference, contract)
+        elif suite == "joint-phase-headroom-scenarios":
+            from benchmarks.rsi_joint_phase_scenarios import compare as compare_joint_schedule
+
+            passed = compare_joint_schedule(rows, reference, contract)
         elif suite == "variable-phase-headroom-scheduling":
             from benchmarks.rsi_variable_phase_headroom import compare as compare_variable_headroom
 

@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "suites": {
+    "joint-phase-headroom-scenarios": {
+      "scenarios": [
+        "legacy",
+        "correlated-duration",
+        "mixed-duration",
+        "disjoint",
+        "unknown-upper",
+        "huge",
+        "conflicting-phases",
+        "inconsistent-deadline",
+        "empty",
+        "seeded"
+      ],
+      "special": {
+        "conflicting-phases": {
+          "invalid": true
+        },
+        "inconsistent-deadline": {
+          "invalid": true
+        },
+        "empty": {
+          "invalid": true
+        },
+        "huge": {
+          "status": "feasible",
+          "guaranteed": [
+            [
+              999999999991,
+              999999999991
+            ]
+          ],
+          "possible": [
+            [
+              999999999991,
+              999999999993
+            ]
+          ],
+          "earliest": 999999999991,
+          "guaranteed_count": 1,
+          "possible_count": 3,
+          "job_duration": null,
+          "job_duration_bounds": {
+            "low": 7,
+            "high": 9
+          },
+          "scenarios": {
+            "scenario-0": {
+              "status": "feasible",
+              "earliest": 999999999991,
+              "possible_count": 3
+            },
+            "scenario-1": {
+              "status": "feasible",
+              "earliest": 999999999991,
+              "possible_count": 1
+            }
+          }
+        }
+      },
+      "trials": 120,
+      "minimum_separated": 20,
+      "quality": "Compare only plausible joint scenarios while sharing start bounds and resource capacity. A jointly guaranteed start must fit every complete scenario and a possible start may fit any of those supplied scenarios. Preserve ordinary scheduling results, retain unknown upper bounds, and match exhaustive small cases and one trillion-tick control."
+    }
+  }
+}

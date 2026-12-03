@@ -690,6 +690,24 @@
       "status": "accepted",
       "suite": "joint-affine-account-curves"
     },
+    "joint-phase-headroom-scenarios": {
+      "estimate": {
+        "confidence": ".87",
+        "effort_usd": 3,
+        "experiment_usd": 0,
+        "generalisability": ".85",
+        "impact_usd": 61,
+        "implementation_usd": 5,
+        "information_usd": 21,
+        "risk": "low",
+        "risk_usd": 1,
+        "seconds": 105,
+        "tokens": 7650
+      },
+      "hypothesis": "Pairing reviewed timing and load patterns lets one start be tested across credible conditions without fabricating impossible phase combinations.",
+      "status": "queued",
+      "suite": "joint-phase-headroom-scenarios"
+    },
     "long-lived-index": {
       "estimate": {
         "confidence": ".2",
