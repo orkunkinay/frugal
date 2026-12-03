@@ -106,6 +106,20 @@
         "analysis"
       ]
     },
+    "check-build-work-and-complete-public-route-set": {
+      "conditions": "Measure build-time calls and transferred bytes, publication creation, rebuild frequency and freshness. Verify the exported path set against independent required routes, including empty groups and missing result pages. Source links indicate a measurement point.",
+      "evidence": "rsi/evidence/next-static-route-catalog.json",
+      "lesson": "One complete Next.js route publication replaced four build requests and transferred 193 instead of 71 raw body bytes in the local fixture. The six expected pages matched. A truncated publication built successfully but dropped a required page.",
+      "requires_evidence_topics": [
+        "next-build-catalog"
+      ],
+      "status": "validated",
+      "tags": [
+        "architecture",
+        "builds",
+        "next-build-catalog"
+      ]
+    },
     "check-deadline-at-transport": {
       "conditions": "Read the current monotonic deadline at the same boundary that reserves physical attempts. Work sent earlier can still finish or be billed. The prototype covers a specific in-process SDK and local event loop.",
       "evidence": "rsi/evidence/monotonic-model-transport-deadline.json",
@@ -646,17 +660,6 @@
         "durable-objects",
         "cloudflare",
         "reliability"
-      ]
-    },
-    "route-reference-context-by-provider": {
-      "conditions": "A single provider task can open one focused guide. A multi-provider investigation may need more files. Tokenized source text excludes tool framing and actual billing. The skill entrypoint includes direct links at the cost of a longer initial instruction.",
-      "evidence": "rsi/evidence/provider-reference-progressive-paths.json",
-      "lesson": "Eighteen topic bodies and heading destinations matched. Reading the provider index plus a selected guide used 1,717 to 3,149 text tokens instead of 11,523 in the old file.",
-      "status": "validated",
-      "tags": [
-        "context",
-        "overhead",
-        "documentation"
       ]
     },
     "scope-guidance-to-product-evidence": {
