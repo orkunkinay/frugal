@@ -24,6 +24,10 @@ CLOUDFLARE_D1 = Provider("cloudflare-d1", (), (), (
     "d1_rows_read", "d1_rows_written", "d1_storage_gb_month", "d1_databases",
 ))
 CLOUDFLARE_DURABLE_OBJECTS = Provider("cloudflare-durable-objects", (), (), ("requests", "duration_gb_s"))
+SUPABASE_REALTIME_BROADCAST = Provider("supabase-realtime-broadcast", (), (), ("realtime_messages",))
+SUPABASE_REALTIME_SUBSCRIPTIONS = Provider("supabase-realtime-subscriptions", (), (), (
+    "realtime_messages", "realtime_peak_connections",
+))
 
 
 PROVIDERS = (
@@ -33,6 +37,8 @@ PROVIDERS = (
     Provider("supabase", ("supabase/config.toml",), ("@supabase/", "supabase"), (
         "egress_gb", "cached_egress_gb", "compute_h",
     ), "SUPABASE"),
+    SUPABASE_REALTIME_BROADCAST,
+    SUPABASE_REALTIME_SUBSCRIPTIONS,
     Provider("cloudflare", WRANGLER_CONFIGS,
              ("@cloudflare/", "wrangler", "@opennextjs/cloudflare"),
              ("requests", "cpu_ms", "d1_rows_read", "d1_rows_written")),

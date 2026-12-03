@@ -15,8 +15,7 @@ import tempfile
 
 from .providers import (
     CLOUDFLARE_D1, CLOUDFLARE_DURABLE_OBJECTS, CLOUDFLARE_OBSERVABILITY, CLOUDFLARE_QUEUES, CLOUDFLARE_R2,
-    PROVIDERS, WRANGLER_CONFIGS,
-    provider_for,
+    PROVIDERS, WRANGLER_CONFIGS, provider_for,
 )
 
 WRANGLER_PRODUCTS = {"observability": (CLOUDFLARE_OBSERVABILITY, "observability-settings"),
@@ -655,11 +654,26 @@ def supabase_projection_at(code, source, end):
     return None
 
 
-def supabase_projections(code, source):
-    may_count = "count" in source and "exact" in source
-    if r"\u" in source or (not may_count and JS_EMPTY_SELECT.search(code) is None and (
-            "head" not in source or JS_WILDCARD_SELECT.search(code) is None)):
-        return [], set(), False
+def member_references(code, name, declaration):
+    identifier = re.compile(r"(?<![\w$])" + re.escape(name) + r"(?![\w$])")
+    refs = [ref for ref in islice(identifier.finditer(code), MAX_SIGNALS_PER_FILE + 2)
+            if ref.start() != declaration]
+    if len(refs) > MAX_SIGNALS_PER_FILE:
+        return [], True
+    # A use other than member access can be a new binding or an escaping alias.
+    if any(JS_MEMBER_ACCESS.match(code, ref.end()) is None for ref in refs):
+        return [], False
+    direct = []
+    for ref in refs:
+        previous = ref.start() - 1
+        while previous >= 0 and code[previous].isspace():
+            previous -= 1
+        if previous < 0 or code[previous] != ".":
+            direct.append(ref)
+    return direct, False
+
+
+def supabase_client_members(code, source):
     factories = set()
     for declared in SUPABASE_IMPORT.finditer(source):
         if code[declared.start()].isspace():
@@ -671,35 +685,42 @@ def supabase_projections(code, source):
             if imported and imported[1] in permitted:
                 factories.add(imported[2] or imported[1])
     if not factories:
-        return [], set(), False
+        return [], False
     created = (binding for binding in JS_FACTORY_BINDING.finditer(code) if binding["factory"] in factories)
     bindings = list(islice(top_level_bindings(code, created), 17))
-    signals, bodyless, truncated = [], set(), len(bindings) > 16
+    members, truncated = [], len(bindings) > 16
     for binding in bindings[:16]:
-        if not direct_factory_initializer(code, binding):
-            continue
-        name = re.compile(r"(?<![\w$])" + re.escape(binding["receiver"]) + r"(?![\w$])")
-        refs = [ref for ref in islice(name.finditer(code), MAX_SIGNALS_PER_FILE + 2)
-                if ref.start() != binding.start("receiver")]
-        if len(refs) > MAX_SIGNALS_PER_FILE:
-            truncated = True
-            continue
-        # A use other than member access can be a new binding or an escaping alias.
-        if any(JS_MEMBER_ACCESS.match(code, ref.end()) is None for ref in refs):
-            continue
-        for ref in refs:
-            previous = ref.start() - 1
-            while previous >= 0 and code[previous].isspace():
-                previous -= 1
-            if previous >= 0 and code[previous] == ".":
-                continue
+        if direct_factory_initializer(code, binding):
+            refs, limited = member_references(code, binding["receiver"], binding.start("receiver"))
+            members.extend(refs)
+            truncated |= limited
+    return members, truncated
+
+
+def supabase_operations(code, source):
+    project = "select" in code and (
+        ("count" in source and "exact" in source) or JS_EMPTY_SELECT.search(code) is not None
+        or ("head" in source and JS_WILDCARD_SELECT.search(code) is not None))
+    realtime = "channel" in code and ("subscribe" in code or "httpSend" in code)
+    if r"\u" in source or not (project or realtime):
+        return [], set(), [], False
+    members, truncated = supabase_client_members(code, source)
+    projections, bodyless, transports = [], set(), []
+    if project:
+        for ref in members:
             projection = supabase_projection_at(code, source, ref.end())
-            if projection is not None:
-                position, rules, omitted_body = projection
-                if omitted_body is not None:
-                    bodyless.add(omitted_body)
-                signals.extend((rule, position) for rule in rules)
-    return signals, bodyless, truncated
+            if projection is None:
+                continue
+            position, rules, omitted_body = projection
+            if omitted_body is not None:
+                bodyless.add(omitted_body)
+            projections.extend((rule, position) for rule in rules)
+    if realtime and members:
+        from .supabase_realtime_discovery import channel_evidence
+
+        transports, limited = channel_evidence(code, source, members)
+        truncated |= limited
+    return projections, bodyless, transports, truncated
 
 
 PYTHON_COMPREHENSIONS = (ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp)
@@ -1329,9 +1350,11 @@ def scan(root, base=None, *, focus=False, brief=None):
                 observations.extend(("durable-object-external-gate", bisect_right(starts, position))
                                     for position in islice(gated_external_waits(source, code), MAX_SIGNALS_PER_FILE + 1))
             projections, bodyless = (), ()
-            if "@supabase/" in source and "select" in code:
-                projections, bodyless, limited = supabase_projections(code, source)
+            if "@supabase/" in source and ("select" in code or "channel" in code):
+                projections, bodyless, transports, limited = supabase_operations(code, source)
                 truncated |= limited
+                for position, provider, evidence_kind in transports:
+                    signal(name, bisect_right(starts, position), provider, evidence_kind)
             for rule, (markers, pattern) in JS_PATTERNS.items():
                 if rule == "dynamic-page" and not PAGE.search(name):
                     continue
