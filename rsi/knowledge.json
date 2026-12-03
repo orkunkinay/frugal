@@ -295,21 +295,6 @@
         "overhead"
       ]
     },
-    "distinguish-queue-analytics-from-billing": {
-      "conditions": "Use a reviewed ungrouped single-account Analytics export. The result is adaptive and cannot establish a billed quantity, absence, egress or a guaranteed lower bound. Confirm billing-cycle usage in the provider's Billable Usage view.",
-      "evidence": "rsi/evidence/cloudflare-queue-analytics-evidence.json",
-      "lesson": "The local queue importer preserved the 1.25 million operation estimate and 16 million bytes while leaving billing unknown. Explicit zero and fractional estimates remained distinct from missing fields or a generic row count.",
-      "requires_evidence_topics": [
-        "queues"
-      ],
-      "status": "validated",
-      "tags": [
-        "queues",
-        "cloudflare",
-        "billing",
-        "measurement"
-      ]
-    },
     "distinguish-r2-from-generic-s3-endpoint": {
       "conditions": "Look for direct module-level S3Client configuration with a supported explicit host. Aliases and simple account templates are supported. Environment-only options, dynamic construction and other clients need user evidence. Static evidence does not establish calls or storage billing.",
       "evidence": "rsi/evidence/cloudflare-r2-sdk-endpoint-evidence.json",
@@ -763,40 +748,6 @@
         "cdn-capacity",
         "bandwidth",
         "billing"
-      ]
-    },
-    "vercel-image-declared-variant-combinations": {
-      "conditions": "Use declared widths, qualities and formats as a starting point. Effective Next.js or deployment configuration, Accept normalization, caches, expiry, demand and client quality determine actual work.",
-      "evidence": "rsi/evidence/vercel-image-declaration-evidence.json",
-      "lesson": "The native Vercel fixture reported 12 explicit width, quality and format combinations and its cache TTL. The same scan kept allowlist values private, read no extra files and preserved the existing graph and brief report.",
-      "requires_evidence_topics": [
-        "vercel-images",
-        "images"
-      ],
-      "status": "validated",
-      "tags": [
-        "vercel",
-        "images",
-        "caching",
-        "discovery",
-        "vercel-images"
-      ]
-    },
-    "vercel-image-processed-bytes-not-delivery": {
-      "conditions": "Use reviewed ungrouped production exports for the same explicit window, scope and supported aggregation. Cache reads and write units need billing evidence. Sum-of-size counters describe image processing, not metered client transfer or origin traffic.",
-      "evidence": "rsi/evidence/vercel-image-observability-evidence.json",
-      "lesson": "The offline import separated 1,000 observed transformations and 50 MB of source versus 12 MB of transformed bytes from metered usage. All image billing quantities stayed unknown, and a mixed input retained existing request counts without exposing metadata.",
-      "requires_evidence_topics": [
-        "vercel-images",
-        "images"
-      ],
-      "status": "validated",
-      "tags": [
-        "vercel",
-        "images",
-        "observability",
-        "bandwidth",
-        "vercel-images"
       ]
     },
     "vercel-images-share-compute-credit": {

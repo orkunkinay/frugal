@@ -276,29 +276,6 @@
       "status": "accepted",
       "suite": "budget-reading-value-order"
     },
-    "cloudflare-queue-analytics-evidence": {
-      "baseline_commit": "59e5916f96f936d76ed3c02f7a3b3feb64525069",
-      "estimate": {
-        "confidence": ".97",
-        "effort_usd": 4,
-        "experiment_usd": 0,
-        "generalisability": ".95",
-        "impact_usd": 170,
-        "implementation_usd": 9,
-        "information_usd": 47,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 55,
-        "tokens": 6600
-      },
-      "evidence": "rsi/evidence/cloudflare-queue-analytics-evidence.json",
-      "evidence_sha256": "42dee9484373292b6a45de3281538e672aeaa9840bdb9e2c61468a0fb5220935",
-      "experiment_elapsed_ms": "1",
-      "hypothesis": "Cloudflare queue analytics exposes estimated operation counts under a billable-sounding field. Import reviewed summaries safely while keeping invoiced counts separate and guiding investigators to the dashboard billing boundary.",
-      "protocol_anchor": "1b59a43b21af150b4679c233628612c401f63835",
-      "status": "accepted",
-      "suite": "cloudflare-queue-analytics-evidence"
-    },
     "cloudflare-queues-monthly-pricing": {
       "baseline_commit": "7165cca24da3f5dd44a96f0b2d67672bbcc94a65",
       "estimate": {
@@ -1364,52 +1341,6 @@
       "protocol_anchor": "ba28e160808db6142fd403ee38801ca14adc8198",
       "status": "accepted",
       "suite": "vercel-flat-cdn-capacity"
-    },
-    "vercel-image-declaration-evidence": {
-      "baseline_commit": "b35b22003c8bdcb083518fd1c2167c9189440103",
-      "estimate": {
-        "confidence": ".96",
-        "effort_usd": 5,
-        "experiment_usd": 0,
-        "generalisability": ".95",
-        "impact_usd": 172,
-        "implementation_usd": 10,
-        "information_usd": 57,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 60,
-        "tokens": 6600
-      },
-      "evidence": "rsi/evidence/vercel-image-declaration-evidence.json",
-      "evidence_sha256": "628f21fd2408c309f61c4e1c0ab3b5d0e61156425091ba574513dfa8c3d8906f",
-      "experiment_elapsed_ms": "29",
-      "hypothesis": "Native Vercel image declarations provide actionable bounds on configured variant combinations without running remote code or reading extra files. Retain meaningful counts and cache settings while keeping private sources and framework-generated settings outside the static report.",
-      "protocol_anchor": "8ab49af056fa41f09b84cf1a52c7ebd20c0ee823",
-      "status": "accepted",
-      "suite": "vercel-image-declaration-evidence"
-    },
-    "vercel-image-observability-evidence": {
-      "baseline_commit": "3e968daa144e769e7583eef632ded00b26797c9a",
-      "estimate": {
-        "confidence": ".96",
-        "effort_usd": 4,
-        "experiment_usd": 0,
-        "generalisability": ".95",
-        "impact_usd": 153,
-        "implementation_usd": 10,
-        "information_usd": 54,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 48,
-        "tokens": 6300
-      },
-      "evidence": "rsi/evidence/vercel-image-observability-evidence.json",
-      "evidence_sha256": "fb9266d721db715b77f2c45fd9997eb8b5ff635b4f28e2f82a41ab7d96f92e77",
-      "experiment_elapsed_ms": "0",
-      "hypothesis": "Normalize documented Vercel transform counters to help diagnose image cost, without reusing observed optimized bytes as metered global cache units or client transfer.",
-      "protocol_anchor": "2271c9de7434323a20698400efd0bd8fb0943e43",
-      "status": "accepted",
-      "suite": "vercel-image-observability-evidence"
     },
     "vercel-image-optimization-tariff": {
       "baseline_commit": "7153423f6ff41e54e811b062bc6c2113ebe1f844",
