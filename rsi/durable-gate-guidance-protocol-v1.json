@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "suites": {
+    "scoped-durable-gate-guidance": {
+      "scenarios": ["gate", "gate-capped", "mixed", "binding", "alarm-explicit", "cloudflare", "supabase"],
+      "quality": "Return the tested independent-route lesson first for direct gate evidence in full and brief scans, use at most half the previous one-lesson context in uncapped cases, and fit a 750-byte cap. Generic Durable Object bindings and unrelated providers must use appropriate guidance. Keep alarm guidance available by explicit topic. Discovery output and read counts must be unchanged.",
+      "targeted": ["gate", "gate-capped", "mixed"],
+      "gate_cap": 750,
+      "binding_lesson": "count-durable-object-wall-time-once-per-object"
+    }
+  }
+}
