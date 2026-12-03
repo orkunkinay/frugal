@@ -736,29 +736,6 @@
       "status": "accepted",
       "suite": "joint-affine-account-curves"
     },
-    "joint-increment-shared-credit": {
-      "baseline_commit": "c5b0413b5fae23b300d2f00bfc2279ac79ad2a53",
-      "estimate": {
-        "confidence": ".93",
-        "effort_usd": 4,
-        "experiment_usd": 0,
-        "generalisability": ".94",
-        "impact_usd": 115,
-        "implementation_usd": 15,
-        "information_usd": 44,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 57,
-        "tokens": 7600
-      },
-      "evidence": "rsi/evidence/joint-increment-shared-credit.json",
-      "evidence_sha256": "55016db2d2302f7fdf55ac60fc99464c485422ed482b9b318fcbd5186a0d35ac",
-      "experiment_elapsed_ms": "4",
-      "hypothesis": "Summing incremental net prices can spend the same credit more than once. Compare whole-account bounds derived from gross increments and cumulative eligible charges, using independent and correlated workload controls.",
-      "protocol_anchor": "04fa211f0c3e465b0b34ffd4960ef54d5b7bc8b6",
-      "status": "accepted",
-      "suite": "joint-increment-shared-credit"
-    },
     "long-lived-index": {
       "estimate": {
         "confidence": ".2",
@@ -1024,29 +1001,6 @@
       "protocol_anchor": "04ea0603fdb326aa65ae412f17b42f8055c3f397",
       "status": "accepted",
       "suite": "r2-response-failure-handoff"
-    },
-    "reuse-first-matched-sweep-sample": {
-      "baseline_commit": "8422fb04157ec99f8193f0ba7b4195fff242f18e",
-      "estimate": {
-        "confidence": ".98",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".78",
-        "impact_usd": 23,
-        "implementation_usd": 2,
-        "information_usd": 7,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 18,
-        "tokens": 2400
-      },
-      "evidence": "rsi/evidence/reuse-first-matched-sweep-sample.json",
-      "evidence_sha256": "661ce319c5560181abbc05fdb016c78438095845095ac4810ea9a2601f098827",
-      "experiment_elapsed_ms": "9",
-      "hypothesis": "Use the first shared sweep sample as the existing expected scenario so both models avoid evaluating and repricing the same point twice.",
-      "protocol_anchor": "b45de4e67ae574ca7fdb8f687b86d7121a969b48",
-      "status": "accepted",
-      "suite": "reuse-first-matched-sweep-sample"
     },
     "reuse-governor-pacing-limits": {
       "baseline_commit": "a24a65eeb4135cd823a94e7c571fc757f9f5be38",
