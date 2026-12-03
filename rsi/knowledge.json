@@ -131,9 +131,9 @@
       ]
     },
     "check-durable-alarm-duplicate-timestamps": {
-      "conditions": "Use only for the same absolute schedule in one object. Serialize the compare and write and keep earlier and later rescheduling intact. Measure the extra reads, concurrency and handler recovery on the deployed workload. Local API call counts do not establish invoice savings.",
+      "conditions": "Use only for the same absolute schedule in one object. Serialize the compare and write and keep earlier and later rescheduling intact. Measure the extra reads, concurrency and handler recovery on the deployed workload. Local API call counts do not establish invoice savings. Reuse the timestamp in memory only with a sole owner for setting and clearing the alarm. Invalidate cached state on delivery and reread durable state after eviction or when the time expires.",
       "evidence": "rsi/evidence/durable-object-alarm-write-dedup.json",
-      "lesson": "An equality guard reduced 64 duplicate setAlarm calls to one and added 64 getAlarm calls. The distinct schedule kept all 24 writes and added 24 reads. Local concurrent duplicates, clearing, changes and verified eviction preserved the schedule.",
+      "lesson": "An equality guard reduced 64 duplicate setAlarm calls to one and added 64 getAlarm calls. The distinct schedule kept all 24 writes and added 24 reads. Local concurrent duplicates, clearing, changes and verified eviction preserved the schedule. A single-owner prototype then reduced the 64 added reads to one, retained all write counts, and fired two separate local alarms requested for the same time after the first was handled.",
       "requires_evidence_topics": [
         "durable-objects"
       ],
