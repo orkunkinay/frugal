@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "scope": "illustrative-vercel-team-month",
+  "eligibility": "confirmed",
+  "current_tier": "10m",
+  "usage": {
+    "requests": {"low": 3000000, "high": 25000000},
+    "transfer_gb": {"low": 800, "high": 2000}
+  }
+}

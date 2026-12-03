@@ -38,6 +38,12 @@ For a traffic-adjusted comparison, add a top-level `reference_requests` object w
 
 The optional `traffic_adjusted` report gives each route's change in usage per 1,000 observed project requests alongside the gross change. It carries through omitted-route bounds. Missing, zero or mismatched request counts leave the adjusted comparison unknown. Bounds round outward and directions use exact comparisons, so an endpoint can display as zero at very small differences. This rate uses project traffic as its denominator. Check route mix, cache behavior and deployment history before inferring a cause. [Validation fixtures](../benchmarks/rsi_traffic_attribution.py)
 
+### Check Vercel Flat Rate CDN capacity
+
+Run `python3 scripts/frugal.py inspect-vercel-cdn-capacity examples/vercel-flat-cdn-capacity.json --as-of 2026-12-03`. Use reviewed monthly totals or bounds for the same covered account pool. Supply CDN `requests` and applicable `transfer_gb`. Provide a number for exact input, `{"low": 800, "high": 2000}` for a bounded quantity, or `null` when unavailable. List projects on Flex CDN separately, and confirm the account is eligible before applying the result. [Flat Rate CDN eligibility and exclusions](https://vercel.com/docs/pricing/flat-rate-cdn)
+
+The example puts usage between the 10-million- and 50-million-request tiers. The first could fit and the second covers every input in the range. Both request and transfer must fit. Published monthly add-ons exclude subscription fees, other resources and taxes. A stale schedule withholds fees. The tool leaves any provider tier change or on-demand transition unknown. Use the provider's notice and Billing Usage for the actual bill. [Published tier table](https://vercel.com/docs/pricing/flat-rate-cdn#flat-rate-cdn-tiers)
+
 ### Price Vercel Image Optimization
 
 Run `python3 scripts/frugal.py scan <repo> --json` to see explicit native controls from `vercel.json` under `vercel_image_optimization`. The scan reports declared widths, quality levels, output formats, cache TTL and counts of patterns while keeping the patterns private. A variant count multiplies the three explicit choice sets. Check the effective framework and deployment settings, traffic and cache behavior before using those choices to estimate transformations. [Vercel project configuration](https://vercel.com/docs/project-configuration/vercel-json#images)
