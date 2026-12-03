@@ -1,0 +1,152 @@
+{
+  "candidate_base": "4113b64ff9f86b4c1c6ba6814951f0601840cfba",
+  "candidate_dirty": false,
+  "elapsed_ms": 571,
+  "passed": null,
+  "protocol_anchor": "4113b64ff9f86b4c1c6ba6814951f0601840cfba",
+  "protocol_digest": "4537e0efc6751c8ae96e8159d285031043793e595838ab55e43f4515f0af5540",
+  "rows": {
+    "already-decided": {
+      "cheapest": {
+        "outcomes": [
+          "above",
+          "above"
+        ],
+        "weighted_effort": 0
+      },
+      "proposed": null,
+      "ranked": {
+        "outcomes": [
+          "above",
+          "above"
+        ],
+        "weighted_effort": 0
+      },
+      "reference": {
+        "chosen": null,
+        "scores": {}
+      }
+    },
+    "cheap-resolves-common": {
+      "cheapest": {
+        "outcomes": [
+          "above",
+          "above"
+        ],
+        "weighted_effort": 23
+      },
+      "proposed": null,
+      "ranked": {
+        "outcomes": [
+          "above",
+          "above"
+        ],
+        "weighted_effort": 23
+      },
+      "reference": {
+        "chosen": "team/a",
+        "scores": {
+          "team/a": 8,
+          "team/b": 1
+        }
+      }
+    },
+    "irrelevant-cheap": {
+      "cheapest": {
+        "outcomes": [
+          "within",
+          "above"
+        ],
+        "weighted_effort": 16
+      },
+      "proposed": null,
+      "ranked": {
+        "outcomes": [
+          "within",
+          "above"
+        ],
+        "weighted_effort": 12
+      },
+      "reference": {
+        "chosen": "team/b",
+        "scores": {
+          "team/a": 0,
+          "team/b": 2
+        }
+      }
+    },
+    "no-single-reading": {
+      "cheapest": {
+        "outcomes": [
+          "uncertain",
+          "uncertain"
+        ],
+        "weighted_effort": 63
+      },
+      "proposed": null,
+      "ranked": {
+        "outcomes": [
+          "uncertain",
+          "uncertain"
+        ],
+        "weighted_effort": 63
+      },
+      "reference": {
+        "chosen": null,
+        "scores": {
+          "team/a": 0,
+          "team/b": 0
+        }
+      }
+    },
+    "seeded": {
+      "actionable": 90,
+      "baseline_effort": 15290,
+      "cases": 100,
+      "cheaper": 44,
+      "dearer": 0,
+      "matched": 0,
+      "outcome_match": 100,
+      "ranked_effort": 13624,
+      "targets": "8b68d5cf58e594b26577c40d9c4397b111bb077f27cdca04a8a2f9bc443d81f3"
+    },
+    "shifted": {
+      "actionable": 90,
+      "baseline_effort": 15540,
+      "cases": 100,
+      "cheaper": 42,
+      "dearer": 2,
+      "matched": 0,
+      "outcome_match": 100,
+      "ranked_effort": 13890,
+      "targets": "82733f53b1fe44b7d1184ae58bfd061ad0b3129d09db66e94e8403b22bc8b861"
+    },
+    "shifted-demand": {
+      "cheapest": {
+        "outcomes": [
+          "above",
+          "above"
+        ],
+        "weighted_effort": 23
+      },
+      "proposed": null,
+      "ranked": {
+        "outcomes": [
+          "above",
+          "above"
+        ],
+        "weighted_effort": 61
+      },
+      "reference": {
+        "chosen": "team/b",
+        "scores": {
+          "team/a": 1,
+          "team/b": 8
+        }
+      }
+    }
+  },
+  "suite": "budget-reading-value-order",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
