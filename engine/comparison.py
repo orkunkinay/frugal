@@ -129,9 +129,11 @@ def sweep_workloads(baseline, candidate, profiles, demand, variable, values, as_
     values = list(map(number, values))
     if any(left >= right for left, right in zip(values, values[1:])):
         raise ValueError("sweep points must increase strictly")
-    labels = {f"sweep-{index}": value for index, value in enumerate(values)}
-    changes = {name: {variable: value} for name, value in labels.items()}
-    before = {name: {} for name in labels}
+    first = "expected" if apply_to == "both" else "sweep-0"
+    labels = {first: values[0]}
+    labels.update((f"sweep-{index}", value) for index, value in enumerate(values[1:], 1))
+    changes = {name: {variable: value} for name, value in labels.items() if name != "expected"}
+    before = {name: {} for name in changes}
     if apply_to == "both":
         def align_default(model):
             variables = dict(model["variables"])
