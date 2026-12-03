@@ -1,0 +1,317 @@
+{
+  "candidate_base": "187a3e2167e19e268ae7c05340517958b0f75062",
+  "candidate_dirty": false,
+  "elapsed_ms": 25,
+  "passed": null,
+  "protocol_anchor": "187a3e2167e19e268ae7c05340517958b0f75062",
+  "protocol_digest": "ffff5ec00086d6107235a11c129cc7245c54818d47dfd513b19ae077b35349f8",
+  "rows": {
+    "all-rest-cheaper": {
+      "actual": null,
+      "reference": {
+        "chosen": {
+          "cents": 0,
+          "checks": 3,
+          "feasible": true,
+          "ordered": true,
+          "peak": 0,
+          "rated_messages": 9,
+          "sockets": [],
+          "worst_wait": 2
+        },
+        "rest": {
+          "cents": 0,
+          "checks": 3,
+          "feasible": true,
+          "ordered": true,
+          "peak": 0,
+          "rated_messages": 9,
+          "sockets": [],
+          "worst_wait": 2
+        },
+        "status": "modeled",
+        "websocket": {
+          "cents": 1000,
+          "checks": 3,
+          "feasible": true,
+          "ordered": true,
+          "peak": 3,
+          "rated_messages": 12,
+          "sockets": [
+            0,
+            1,
+            2
+          ],
+          "worst_wait": 2
+        }
+      }
+    },
+    "authorization-unknown": {
+      "actual": null,
+      "reference": {
+        "chosen": null,
+        "rest": null,
+        "status": "unknown",
+        "websocket": null
+      }
+    },
+    "high-volume": {
+      "actual": null,
+      "reference": {
+        "chosen": {
+          "cents": 250,
+          "checks": 3,
+          "feasible": true,
+          "ordered": true,
+          "peak": 3,
+          "rated_messages": 54,
+          "sockets": [
+            0,
+            1,
+            2
+          ],
+          "worst_wait": 0
+        },
+        "rest": {
+          "cents": 250,
+          "checks": 11,
+          "feasible": false,
+          "ordered": true,
+          "peak": 0,
+          "rated_messages": 33,
+          "sockets": [],
+          "worst_wait": 15
+        },
+        "status": "modeled",
+        "websocket": {
+          "cents": 250,
+          "checks": 3,
+          "feasible": true,
+          "ordered": true,
+          "peak": 3,
+          "rated_messages": 54,
+          "sockets": [
+            0,
+            1,
+            2
+          ],
+          "worst_wait": 0
+        }
+      }
+    },
+    "hot-cold": {
+      "actual": null,
+      "reference": {
+        "chosen": {
+          "cents": 0,
+          "checks": 3,
+          "feasible": true,
+          "ordered": true,
+          "peak": 1,
+          "rated_messages": 32,
+          "sockets": [
+            0
+          ],
+          "worst_wait": 2
+        },
+        "rest": {
+          "cents": 0,
+          "checks": 10,
+          "feasible": false,
+          "ordered": true,
+          "peak": 0,
+          "rated_messages": 30,
+          "sockets": [],
+          "worst_wait": 11
+        },
+        "status": "modeled",
+        "websocket": {
+          "cents": 1000,
+          "checks": 3,
+          "feasible": true,
+          "ordered": true,
+          "peak": 3,
+          "rated_messages": 42,
+          "sockets": [
+            0,
+            1,
+            2
+          ],
+          "worst_wait": 1
+        }
+      }
+    },
+    "seeded": {
+      "cases": 100,
+      "lower_than_socket": 27,
+      "matched": 0,
+      "mixed": 25,
+      "oracle": "8d5a0077e26d141c906a9ff14e3d7ea03ce421449a4835f976a8cc930e6d7d45"
+    },
+    "spare": {
+      "actual": null,
+      "reference": {
+        "chosen": {
+          "cents": 0,
+          "checks": 3,
+          "feasible": true,
+          "ordered": true,
+          "peak": 3,
+          "rated_messages": 42,
+          "sockets": [
+            0,
+            1,
+            2
+          ],
+          "worst_wait": 1
+        },
+        "rest": {
+          "cents": 0,
+          "checks": 10,
+          "feasible": false,
+          "ordered": true,
+          "peak": 0,
+          "rated_messages": 30,
+          "sockets": [],
+          "worst_wait": 11
+        },
+        "status": "modeled",
+        "websocket": {
+          "cents": 0,
+          "checks": 3,
+          "feasible": true,
+          "ordered": true,
+          "peak": 3,
+          "rated_messages": 42,
+          "sockets": [
+            0,
+            1,
+            2
+          ],
+          "worst_wait": 1
+        }
+      }
+    },
+    "sparse": {
+      "actual": null,
+      "reference": {
+        "chosen": {
+          "cents": 0,
+          "checks": 3,
+          "feasible": true,
+          "ordered": true,
+          "peak": 2,
+          "rated_messages": 12,
+          "sockets": [
+            0,
+            1
+          ],
+          "worst_wait": 2
+        },
+        "rest": {
+          "cents": 0,
+          "checks": 3,
+          "feasible": true,
+          "ordered": true,
+          "peak": 0,
+          "rated_messages": 9,
+          "sockets": [],
+          "worst_wait": 2
+        },
+        "status": "modeled",
+        "websocket": {
+          "cents": 1000,
+          "checks": 3,
+          "feasible": true,
+          "ordered": true,
+          "peak": 3,
+          "rated_messages": 12,
+          "sockets": [
+            0,
+            1,
+            2
+          ],
+          "worst_wait": 2
+        }
+      }
+    },
+    "strict-order": {
+      "actual": null,
+      "reference": {
+        "chosen": {
+          "cents": 1000,
+          "checks": 3,
+          "feasible": true,
+          "ordered": true,
+          "peak": 3,
+          "rated_messages": 41,
+          "sockets": [
+            0,
+            1,
+            2
+          ],
+          "worst_wait": 1
+        },
+        "rest": {
+          "cents": 0,
+          "checks": 10,
+          "feasible": false,
+          "ordered": true,
+          "peak": 0,
+          "rated_messages": 30,
+          "sockets": [],
+          "worst_wait": 11
+        },
+        "status": "modeled",
+        "websocket": {
+          "cents": 1000,
+          "checks": 3,
+          "feasible": true,
+          "ordered": true,
+          "peak": 3,
+          "rated_messages": 41,
+          "sockets": [
+            0,
+            1,
+            2
+          ],
+          "worst_wait": 1
+        }
+      }
+    },
+    "too-slow": {
+      "actual": null,
+      "reference": {
+        "chosen": null,
+        "rest": {
+          "cents": 0,
+          "checks": 10,
+          "feasible": false,
+          "ordered": true,
+          "peak": 0,
+          "rated_messages": 30,
+          "sockets": [],
+          "worst_wait": 11
+        },
+        "status": "unavailable",
+        "websocket": {
+          "cents": 1000,
+          "checks": 3,
+          "feasible": false,
+          "ordered": true,
+          "peak": 3,
+          "rated_messages": 42,
+          "sockets": [
+            0,
+            1,
+            2
+          ],
+          "worst_wait": 1
+        }
+      }
+    }
+  },
+  "suite": "realtime-private-authorization-pool",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
