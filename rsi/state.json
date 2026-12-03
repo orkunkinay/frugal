@@ -690,29 +690,6 @@
       "status": "accepted",
       "suite": "guided-metered-product-lesson-scope"
     },
-    "inactive-tariff-pair-pruning": {
-      "baseline_commit": "67759d9088c06c3189cc718e43dedb93e621a600",
-      "estimate": {
-        "confidence": ".94",
-        "effort_usd": 6,
-        "experiment_usd": 0,
-        "generalisability": ".96",
-        "impact_usd": 169,
-        "implementation_usd": 17,
-        "information_usd": 61,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 83,
-        "tokens": 7600
-      },
-      "evidence": "rsi/evidence/inactive-tariff-pair-pruning.json",
-      "evidence_sha256": "59d896d9114e694a8129a542ad75956ce15a726c193d1689d7a76300a1ee20b5",
-      "experiment_elapsed_ms": "9",
-      "hypothesis": "Static pricing hints can overstate risk when usage never reaches another rate segment. Use exact symbolic bounds to remove only inactive meter-price reasons, without suppressing evidence of equation or credit coupling.",
-      "protocol_anchor": "d2c355df35b3eee877f9e1a3c4de347214d40e32",
-      "status": "accepted",
-      "suite": "inactive-tariff-pair-pruning"
-    },
     "joint-affine-account-curves": {
       "baseline_commit": "0478e207c132c646eadf357c6f2e1cd1aff324e1",
       "estimate": {
@@ -1139,29 +1116,6 @@
       "protocol_anchor": "3237392e3be11a36cded8f093222c98c6eac7879",
       "status": "accepted",
       "suite": "rounded-crossover-boundary-refinement"
-    },
-    "rounded-demand-crossover-bounds": {
-      "baseline_commit": "6eb50772a530fc63b70eb0cf30cd074e1d2c2c74",
-      "estimate": {
-        "confidence": ".8",
-        "effort_usd": 2,
-        "experiment_usd": 0,
-        "generalisability": ".79",
-        "impact_usd": 64,
-        "implementation_usd": 5,
-        "information_usd": 26,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 55,
-        "tokens": 8000
-      },
-      "evidence": "rsi/evidence/rounded-demand-crossover-bounds.json",
-      "evidence_sha256": "f4b33843705ba03176d8bccfb8524a6c673804edfda15dec89d694dc6bdbe0a8",
-      "experiment_elapsed_ms": "154",
-      "hypothesis": "Bound the extra charge of rounding to certify broad architecture cost ranges, then verify only small unresolved bands under a fixed local evaluation limit.",
-      "protocol_anchor": "e32f297439c54c0c5f457f5f32dcf7dbc9c09ba0",
-      "status": "accepted",
-      "suite": "rounded-demand-crossover-bounds"
     },
     "rounded-marginal-meter-bounds": {
       "baseline_commit": "b91b60af9c4e250a315436685e8dcd603496f217",
