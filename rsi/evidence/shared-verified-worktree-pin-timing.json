@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "kind": "local-cli-timing",
+  "command": "python3 scripts/rsi.py --state checkpoint.json audit --verify",
+  "state_commit": "1629373",
+  "baseline_commit": "242cba3",
+  "candidate_commit": "b931035",
+  "method": "Six consecutive processes per checkout with execution order reversed every repetition. The same frozen state was used in both checkouts. All stdout reports matched.",
+  "baseline_ms": [415.76, 141.88, 140.34, 129.83, 125.31, 128.01],
+  "candidate_ms": [165.51, 130.31, 143.94, 136.71, 129.63, 127.04],
+  "baseline_median_ms": 135.085,
+  "candidate_median_ms": 133.51
+}

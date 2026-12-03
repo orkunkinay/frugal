@@ -460,6 +460,8 @@ New paired benchmark suites can use the checked runner. A local untracked file a
 
 When several pins lie beyond the first 512 commits, the deep audit can walk from the cut parents within a second fixed budget. In a 61-decision snapshot, 393 additional rows in one command replaced 21 native ancestry commands. All ten controls retained their verdicts, including invalid candidates and unavailable or malformed history. The first recorded full comparison was slower, from 361 ms to 2,386 ms. Six alternating repetitions in separate processes had medians of 244 ms and 114 ms. The reproducible reduction is in subprocess count. The earlier blob batching suite fixes the ancestry command counts at its original revision. [Ancestry evidence](../rsi/evidence/bounded-audit-history-frontier.json) · [All elapsed samples](../rsi/evidence/bounded-audit-history-frontier-timing.json)
 
+A 61-decision clean audit used 159 checked worktree reads instead of 382 and requested 579,686 bytes instead of 1,042,857. The result matched. Reused files were read again before reporting. When a file changed during the replay, the audit retried without reuse, flagged all 54 affected decisions and made 400 reads. Six alternating full CLI runs produced overlapping times, with medians of 135.1 and 133.5 ms. The saved result establishes fewer reads in the clean case. [Shared read and mutation evidence](../rsi/evidence/shared-verified-worktree-pin-reads.json) · [Timing samples](../rsi/evidence/shared-verified-worktree-pin-timing.json)
+
 The deep audit now parses the same pinned protocol bytes it compared with the working copy. On the 61-decision checkpoint, it opened protocol files 61 times instead of 122 and read 100,189 instead of 200,378 bytes. Every verdict matched, the modified working copy was still rejected, and checksum-only audit opened no protocol files. The four controls took 217 ms in the recorded run. [Protocol read evidence](../rsi/evidence/single-read-pinned-protocol.json)
 
 The follow-up bounded all 357 working-file comparisons by the verified pin length plus one byte. Both auditors rejected a changed file of the same length. For an oversized fixture, the protocol read dropped from 262,956 to 813 bytes, and the helper read from 266,386 to 4,243. Normal verdicts and returned bytes stayed equal. The seven controls took 2,538 ms in this run, including Git, path instrumentation and the pinned checkpoint audit. The experiment measured read limits and did not establish a wall-clock speedup. [Bounded pin evidence](../rsi/evidence/bounded-worktree-pin-reads.json)
@@ -968,6 +970,7 @@ python3 benchmarks/rsi_outcome_counter_import.py --anchor 95e793e --baseline 204
 python3 benchmarks/rsi_bounded_unit_policy.py --anchor 9cbe3a3 --baseline a109924
 python3 benchmarks/rsi_bounded_ratio_policy.py --anchor fddcd9a --baseline 3921794
 python3 benchmarks/rsi_conserved_outcome_ratios.py --anchor c9fa8ee --baseline 182b1e8
+python3 benchmarks/rsi_audit_shared_worktree_reads.py --anchor 87e8553 --baseline 242cba3
 python3 benchmarks/rsi_cloudflare_queues_pricing.py --anchor 952fe33 --baseline 7165cca
 python3 benchmarks/rsi_queue_message_chunks.py --anchor 3872b7b --baseline a37083d
 python3 benchmarks/rsi_queue_ack_isolation.py --anchor d168aff --baseline d30b21c
