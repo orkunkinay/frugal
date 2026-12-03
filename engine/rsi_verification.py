@@ -13,6 +13,9 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "tanstack-shared-polling-wire-savings": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
+                                            "engine/git_access.py", "benchmarks/tanstack_local/polling.mjs",
+                                            "benchmarks/tanstack_local/package-lock.json", "benchmarks/tanstack_local/package.json"),
     "skip-exact-settlement-cycle-reads": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
                                          "engine/git_access.py", "benchmarks/rsi_unchanged_cycle_writes.py",
                                          "benchmarks/rsi_batch_history.py", "benchmarks/rsi_supabase_exact_count.py",
@@ -516,6 +519,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "tanstack-shared-polling-wire-savings": ("rsi/tanstack-shared-polling-protocol-v1.json",
+                                            "benchmarks/rsi_tanstack_shared_polling.py"),
     "skip-exact-settlement-cycle-reads": ("rsi/exact-settlement-reads-protocol-v1.json",
                                          "benchmarks/rsi_exact_settlement_reads.py"),
     "skip-unchanged-cycle-writes": ("rsi/unchanged-cycle-writes-protocol-v1.json",
@@ -1569,6 +1574,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None, wo
             from benchmarks.rsi_node_provider_aliases import compare as compare_node_providers
 
             passed = compare_node_providers(rows, reference, contract)
+        elif suite == "tanstack-shared-polling-wire-savings":
+            from benchmarks.rsi_tanstack_shared_polling import compare as compare_tanstack
+
+            passed = compare_tanstack(rows, reference, contract)
         elif suite == "skip-exact-settlement-cycle-reads":
             from benchmarks.rsi_exact_settlement_reads import compare as compare_exact_settlements
 

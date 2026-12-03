@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "suites": {
+    "tanstack-shared-polling-wire-savings": {
+      "scenarios": [
+        "aligned",
+        "staggered",
+        "churn",
+        "background",
+        "hidden-required",
+        "slow",
+        "rotating-00",
+        "rotating-01",
+        "rotating-02",
+        "rotating-03",
+        "rotating-04",
+        "rotating-05",
+        "rotating-06",
+        "rotating-07",
+        "rotating-08",
+        "rotating-09",
+        "rotating-10",
+        "rotating-11",
+        "rotating-12",
+        "rotating-13",
+        "rotating-14",
+        "rotating-15",
+        "rotating-16",
+        "rotating-17",
+        "rotating-18",
+        "rotating-19",
+        "rotating-20",
+        "rotating-21",
+        "rotating-22",
+        "rotating-23"
+      ],
+      "library_version": "5.108.4",
+      "minimum_fetch_savings": 1,
+      "quality": "Use the same authorized query key, demand, version changes, network latency and background policy. All samples need identical values and completion times. Record both timer work and simulated endpoint invocations. Conclude a wire saving only if at least one invocation is saved across the cases and none increases.",
+      "checks": {
+        "aligned": [
+          8,
+          51,
+          17
+        ],
+        "staggered": [
+          8,
+          51,
+          17
+        ],
+        "churn": [
+          4,
+          16,
+          9
+        ],
+        "background": [
+          3,
+          14,
+          7
+        ],
+        "slow": [
+          4,
+          27,
+          9
+        ],
+        "hidden-required": [
+          8,
+          34,
+          17
+        ]
+      }
+    }
+  }
+}
