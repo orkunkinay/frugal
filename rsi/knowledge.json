@@ -216,6 +216,22 @@
         "budget"
       ]
     },
+    "count-documented-r2-failures-separately": {
+      "conditions": "Evaluation prototype uses distinct, matched physical response records alongside delivered success events. Count only documented action and status-code combinations. Check SDK retries, response provenance, coverage and storage class before pricing. No actual bill was measured.",
+      "evidence": "rsi/evidence/r2-hidden-failure-charge-evidence.json",
+      "lesson": "The local replay recovered 43 of 61 missed Class A quota breaches across 100 cases. A contention trace showed one logged write and 16 counted Class A attempts. Ambiguous 4xx and 5xx exposures stayed unresolved.",
+      "requires_evidence_topics": [
+        "r2"
+      ],
+      "status": "validated",
+      "tags": [
+        "r2",
+        "cloudflare",
+        "billing",
+        "measurement",
+        "observability"
+      ]
+    },
     "distinct-relevant-finding-topics": {
       "conditions": "Retain existing finding order. Guided retrieval inspects at most 64 findings and stops after eight expand the known topics. Results beyond the window still need deliberate review, and the byte cap remains separate.",
       "evidence": "rsi/evidence/bounded-finding-topic-diversity.json",
