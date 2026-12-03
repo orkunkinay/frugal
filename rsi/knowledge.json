@@ -78,31 +78,6 @@
         "billing"
       ]
     },
-    "authoritative-version-refresh": {
-      "conditions": "Use only when the version source covers the exact authorized representation and reflects writes under the required consistency contract. On unavailable evidence, reload from the authoritative origin. Include metadata reads and writes, invalidation delivery, concurrency and shifted storage charges.",
-      "evidence": "rsi/evidence/bounded-cache-version-refresh.json",
-      "lesson": "Under the same three-second expiry, a stable replay needed one full read and five version reads instead of six full reads. Modeled cost fell from $6.20 to $1.70. In churn or the high probe price control, checking raised cost. All 60 strong-source holdouts preserved responses and needed fewer full reads.",
-      "status": "validated",
-      "tags": [
-        "caching",
-        "freshness",
-        "bandwidth",
-        "overhead",
-        "storage"
-      ]
-    },
-    "batched-ledger-lifecycle-overhead": {
-      "conditions": "Use comparable already-ready workloads and count full admission and settlement. Include network trips and lock latency when measuring in deployment. Query work can fall when committed row counts and disk time do not.",
-      "evidence": "rsi/evidence/batched-ledger-lifecycle-overhead.json",
-      "lesson": "For 48 fresh jobs in groups of 16, SQL body statements dropped from 252 to 72 on PostgreSQL and from 204 to 24 on SQLite. PostgreSQL kept all 48 database clock reads. Local medians improved modestly on PostgreSQL and were almost flat on SQLite.",
-      "status": "validated",
-      "tags": [
-        "runtime",
-        "database",
-        "overhead",
-        "performance"
-      ]
-    },
     "billing-block-marginal-bounds": {
       "conditions": "Account for the monthly allowance before rounding and use the complete tariff for the feasible meter range. Model all usage that shares the allowance, leave stale or incomplete rates unknown, and combine proposed operations before treating marginal savings as aggregate savings.",
       "evidence": "rsi/evidence/rounded-marginal-meter-bounds.json",
@@ -388,18 +363,6 @@
         "git",
         "planning",
         "quality"
-      ]
-    },
-    "forecast-rounded-billing-thresholds": {
-      "conditions": "Use current provider rates in the correct billing cycle and meter units. Preserve the full tariff position until computing billed blocks. These precision controls intentionally use small synthetic quantities and do not imply that provider usage is observed at that precision.",
-      "evidence": "rsi/evidence/rounded-forecast-billing-precision.json",
-      "lesson": "Rounding forecast display quantities before billing hid priced blocks and moved one budget crossing from day zero to day one. Exact measured inputs and rational rates matched 90 of 90 independent calculations, up from 35.",
-      "status": "validated",
-      "tags": [
-        "billing",
-        "pricing",
-        "budget",
-        "forecast"
       ]
     },
     "measured-replay-output-match": {
@@ -718,18 +681,6 @@
         "pricing",
         "budget",
         "analysis"
-      ]
-    },
-    "unqualified-model-retry-clamp": {
-      "conditions": "Count transport attempts across layers and check permanent, transient, provider-stop and ambiguous cases. Preserve success and deadlines. Failed attempts and simulated work counts cannot establish billed model usage.",
-      "evidence": "rsi/evidence/nested-model-retry-clamp.json",
-      "lesson": "Disabling SDK retries under a three-attempt application loop cut sustained failure from nine physical calls to three. Both a late HTTP recovery and a response timeout recovery lost the successful reply. A provider stop directive still triggered three calls through the outer loop.",
-      "status": "rejected",
-      "tags": [
-        "ai",
-        "runtime",
-        "reliability",
-        "overhead"
       ]
     },
     "validate-displayed-profile-not-full-catalog": {

@@ -46,29 +46,6 @@
       "status": "accepted",
       "suite": "ambleout-demand"
     },
-    "ambleout-reconcile-documented-routes": {
-      "baseline_commit": "c86e3535cdeb013f80eccdf8cd1044d1d9ef76dc",
-      "estimate": {
-        "confidence": ".94",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".8",
-        "impact_usd": 39,
-        "implementation_usd": 6,
-        "information_usd": 12,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 28,
-        "tokens": 3300
-      },
-      "evidence": "rsi/evidence/ambleout-archived-routes.json",
-      "evidence_sha256": "5e2eb80abb3ae23c2059a8b207da984748167cb89737b0181950fb65c4c99270",
-      "experiment_elapsed_ms": "14",
-      "hypothesis": "Apply the grouped attribution engine to Ambleout's documented route counts and archived independent totals. Quantify the observed remainder and verify that a different allowance window cannot be presented as a complete bill.",
-      "protocol_anchor": "ff03f69ff91241660bebb63354760e4331071b81",
-      "status": "accepted",
-      "suite": "ambleout-archived-routes"
-    },
     "ambleout-route-graph-validation": {
       "baseline_commit": "69e6637caa1379d22bb7334b59af5110f34f08c1",
       "estimate": {
@@ -114,29 +91,6 @@
       "protocol_anchor": "e7af33a6b2eab8990884a526902897c49977f9d0",
       "status": "accepted",
       "suite": "async-model-operation-deadline"
-    },
-    "batched-ledger-lifecycle-overhead": {
-      "baseline_commit": "6687a8200c19eba02f997042e345478afd4b5d4d",
-      "estimate": {
-        "confidence": ".88",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".9",
-        "impact_usd": 62,
-        "implementation_usd": 8,
-        "information_usd": 23,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 49,
-        "tokens": 4600
-      },
-      "evidence": "rsi/evidence/batched-ledger-lifecycle-overhead.json",
-      "evidence_sha256": "b94f486cf98d4a1fcc42b04c1a0236ff29614f4be5f3789c6246bd90a8afe591",
-      "experiment_elapsed_ms": "10141",
-      "hypothesis": "Together the grouped reads and writes materially reduce end-to-end local ledger work at matched workloads. Compare the previous and current runtimes in alternating repeated fresh and replay runs, keeping actual PostgreSQL clock queries and ordinary single-request controls.",
-      "protocol_anchor": "2f5403ef8e3384611a6af9e9172333fad4cbc556",
-      "status": "accepted",
-      "suite": "batched-ledger-lifecycle-overhead"
     },
     "bounded-cache-probe-exploration": {
       "baseline_commit": "0c45464efa6f0aeb5125c6d237da05c3c5e5000c",
@@ -685,29 +639,6 @@
       "status": "accepted",
       "suite": "monotonic-model-transport-deadline"
     },
-    "nested-model-retry-clamp": {
-      "baseline_commit": "9670b30689d5e4724b081cc02123f019e0811d9f",
-      "estimate": {
-        "confidence": ".74",
-        "effort_usd": 4,
-        "experiment_usd": 0,
-        "generalisability": ".83",
-        "impact_usd": 130,
-        "implementation_usd": 12,
-        "information_usd": 55,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 57,
-        "tokens": 7700
-      },
-      "evidence": "rsi/evidence/nested-model-retry-clamp.json",
-      "evidence_sha256": "04c00e50def5def6031e062bdce9365119b84aa3019bbd9a78fe217b12f99ad5",
-      "experiment_elapsed_ms": "2030",
-      "hypothesis": "Remove SDK retries when an application already retries. Measure physical attempts with the installed SDK and a private in-process transport, then reject the lower attempt cap if any original recovery or response is lost.",
-      "protocol_anchor": "9a0db02eeb0ae94c6bbf7f2301c53b1fe7532df9",
-      "status": "rejected",
-      "suite": "nested-model-retry-clamp"
-    },
     "observability-retention-peak-replay": {
       "baseline_commit": "9bed23525c6478b4c4a95ce603fd34f801f67b09",
       "estimate": {
@@ -1075,29 +1006,6 @@
       "protocol_anchor": "3fd2bd73ead78dbb40d5e5f9bc9274f99f566f49",
       "status": "accepted",
       "suite": "rls-statement-invariant-helper-work"
-    },
-    "rounded-forecast-billing-precision": {
-      "baseline_commit": "b9e886b9dda869449eb1d8850f314d1fa4b5b71e",
-      "estimate": {
-        "confidence": ".95",
-        "effort_usd": 5,
-        "experiment_usd": 0,
-        "generalisability": ".86",
-        "impact_usd": 117,
-        "implementation_usd": 18,
-        "information_usd": 50,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 58,
-        "tokens": 7900
-      },
-      "evidence": "rsi/evidence/rounded-forecast-billing-precision.json",
-      "evidence_sha256": "5dcf038a6140deaa8bc628941fa8c5bb29b9effdddbd00fa146a697fcbc44ea5",
-      "experiment_elapsed_ms": "37",
-      "hypothesis": "Forecast displays quantize usage before pricing and can hide a real billed block or delay a budget crossing. Preserve exact rational forecast amounts for rounded tariffs across observed, projected and conditional usage paths.",
-      "protocol_anchor": "02db5e6e79e71fbf9678b13c561cdba886be2560",
-      "status": "accepted",
-      "suite": "rounded-forecast-billing-precision"
     },
     "rounded-marginal-meter-bounds": {
       "baseline_commit": "b91b60af9c4e250a315436685e8dcd603496f217",
