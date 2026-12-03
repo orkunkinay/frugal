@@ -1,0 +1,182 @@
+{
+  "baseline_commit": "2781c8102e6c4f094cee260dc5cec565d62baef6",
+  "candidate_base": "93cdc007199430aab6eba0dd5787bd312bb0c6d8",
+  "candidate_dirty": false,
+  "elapsed_ms": 105,
+  "passed": true,
+  "protocol_anchor": "28d94eadbe110001b13957d9478231f4e2b1575b",
+  "protocol_digest": "3e85f4027aedd08da03a76c8b18ed022505a55130666c158c9c5c16c5a8dfb3e",
+  "rows": {
+    "cli": [
+      [
+        0,
+        true
+      ],
+      [
+        1,
+        true
+      ],
+      [
+        1,
+        true
+      ]
+    ],
+    "generated": {
+      "cases": 120,
+      "oracle": "16be8eaeb35b1713257ed6b1f62342320f4fb2310ccf4336b0a448bcf5731722",
+      "parity": 120,
+      "skipped": 111
+    },
+    "incomplete": {
+      "details": {
+        "counts": {
+          "missing": null,
+          "observed": 2,
+          "required": 3,
+          "unexpected": 0
+        },
+        "coverage": "partial",
+        "generation_match": true,
+        "output_sha256": {
+          "public_routes": null
+        },
+        "reference_sha256": "b0e03ed9e851ff24d560d92e82a91e2a62b05bd8f38ccd5410ef35dd9b217650",
+        "scope": "public-event-catalog",
+        "status": "unresolved",
+        "version": 1
+      },
+      "starts": 0,
+      "status": "unresolved"
+    },
+    "invalid": 7,
+    "reordered": {
+      "details": {
+        "counts": {
+          "missing": 0,
+          "observed": 3,
+          "required": 3,
+          "unexpected": 0
+        },
+        "coverage": "complete",
+        "generation_match": true,
+        "output_sha256": {
+          "public_routes": "b0e03ed9e851ff24d560d92e82a91e2a62b05bd8f38ccd5410ef35dd9b217650"
+        },
+        "reference_sha256": "b0e03ed9e851ff24d560d92e82a91e2a62b05bd8f38ccd5410ef35dd9b217650",
+        "scope": "public-event-catalog",
+        "status": "pass",
+        "version": 1
+      },
+      "starts": 1,
+      "status": "pass"
+    },
+    "revision-mismatch": {
+      "details": {
+        "counts": {
+          "missing": 0,
+          "observed": 3,
+          "required": 3,
+          "unexpected": 0
+        },
+        "coverage": "complete",
+        "generation_match": false,
+        "output_sha256": {
+          "public_routes": "b0e03ed9e851ff24d560d92e82a91e2a62b05bd8f38ccd5410ef35dd9b217650"
+        },
+        "reference_sha256": "b0e03ed9e851ff24d560d92e82a91e2a62b05bd8f38ccd5410ef35dd9b217650",
+        "scope": "public-event-catalog",
+        "status": "fail",
+        "version": 1
+      },
+      "starts": 0,
+      "status": "fail"
+    },
+    "same-count-substitution": {
+      "details": {
+        "counts": {
+          "missing": 1,
+          "observed": 3,
+          "required": 3,
+          "unexpected": 1
+        },
+        "coverage": "complete",
+        "generation_match": true,
+        "output_sha256": {
+          "public_routes": "9870873644a002d61d16d07f27c7d069830e5b4a94b21dba4574b6c20d8c7158"
+        },
+        "reference_sha256": "b0e03ed9e851ff24d560d92e82a91e2a62b05bd8f38ccd5410ef35dd9b217650",
+        "scope": "public-event-catalog",
+        "status": "fail",
+        "version": 1
+      },
+      "starts": 0,
+      "status": "fail"
+    },
+    "truncated": {
+      "details": {
+        "counts": {
+          "missing": 1,
+          "observed": 2,
+          "required": 3,
+          "unexpected": 0
+        },
+        "coverage": "complete",
+        "generation_match": true,
+        "output_sha256": {
+          "public_routes": "afc9383612ec2d8a7b539904c7017ac40a47b9067d5485f831c6e0223accec43"
+        },
+        "reference_sha256": "b0e03ed9e851ff24d560d92e82a91e2a62b05bd8f38ccd5410ef35dd9b217650",
+        "scope": "public-event-catalog",
+        "status": "fail",
+        "version": 1
+      },
+      "starts": 0,
+      "status": "fail"
+    },
+    "unexpected-partial": {
+      "details": {
+        "counts": {
+          "missing": null,
+          "observed": 2,
+          "required": 3,
+          "unexpected": 1
+        },
+        "coverage": "partial",
+        "generation_match": true,
+        "output_sha256": {
+          "public_routes": null
+        },
+        "reference_sha256": "b0e03ed9e851ff24d560d92e82a91e2a62b05bd8f38ccd5410ef35dd9b217650",
+        "scope": "public-event-catalog",
+        "status": "fail",
+        "version": 1
+      },
+      "starts": 0,
+      "status": "fail"
+    },
+    "unknown-revision": {
+      "details": {
+        "counts": {
+          "missing": 0,
+          "observed": 3,
+          "required": 3,
+          "unexpected": 0
+        },
+        "coverage": "complete",
+        "generation_match": null,
+        "output_sha256": {
+          "public_routes": "b0e03ed9e851ff24d560d92e82a91e2a62b05bd8f38ccd5410ef35dd9b217650"
+        },
+        "reference_sha256": "b0e03ed9e851ff24d560d92e82a91e2a62b05bd8f38ccd5410ef35dd9b217650",
+        "scope": "public-event-catalog",
+        "status": "unresolved",
+        "version": 1
+      },
+      "starts": 0,
+      "status": "unresolved"
+    }
+  },
+  "suite": "route-publication-quality-gate",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

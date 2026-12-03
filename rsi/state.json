@@ -957,6 +957,7 @@
       "suite": "route-lesson-coverage-packing"
     },
     "route-publication-quality-gate": {
+      "baseline_commit": "2781c8102e6c4f094cee260dc5cec565d62baef6",
       "estimate": {
         "confidence": ".91",
         "effort_usd": 1,
@@ -970,8 +971,12 @@
         "seconds": 90,
         "tokens": 5400
       },
+      "evidence": "rsi/evidence/route-publication-quality-gate.json",
+      "evidence_sha256": "9fe7f755471c5bf2e19f58d675d3e322754e691f2aac5f3d5f12a21ea5665d9b",
+      "experiment_elapsed_ms": "105",
       "hypothesis": "Reviewing route completeness and the expected publication revision before an expensive build can reject the same bad inputs as a late check without compiling them.",
-      "status": "queued",
+      "protocol_anchor": "28d94eadbe110001b13957d9478231f4e2b1575b",
+      "status": "accepted",
       "suite": "route-publication-quality-gate"
     },
     "scoped-durable-gate-guidance": {
