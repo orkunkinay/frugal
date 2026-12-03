@@ -1435,6 +1435,7 @@
       "suite": "wrangler-durable-object-export-evidence"
     },
     "wrangler-kv-binding-evidence": {
+      "baseline_commit": "651494193dd1b90ceffd29c141f92d128766e102",
       "estimate": {
         "confidence": ".94",
         "effort_usd": 1,
@@ -1448,8 +1449,12 @@
         "seconds": 80,
         "tokens": 5000
       },
+      "evidence": "rsi/evidence/wrangler-kv-binding-evidence.json",
+      "evidence_sha256": "0263396192f269b3aec2f869eae67a19890e74809d2141aa82411331d492c423",
+      "experiment_elapsed_ms": "50",
       "hypothesis": "Explicit Wrangler KV evidence reveals likely billable operations and remote development declarations while keeping account identifiers and environment names private.",
-      "status": "queued",
+      "protocol_anchor": "7471cc3cd48c177b0312d26f58ca63bfb8e45456",
+      "status": "accepted",
       "suite": "wrangler-kv-binding-evidence"
     }
   },

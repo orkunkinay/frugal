@@ -1,0 +1,534 @@
+{
+  "baseline_commit": "651494193dd1b90ceffd29c141f92d128766e102",
+  "candidate_base": "8e29399a9666f606077289536a029b013df2793f",
+  "candidate_dirty": false,
+  "elapsed_ms": 50,
+  "passed": true,
+  "protocol_anchor": "7471cc3cd48c177b0312d26f58ca63bfb8e45456",
+  "protocol_digest": "e969956d80e166012a942e9ce00c7201da85ecbd4d0bfc6911bc27002aa95a36",
+  "rows": {
+    "bad-targets": {
+      "capped": 1,
+      "evidence_shape": true,
+      "graph": true,
+      "meters": [
+        "kv_direct_egress_gb",
+        "kv_full_month_namespaces",
+        "kv_keys_deleted",
+        "kv_keys_read",
+        "kv_keys_written",
+        "kv_list_requests",
+        "kv_storage_gb_month"
+      ],
+      "omitted": 0,
+      "paths": [
+        "wrangler.json"
+      ],
+      "prior": "e6849f6752abd951882e87b1843951d3511f8bc95342539c161fc357df0528c3",
+      "private": true,
+      "reads": [
+        "wrangler.json",
+        "wrangler.json"
+      ],
+      "selected": [
+        true,
+        true
+      ],
+      "settings": [
+        [
+          "root",
+          2,
+          {
+            "omitted": 0,
+            "present": 0,
+            "unresolved": 2
+          },
+          {
+            "omitted": 1,
+            "present": 0,
+            "unresolved": 1
+          },
+          {
+            "disabled": 1,
+            "enabled": 0,
+            "omitted": 0,
+            "unresolved": 1
+          }
+        ]
+      ]
+    },
+    "broken-config": {
+      "capped": 0,
+      "evidence_shape": true,
+      "graph": true,
+      "meters": [],
+      "omitted": 0,
+      "paths": [],
+      "prior": "90439352860a96f7aa713200e94e35342c78f541546fea2dceb113cc6aa405cd",
+      "private": true,
+      "reads": [
+        "wrangler.jsonc",
+        "wrangler.jsonc"
+      ],
+      "selected": [
+        false,
+        false
+      ],
+      "settings": []
+    },
+    "comment": {
+      "capped": 0,
+      "evidence_shape": true,
+      "graph": true,
+      "meters": [],
+      "omitted": 0,
+      "paths": [],
+      "prior": "90439352860a96f7aa713200e94e35342c78f541546fea2dceb113cc6aa405cd",
+      "private": true,
+      "reads": [
+        "wrangler.jsonc",
+        "wrangler.jsonc"
+      ],
+      "selected": [
+        false,
+        false
+      ],
+      "settings": []
+    },
+    "environment": {
+      "capped": 1,
+      "evidence_shape": true,
+      "graph": true,
+      "meters": [
+        "kv_direct_egress_gb",
+        "kv_full_month_namespaces",
+        "kv_keys_deleted",
+        "kv_keys_read",
+        "kv_keys_written",
+        "kv_list_requests",
+        "kv_storage_gb_month"
+      ],
+      "omitted": 0,
+      "paths": [
+        "worker/wrangler.toml"
+      ],
+      "prior": "e179f60141eb929ca5af633c9d55c7c3ad76ccf2af7d93951403c117b29f55b4",
+      "private": true,
+      "reads": [
+        "worker/wrangler.toml",
+        "worker/wrangler.toml"
+      ],
+      "selected": [
+        true,
+        true
+      ],
+      "settings": [
+        [
+          "environment",
+          1,
+          {
+            "omitted": 0,
+            "present": 1,
+            "unresolved": 0
+          },
+          {
+            "omitted": 1,
+            "present": 0,
+            "unresolved": 0
+          },
+          {
+            "disabled": 0,
+            "enabled": 1,
+            "omitted": 0,
+            "unresolved": 0
+          }
+        ]
+      ]
+    },
+    "escaped": {
+      "capped": 1,
+      "evidence_shape": true,
+      "graph": true,
+      "meters": [
+        "kv_direct_egress_gb",
+        "kv_full_month_namespaces",
+        "kv_keys_deleted",
+        "kv_keys_read",
+        "kv_keys_written",
+        "kv_list_requests",
+        "kv_storage_gb_month"
+      ],
+      "omitted": 0,
+      "paths": [
+        "wrangler.json"
+      ],
+      "prior": "e6849f6752abd951882e87b1843951d3511f8bc95342539c161fc357df0528c3",
+      "private": true,
+      "reads": [
+        "wrangler.json",
+        "wrangler.json"
+      ],
+      "selected": [
+        true,
+        true
+      ],
+      "settings": [
+        [
+          "root",
+          1,
+          {
+            "omitted": 1,
+            "present": 0,
+            "unresolved": 0
+          },
+          {
+            "omitted": 1,
+            "present": 0,
+            "unresolved": 0
+          },
+          {
+            "disabled": 0,
+            "enabled": 0,
+            "omitted": 1,
+            "unresolved": 0
+          }
+        ]
+      ]
+    },
+    "invalid-binding": {
+      "capped": 0,
+      "evidence_shape": true,
+      "graph": true,
+      "meters": [],
+      "omitted": 0,
+      "paths": [],
+      "prior": "e6849f6752abd951882e87b1843951d3511f8bc95342539c161fc357df0528c3",
+      "private": true,
+      "reads": [
+        "wrangler.json",
+        "wrangler.json"
+      ],
+      "selected": [
+        false,
+        false
+      ],
+      "settings": []
+    },
+    "mixed-tree": {
+      "capped": 2,
+      "evidence_shape": true,
+      "graph": true,
+      "meters": [
+        "kv_direct_egress_gb",
+        "kv_full_month_namespaces",
+        "kv_keys_deleted",
+        "kv_keys_read",
+        "kv_keys_written",
+        "kv_list_requests",
+        "kv_storage_gb_month"
+      ],
+      "omitted": 0,
+      "paths": [
+        "wrangler.jsonc"
+      ],
+      "prior": "8e442707c63bc41ca6d20aa47489aa895ea2f613fa820521badb4a9ff12cba25",
+      "private": true,
+      "reads": [
+        "wrangler.jsonc",
+        "wrangler.jsonc"
+      ],
+      "selected": [
+        true,
+        true
+      ],
+      "settings": [
+        [
+          "root",
+          1,
+          {
+            "omitted": 0,
+            "present": 0,
+            "unresolved": 1
+          },
+          {
+            "omitted": 1,
+            "present": 0,
+            "unresolved": 0
+          },
+          {
+            "disabled": 0,
+            "enabled": 0,
+            "omitted": 0,
+            "unresolved": 1
+          }
+        ],
+        [
+          "environment",
+          1,
+          {
+            "omitted": 1,
+            "present": 0,
+            "unresolved": 0
+          },
+          {
+            "omitted": 0,
+            "present": 0,
+            "unresolved": 1
+          },
+          {
+            "disabled": 1,
+            "enabled": 0,
+            "omitted": 0,
+            "unresolved": 0
+          }
+        ]
+      ]
+    },
+    "nested": {
+      "capped": 0,
+      "evidence_shape": true,
+      "graph": true,
+      "meters": [],
+      "omitted": 0,
+      "paths": [],
+      "prior": "e6849f6752abd951882e87b1843951d3511f8bc95342539c161fc357df0528c3",
+      "private": true,
+      "reads": [
+        "wrangler.json",
+        "wrangler.json"
+      ],
+      "selected": [
+        false,
+        false
+      ],
+      "settings": []
+    },
+    "other-file": {
+      "capped": 0,
+      "evidence_shape": true,
+      "graph": true,
+      "meters": [],
+      "omitted": 0,
+      "paths": [],
+      "prior": "8a717255086f2a9d8cf1555ea0eeba87e44e582621e981f58b51d5575b9292ca",
+      "private": true,
+      "reads": [],
+      "selected": [
+        false,
+        false
+      ],
+      "settings": []
+    },
+    "preview-only": {
+      "capped": 1,
+      "evidence_shape": true,
+      "graph": true,
+      "meters": [
+        "kv_direct_egress_gb",
+        "kv_full_month_namespaces",
+        "kv_keys_deleted",
+        "kv_keys_read",
+        "kv_keys_written",
+        "kv_list_requests",
+        "kv_storage_gb_month"
+      ],
+      "omitted": 0,
+      "paths": [
+        "worker/wrangler.toml"
+      ],
+      "prior": "e179f60141eb929ca5af633c9d55c7c3ad76ccf2af7d93951403c117b29f55b4",
+      "private": true,
+      "reads": [
+        "worker/wrangler.toml",
+        "worker/wrangler.toml"
+      ],
+      "selected": [
+        true,
+        true
+      ],
+      "settings": [
+        [
+          "root",
+          1,
+          {
+            "omitted": 1,
+            "present": 0,
+            "unresolved": 0
+          },
+          {
+            "omitted": 0,
+            "present": 1,
+            "unresolved": 0
+          },
+          {
+            "disabled": 0,
+            "enabled": 0,
+            "omitted": 1,
+            "unresolved": 0
+          }
+        ]
+      ]
+    },
+    "root": {
+      "capped": 1,
+      "evidence_shape": true,
+      "graph": true,
+      "meters": [
+        "kv_direct_egress_gb",
+        "kv_full_month_namespaces",
+        "kv_keys_deleted",
+        "kv_keys_read",
+        "kv_keys_written",
+        "kv_list_requests",
+        "kv_storage_gb_month"
+      ],
+      "omitted": 0,
+      "paths": [
+        "wrangler.json"
+      ],
+      "prior": "e6849f6752abd951882e87b1843951d3511f8bc95342539c161fc357df0528c3",
+      "private": true,
+      "reads": [
+        "wrangler.json",
+        "wrangler.json"
+      ],
+      "selected": [
+        true,
+        true
+      ],
+      "settings": [
+        [
+          "root",
+          3,
+          {
+            "omitted": 1,
+            "present": 2,
+            "unresolved": 0
+          },
+          {
+            "omitted": 1,
+            "present": 2,
+            "unresolved": 0
+          },
+          {
+            "disabled": 0,
+            "enabled": 2,
+            "omitted": 1,
+            "unresolved": 0
+          }
+        ]
+      ]
+    },
+    "truncated": {
+      "capped": 64,
+      "evidence_shape": true,
+      "graph": true,
+      "meters": [
+        "kv_direct_egress_gb",
+        "kv_full_month_namespaces",
+        "kv_keys_deleted",
+        "kv_keys_read",
+        "kv_keys_written",
+        "kv_list_requests",
+        "kv_storage_gb_month"
+      ],
+      "omitted": 3,
+      "paths": [
+        "wrangler.toml"
+      ],
+      "prior": "22075260f1115259d84e3ef1c38001f3f12244b15fc1319dbc84fc47c9a88065",
+      "private": true,
+      "reads": [
+        "wrangler.toml",
+        "wrangler.toml"
+      ],
+      "selected": [
+        true,
+        true
+      ],
+      "settings": [
+        [
+          "environment",
+          1,
+          {
+            "omitted": 1,
+            "present": 0,
+            "unresolved": 0
+          },
+          {
+            "omitted": 1,
+            "present": 0,
+            "unresolved": 0
+          },
+          {
+            "disabled": 0,
+            "enabled": 0,
+            "omitted": 1,
+            "unresolved": 0
+          }
+        ],
+        [
+          "environment",
+          1,
+          {
+            "omitted": 1,
+            "present": 0,
+            "unresolved": 0
+          },
+          {
+            "omitted": 1,
+            "present": 0,
+            "unresolved": 0
+          },
+          {
+            "disabled": 0,
+            "enabled": 0,
+            "omitted": 1,
+            "unresolved": 0
+          }
+        ]
+      ]
+    },
+    "workers-only": {
+      "capped": 0,
+      "evidence_shape": true,
+      "graph": true,
+      "meters": [],
+      "omitted": 0,
+      "paths": [],
+      "prior": "e6849f6752abd951882e87b1843951d3511f8bc95342539c161fc357df0528c3",
+      "private": true,
+      "reads": [
+        "wrangler.json",
+        "wrangler.json"
+      ],
+      "selected": [
+        false,
+        false
+      ],
+      "settings": []
+    },
+    "wrong-shape": {
+      "capped": 0,
+      "evidence_shape": true,
+      "graph": true,
+      "meters": [],
+      "omitted": 0,
+      "paths": [],
+      "prior": "e6849f6752abd951882e87b1843951d3511f8bc95342539c161fc357df0528c3",
+      "private": true,
+      "reads": [
+        "wrangler.json",
+        "wrangler.json"
+      ],
+      "selected": [
+        false,
+        false
+      ],
+      "settings": []
+    }
+  },
+  "suite": "wrangler-kv-binding-evidence",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
