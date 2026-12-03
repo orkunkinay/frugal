@@ -1,0 +1,118 @@
+{
+  "baseline_commit": "03ccf672629eddb959b3f43a5ce8c4d47b21472f",
+  "candidate_base": "7ae7f44aace78f37175ad017480efa8d8e689cfd",
+  "candidate_dirty": false,
+  "elapsed_ms": 4,
+  "passed": true,
+  "protocol_anchor": "30796d4568cef1cddb6c6965d777d4be75edadba",
+  "protocol_digest": "2952e47ca4c8e103aa84eedfcedf7d4c562dbe4696a036defaf49e60e4b2eebd",
+  "rows": {
+    "explicit-image": [
+      [
+        "images",
+        "vercel"
+      ],
+      [
+        "image-evidence"
+      ]
+    ],
+    "explicit-other": [
+      [
+        "images",
+        "scheduling",
+        "vercel",
+        "vercel-images"
+      ],
+      [
+        "schedules"
+      ]
+    ],
+    "generic": [
+      [
+        "vercel"
+      ],
+      [
+        "general-vercel"
+      ]
+    ],
+    "generic-code-transform": [
+      [
+        "bandwidth",
+        "caching",
+        "vercel"
+      ],
+      [
+        "general-vercel"
+      ]
+    ],
+    "native": [
+      [
+        "images",
+        "vercel",
+        "vercel-images"
+      ],
+      [
+        "image-evidence"
+      ]
+    ],
+    "nested": [
+      [
+        "images",
+        "vercel",
+        "vercel-images"
+      ],
+      [
+        "image-evidence"
+      ]
+    ],
+    "other-provider": [
+      [
+        "cloudflare"
+      ],
+      []
+    ],
+    "relative-pattern-only": [
+      [
+        "vercel"
+      ],
+      [
+        "general-vercel"
+      ]
+    ],
+    "small-context": [
+      [
+        "images",
+        "vercel",
+        "vercel-images"
+      ],
+      []
+    ],
+    "unattributed-trace": [
+      [
+        "vercel"
+      ],
+      [
+        "general-vercel"
+      ]
+    ],
+    "unrelated-path": [
+      [
+        "vercel"
+      ],
+      [
+        "general-vercel"
+      ]
+    ],
+    "unsupported": [
+      [
+        "vercel"
+      ],
+      [
+        "general-vercel"
+      ]
+    ]
+  },
+  "suite": "guided-vercel-image-context",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
