@@ -544,6 +544,61 @@ def lookup(path, kind, key, limit):
     return dict(result, status="historical", record=entry, history=history)
 
 
+def retrieve_archived(path, knowledge, tags, limit, *, statuses=(), lesson_bytes=None, revision_limit=32):
+    from engine.rsi_history import historical_blobs
+
+    if not 1 <= limit <= 10 or not 1 <= revision_limit <= 256 or not tags:
+        raise ValueError("archived retrieval requires tags, a 1–10 result limit and a 1–256 revision limit")
+    tags = {identifier(tag) for tag in tags}
+    statuses = set(statuses)
+    if statuses.difference(LESSON_STATUSES):
+        raise ValueError("unknown lesson status")
+    active = versioned(knowledge)["entries"]
+    if not isinstance(active, dict) or len(active) > 64:
+        raise ValueError("keep at most 64 active lessons")
+    seen = set(active)
+    relative = path.resolve().relative_to(ROOT.resolve()).as_posix()
+    snapshots, history, reason = historical_blobs(relative, revision_limit, git)
+    matches = []
+    incomplete = False
+    for commit, content in snapshots:
+        if content is None:
+            incomplete = True
+            break
+        history["scanned"] += 1
+        try:
+            entries = versioned(decode_json(content))["entries"]
+            if not isinstance(entries, dict) or len(entries) > 64:
+                raise ValueError("invalid archived lesson collection")
+        except (KeyError, TypeError, ValueError, RecursionError):
+            incomplete = True
+            break
+        for name, item in entries.items():
+            if name in seen:
+                continue
+            seen.add(name)
+            try:
+                identifier(name)
+                if (not isinstance(item, dict) or item.get("status") not in LESSON_STATUSES
+                        or not isinstance(item.get("lesson"), str) or not isinstance(item.get("tags"), list)):
+                    raise ValueError("invalid archived lesson")
+                overlap = tags.intersection(identifier(tag) for tag in item["tags"])
+            except ValueError:
+                incomplete = True
+                continue
+            if not overlap or (statuses and item["status"] not in statuses):
+                continue
+            retained = {key: item[key] for key in ("lesson", "conditions", "evidence") if isinstance(item.get(key), str)}
+            matches.append((-len(overlap), name, dict(id=name, status=item["status"], tags=item["tags"],
+                                                     historical_commit=commit, **retained)))
+    if incomplete:
+        reason = "incomplete-local-history"
+    elif reason == "not-seen-in-local-history":
+        reason = "complete"
+    ordered = (item for _, _, item in sorted(matches))
+    return dict(version=1, lessons=fit_lessons(ordered, limit, lesson_bytes), history=dict(history, reason=reason))
+
+
 def verdict(state, evidence, entry=None, *, history=None, blob_reader=None, worktree_pin=None):
     from engine.rsi_verification import verdict as verify
 
@@ -770,6 +825,8 @@ def main():
     memory.add_argument("--compact", action="store_true", help="emit one-line JSON without changing lesson selection")
     memory.add_argument("--status", action="append", choices=LESSON_STATUSES, default=[],
                         help="include lessons of this status; repeat to combine statuses")
+    memory.add_argument("--archived", action="store_true", help="search archived lessons by explicit tags")
+    memory.add_argument("--history-limit", type=int, default=32, help="maximum file revisions for archived search")
     evaluation = commands.add_parser("record")
     evaluation.add_argument("id")
     evaluation.add_argument("report", type=Path)
@@ -800,8 +857,14 @@ def main():
                 raise ValueError("per-trace retrieval requires a saved batch trace")
             if not args.tags and args.from_scan is None:
                 raise ValueError("supply lesson tags or a scan report")
-            knowledge = load(ROOT / "rsi/knowledge.json")
-            if args.from_scan is not None:
+            path = ROOT / "rsi/knowledge.json"
+            knowledge = load(path)
+            if args.archived:
+                if args.from_scan is not None:
+                    raise ValueError("archived retrieval uses explicit lesson tags")
+                result = retrieve_archived(path, knowledge, args.tags, args.limit, statuses=args.status,
+                                           lesson_bytes=args.lesson_bytes, revision_limit=args.history_limit)
+            elif args.from_scan is not None:
                 result = retrieve_from_scan(knowledge, load(args.from_scan), args.tags, args.limit,
                                             statuses=args.status, per_trace=args.per_trace, lesson_bytes=args.lesson_bytes)
             else:
