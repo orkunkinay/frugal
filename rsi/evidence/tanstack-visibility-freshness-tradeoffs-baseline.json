@@ -1,9 +1,9 @@
 {
-  "candidate_base": "51f2fbf72a181278308403b1ea025b68c4480cf6",
+  "candidate_base": "8676672a208c3085b9e6bd2da9d7df60aa189067",
   "candidate_dirty": false,
-  "elapsed_ms": 108,
+  "elapsed_ms": 538,
   "passed": null,
-  "protocol_anchor": "51f2fbf72a181278308403b1ea025b68c4480cf6",
+  "protocol_anchor": "8676672a208c3085b9e6bd2da9d7df60aa189067",
   "protocol_digest": "0a56abd0c9499dc2125c04637ebae81742f8130c8a6bec445b9fc0f7fda86933",
   "rows": {
     "background-essential": {
