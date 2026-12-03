@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "suites": {
+    "usage-bound-budget-cli-gate": {
+      "scenarios": [
+        "exact-budget",
+        "bounded-complete",
+        "exceeds-with-missing",
+        "partial-cannot-clear",
+        "missing-rate",
+        "missing-fee",
+        "unknown-vs-zero",
+        "stale",
+        "third-of-a-dollar",
+        "bad-unit",
+        "missing-budget"
+      ],
+      "quality": "Provide an explicit CLI gate that only succeeds when the exact priced upper bound lies within a declared budget. Keep ordinary quote bytes identical. Fail unresolved, stale, measured-over-budget and malformed requests without converting missing data to zero.",
+      "expected": {
+        "exact-budget": [
+          0,
+          0,
+          "within"
+        ],
+        "bounded-complete": [
+          0,
+          0,
+          "within"
+        ],
+        "exceeds-with-missing": [
+          0,
+          1,
+          "above"
+        ],
+        "partial-cannot-clear": [
+          0,
+          1,
+          "uncertain"
+        ],
+        "missing-rate": [
+          0,
+          1,
+          "above"
+        ],
+        "missing-fee": [
+          0,
+          1,
+          "uncertain"
+        ],
+        "unknown-vs-zero": [
+          0,
+          1,
+          "uncertain"
+        ],
+        "stale": [
+          0,
+          1,
+          "unknown"
+        ],
+        "third-of-a-dollar": [
+          0,
+          1,
+          "above"
+        ],
+        "bad-unit": [
+          2,
+          2,
+          null
+        ],
+        "missing-budget": [
+          0,
+          2,
+          null
+        ]
+      }
+    }
+  }
+}
