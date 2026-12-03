@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "suites": {
+    "bounded-import-resolution-reuse": {
+      "scenarios": ["repeated", "scopes", "refresh", "python", "unique", "cap"],
+      "quality": "Keep all scan reports and reads identical. Reuse repeated import resolutions within the importer directory, including unresolved external packages. Preserve project alias boundaries, reflect configs changed between scans, and keep Python relative imports and brief scans on their current pathways. Bound the cache at 512 entries and verify eviction.",
+      "cases": {
+        "repeated": [{"before": 48, "after": 3, "links": 32, "targets": ["file:lib/shared.ts", "file:src/helper.ts"]}, {"before": 0, "after": 0}],
+        "scopes": [{"before": 12, "after": 6, "links": 8, "targets": ["file:left/deep/helper.ts", "file:left/lib/shared.ts", "file:right/deep/helper.ts", "file:right/lib/shared.ts"]}, {"before": 0, "after": 0}],
+        "refresh": [{"before": 2, "after": 1, "links": 2, "targets": ["file:first/shared.ts"]}, {"before": 2, "after": 1, "links": 2, "targets": ["file:second/shared.ts"]}],
+        "python": [{"before": 0, "after": 0, "python_calls": 4, "links": 2, "targets": ["file:pkg/shared.py"]}, {"before": 0, "after": 0}],
+        "unique": [{"before": 48, "after": 48}, {"before": 0, "after": 0}],
+        "cap": [{"before": 514, "after": 514, "links": 2, "targets": ["file:src/helper.ts"]}, {"before": 0, "after": 0}]
+      }
+    }
+  }
+}
