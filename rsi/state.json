@@ -1163,6 +1163,24 @@
       "status": "accepted",
       "suite": "rounded-crossover-boundary-refinement"
     },
+    "route-lesson-coverage-packing": {
+      "estimate": {
+        "confidence": ".89",
+        "effort_usd": 2,
+        "experiment_usd": 0,
+        "generalisability": ".76",
+        "impact_usd": 32,
+        "implementation_usd": 3,
+        "information_usd": 13,
+        "risk": "low",
+        "risk_usd": 1,
+        "seconds": 65,
+        "tokens": 5500
+      },
+      "hypothesis": "An exact small allocation of route lessons can cover more existing first-choice routes within the same lesson context cap.",
+      "status": "queued",
+      "suite": "route-lesson-coverage-packing"
+    },
     "scoped-durable-gate-guidance": {
       "baseline_commit": "804652aee780dfa809fd7e174b63cbba6deebd6f",
       "estimate": {

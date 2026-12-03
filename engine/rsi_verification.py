@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "route-lesson-coverage-packing": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
+                                      "engine/git_access.py"),
     "bill-change-attribution": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
                                "engine/git_access.py"),
     "aligned-usage-replay": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
@@ -507,6 +509,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "route-lesson-coverage-packing": ("rsi/route-context-allocation-protocol-v1.json",
+                                      "benchmarks/rsi_route_context_allocation.py"),
     "bill-change-attribution": ("rsi/bill-change-protocol-v1.json", "benchmarks/rsi_bill_change.py"),
     "aligned-usage-replay": ("rsi/aligned-usage-replay-protocol-v1.json", "benchmarks/rsi_aligned_usage_replay.py"),
     "durable-object-paired-duration-bounds": ("rsi/durable-paired-duration-protocol-v1.json",
@@ -1554,6 +1558,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None, wo
             from benchmarks.rsi_node_provider_aliases import compare as compare_node_providers
 
             passed = compare_node_providers(rows, reference, contract)
+        elif suite == "route-lesson-coverage-packing":
+            from benchmarks.rsi_route_context_allocation import compare as compare_route_context
+
+            passed = compare_route_context(rows, reference, contract)
         elif suite == "bill-change-attribution":
             from benchmarks.rsi_bill_change import compare as compare_bill_change
 

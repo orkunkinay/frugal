@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "suites": {
+    "route-lesson-coverage-packing": {
+      "scenarios": ["three-versus-four", "single-big", "one-byte-short", "three-small", "unicode", "maximum-width", "uncapped", "limit-one", "all-too-large", "public", "seeded"],
+      "quality": "Retain each route's separately selected lesson and use exact ASCII JSON lengths when maximizing covered routes under the shared byte cap and lesson count. Keep the earlier bundle if it achieves the same maximum coverage. Preserve uncapped output and serialization count. Confirm exact fit, Unicode, no viable lesson, maximum trace count, and public trace entry behavior. Information considered private never enters the output.",
+      "trials": 100,
+      "minimum_extra_routes": 2,
+      "extra_routes": {"three-versus-four": 4, "three-small": 6, "unicode": 4}
+    }
+  }
+}
