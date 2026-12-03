@@ -1,5 +1,6 @@
 import { createRequire } from "node:module";
 import { resolve } from "node:path";
+import { mock } from "node:test";
 
 const require = createRequire(resolve(process.env.FRUGAL_SUPABASE_NODE_ROOT, "package.json"));
 const { RealtimeClient } = require("@supabase/realtime-js");
@@ -152,5 +153,11 @@ async function exercise(fixture, mode) {
 const mode = process.argv[2];
 if (!["ws", "rest"].includes(mode)) throw new Error("choose a known publisher strategy");
 const report = {};
-for (const [name, fixture] of Object.entries(FIXTURES)) report[name] = await exercise(fixture, mode);
+mock.timers.enable({apis:["setTimeout"]});
+try {
+  for (const [name, fixture] of Object.entries(FIXTURES)) report[name] = await exercise(fixture, mode);
+  mock.timers.tick(10000);
+} finally {
+  mock.timers.reset();
+}
 process.stdout.write(JSON.stringify(report));

@@ -32,7 +32,8 @@ def measure(contract, mode):
     package = json.loads((installed / "node_modules/@supabase/realtime-js/package.json").read_text())
     if package["version"] != contract["library_version"]:
         raise ValueError("Realtime SDK version differs from the frozen protocol")
-    env = dict(PATH=os.environ["PATH"], NODE_ENV="production", FRUGAL_SUPABASE_NODE_ROOT=str(installed))
+    env = dict(PATH=os.environ["PATH"], NODE_ENV="production", NODE_NO_WARNINGS="1",
+               FRUGAL_SUPABASE_NODE_ROOT=str(installed))
     output = subprocess.check_output(["node", str(ROOT / RUNNER), mode], env=env, timeout=30)
     rows = json.loads(output)
     prices = json.loads((ROOT / "pricing/catalog.json").read_text())["profiles"]
