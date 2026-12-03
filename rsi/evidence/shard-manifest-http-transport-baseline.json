@@ -1,0 +1,133 @@
+{
+  "candidate_base": "31f8590959f98eadf6ea9ca2cc705438b1372149",
+  "candidate_dirty": false,
+  "elapsed_ms": 627,
+  "passed": null,
+  "protocol_anchor": "31f8590959f98eadf6ea9ca2cc705438b1372149",
+  "protocol_digest": "cea2c7f8c5220312d8c031e1773944a27ea50fde970530c1e466fd038fef3224",
+  "rows": {
+    "h1-all-changed": {
+      "conditional-groups": {
+        "body_bytes": 3685,
+        "descriptor_status": 200,
+        "output_matches": true,
+        "requests": 9,
+        "response_bytes": 6050
+      },
+      "node_version": "v24.18.0"
+    },
+    "h1-cold": {
+      "conditional-groups": {
+        "body_bytes": 3685,
+        "descriptor_status": 200,
+        "output_matches": true,
+        "requests": 9,
+        "response_bytes": 6050
+      },
+      "node_version": "v24.18.0"
+    },
+    "h1-damaged-manifest": {
+      "conditional-groups": {
+        "body_bytes": 157,
+        "descriptor_status": 200,
+        "output_matches": true,
+        "requests": 9,
+        "response_bytes": 2434
+      },
+      "node_version": "v24.18.0"
+    },
+    "h1-one-change": {
+      "conditional-groups": {
+        "body_bytes": 598,
+        "descriptor_status": 200,
+        "output_matches": true,
+        "requests": 9,
+        "response_bytes": 2886
+      },
+      "node_version": "v24.18.0"
+    },
+    "h1-short-tags": {
+      "conditional-groups": {
+        "body_bytes": 157,
+        "descriptor_status": 200,
+        "output_matches": true,
+        "requests": 9,
+        "response_bytes": 1946
+      },
+      "node_version": "v24.18.0"
+    },
+    "h1-warm": {
+      "conditional-groups": {
+        "body_bytes": 157,
+        "descriptor_status": 200,
+        "output_matches": true,
+        "requests": 9,
+        "response_bytes": 2434
+      },
+      "node_version": "v24.18.0"
+    },
+    "h2-all-changed": {
+      "conditional-groups": {
+        "body_bytes": 3685,
+        "descriptor_status": 200,
+        "output_matches": true,
+        "requests": 9,
+        "response_bytes": 4343
+      },
+      "node_version": "v24.18.0"
+    },
+    "h2-cold": {
+      "conditional-groups": {
+        "body_bytes": 3685,
+        "descriptor_status": 200,
+        "output_matches": true,
+        "requests": 9,
+        "response_bytes": 4344
+      },
+      "node_version": "v24.18.0"
+    },
+    "h2-damaged-manifest": {
+      "conditional-groups": {
+        "body_bytes": 157,
+        "descriptor_status": 200,
+        "output_matches": true,
+        "requests": 9,
+        "response_bytes": 696
+      },
+      "node_version": "v24.18.0"
+    },
+    "h2-one-change": {
+      "conditional-groups": {
+        "body_bytes": 598,
+        "descriptor_status": 200,
+        "output_matches": true,
+        "requests": 9,
+        "response_bytes": 1151
+      },
+      "node_version": "v24.18.0"
+    },
+    "h2-short-tags": {
+      "conditional-groups": {
+        "body_bytes": 157,
+        "descriptor_status": 200,
+        "output_matches": true,
+        "requests": 9,
+        "response_bytes": 353
+      },
+      "node_version": "v24.18.0"
+    },
+    "h2-warm": {
+      "conditional-groups": {
+        "body_bytes": 157,
+        "descriptor_status": 200,
+        "output_matches": true,
+        "requests": 9,
+        "response_bytes": 696
+      },
+      "node_version": "v24.18.0"
+    }
+  },
+  "suite": "shard-manifest-http-transport",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
