@@ -112,6 +112,9 @@ def _forecast(series, profiles, as_of):
     weekday = series.get("weekday", False)
     if type(weekday) is not bool:
         raise ValueError("weekday forecast option must be a boolean")
+    aligned_replay = series.get("aligned_replay", False)
+    if type(aligned_replay) is not bool:
+        raise ValueError("aligned replay option must be a boolean")
     points = series["points"]
     if not points or len(points) > 366:
         raise ValueError("forecast requires 1–366 dated snapshots")
@@ -119,6 +122,7 @@ def _forecast(series, profiles, as_of):
     previous = start
     cutoff = start
     provisional_count = 0
+    replay_dates = []
     for point in points:
         through = calendar_date(point["through"])
         if not previous < through <= end:
@@ -127,6 +131,8 @@ def _forecast(series, profiles, as_of):
         complete = point.get("complete", True)
         if type(complete) is not bool:
             raise ValueError("snapshot completeness must be a boolean")
+        if aligned_replay:
+            replay_dates.append(through)
         if not complete:
             provisional_count += 1
             continue
@@ -267,7 +273,44 @@ def _forecast(series, profiles, as_of):
         from .seasonal import weekday_projection
 
         result["weekday"] = weekday_projection(history, meter_results, start, cutoff, end)
+    if aligned_replay:
+        result["aligned_replay"] = aligned_usage_replay(
+            series, keys, history, replay_dates, cutoff, end, bills, forecast_quote if keys else None)
     return result
+
+
+def aligned_usage_replay(series, keys, history, dates, cutoff, end, bills, forecast_quote):
+    report = dict(kind="historical-rate-scenarios", status="requires-complete-pricing-scope",
+                  windows=[], modeled_range=None)
+    if not keys or series.get("coverage") != "complete":
+        return report
+    if any(key not in history or history[key][-1][0] != cutoff for key in keys):
+        return dict(report, status="requires-complete-cutoff")
+    if bills["expected"]["stale"] or bills["expected"]["modeled_total"] is None:
+        return dict(report, status="requires-current-pricing")
+    if cutoff == end:
+        return dict(report, status="cycle-complete")
+
+    recent_dates = [day for day in dates if day <= cutoff][-8:]
+    values = {key: {day: value for day, _, value in history[key][-8:]} for key in keys}
+    pairs = [(start, stop) for start, stop in zip(recent_dates, recent_dates[1:])
+             if all(start in meter and stop in meter for meter in values.values())]
+    if len(pairs) < 2:
+        return dict(report, status="insufficient-aligned-windows")
+
+    remaining = (end - cutoff).days
+    for start, stop in pairs:
+        scale = Fraction(remaining, (stop - start).days)
+        usage = {}
+        for key, unit in keys.items():
+            meter = values[key]
+            increment = Fraction(meter[stop]) - Fraction(meter[start])
+            total = Fraction(meter[cutoff]) + increment * scale
+            usage[key] = dict(unit=unit, value=priced_quantity(total))
+        amount = forecast_quote(usage)["modeled_total"]
+        report["windows"].append(dict(start=start, end=stop, modeled_total=amount))
+    totals = [window["modeled_total"] for window in report["windows"]]
+    return dict(report, status="modeled", modeled_range=dict(low=min(totals), high=max(totals)))
 
 
 def allowance_headroom(meters, limits, cutoff, through, forecast_rates):
