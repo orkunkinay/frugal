@@ -92,6 +92,7 @@ def cli():
 
     meter_demand = commands.add_parser("compare-meter-demand", help="find exact modeled price ranges across whole demand")
     meter_demand.add_argument("comparison")
+    meter_demand.add_argument("--rounding-segments", type=int, help="bound the number of rounded price stretches to refine")
 
     usage_bounds = commands.add_parser("quote-usage-bounds", help="bound charges from reviewed usage intervals")
     usage_bounds.add_argument("measurement")
@@ -317,7 +318,7 @@ def run(args):
                     raise ValueError("exact sweeps require matched demand and reviewed account usage")
                 return exact_sweep_workloads(baseline, candidate, profiles, args.demand, axis["variable"],
                                               axis["first"], axis["last"], args.as_of, shared_usage=shared,
-                                              joint=axis.get("joint", False)), 0
+                                              joint=axis.get("joint", False), rounding_segments=axis.get("rounding_segments")), 0
             if mode != "sampled":
                 raise ValueError("sweep mode must be sampled or exact")
             return sweep_workloads(baseline, candidate, profiles, args.demand,
@@ -329,7 +330,8 @@ def run(args):
     if args.command == "compare-meter-demand":
         from engine.affine_crossover import compare_meter_demand
 
-        return compare_meter_demand(load(args.comparison), pricing_profiles(args.pricing), args.as_of), 0
+        return compare_meter_demand(load(args.comparison), pricing_profiles(args.pricing), args.as_of,
+                                    rounding_segments=args.rounding_segments), 0
     if args.command == "forecast":
         from engine.measurement import forecast
 

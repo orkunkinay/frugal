@@ -1,7 +1,7 @@
 """Exact price-direction ranges for reviewed affine usage."""
 
 from fractions import Fraction
-from functools import cache
+from functools import cache, partial
 from math import ceil, floor
 
 from .cost import billing_increment, pricing_date, quote
@@ -128,7 +128,7 @@ def prepare_price_scope(arm, meters, profiles, currency, date):
     return cost["accounts"], evidence
 
 
-def priced_variable(key, target, accounts, profiles, first, last):
+def priced_variable(key, target, accounts, profiles, first, last, *, allow_rounding=False):
     alias, sep, meter = key.partition("/")
     if not sep or alias not in accounts or not isinstance(target["unit"], str) or not target["unit"]:
         raise ValueError("varying meter requires a declared account and unit")
@@ -140,16 +140,17 @@ def priced_variable(key, target, accounts, profiles, first, last):
         return alias, None, "unpriced-variable-meter"
     if tariff["unit"] != target["unit"]:
         raise ValueError("varying meter unit must match the price book")
-    if billing_increment(tariff) is not None:
+    if billing_increment(tariff) is not None and not allow_rounding:
         return alias, None, "rounded-variable-meter"
     return alias, dict(variable, tariff=tariff, fixed=0, residual_credit=0), None
 
 
-def prepare_arm(arm, profiles, currency, date, first, last):
+def prepare_arm(arm, profiles, currency, date, first, last, *, allow_rounding=False):
     target = arm["variable_meter"]
     key = target["meter"]
     accounts, evidence = prepare_price_scope(arm, (key,), profiles, currency, date)
-    alias, variable, blocker = priced_variable(key, target, arm["accounts"], profiles, first, last)
+    alias, variable, blocker = priced_variable(key, target, arm["accounts"], profiles, first, last,
+                                               allow_rounding=allow_rounding)
     evidence["meter"] = key
     blockers = evidence["blockers"]
     if blocker:
@@ -189,6 +190,16 @@ def compare_demand(document, profiles, as_of, prepare, ranges):
                 pricing={name: evidence for name, (_, evidence) in prepared.items()})
 
 
-def compare_meter_demand(document, profiles, as_of=None):
+def compare_meter_demand(document, profiles, as_of=None, *, rounding_segments=None):
     """Price a whole-demand range with one varying meter per workload."""
-    return compare_demand(document, profiles, as_of, prepare_arm, crossover)
+    if rounding_segments is None:
+        return compare_demand(document, profiles, as_of, prepare_arm, crossover)
+    from .rounded_crossover import rounded_ranges, validate_segment_limit
+
+    validate_segment_limit(rounding_segments)
+    result = compare_demand(document, profiles, as_of, partial(prepare_arm, allow_rounding=True),
+                            partial(rounded_ranges, limit=rounding_segments))
+    result.setdefault("segments", 0)
+    result["unresolved_points"] = sum(band["last"] - band["first"] + 1 for band in result["bands"]
+                                      if band["direction"] == "unknown")
+    return result

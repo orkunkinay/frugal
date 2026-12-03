@@ -107,10 +107,12 @@ def demand_arm(document, endpoints, shared, first, last, *, joint):
 
 
 def exact_sweep_workloads(baseline, candidate, profiles, demand, variable, first, last, as_of=None, *, shared_usage=None,
-                          joint=False):
+                          joint=False, rounding_segments=None):
     validate_range(first, last)
     if type(joint) is not bool:
         raise ValueError("set joint to true or false for an exact sweep")
+    if joint and rounding_segments is not None:
+        raise ValueError("rounded refinement requires one varying meter per workload")
     if first == last:
         raise ValueError("exact workload sweep requires distinct whole-demand endpoints")
     keys = (demand,) if isinstance(demand, str) else tuple(demand)
@@ -127,5 +129,6 @@ def exact_sweep_workloads(baseline, candidate, profiles, demand, variable, first
                     demand=dict(unit=unit, first=first, last=last),
                     baseline=demand_arm(baseline, before, shared, first, last, joint=joint),
                     candidate=demand_arm(candidate, after, shared, first, last, joint=joint))
-    compare = compare_joint_meter_demand if joint else compare_meter_demand
-    return dict(compare(document, profiles, as_of), variable=variable)
+    result = (compare_joint_meter_demand(document, profiles, as_of) if joint else
+              compare_meter_demand(document, profiles, as_of, rounding_segments=rounding_segments))
+    return dict(result, variable=variable)
