@@ -33,12 +33,42 @@ def checked_object_spans(obj, window, remaining):
 
 def interval_duration(groups, window):
     intervals = sorted(span for group in groups if group is not None for span in group)
-    end = total = 0
+    merged = []
     for start, stop in intervals:
-        if stop > end:
-            total += stop - max(start, end)
-            end = stop
-    return total, window if any(group is None for group in groups) else total
+        if start == stop:
+            continue
+        if not merged or start > merged[-1][1]:
+            merged.append((start, stop))
+        elif stop > merged[-1][1]:
+            merged[-1] = (merged[-1][0], stop)
+    total = sum(stop - start for start, stop in merged)
+    return total, window if any(group is None for group in groups) else total, merged
+
+
+def overlap_duration(left, right):
+    i = j = total = 0
+    while i < len(left) and j < len(right):
+        a, b = left[i]
+        c, d = right[j]
+        total += max(0, min(b, d) - max(a, c))
+        i += b <= d
+        j += d <= b
+    return total
+
+
+def paired_bounds(left, right, window, *, shared_unknown, before_unknown, after_unknown):
+    before, _, baseline = left
+    after, _, candidate = right
+    low = high = before - after
+    if shared_unknown and not (before_unknown and after_unknown):
+        # An unknown shared span can cover either side's unique time and removes its contribution to the difference.
+        overlap = overlap_duration(baseline, candidate)
+        low, high = overlap - after, before - overlap
+    if before_unknown:
+        high = window - after
+    if after_unknown:
+        low = before - window
+    return low, high
 
 
 def duration_report(known, possible, unresolved):
@@ -58,16 +88,24 @@ def replay_duration(document):
         raise ValueError("duration replay supports at most 4,096 objects")
     remaining = 20000
     counters = [[0, 0, 0], [0, 0, 0]]
+    minimum_savings = maximum_savings = 0
     for obj in objects:
         (activity, sockets, blockers, wake), remaining = checked_object_spans(obj, window, remaining)
-        for side, extra in zip(counters, (sockets, wake), strict=True):
-            known, possible = interval_duration((activity, blockers, extra), window)
+        observed = [interval_duration((activity, blockers, extra), window) for extra in (sockets, wake)]
+        for side, (known, possible, _) in zip(counters, observed, strict=True):
             side[0] += known
             side[1] += possible
             side[2] += known != possible
+        lower, upper = paired_bounds(*observed, window, shared_unknown=activity is None or blockers is None,
+                                     before_unknown=sockets is None, after_unknown=wake is None)
+        minimum_savings += lower
+        maximum_savings += upper
     with localcontext() as context:
         context.prec = 36
         before, after = (duration_report(*side) for side in counters)
+        savings = dict(low=Decimal(minimum_savings) * GB_SECONDS_PER_MILLISECOND,
+                       high=Decimal(maximum_savings) * GB_SECONDS_PER_MILLISECOND)
     saved = None if before["unresolved_objects"] or after["unresolved_objects"] else before["known_ms"] - after["known_ms"]
     return dict(version=1, kind="projected", scope=scope, window_ms=window, object_count=len(objects),
-                baseline=before, candidate=after, saved_duration_ms=saved)
+                baseline=before, candidate=after, saved_duration_ms=saved,
+                saved_duration_bounds_ms=dict(low=minimum_savings, high=maximum_savings), saved_gb_s_bounds=savings)
