@@ -934,6 +934,7 @@
       "suite": "reuse-rounded-pricing-curves"
     },
     "reuse-shared-headroom-profile": {
+      "baseline_commit": "26f55c4a7c843e7ca76a219605b44aa821bea8dd",
       "estimate": {
         "confidence": ".92",
         "effort_usd": 2,
@@ -947,8 +948,12 @@
         "seconds": 70,
         "tokens": 4900
       },
+      "evidence": "rsi/evidence/reuse-shared-headroom-profile.json",
+      "evidence_sha256": "41051c3c122b7a2b31498626f5a1ef228238ec32f894dd2a0d3d67e4d1fccb91",
+      "experiment_elapsed_ms": "7",
       "hypothesis": "Prepare a reused headroom profile once within one scenario comparison while retaining independent explicit profile validations.",
-      "status": "queued",
+      "protocol_anchor": "c78175e49fbbc89a49d3e8ff5572fcb7770857bd",
+      "status": "accepted",
       "suite": "reuse-shared-headroom-profile"
     },
     "route-lesson-coverage-packing": {

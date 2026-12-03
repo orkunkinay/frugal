@@ -1,0 +1,70 @@
+{
+  "baseline_commit": "26f55c4a7c843e7ca76a219605b44aa821bea8dd",
+  "candidate_base": "20a277fb86f9b379199e336e30873feb736c48ad",
+  "candidate_dirty": false,
+  "elapsed_ms": 7,
+  "passed": true,
+  "protocol_anchor": "c78175e49fbbc89a49d3e8ff5572fcb7770857bd",
+  "protocol_digest": "bdf825dbf8be7aa0e3405a8b630ecc4559712cd843ed9368585def19eec7e018",
+  "rows": {
+    "all-overrides": {
+      "calls": [
+        4,
+        96
+      ],
+      "changed": false,
+      "digest": "329d9a035a60de62fa3f796c5a87e03dafb8f80a1904737584f45c98a83c0e1c"
+    },
+    "alternating": {
+      "calls": [
+        3,
+        72
+      ],
+      "changed": false,
+      "digest": "329d9a035a60de62fa3f796c5a87e03dafb8f80a1904737584f45c98a83c0e1c"
+    },
+    "changed-between-runs": {
+      "calls": [
+        2,
+        48
+      ],
+      "changed": true,
+      "digest": "46fb17a40aba3e5661c2916cd4d69bae0069cf59e907b37222a2f8efb918f890"
+    },
+    "legacy": {
+      "calls": [
+        1,
+        24
+      ],
+      "changed": false,
+      "digest": "15bff5bd1208996d9241f9b47c4127d58d0e02322a127a9447f2a81681cb9402"
+    },
+    "override-failure": {
+      "calls": [
+        2,
+        24
+      ],
+      "changed": false,
+      "digest": "87db8f7d8eed2e1d1d29997ecbd3d7a05a2d5c57d0f9f64f5ec8065c3b1445f9"
+    },
+    "unused-shared-invalid": {
+      "calls": [
+        4,
+        96
+      ],
+      "changed": false,
+      "digest": "329d9a035a60de62fa3f796c5a87e03dafb8f80a1904737584f45c98a83c0e1c"
+    },
+    "wide": {
+      "calls": [
+        1,
+        720
+      ],
+      "changed": false,
+      "digest": "add6a5519d1b530d069213014e88343512e47883217071d4ec890625b6b73a90"
+    }
+  },
+  "suite": "reuse-shared-headroom-profile",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
