@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "suites": {
+    "durable-object-cursor-evidence": {
+      "scenarios": ["final", "partial", "mixed", "partial-field", "failed", "missing", "unknown-expected", "zero", "excess", "negative", "fractional", "invalid-status", "private-field", "policy", "cli"],
+      "quality": "Preserve exact row counts over reviewed cursor scopes only when coverage and final snapshots support them. Partial snapshots provide lower bounds and a failed cursor leaves usage unknown. Reject raw data and model successful policy gates separately from unknown or exceeded limits using pinned local query data.",
+      "expected": {
+        "final": {"values": [6, 0], "lower": [null, null], "diagnostics": {"expected": 1, "observed": 1, "partial": 0, "failed": 0}, "partial_scope": true, "fingerprints": true},
+        "partial": {"values": [null, null], "lower": [1, 0], "diagnostics": {"expected": 1, "observed": 1, "partial": 1, "failed": 0}, "partial_scope": true, "fingerprints": true},
+        "mixed": {"values": [null, null], "lower": [10, 2], "diagnostics": {"expected": 2, "observed": 2, "partial": 1, "failed": 0}, "partial_scope": true, "fingerprints": true},
+        "partial-field": {"values": [null, 3], "lower": [0, null], "diagnostics": {"expected": 1, "observed": 1, "partial": 0, "failed": 0}, "partial_scope": true, "fingerprints": true},
+        "failed": {"values": [null, null], "lower": [0, 0], "diagnostics": {"expected": 1, "observed": 1, "partial": 0, "failed": 1}, "partial_scope": true, "fingerprints": true},
+        "missing": {"values": [null, null], "lower": [6, 0], "diagnostics": {"expected": 2, "observed": 1, "partial": 0, "failed": 0}, "partial_scope": true, "fingerprints": true},
+        "unknown-expected": {"values": [null, null], "lower": [6, 0], "diagnostics": {"expected": null, "observed": 1, "partial": 0, "failed": 0}, "partial_scope": true, "fingerprints": true},
+        "zero": {"values": [0, 0], "lower": [null, null], "diagnostics": {"expected": 0, "observed": 0, "partial": 0, "failed": 0}, "partial_scope": true, "fingerprints": true},
+        "excess": "invalid",
+        "negative": "invalid",
+        "fractional": "invalid",
+        "invalid-status": "invalid",
+        "private-field": "invalid",
+        "policy": [["pass", true], ["unknown", false], ["fail", false], ["fail", false]],
+        "cli": true
+      }
+    }
+  }
+}
