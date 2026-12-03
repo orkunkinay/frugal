@@ -1,0 +1,159 @@
+{
+  "candidate_base": "12613f1254126bbbcbf004e24859bd9545163ae5",
+  "candidate_dirty": false,
+  "elapsed_ms": 19,
+  "passed": null,
+  "protocol_anchor": "12613f1254126bbbcbf004e24859bd9545163ae5",
+  "protocol_digest": "7f1bade9ca9eb1c9f1f68824f6c0d7271b91c1012423151fffb2ca31316ba70b",
+  "rows": {
+    "aliased": {
+      "lines": [],
+      "private": false,
+      "reads": 0,
+      "rest": []
+    },
+    "bounded-nesting": {
+      "lines": [],
+      "private": false,
+      "reads": 0,
+      "rest": []
+    },
+    "called-factory": {
+      "lines": [],
+      "private": false,
+      "reads": 0,
+      "rest": []
+    },
+    "comment-only": {
+      "lines": [],
+      "private": false,
+      "reads": 0,
+      "rest": []
+    },
+    "computed": {
+      "lines": [],
+      "private": false,
+      "reads": 0,
+      "rest": []
+    },
+    "different-hook": {
+      "lines": [],
+      "private": false,
+      "reads": 0,
+      "rest": []
+    },
+    "direct": {
+      "lines": [],
+      "private": false,
+      "reads": 0,
+      "rest": []
+    },
+    "disabled": {
+      "lines": [],
+      "private": false,
+      "reads": 0,
+      "rest": []
+    },
+    "duplicate": {
+      "lines": [],
+      "private": false,
+      "reads": 0,
+      "rest": []
+    },
+    "dynamic": {
+      "lines": [],
+      "private": false,
+      "reads": 0,
+      "rest": []
+    },
+    "foreground-default": {
+      "lines": [],
+      "private": false,
+      "reads": 0,
+      "rest": []
+    },
+    "foreground-explicit": {
+      "lines": [],
+      "private": false,
+      "reads": 0,
+      "rest": []
+    },
+    "manual-poll": {
+      "lines": [],
+      "private": false,
+      "reads": 0,
+      "rest": [
+        "network-timer"
+      ]
+    },
+    "nested-only": {
+      "lines": [],
+      "private": false,
+      "reads": 0,
+      "rest": []
+    },
+    "no-interval": {
+      "lines": [],
+      "private": false,
+      "reads": 0,
+      "rest": []
+    },
+    "qualified": {
+      "lines": [],
+      "private": false,
+      "reads": 0,
+      "rest": []
+    },
+    "shadow-argument": {
+      "lines": [],
+      "private": false,
+      "reads": 0,
+      "rest": []
+    },
+    "spread": {
+      "lines": [],
+      "private": false,
+      "reads": 0,
+      "rest": []
+    },
+    "string-only": {
+      "lines": [],
+      "private": false,
+      "reads": 0,
+      "rest": []
+    },
+    "timer-overflow": {
+      "lines": [],
+      "private": false,
+      "reads": 0,
+      "rest": []
+    },
+    "two-sites": {
+      "lines": [],
+      "private": false,
+      "reads": 0,
+      "rest": []
+    },
+    "unknown-enabled": {
+      "lines": [],
+      "private": false,
+      "reads": 0,
+      "rest": []
+    },
+    "wrong-package": {
+      "lines": [],
+      "private": false,
+      "reads": 0,
+      "rest": []
+    },
+    "zero": {
+      "lines": [],
+      "private": false,
+      "reads": 0,
+      "rest": []
+    }
+  },
+  "suite": "tanstack-background-polling-signal",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
