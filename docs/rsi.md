@@ -121,6 +121,15 @@ python3 benchmarks/rsi_supabase_realtime_tariff.py --anchor c7dc3ac --baseline a
 python3 benchmarks/rsi_supabase_realtime_rating.py --anchor cce505f --baseline ce18ebe
 ```
 
+A mocked transport test used the pinned Realtime SDK with JSON protocol 1. Three send-only publishers switched to three HTTP calls and kept the same six viewer deliveries. Mock peak connections fell from five to two and billable message units from 15 to nine. A publisher that needed incoming messages kept its WebSocket and received the same events. An HTTP rate-limit control lost delivery and failed the quality comparison. Near an assumed allowance boundary, the modeled overage was $12.50 before and zero after. With both allowances available, both modeled overages were zero. The eight controls ran in 54 ms once the harness drained the mock disconnect timers. Hosted authorization, actual latency and total costs were outside the local test. [Transport evidence](../rsi/evidence/supabase-realtime-send-only-transport.json) · [Supabase broadcast transports](https://supabase.com/docs/guides/realtime/broadcast)
+
+```sh
+sdk_dir=$(mktemp -d)
+cp benchmarks/supabase_realtime_local/package*.json "$sdk_dir/"
+(cd -P "$sdk_dir" && npm ci --ignore-scripts --no-audit --no-fund)
+FRUGAL_SUPABASE_NODE_ROOT="$sdk_dir" python3 benchmarks/rsi_supabase_send_only.py --anchor 9b865b7 --baseline b770b9d
+```
+
 ## Shared observer polling
 
 A local Query Core 5.108.4 experiment tested whether consolidation would reduce endpoint fetches. Across 30 matched cases, timer registrations fell from 694 to 255 and callbacks from 286 to 182. Both variants initiated 117 mocked query functions. Three rotating traces shifted fetch times enough to change sampled versions. The network savings hypothesis failed. The test used one application cache key at a time, a synthetic clock and mocked latency. It did not measure browser timer throttling, production traffic or infrastructure charges. [Rejected experiment](../rsi/evidence/tanstack-shared-polling-wire-savings.json) · [TanStack polling semantics](https://tanstack.com/query/latest/docs/framework/react/guides/polling)
@@ -128,9 +137,11 @@ A local Query Core 5.108.4 experiment tested whether consolidation would reduce 
 ```sh
 trial_dir=$(mktemp -d)
 cp benchmarks/tanstack_local/package*.json "$trial_dir/"
-npm ci --prefix "$trial_dir" --ignore-scripts --no-audit --no-fund
-FRUGAL_TANSTACK_NODE_ROOT="$trial_dir" python3 benchmarks/rsi_tanstack_shared_polling.py --anchor 8832e78 --baseline 691c7c3
+(cd -P "$trial_dir" && npm ci --ignore-scripts --no-audit --no-fund)
+FRUGAL_TANSTACK_NODE_ROOT="$trial_dir" python3 benchmarks/rsi_tanstack_shared_polling.py --anchor 8676672 --baseline d7977b9
 ```
+
+A clean install exposed that the first npm lock had recorded a temporary installation path. Frugal regenerated the lock from a physical project directory and reran both experiments from a fresh `npm ci` install. The pinned package version and integrity stayed the same, and all 30 and 32 compared result rows reproduced. [Portable lock](../benchmarks/tanstack_local/package-lock.json)
 
 The follow-up scanner detected five source sites with explicitly enabled background polling. All 25 fixtures preserved source reads and unrelated findings in full and brief scans. Default or disabled polling, ambiguous options, apparent shadowing and private literals stayed out of the findings. The paired run took 41 ms. Source declarations identify candidates for measurement. [Detection evidence](../rsi/evidence/tanstack-background-polling-signal.json)
 
@@ -143,7 +154,7 @@ Under one controlled visibility profile, pausing background polling preserved al
 With the locked TanStack runtime installed as above, use:
 
 ```sh
-FRUGAL_TANSTACK_NODE_ROOT="$trial_dir" python3 benchmarks/rsi_tanstack_visibility.py --anchor 51f2fbf --baseline 3a1f206
+FRUGAL_TANSTACK_NODE_ROOT="$trial_dir" python3 benchmarks/rsi_tanstack_visibility.py --anchor 8676672 --baseline d7977b9
 ```
 
 ## Unchanged cycle state
