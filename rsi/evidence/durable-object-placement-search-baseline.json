@@ -1,0 +1,21 @@
+{
+  "candidate_base": "8db805d0e7e8cccefc8f5891bdd3094dcfdbdf28",
+  "candidate_dirty": false,
+  "elapsed_ms": 0,
+  "passed": null,
+  "protocol_anchor": "8db805d0e7e8cccefc8f5891bdd3094dcfdbdf28",
+  "protocol_digest": "164b3cf0fbca337b077deebe585cc05972e83054ffd1341d4793103a36f84ff5",
+  "rows": {
+    "certified-separate": null,
+    "cpu": null,
+    "generated": null,
+    "one-object": null,
+    "overlap": null,
+    "queueing": null,
+    "staggered": null,
+    "strict-overlap": null
+  },
+  "suite": "durable-object-placement-search",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
