@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "suites": {
+    "reviewed-usage-partition-quotes": {
+      "scenarios": ["within", "unbounded", "separate-eligibility", "known-member", "another-account", "partial", "stale", "missing-rate", "fee-missing", "mixed-rate", "rounded-rate", "incompatible-units", "duplicate", "undeclared", "cross-account", "impossible", "fractional", "ordinary", "rational-budget", "cli", "threshold"],
+      "quality": "Price explicitly reviewed disjoint exact partitions within each account and unit under homogeneous credit and linear rates. Apply shared credits once. Preserve uncertainty for unsupported rates, incomplete coverage and stale tariffs. Reject contradictory or mismatched relationships. Keep preexisting independent pricing unchanged and do not use partitions in the independent threshold search.",
+      "expected": {
+        "within": {"charges": ["47", "227"], "budget": "within", "partitions": {"applied": 1, "unapplied": 0}, "missing": []},
+        "unbounded": {"charges": ["47", "227"], "budget": "within", "partitions": {"applied": 1, "unapplied": 0}, "missing": []},
+        "separate-eligibility": {"charges": ["91", "283"], "budget": "within", "partitions": {"applied": 2, "unapplied": 0}, "missing": []},
+        "known-member": {"charges": ["137", "137"], "budget": "within", "partitions": {"applied": 1, "unapplied": 0}, "missing": []},
+        "another-account": {"charges": ["64", "244"], "budget": "within", "partitions": {"applied": 1, "unapplied": 0}, "missing": []},
+        "partial": {"charges": ["47", null], "budget": "above", "partitions": {"applied": 1, "unapplied": 0}, "missing": []},
+        "stale": {"charges": [null, null], "budget": "unknown", "partitions": {"applied": 0, "unapplied": 1}, "missing": []},
+        "missing-rate": {"charges": ["7", null], "budget": "uncertain", "partitions": {"applied": 0, "unapplied": 1}, "missing": ["team/b"]},
+        "fee-missing": {"charges": ["40", null], "budget": "uncertain", "partitions": {"applied": 1, "unapplied": 0}, "missing": ["team/fixed"]},
+        "mixed-rate": {"charges": ["7", "287"], "budget": "uncertain", "partitions": {"applied": 0, "unapplied": 1}, "missing": []},
+        "rounded-rate": {"charges": ["7", "303"], "budget": "uncertain", "partitions": {"applied": 0, "unapplied": 1}, "missing": []},
+        "incompatible-units": "invalid",
+        "duplicate": "invalid",
+        "undeclared": "invalid",
+        "cross-account": "invalid",
+        "impossible": "invalid",
+        "fractional": "invalid",
+        "ordinary": {"charges": ["7", "287"], "budget": "uncertain", "partitions": null, "missing": []},
+        "rational-budget": {"charges": ["0.333333333333333333333333333333", "0.333333333333333333333333333334"], "budget": "above", "partitions": {"applied": 1, "unapplied": 0}, "missing": []},
+        "cli": [0, {"charges": ["47", "227"], "budget": "within", "partitions": {"applied": 1, "unapplied": 0}, "missing": []}, true],
+        "threshold": "invalid"
+      }
+    }
+  }
+}

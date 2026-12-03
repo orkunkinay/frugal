@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "reviewed-usage-partition-quotes": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                        "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "conserved-linear-usage-charges": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                       "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "bounded-exact-queue-search": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -344,6 +346,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "reviewed-usage-partition-quotes": ("rsi/usage-partition-quote-protocol-v1.json", "benchmarks/rsi_usage_partitions.py"),
     "conserved-linear-usage-charges": ("rsi/conserved-usage-protocol-v1.json", "benchmarks/rsi_conserved_usage.py"),
     "bounded-exact-queue-search": ("rsi/short-plan-search-protocol-v1.json", "benchmarks/rsi_short_plan_search.py"),
     "next-image-import-evidence": ("rsi/next-image-import-protocol-v1.json", "benchmarks/rsi_next_image_imports.py"),
@@ -1107,6 +1110,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "reviewed-usage-partition-quotes":
+            passed = (rows == contract["expected"] and rows["ordinary"] == reference["ordinary"]
+                      and reference["within"] == reference["ordinary"] and reference["cli"][0] == 1
+                      and reference["threshold"] == "available")
         elif suite == "conserved-linear-usage-charges":
             passed = all(len(cases) == len(reference[name]) and all(
                 row["actual"] == row["target"] and dict(row, actual=None) == old
