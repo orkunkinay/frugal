@@ -235,6 +235,7 @@ details[open] .step-more::before,.disclosure[open]>summary::after{content:"−"}
 .evidence-note{display:grid;grid-template-columns:1fr auto;align-items:center;gap:1.15rem;margin-top:1.45rem}
 .evidence-note h3{font-size:1.12rem}
 .evidence-note p{color:var(--muted);font-size:.95rem;margin-top:.35rem;max-width:48rem}
+.evidence-note+p,.evidence-section>p+p:not(.link-row){margin-top:.75rem}
 
 .technology{background:#eeecdf;border-block:1px solid #d8d5c4}
 .technical-figure{padding:1.25rem;border:1px solid #bcc3ac;border-radius:var(--radius);background-color:#f7f5e9;background-image:radial-gradient(#64755538 .75px,transparent .75px);background-size:11px 11px}
