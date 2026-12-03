@@ -135,14 +135,15 @@
       "evidence": "rsi/evidence/durable-object-alarm-write-dedup.json",
       "lesson": "An equality guard reduced 64 duplicate setAlarm calls to one and added 64 getAlarm calls. The distinct schedule kept all 24 writes and added 24 reads. Local concurrent duplicates, clearing, changes and verified eviction preserved the schedule. A single-owner prototype then reduced the 64 added reads to one, retained all write counts, and fired two separate local alarms requested for the same time after the first was handled.",
       "requires_evidence_topics": [
-        "durable-objects"
+        "durable-object-alarms"
       ],
       "status": "validated",
       "tags": [
         "durable-objects",
         "cloudflare",
         "reliability",
-        "overhead"
+        "overhead",
+        "durable-object-alarms"
       ]
     },
     "check-local-receipts-before-loading-git-history": {
@@ -254,9 +255,9 @@
       ]
     },
     "count-durable-object-wall-time-once-per-object": {
-      "conditions": "Use one distinct object per record and align interval timings to the same window. Preserve other blockers and include additional work from waking an object. Scope and null intervals control uncertainty. Requests and monthly storage need separate evidence. Use paired differences only when omitted shared spans would apply to both variants. For a discovered Wrangler binding, verify the deployed environment, account and metric scope before modeling use. Compare placement only for safe-to-share work. Simulated overlapping external waits can reduce occupied time, but recheck per-request latency, storage gates and actual isolate placement. If shared isolates are uncertain, don't assume that two extreme placements bound every intermediate layout. With no lane separation and every merge allowed, compare the fully grouped alternative first for a conservative result. Independently verified separate lanes change that search. Before grouping, check whether an authorized response can be served without touching object state. Keep freshness-dependent work inside the correct serialization boundary.",
+      "conditions": "Use one distinct object per record and the same time window. Keep other blockers and wake work. For paired bounds, omitted shared activity must apply to both variants. Measure requests and storage separately.",
       "evidence": "rsi/evidence/durable-object-duration-replay.json",
-      "lesson": "The duration replay matched 120 occupancy oracles. Removing idle standard WebSocket holds cut one fixture from 100 ms to 4 ms. Another stayed unchanged because of a separate blocker, and added wake work increased a short fixture from 5 ms to 25 ms. Paired bounds matched 80 exhaustive completions and narrowed 35 ranges by treating missing shared activity as common to both alternatives. A placement experiment found that checking shared and separate CPU alone missed an intermediate case with 9 ms of added latency against an 8 ms limit.",
+      "lesson": "The replay matched 120 occupancy cases and narrowed 35 paired ranges. Idle socket hibernation reduced compute in one fixture. Other blockers erased the gain, and additional wake work reversed it in another.",
       "requires_evidence_topics": [
         "durable-objects"
       ],
@@ -621,6 +622,21 @@
         "pricing",
         "websockets",
         "durable-objects"
+      ]
+    },
+    "route-independent-responses-before-object-gates": {
+      "conditions": "Keep authorization, cache behavior and write ordering. Replay both request paths during an update.",
+      "evidence": "rsi/evidence/durable-object-independent-routing.json",
+      "lesson": "Twelve independent responses finished during a held refresh. Object calls fell from 14 to two. The dependent response saw the committed version.",
+      "requires_evidence_topics": [
+        "durable-object-request-gate"
+      ],
+      "status": "validated",
+      "tags": [
+        "durable-object-request-gate",
+        "durable-objects",
+        "cloudflare",
+        "reliability"
       ]
     },
     "route-reference-context-by-provider": {

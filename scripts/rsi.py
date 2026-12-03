@@ -291,7 +291,7 @@ FINDING_TOPICS = {
     "eager-async-gather": ("asyncio", "overhead"),
     "embedded-wildcard-select": ("database", "bandwidth"),
     "exact-row-count": ("database", "overhead"),
-    "durable-object-external-gate": ("durable-objects", "cloudflare", "reliability"),
+    "durable-object-external-gate": ("durable-object-request-gate", "durable-objects", "cloudflare", "reliability"),
     "network-timer": ("traffic", "overhead"), "dynamic-page": ("caching", "architecture"),
     "cache-bypass": ("caching", "freshness"), "unbounded-loop": ("reliability", "overhead"),
     "provider-call": ("ai",), "nested-model-retry": ("ai", "reliability"), "image-transform": ("caching", "bandwidth"),
