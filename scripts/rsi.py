@@ -568,7 +568,7 @@ def retrieve_archived(path, knowledge, tags, limit, *, statuses=(), lesson_bytes
         history["scanned"] += 1
         try:
             entries = versioned(decode_json(content))["entries"]
-            if not isinstance(entries, dict) or len(entries) > 64:
+            if not isinstance(entries, dict):
                 raise ValueError("invalid archived lesson collection")
         except (KeyError, TypeError, ValueError, RecursionError):
             incomplete = True
