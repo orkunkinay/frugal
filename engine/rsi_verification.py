@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "matched-demand-cost-sweep": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
+                                  "engine/git_access.py", "rsi/evidence/d1-partial-index-tradeoff.json"),
     "d1-partial-index-tradeoff": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                    "benchmarks/frozen_checked.py", "engine/git_access.py",
                                    "benchmarks/d1_local/package.json", "benchmarks/d1_local/package-lock.json",
@@ -387,6 +389,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "matched-demand-cost-sweep": ("rsi/matched-demand-sweep-protocol-v1.json", "benchmarks/rsi_matched_demand_sweep.py"),
     "d1-partial-index-tradeoff": ("rsi/d1-partial-index-protocol-v1.json", "benchmarks/rsi_d1_partial_index.py"),
     "wrangler-d1-binding-evidence": ("rsi/d1-binding-protocol-v1.json", "benchmarks/rsi_d1_binding.py"),
     "d1-storage-database-tariff": ("rsi/d1-storage-price-protocol-v1.json", "benchmarks/rsi_d1_storage_prices.py"),
@@ -1220,6 +1223,9 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None, wo
             from benchmarks.rsi_d1_partial_index import compare as compare_d1_indexes
 
             passed = compare_d1_indexes(rows, reference, contract)
+        elif suite == "matched-demand-cost-sweep":
+            passed = rows["legacy"] == reference["legacy"] and all(
+                rows[name] == expected and reference[name] is None for name, expected in contract["expected"].items())
         elif suite == "defer-audit-history-until-valid-report":
             passed = (all(dict(row, git=reference[name]["git"]) == reference[name] for name, row in rows.items())
                       and all(rows[name]["git"] == reference[name]["git"] for name in contract["preserve"])

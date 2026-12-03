@@ -708,6 +708,24 @@
       "status": "queued",
       "suite": null
     },
+    "matched-demand-cost-sweep": {
+      "estimate": {
+        "confidence": ".93",
+        "effort_usd": 2,
+        "experiment_usd": 0,
+        "generalisability": ".84",
+        "impact_usd": 42,
+        "implementation_usd": 3,
+        "information_usd": 13,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 30,
+        "tokens": 4500
+      },
+      "hypothesis": "One sampled axis applied to both workloads can expose architecture cost reversals under changing shared allowance headroom while keeping demand matched.",
+      "status": "queued",
+      "suite": "matched-demand-cost-sweep"
+    },
     "measured-telemetry-quality-policy": {
       "baseline_commit": "2ba0a9a9532f4f8b61dc7b4742c748e5acb7d654",
       "estimate": {

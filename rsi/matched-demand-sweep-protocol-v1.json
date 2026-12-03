@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "suites": {
+    "matched-demand-cost-sweep": {
+      "scenarios": ["saturated", "different-defaults", "write-headroom", "read-headroom", "unknown", "stale", "mismatched", "missing-axis", "invalid-mode", "invalid-order", "legacy", "cli"],
+      "quality": "Support a sampled demand sweep for both workload models and enforce demand equality at every point. Freeze exact results from published D1 tariffs and the local index replay. Show how different common allowance positions change which variant is cheaper. Keep incomplete or stale billing unresolved, reject mismatches, and preserve existing candidate-only results.",
+      "expected": {
+        "saturated": {"points": [[0, "lower", "-0.960089088"], [600000, "lower", "-0.034289088"], [650000, "higher", "0.042860912"], [1000000, "higher", "0.582910912"]], "brackets": [[600000, 650000]], "ties": [], "apply_to": "both", "simulations": 2},
+        "different-defaults": {"points": [[0, "lower", "-0.960089088"], [600000, "lower", "-0.034289088"], [650000, "higher", "0.042860912"], [1000000, "higher", "0.582910912"]], "brackets": [[600000, 650000]], "ties": [], "apply_to": "both", "simulations": 2},
+        "write-headroom": {"points": [[0, "same", "0"], [600000, "higher", "0.9258"], [650000, "higher", "1.00295"], [1000000, "higher", "1.543"]], "brackets": [], "ties": [0], "apply_to": "both", "simulations": 2},
+        "read-headroom": {"points": [[0, "lower", "-0.96"], [600000, "lower", "-0.96"], [650000, "lower", "-0.96"], [1000000, "lower", "-0.96"]], "brackets": [], "ties": [], "apply_to": "both", "simulations": 2},
+        "unknown": {"points": [[0, "unknown", null], [600000, "unknown", null], [650000, "unknown", null], [1000000, "unknown", null]], "brackets": [], "ties": [], "apply_to": "both", "simulations": 2},
+        "stale": {"points": [[0, "unknown", null], [600000, "unknown", null], [650000, "unknown", null], [1000000, "unknown", null]], "brackets": [], "ties": [], "apply_to": "both", "simulations": 2},
+        "mismatched": {"error": "demand differs or is unavailable in a matched scenario"},
+        "missing-axis": {"error": "shared sweep variable must be declared by both workloads"},
+        "invalid-mode": {"error": "sweep apply_to must be candidate or both"},
+        "invalid-order": {"error": "sweep points must increase strictly"},
+        "cli": {"points": [[0, "lower", "-0.960089088"], [600000, "lower", "-0.034289088"], [650000, "higher", "0.042860912"], [1000000, "higher", "0.582910912"]], "brackets": [[600000, 650000]], "ties": [], "apply_to": "both"}
+      }
+    }
+  }
+}
