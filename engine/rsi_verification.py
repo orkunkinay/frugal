@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "durable-object-rated-requests": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                      "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "wrangler-durable-object-binding-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                                  "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "durable-object-paired-duration-bounds": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
@@ -444,6 +446,7 @@ SUITES = {
     "durable-object-paired-duration-bounds": ("rsi/durable-paired-duration-protocol-v1.json",
                                               "benchmarks/rsi_durable_paired_duration.py"),
     "durable-object-duration-replay": ("rsi/durable-duration-protocol-v1.json", "benchmarks/rsi_durable_duration.py"),
+    "durable-object-rated-requests": ("rsi/durable-requests-protocol-v1.json", "benchmarks/rsi_durable_requests.py"),
     "durable-object-compute-tariff": ("rsi/durable-object-compute-protocol-v1.json", "benchmarks/rsi_durable_object_tariff.py"),
     "support-larger-legacy-lesson-snapshots": ("rsi/legacy-lesson-snapshot-protocol-v1.json", "benchmarks/rsi_legacy_lesson_snapshots.py"),
     "bounded-archived-lesson-search": ("rsi/archived-lesson-search-protocol-v1.json", "benchmarks/rsi_archived_lesson_search.py"),
@@ -1376,6 +1379,8 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None, wo
             from benchmarks.rsi_durable_duration import compare as compare_durable_duration
 
             passed = compare_durable_duration(rows, reference, contract)
+        elif suite == "durable-object-rated-requests":
+            passed = rows == contract["expected"] and all(row is None for row in reference.values())
         elif suite == "durable-object-paired-duration-bounds":
             from benchmarks.rsi_durable_paired_duration import compare as compare_durable_paired_duration
 

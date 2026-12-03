@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "suites": {
+    "durable-object-rated-requests": {
+      "scenarios": ["http-example", "socket-example", "scaled-example", "hibernating-example", "distinct-events", "uncertain-pricing-block", "eligible-fractional", "unavailable", "zero", "maximum", "beyond-limit", "negative", "boolean", "fractional-count", "invalid-field", "missing-field", "cli"],
+      "quality": "Project request-equivalent quantities from disjoint reviewed categories. Match the four published request totals. Count uncertain incoming messages only in the upper bound, keep unknown category counts open-ended, and preserve fractional equivalents until the account tariff applies. Reject extra or invalid count inputs and test the CLI.",
+      "expected": {
+        "http-example": {"rated": "1500000", "bounds": {"low": "1500000", "high": "1500000"}, "unknown": [], "costs": ["0.15", "0.15"], "kind": "projected"},
+        "socket-example": {"rated": "3750000", "bounds": {"low": "3750000", "high": "3750000"}, "unknown": [], "costs": ["0.45", "0.45"], "kind": "projected"},
+        "scaled-example": {"rated": "12960100", "bounds": {"low": "12960100", "high": "12960100"}, "unknown": [], "costs": ["1.8", "1.8"], "kind": "projected"},
+        "hibernating-example": {"rated": "21610000", "bounds": {"low": "21610000", "high": "21610000"}, "unknown": [], "costs": ["3.15", "3.15"], "kind": "projected"},
+        "distinct-events": {"rated": "18.15", "bounds": {"low": "18.15", "high": "18.15"}, "unknown": [], "costs": ["0", "0"], "kind": "projected"},
+        "uncertain-pricing-block": {"rated": null, "bounds": {"low": "1000000", "high": "1000000.05"}, "unknown": [], "costs": ["0", "0.15"], "kind": "projected"},
+        "eligible-fractional": {"rated": "1000000.05", "bounds": {"low": "1000000.05", "high": "1000000.05"}, "unknown": [], "costs": ["0.15", "0.15"], "kind": "projected"},
+        "unavailable": {"rated": null, "bounds": {"low": "0.6", "high": null}, "unknown": ["rpc_sessions", "websocket_inbound_unclassified"], "costs": ["0", null], "kind": "projected"},
+        "zero": {"rated": "0", "bounds": {"low": "0", "high": "0"}, "unknown": [], "costs": ["0", "0"], "kind": "projected"},
+        "maximum": {"rated": "1000000000000000000000000000000", "bounds": {"low": "1000000000000000000000000000000", "high": "1000000000000000000000000000000"}, "unknown": [], "costs": ["149999999999999999999999.85", "149999999999999999999999.85"], "kind": "projected"},
+        "beyond-limit": "invalid",
+        "negative": "invalid",
+        "boolean": "invalid",
+        "fractional-count": "invalid",
+        "invalid-field": "invalid",
+        "missing-field": "invalid",
+        "cli": true
+      }
+    }
+  }
+}
