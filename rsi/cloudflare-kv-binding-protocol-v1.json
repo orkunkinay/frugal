@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "suites": {
+    "wrangler-kv-binding-evidence": {
+      "scenarios": [
+        "root", "preview-only", "mixed-tree", "environment", "escaped", "truncated", "bad-targets",
+        "nested", "comment", "wrong-shape", "invalid-binding", "other-file", "workers-only", "broken-config"
+      ],
+      "quality": "Report explicit KV configuration and possible financial meters in bounded source and environment scopes. Keep IDs, names and other source values private. Preserve unrelated scan evidence and source-read counts. Retrieve KV lessons only with supporting product evidence.",
+      "meters": [
+        "kv_direct_egress_gb", "kv_full_month_namespaces", "kv_keys_deleted",
+        "kv_keys_read", "kv_keys_written", "kv_list_requests", "kv_storage_gb_month"
+      ],
+      "positive": {
+        "root": {"paths": ["wrangler.json"], "settings": [
+          ["root", 3, {"present": 2, "omitted": 1, "unresolved": 0}, {"present": 2, "omitted": 1, "unresolved": 0},
+            {"enabled": 2, "disabled": 0, "omitted": 1, "unresolved": 0}]
+        ]},
+        "preview-only": {"paths": ["worker/wrangler.toml"], "settings": [
+          ["root", 1, {"present": 0, "omitted": 1, "unresolved": 0}, {"present": 1, "omitted": 0, "unresolved": 0},
+            {"enabled": 0, "disabled": 0, "omitted": 1, "unresolved": 0}]
+        ]},
+        "mixed-tree": {"paths": ["wrangler.jsonc"], "settings": [
+          ["root", 1, {"present": 0, "omitted": 0, "unresolved": 1}, {"present": 0, "omitted": 1, "unresolved": 0},
+            {"enabled": 0, "disabled": 0, "omitted": 0, "unresolved": 1}],
+          ["environment", 1, {"present": 0, "omitted": 1, "unresolved": 0}, {"present": 0, "omitted": 0, "unresolved": 1},
+            {"enabled": 0, "disabled": 1, "omitted": 0, "unresolved": 0}]
+        ]},
+        "environment": {"paths": ["worker/wrangler.toml"], "settings": [
+          ["environment", 1, {"present": 1, "omitted": 0, "unresolved": 0}, {"present": 0, "omitted": 1, "unresolved": 0},
+            {"enabled": 1, "disabled": 0, "omitted": 0, "unresolved": 0}]
+        ]},
+        "escaped": {"paths": ["wrangler.json"], "settings": [
+          ["root", 1, {"present": 0, "omitted": 1, "unresolved": 0}, {"present": 0, "omitted": 1, "unresolved": 0},
+            {"enabled": 0, "disabled": 0, "omitted": 1, "unresolved": 0}]
+        ]},
+        "truncated": {"paths": ["wrangler.toml"], "capped": 64, "omitted": 3, "settings": [
+          ["environment", 1, {"present": 0, "omitted": 1, "unresolved": 0}, {"present": 0, "omitted": 1, "unresolved": 0},
+            {"enabled": 0, "disabled": 0, "omitted": 1, "unresolved": 0}],
+          ["environment", 1, {"present": 0, "omitted": 1, "unresolved": 0}, {"present": 0, "omitted": 1, "unresolved": 0},
+            {"enabled": 0, "disabled": 0, "omitted": 1, "unresolved": 0}]
+        ]},
+        "bad-targets": {"paths": ["wrangler.json"], "settings": [
+          ["root", 2, {"present": 0, "omitted": 0, "unresolved": 2}, {"present": 0, "omitted": 1, "unresolved": 1},
+            {"enabled": 0, "disabled": 1, "omitted": 0, "unresolved": 1}]
+        ]}
+      }
+    }
+  }
+}

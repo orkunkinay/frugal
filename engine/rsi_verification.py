@@ -47,6 +47,8 @@ FROZEN_INPUTS = {
                                  "engine/git_access.py", "benchmarks/d1_local/package-lock.json",
                                  "benchmarks/d1_local/kv_read_run.mjs", "benchmarks/d1_local/kv_read_worker.mjs",
                                  "benchmarks/d1_local/package.json", "benchmarks/local_miniflare.py"),
+    "wrangler-kv-binding-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
+                                    "engine/git_access.py"),
     "tanstack-visibility-freshness-tradeoffs": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
                                                "engine/git_access.py", "benchmarks/tanstack_local/focus_refresh.mjs",
                                                "benchmarks/tanstack_local/package-lock.json", "benchmarks/tanstack_local/package.json"),
@@ -586,6 +588,8 @@ SUITES = {
                                     "benchmarks/rsi_cloudflare_kv_tariff.py"),
     "cloudflare-kv-read-shapes": ("rsi/cloudflare-kv-read-shapes-protocol-v1.json",
                                  "benchmarks/rsi_cloudflare_kv_read_shapes.py"),
+    "wrangler-kv-binding-evidence": ("rsi/cloudflare-kv-binding-protocol-v1.json",
+                                    "benchmarks/rsi_cloudflare_kv_binding.py"),
     "tanstack-visibility-freshness-tradeoffs": ("rsi/tanstack-visibility-protocol-v1.json",
                                                "benchmarks/rsi_tanstack_visibility.py"),
     "tanstack-background-polling-signal": ("rsi/tanstack-background-detection-protocol-v1.json",
@@ -1701,6 +1705,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None, wo
             from benchmarks.rsi_cloudflare_kv_read_shapes import compare as compare_kv_reads
 
             passed = compare_kv_reads(rows, reference, contract)
+        elif suite == "wrangler-kv-binding-evidence":
+            from benchmarks.rsi_cloudflare_kv_binding import compare as compare_kv_binding
+
+            passed = compare_kv_binding(rows, reference, contract)
         elif suite == "tanstack-visibility-freshness-tradeoffs":
             from benchmarks.rsi_tanstack_visibility import compare as compare_visibility
 
