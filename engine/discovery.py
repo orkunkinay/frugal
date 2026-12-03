@@ -22,7 +22,8 @@ from .providers import (
 WRANGLER_PRODUCTS = {"observability": (CLOUDFLARE_OBSERVABILITY, "observability-settings"),
                      "queues": (CLOUDFLARE_QUEUES, "queue-declaration"),
                      "d1": (CLOUDFLARE_D1, "d1-binding"),
-                     "durable_objects": (CLOUDFLARE_DURABLE_OBJECTS, "durable-object-binding")}
+                     "durable_objects": (CLOUDFLARE_DURABLE_OBJECTS, "durable-object-binding"),
+                     "durable_exports": (CLOUDFLARE_DURABLE_OBJECTS, "durable-object-export")}
 
 CODE = {".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx", ".py"}
 JS_CODE = CODE - {".py"}
@@ -1110,7 +1111,7 @@ def scan(root, base=None, *, focus=False, brief=None):
     def edge(source, target, relationship):
         edges.add((source, target, relationship))
 
-    def signal(name, line, provider, kind):
+    def signal(name, line, provider, kind, *, include_meters=True):
         providers[provider.name].add((name, line, kind))
         if not build_graph:
             return
@@ -1119,7 +1120,7 @@ def scan(root, base=None, *, focus=False, brief=None):
         nodes.setdefault(source_id, "file")
         nodes[node_id] = "service"
         edge(source_id, node_id, kind)
-        for meter in provider.meters:
+        for meter in provider.meters if include_meters else ():
             meter_id = "meter:" + provider.name + "/" + meter
             nodes[meter_id] = "meter"
             edge(node_id, meter_id, "possible-meter")
@@ -1204,7 +1205,7 @@ def scan(root, base=None, *, focus=False, brief=None):
             for product, count in configured.items():
                 if count:
                     provider, evidence_kind = WRANGLER_PRODUCTS[product]
-                    signal(name, 1, provider, evidence_kind)
+                    signal(name, 1, provider, evidence_kind, include_meters=product != "durable_exports")
                     if build_graph:
                         rows = settings[product]
                         wrangler_reports[product].extend(dict(row, path=name) for row in rows)

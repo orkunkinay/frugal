@@ -12,7 +12,12 @@ COMMENTS = re.compile(f"({JSON_STRING})|//[^\n\r]*|/\\*[\\s\\S]*?\\*/")
 TRAILING_COMMAS = re.compile(rf"({JSON_STRING})|,(?=\s*[\]}}])")
 TELEMETRY_ORDER = ("enabled", "invocation_logs", "head_sampling_rate", "persist", "destinations")
 QUEUE_LIMITS = {"max_batch_size": (1, 100), "max_batch_timeout": (0, 60), "max_retries": (0, 100)}
-WRANGLER_MARKERS = ("r2_buckets", "observability", "queues", "d1_databases", "durable_objects", "\\")
+WRANGLER_MARKERS = ("r2_buckets", "observability", "queues", "d1_databases", "durable_objects", "durable-object", "\\")
+EXPORT_FIELDS = {
+    "created": {"storage"}, "expecting-transfer": {"storage", "transfer_from"},
+    "deleted": set(), "renamed": {"renamed_to"}, "transferred": {"transferred_to"},
+}
+LIFECYCLE_FIELDS = set().union(*EXPORT_FIELDS.values())
 
 
 def wrangler_sections(filename, source):
@@ -185,15 +190,55 @@ def durable_object_declaration(raw):
                 cross_worker_declarations=cross_worker, unresolved_target_declarations=unresolved)
 
 
+def durable_export_state(config):
+    state = config.get("state", "created")
+    required = EXPORT_FIELDS.get(state) if isinstance(state, str) else None
+    if required is None or config.keys() & LIFECYCLE_FIELDS != required:
+        return None
+    if any(not present_name(config[field]) for field in required - {"storage"}):
+        return None
+    storage = config.get("storage")
+    if "storage" in required and storage not in ("sqlite", "legacy-kv"):
+        return None
+    if "container" in config and (storage != "sqlite" or not present_name(config["container"])):
+        return None
+    return state
+
+
+def durable_object_exports(section):
+    raw = section.get("exports")
+    if not isinstance(raw, dict):
+        return {}
+    exports = {name: config for name, config in raw.items()
+               if isinstance(config, dict) and config.get("type") == "durable-object"}
+    if not exports:
+        return {}
+    states = {name: durable_export_state(config) if present_name(name) else None for name, config in exports.items()}
+    counts = dict.fromkeys(("live_sqlite", "live_legacy_kv", "receiving", "deleted", "renamed", "transferred", "unresolved"), 0)
+    for name, state in states.items():
+        config = exports[name]
+        if state == "created":
+            counts["live_sqlite" if config["storage"] == "sqlite" else "live_legacy_kv"] += 1
+        elif state == "expecting-transfer":
+            counts["receiving"] += 1
+        elif state is None or (state == "renamed" and states.get(config["renamed_to"]) != "created"):
+            counts["unresolved"] += 1
+        else:
+            counts[state] += 1
+    migrations = section.get("migrations")
+    return dict(counts, mixed_migrations=isinstance(migrations, list) and bool(migrations))
+
+
 def wrangler_declarations(filename, source, limits):
     has_r2 = False
     counts, rows = dict.fromkeys(limits, 0), {name: [] for name in limits}
     for scope, section in wrangler_sections(filename, source):
         has_r2 = has_r2 or r2_binding(section)
-        for name, field, inspect in (("observability", "observability", telemetry_declaration),
-                                     ("queues", "queues", queue_declaration), ("d1", "d1_databases", d1_declaration),
-                                     ("durable_objects", "durable_objects", durable_object_declaration)):
-            detail = inspect(section.get(field))
+        for name, detail in (("observability", telemetry_declaration(section.get("observability"))),
+                             ("queues", queue_declaration(section.get("queues"))),
+                             ("d1", d1_declaration(section.get("d1_databases"))),
+                             ("durable_objects", durable_object_declaration(section.get("durable_objects"))),
+                             ("durable_exports", durable_object_exports(section))):
             if detail:
                 counts[name] += 1
                 if len(rows[name]) < limits[name]:
