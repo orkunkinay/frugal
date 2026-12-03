@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "r2-partial-data-access-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                       "benchmarks/frozen_checked.py", "engine/git_access.py", "examples/r2-actions.json"),
     "cloudflare-r2-boto3-endpoint-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                              "benchmarks/frozen_checked.py", "engine/git_access.py",
                                              "benchmarks/rsi_r2_sdk_endpoint.py"),
@@ -357,6 +359,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "r2-partial-data-access-evidence": ("rsi/r2-data-access-protocol-v1.json", "benchmarks/rsi_r2_access_log.py"),
     "cloudflare-r2-boto3-endpoint-evidence": ("rsi/r2-boto3-endpoint-protocol-v1.json", "benchmarks/rsi_r2_boto3_endpoint.py"),
     "cloudflare-r2-sdk-endpoint-evidence": ("rsi/r2-sdk-endpoint-protocol-v1.json", "benchmarks/rsi_r2_sdk_endpoint.py"),
     "provider-reference-progressive-paths": ("rsi/provider-reference-path-protocol-v1.json",
@@ -1127,6 +1130,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "r2-partial-data-access-evidence":
+            passed = (rows["adaptive-baseline"] == reference["adaptive-baseline"] and all(
+                old is None and rows[name] == contract["expected"][name]
+                for name, old in reference.items() if name != "adaptive-baseline"))
         elif suite == "cloudflare-r2-boto3-endpoint-evidence":
             passed = True
             for case, row in rows.items():

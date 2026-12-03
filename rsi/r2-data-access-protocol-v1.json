@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "suites": {
+    "r2-partial-data-access-evidence": {
+      "scenarios": ["mixed", "none", "not-modified", "unknown-action", "unknown-interface", "nullable", "unsafe-fields", "failed-billed", "failed-not-chargeable", "weird-status", "negative-length", "fractional-length", "too-many", "unknown-multipart-usage", "cli", "adaptive-baseline"],
+      "quality": "Summarize only redacted delivered Cloudflare R2 Data Access Log events. Distinguish action and interface groups, missing or zero declared byte lengths, 304 and unavailable HTTP status. Keep the count and transfer estimates out of billing meters. Leave the preexisting adaptive export path unchanged and reject private raw fields or events outside the documented stream.",
+      "expected": {
+        "mixed": [7, [3, 2, 1, 1], [1, 1, 4, 1, 0], 1, 1, [165, 2], "partial", true, true],
+        "none": [0, [0, 0, 0, 0], [0, 0, 0, 0, 0], 0, 0, [0, 0], "partial", true, true],
+        "not-modified": [1, [0, 1, 0, 0], [0, 0, 1, 0, 0], 1, 0, [0, 1], "partial", true, true],
+        "unknown-action": [1, [0, 0, 0, 1], [0, 0, 1, 0, 0], 0, 0, [100, 0], "partial", true, true],
+        "unknown-interface": [1, [0, 1, 0, 0], [0, 0, 0, 0, 1], 0, 0, [100, 0], "partial", true, true],
+        "nullable": [1, [0, 0, 0, 1], [0, 0, 0, 1, 0], 0, 1, [0, 1], "partial", true, true],
+        "unsafe-fields": "invalid",
+        "failed-billed": "invalid",
+        "failed-not-chargeable": "invalid",
+        "weird-status": "invalid",
+        "negative-length": "invalid",
+        "fractional-length": "invalid",
+        "too-many": "invalid",
+        "unknown-multipart-usage": [4, [2, 0, 1, 1], [0, 0, 4, 0, 0], 0, 0, [400, 0], "partial", true, true],
+        "cli": [1, [0, 1, 0, 0], [0, 0, 1, 0, 0], 0, 0, [100, 0], "partial", true, true]
+      }
+    }
+  }
+}

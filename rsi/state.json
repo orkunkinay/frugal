@@ -915,6 +915,24 @@
       "status": "accepted",
       "suite": "r2-class-switch-shared-usage"
     },
+    "r2-partial-data-access-evidence": {
+      "estimate": {
+        "confidence": ".94",
+        "effort_usd": 5,
+        "experiment_usd": 0,
+        "generalisability": ".90",
+        "impact_usd": 125,
+        "implementation_usd": 12,
+        "information_usd": 45,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 67,
+        "tokens": 7200
+      },
+      "hypothesis": "Separate partial delivered R2 data-access events from adaptive request totals and billing, enabling class and caller-interface diagnostics while preserving privacy and unavailable transfer.",
+      "status": "queued",
+      "suite": "r2-partial-data-access-evidence"
+    },
     "r2-storage-daily-peak-accounting": {
       "baseline_commit": "5d5080d3912b2fb80b1d65b9799b084f23525721",
       "estimate": {
