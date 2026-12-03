@@ -47,6 +47,7 @@ def cli():
 
     bill_change = commands.add_parser("attribute-bill-change", help="split modeled bill changes into usage and tariffs")
     bill_change.add_argument("comparison")
+    bill_change.add_argument("--pricing", help="JSON price profile overrides for both historical tariff sets")
 
     marginal = commands.add_parser("marginal-price", help="bound the price of adding usage within a billing cycle")
     marginal.add_argument("request")

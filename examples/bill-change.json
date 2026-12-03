@@ -1,0 +1,62 @@
+{
+  "baseline": {
+    "accounts": {
+      "edge": "prior"
+    },
+    "cost": {
+      "currency": "USD",
+      "value": 21
+    },
+    "coverage": "complete",
+    "kind": "measured",
+    "price_at": "2026-09-15",
+    "scope": "same-account-set",
+    "source": "synthetic settled counters",
+    "usage": {
+      "edge/requests": {
+        "unit": "units",
+        "value": 10
+      },
+      "edge/transfer": {
+        "unit": "units",
+        "value": 0
+      }
+    },
+    "version": 1,
+    "window": {
+      "end": "2026-10-01T00:00:00Z",
+      "start": "2026-09-01T00:00:00Z"
+    }
+  },
+  "candidate": {
+    "accounts": {
+      "edge": "current"
+    },
+    "cost": {
+      "currency": "USD",
+      "value": 67
+    },
+    "coverage": "complete",
+    "kind": "measured",
+    "price_at": "2026-10-15",
+    "scope": "same-account-set",
+    "source": "synthetic settled counters",
+    "usage": {
+      "edge/requests": {
+        "unit": "units",
+        "value": 20
+      },
+      "edge/transfer": {
+        "unit": "units",
+        "value": 0
+      }
+    },
+    "version": 1,
+    "window": {
+      "end": "2026-11-01T00:00:00Z",
+      "start": "2026-10-01T00:00:00Z"
+    }
+  },
+  "currency": "USD",
+  "version": 1
+}

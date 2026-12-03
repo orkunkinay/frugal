@@ -1,0 +1,81 @@
+{
+  "profiles": {
+    "current": {
+      "credit": 0,
+      "currency": "USD",
+      "fixed": 0,
+      "meters": {
+        "requests": {
+          "billing_increment": 1,
+          "credit_eligible": true,
+          "included": 0,
+          "tiers": [
+            {
+              "per": 1,
+              "price": 3,
+              "up_to": null
+            }
+          ],
+          "unit": "units"
+        },
+        "transfer": {
+          "billing_increment": 1,
+          "credit_eligible": true,
+          "included": 0,
+          "tiers": [
+            {
+              "per": 1,
+              "price": 1,
+              "up_to": null
+            }
+          ],
+          "unit": "units"
+        }
+      },
+      "retrieved": "2026-10-01",
+      "sources": [
+        "Synthetic tariff"
+      ],
+      "valid_days": 30
+    },
+    "prior": {
+      "credit": 0,
+      "currency": "USD",
+      "fixed": 0,
+      "meters": {
+        "requests": {
+          "billing_increment": 1,
+          "credit_eligible": true,
+          "included": 0,
+          "tiers": [
+            {
+              "per": 1,
+              "price": 2,
+              "up_to": null
+            }
+          ],
+          "unit": "units"
+        },
+        "transfer": {
+          "billing_increment": 1,
+          "credit_eligible": true,
+          "included": 0,
+          "tiers": [
+            {
+              "per": 1,
+              "price": 1,
+              "up_to": null
+            }
+          ],
+          "unit": "units"
+        }
+      },
+      "retrieved": "2026-09-01",
+      "sources": [
+        "Synthetic tariff"
+      ],
+      "valid_days": 30
+    }
+  },
+  "version": 1
+}
