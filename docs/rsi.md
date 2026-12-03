@@ -636,6 +636,8 @@ A cumulative outcome prototype retained exact totals in all 80 generated traces,
 
 The outcome importer now exports measured counts or limits for the existing policy gate. With one observed error and two unclassified outcomes, a cap of three passed, two remained unknown, and zero failed. Fifteen controls covered invalid data, exact zero, conflicts and missing snapshots. The 37 ms suite included a CLI call. The exporter keeps provider billing coverage partial. [Gate evidence](../rsi/evidence/cumulative-outcome-counter-import.json) · [Runnable example](../examples/outcome-counters.json)
 
+An opt-in per-operation policy can divide a reviewed usage interval by an independently measured positive count. A one-third case exceeded a finite decimal limit even though its displayed lower endpoint equaled the limit. All 100 seeded decisions matched the rational reference. Nineteen named controls checked units, missing denominators, existing policies, reserves and exceptions. The paired CLI comparison took 50 ms. [Exact policy evidence](../rsi/evidence/bounded-measured-unit-policy.json)
+
 The Cloudflare Queues tariff reproduced the published $35.60 and $239.60 operation examples. Separate controls established the shared operation allowance, the additional queue charge, and unknown totals when account queue counts are missing. The nine controls took 1 ms. Pricing uses provided operation counts and keeps compute and downstream charges separate. [Queues evidence](../rsi/evidence/cloudflare-queues-monthly-pricing.json) · [Official pricing](https://developers.cloudflare.com/queues/platform/pricing/)
 
 Two fixtures had the same message count and an average payload of 64 KB. The uniform fixture used six billed operations. The fixture with a message above the cutoff used nine. A ten-message batch with one retry per message and three empty pulls modeled 83 operations. The replay matched all 100 independently enumerated chunk and metadata cases. It left the upper total open for incomplete coverage and unknown empty pulls. The 16 controls and seeded cases took 29 ms. These figures use explicit operation and size assumptions. [Chunk evidence](../rsi/evidence/queue-per-message-chunk-accounting.json)
@@ -959,6 +961,7 @@ python3 benchmarks/rsi_telemetry_snapshot.py --anchor 8fac84c --baseline 7912096
 python3 benchmarks/rsi_telemetry_policy_gate.py --anchor c0dec63 --baseline 2ba0a9a
 python3 benchmarks/rsi_cumulative_outcomes.py --anchor a1485ca --baseline 5a042d6
 python3 benchmarks/rsi_outcome_counter_import.py --anchor 95e793e --baseline 20404a9
+python3 benchmarks/rsi_bounded_unit_policy.py --anchor 9cbe3a3 --baseline a109924
 python3 benchmarks/rsi_cloudflare_queues_pricing.py --anchor 952fe33 --baseline 7165cca
 python3 benchmarks/rsi_queue_message_chunks.py --anchor 3872b7b --baseline a37083d
 python3 benchmarks/rsi_queue_ack_isolation.py --anchor d168aff --baseline d30b21c
