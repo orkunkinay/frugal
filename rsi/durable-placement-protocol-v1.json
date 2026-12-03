@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "suites": {
+    "durable-object-io-placement": {
+      "scenarios": ["overlap", "strict-overlap", "cpu", "queueing", "staggered", "one-object", "generated"],
+      "quality": "Replay the same requests with one object per key or grouped in one. Preserve each request's CPU and waiting phases. Count overlapping activation only once per object and reject any grouping that exceeds a per-request added-latency bound. Compare with an independent time-step reference on seeded small workloads. This is a model with one CPU lane per object and an interleavable non-storage wait.",
+      "seed": 101802,
+      "trials": 120,
+      "minimum_each": 5,
+      "expected": {
+        "overlap": {"baseline": {"active_ms": 408, "latency_ms": [102, 102, 102, 102]}, "grouped": {"active_ms": 105, "latency_ms": [102, 103, 104, 105]}, "delay_ms": 3, "saved_active_ms": 303, "decision": "grouped"},
+        "strict-overlap": {"baseline": {"active_ms": 408, "latency_ms": [102, 102, 102, 102]}, "grouped": {"active_ms": 105, "latency_ms": [102, 103, 104, 105]}, "delay_ms": 3, "saved_active_ms": 303, "decision": "baseline"},
+        "cpu": {"baseline": {"active_ms": 36, "latency_ms": [12, 12, 12]}, "grouped": {"active_ms": 36, "latency_ms": [12, 24, 36]}, "delay_ms": 24, "saved_active_ms": 0, "decision": "baseline"},
+        "queueing": {"baseline": {"active_ms": 105, "latency_ms": [35, 35, 35]}, "grouped": {"active_ms": 60, "latency_ms": [40, 50, 60]}, "delay_ms": 25, "saved_active_ms": 45, "decision": "baseline"},
+        "staggered": {"baseline": {"active_ms": 36, "latency_ms": [12, 12, 12]}, "grouped": {"active_ms": 36, "latency_ms": [12, 12, 12]}, "delay_ms": 0, "saved_active_ms": 0, "decision": "baseline"},
+        "one-object": {"baseline": {"active_ms": 13, "latency_ms": [12, 12]}, "grouped": {"active_ms": 13, "latency_ms": [12, 12]}, "delay_ms": 0, "saved_active_ms": 0, "decision": "baseline"}
+      }
+    }
+  }
+}

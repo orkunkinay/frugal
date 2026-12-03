@@ -460,6 +460,24 @@
       "status": "accepted",
       "suite": "durable-object-duration-replay"
     },
+    "durable-object-io-placement": {
+      "estimate": {
+        "confidence": ".81",
+        "effort_usd": 2,
+        "experiment_usd": 0,
+        "generalisability": ".9",
+        "impact_usd": 76,
+        "implementation_usd": 8,
+        "information_usd": 31,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 55,
+        "tokens": 6500
+      },
+      "hypothesis": "Grouping safe-to-share I/O-bound work may reduce charged activation by overlapping waits, but CPU queueing can negate the benefit or violate per-request latency constraints.",
+      "status": "queued",
+      "suite": "durable-object-io-placement"
+    },
     "durable-object-paired-duration-bounds": {
       "baseline_commit": "c98f483c97e61ddfe852fac8fe2255c9721cf4ae",
       "estimate": {
