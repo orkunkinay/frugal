@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "suites": {
+    "affine-bill-crossover": {
+      "scenarios": ["hidden-reversals", "fractional-root", "credit-and-allowance", "declining-quantity", "capped-tariff", "rounded-tariff", "single", "invalid-usage", "large-d1", "seeded"],
+      "quality": "Partition whole-number demand by exact signed bill differences for one reviewed affine meter per workload. Preserve fractional crossings, credit plateaus and unpriced meter coverage. Within the fixture domain recover a cheaper middle range missed by both endpoints and match an independent exhaustive rational oracle. Keep rounded tariffs unresolved.",
+      "seed": 568287,
+      "trials": 120,
+      "work_factor": 2,
+      "large_eval_limit": 16,
+      "bands": {
+        "hidden-reversals": [[0, 1, "higher"], [2, 2, "same"], [3, 13, "lower"], [14, 14, "same"], [15, 20, "higher"]],
+        "fractional-root": [[0, 2, "higher"], [3, 13, "lower"], [14, 20, "higher"]],
+        "credit-and-allowance": [[0, 5, "same"], [6, 8, "lower"], [9, 9, "same"], [10, 18, "higher"]],
+        "declining-quantity": [[0, 3, "higher"], [4, 4, "same"], [5, 10, "lower"]],
+        "capped-tariff": [[0, 3, "lower"], [4, 4, "same"], [5, 8, "higher"], [9, 15, "unknown"]],
+        "rounded-tariff": [[0, 15, "unknown"]],
+        "single": [[2, 2, "higher"]],
+        "invalid-usage": "invalid",
+        "large-d1": [[0, 622222, "lower"], [622223, 1000000000000, "higher"]]
+      }
+    }
+  }
+}

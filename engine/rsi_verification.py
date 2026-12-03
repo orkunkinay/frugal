@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "affine-bill-crossover": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
+                              "engine/git_access.py", "rsi/evidence/d1-partial-index-tradeoff.json"),
     "reuse-first-matched-sweep-sample": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
                                         "engine/git_access.py", "benchmarks/rsi_matched_demand_sweep.py",
                                         "rsi/evidence/d1-partial-index-tradeoff.json"),
@@ -392,6 +394,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "affine-bill-crossover": ("rsi/affine-bill-crossover-protocol-v1.json", "benchmarks/rsi_affine_bill_crossover.py"),
     "reuse-first-matched-sweep-sample": ("rsi/matched-sweep-compile-protocol-v1.json", "benchmarks/rsi_matched_sweep_compile.py"),
     "matched-demand-cost-sweep": ("rsi/matched-demand-sweep-protocol-v1.json", "benchmarks/rsi_matched_demand_sweep.py"),
     "d1-partial-index-tradeoff": ("rsi/d1-partial-index-protocol-v1.json", "benchmarks/rsi_d1_partial_index.py"),
@@ -1234,6 +1237,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None, wo
             passed = all(row == dict(reference[name], quotes=reference[name]["quotes"] - contract["quotes_saved"][name])
                          and (not row["samples"] or name == "legacy" or row["quotes"] == 2 * row["samples"])
                          for name, row in rows.items())
+        elif suite == "affine-bill-crossover":
+            from benchmarks.rsi_affine_bill_crossover import compare as compare_affine_crossover
+
+            passed = compare_affine_crossover(rows, reference, contract)
         elif suite == "defer-audit-history-until-valid-report":
             passed = (all(dict(row, git=reference[name]["git"]) == reference[name] for name, row in rows.items())
                       and all(rows[name]["git"] == reference[name]["git"] for name in contract["preserve"])
