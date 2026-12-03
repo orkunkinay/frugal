@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "suites": {
+    "bounded-positive-denominator-policy": {
+      "scenarios": ["both-bounded", "exact-numerator", "unknown-denominator-high", "unknown-numerator-high", "zero-possible", "correlated-observations", "exact-zero", "minimum-unknown-high", "denominator-unit", "pass", "repeating-boundary", "ordinary-no-opt-in", "unsupported-regression", "seeded"],
+      "quality": "Bound measured usage ratios conservatively across both independent intervals when the denominator is strictly positive throughout. Allow missing upper endpoints to leave one-sided evidence while avoiding undefined ratios. Compare to exhaustive assignments and preserve exact-denominator and ordinary policy behavior.",
+      "trials": 100,
+      "minimum_resolved": 25,
+      "unchanged": ["zero-possible", "denominator-unit", "pass", "repeating-boundary", "ordinary-no-opt-in", "unsupported-regression"],
+      "new": ["both-bounded", "exact-numerator", "unknown-denominator-high", "unknown-numerator-high", "exact-zero", "minimum-unknown-high"],
+      "expected": {
+        "both-bounded": ["pass", {"low": "0.5", "high": "1.5"}, null],
+        "exact-numerator": ["pass", {"low": "0.375", "high": "0.75"}, null],
+        "unknown-denominator-high": ["pass", {"low": "0", "high": "0.75"}, null],
+        "unknown-numerator-high": ["violation", {"low": "1", "high": null}, null],
+        "zero-possible": ["unknown", null, null],
+        "correlated-observations": ["unknown", {"low": "0.025", "high": "40"}, null],
+        "exact-zero": ["pass", {"low": "0", "high": "0"}, null],
+        "minimum-unknown-high": ["pass", {"low": "2", "high": null}, null]
+      }
+    }
+  }
+}
