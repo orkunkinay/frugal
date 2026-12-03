@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "suites": {
+    "shard-manifest-delta": {
+      "scenarios": [
+        "sparse", "sparse-gzip", "cold", "dense-gzip", "tiny", "add-removal",
+        "damaged-message", "damaged-cache", "wrong-scope", "incorrect-pin", "generated"
+      ],
+      "quality": "Apply a bounded merge patch only to the exact retained base in the authorized publication scope. Verify the reconstructed manifest against the independently required digest before release. Keep the old manifest intact on failure. Select a full descriptor when the cache is absent, invalid, or the patch would cost as many encoded body bytes.",
+      "trials": 120,
+      "minimum_deltas": 80,
+      "cases": {
+        "sparse": {"counts": [12, 1, 0, 0]},
+        "sparse-gzip": {"counts": [12, 1, 0, 0], "gzip": true},
+        "cold": {"counts": [12, 1, 0, 0], "gzip": true, "cold": true},
+        "dense-gzip": {"counts": [12, 12, 0, 0], "gzip": true},
+        "tiny": {"counts": [1, 1, 0, 0]},
+        "add-removal": {"counts": [12, 0, 1, 1], "gzip": true},
+        "damaged-message": {"counts": [12, 1, 0, 0], "gzip": true, "damaged_message": true},
+        "damaged-cache": {"counts": [12, 1, 0, 0], "gzip": true, "damaged_cache": true},
+        "wrong-scope": {"counts": [12, 1, 0, 0], "gzip": true, "different_scope": true},
+        "incorrect-pin": {"counts": [12, 1, 0, 0], "gzip": true, "incorrect_pin": true}
+      },
+      "expected": {
+        "sparse": ["delta", true],
+        "sparse-gzip": ["delta", true],
+        "cold": ["full", true],
+        "dense-gzip": ["full", true],
+        "tiny": ["full", true],
+        "add-removal": ["delta", true],
+        "damaged-message": ["delta", false],
+        "damaged-cache": ["full", true],
+        "wrong-scope": ["denied", false],
+        "incorrect-pin": ["delta", false]
+      }
+    }
+  }
+}

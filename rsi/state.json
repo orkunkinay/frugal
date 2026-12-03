@@ -230,29 +230,6 @@
       "status": "accepted",
       "suite": "bounded-archived-lesson-search"
     },
-    "bounded-import-resolution-reuse": {
-      "baseline_commit": "1061d2bae051e1b962f560014e8a4b94000425ea",
-      "estimate": {
-        "confidence": ".94",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".9",
-        "impact_usd": 41,
-        "implementation_usd": 3,
-        "information_usd": 14,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 42,
-        "tokens": 5000
-      },
-      "evidence": "rsi/evidence/bounded-import-resolution-reuse.json",
-      "evidence_sha256": "58d1cbe0347e64232e0428d6844e9fdbcd2a2cc94bd8b5cd607d12aa7eb7c2ad",
-      "experiment_elapsed_ms": "31",
-      "hypothesis": "A bounded per-scan lookup by importer directory and module can avoid redundant project graph resolution without leaking results across alias scopes or sessions.",
-      "protocol_anchor": "2d40d1dd2d907644d26a976f96ee87f7e335459d",
-      "status": "accepted",
-      "suite": "bounded-import-resolution-reuse"
-    },
     "build-publication-transfer-encoding": {
       "baseline_commit": "d71c585a4e655caf5c68e80278a02f54f6abe48e",
       "estimate": {
@@ -1024,6 +1001,24 @@
       "protocol_anchor": "57f8eed82f25ed61cad1bdc2a08f16e2d61a2793",
       "status": "accepted",
       "suite": "serial-worker-headroom-scheduling"
+    },
+    "shard-manifest-delta": {
+      "estimate": {
+        "confidence": ".90",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".89",
+        "impact_usd": 40,
+        "implementation_usd": 5,
+        "information_usd": 18,
+        "risk": "low",
+        "risk_usd": 2,
+        "seconds": 85,
+        "tokens": 5200
+      },
+      "hypothesis": "An exact-base manifest patch can reduce encoded catalog metadata on sparse updates while retaining completeness and falling back to the full descriptor when smaller or necessary.",
+      "status": "queued",
+      "suite": "shard-manifest-delta"
     },
     "shard-manifest-http-transport": {
       "baseline_commit": "5c55a40f1eb6789c6e4a8fea3c833846cc7ddf5b",

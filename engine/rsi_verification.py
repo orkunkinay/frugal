@@ -74,6 +74,8 @@ FROZEN_INPUTS = {
                                      "engine/git_access.py", "benchmarks/rsi_publication_transfer_encoding.py"),
     "shard-manifest-http-transport": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
                                       "engine/git_access.py", "benchmarks/shard_transport.mjs"),
+    "shard-manifest-delta": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
+                            "engine/git_access.py"),
     "daily-quota-window-bounds": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
                                   "engine/git_access.py"),
     "daily-quota-unavoidable-operations": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -637,6 +639,7 @@ SUITES = {
     "shard-manifest-revalidation": ("rsi/shard-manifest-protocol-v1.json",
                                      "benchmarks/rsi_shard_manifest_revalidation.py"),
     "shard-manifest-http-transport": ("rsi/shard-transport-protocol-v1.json", "benchmarks/rsi_shard_transport.py"),
+    "shard-manifest-delta": ("rsi/shard-manifest-delta-protocol-v1.json", "benchmarks/rsi_shard_manifest_delta.py"),
     "daily-quota-window-bounds": ("rsi/daily-quota-windows-protocol-v1.json", "benchmarks/rsi_daily_quota_windows.py"),
     "daily-quota-unavoidable-operations": ("rsi/daily-quota-unplaced-protocol-v1.json",
                                            "benchmarks/rsi_daily_quota_unplaced.py"),
@@ -1799,6 +1802,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None, wo
             from benchmarks.rsi_shard_transport import compare as compare_shard_transport
 
             passed = compare_shard_transport(rows, reference, contract)
+        elif suite == "shard-manifest-delta":
+            from benchmarks.rsi_shard_manifest_delta import compare as compare_manifest_delta
+
+            passed = compare_manifest_delta(rows, reference, contract)
         elif suite == "daily-quota-window-bounds":
             from benchmarks.rsi_daily_quota_windows import compare as compare_daily_quota
 
