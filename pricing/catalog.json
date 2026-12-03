@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "revision": "2026-12-03.3",
+  "revision": "2026-12-03.4",
   "profiles": {
     "vercel-hobby": {
       "currency": "USD",
@@ -335,6 +335,90 @@
               "up_to": null,
               "price": "1",
               "per": 1000000
+            }
+          ]
+        }
+      }
+    },
+    "cloudflare-kv-paid-usage": {
+      "currency": "USD",
+      "retrieved": "2026-12-03",
+      "valid_days": 60,
+      "fixed": 0,
+      "sources": [
+        "https://developers.cloudflare.com/kv/platform/pricing/"
+      ],
+      "meters": {
+        "kv_keys_read": {
+          "unit": "count",
+          "included": 10000000,
+          "tiers": [
+            {
+              "up_to": null,
+              "price": "0.50",
+              "per": 1000000
+            }
+          ]
+        },
+        "kv_keys_written": {
+          "unit": "count",
+          "included": 1000000,
+          "tiers": [
+            {
+              "up_to": null,
+              "price": "5.00",
+              "per": 1000000
+            }
+          ]
+        },
+        "kv_keys_deleted": {
+          "unit": "count",
+          "included": 1000000,
+          "tiers": [
+            {
+              "up_to": null,
+              "price": "5.00",
+              "per": 1000000
+            }
+          ]
+        },
+        "kv_list_requests": {
+          "unit": "count",
+          "included": 1000000,
+          "tiers": [
+            {
+              "up_to": null,
+              "price": "5.00",
+              "per": 1000000
+            }
+          ]
+        },
+        "kv_storage_gb_month": {
+          "unit": "GB-month",
+          "included": 1,
+          "tiers": [
+            {
+              "up_to": null,
+              "price": "0.50"
+            }
+          ]
+        },
+        "kv_full_month_namespaces": {
+          "unit": "count",
+          "included": 1000,
+          "tiers": [
+            {
+              "up_to": null,
+              "price": "0.10"
+            }
+          ]
+        },
+        "kv_direct_egress_gb": {
+          "unit": "GB",
+          "tiers": [
+            {
+              "up_to": null,
+              "price": "0"
             }
           ]
         }
