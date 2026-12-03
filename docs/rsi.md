@@ -130,6 +130,12 @@ cp benchmarks/supabase_realtime_local/package*.json "$sdk_dir/"
 FRUGAL_SUPABASE_NODE_ROOT="$sdk_dir" python3 benchmarks/rsi_supabase_send_only.py --anchor 9b865b7 --baseline b770b9d
 ```
 
+A static follow-up kept potential Broadcast message charges separate from subscription connections. Eighteen local controls preserved source reads, generic Supabase discovery and projection findings. An HTTP-only route had no connection meter even when another route subscribed. Topic strings and fixture tokens stayed out of the report. The paired controls took 19 ms. [Transport trace evidence](../rsi/evidence/supabase-realtime-transport-discovery.json)
+
+```sh
+python3 benchmarks/rsi_supabase_realtime_discovery.py --anchor 65c80a6 --baseline 569256b
+```
+
 ## Shared observer polling
 
 A local Query Core 5.108.4 experiment tested whether consolidation would reduce endpoint fetches. Across 30 matched cases, timer registrations fell from 694 to 255 and callbacks from 286 to 182. Both variants initiated 117 mocked query functions. Three rotating traces shifted fetch times enough to change sampled versions. The network savings hypothesis failed. The test used one application cache key at a time, a synthetic clock and mocked latency. It did not measure browser timer throttling, production traffic or infrastructure charges. [Rejected experiment](../rsi/evidence/tanstack-shared-polling-wire-savings.json) · [TanStack polling semantics](https://tanstack.com/query/latest/docs/framework/react/guides/polling)

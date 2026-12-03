@@ -8,7 +8,7 @@
   "budget": 12,
   "window": {
     "start": "2026-11-01T00:00:00Z",
-    "end": "2026-11-03T00:00:00Z"
+    "end": "2026-12-01T00:00:00Z"
   },
   "messages": {
     "coverage": "complete",
@@ -27,14 +27,14 @@
     ],
     "buckets": [
       {
-        "through": "2026-11-02T00:00:00Z",
+        "through": "2026-11-16T00:00:00Z",
         "peaks": {
           "project-1": 0,
           "listings": 450
         }
       },
       {
-        "through": "2026-11-03T00:00:00Z",
+        "through": "2026-12-01T00:00:00Z",
         "peaks": {
           "project-1": 450,
           "listings": 0
