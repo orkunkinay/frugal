@@ -45,6 +45,9 @@ def cli():
     projection = commands.add_parser("forecast", help="project cumulative measurements")
     projection.add_argument("series")
 
+    headroom = commands.add_parser("schedule-headroom", help="find starts that fit phased work within peak capacity")
+    headroom.add_argument("workload")
+
     peaks = commands.add_parser("bound-peaks", help="bound shared peaks from aligned component extrema")
     peaks.add_argument("trace")
 
@@ -366,6 +369,10 @@ def run(args):
 
         return compare_meter_demand(load(args.comparison), pricing_profiles(args.pricing), args.as_of,
                                     rounding_segments=args.rounding_segments), 0
+    if args.command == "schedule-headroom":
+        from engine.phase_headroom import schedule_headroom
+
+        return schedule_headroom(load(args.workload)), 0
     if args.command == "bound-peaks":
         from engine.peak_overlay import bound_peak_overlay
 
