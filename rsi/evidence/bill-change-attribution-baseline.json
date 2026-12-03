@@ -1,0 +1,308 @@
+{
+  "candidate_base": "bcbf33d3d60173e3953c685d25ddd781db9269b6",
+  "candidate_dirty": false,
+  "elapsed_ms": 6,
+  "passed": null,
+  "protocol_anchor": "bcbf33d3d60173e3953c685d25ddd781db9269b6",
+  "protocol_digest": "87f5b4e5646cf512e989de80aa84936c15ed7df18791bab2ddbc3953c0b29467",
+  "rows": {
+    "account": {
+      "observed": null,
+      "oracle": {
+        "components": {
+          "delta": "40",
+          "interaction": "10",
+          "tariff": "15",
+          "usage": "25"
+        },
+        "totals": [
+          "20",
+          "40",
+          "30",
+          "60"
+        ]
+      },
+      "unchanged": true
+    },
+    "counter-null": {
+      "observed": null,
+      "oracle": {
+        "components": {
+          "delta": "40",
+          "interaction": "10",
+          "tariff": "15",
+          "usage": "25"
+        },
+        "totals": [
+          "20",
+          "40",
+          "30",
+          "60"
+        ]
+      },
+      "unchanged": true
+    },
+    "date": {
+      "observed": null,
+      "oracle": {
+        "components": {
+          "delta": "40",
+          "interaction": "10",
+          "tariff": "15",
+          "usage": "25"
+        },
+        "totals": [
+          "20",
+          "40",
+          "30",
+          "60"
+        ]
+      },
+      "unchanged": true
+    },
+    "direction": {
+      "observed": null,
+      "oracle": {
+        "components": {
+          "delta": "40",
+          "interaction": "60",
+          "tariff": "20",
+          "usage": "20"
+        },
+        "totals": [
+          "20",
+          "10",
+          "10",
+          "60"
+        ]
+      },
+      "unchanged": true
+    },
+    "fixed-credit": {
+      "observed": null,
+      "oracle": {
+        "components": {
+          "delta": "-10",
+          "interaction": "0",
+          "tariff": "-10",
+          "usage": "0"
+        },
+        "totals": [
+          "30",
+          "30",
+          "20",
+          "20"
+        ]
+      },
+      "unchanged": true
+    },
+    "invoice": {
+      "observed": null,
+      "oracle": {
+        "components": {
+          "delta": "40",
+          "interaction": "10",
+          "tariff": "15",
+          "usage": "25"
+        },
+        "totals": [
+          "20",
+          "40",
+          "30",
+          "60"
+        ]
+      },
+      "unchanged": true
+    },
+    "invoice-currency": {
+      "observed": null,
+      "oracle": {
+        "components": {
+          "delta": "40",
+          "interaction": "10",
+          "tariff": "15",
+          "usage": "25"
+        },
+        "totals": [
+          "20",
+          "40",
+          "30",
+          "60"
+        ]
+      },
+      "unchanged": true
+    },
+    "linear": {
+      "observed": null,
+      "oracle": {
+        "components": {
+          "delta": "40",
+          "interaction": "10",
+          "tariff": "15",
+          "usage": "25"
+        },
+        "totals": [
+          "20",
+          "40",
+          "30",
+          "60"
+        ]
+      },
+      "unchanged": true
+    },
+    "meter-missing": {
+      "observed": null,
+      "oracle": {
+        "components": {
+          "delta": "40",
+          "interaction": "10",
+          "tariff": "15",
+          "usage": "25"
+        },
+        "totals": [
+          "20",
+          "40",
+          "30",
+          "60"
+        ]
+      },
+      "unchanged": true
+    },
+    "partial": {
+      "observed": null,
+      "oracle": {
+        "components": {
+          "delta": "40",
+          "interaction": "10",
+          "tariff": "15",
+          "usage": "25"
+        },
+        "totals": [
+          "20",
+          "40",
+          "30",
+          "60"
+        ]
+      },
+      "unchanged": true
+    },
+    "scope": {
+      "observed": null,
+      "oracle": {
+        "components": {
+          "delta": "40",
+          "interaction": "10",
+          "tariff": "15",
+          "usage": "25"
+        },
+        "totals": [
+          "20",
+          "40",
+          "30",
+          "60"
+        ]
+      },
+      "unchanged": true
+    },
+    "seeded": {
+      "cases": 96,
+      "matched": 0,
+      "naive_differs": 91,
+      "oracle": "5269c89ec78b4d47e40d16289dd5660531c980099a5b81e88e57a8902b96db0f",
+      "shared_credit": 92
+    },
+    "stale": {
+      "observed": null,
+      "oracle": {
+        "components": {
+          "delta": "40",
+          "interaction": "10",
+          "tariff": "15",
+          "usage": "25"
+        },
+        "totals": [
+          "20",
+          "40",
+          "30",
+          "60"
+        ]
+      },
+      "unchanged": true
+    },
+    "unit": {
+      "observed": null,
+      "oracle": {
+        "components": {
+          "delta": "40",
+          "interaction": "10",
+          "tariff": "15",
+          "usage": "25"
+        },
+        "totals": [
+          "20",
+          "40",
+          "30",
+          "60"
+        ]
+      },
+      "unchanged": true
+    },
+    "unpriced-cross": {
+      "observed": null,
+      "oracle": {
+        "components": {
+          "delta": "40",
+          "interaction": "10",
+          "tariff": "15",
+          "usage": "25"
+        },
+        "totals": [
+          "20",
+          "40",
+          "30",
+          "60"
+        ]
+      },
+      "unchanged": true
+    },
+    "usage-only": {
+      "observed": null,
+      "oracle": {
+        "components": {
+          "delta": "20",
+          "interaction": "0",
+          "tariff": "0",
+          "usage": "20"
+        },
+        "totals": [
+          "20",
+          "40",
+          "20",
+          "40"
+        ]
+      },
+      "unchanged": true
+    },
+    "window": {
+      "observed": null,
+      "oracle": {
+        "components": {
+          "delta": "40",
+          "interaction": "10",
+          "tariff": "15",
+          "usage": "25"
+        },
+        "totals": [
+          "20",
+          "40",
+          "30",
+          "60"
+        ]
+      },
+      "unchanged": true
+    }
+  },
+  "suite": "bill-change-attribution",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
