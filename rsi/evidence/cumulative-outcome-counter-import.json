@@ -1,0 +1,279 @@
+{
+  "baseline_commit": "20404a91618fd57c4fef9fdf46f861ca3cc69447",
+  "candidate_base": "cdab764a9bdad9221cbf481f8b6e7e75dcb56db2",
+  "candidate_dirty": false,
+  "elapsed_ms": 37,
+  "passed": true,
+  "protocol_anchor": "95e793e042ae42aac202e5b9f6193ff80580a461",
+  "protocol_digest": "e5a255115993d3928a92585d70682085ada8caadb533887ac2908592de0197e8",
+  "rows": {
+    "cli": [
+      "partial",
+      [
+        null,
+        null
+      ],
+      [
+        {
+          "high": 4,
+          "low": 2
+        },
+        {
+          "high": 3,
+          "low": 1
+        }
+      ],
+      [
+        {
+          "meters": [
+            "app/ok",
+            "app/errors"
+          ],
+          "total": 5
+        }
+      ],
+      {
+        "complete_generations": 0,
+        "conflicting_generations": 0,
+        "generations": 1,
+        "known_outcomes": 3,
+        "unobserved_outcomes": 2
+      }
+    ],
+    "conflict": [
+      "partial",
+      [
+        null,
+        null
+      ],
+      [
+        {
+          "high": null,
+          "low": 0
+        },
+        {
+          "high": null,
+          "low": 0
+        }
+      ],
+      null,
+      {
+        "complete_generations": 0,
+        "conflicting_generations": 1,
+        "generations": 1,
+        "known_outcomes": 0,
+        "unobserved_outcomes": null
+      }
+    ],
+    "decreasing": [
+      "partial",
+      [
+        null,
+        null
+      ],
+      [
+        {
+          "high": null,
+          "low": 0
+        },
+        {
+          "high": null,
+          "low": 0
+        }
+      ],
+      null,
+      {
+        "complete_generations": 0,
+        "conflicting_generations": 1,
+        "generations": 1,
+        "known_outcomes": 0,
+        "unobserved_outcomes": null
+      }
+    ],
+    "exact": [
+      "partial",
+      [
+        3,
+        2
+      ],
+      [
+        null,
+        null
+      ],
+      null,
+      {
+        "complete_generations": 1,
+        "conflicting_generations": 0,
+        "generations": 1,
+        "known_outcomes": 5,
+        "unobserved_outcomes": 0
+      }
+    ],
+    "gate": [
+      "violation",
+      "unknown",
+      "pass"
+    ],
+    "incorrect-count": "invalid",
+    "invalid-number": "invalid",
+    "missing-epoch": [
+      "partial",
+      [
+        null,
+        null
+      ],
+      [
+        {
+          "high": 8,
+          "low": 2
+        },
+        {
+          "high": 7,
+          "low": 1
+        }
+      ],
+      [
+        {
+          "meters": [
+            "app/ok",
+            "app/errors"
+          ],
+          "total": 9
+        }
+      ],
+      {
+        "complete_generations": 0,
+        "conflicting_generations": 0,
+        "generations": 2,
+        "known_outcomes": 3,
+        "unobserved_outcomes": 6
+      }
+    ],
+    "out-of-order": [
+      "partial",
+      [
+        3,
+        2
+      ],
+      [
+        null,
+        null
+      ],
+      null,
+      {
+        "complete_generations": 1,
+        "conflicting_generations": 0,
+        "generations": 1,
+        "known_outcomes": 5,
+        "unobserved_outcomes": 0
+      }
+    ],
+    "over-closure": [
+      "partial",
+      [
+        null,
+        null
+      ],
+      [
+        {
+          "high": null,
+          "low": 0
+        },
+        {
+          "high": null,
+          "low": 0
+        }
+      ],
+      null,
+      {
+        "complete_generations": 0,
+        "conflicting_generations": 1,
+        "generations": 1,
+        "known_outcomes": 0,
+        "unobserved_outcomes": null
+      }
+    ],
+    "partial": [
+      "partial",
+      [
+        null,
+        null
+      ],
+      [
+        {
+          "high": 4,
+          "low": 2
+        },
+        {
+          "high": 3,
+          "low": 1
+        }
+      ],
+      [
+        {
+          "meters": [
+            "app/ok",
+            "app/errors"
+          ],
+          "total": 5
+        }
+      ],
+      {
+        "complete_generations": 0,
+        "conflicting_generations": 0,
+        "generations": 1,
+        "known_outcomes": 3,
+        "unobserved_outcomes": 2
+      }
+    ],
+    "real-zero": [
+      "partial",
+      [
+        0,
+        0
+      ],
+      [
+        null,
+        null
+      ],
+      null,
+      {
+        "complete_generations": 1,
+        "conflicting_generations": 0,
+        "generations": 1,
+        "known_outcomes": 0,
+        "unobserved_outcomes": 0
+      }
+    ],
+    "undeclared": "invalid",
+    "unexpected-dimension": "invalid",
+    "unknown-close": [
+      "partial",
+      [
+        null,
+        null
+      ],
+      [
+        {
+          "high": null,
+          "low": 2
+        },
+        {
+          "high": null,
+          "low": 1
+        }
+      ],
+      null,
+      {
+        "complete_generations": 0,
+        "conflicting_generations": 0,
+        "generations": 1,
+        "known_outcomes": 3,
+        "unobserved_outcomes": null
+      }
+    ]
+  },
+  "suite": "cumulative-outcome-counter-import",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

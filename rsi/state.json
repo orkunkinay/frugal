@@ -415,6 +415,7 @@
       "suite": "continuous-marginal-meter-bounds"
     },
     "cumulative-outcome-counter-import": {
+      "baseline_commit": "20404a91618fd57c4fef9fdf46f861ca3cc69447",
       "estimate": {
         "confidence": ".93",
         "effort_usd": 6,
@@ -428,8 +429,12 @@
         "seconds": 74,
         "tokens": 7800
       },
+      "evidence": "rsi/evidence/cumulative-outcome-counter-import.json",
+      "evidence_sha256": "db15c93b15543d6be683e73766764bc2d0c800893b55eeb1cecc42815158d0ea",
+      "experiment_elapsed_ms": "37",
       "hypothesis": "Import scoped cumulative outcome snapshots into the measured policy path, using independently closed generations for finite limits without fabricating complete bills.",
-      "status": "queued",
+      "protocol_anchor": "95e793e042ae42aac202e5b9f6193ff80580a461",
+      "status": "accepted",
       "suite": "cumulative-outcome-counter-import"
     },
     "cumulative-outcome-telemetry": {

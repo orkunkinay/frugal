@@ -81,6 +81,19 @@
         "r2"
       ]
     },
+    "carry-closed-outcome-coverage-into-measured-policies": {
+      "conditions": "Use stable nonoverlapping producer generations with an independently known final count for a finite bound. Conflicts and unknown closures preserve only sound lower evidence. Counters apply to the reviewed outcome scope and leave the broader bill partial.",
+      "evidence": "rsi/evidence/cumulative-outcome-counter-import.json",
+      "lesson": "Fifteen controls validated exact and bounded outcome counts through the CLI. An observed error and two unobserved outcomes produced a range of one to three. A zero-error cap failed, a cap of two stayed uncertain, and three passed.",
+      "status": "validated",
+      "tags": [
+        "observability",
+        "telemetry",
+        "measurement",
+        "policy",
+        "reliability"
+      ]
+    },
     "charge-bounds-with-shared-credits": {
       "conditions": "Use reviewed usage windows, compatible account scope, fresh nonnegative monotone tariffs, and one regular shared credit per account. Partial billing coverage can prove a modeled budget breach, while an upper bound needs complete scope and known priced endpoints.",
       "evidence": "rsi/evidence/monotone-usage-charge-bounds.json",
