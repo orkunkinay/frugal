@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "suites": {
+    "vercel-image-observability-evidence": {
+      "scenarios": ["legacy", "image-only", "mixed", "zero-or-missing", "one", "grouped", "time-buckets", "spoofed-cache-reads", "wrong-aggregation", "no-window", "empty-input", "invalid-amount"],
+      "quality": "Accept the canonical ungrouped transform count and sum-of-size columns without creating any new billed or measured usage. Preserve a separate output for observed image counters and keep existing measurement output identical. Keep missing data unknown and reject invalid scopes and grouped or unrelated metric fields.",
+      "expected": {
+        "image-only": [{}, {"transformed": ["1000", "count"], "source_bytes": ["50000000", "bytes"], "optimized_bytes": ["12000000", "bytes"]}],
+        "mixed": [{"web/edge_requests": "16000"}, {"transformed": ["1000", "count"], "source_bytes": ["50000000", "bytes"], "optimized_bytes": ["12000000", "bytes"]}],
+        "zero-or-missing": [{}, {"transformed": [null, "count"], "source_bytes": [null, "bytes"], "optimized_bytes": ["0", "bytes"]}],
+        "one": [{}, {"transformed": ["9", "count"], "source_bytes": [null, "bytes"], "optimized_bytes": [null, "bytes"]}],
+        "grouped": "invalid",
+        "time-buckets": "invalid",
+        "spoofed-cache-reads": "invalid",
+        "wrong-aggregation": "invalid",
+        "no-window": "invalid",
+        "empty-input": "invalid",
+        "invalid-amount": "invalid"
+      }
+    }
+  }
+}
