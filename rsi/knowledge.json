@@ -616,9 +616,9 @@
       ]
     },
     "round-durable-object-compute-after-account-allowances": {
-      "conditions": "Use reviewed rated requests and billable object duration in GB-seconds. Pool each meter per paid account and count the Workers subscription once. Include calling Workers, storage and other products separately. The provider examples are distinct workloads. For a discovered Wrangler binding, verify the deployed environment, account and metric scope before modeling use.",
+      "conditions": "Use reviewed rated requests and billable object duration in GB-seconds. Pool each meter per paid account and count the Workers subscription once. Include calling Workers, storage and other products separately. The provider examples are distinct workloads. For a discovered Wrangler binding, verify the deployed environment, account and metric scope before modeling use. Use the request rating worksheet for disjoint account counts. An unresolved inbound message's eligibility can straddle a billing block.",
       "evidence": "rsi/evidence/durable-object-compute-tariff.json",
-      "lesson": "The dated profile reproduced Cloudflare's four compute examples at $5.15, $142.95, $419.30 and $20.65 with one subscription. An extra request and 0.001 GB-s above their allowances added two complete blocks in the local model.",
+      "lesson": "The dated profile reproduced Cloudflare's four compute examples at $5.15, $142.95, $419.30 and $20.65 with one subscription. An extra request and 0.001 GB-s above their allowances added two complete blocks in the local model. Reviewing request categories reproduced all four published request totals and preserved an unresolved $0 to $0.15 request-only block in a synthetic fixture.",
       "requires_evidence_topics": [
         "durable-objects"
       ],

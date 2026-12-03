@@ -507,6 +507,7 @@
       "suite": "durable-object-paired-duration-bounds"
     },
     "durable-object-rated-requests": {
+      "baseline_commit": "f32d823258e9ae764019ecfb91cfd9a31d520fe9",
       "estimate": {
         "confidence": ".91",
         "effort_usd": 1,
@@ -520,8 +521,12 @@
         "seconds": 45,
         "tokens": 5500
       },
+      "evidence": "rsi/evidence/durable-object-rated-requests.json",
+      "evidence_sha256": "9f6465ce952db7e1443914b2eb121923b580575adb6a4f6db1362fea7aa625cb",
+      "experiment_elapsed_ms": "38",
       "hypothesis": "Disjoint request counts and reviewed WebSocket categories can reproduce public billing examples and retain uncertainty at a billing-block boundary.",
-      "status": "queued",
+      "protocol_anchor": "7a30fd748f140834541131f3080b7142a4c33667",
+      "status": "accepted",
       "suite": "durable-object-rated-requests"
     },
     "guided-metered-product-lesson-scope": {

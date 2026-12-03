@@ -1,0 +1,154 @@
+{
+  "baseline_commit": "f32d823258e9ae764019ecfb91cfd9a31d520fe9",
+  "candidate_base": "2c518a4951e940b3026d0196075eedfc0dad380b",
+  "candidate_dirty": false,
+  "elapsed_ms": 38,
+  "passed": true,
+  "protocol_anchor": "7a30fd748f140834541131f3080b7142a4c33667",
+  "protocol_digest": "730d86c94a3d7cbebf3d8728896b6f0d960d014e5336e16959abcf23839e0a3b",
+  "rows": {
+    "beyond-limit": "invalid",
+    "boolean": "invalid",
+    "cli": true,
+    "distinct-events": {
+      "bounds": {
+        "high": "18.15",
+        "low": "18.15"
+      },
+      "costs": [
+        "0",
+        "0"
+      ],
+      "kind": "projected",
+      "rated": "18.15",
+      "unknown": []
+    },
+    "eligible-fractional": {
+      "bounds": {
+        "high": "1000000.05",
+        "low": "1000000.05"
+      },
+      "costs": [
+        "0.15",
+        "0.15"
+      ],
+      "kind": "projected",
+      "rated": "1000000.05",
+      "unknown": []
+    },
+    "fractional-count": "invalid",
+    "hibernating-example": {
+      "bounds": {
+        "high": "21610000",
+        "low": "21610000"
+      },
+      "costs": [
+        "3.15",
+        "3.15"
+      ],
+      "kind": "projected",
+      "rated": "21610000",
+      "unknown": []
+    },
+    "http-example": {
+      "bounds": {
+        "high": "1500000",
+        "low": "1500000"
+      },
+      "costs": [
+        "0.15",
+        "0.15"
+      ],
+      "kind": "projected",
+      "rated": "1500000",
+      "unknown": []
+    },
+    "invalid-field": "invalid",
+    "maximum": {
+      "bounds": {
+        "high": "1000000000000000000000000000000",
+        "low": "1000000000000000000000000000000"
+      },
+      "costs": [
+        "149999999999999999999999.85",
+        "149999999999999999999999.85"
+      ],
+      "kind": "projected",
+      "rated": "1000000000000000000000000000000",
+      "unknown": []
+    },
+    "missing-field": "invalid",
+    "negative": "invalid",
+    "scaled-example": {
+      "bounds": {
+        "high": "12960100",
+        "low": "12960100"
+      },
+      "costs": [
+        "1.8",
+        "1.8"
+      ],
+      "kind": "projected",
+      "rated": "12960100",
+      "unknown": []
+    },
+    "socket-example": {
+      "bounds": {
+        "high": "3750000",
+        "low": "3750000"
+      },
+      "costs": [
+        "0.45",
+        "0.45"
+      ],
+      "kind": "projected",
+      "rated": "3750000",
+      "unknown": []
+    },
+    "unavailable": {
+      "bounds": {
+        "high": null,
+        "low": "0.6"
+      },
+      "costs": [
+        "0",
+        null
+      ],
+      "kind": "projected",
+      "rated": null,
+      "unknown": [
+        "rpc_sessions",
+        "websocket_inbound_unclassified"
+      ]
+    },
+    "uncertain-pricing-block": {
+      "bounds": {
+        "high": "1000000.05",
+        "low": "1000000"
+      },
+      "costs": [
+        "0",
+        "0.15"
+      ],
+      "kind": "projected",
+      "rated": null,
+      "unknown": []
+    },
+    "zero": {
+      "bounds": {
+        "high": "0",
+        "low": "0"
+      },
+      "costs": [
+        "0",
+        "0"
+      ],
+      "kind": "projected",
+      "rated": "0",
+      "unknown": []
+    }
+  },
+  "suite": "durable-object-rated-requests",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
