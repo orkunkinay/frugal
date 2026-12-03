@@ -1,0 +1,69 @@
+{
+  "candidate_base": "8e8210e1621e4a0cf857bec5aa31ea5025486ca6",
+  "candidate_dirty": false,
+  "elapsed_ms": 46,
+  "passed": null,
+  "protocol_anchor": "8e8210e1621e4a0cf857bec5aa31ea5025486ca6",
+  "protocol_digest": "b12106ac5fc0882b1eb669af0ffb050469f6c8f83136ff5c993f52136fe334fc",
+  "rows": {
+    "all-overrides": {
+      "calls": [
+        4,
+        96
+      ],
+      "changed": false,
+      "digest": "329d9a035a60de62fa3f796c5a87e03dafb8f80a1904737584f45c98a83c0e1c"
+    },
+    "alternating": {
+      "calls": [
+        4,
+        96
+      ],
+      "changed": false,
+      "digest": "329d9a035a60de62fa3f796c5a87e03dafb8f80a1904737584f45c98a83c0e1c"
+    },
+    "changed-between-runs": {
+      "calls": [
+        2,
+        48
+      ],
+      "changed": true,
+      "digest": "759f33f84c65f12b1a19da38f399016d8e0e9bb40138abae060eee4e026efa47"
+    },
+    "legacy": {
+      "calls": [
+        1,
+        24
+      ],
+      "changed": false,
+      "digest": "15bff5bd1208996d9241f9b47c4127d58d0e02322a127a9447f2a81681cb9402"
+    },
+    "override-failure": {
+      "calls": [
+        3,
+        48
+      ],
+      "changed": false,
+      "digest": "87db8f7d8eed2e1d1d29997ecbd3d7a05a2d5c57d0f9f64f5ec8065c3b1445f9"
+    },
+    "unused-shared-invalid": {
+      "calls": [
+        4,
+        96
+      ],
+      "changed": false,
+      "digest": "329d9a035a60de62fa3f796c5a87e03dafb8f80a1904737584f45c98a83c0e1c"
+    },
+    "wide": {
+      "calls": [
+        16,
+        11520
+      ],
+      "changed": false,
+      "digest": "add6a5519d1b530d069213014e88343512e47883217071d4ec890625b6b73a90"
+    }
+  },
+  "suite": "reuse-shared-headroom-profile",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
