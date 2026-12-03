@@ -86,6 +86,8 @@ Compare equivalent message handling, connection availability and state recovery 
 
 `saved_duration_bounds_ms` and `saved_gb_s_bounds` bound the signed reduction from baseline to candidate. A negative bound allows the candidate to use more compute. Unknown shared spans must apply equally to both variants for these bounds to be valid. Use each variant's account-level usage and billing blocks to compare charges. [Paired replay evidence](../rsi/evidence/durable-object-paired-duration-bounds.json)
 
+Grouping independent, safe-to-share work into one object can overlap external waits. A single CPU lane can still lengthen individual requests, and colocated objects can already share a lane. Review isolation, storage gates, workload latency and the effective placement before using this idea. [Local placement model](../docs/rsi.md#model-durable-object-placement-and-latency) · [Cloudflare execution model](https://developers.cloudflare.com/durable-objects/concepts/what-are-durable-objects/#single-threaded-concurrency)
+
 ### Review native spending limits
 
 A Durable Objects spending limit applies across an account and can affect other apps that share it. After enforcement takes effect, new stub requests, SQLite queries and new alarms can fail. Open WebSockets, running requests and legacy key-value operations can continue to incur charges. Stored data and the Workers subscription are outside the cap. [Cloudflare behavior](https://developers.cloudflare.com/durable-objects/platform/spend-management/)
