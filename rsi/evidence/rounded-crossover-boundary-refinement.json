@@ -1,0 +1,362 @@
+{
+  "baseline_commit": "b82c7260e93d5bacb9d9e99ed408a3a181cd8adf",
+  "candidate_base": "a618e3e8564ad6fef0cfe6035f9a0e26a6b6ac6c",
+  "candidate_dirty": false,
+  "elapsed_ms": 200,
+  "passed": true,
+  "protocol_anchor": "3237392e3be11a36cded8f093222c98c6eac7879",
+  "protocol_digest": "bd6f3fcb7cf57eec0087ca1144dafe54d260f0f516e456fa520ffad50990a672",
+  "rows": {
+    "bounded-walk": {
+      "budget": 1,
+      "candidate": {
+        "analytic_evaluations": 6,
+        "bands": [
+          [
+            0,
+            30,
+            "unknown"
+          ]
+        ],
+        "refinement_evaluations": 0,
+        "segments": 0,
+        "unresolved_points": 31
+      },
+      "oracle": [
+        0,
+        0
+      ],
+      "previous": {
+        "analytic_evaluations": 6,
+        "bands": [
+          [
+            0,
+            30,
+            "unknown"
+          ]
+        ],
+        "exact_evaluations": 0,
+        "unresolved_points": 31
+      }
+    },
+    "capped": {
+      "budget": 10,
+      "candidate": {
+        "analytic_evaluations": 0,
+        "bands": [
+          [
+            0,
+            9,
+            "unknown"
+          ]
+        ],
+        "refinement_evaluations": 0,
+        "segments": 0,
+        "unresolved_points": 10
+      },
+      "oracle": null,
+      "previous": {
+        "analytic_evaluations": 0,
+        "bands": [
+          [
+            0,
+            9,
+            "unknown"
+          ]
+        ],
+        "exact_evaluations": 0,
+        "unresolved_points": 10
+      }
+    },
+    "declining": {
+      "budget": 16,
+      "candidate": {
+        "analytic_evaluations": 10,
+        "bands": [
+          [
+            0,
+            13,
+            "lower"
+          ],
+          [
+            14,
+            20,
+            "higher"
+          ]
+        ],
+        "refinement_evaluations": 5,
+        "segments": 2,
+        "unresolved_points": 0
+      },
+      "oracle": [
+        21,
+        0
+      ],
+      "previous": {
+        "analytic_evaluations": 10,
+        "bands": [
+          [
+            0,
+            13,
+            "lower"
+          ],
+          [
+            14,
+            20,
+            "higher"
+          ]
+        ],
+        "exact_evaluations": 5,
+        "unresolved_points": 0
+      }
+    },
+    "dense-oscillation": {
+      "budget": 8,
+      "candidate": {
+        "analytic_evaluations": 6,
+        "bands": [
+          [
+            0,
+            1000000000000,
+            "unknown"
+          ]
+        ],
+        "refinement_evaluations": 0,
+        "segments": 0,
+        "unresolved_points": 1000000000001
+      },
+      "oracle": null,
+      "previous": {
+        "analytic_evaluations": 6,
+        "bands": [
+          [
+            0,
+            1000000000000,
+            "unknown"
+          ]
+        ],
+        "exact_evaluations": 0,
+        "unresolved_points": 1000000000001
+      }
+    },
+    "fractional-blocks": {
+      "budget": 16,
+      "candidate": {
+        "analytic_evaluations": 8,
+        "bands": [
+          [
+            0,
+            5,
+            "lower"
+          ],
+          [
+            6,
+            10,
+            "higher"
+          ]
+        ],
+        "refinement_evaluations": 5,
+        "segments": 3,
+        "unresolved_points": 0
+      },
+      "oracle": [
+        11,
+        0
+      ],
+      "previous": {
+        "analytic_evaluations": 8,
+        "bands": [
+          [
+            0,
+            5,
+            "lower"
+          ],
+          [
+            6,
+            10,
+            "higher"
+          ]
+        ],
+        "exact_evaluations": 5,
+        "unresolved_points": 0
+      }
+    },
+    "million-wide": {
+      "budget": 8,
+      "candidate": {
+        "analytic_evaluations": 7,
+        "bands": [
+          [
+            0,
+            0,
+            "lower"
+          ],
+          [
+            1,
+            388888,
+            "higher"
+          ],
+          [
+            388889,
+            1000000000000,
+            "lower"
+          ]
+        ],
+        "refinement_evaluations": 5,
+        "segments": 2,
+        "unresolved_points": 0
+      },
+      "oracle": null,
+      "previous": {
+        "analytic_evaluations": 7,
+        "bands": [
+          [
+            0,
+            777777,
+            "unknown"
+          ],
+          [
+            777778,
+            1000000000000,
+            "lower"
+          ]
+        ],
+        "exact_evaluations": 0,
+        "unresolved_points": 777778
+      }
+    },
+    "r2-blocks": {
+      "budget": 16,
+      "candidate": {
+        "analytic_evaluations": 7,
+        "bands": [
+          [
+            0,
+            500000,
+            "higher"
+          ],
+          [
+            500001,
+            1000000000000,
+            "lower"
+          ]
+        ],
+        "refinement_evaluations": 10,
+        "segments": 4,
+        "unresolved_points": 0
+      },
+      "oracle": null,
+      "previous": {
+        "analytic_evaluations": 7,
+        "bands": [
+          [
+            0,
+            1222222,
+            "unknown"
+          ],
+          [
+            1222223,
+            1000000000000,
+            "lower"
+          ]
+        ],
+        "exact_evaluations": 0,
+        "unresolved_points": 1222223
+      }
+    },
+    "seeded": {
+      "cases": 80,
+      "evaluations": 2390,
+      "incorrect": 0,
+      "known": 6152,
+      "points": 6182,
+      "previous_known": 6066,
+      "segments": 232
+    },
+    "sparse-oscillation": {
+      "budget": 16,
+      "candidate": {
+        "analytic_evaluations": 6,
+        "bands": [
+          [
+            0,
+            0,
+            "same"
+          ],
+          [
+            1,
+            4,
+            "higher"
+          ],
+          [
+            5,
+            6,
+            "lower"
+          ],
+          [
+            7,
+            8,
+            "higher"
+          ],
+          [
+            9,
+            12,
+            "same"
+          ],
+          [
+            13,
+            16,
+            "higher"
+          ],
+          [
+            17,
+            18,
+            "lower"
+          ],
+          [
+            19,
+            20,
+            "higher"
+          ],
+          [
+            21,
+            24,
+            "same"
+          ],
+          [
+            25,
+            28,
+            "higher"
+          ],
+          [
+            29,
+            30,
+            "lower"
+          ]
+        ],
+        "refinement_evaluations": 26,
+        "segments": 11,
+        "unresolved_points": 0
+      },
+      "oracle": [
+        31,
+        0
+      ],
+      "previous": {
+        "analytic_evaluations": 6,
+        "bands": [
+          [
+            0,
+            30,
+            "unknown"
+          ]
+        ],
+        "exact_evaluations": 0,
+        "unresolved_points": 31
+      }
+    }
+  },
+  "suite": "rounded-crossover-boundary-refinement",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
