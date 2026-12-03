@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "suites": {
+    "matched-image-width-economics": {
+      "scenarios": ["cheap-consolidation", "popular-small", "width-contract", "transfer-cap", "nonmonotone-measurement", "unknown-size", "per-response-cap", "shared-variant", "seeded", "seeded-feasible"],
+      "quality": "Compare a shared responsive width menu with both the full menu and the fewest-transform menu. Preserve the allowed width and maximum delivery bytes per response and keep fallback unavailable when no measured variant qualifies. Check aggregate delivery bytes and transformation price together.",
+      "trials": 100,
+      "minimum_cheaper": 65,
+      "minimum_missed": 60,
+      "minimum_unavailable": 50,
+      "expected": {
+        "cheap-consolidation": [640],
+        "popular-small": [320, 640],
+        "width-contract": [320, 640],
+        "transfer-cap": [320, 640],
+        "nonmonotone-measurement": [640],
+        "unknown-size": null,
+        "per-response-cap": [320, 640],
+        "shared-variant": [960]
+      }
+    }
+  }
+}
