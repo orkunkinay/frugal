@@ -1,10 +1,10 @@
 {
-  "baseline_commit": "691c7c347c7d0821843e9003a7d3b9743d563b04",
-  "candidate_base": "691c7c347c7d0821843e9003a7d3b9743d563b04",
+  "baseline_commit": "d7977b9a76a639c6052628e360fcfe56de2436d4",
+  "candidate_base": "d7977b9a76a639c6052628e360fcfe56de2436d4",
   "candidate_dirty": false,
-  "elapsed_ms": 81,
+  "elapsed_ms": 74,
   "passed": false,
-  "protocol_anchor": "8832e7892e5fbe652609a829ea1853525470ad73",
+  "protocol_anchor": "8676672a208c3085b9e6bd2da9d7df60aa189067",
   "protocol_digest": "35647c79617d6be28c68f88f6f76e99ed203044ee4a3863bfb6af06d709e48f7",
   "rows": {
     "aligned": {

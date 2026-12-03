@@ -1228,6 +1228,7 @@
       "suite": "tanstack-background-polling-signal"
     },
     "tanstack-shared-polling-wire-savings": {
+      "baseline_commit": "d7977b9a76a639c6052628e360fcfe56de2436d4",
       "estimate": {
         "confidence": ".57",
         "effort_usd": 2,
@@ -1241,11 +1242,16 @@
         "seconds": 85,
         "tokens": 6500
       },
+      "evidence": "rsi/evidence/tanstack-shared-polling-wire-savings.json",
+      "evidence_sha256": "2e1ffea9c9410f6dcea49fc35749bae1fa9e11989404d37f4ace2b4c082182ef",
+      "experiment_elapsed_ms": "74",
       "hypothesis": "Consolidating TanStack Query observers with identical policies into one poller can reduce endpoint fetches at matched data freshness.",
-      "status": "queued",
+      "protocol_anchor": "8676672a208c3085b9e6bd2da9d7df60aa189067",
+      "status": "rejected",
       "suite": "tanstack-shared-polling-wire-savings"
     },
     "tanstack-visibility-freshness-tradeoffs": {
+      "baseline_commit": "d7977b9a76a639c6052628e360fcfe56de2436d4",
       "estimate": {
         "confidence": ".78",
         "effort_usd": 3,
@@ -1259,8 +1265,12 @@
         "seconds": 95,
         "tokens": 7100
       },
+      "evidence": "rsi/evidence/tanstack-visibility-freshness-tradeoffs.json",
+      "evidence_sha256": "8e40a697e4bbf4a694e4bc74a9b2f76a7606fc866e14d2fc1dbf7218e8f9dd44",
+      "experiment_elapsed_ms": "103",
       "hypothesis": "Pausing explicit background query polling can save requests when the same required samples meet reviewed freshness and return-time constraints.",
-      "status": "queued",
+      "protocol_anchor": "8676672a208c3085b9e6bd2da9d7df60aa189067",
+      "status": "accepted",
       "suite": "tanstack-visibility-freshness-tradeoffs"
     },
     "token-usage-partition-handoff": {
