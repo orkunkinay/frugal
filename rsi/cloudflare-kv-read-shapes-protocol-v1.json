@@ -1,0 +1,391 @@
+{
+  "version": 1,
+  "suites": {
+    "cloudflare-kv-read-shapes": {
+      "scenarios": [
+        "unique",
+        "chunked",
+        "scoped-duplicates",
+        "separate-snapshots",
+        "unreviewed-freshness",
+        "independent-failure",
+        "cache-diagnostic",
+        "raw-shape-counterexample"
+      ],
+      "miniflare": "4.20260730.0",
+      "as_of": "2026-12-03",
+      "quality": "Preserve ordered text, metadata, absent values and access checks. Keep separate freshness segments and explicit per-key failure behavior. Chunk groups to at most 100 keys. Price the individual keys submitted to KV and count binding calls separately. Use only synthetic, immutable-within-segment bodies. Avoid batching when a caller uses raw cache diagnostics. Keep the direct raw substitution as a negative control.",
+      "monthly_assumptions": {
+        "spare": [
+          0,
+          1
+        ],
+        "near_boundary": [
+          9500000,
+          1000000
+        ]
+      },
+      "controls": {
+        "unique": [
+          [
+            6,
+            6,
+            {
+              "public": 6
+            },
+            1,
+            0,
+            {
+              "spare": "0",
+              "near_boundary": "2.75"
+            }
+          ],
+          [
+            1,
+            6,
+            {
+              "public": 6
+            },
+            6,
+            0,
+            {
+              "spare": "0",
+              "near_boundary": "2.75"
+            }
+          ]
+        ],
+        "chunked": [
+          [
+            105,
+            105,
+            {
+              "public": 105
+            },
+            1,
+            0,
+            {
+              "spare": "0",
+              "near_boundary": "52.25"
+            }
+          ],
+          [
+            2,
+            105,
+            {
+              "public": 105
+            },
+            100,
+            0,
+            {
+              "spare": "0",
+              "near_boundary": "52.25"
+            }
+          ]
+        ],
+        "scoped-duplicates": [
+          [
+            7,
+            7,
+            {
+              "public": 4,
+              "member": 3
+            },
+            1,
+            0,
+            {
+              "spare": "0",
+              "near_boundary": "3.25"
+            }
+          ],
+          [
+            2,
+            4,
+            {
+              "public": 2,
+              "member": 2
+            },
+            2,
+            0,
+            {
+              "spare": "0",
+              "near_boundary": "1.75"
+            }
+          ]
+        ],
+        "separate-snapshots": [
+          [
+            6,
+            6,
+            {
+              "public": 6
+            },
+            1,
+            2,
+            {
+              "spare": "0",
+              "near_boundary": "2.75"
+            }
+          ],
+          [
+            3,
+            3,
+            {
+              "public": 3
+            },
+            1,
+            2,
+            {
+              "spare": "0",
+              "near_boundary": "1.25"
+            }
+          ]
+        ],
+        "unreviewed-freshness": [
+          [
+            2,
+            2,
+            {
+              "public": 2
+            },
+            1,
+            0,
+            {
+              "spare": "0",
+              "near_boundary": "0.75"
+            }
+          ],
+          [
+            2,
+            2,
+            {
+              "public": 2
+            },
+            1,
+            0,
+            {
+              "spare": "0",
+              "near_boundary": "0.75"
+            }
+          ]
+        ],
+        "independent-failure": [
+          [
+            3,
+            3,
+            {
+              "public": 2,
+              "member": 1
+            },
+            1,
+            0,
+            {
+              "spare": "0",
+              "near_boundary": "1.25"
+            }
+          ],
+          [
+            3,
+            3,
+            {
+              "public": 2,
+              "member": 1
+            },
+            1,
+            0,
+            {
+              "spare": "0",
+              "near_boundary": "1.25"
+            }
+          ]
+        ],
+        "cache-diagnostic": [
+          [
+            2,
+            2,
+            {
+              "public": 2
+            },
+            1,
+            0,
+            {
+              "spare": "0",
+              "near_boundary": "0.75"
+            }
+          ],
+          [
+            2,
+            2,
+            {
+              "public": 2
+            },
+            1,
+            0,
+            {
+              "spare": "0",
+              "near_boundary": "0.75"
+            }
+          ]
+        ],
+        "raw-shape-counterexample": [
+          [
+            1,
+            1,
+            {
+              "public": 1
+            },
+            1,
+            0,
+            {
+              "spare": "0",
+              "near_boundary": "0.25"
+            }
+          ],
+          [
+            1,
+            1,
+            {
+              "public": 1
+            },
+            1,
+            0,
+            {
+              "spare": "0",
+              "near_boundary": "0.25"
+            }
+          ]
+        ]
+      },
+      "scoped_responses": [
+        {
+          "status": "denied"
+        },
+        {
+          "status": "checked",
+          "value": "public value",
+          "metadata": {
+            "version": 1
+          }
+        },
+        {
+          "status": "checked",
+          "value": "member value",
+          "metadata": {
+            "version": 7
+          }
+        },
+        {
+          "status": "checked",
+          "value": null,
+          "metadata": null
+        },
+        {
+          "status": "checked",
+          "value": null,
+          "metadata": null
+        },
+        {
+          "status": "checked",
+          "value": "member value",
+          "metadata": {
+            "version": 7
+          }
+        },
+        {
+          "status": "checked",
+          "value": null,
+          "metadata": null
+        },
+        {
+          "status": "checked",
+          "value": "public value",
+          "metadata": {
+            "version": 1
+          }
+        }
+      ],
+      "changed_responses": [
+        {
+          "status": "checked",
+          "value": "public value",
+          "metadata": {
+            "version": 1
+          }
+        },
+        {
+          "status": "checked",
+          "value": "public value",
+          "metadata": {
+            "version": 1
+          }
+        },
+        {
+          "status": "checked",
+          "value": "new value",
+          "metadata": {
+            "version": 2
+          }
+        },
+        {
+          "status": "checked",
+          "value": "new value",
+          "metadata": {
+            "version": 2
+          }
+        },
+        {
+          "status": "checked",
+          "value": null,
+          "metadata": null
+        },
+        {
+          "status": "checked",
+          "value": null,
+          "metadata": null
+        }
+      ],
+      "failure_responses": [
+        {
+          "status": "checked",
+          "value": "public value",
+          "metadata": {
+            "version": 1
+          }
+        },
+        {
+          "status": "temporarily-unavailable"
+        },
+        {
+          "status": "checked",
+          "value": "member value",
+          "metadata": {
+            "version": 7
+          }
+        },
+        {
+          "status": "checked",
+          "value": null,
+          "metadata": null
+        }
+      ],
+      "raw_bulk_response": [
+        {
+          "status": "checked",
+          "value": "public value",
+          "metadata": {
+            "version": 1
+          }
+        }
+      ],
+      "raw_single_response": [
+        {
+          "status": "checked",
+          "value": "public value",
+          "metadata": {
+            "version": 1
+          },
+          "cacheStatus": null
+        }
+      ]
+    }
+  }
+}

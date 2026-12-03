@@ -276,6 +276,24 @@
       "status": "accepted",
       "suite": "cloudflare-kv-monthly-tariff"
     },
+    "cloudflare-kv-read-shapes": {
+      "estimate": {
+        "confidence": ".85",
+        "effort_usd": 2,
+        "experiment_usd": 0,
+        "generalisability": ".78",
+        "impact_usd": 39,
+        "implementation_usd": 4,
+        "information_usd": 17,
+        "risk": "low",
+        "risk_usd": 1,
+        "seconds": 100,
+        "tokens": 5800
+      },
+      "hypothesis": "Bulk Worker KV reads can reduce binding calls, and deduplication within a reviewed authorization and freshness scope can avoid separately billed keys without changing application outputs.",
+      "status": "queued",
+      "suite": "cloudflare-kv-read-shapes"
+    },
     "conserved-outcome-ratio-bounds": {
       "baseline_commit": "182b1e8546c51362fc9444b853488856758e11aa",
       "estimate": {
@@ -413,29 +431,6 @@
       "protocol_anchor": "a70908015f4ff7ca55af69223ccab84dfdebca63",
       "status": "accepted",
       "suite": "durable-object-alarm-memo"
-    },
-    "durable-object-analytics-estimates": {
-      "baseline_commit": "820519b5df47996f48b31c13e5192ac69695d3ba",
-      "estimate": {
-        "confidence": ".92",
-        "effort_usd": 1,
-        "experiment_usd": 0,
-        "generalisability": ".83",
-        "impact_usd": 60,
-        "implementation_usd": 5,
-        "information_usd": 21,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 45,
-        "tokens": 6000
-      },
-      "evidence": "rsi/evidence/durable-object-analytics-estimates.json",
-      "evidence_sha256": "d92f6bfd7858502415b6ffbcb87f5a579f3192ecfff82163680b783818f0a7c0",
-      "experiment_elapsed_ms": "73",
-      "hypothesis": "A local Durable Objects Analytics import can surface a reviewed request, CPU and footprint snapshot while preventing raw counts or storage maxima from being mistaken for billable usage.",
-      "protocol_anchor": "5bc08f3f23f8e1427c756e7d68197deb2250c3a5",
-      "status": "accepted",
-      "suite": "durable-object-analytics-estimates"
     },
     "durable-object-compute-tariff": {
       "baseline_commit": "397a3d4c395cf02bf4ad21c18a866092f7e35c66",
