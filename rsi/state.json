@@ -254,6 +254,7 @@
       "suite": "bounded-import-resolution-reuse"
     },
     "cloudflare-kv-list-metadata": {
+      "baseline_commit": "4ec1a34b6a6d816a7eb3906d1176471403e972f3",
       "estimate": {
         "confidence": ".84",
         "effort_usd": 2,
@@ -267,8 +268,12 @@
         "seconds": 100,
         "tokens": 6200
       },
+      "evidence": "rsi/evidence/cloudflare-kv-list-metadata.json",
+      "evidence_sha256": "afc0126722a73fc0a60b8c5224316105b12e4ab399d1cc036229f635c31490ba",
+      "experiment_elapsed_ms": "3467",
       "hypothesis": "Reading reviewed summaries from KV listing metadata can eliminate body lookups when trustworthy scope and freshness allow it. Backfill and a low read-to-write ratio may erase savings.",
-      "status": "queued",
+      "protocol_anchor": "8a6669f23a56e4360df2a818175a8d4c1d4d4b84",
+      "status": "accepted",
       "suite": "cloudflare-kv-list-metadata"
     },
     "cloudflare-kv-monthly-tariff": {
