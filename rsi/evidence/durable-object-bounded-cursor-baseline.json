@@ -1,0 +1,86 @@
+{
+  "candidate_base": "dd08ac5920fa3e398b0d572e1f2a4d8c9dfda3fa",
+  "candidate_dirty": false,
+  "elapsed_ms": 455,
+  "passed": null,
+  "protocol_anchor": "dd08ac5920fa3e398b0d572e1f2a4d8c9dfda3fa",
+  "protocol_digest": "fd550409d4042c0dc28c85013278654672878485a867595b252e79738caf391c",
+  "rows": {
+    "baseline": {
+      "cases": {
+        "dense": {
+          "has_more": true,
+          "initial": 10012,
+          "items": [
+            11,
+            22,
+            33,
+            44,
+            55
+          ],
+          "reads": 20011,
+          "writes": 0,
+          "yielded": 10000
+        },
+        "empty": {
+          "has_more": false,
+          "initial": 10012,
+          "items": [],
+          "reads": 10012,
+          "writes": 0,
+          "yielded": 0
+        },
+        "five": {
+          "has_more": false,
+          "initial": 10012,
+          "items": [
+            10001,
+            10003,
+            10005,
+            10002,
+            10004
+          ],
+          "reads": 10016,
+          "writes": 0,
+          "yielded": 5
+        },
+        "primary": {
+          "has_more": true,
+          "initial": 1,
+          "items": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "reads": 10011,
+          "writes": 0,
+          "yielded": 10011
+        },
+        "six": {
+          "has_more": true,
+          "initial": 10012,
+          "items": [
+            10010,
+            10007,
+            10009,
+            10011,
+            10006
+          ],
+          "reads": 10017,
+          "writes": 0,
+          "yielded": 6
+        }
+      },
+      "insert_writes": 1,
+      "loaded": 159744,
+      "size": 159744
+    },
+    "bounded": null,
+    "indexed": null
+  },
+  "suite": "durable-object-bounded-cursor",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
