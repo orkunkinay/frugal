@@ -13,6 +13,9 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "cloudflare-r2-boto3-endpoint-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                             "benchmarks/frozen_checked.py", "engine/git_access.py",
+                                             "benchmarks/rsi_r2_sdk_endpoint.py"),
     "cloudflare-r2-sdk-endpoint-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                            "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "provider-reference-progressive-paths": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -354,6 +357,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "cloudflare-r2-boto3-endpoint-evidence": ("rsi/r2-boto3-endpoint-protocol-v1.json", "benchmarks/rsi_r2_boto3_endpoint.py"),
     "cloudflare-r2-sdk-endpoint-evidence": ("rsi/r2-sdk-endpoint-protocol-v1.json", "benchmarks/rsi_r2_sdk_endpoint.py"),
     "provider-reference-progressive-paths": ("rsi/provider-reference-path-protocol-v1.json",
                                              "benchmarks/rsi_provider_reference_paths.py"),
@@ -1123,6 +1127,14 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "cloudflare-r2-boto3-endpoint-evidence":
+            passed = True
+            for case, row in rows.items():
+                old = reference[case]
+                if case in contract["positive"]:
+                    old = dict(old, providers=["cloudflare-r2"], graph_edge=True,
+                               evidence=[dict(path="storage.py", line=2, kind="s3-endpoint")])
+                passed &= row == old and row["private"] is True and row["counts"] == [2, 2]
         elif suite == "cloudflare-r2-sdk-endpoint-evidence":
             passed = reference["standard"]["providers"] == ["object-storage"]
             for name, row in rows.items():

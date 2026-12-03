@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "suites": {
+    "cloudflare-r2-boto3-endpoint-evidence": {
+      "scenarios": ["quoted", "keyword", "alias", "formatted", "fedramp", "other-service", "different-host", "unbound", "relative", "shadow", "patched", "unknown-options", "dynamic-endpoint", "nested", "before-import", "invalid-js-style", "spoofed-host", "duplicate", "secret"],
+      "quality": "Detect explicit known R2 endpoint structure on a stable direct boto3 S3 client. Require module-level configuration and an earlier unambiguous boto3 import. Preserve findings, redaction, file reads and one parse per file and scan. Leave dynamic, shadowed and non-R2 clients unresolved.",
+      "positive": ["quoted", "keyword", "alias", "formatted", "fedramp", "secret"]
+    }
+  }
+}
