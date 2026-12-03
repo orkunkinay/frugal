@@ -1,0 +1,112 @@
+{
+  "candidate_base": "299513ada1370e3b81b88443751202d5408b4267",
+  "candidate_dirty": false,
+  "elapsed_ms": 51,
+  "passed": null,
+  "protocol_anchor": "299513ada1370e3b81b88443751202d5408b4267",
+  "protocol_digest": "faac66ad8be1107bd7fa5ed80490628dd3bebec5895353283819b8bebe63a357",
+  "rows": {
+    "all-changed": {
+      "body_bytes": 3840,
+      "cached_bytes_checked": 3672,
+      "not_modified": 0,
+      "prior_retained": false,
+      "reason": null,
+      "released": true,
+      "requests": 9,
+      "response_bytes": 5449,
+      "result_sha256": "1a804c7edef8a2e6723c1377e69f9ea8749718f37e1bcac2f1f6220e6a96c3e7"
+    },
+    "authoritative-removal": {
+      "body_bytes": 152,
+      "cached_bytes_checked": 3213,
+      "not_modified": 7,
+      "prior_retained": false,
+      "reason": null,
+      "released": true,
+      "requests": 8,
+      "response_bytes": 1630,
+      "result_sha256": "acec063abbac23ef069ab84352adb8ad860bc36d1a45b5e96d5256542f21c8ee"
+    },
+    "cold": {
+      "body_bytes": 3840,
+      "cached_bytes_checked": 0,
+      "not_modified": 0,
+      "prior_retained": false,
+      "reason": null,
+      "released": true,
+      "requests": 9,
+      "response_bytes": 5449,
+      "result_sha256": "1bb97840dbbd31142a1d8dffd1f84f0a950969e2f24f6f2c473306c6a1aadfe9"
+    },
+    "corrupt-memory": {
+      "body_bytes": 627,
+      "cached_bytes_checked": 3236,
+      "not_modified": 7,
+      "prior_retained": false,
+      "reason": null,
+      "released": true,
+      "requests": 9,
+      "response_bytes": 2292,
+      "result_sha256": "1bb97840dbbd31142a1d8dffd1f84f0a950969e2f24f6f2c473306c6a1aadfe9"
+    },
+    "corrupt-origin": {
+      "body_bytes": 198,
+      "cached_bytes_checked": 3672,
+      "not_modified": 7,
+      "prior_retained": true,
+      "reason": "corrupt-response",
+      "released": false,
+      "requests": 9,
+      "response_bytes": 1862,
+      "result_sha256": null
+    },
+    "foreign-scope": {
+      "body_bytes": 0,
+      "cached_bytes_checked": 0,
+      "not_modified": 0,
+      "prior_retained": true,
+      "reason": "scope-denied",
+      "released": false,
+      "requests": 1,
+      "response_bytes": 118,
+      "result_sha256": null
+    },
+    "sparse-change": {
+      "body_bytes": 627,
+      "cached_bytes_checked": 3672,
+      "not_modified": 7,
+      "prior_retained": false,
+      "reason": null,
+      "released": true,
+      "requests": 9,
+      "response_bytes": 2292,
+      "result_sha256": "4b2bf2c197b87ee92dce5d732ac171b9fce6be0d601eb88a1394201877c262b4"
+    },
+    "truncated-index": {
+      "body_bytes": 152,
+      "cached_bytes_checked": 3213,
+      "not_modified": 7,
+      "prior_retained": true,
+      "reason": "incomplete-publication",
+      "released": false,
+      "requests": 8,
+      "response_bytes": 1630,
+      "result_sha256": null
+    },
+    "warm-stable": {
+      "body_bytes": 168,
+      "cached_bytes_checked": 3672,
+      "not_modified": 8,
+      "prior_retained": false,
+      "reason": null,
+      "released": true,
+      "requests": 9,
+      "response_bytes": 1841,
+      "result_sha256": "1bb97840dbbd31142a1d8dffd1f84f0a950969e2f24f6f2c473306c6a1aadfe9"
+    }
+  },
+  "suite": "shard-manifest-revalidation",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
