@@ -1,0 +1,54 @@
+{
+  "baseline_commit": "01d30e418cbb4da862625bbd23f9d3d769cdaed2",
+  "candidate_base": "6f1e0285a2effa0ef40ec80c97be63b9d9f237f4",
+  "candidate_dirty": false,
+  "elapsed_ms": 13450,
+  "passed": true,
+  "protocol_anchor": "57a59e3b72a88141f9dc8aaf9d6cf6f3988372f9",
+  "protocol_digest": "9e0f31560e5a92c44885ed5fc96832ce3472018becbb0abbc393a03ffb9530b5",
+  "rows": {
+    "merge": {
+      "checks": {
+        "benchmark": "479dbf5b28f0815bd77a1e5ab73cae4a2548bc232402e5607dc5bdd54f94c1bb",
+        "budget": "fc924f273ec19f732c0e51d7c03413c3e19ec630258ed05debbf69ce56a2c592",
+        "budget_passed": true,
+        "cases": "85f4de515cab1a434a596288eff86ef733691b96bbeaee250de57f91c3d9e862",
+        "failed_cases": [],
+        "tests": 69,
+        "unit_exit": 0,
+        "unit_passed": 69
+      },
+      "commits": 1924,
+      "complete_history": true,
+      "correct_tip": true,
+      "objects_missing": 2502,
+      "received": 3926582,
+      "transferred_during_checks": 0
+    },
+    "push": {
+      "checks": {
+        "benchmark": "479dbf5b28f0815bd77a1e5ab73cae4a2548bc232402e5607dc5bdd54f94c1bb",
+        "budget": "fc924f273ec19f732c0e51d7c03413c3e19ec630258ed05debbf69ce56a2c592",
+        "budget_passed": true,
+        "cases": "85f4de515cab1a434a596288eff86ef733691b96bbeaee250de57f91c3d9e862",
+        "failed_cases": [],
+        "tests": 69,
+        "unit_exit": 0,
+        "unit_passed": 69
+      },
+      "commits": 1922,
+      "complete_history": true,
+      "correct_tip": true,
+      "objects_missing": 2502,
+      "received": 3915092,
+      "transferred_during_checks": 0
+    },
+    "workflow": {
+      "invariant": "1e98ca636aa9403a945591c363a5b9d54d91705c77a0bef137361dc16cd1d272",
+      "partial": true
+    }
+  },
+  "suite": "ci-full-history-partial-checkout",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

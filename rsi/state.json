@@ -254,6 +254,7 @@
       "suite": "bounded-import-resolution-reuse"
     },
     "ci-full-history-partial-checkout": {
+      "baseline_commit": "01d30e418cbb4da862625bbd23f9d3d769cdaed2",
       "estimate": {
         "confidence": ".89",
         "effort_usd": 1,
@@ -267,8 +268,12 @@
         "seconds": 80,
         "tokens": 4600
       },
+      "evidence": "rsi/evidence/ci-full-history-partial-checkout.json",
+      "evidence_sha256": "39143c5b633269a68c43b4ddcc0ae68cb02fdbf5057f034f036a54b7779c08eb",
+      "experiment_elapsed_ms": "13450",
       "hypothesis": "Keeping full Git history while filtering file contents during transfer can preserve evidence checks and reduce bytes when verification uses materialized current files.",
-      "status": "queued",
+      "protocol_anchor": "57a59e3b72a88141f9dc8aaf9d6cf6f3988372f9",
+      "status": "accepted",
       "suite": "ci-full-history-partial-checkout"
     },
     "ci-tip-checkout-depth": {
