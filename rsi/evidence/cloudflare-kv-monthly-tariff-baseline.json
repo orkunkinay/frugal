@@ -1,0 +1,29 @@
+{
+  "candidate_base": "af4d3bab0c88a19df8176b0aa4a05fb7eb404abc",
+  "candidate_dirty": false,
+  "elapsed_ms": 2,
+  "passed": null,
+  "protocol_anchor": "af4d3bab0c88a19df8176b0aa4a05fb7eb404abc",
+  "protocol_digest": "dc339c040776605e730e9287ac380e29defb3badbbdec2f50c7c0bcc9eecab50",
+  "rows": {
+    "catalog": {
+      "others": "89e65d5635e14aafbdff7d91984d07ce6cc71e858d7dbdf42b0136c92145e772",
+      "profile": null,
+      "revision": "2026-12-03.3"
+    },
+    "full-month-all-over": null,
+    "generated": {
+      "matched": 0,
+      "oracle": "7a4fdc7d91c08b9c1d3da6eed3b8b937d8c1768e0f1aadb6b3b701185c0fb3ba",
+      "trials": 100
+    },
+    "included": null,
+    "missing-namespace-quantity": null,
+    "one-more": null,
+    "stale": null,
+    "workers-and-kv": null
+  },
+  "suite": "cloudflare-kv-monthly-tariff",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
