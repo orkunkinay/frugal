@@ -1,0 +1,55 @@
+{
+  "candidate_base": "57cb716817ecae7c2c568c99969d2e41af0a9759",
+  "candidate_dirty": false,
+  "elapsed_ms": 989,
+  "passed": null,
+  "protocol_anchor": "57cb716817ecae7c2c568c99969d2e41af0a9759",
+  "protocol_digest": "484381ad20c4023390e901186608c082c47879ec1e324dc03cb04b1e20dc3a37",
+  "rows": {
+    "budget": {
+      "active": [
+        "live"
+      ],
+      "archive": null
+    },
+    "bytes": {
+      "active": [
+        "live"
+      ],
+      "archive": null
+    },
+    "malformed": {
+      "active": [
+        "live"
+      ],
+      "archive": null
+    },
+    "matching": {
+      "active": [
+        "live"
+      ],
+      "archive": null
+    },
+    "no-matches": {
+      "active": [
+        "live"
+      ],
+      "archive": null
+    },
+    "revision": {
+      "active": [
+        "live"
+      ],
+      "archive": null
+    },
+    "validated": {
+      "active": [
+        "live"
+      ],
+      "archive": null
+    }
+  },
+  "suite": "bounded-archived-lesson-search",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
