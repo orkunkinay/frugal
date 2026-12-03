@@ -1,0 +1,127 @@
+{
+  "candidate_base": "d2c355df35b3eee877f9e1a3c4de347214d40e32",
+  "candidate_dirty": false,
+  "elapsed_ms": 3,
+  "passed": null,
+  "protocol_anchor": "d2c355df35b3eee877f9e1a3c4de347214d40e32",
+  "protocol_digest": "6822bb27ab8a1ba4de97f3d7b76a02f13724897f51061e1be47425a91edb27bb",
+  "rows": {
+    "above": {
+      "original": [
+        [
+          "meter-pricing"
+        ]
+      ],
+      "pruned": null
+    },
+    "at-bottom": {
+      "original": [
+        [
+          "meter-pricing"
+        ]
+      ],
+      "pruned": null
+    },
+    "at-top": {
+      "original": [
+        [
+          "meter-pricing"
+        ]
+      ],
+      "pruned": null
+    },
+    "below": {
+      "original": [
+        [
+          "meter-pricing"
+        ]
+      ],
+      "pruned": null
+    },
+    "credit-still-active": {
+      "original": [
+        [
+          "account-credit",
+          "meter-pricing"
+        ]
+      ],
+      "pruned": null
+    },
+    "crosses-blocks": {
+      "original": [
+        [
+          "meter-pricing"
+        ]
+      ],
+      "pruned": null
+    },
+    "crossing": {
+      "original": [
+        [
+          "meter-pricing"
+        ]
+      ],
+      "pruned": null
+    },
+    "denominator-gap": {
+      "original": [
+        [
+          "meter-pricing",
+          "nonlinear-term"
+        ]
+      ],
+      "pruned": null
+    },
+    "fixed-block": {
+      "original": [
+        [
+          "meter-pricing"
+        ]
+      ],
+      "pruned": null
+    },
+    "missing-value": {
+      "original": [
+        [
+          "meter-pricing"
+        ]
+      ],
+      "pruned": null
+    },
+    "nonlinear-term": {
+      "original": [
+        [
+          "meter-pricing",
+          "nonlinear-term"
+        ]
+      ],
+      "pruned": null
+    },
+    "repeating-quotient": {
+      "original": [
+        [
+          "meter-pricing"
+        ]
+      ],
+      "pruned": null
+    },
+    "seeded": {
+      "cases": 100,
+      "false_pruned": 0,
+      "matches": 0,
+      "removed": 0,
+      "targets": "31b8aba996aaf5f4dc80f1de972aac1aa4953b8608d3acb142c6de0e0c1c3de9"
+    },
+    "tier-boundary": {
+      "original": [
+        [
+          "meter-pricing"
+        ]
+      ],
+      "pruned": null
+    }
+  },
+  "suite": "inactive-tariff-pair-pruning",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
