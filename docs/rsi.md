@@ -678,6 +678,8 @@ The structural sensitivity screen found the relevant pair in all 100 labeled fix
 
 Exact interval pruning removed 59 of 100 inactive allowance suggestions without removing a nonzero price interaction in the controlled sweep. It retained the separate equation and shared-credit reasons, crossings into another tariff segment or block, and cases with missing or unsupported arithmetic. The suite took 9 ms and made no quote calls. The default screen retained its previous result. [Pruning evidence](../rsi/evidence/inactive-tariff-pair-pruning.json)
 
+The credit follow-up removed 45 of 100 suggestions using exact eligible-charge ranges, with no nonzero interaction omitted in the simulated cases. Complete usage below the credit and even partial usage known to consume the whole credit both allowed pruning. Partial usage below it and missing eligible charges kept the suggestion. The controls included rounded usage, known eligible background charges and independent nonlinear terms. The suite took 12 ms and made no quote calls. [Credit evidence](../rsi/evidence/inactive-credit-pool-screening.json)
+
 Structured Wrangler declarations identified all seven R2 examples and excluded ten unsupported or irrelevant cases. JSON, JSONC, TOML, named environments and separate workspace projects preserved ordinary Workers discovery and source read counts. The local suite took 11 ms. Config discoveries establish possible resources, with the deployed environment and actual usage requiring separate evidence. [Binding evidence](../rsi/evidence/wrangler-r2-declaration-discovery.json)
 
 The offline R2 Analytics importer groups reviewed action counts as Class A, Class B, free actions, or unclassified attempts. It kept a genuine zero, disclosed possible truncation and suppressed private unknown labels. In the mixed fixture it reported 23 Class A attempts and 25.5 Class B attempts from the adaptive export. All four billed operation quantities stayed unknown. Seventeen controls preserved the ordinary Workers import. The local suite took 1 ms. [Analytics import evidence](../rsi/evidence/r2-action-analytics-import.json) · [Cloudflare operations dataset](https://developers.cloudflare.com/r2/platform/metrics-analytics/#operations-dataset)
@@ -947,6 +949,7 @@ python3 benchmarks/rsi_batch_service_coverage.py --anchor 01ce177 --baseline 04d
 python3 benchmarks/rsi_repeated_window_service.py --anchor f1999a2 --baseline c417d74
 python3 benchmarks/rsi_interaction_screening.py --anchor 5750fc8 --baseline ca7d5c0
 python3 benchmarks/rsi_inactive_tariff_screen.py --anchor d2c355d --baseline 67759d9
+python3 benchmarks/rsi_inactive_shared_credit.py --anchor 27bc7a1 --baseline 5dbed29
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
