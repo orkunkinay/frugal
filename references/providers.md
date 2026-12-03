@@ -6,7 +6,7 @@ Repository discovery reports configurations, SDK dependencies and imports, and s
 | --- | --- | --- |
 | Vercel | Hobby allowances for origin, CDN, functions and image optimization. Pro single-seat example for selected `iad1` compute and image meters with a shared usage credit. | Billing Usage for plan totals and allowances. CLI `usage --json` or newer `billing usage --json`. Use `metrics` and project/production filters for attribution. [Usage](https://vercel.com/docs/cli/usage) · [Observability](https://vercel.com/docs/observability) |
 | Supabase | Free and Pro cached/uncached egress, Pro subscription fee, and Log Drain hours and event packages. Compute, compute credits and other add-ons need overrides. | Settings → Usage for org totals and project breakdowns. Use official read-only metrics available to your role. Treat computed SQL row sizes as local proxies. Separate PostgREST, pooler, and storage counters from invoiced buckets. [Egress](https://supabase.com/docs/guides/platform/manage-your-usage/egress) · [API](https://supabase.com/docs/reference/api/introduction) |
-| Cloudflare | Workers Paid Standard requests and CPU, D1 rows, storage and full-month database counts, R2 Standard and Infrequent Access, Paid Queues, and Paid Observability. Other storage and legacy log plans need overrides. Daily Free limits are outside the monthly catalog. | Dashboard billing for invoiced usage. Use scoped API tokens for GraphQL analytics and confirm whether counters are sampled or estimated. CPU percentiles cannot be summed into total CPU. [Analytics API](https://developers.cloudflare.com/analytics/graphql-api/) |
+| Cloudflare | Workers Paid Standard requests and CPU, D1 rows, storage and full-month database counts, Durable Object compute, R2 Standard and Infrequent Access, Paid Queues, and Paid Observability. Other storage and legacy log plans need overrides. Daily Free limits are outside the monthly catalog. | Dashboard billing for invoiced usage. Use scoped API tokens for GraphQL analytics and confirm whether counters are sampled or estimated. CPU percentiles cannot be summed into total CPU. [Analytics API](https://developers.cloudflare.com/analytics/graphql-api/) |
 | Other integrations | Discovery signals for selected AI APIs, external auth, storage, jobs, caches and Postgres. | Reconcile reviewed text token counts or import a normalized measurement. Use a custom profile for prices. |
 
 ## [Vercel collection](providers-vercel.md#vercel-collection)
@@ -28,6 +28,8 @@ Repository discovery reports configurations, SDK dependencies and imports, and s
 ### [Import measured D1 statement rows](providers-cloudflare.md#import-measured-d1-statement-rows)
 
 ### [Price monthly D1 inventory](providers-cloudflare.md#price-monthly-d1-inventory)
+
+### [Price Durable Object compute](providers-cloudflare.md#price-durable-object-compute)
 
 ### [Price Cloudflare R2 storage](providers-r2.md#price-cloudflare-r2-storage)
 

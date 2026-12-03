@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "scope": "illustrative-durable-object-month",
+  "workload": "provider-hibernation-example",
+  "coverage": "partial",
+  "currency": "USD",
+  "accounts": {
+    "worker": "cloudflare-workers-paid",
+    "objects": "cloudflare-durable-objects-paid"
+  },
+  "variables": {
+    "connections": {"value": 10000, "evidence": "assumed", "source": "Durable Object example 4"},
+    "incoming_messages": {"value": 432000000, "evidence": "assumed", "source": "Durable Object example 4"},
+    "active_seconds": {"value": 4320000, "evidence": "assumed", "source": "Durable Object example 4"}
+  },
+  "terms": [
+    {"meter": "objects/requests", "unit": "count", "expression": "connections + incoming_messages / 20", "source": "Published request rating"},
+    {"meter": "objects/duration_gb_s", "unit": "GB-s", "expression": "active_seconds * 0.128", "source": "Published allocated memory in GB"}
+  ]
+}
