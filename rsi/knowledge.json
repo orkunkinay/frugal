@@ -95,6 +95,17 @@
         "r2"
       ]
     },
+    "bound-working-pin-by-expected-length": {
+      "conditions": "Compare a mutable working input to its pinned immutable bytes and read one byte beyond the expected length to preserve exact EOF checking.",
+      "evidence": "rsi/evidence/bounded-worktree-pin-reads.json",
+      "lesson": "All 357 working pin reads in the matched 61-decision audit became bounded. With a longer replacement protocol the file read fell from 262,956 to 813 bytes and the rejection persisted.",
+      "status": "validated",
+      "tags": [
+        "analysis",
+        "overhead",
+        "evidence"
+      ]
+    },
     "cap-context-by-serialized-lesson-size": {
       "conditions": "The cap applies to the standalone JSON lessons list without the trailing newline, separate from reports, route labels or agent token costs. Use explicit topics and a suitable count cap to prioritize relevant evidence.",
       "evidence": "rsi/evidence/bounded-serialized-lesson-context.json",

@@ -1,0 +1,141 @@
+{
+  "baseline_commit": "83204c93712b5ef1353f7f7c2b5aeb32df043af0",
+  "candidate_base": "925425546be5cee20d18f8e9ad4209766e6d363b",
+  "candidate_dirty": false,
+  "elapsed_ms": 2538,
+  "passed": true,
+  "protocol_anchor": "e6957e42a518d766cc6686fe784a381833fd54a9",
+  "protocol_digest": "c08557f9c98e8e8644269adeba2ce668c6f597d12d3fa59d36ebc6e4b479abd2",
+  "rows": {
+    "full": {
+      "focus_bytes": 0,
+      "full_fixture_bytes": 0,
+      "reads": {
+        "changed_bytes": 0,
+        "delivered": 990968,
+        "nonexact": 0,
+        "opens": 357,
+        "unbounded": 0
+      },
+      "result": {
+        "checked": 61,
+        "issues": {},
+        "pass_": true,
+        "version": 1
+      }
+    },
+    "long-fixture": {
+      "focus_bytes": 4242,
+      "full_fixture_bytes": 266386,
+      "reads": {
+        "changed_bytes": 4243,
+        "delivered": 4243,
+        "nonexact": 0,
+        "opens": 1,
+        "unbounded": 0
+      },
+      "result": {
+        "checked": 1,
+        "issues": {
+          "unpriced-image-width-frontier": "frozen-check-failed"
+        },
+        "pass_": false,
+        "version": 1
+      }
+    },
+    "long-protocol": {
+      "focus_bytes": 812,
+      "full_fixture_bytes": 262956,
+      "reads": {
+        "changed_bytes": 813,
+        "delivered": 16079,
+        "nonexact": 0,
+        "opens": 6,
+        "unbounded": 0
+      },
+      "result": {
+        "checked": 1,
+        "issues": {
+          "unpriced-image-width-frontier": "frozen-check-failed"
+        },
+        "pass_": false,
+        "version": 1
+      }
+    },
+    "long-runner": {
+      "focus_bytes": 7284,
+      "full_fixture_bytes": 269428,
+      "reads": {
+        "changed_bytes": 7285,
+        "delivered": 23363,
+        "nonexact": 0,
+        "opens": 7,
+        "unbounded": 0
+      },
+      "result": {
+        "checked": 1,
+        "issues": {
+          "unpriced-image-width-frontier": "frozen-check-failed"
+        },
+        "pass_": false,
+        "version": 1
+      }
+    },
+    "quick": {
+      "focus_bytes": 0,
+      "full_fixture_bytes": 0,
+      "reads": {
+        "changed_bytes": 0,
+        "delivered": 0,
+        "nonexact": 0,
+        "opens": 0,
+        "unbounded": 0
+      },
+      "result": {
+        "checked": 61,
+        "issues": {},
+        "pass_": true,
+        "version": 1
+      }
+    },
+    "same-size-change": {
+      "focus_bytes": 812,
+      "full_fixture_bytes": 812,
+      "reads": {
+        "changed_bytes": 812,
+        "delivered": 16078,
+        "nonexact": 0,
+        "opens": 6,
+        "unbounded": 0
+      },
+      "result": {
+        "checked": 1,
+        "issues": {
+          "unpriced-image-width-frontier": "frozen-check-failed"
+        },
+        "pass_": false,
+        "version": 1
+      }
+    },
+    "single": {
+      "focus_bytes": 0,
+      "full_fixture_bytes": 0,
+      "reads": {
+        "changed_bytes": 0,
+        "delivered": 23362,
+        "nonexact": 0,
+        "opens": 7,
+        "unbounded": 0
+      },
+      "result": {
+        "checked": 1,
+        "issues": {},
+        "pass_": true,
+        "version": 1
+      }
+    }
+  },
+  "suite": "bounded-worktree-pin-reads",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
