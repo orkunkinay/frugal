@@ -3,7 +3,8 @@
 import ast
 from bisect import bisect_right
 from collections import Counter, defaultdict
-from itertools import islice
+from functools import lru_cache
+from itertools import chain, islice
 import json
 import os
 from pathlib import Path
@@ -1023,10 +1024,10 @@ def local_aliases(source):
             all(isinstance(item, str) and not Path(item).is_absolute() for item in targets)]
 
 
-def resolve_import(path, module, aliases, root, names):
-    targets = [(path.parent, module)] if module.startswith(("./", "../")) else []
+def resolve_import(directory, module, aliases, root, names):
+    targets = [(directory, module)] if module.startswith(("./", "../")) else []
     if not targets:
-        for parent in path.parents:
+        for parent in chain((directory,), directory.parents):
             if parent in aliases:
                 for alias, prefix, destinations in aliases[parent]:
                     left, star, right = alias.partition("*")
@@ -1042,8 +1043,8 @@ def resolve_import(path, module, aliases, root, names):
                 break
             if parent == root:
                 break
-    for directory, relative in targets:
-        candidate = Path(os.path.normpath(directory / relative))
+    for parent, relative in targets:
+        candidate = Path(os.path.normpath(parent / relative))
         if not candidate.is_relative_to(root):
             continue
         location = candidate.relative_to(root).as_posix()
@@ -1101,6 +1102,10 @@ def scan(root, base=None, *, focus=False, brief=None):
     next_images_omitted = 0
     wrangler_reports = {name: [] for name in WRANGLER_PRODUCTS}
     wrangler_omitted = dict.fromkeys(WRANGLER_PRODUCTS, 0)
+
+    @lru_cache(maxsize=512)
+    def project_import(directory, module):
+        return resolve_import(directory, module, aliases, root, names)
 
     def edge(source, target, relationship):
         edges.add((source, target, relationship))
@@ -1302,7 +1307,7 @@ def scan(root, base=None, *, focus=False, brief=None):
                 continue
             imported = (resolve_python_import(path, package, root, names)
                         if path.suffix == ".py" and package.startswith(".")
-                        else resolve_import(path, package, aliases, root, names))
+                        else project_import(path.parent, package))
             if imported:
                 nodes[file_id] = "file"
                 nodes["file:" + imported] = "file"
