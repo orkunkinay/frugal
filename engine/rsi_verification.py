@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "wrangler-d1-binding-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                     "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "d1-storage-database-tariff": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                     "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "d1-query-row-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -381,6 +383,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "wrangler-d1-binding-evidence": ("rsi/d1-binding-protocol-v1.json", "benchmarks/rsi_d1_binding.py"),
     "d1-storage-database-tariff": ("rsi/d1-storage-price-protocol-v1.json", "benchmarks/rsi_d1_storage_prices.py"),
     "d1-query-row-evidence": ("rsi/d1-row-metadata-protocol-v1.json", "benchmarks/rsi_d1_row_metadata.py"),
     "defer-audit-history-until-valid-report": ("rsi/lazy-audit-history-protocol-v1.json", "benchmarks/rsi_lazy_audit_history.py"),
@@ -1194,6 +1197,16 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None, wo
                               for row in rows.values()) >= contract["minimum_better"])
         elif suite == "d1-query-row-evidence":
             passed = rows == contract["expected"] and all(value is None for value in reference.values())
+        elif suite == "wrangler-d1-binding-evidence":
+            passed = all(not reference[name]["paths"] and row["paths"] == target.get("paths", [])
+                         and row["counts"] == target.get("counts", [])
+                         and row["size"] == target.get("size", len(row["counts"]))
+                         and row["omitted"] == target.get("omitted", 0)
+                         and row["meters"] == (contract["meters"] if target else [])
+                         and row["picked"] == ([["d1"], ["d1"]] if target else [[], []])
+                         and row["source_shape"] is True and row["graph"] is True and row["private"] is True
+                         and all(row[key] == reference[name][key] for key in ("reads", "parses", "existing"))
+                         for name, target in contract["expected"].items() for row in (rows[name],))
         elif suite == "d1-storage-database-tariff":
             passed = (rows["existing"] == reference["existing"]
                       and all(rows[name] == expected and reference[name] is None

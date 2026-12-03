@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "suites": {
+    "wrangler-d1-binding-evidence": {
+      "scenarios": ["explicit", "draft", "mixed", "environment", "escaped", "bad-id", "capped", "nested", "absent", "commented", "wrong-shape", "wrong-binding", "wrong-file"],
+      "quality": "Detect only structured D1 declarations in recognized Wrangler files. Keep root and environment observations distinct, cap details at 64 scopes, preserve redaction and existing scan output, and require D1 evidence for a D1 lesson. Add no config reads or parse invocations.",
+      "meters": ["d1_databases", "d1_rows_read", "d1_rows_written", "d1_storage_gb_month"],
+      "expected": {
+        "explicit": {"paths": ["wrangler.json"], "counts": [["root", 2, 2, 0, 0]]},
+        "draft": {"paths": ["wrangler.json"], "counts": [["root", 1, 0, 1, 0]]},
+        "mixed": {"paths": ["worker/wrangler.jsonc"], "counts": [["root", 1, 0, 0, 1], ["environment", 1, 0, 1, 0]]},
+        "environment": {"paths": ["worker/wrangler.toml"], "counts": [["environment", 1, 1, 0, 0]]},
+        "escaped": {"paths": ["wrangler.json"], "counts": [["root", 1, 0, 1, 0]]},
+        "bad-id": {"paths": ["wrangler.json"], "counts": [["root", 4, 1, 1, 2]]},
+        "capped": {"paths": ["wrangler.toml"], "counts": [["environment", 1, 0, 1, 0], ["environment", 1, 0, 1, 0]], "size": 64, "omitted": 3},
+        "nested": {},
+        "absent": {},
+        "commented": {},
+        "wrong-shape": {},
+        "wrong-binding": {},
+        "wrong-file": {}
+      }
+    }
+  }
+}
