@@ -253,6 +253,29 @@
       "status": "accepted",
       "suite": "bounded-import-resolution-reuse"
     },
+    "ci-tip-checkout-depth": {
+      "baseline_commit": "916ae28b8e3c196c0258b0fbe50f9358d8d5a309",
+      "estimate": {
+        "confidence": ".60",
+        "effort_usd": 1,
+        "experiment_usd": 0,
+        "generalisability": ".80",
+        "impact_usd": 16,
+        "implementation_usd": 1,
+        "information_usd": 16,
+        "risk": "low",
+        "risk_usd": 1,
+        "seconds": 80,
+        "tokens": 4500
+      },
+      "evidence": "rsi/evidence/ci-tip-checkout-depth.json",
+      "evidence_sha256": "5dd15860ff22aa420aa72e7319b445e478cb1ff9af56c5158156b6e6818d6528",
+      "experiment_elapsed_ms": "5280",
+      "hypothesis": "The verification job could use a tip-only checkout and at least halve received Git pack bytes without altering its checks or the tested tip.",
+      "protocol_anchor": "8f531ba41e49df5f186cecf8bb7e3a449b23b907",
+      "status": "rejected",
+      "suite": "ci-tip-checkout-depth"
+    },
     "cloudflare-kv-list-metadata": {
       "baseline_commit": "4ec1a34b6a6d816a7eb3906d1176471403e972f3",
       "estimate": {
@@ -436,29 +459,6 @@
       "protocol_anchor": "41efa39f069c554b19c8b918031202a537a5f62e",
       "status": "accepted",
       "suite": "derive-exact-affine-workload-axis"
-    },
-    "durable-object-alarm-memo": {
-      "baseline_commit": "87e2101b7efc17650732436a77c676d12da65e5b",
-      "estimate": {
-        "confidence": ".82",
-        "effort_usd": 2,
-        "experiment_usd": 0,
-        "generalisability": ".74",
-        "impact_usd": 64,
-        "implementation_usd": 7,
-        "information_usd": 22,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 45,
-        "tokens": 6500
-      },
-      "evidence": "rsi/evidence/durable-object-alarm-memo.json",
-      "evidence_sha256": "a6fa626b3fb5ffe078c6c18e3c4af275340e25cfd7bd560b42c7af3b715ccfff",
-      "experiment_elapsed_ms": "648",
-      "hypothesis": "A sole scheduling owner can reuse confirmed future alarm timestamps while resynchronizing after eviction, expiry and delivery. This may avoid duplicate guard reads without changing due times.",
-      "protocol_anchor": "a70908015f4ff7ca55af69223ccab84dfdebca63",
-      "status": "accepted",
-      "suite": "durable-object-alarm-memo"
     },
     "durable-object-compute-tariff": {
       "baseline_commit": "397a3d4c395cf02bf4ad21c18a866092f7e35c66",
