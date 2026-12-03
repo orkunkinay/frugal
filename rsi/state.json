@@ -772,29 +772,6 @@
       "status": "accepted",
       "suite": "model-reference-progressive-paths"
     },
-    "prepared-robust-reading-plan": {
-      "baseline_commit": "0c04b33a1b3b3ab81f5bfcc81b8c40112c0c3ff8",
-      "estimate": {
-        "confidence": ".96",
-        "effort_usd": 6,
-        "experiment_usd": 0,
-        "generalisability": ".95",
-        "impact_usd": 176,
-        "implementation_usd": 16,
-        "information_usd": 62,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 72,
-        "tokens": 7400
-      },
-      "evidence": "rsi/evidence/prepared-robust-reading-plan.json",
-      "evidence_sha256": "6c93e62dbd46b716a15a7725206caeebe98fe4ad658bb983304bfbf4eac0c3e8",
-      "experiment_elapsed_ms": "1535",
-      "hypothesis": "The robust reading-order prototype repeatedly prepares unchanged tariffs. Reuse fresh account metadata and exact compiled meter charges while preserving all metered decision paths.",
-      "protocol_anchor": "b2a4dae9cf51ba361e58d18d8bc1a7d94fcc3ddf",
-      "status": "accepted",
-      "suite": "prepared-robust-reading-plan"
-    },
     "price-joint-workload-axis": {
       "baseline_commit": "8add314476abf38c4a85f65ebac3c9f4dc58a963",
       "estimate": {
@@ -1070,29 +1047,6 @@
       "protocol_anchor": "96a7b1b551b17a1b60118f2de0098eafcd4134ed",
       "status": "accepted",
       "suite": "reviewed-usage-partition-quotes"
-    },
-    "robust-budget-reading-order": {
-      "baseline_commit": "3ebed7badf75da79218f369515c226a114dab835",
-      "estimate": {
-        "confidence": ".94",
-        "effort_usd": 6,
-        "experiment_usd": 0,
-        "generalisability": ".94",
-        "impact_usd": 185,
-        "implementation_usd": 15,
-        "information_usd": 69,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 81,
-        "tokens": 7600
-      },
-      "evidence": "rsi/evidence/robust-budget-reading-order.json",
-      "evidence_sha256": "349441f6cfb2439b56c8a31c174e4e18fca8cf91bc14c96b090c8c855b578899",
-      "experiment_elapsed_ms": "777",
-      "hypothesis": "A per-scenario dominance gate can stop a first measurement from increasing effort when weights shift within known results. Cache budget decisions for identical observed states and explicitly test the boundary at an unobserved branch.",
-      "protocol_anchor": "bc2747f583d22323f6b58a2210445cf7e4b1e9e8",
-      "status": "accepted",
-      "suite": "robust-budget-reading-order"
     },
     "rounded-crossover-boundary-refinement": {
       "baseline_commit": "b82c7260e93d5bacb9d9e99ed408a3a181cd8adf",
