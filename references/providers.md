@@ -23,6 +23,8 @@ Repository discovery reports configurations, SDK dependencies and imports, and s
 
 ### [Price Cloudflare Queues](providers-cloudflare.md#price-cloudflare-queues)
 
+### [Import measured D1 statement rows](providers-cloudflare.md#import-measured-d1-statement-rows)
+
 ### [Price Cloudflare R2 storage](providers-r2.md#price-cloudflare-r2-storage)
 
 ### [Replay Standard storage peaks](providers-r2.md#replay-standard-storage-peaks)

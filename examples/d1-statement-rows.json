@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "account": "workers",
+  "scope": "illustrative-d1-replay",
+  "workload": "matched-catalog-reads",
+  "window": {"start": "2026-12-01T00:00:00Z", "end": "2026-12-02T00:00:00Z"},
+  "expected_statements": 2,
+  "statements": [
+    {"success": true, "meta": {"rows_read": 5000, "rows_written": 0}},
+    {"success": true, "meta": {"rows_read": 45, "rows_written": 3}}
+  ]
+}
