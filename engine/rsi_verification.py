@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "r2-hidden-failure-charge-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                         "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "r2-partial-data-access-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                        "benchmarks/frozen_checked.py", "engine/git_access.py", "examples/r2-actions.json"),
     "cloudflare-r2-boto3-endpoint-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -359,6 +361,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "r2-hidden-failure-charge-evidence": ("rsi/r2-hidden-failures-protocol-v1.json", "benchmarks/rsi_r2_hidden_failures.py"),
     "r2-partial-data-access-evidence": ("rsi/r2-data-access-protocol-v1.json", "benchmarks/rsi_r2_access_log.py"),
     "cloudflare-r2-boto3-endpoint-evidence": ("rsi/r2-boto3-endpoint-protocol-v1.json", "benchmarks/rsi_r2_boto3_endpoint.py"),
     "cloudflare-r2-sdk-endpoint-evidence": ("rsi/r2-sdk-endpoint-protocol-v1.json", "benchmarks/rsi_r2_sdk_endpoint.py"),
@@ -1130,6 +1133,12 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "r2-hidden-failure-charge-evidence":
+            passed = (all(dict(row, floor=None) == reference[name] and row["floor"]["lower_sound"] == row["cases"]
+                          for name, row in rows.items()) and all(
+                rows[name]["floor"]["examples"] == [expected] for name, expected in contract["expected"].items())
+                and rows["seeded"]["cases"] == contract["trials"]
+                and rows["seeded"]["access_logs_missed"] > rows["seeded"]["floor"]["resolved"] >= contract["minimum_resolved"])
         elif suite == "r2-partial-data-access-evidence":
             passed = (rows["adaptive-baseline"] == reference["adaptive-baseline"] and all(
                 old is None and rows[name] == contract["expected"][name]

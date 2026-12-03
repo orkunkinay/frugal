@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "suites": {
+    "r2-hidden-failure-charge-evidence": {
+      "scenarios": ["same-bucket-contention", "auth-heavy", "provider-policy-explicit", "ambiguous-failures", "unrecognized-error-code", "unexpected-action", "empty", "seeded"],
+      "quality": "Combine nonoverlapping delivered access events and reviewed physical failure responses in a local replay. Count only explicitly documented Class A failures and known authentication exclusions. Leave other failures unresolved, never overstate the independent fixture's Class A floor, and preserve positive and negative controls.",
+      "trials": 100,
+      "minimum_resolved": 10,
+      "expected": {
+        "same-bucket-contention": {"logged_class_a": 1, "class_a_truth": 16, "quota": 5, "known_class_a": 16, "proven_breach": true, "failure_evidence": {"documented_class_a": 15, "authentication_excluded": 0, "unresolved": 0}},
+        "auth-heavy": {"logged_class_a": 4, "class_a_truth": 4, "quota": 4, "known_class_a": 4, "proven_breach": false, "failure_evidence": {"documented_class_a": 0, "authentication_excluded": 12, "unresolved": 0}},
+        "provider-policy-explicit": {"logged_class_a": 1, "class_a_truth": 3, "quota": 2, "known_class_a": 3, "proven_breach": true, "failure_evidence": {"documented_class_a": 2, "authentication_excluded": 1, "unresolved": 0}},
+        "ambiguous-failures": {"logged_class_a": 1, "class_a_truth": 2, "quota": 1, "known_class_a": 1, "proven_breach": false, "failure_evidence": {"documented_class_a": 0, "authentication_excluded": 0, "unresolved": 2}},
+        "unrecognized-error-code": {"logged_class_a": 1, "class_a_truth": 2, "quota": 1, "known_class_a": 1, "proven_breach": false, "failure_evidence": {"documented_class_a": 0, "authentication_excluded": 0, "unresolved": 2}},
+        "unexpected-action": {"logged_class_a": 0, "class_a_truth": 1, "quota": 0, "known_class_a": 0, "proven_breach": false, "failure_evidence": {"documented_class_a": 0, "authentication_excluded": 0, "unresolved": 2}},
+        "empty": {"logged_class_a": 0, "class_a_truth": 0, "quota": 0, "known_class_a": 0, "proven_breach": false, "failure_evidence": {"documented_class_a": 0, "authentication_excluded": 0, "unresolved": 0}}
+      }
+    }
+  }
+}

@@ -915,6 +915,24 @@
       "status": "accepted",
       "suite": "r2-class-switch-shared-usage"
     },
+    "r2-hidden-failure-charge-evidence": {
+      "estimate": {
+        "confidence": ".94",
+        "effort_usd": 5,
+        "experiment_usd": 0,
+        "generalisability": ".89",
+        "impact_usd": 126,
+        "implementation_usd": 11,
+        "information_usd": 46,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 64,
+        "tokens": 6600
+      },
+      "hypothesis": "A reviewed count of documented physical R2 failure responses can establish spend-relevant work hidden by delivered access logs without treating every failed request as charged.",
+      "status": "queued",
+      "suite": "r2-hidden-failure-charge-evidence"
+    },
     "r2-partial-data-access-evidence": {
       "baseline_commit": "b4123abe7028c94ec540bc79609d60bf56bc0764",
       "estimate": {
