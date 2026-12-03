@@ -1245,10 +1245,10 @@ def scan(root, base=None, *, focus=False, brief=None):
             try:
                 data = json.loads(source)
                 if build_graph and isinstance(data, dict) and "imports" in data:
-                    from .node_imports import exact_local_imports
+                    from .node_imports import local_imports
 
-                    mappings, limited = exact_local_imports(data.get("imports"), MAX_SIGNALS_PER_FILE)
-                    if mappings:
+                    mappings, limited = local_imports(data["imports"], MAX_SIGNALS_PER_FILE)
+                    if any(mappings):
                         package_imports[path.parent] = mappings
                     truncated |= limited
                 for group in ("dependencies", "optionalDependencies", "devDependencies"):
@@ -1377,7 +1377,7 @@ def scan(root, base=None, *, focus=False, brief=None):
                                  effort=effort, evidence=evidence, scaling=scaling, alternative=alternative,
                                  tradeoff=tradeoff, validation=validation))
     if package_imports and pending_package_imports:
-        from .node_imports import nearest_package
+        from .node_imports import imported_path, nearest_package
 
         @lru_cache(maxsize=512)
         def scope(directory):
@@ -1385,7 +1385,7 @@ def scan(root, base=None, *, focus=False, brief=None):
 
         for directory, file_id, package in sorted(pending_package_imports):
             owner = scope(directory)
-            target = package_imports.get(owner, {}).get(package)
+            target = imported_path(package_imports.get(owner), package)
             if target is not None:
                 relative_target = (owner / target).relative_to(root).as_posix()
                 if relative_target in names:

@@ -6,18 +6,43 @@ import re
 LOCAL_PART = re.compile(r"[A-Za-z0-9_@.-]+")
 
 
-def exact_local_imports(raw, limit):
-    entries = {}
+def local_path(target):
+    if not isinstance(target, str) or not target.startswith("./"):
+        return None
+    parts = target[2:].split("/")
+    if any(part in {".", ".."} or part.lower() == "node_modules" or not LOCAL_PART.fullmatch(part) for part in parts):
+        return None
+    return target[2:]
+
+
+def local_imports(raw, limit):
+    exact, patterns = {}, []
     if not isinstance(raw, dict):
-        return entries, False
+        return (exact, patterns), False
+    limited = len(raw) > limit
     for alias, target in islice(raw.items(), limit):
-        if not alias.startswith("#") or "*" in alias or not isinstance(target, str) or not target.startswith("./"):
+        if not alias.startswith("#"):
             continue
-        parts = target[2:].split("/")
-        if all(part not in {".", ".."} and part.lower() != "node_modules" and LOCAL_PART.fullmatch(part)
-               for part in parts):
-            entries[alias] = target[2:]
-    return entries, len(raw) > limit
+        if "*" not in alias:
+            exact[alias] = local_path(target)
+        elif not limited and alias.count("*") == 1:
+            prefix, _, suffix = alias.partition("*")
+            patterns.append((prefix, suffix, target if isinstance(target, str) else None))
+    patterns.sort(key=lambda rule: (-len(rule[0]), -len(rule[1])))
+    return (exact, patterns), limited
+
+
+def imported_path(mapping, specifier):
+    if mapping is None or specifier.endswith("/"):
+        return None
+    exact, patterns = mapping
+    if specifier in exact:
+        return exact[specifier]
+    for prefix, suffix, target in patterns:
+        end = len(specifier) - len(suffix)
+        if end > len(prefix) and specifier.startswith(prefix) and specifier.endswith(suffix):
+            return None if target is None else local_path(target.replace("*", specifier[len(prefix):end]))
+    return None
 
 
 def nearest_package(directory, root):
