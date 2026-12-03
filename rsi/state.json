@@ -956,29 +956,6 @@
       "status": "accepted",
       "suite": "reuse-rounded-pricing-curves"
     },
-    "reviewed-shared-meter-ranges": {
-      "baseline_commit": "136bac01863f79b215c51964f780754fb2926936",
-      "estimate": {
-        "confidence": ".96",
-        "effort_usd": 5,
-        "experiment_usd": 0,
-        "generalisability": ".98",
-        "impact_usd": 190,
-        "implementation_usd": 10,
-        "information_usd": 39,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 53,
-        "tokens": 6500
-      },
-      "evidence": "rsi/evidence/reviewed-shared-meter-ranges.json",
-      "evidence_sha256": "56b44f2ef9c837b8cd1522f80b9bf63a106e9284a6688190691d9943496d3642",
-      "experiment_elapsed_ms": "109",
-      "hypothesis": "Reviewed ranges from lagged or incomplete provider evidence may resolve a formerly ambiguous architectural decision without presenting an invoice total. Test tariff boundaries and incomplete tails against enumerated interval positions.",
-      "protocol_anchor": "c2ba28e936791fc36e6d0078e3b3a8d8fe230c69",
-      "status": "rejected",
-      "suite": "reviewed-shared-meter-ranges"
-    },
     "route-lesson-coverage-packing": {
       "baseline_commit": "6c4b3455b6169c768eac3cd10212194868b25883",
       "estimate": {
