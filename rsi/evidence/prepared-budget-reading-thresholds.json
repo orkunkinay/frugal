@@ -1,0 +1,252 @@
+{
+  "baseline_commit": "9c6d4759b75a261533dd1661d26935412640886c",
+  "candidate_base": "1d44af9523d7fe80d68b94cda3d29b0f942af26a",
+  "candidate_dirty": false,
+  "elapsed_ms": 229,
+  "passed": true,
+  "protocol_anchor": "f0069e1909ef08ef963cd56caa6957c1316f4105",
+  "protocol_digest": "9da52d682d22589ba8ba1decc1a1778777761b4f53dfeca01013dd1a070b614c",
+  "rows": {
+    "already-over": {
+      "legacy": {
+        "points": null,
+        "quotes": 1,
+        "thresholds": {
+          "above_from": 0,
+          "within_through": null
+        }
+      },
+      "prepared": {
+        "points": 0,
+        "quotes": 1,
+        "thresholds": {
+          "above_from": 0,
+          "within_through": null
+        }
+      },
+      "reference": {
+        "above_from": 0,
+        "within_through": null
+      }
+    },
+    "already-within": {
+      "legacy": {
+        "points": null,
+        "quotes": 1,
+        "thresholds": {
+          "above_from": null,
+          "within_through": 8
+        }
+      },
+      "prepared": {
+        "points": 0,
+        "quotes": 1,
+        "thresholds": {
+          "above_from": null,
+          "within_through": 8
+        }
+      },
+      "reference": {
+        "above_from": null,
+        "within_through": 8
+      }
+    },
+    "both-thresholds": {
+      "legacy": {
+        "points": null,
+        "quotes": 8,
+        "thresholds": {
+          "above_from": 15,
+          "within_through": 14
+        }
+      },
+      "prepared": {
+        "points": 7,
+        "quotes": 1,
+        "thresholds": {
+          "above_from": 15,
+          "within_through": 14
+        }
+      },
+      "reference": {
+        "above_from": 15,
+        "within_through": 14
+      }
+    },
+    "finite-price-tail": {
+      "legacy": {
+        "points": null,
+        "quotes": 8,
+        "thresholds": {
+          "above_from": null,
+          "within_through": 10
+        }
+      },
+      "prepared": {
+        "points": 7,
+        "quotes": 1,
+        "thresholds": {
+          "above_from": null,
+          "within_through": 10
+        }
+      },
+      "reference": {
+        "above_from": null,
+        "within_through": 10
+      }
+    },
+    "independent-account-credit": {
+      "legacy": {
+        "points": null,
+        "quotes": 7,
+        "thresholds": {
+          "above_from": 7,
+          "within_through": 6
+        }
+      },
+      "prepared": {
+        "points": 6,
+        "quotes": 1,
+        "thresholds": {
+          "above_from": 7,
+          "within_through": 6
+        }
+      },
+      "reference": {
+        "above_from": 7,
+        "within_through": 6
+      }
+    },
+    "large": {
+      "legacy": {
+        "points": null,
+        "quotes": 42,
+        "thresholds": {
+          "above_from": 15,
+          "within_through": 14
+        }
+      },
+      "prepared": {
+        "points": 41,
+        "quotes": 1,
+        "thresholds": {
+          "above_from": 15,
+          "within_through": 14
+        }
+      },
+      "reference": {
+        "above_from": 15,
+        "within_through": 14
+      }
+    },
+    "other-unknown": {
+      "legacy": {
+        "points": null,
+        "quotes": 12,
+        "thresholds": {
+          "above_from": 15,
+          "within_through": null
+        }
+      },
+      "prepared": {
+        "points": 11,
+        "quotes": 1,
+        "thresholds": {
+          "above_from": 15,
+          "within_through": null
+        }
+      },
+      "reference": {
+        "above_from": 15,
+        "within_through": null
+      }
+    },
+    "partial-can-prove-above": {
+      "legacy": {
+        "points": null,
+        "quotes": 12,
+        "thresholds": {
+          "above_from": 15,
+          "within_through": null
+        }
+      },
+      "prepared": {
+        "points": 11,
+        "quotes": 1,
+        "thresholds": {
+          "above_from": 15,
+          "within_through": null
+        }
+      },
+      "reference": {
+        "above_from": 15,
+        "within_through": null
+      }
+    },
+    "seeded": {
+      "legacy": {
+        "brute_calls": 1252,
+        "cases": 100,
+        "matched": 100,
+        "quotes": 531,
+        "saved": 98,
+        "targets": "1b9f0808a5f5ec77de31c60e43079342a366a02d15341914a1f46a3ee6b20973"
+      },
+      "prepared": {
+        "brute_calls": 1252,
+        "cases": 100,
+        "matched": 100,
+        "quotes": 100,
+        "saved": 100,
+        "targets": "1b9f0808a5f5ec77de31c60e43079342a366a02d15341914a1f46a3ee6b20973"
+      }
+    },
+    "stale": {
+      "legacy": {
+        "points": null,
+        "quotes": 1,
+        "thresholds": {
+          "above_from": null,
+          "within_through": null
+        }
+      },
+      "prepared": {
+        "points": 0,
+        "quotes": 1,
+        "thresholds": {
+          "above_from": null,
+          "within_through": null
+        }
+      },
+      "reference": {
+        "above_from": null,
+        "within_through": null
+      }
+    },
+    "uncertain-credit": {
+      "legacy": {
+        "points": null,
+        "quotes": 11,
+        "thresholds": {
+          "above_from": 15,
+          "within_through": 0
+        }
+      },
+      "prepared": {
+        "points": 10,
+        "quotes": 1,
+        "thresholds": {
+          "above_from": 15,
+          "within_through": 0
+        }
+      },
+      "reference": {
+        "above_from": 15,
+        "within_through": 0
+      }
+    }
+  },
+  "suite": "prepared-budget-reading-thresholds",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

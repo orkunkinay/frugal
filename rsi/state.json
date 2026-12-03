@@ -824,6 +824,7 @@
       "suite": "outcome-aware-optional-telemetry"
     },
     "prepared-budget-reading-thresholds": {
+      "baseline_commit": "9c6d4759b75a261533dd1661d26935412640886c",
       "estimate": {
         "confidence": ".95",
         "effort_usd": 6,
@@ -837,8 +838,12 @@
         "seconds": 77,
         "tokens": 7300
       },
+      "evidence": "rsi/evidence/prepared-budget-reading-thresholds.json",
+      "evidence_sha256": "1197a857b598f7fa452d57915a6c0db121ef9d6e6e4bb50aa28a24cf127a3ffa",
+      "experiment_elapsed_ms": "229",
       "hypothesis": "A threshold search changes one meter at a time. Prepare the other charge bounds and unused credit once so the user can ask for a budget-decisive reading with little repeated pricing work.",
-      "status": "queued",
+      "protocol_anchor": "f0069e1909ef08ef963cd56caa6957c1316f4105",
+      "status": "accepted",
       "suite": "prepared-budget-reading-thresholds"
     },
     "python-nested-model-retry-signal": {

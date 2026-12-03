@@ -451,6 +451,18 @@
         "architecture"
       ]
     },
+    "prepare-unchanged-charges-once": {
+      "conditions": "For a threshold in one meter, hold other reviewed usage intervals fixed. Compute the applicable leftover shared credit at each price endpoint. Constrain candidate readings to the original reviewed range.",
+      "evidence": "rsi/evidence/prepared-budget-reading-thresholds.json",
+      "lesson": "The prepared search matched every threshold in 100 controls and used one pricing metadata preparation per case, reducing 531 preparations to 100. The actual local CLI found a hypothetical Vercel threshold of 833 GB within budget and 834 GB above it.",
+      "status": "validated",
+      "tags": [
+        "billing",
+        "budget",
+        "measurement",
+        "overhead"
+      ]
+    },
     "prune-credit-only-with-comparable-charge-bounds": {
       "conditions": "Use exactly bounded eligible charges, matched billing scope and a fresh fixed credit. A partial scope can establish a fully consumed credit from the known floor. Establishing an unused credit throughout the range requires complete upper coverage.",
       "evidence": "rsi/evidence/inactive-credit-pool-screening.json",
