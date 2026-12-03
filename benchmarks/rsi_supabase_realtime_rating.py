@@ -90,7 +90,7 @@ def evaluate(doc, profiles):
                   private=PRIVATE in as_json(rated))
     if rated["kind"] == "measured":
         estimate = quote_usage_bounds(rated, profiles, AS_OF, require_budget=True)
-        result["charges"] = [None if estimate["charges"][key] is None else str(estimate["charges"][key])
+        result["charges"] = [None if estimate["charges"][key] is None else format(estimate["charges"][key], "f")
                              for key in ("low", "high")]
         result["decision"] = estimate["budget"]["status"]
     return result
