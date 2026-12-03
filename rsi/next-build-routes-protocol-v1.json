@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "suites": {
+    "next-static-route-catalog": {
+      "scenarios": ["catalog", "empty-group", "truncated-publication"],
+      "quality": "Match the required exported path set and HTML content while reducing build-time catalog requests. Preserve the transfer-byte trade-off, the genuine empty-child failure under top-down static export, and the missing-route counterexample under a truncated publication. Use the same catalog and locked local framework.",
+      "libraries": {"next": "16.4.6", "react": "19.3.1", "react-dom": "19.3.1"},
+      "required_paths": [
+        "/collections/east/apple", "/collections/east/pear", "/collections/north/beet",
+        "/collections/north/kale", "/collections/north/mint", "/collections/west/cherry"
+      ],
+      "requests_and_bytes": {
+        "catalog": [[4, 71, true], [1, 193, true]],
+        "empty-group": [[5, 84, false], [1, 193, true]],
+        "truncated-publication": [[4, 71, true], [1, 160, true]]
+      }
+    }
+  }
+}

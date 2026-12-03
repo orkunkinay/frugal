@@ -529,29 +529,6 @@
       "status": "accepted",
       "suite": "derive-exact-affine-workload-axis"
     },
-    "durable-object-io-placement": {
-      "baseline_commit": "14cb6c324b2d50c8f53ec9ed5a58dfafc4c7a3ed",
-      "estimate": {
-        "confidence": ".81",
-        "effort_usd": 2,
-        "experiment_usd": 0,
-        "generalisability": ".9",
-        "impact_usd": 76,
-        "implementation_usd": 8,
-        "information_usd": 31,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 55,
-        "tokens": 6500
-      },
-      "evidence": "rsi/evidence/durable-object-io-placement.json",
-      "evidence_sha256": "ff3a2c88e404e463886cc9118086e52f2bef1a0549dbf8d5ee20192d319e8fb7",
-      "experiment_elapsed_ms": "9",
-      "hypothesis": "Grouping safe-to-share I/O-bound work may reduce charged activation by overlapping waits, but CPU queueing can negate the benefit or violate per-request latency constraints.",
-      "protocol_anchor": "42463217d67b2bf7e86432de9ae71f80886a2377",
-      "status": "accepted",
-      "suite": "durable-object-io-placement"
-    },
     "durable-object-placement-search": {
       "baseline_commit": "26351ccd15450fc42c958442f5b0fe2e8ce27d5b",
       "estimate": {
@@ -771,6 +748,24 @@
       "hypothesis": "Study whether maintaining capped in-flight counts in the ledger beats index reads. Shared schema changes must remain correct when older workers can write the same ledger.",
       "status": "queued",
       "suite": "materialized-in-flight-slots"
+    },
+    "next-static-route-catalog": {
+      "estimate": {
+        "confidence": ".88",
+        "effort_usd": 2,
+        "experiment_usd": 0,
+        "generalisability": ".80",
+        "impact_usd": 42,
+        "implementation_usd": 5,
+        "information_usd": 17,
+        "risk": "low",
+        "risk_usd": 2,
+        "seconds": 115,
+        "tokens": 7100
+      },
+      "hypothesis": "One complete catalog publication can preserve all exported Next.js routes and eliminate per-group build reads, with a measurable response-size trade-off and failure controls.",
+      "status": "queued",
+      "suite": "next-static-route-catalog"
     },
     "phase-aware-headroom-scheduling": {
       "baseline_commit": "ee6be5c0037a3b2804773dfed473bef7db084215",

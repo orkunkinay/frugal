@@ -58,6 +58,9 @@ FROZEN_INPUTS = {
     "ci-full-history-partial-checkout": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                          "benchmarks/frozen_checked.py", "engine/git_access.py",
                                          "benchmarks/rsi_ci_checkout_depth.py"),
+    "next-static-route-catalog": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
+                                  "engine/git_access.py", "benchmarks/next_build_local/routes.mjs",
+                                  "benchmarks/next_build_local/package-lock.json", "benchmarks/next_build_local/package.json"),
     "daily-quota-window-bounds": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
                                   "engine/git_access.py"),
     "daily-quota-unavoidable-operations": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -609,6 +612,7 @@ SUITES = {
     "ci-tip-checkout-depth": ("rsi/ci-checkout-depth-protocol-v1.json", "benchmarks/rsi_ci_checkout_depth.py"),
     "ci-full-history-partial-checkout": ("rsi/ci-partial-checkout-protocol-v1.json",
                                          "benchmarks/rsi_ci_partial_checkout.py"),
+    "next-static-route-catalog": ("rsi/next-build-routes-protocol-v1.json", "benchmarks/rsi_next_build_routes.py"),
     "daily-quota-window-bounds": ("rsi/daily-quota-windows-protocol-v1.json", "benchmarks/rsi_daily_quota_windows.py"),
     "daily-quota-unavoidable-operations": ("rsi/daily-quota-unplaced-protocol-v1.json",
                                            "benchmarks/rsi_daily_quota_unplaced.py"),
@@ -1743,6 +1747,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None, wo
             from benchmarks.rsi_ci_partial_checkout import compare as compare_partial_checkout
 
             passed = compare_partial_checkout(rows, reference, contract)
+        elif suite == "next-static-route-catalog":
+            from benchmarks.rsi_next_build_routes import compare as compare_next_catalog
+
+            passed = compare_next_catalog(rows, reference, contract)
         elif suite == "daily-quota-window-bounds":
             from benchmarks.rsi_daily_quota_windows import compare as compare_daily_quota
 
