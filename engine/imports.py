@@ -10,6 +10,11 @@ VERCEL_METRICS = {
     "cpu_h": ("vercel_function_invocation_function_cpu_time_ms_sum", "h", 3_600_000),
     "edge_requests": ("vercel_request_count_count", "count", 1),
 }
+IMAGE_OBSERVATIONS = {
+    "transformed": ("vercel_image_transformation_count_count", "count"),
+    "source_bytes": ("vercel_image_transformation_source_size_bytes_sum", "bytes"),
+    "optimized_bytes": ("vercel_image_transformation_optimized_size_bytes_sum", "bytes"),
+}
 MAX_ROUTE_GROUPS = 256
 VERCEL_NATIVE_UNITS = {"origin_gb": "bytes", "cpu_h": "ms"}
 
@@ -19,8 +24,9 @@ def vercel_snapshot(document):
     versioned(document)
     account = identifier(document["account"])
     usage = {}
-    exports = document["exports"]
-    if not exports:
+    has_images = "image_exports" in document
+    exports = document.get("exports", {}) if has_images else document["exports"]
+    if not exports and not has_images:
         raise ValueError("at least one Vercel export is required")
     with localcontext() as context:
         context.prec = 48
@@ -40,7 +46,24 @@ def vercel_snapshot(document):
                   workload=document.get("workload"), coverage="partial", usage=usage)
     if "window" in document:
         result["window"] = utc_window(document["window"])
+    if has_images:
+        if "window" not in result:
+            raise ValueError("Vercel image observations require an explicit observation window")
+        result["image_observability"] = image_observability(document["image_exports"])
     return result
+
+
+def image_observability(exports):
+    if not isinstance(exports, dict) or not exports or not exports.keys() <= IMAGE_OBSERVATIONS.keys():
+        raise ValueError("image observations require reviewed transform-count or transformed-size exports")
+    metrics = {}
+    for name, (field, unit) in IMAGE_OBSERVATIONS.items():
+        export = exports.get(name, {"summary": []})
+        if not isinstance(export, dict) or "summary" not in export:
+            raise ValueError("image observation must include an ungrouped summary")
+        metrics[name] = dict(value=ungrouped_total(export, field), unit=unit)
+    return dict(kind="observability", coverage="partial", metrics=metrics,
+                billing=dict(image_transformations=None, image_cache_reads=None, image_cache_writes=None))
 
 
 def vercel_attribution_scope(export, *, grouped=False):
