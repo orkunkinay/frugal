@@ -1256,6 +1256,7 @@
       "suite": "vercel-beta-schedules"
     },
     "vercel-image-observability-evidence": {
+      "baseline_commit": "3e968daa144e769e7583eef632ded00b26797c9a",
       "estimate": {
         "confidence": ".96",
         "effort_usd": 4,
@@ -1269,8 +1270,12 @@
         "seconds": 48,
         "tokens": 6300
       },
+      "evidence": "rsi/evidence/vercel-image-observability-evidence.json",
+      "evidence_sha256": "fb9266d721db715b77f2c45fd9997eb8b5ff635b4f28e2f82a41ab7d96f92e77",
+      "experiment_elapsed_ms": "0",
       "hypothesis": "Normalize documented Vercel transform counters to help diagnose image cost, without reusing observed optimized bytes as metered global cache units or client transfer.",
-      "status": "queued",
+      "protocol_anchor": "2271c9de7434323a20698400efd0bd8fb0943e43",
+      "status": "accepted",
       "suite": "vercel-image-observability-evidence"
     },
     "vercel-image-optimization-tariff": {

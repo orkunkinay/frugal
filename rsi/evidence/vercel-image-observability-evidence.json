@@ -1,0 +1,143 @@
+{
+  "baseline_commit": "3e968daa144e769e7583eef632ded00b26797c9a",
+  "candidate_base": "8d5e406be77288fe200756a749403795376d8894",
+  "candidate_dirty": false,
+  "elapsed_ms": 0,
+  "passed": true,
+  "protocol_anchor": "2271c9de7434323a20698400efd0bd8fb0943e43",
+  "protocol_digest": "7431c2716d65b92285fcf204301f0b2b8b75ef737ed5e7e9d3d13275921976bf",
+  "rows": {
+    "empty-input": "invalid",
+    "grouped": "invalid",
+    "image-only": {
+      "coverage": "partial",
+      "image": {
+        "billed_unknown": [
+          "image_cache_reads",
+          "image_cache_writes",
+          "image_transformations"
+        ],
+        "coverage": "partial",
+        "kind": "observability",
+        "metrics": {
+          "optimized_bytes": [
+            "12000000",
+            "bytes"
+          ],
+          "source_bytes": [
+            "50000000",
+            "bytes"
+          ],
+          "transformed": [
+            "1000",
+            "count"
+          ]
+        }
+      },
+      "private": true,
+      "usage": {}
+    },
+    "invalid-amount": "invalid",
+    "legacy": {
+      "coverage": "partial",
+      "image": null,
+      "private": true,
+      "usage": {
+        "web/edge_requests": "16000"
+      }
+    },
+    "mixed": {
+      "coverage": "partial",
+      "image": {
+        "billed_unknown": [
+          "image_cache_reads",
+          "image_cache_writes",
+          "image_transformations"
+        ],
+        "coverage": "partial",
+        "kind": "observability",
+        "metrics": {
+          "optimized_bytes": [
+            "12000000",
+            "bytes"
+          ],
+          "source_bytes": [
+            "50000000",
+            "bytes"
+          ],
+          "transformed": [
+            "1000",
+            "count"
+          ]
+        }
+      },
+      "private": true,
+      "usage": {
+        "web/edge_requests": "16000"
+      }
+    },
+    "no-window": "invalid",
+    "one": {
+      "coverage": "partial",
+      "image": {
+        "billed_unknown": [
+          "image_cache_reads",
+          "image_cache_writes",
+          "image_transformations"
+        ],
+        "coverage": "partial",
+        "kind": "observability",
+        "metrics": {
+          "optimized_bytes": [
+            null,
+            "bytes"
+          ],
+          "source_bytes": [
+            null,
+            "bytes"
+          ],
+          "transformed": [
+            "9",
+            "count"
+          ]
+        }
+      },
+      "private": true,
+      "usage": {}
+    },
+    "spoofed-cache-reads": "invalid",
+    "time-buckets": "invalid",
+    "wrong-aggregation": "invalid",
+    "zero-or-missing": {
+      "coverage": "partial",
+      "image": {
+        "billed_unknown": [
+          "image_cache_reads",
+          "image_cache_writes",
+          "image_transformations"
+        ],
+        "coverage": "partial",
+        "kind": "observability",
+        "metrics": {
+          "optimized_bytes": [
+            "0",
+            "bytes"
+          ],
+          "source_bytes": [
+            null,
+            "bytes"
+          ],
+          "transformed": [
+            null,
+            "count"
+          ]
+        }
+      },
+      "private": true,
+      "usage": {}
+    }
+  },
+  "suite": "vercel-image-observability-evidence",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

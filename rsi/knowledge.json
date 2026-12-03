@@ -733,6 +733,18 @@
         "regression"
       ]
     },
+    "vercel-image-processed-bytes-not-delivery": {
+      "conditions": "Use reviewed ungrouped production exports for the same explicit window, scope and supported aggregation. Cache reads and write units need billing evidence. Sum-of-size counters describe image processing, not metered client transfer or origin traffic.",
+      "evidence": "rsi/evidence/vercel-image-observability-evidence.json",
+      "lesson": "The offline import separated 1,000 observed transformations and 50 MB of source versus 12 MB of transformed bytes from metered usage. All image billing quantities stayed unknown, and a mixed input retained existing request counts without exposing metadata.",
+      "status": "validated",
+      "tags": [
+        "vercel",
+        "images",
+        "observability",
+        "bandwidth"
+      ]
+    },
     "vercel-images-share-compute-credit": {
       "conditions": "Use metered image pricing and a single Vercel account invoice scope. Use reviewed provider cache units and region. Billed cache reads require global retrieval, and transfer, delivery, legacy pricing and location differences require review.",
       "evidence": "rsi/evidence/vercel-image-optimization-tariff.json",
