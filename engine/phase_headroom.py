@@ -116,19 +116,9 @@ def possible_starts(phases, segments, limits, release, deadline):
     return [[max(low, release), high] for low, high in feasible if high >= release]
 
 
-def single_schedule(document):
-    scope = identifier(document["scope"])
-    horizon, release, deadline = (whole(document[key]) for key in ("through", "release", "deadline"))
-    if not release <= deadline <= horizon:
-        raise ValueError("release and deadline must be within the planning horizon")
-    capacity = document["capacity"]
-    if not isinstance(capacity, dict) or not 1 <= len(capacity) <= 8:
-        raise ValueError("headroom scheduling requires 1–8 capacity meters")
-    keys = {identifier(key): whole(value) for key, value in capacity.items()}
-    limits = tuple(keys.values())
-    keys = keys.keys()
-    segments = profile_segments(document["profile"], keys, horizon)
-    phases, shortest, longest = work_phases(document["phases"], keys)
+def evaluate_schedule(scope, release, deadline, capacity, segments, phase_spec):
+    limits = tuple(capacity.values())
+    phases, shortest, longest = work_phases(phase_spec, capacity.keys())
     variable_duration = shortest != longest
     latest = deadline - longest
 
@@ -183,17 +173,34 @@ def intersect_starts(left, right):
 
 def schedule_headroom(document):
     versioned(document)
+    scope = identifier(document["scope"])
+    horizon, release, deadline = (whole(document[key]) for key in ("through", "release", "deadline"))
+    if not release <= deadline <= horizon:
+        raise ValueError("release and deadline must be within the planning horizon")
+    capacity = document["capacity"]
+    if not isinstance(capacity, dict) or not 1 <= len(capacity) <= 8:
+        raise ValueError("headroom scheduling requires 1–8 capacity meters")
+    capacity = {identifier(key): whole(value) for key, value in capacity.items()}
+    keys = capacity.keys()
     if "scenarios" not in document:
-        return single_schedule(document)
+        segments = profile_segments(document["profile"], keys, horizon)
+        return evaluate_schedule(scope, release, deadline, capacity, segments, document["phases"])
     scenarios = document["scenarios"]
     if not isinstance(scenarios, dict) or not 1 <= len(scenarios) <= 16 or "phases" in document:
         raise ValueError("provide 1–16 joint scheduling scenarios or one set of phases")
-    common = {key: value for key, value in document.items() if key != "scenarios"}
+    shared_segments = None
     reports = {}
     for name, case in scenarios.items():
         if not isinstance(case, dict) or "phases" not in case or case.keys() - {"phases", "profile"}:
             raise ValueError("a scheduling scenario supplies phases and an optional background profile")
-        reports[identifier(name)] = single_schedule(dict(common, **case))
+        scenario_name = identifier(name)
+        if "profile" in case:
+            segments = profile_segments(case["profile"], keys, horizon)
+        else:
+            if shared_segments is None:
+                shared_segments = profile_segments(document["profile"], keys, horizon)
+            segments = shared_segments
+        reports[scenario_name] = evaluate_schedule(scope, release, deadline, capacity, segments, case["phases"])
 
     first, *remaining = reports.values()
     guaranteed = first["guaranteed"]
