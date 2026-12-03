@@ -1,0 +1,612 @@
+{
+  "baseline_commit": "a24a65eeb4135cd823a94e7c571fc757f9f5be38",
+  "candidate_base": "ed22c50f62ac35241546e9f6a352185744a49870",
+  "candidate_dirty": false,
+  "elapsed_ms": 10,
+  "passed": true,
+  "protocol_anchor": "77c0c039261c29d38f299e4d3de973c54f942338",
+  "protocol_digest": "4e213938365bdede18ddc9f2a8ce90ce8586926ae8e530ddd4738b9c8e322498",
+  "rows": {
+    "boundary": {
+      "clock_calls": 4,
+      "decisions": [
+        [
+          "admitted",
+          "cached",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "cached",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "regular",
+          null,
+          true
+        ],
+        [
+          "outside-cycle",
+          null,
+          null,
+          false
+        ]
+      ],
+      "ledger": {
+        "external": {
+          "cpu": 0,
+          "requests": 0,
+          "tokens": 0,
+          "transfer": 0
+        },
+        "frozen": false,
+        "reservations": [
+          [
+            "preview",
+            "cached",
+            {
+              "cpu": 2,
+              "requests": 2,
+              "tokens": 2,
+              "transfer": 2
+            },
+            null
+          ],
+          [
+            "preview",
+            "cached",
+            {
+              "cpu": 2,
+              "requests": 2,
+              "tokens": 2,
+              "transfer": 2
+            },
+            null
+          ],
+          [
+            "preview",
+            "regular",
+            {
+              "cpu": 50,
+              "requests": 50,
+              "tokens": 50,
+              "transfer": 50
+            },
+            null
+          ]
+        ],
+        "total": {
+          "cpu": 54,
+          "requests": 54,
+          "tokens": 54,
+          "transfer": 54
+        }
+      },
+      "receipt_unique": true,
+      "thresholds": 3
+    },
+    "deferred": {
+      "clock_calls": 1,
+      "decisions": [
+        [
+          "deferred",
+          null,
+          77,
+          false
+        ]
+      ],
+      "ledger": {
+        "external": {
+          "cpu": 0,
+          "requests": 0,
+          "tokens": 0,
+          "transfer": 0
+        },
+        "frozen": false,
+        "reservations": [],
+        "total": {
+          "cpu": 0,
+          "requests": 0,
+          "tokens": 0,
+          "transfer": 0
+        }
+      },
+      "receipt_unique": true,
+      "thresholds": 1
+    },
+    "duplicates": {
+      "clock_calls": 2,
+      "decisions": [
+        [
+          "admitted",
+          "cached",
+          null,
+          true
+        ],
+        [
+          "duplicate",
+          "cached",
+          null,
+          false
+        ],
+        [
+          "admitted",
+          "empty",
+          null,
+          true
+        ]
+      ],
+      "ledger": {
+        "external": {
+          "cpu": 0,
+          "requests": 0,
+          "tokens": 0,
+          "transfer": 0
+        },
+        "frozen": false,
+        "reservations": [
+          [
+            "preview",
+            "cached",
+            {
+              "cpu": 2,
+              "requests": 2,
+              "tokens": 2,
+              "transfer": 2
+            },
+            null
+          ],
+          [
+            "preview",
+            "empty",
+            {
+              "cpu": 0,
+              "requests": 0,
+              "tokens": 0,
+              "transfer": 0
+            },
+            null
+          ]
+        ],
+        "total": {
+          "cpu": 2,
+          "requests": 2,
+          "tokens": 2,
+          "transfer": 2
+        }
+      },
+      "receipt_unique": true,
+      "thresholds": 1
+    },
+    "essential": {
+      "clock_calls": 1,
+      "decisions": [
+        [
+          "admitted",
+          "required",
+          null,
+          true
+        ]
+      ],
+      "ledger": {
+        "external": {
+          "cpu": 0,
+          "requests": 0,
+          "tokens": 0,
+          "transfer": 0
+        },
+        "frozen": false,
+        "reservations": [
+          [
+            "preview",
+            "required",
+            {
+              "cpu": 72,
+              "requests": 72,
+              "tokens": 72,
+              "transfer": 72
+            },
+            null
+          ]
+        ],
+        "total": {
+          "cpu": 72,
+          "requests": 72,
+          "tokens": 72,
+          "transfer": 72
+        }
+      },
+      "receipt_unique": true,
+      "thresholds": 0
+    },
+    "fallback": {
+      "clock_calls": 1,
+      "decisions": [
+        [
+          "admitted",
+          "cached",
+          null,
+          true
+        ]
+      ],
+      "ledger": {
+        "external": {
+          "cpu": 0,
+          "requests": 0,
+          "tokens": 0,
+          "transfer": 0
+        },
+        "frozen": false,
+        "reservations": [
+          [
+            "preview",
+            "cached",
+            {
+              "cpu": 2,
+              "requests": 2,
+              "tokens": 2,
+              "transfer": 2
+            },
+            null
+          ]
+        ],
+        "total": {
+          "cpu": 2,
+          "requests": 2,
+          "tokens": 2,
+          "transfer": 2
+        }
+      },
+      "receipt_unique": true,
+      "thresholds": 1
+    },
+    "frozen": {
+      "clock_calls": 2,
+      "decisions": [
+        [
+          "frozen",
+          null,
+          null,
+          false
+        ]
+      ],
+      "ledger": {
+        "external": {
+          "cpu": 0,
+          "requests": 0,
+          "tokens": 0,
+          "transfer": 0
+        },
+        "frozen": true,
+        "reservations": [
+          [
+            "essential",
+            "required",
+            {
+              "cpu": 1,
+              "requests": 1,
+              "tokens": 1,
+              "transfer": 1
+            },
+            {
+              "cpu": 2,
+              "requests": 2,
+              "tokens": 2,
+              "transfer": 2
+            }
+          ]
+        ],
+        "total": {
+          "cpu": 2,
+          "requests": 2,
+          "tokens": 2,
+          "transfer": 2
+        }
+      },
+      "receipt_unique": true,
+      "thresholds": 0
+    },
+    "same-second": {
+      "clock_calls": 16,
+      "decisions": [
+        [
+          "admitted",
+          "cached",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "cached",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "cached",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "cached",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "cached",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "cached",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "cached",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "cached",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "cached",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "cached",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "cached",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "cached",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "cached",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "cached",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "cached",
+          null,
+          true
+        ],
+        [
+          "admitted",
+          "cached",
+          null,
+          true
+        ]
+      ],
+      "ledger": {
+        "external": {
+          "cpu": 0,
+          "requests": 0,
+          "tokens": 0,
+          "transfer": 0
+        },
+        "frozen": false,
+        "reservations": [
+          [
+            "preview",
+            "cached",
+            {
+              "cpu": 1,
+              "requests": 1,
+              "tokens": 1,
+              "transfer": 1
+            },
+            null
+          ],
+          [
+            "preview",
+            "cached",
+            {
+              "cpu": 1,
+              "requests": 1,
+              "tokens": 1,
+              "transfer": 1
+            },
+            null
+          ],
+          [
+            "preview",
+            "cached",
+            {
+              "cpu": 1,
+              "requests": 1,
+              "tokens": 1,
+              "transfer": 1
+            },
+            null
+          ],
+          [
+            "preview",
+            "cached",
+            {
+              "cpu": 1,
+              "requests": 1,
+              "tokens": 1,
+              "transfer": 1
+            },
+            null
+          ],
+          [
+            "preview",
+            "cached",
+            {
+              "cpu": 1,
+              "requests": 1,
+              "tokens": 1,
+              "transfer": 1
+            },
+            null
+          ],
+          [
+            "preview",
+            "cached",
+            {
+              "cpu": 1,
+              "requests": 1,
+              "tokens": 1,
+              "transfer": 1
+            },
+            null
+          ],
+          [
+            "preview",
+            "cached",
+            {
+              "cpu": 1,
+              "requests": 1,
+              "tokens": 1,
+              "transfer": 1
+            },
+            null
+          ],
+          [
+            "preview",
+            "cached",
+            {
+              "cpu": 1,
+              "requests": 1,
+              "tokens": 1,
+              "transfer": 1
+            },
+            null
+          ],
+          [
+            "preview",
+            "cached",
+            {
+              "cpu": 1,
+              "requests": 1,
+              "tokens": 1,
+              "transfer": 1
+            },
+            null
+          ],
+          [
+            "preview",
+            "cached",
+            {
+              "cpu": 1,
+              "requests": 1,
+              "tokens": 1,
+              "transfer": 1
+            },
+            null
+          ],
+          [
+            "preview",
+            "cached",
+            {
+              "cpu": 1,
+              "requests": 1,
+              "tokens": 1,
+              "transfer": 1
+            },
+            null
+          ],
+          [
+            "preview",
+            "cached",
+            {
+              "cpu": 1,
+              "requests": 1,
+              "tokens": 1,
+              "transfer": 1
+            },
+            null
+          ],
+          [
+            "preview",
+            "cached",
+            {
+              "cpu": 1,
+              "requests": 1,
+              "tokens": 1,
+              "transfer": 1
+            },
+            null
+          ],
+          [
+            "preview",
+            "cached",
+            {
+              "cpu": 1,
+              "requests": 1,
+              "tokens": 1,
+              "transfer": 1
+            },
+            null
+          ],
+          [
+            "preview",
+            "cached",
+            {
+              "cpu": 1,
+              "requests": 1,
+              "tokens": 1,
+              "transfer": 1
+            },
+            null
+          ],
+          [
+            "preview",
+            "cached",
+            {
+              "cpu": 1,
+              "requests": 1,
+              "tokens": 1,
+              "transfer": 1
+            },
+            null
+          ]
+        ],
+        "total": {
+          "cpu": 16,
+          "requests": 16,
+          "tokens": 16,
+          "transfer": 16
+        }
+      },
+      "receipt_unique": true,
+      "thresholds": 1
+    }
+  },
+  "suite": "reuse-governor-pacing-limits",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

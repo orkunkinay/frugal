@@ -1031,6 +1031,7 @@
       "suite": "reuse-first-matched-sweep-sample"
     },
     "reuse-governor-pacing-limits": {
+      "baseline_commit": "a24a65eeb4135cd823a94e7c571fc757f9f5be38",
       "estimate": {
         "confidence": ".97",
         "effort_usd": 1,
@@ -1044,8 +1045,12 @@
         "seconds": 28,
         "tokens": 4000
       },
+      "evidence": "rsi/evidence/reuse-governor-pacing-limits.json",
+      "evidence_sha256": "62a3c2ba990dffea7e7873db6caa9344c3d1a09b949997bcabbc5077e41e51d5",
+      "experiment_elapsed_ms": "10",
       "hypothesis": "Within a locked admission transaction reuse a pacing limit for identical observed timestamps, while keeping the full budget state and clock checks per decision.",
-      "status": "queued",
+      "protocol_anchor": "77c0c039261c29d38f299e4d3de973c54f942338",
+      "status": "accepted",
       "suite": "reuse-governor-pacing-limits"
     },
     "reuse-rounded-pricing-curves": {

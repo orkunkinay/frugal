@@ -585,6 +585,18 @@
         "overhead"
       ]
     },
+    "reuse-pacing-math-without-freezing-clock-or-budget-state": {
+      "conditions": "The optional ceiling depends on the configured policy and observed second. Reuse it only inside one admission transaction. Read time for every non-duplicate request and check the mutable reservation totals and slot use separately.",
+      "evidence": "rsi/evidence/reuse-governor-pacing-limits.json",
+      "lesson": "A same-second batch kept 16 clock readings and used one pacing-ceiling calculation instead of 64. The seven SQLite controls matched decisions, retry times and ledger state, including a batch spanning the cycle end.",
+      "status": "validated",
+      "tags": [
+        "budget",
+        "overhead",
+        "policy",
+        "runtime"
+      ]
+    },
     "review-declared-queue-delivery-controls": {
       "conditions": "Local Wrangler declarations leave deployment, inherited settings, and billing unverified. Use reviewed account counters to establish deliveries and retry amplification. Names are excluded from generated reports.",
       "evidence": "rsi/evidence/wrangler-queue-declaration-evidence.json",
