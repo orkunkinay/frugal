@@ -1,0 +1,569 @@
+{
+  "candidate_base": "fae7e38a12e474e3a7a34cbaecc46d7dc8a3cf51",
+  "candidate_dirty": false,
+  "elapsed_ms": 1178,
+  "passed": null,
+  "protocol_anchor": "fae7e38a12e474e3a7a34cbaecc46d7dc8a3cf51",
+  "protocol_digest": "5ce7a984305bd51120d2b054577c01cdec6be47517ffa67644fc18f11bea4e53",
+  "rows": {
+    "postgres-byte-overrun": {
+      "decisions": [],
+      "error": null,
+      "external": {
+        "bytes": 0,
+        "units": 0
+      },
+      "frozen": true,
+      "reservations": 2,
+      "settled": 2,
+      "state": "1d53d42d7b2bd451225678e71d4497503f8239fef1b4f4425c938a6c7a3cff7a",
+      "total": {
+        "bytes": 9,
+        "units": 6
+      },
+      "writes": {
+        "cycle_reads": 1,
+        "cycles": 1,
+        "receipts": 1
+      }
+    },
+    "postgres-duplicate-exact": {
+      "decisions": [],
+      "error": null,
+      "external": {
+        "bytes": 0,
+        "units": 0
+      },
+      "frozen": false,
+      "reservations": 2,
+      "settled": 2,
+      "state": "c539a97ed53ea8f3e6707611bbfbf64d80bd526c2c555d6b081ff381dc1aed18",
+      "total": {
+        "bytes": 8,
+        "units": 6
+      },
+      "writes": {}
+    },
+    "postgres-exact": {
+      "decisions": [
+        [
+          "admitted",
+          "run",
+          true
+        ]
+      ],
+      "error": null,
+      "external": {
+        "bytes": 0,
+        "units": 0
+      },
+      "frozen": false,
+      "reservations": 2,
+      "settled": 2,
+      "state": "c539a97ed53ea8f3e6707611bbfbf64d80bd526c2c555d6b081ff381dc1aed18",
+      "total": {
+        "bytes": 8,
+        "units": 6
+      },
+      "writes": {
+        "cycle_reads": 1,
+        "receipts": 1
+      }
+    },
+    "postgres-exact-before-refund": {
+      "external": {
+        "bytes": 0,
+        "units": 0
+      },
+      "frozen": false,
+      "reservations": 2,
+      "settled": 2,
+      "state": "6e0faa766c39f3340aedb284a8380d9333a22cb233689c7feff100d31add42b4",
+      "total": {
+        "bytes": 4,
+        "units": 3
+      },
+      "writes": {
+        "cycle_reads": 1,
+        "cycles": 1,
+        "receipts": 1
+      }
+    },
+    "postgres-exact-concurrent": {
+      "external": {
+        "bytes": 0,
+        "units": 0
+      },
+      "frozen": false,
+      "reservations": 2,
+      "settled": 1,
+      "state": "7f7088a7cb24a1f0564840031f341067e37cdb148fe5c28857524c5e43985fda",
+      "total": {
+        "bytes": 8,
+        "units": 6
+      },
+      "writes": {
+        "cycle_reads": 1,
+        "receipts": 1
+      }
+    },
+    "postgres-exact-failure": {
+      "decisions": [],
+      "error": "injected receipts",
+      "external": {
+        "bytes": 0,
+        "units": 0
+      },
+      "frozen": false,
+      "reservations": 2,
+      "settled": 0,
+      "state": "498c20b8fa9558fac098408b1eabca8e76105f0ff4cba6a1e7300b5d471d18b7",
+      "total": {
+        "bytes": 8,
+        "units": 6
+      },
+      "writes": {
+        "cycle_reads": 1,
+        "receipts": 1
+      }
+    },
+    "postgres-frozen-exact": {
+      "decisions": [
+        [
+          "frozen",
+          null,
+          false
+        ]
+      ],
+      "error": null,
+      "external": {
+        "bytes": 0,
+        "units": 0
+      },
+      "frozen": true,
+      "reservations": 2,
+      "settled": 2,
+      "state": "e133f53e0e2daf9b36c6d3dba501159f97ea5b8437fded46846f9231ef705c07",
+      "total": {
+        "bytes": 8,
+        "units": 7
+      },
+      "writes": {
+        "cycle_reads": 1,
+        "receipts": 1
+      }
+    },
+    "postgres-offset-overrun": {
+      "decisions": [
+        [
+          "frozen",
+          null,
+          false
+        ]
+      ],
+      "error": null,
+      "external": {
+        "bytes": 0,
+        "units": 0
+      },
+      "frozen": true,
+      "reservations": 2,
+      "settled": 2,
+      "state": "175b15733af2209920f2c9a023f64751624ac6540e4fc7940385b327d64783dd",
+      "total": {
+        "bytes": 8,
+        "units": 6
+      },
+      "writes": {
+        "cycle_reads": 1,
+        "cycles": 1,
+        "receipts": 1
+      }
+    },
+    "postgres-refund": {
+      "decisions": [],
+      "error": null,
+      "external": {
+        "bytes": 0,
+        "units": 0
+      },
+      "frozen": false,
+      "reservations": 2,
+      "settled": 2,
+      "state": "59e411a072fd4be521b07788136992884a3ef583c5dbec5f186c635420705170",
+      "total": {
+        "bytes": 4,
+        "units": 3
+      },
+      "writes": {
+        "cycle_reads": 1,
+        "cycles": 1,
+        "receipts": 1
+      }
+    },
+    "postgres-refund-cycle-failure": {
+      "decisions": [],
+      "error": "injected cycles",
+      "external": {
+        "bytes": 0,
+        "units": 0
+      },
+      "frozen": false,
+      "reservations": 2,
+      "settled": 0,
+      "state": "498c20b8fa9558fac098408b1eabca8e76105f0ff4cba6a1e7300b5d471d18b7",
+      "total": {
+        "bytes": 8,
+        "units": 6
+      },
+      "writes": {
+        "cycle_reads": 1,
+        "cycles": 1,
+        "receipts": 1
+      }
+    },
+    "postgres-zero-exact": {
+      "decisions": [
+        [
+          "admitted",
+          "reuse",
+          true
+        ]
+      ],
+      "error": null,
+      "external": {
+        "bytes": 0,
+        "units": 0
+      },
+      "frozen": false,
+      "reservations": 2,
+      "settled": 2,
+      "state": "0ac960c697e0a695a7d2d026cbc61a8fe59395afe66f5493d1adb6dc76c85c1c",
+      "total": {
+        "bytes": 0,
+        "units": 0
+      },
+      "writes": {
+        "cycle_reads": 1,
+        "receipts": 1
+      }
+    },
+    "postgres-zero-limit": {
+      "decisions": [
+        [
+          "admitted",
+          "reuse",
+          true
+        ],
+        [
+          "admitted",
+          "reuse",
+          true
+        ],
+        [
+          "deferred",
+          null,
+          false
+        ]
+      ],
+      "error": null,
+      "external": {
+        "bytes": 0,
+        "units": 0
+      },
+      "frozen": false,
+      "reservations": 2,
+      "settled": 0,
+      "state": "de8922c4c849dc7ff6da026b60094ddb00a1388024ae323fc6a5c743147b010e",
+      "total": {
+        "bytes": 0,
+        "units": 0
+      },
+      "writes": {
+        "cycle_reads": 1,
+        "reservations": 1
+      }
+    },
+    "sqlite-byte-overrun": {
+      "decisions": [],
+      "error": null,
+      "external": {
+        "bytes": 0,
+        "units": 0
+      },
+      "frozen": true,
+      "reservations": 2,
+      "settled": 2,
+      "state": "1d53d42d7b2bd451225678e71d4497503f8239fef1b4f4425c938a6c7a3cff7a",
+      "total": {
+        "bytes": 9,
+        "units": 6
+      },
+      "writes": {
+        "cycle_reads": 1,
+        "cycles": 1,
+        "receipts": 1
+      }
+    },
+    "sqlite-duplicate-exact": {
+      "decisions": [],
+      "error": null,
+      "external": {
+        "bytes": 0,
+        "units": 0
+      },
+      "frozen": false,
+      "reservations": 2,
+      "settled": 2,
+      "state": "c539a97ed53ea8f3e6707611bbfbf64d80bd526c2c555d6b081ff381dc1aed18",
+      "total": {
+        "bytes": 8,
+        "units": 6
+      },
+      "writes": {}
+    },
+    "sqlite-exact": {
+      "decisions": [
+        [
+          "admitted",
+          "run",
+          true
+        ]
+      ],
+      "error": null,
+      "external": {
+        "bytes": 0,
+        "units": 0
+      },
+      "frozen": false,
+      "reservations": 2,
+      "settled": 2,
+      "state": "c539a97ed53ea8f3e6707611bbfbf64d80bd526c2c555d6b081ff381dc1aed18",
+      "total": {
+        "bytes": 8,
+        "units": 6
+      },
+      "writes": {
+        "cycle_reads": 1,
+        "receipts": 1
+      }
+    },
+    "sqlite-exact-before-refund": {
+      "external": {
+        "bytes": 0,
+        "units": 0
+      },
+      "frozen": false,
+      "reservations": 2,
+      "settled": 2,
+      "state": "6e0faa766c39f3340aedb284a8380d9333a22cb233689c7feff100d31add42b4",
+      "total": {
+        "bytes": 4,
+        "units": 3
+      },
+      "writes": {
+        "cycle_reads": 1,
+        "cycles": 1,
+        "receipts": 1
+      }
+    },
+    "sqlite-exact-concurrent": {
+      "external": {
+        "bytes": 0,
+        "units": 0
+      },
+      "frozen": false,
+      "reservations": 2,
+      "settled": 1,
+      "state": "7f7088a7cb24a1f0564840031f341067e37cdb148fe5c28857524c5e43985fda",
+      "total": {
+        "bytes": 8,
+        "units": 6
+      },
+      "writes": {
+        "cycle_reads": 1,
+        "receipts": 1
+      }
+    },
+    "sqlite-exact-failure": {
+      "decisions": [],
+      "error": "injected receipts",
+      "external": {
+        "bytes": 0,
+        "units": 0
+      },
+      "frozen": false,
+      "reservations": 2,
+      "settled": 0,
+      "state": "498c20b8fa9558fac098408b1eabca8e76105f0ff4cba6a1e7300b5d471d18b7",
+      "total": {
+        "bytes": 8,
+        "units": 6
+      },
+      "writes": {
+        "cycle_reads": 1,
+        "receipts": 1
+      }
+    },
+    "sqlite-frozen-exact": {
+      "decisions": [
+        [
+          "frozen",
+          null,
+          false
+        ]
+      ],
+      "error": null,
+      "external": {
+        "bytes": 0,
+        "units": 0
+      },
+      "frozen": true,
+      "reservations": 2,
+      "settled": 2,
+      "state": "e133f53e0e2daf9b36c6d3dba501159f97ea5b8437fded46846f9231ef705c07",
+      "total": {
+        "bytes": 8,
+        "units": 7
+      },
+      "writes": {
+        "cycle_reads": 1,
+        "receipts": 1
+      }
+    },
+    "sqlite-offset-overrun": {
+      "decisions": [
+        [
+          "frozen",
+          null,
+          false
+        ]
+      ],
+      "error": null,
+      "external": {
+        "bytes": 0,
+        "units": 0
+      },
+      "frozen": true,
+      "reservations": 2,
+      "settled": 2,
+      "state": "175b15733af2209920f2c9a023f64751624ac6540e4fc7940385b327d64783dd",
+      "total": {
+        "bytes": 8,
+        "units": 6
+      },
+      "writes": {
+        "cycle_reads": 1,
+        "cycles": 1,
+        "receipts": 1
+      }
+    },
+    "sqlite-refund": {
+      "decisions": [],
+      "error": null,
+      "external": {
+        "bytes": 0,
+        "units": 0
+      },
+      "frozen": false,
+      "reservations": 2,
+      "settled": 2,
+      "state": "59e411a072fd4be521b07788136992884a3ef583c5dbec5f186c635420705170",
+      "total": {
+        "bytes": 4,
+        "units": 3
+      },
+      "writes": {
+        "cycle_reads": 1,
+        "cycles": 1,
+        "receipts": 1
+      }
+    },
+    "sqlite-refund-cycle-failure": {
+      "decisions": [],
+      "error": "injected cycles",
+      "external": {
+        "bytes": 0,
+        "units": 0
+      },
+      "frozen": false,
+      "reservations": 2,
+      "settled": 0,
+      "state": "498c20b8fa9558fac098408b1eabca8e76105f0ff4cba6a1e7300b5d471d18b7",
+      "total": {
+        "bytes": 8,
+        "units": 6
+      },
+      "writes": {
+        "cycle_reads": 1,
+        "cycles": 1,
+        "receipts": 1
+      }
+    },
+    "sqlite-zero-exact": {
+      "decisions": [
+        [
+          "admitted",
+          "reuse",
+          true
+        ]
+      ],
+      "error": null,
+      "external": {
+        "bytes": 0,
+        "units": 0
+      },
+      "frozen": false,
+      "reservations": 2,
+      "settled": 2,
+      "state": "0ac960c697e0a695a7d2d026cbc61a8fe59395afe66f5493d1adb6dc76c85c1c",
+      "total": {
+        "bytes": 0,
+        "units": 0
+      },
+      "writes": {
+        "cycle_reads": 1,
+        "receipts": 1
+      }
+    },
+    "sqlite-zero-limit": {
+      "decisions": [
+        [
+          "admitted",
+          "reuse",
+          true
+        ],
+        [
+          "admitted",
+          "reuse",
+          true
+        ],
+        [
+          "deferred",
+          null,
+          false
+        ]
+      ],
+      "error": null,
+      "external": {
+        "bytes": 0,
+        "units": 0
+      },
+      "frozen": false,
+      "reservations": 2,
+      "settled": 0,
+      "state": "de8922c4c849dc7ff6da026b60094ddb00a1388024ae323fc6a5c743147b010e",
+      "total": {
+        "bytes": 0,
+        "units": 0
+      },
+      "writes": {
+        "cycle_reads": 1,
+        "reservations": 1
+      }
+    }
+  },
+  "suite": "skip-exact-settlement-cycle-reads",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
