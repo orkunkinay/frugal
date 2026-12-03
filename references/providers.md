@@ -23,6 +23,8 @@ Repository discovery reports configurations, SDK dependencies and imports, and s
 
 ### [Price Cloudflare Queues](providers-cloudflare.md#price-cloudflare-queues)
 
+### [Find declared D1 bindings](providers-cloudflare.md#find-declared-d1-bindings)
+
 ### [Import measured D1 statement rows](providers-cloudflare.md#import-measured-d1-statement-rows)
 
 ### [Price monthly D1 inventory](providers-cloudflare.md#price-monthly-d1-inventory)
