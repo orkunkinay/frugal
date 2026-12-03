@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "suites": {
+    "hash-prefixed-typescript-aliases": {
+      "scenarios": ["named", "wildcard", "slash", "dynamic", "masked", "unconfigured", "malformed", "nearest-scope", "relative"],
+      "quality": "Link hash-prefixed imports only through a configured local TypeScript path. Preserve nearest-scope rules, ordinary relative imports, inactive source, unsupported raw package maps, and malformed specifiers. Require traced provider evidence and reverse impact without changing source reads or unrelated scan output.",
+      "paths": ["named", "wildcard", "slash", "dynamic", "relative"],
+      "linked": {
+        "imports": [["file:app/api/cost/route.ts", "file:lib/cost.ts"]],
+        "providers": ["ai-api"],
+        "findings": ["provider-call"],
+        "affected": ["app/api/cost/route.ts"]
+      },
+      "unlinked": {"imports": [], "providers": [], "findings": [], "affected": []}
+    }
+  }
+}

@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "hash-prefixed-typescript-aliases": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
+                                        "engine/git_access.py"),
     "bounded-alias-prefix-screen": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
                                     "engine/git_access.py", "benchmarks/rsi_import_resolution_reuse.py"),
     "durable-object-rpc-session-shapes": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
@@ -518,6 +520,7 @@ SUITES = {
     "durable-object-rpc-session-shapes": ("rsi/durable-rpc-sessions-protocol-v1.json",
                                          "benchmarks/rsi_durable_rpc_sessions.py"),
     "bounded-alias-prefix-screen": ("rsi/alias-prefix-screen-protocol-v1.json", "benchmarks/rsi_alias_prefix_screen.py"),
+    "hash-prefixed-typescript-aliases": ("rsi/hash-path-alias-protocol-v1.json", "benchmarks/rsi_hash_path_alias.py"),
     "durable-object-compute-tariff": ("rsi/durable-object-compute-protocol-v1.json", "benchmarks/rsi_durable_object_tariff.py"),
     "support-larger-legacy-lesson-snapshots": ("rsi/legacy-lesson-snapshot-protocol-v1.json", "benchmarks/rsi_legacy_lesson_snapshots.py"),
     "bounded-archived-lesson-search": ("rsi/archived-lesson-search-protocol-v1.json", "benchmarks/rsi_archived_lesson_search.py"),
@@ -1514,6 +1517,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None, wo
             from benchmarks.rsi_alias_prefix_screen import compare as compare_alias_prefixes
 
             passed = compare_alias_prefixes(rows, reference, contract)
+        elif suite == "hash-prefixed-typescript-aliases":
+            from benchmarks.rsi_hash_path_alias import compare as compare_hash_aliases
+
+            passed = compare_hash_aliases(rows, reference, contract)
         elif suite == "durable-object-paired-duration-bounds":
             from benchmarks.rsi_durable_paired_duration import compare as compare_durable_paired_duration
 
