@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "suites": {
+    "rounded-crossover-boundary-refinement": {
+      "scenarios": ["r2-blocks", "million-wide", "declining", "fractional-blocks", "sparse-oscillation", "dense-oscillation", "bounded-walk", "capped", "seeded"],
+      "quality": "Refine only bounded billing-block stretches. A continuous comparison within one rounded block must agree with the exact whole-demand oracle. Recover large practical ranges without enumerating their demand points, and leave dense unresolved intervals or missing tariff coverage unknown.",
+      "seed": 445127,
+      "trials": 80,
+      "segment_budget": 24,
+      "r2_evaluation_limit": 30,
+      "expected": {
+        "r2-blocks": {"bands": [[0, 500000, "higher"], [500001, 1000000000000, "lower"]], "unresolved": 0, "saved": 1000000},
+        "million-wide": {"bands": [[0, 0, "lower"], [1, 388888, "higher"], [388889, 1000000000000, "lower"]], "unresolved": 0, "saved": 750000},
+        "declining": {"bands": [[0, 13, "lower"], [14, 20, "higher"]], "oracle": [21, 0], "unresolved": 0},
+        "fractional-blocks": {"oracle": [11, 0], "unresolved": 0},
+        "sparse-oscillation": {"oracle": [31, 0], "unresolved": 0},
+        "dense-oscillation": {"bands": [[0, 1000000000000, "unknown"]], "unresolved": 1000000000001},
+        "bounded-walk": {"oracle": [0, 0], "unresolved": 31},
+        "capped": {"bands": [[0, 9, "unknown"]], "unresolved": 10}
+      }
+    }
+  }
+}

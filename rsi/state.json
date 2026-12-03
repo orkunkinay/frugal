@@ -1122,6 +1122,24 @@
       "status": "accepted",
       "suite": "robust-budget-reading-order"
     },
+    "rounded-crossover-boundary-refinement": {
+      "estimate": {
+        "confidence": ".89",
+        "effort_usd": 2,
+        "experiment_usd": 0,
+        "generalisability": ".83",
+        "impact_usd": 74,
+        "implementation_usd": 5,
+        "information_usd": 25,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 58,
+        "tokens": 8000
+      },
+      "hypothesis": "A wide uncertain price band can contain very few billing-block changes. Split it at those changes and solve each remaining continuous comparison without visiting every demand reading.",
+      "status": "queued",
+      "suite": "rounded-crossover-boundary-refinement"
+    },
     "rounded-demand-crossover-bounds": {
       "baseline_commit": "6eb50772a530fc63b70eb0cf30cd074e1d2c2c74",
       "estimate": {
