@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "suites": {
+    "support-larger-legacy-lesson-snapshots": {
+      "scenarios": ["large-history", "active-cap", "malformed", "exact-lookup"],
+      "quality": "Apply the current lesson count cap only to active memory. Read valid older snapshots under the existing Git byte and revision bounds. Preserve malformed-history handling and exact ID recovery.",
+      "prior": {
+        "large-history": {"ids": [], "reason": "incomplete-local-history", "scanned": 2, "git": ["log", "cat-file", "cat-file"]},
+        "active-cap": {"error": "invalid-active-count", "git": []},
+        "malformed": {"ids": [], "reason": "incomplete-local-history", "scanned": 2, "git": ["log", "cat-file", "cat-file"]},
+        "exact-lookup": {"state": "historical", "found": "old", "scanned": 3, "git": ["log", "cat-file", "cat-file"]}
+      },
+      "expected": {
+        "large-history": {"ids": ["old", "retired"], "reason": "complete", "scanned": 3, "git": ["log", "cat-file", "cat-file"]},
+        "active-cap": {"error": "invalid-active-count", "git": []},
+        "malformed": {"ids": [], "reason": "incomplete-local-history", "scanned": 2, "git": ["log", "cat-file", "cat-file"]},
+        "exact-lookup": {"state": "historical", "found": "old", "scanned": 3, "git": ["log", "cat-file", "cat-file"]}
+      }
+    }
+  }
+}
