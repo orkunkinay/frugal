@@ -621,29 +621,6 @@
       "status": "accepted",
       "suite": "guided-metered-product-lesson-scope"
     },
-    "guided-vercel-image-context": {
-      "baseline_commit": "03ccf672629eddb959b3f43a5ce8c4d47b21472f",
-      "estimate": {
-        "confidence": ".95",
-        "effort_usd": 4,
-        "experiment_usd": 0,
-        "generalisability": ".95",
-        "impact_usd": 125,
-        "implementation_usd": 10,
-        "information_usd": 52,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 54,
-        "tokens": 6100
-      },
-      "evidence": "rsi/evidence/guided-vercel-image-context.json",
-      "evidence_sha256": "f23ecaac37797d4073bfdca21634a083f93bbd8eabf8238378ca19bb595bb0a8",
-      "experiment_elapsed_ms": "4",
-      "hypothesis": "Use native image configuration evidence to route image-meter guidance without surfacing it on generic Vercel scans or unsupported custom transformation calls. Keep explicit queries and byte-budget controls intact.",
-      "protocol_anchor": "30796d4568cef1cddb6c6965d777d4be75edadba",
-      "status": "accepted",
-      "suite": "guided-vercel-image-context"
-    },
     "inactive-credit-pool-screening": {
       "baseline_commit": "5dbed29e8035b8f63924ba92739e0adb700d47cd",
       "estimate": {
@@ -1231,29 +1208,6 @@
       "protocol_anchor": "5750fc8b4b244bc584e185cb2b3318d4c8c8f0d0",
       "status": "accepted",
       "suite": "structural-financial-pair-screening"
-    },
-    "supabase-drain-packaged-cost": {
-      "baseline_commit": "71d29170b5a399f3b289d2f79cdcdae5396f76ee",
-      "estimate": {
-        "confidence": ".97",
-        "effort_usd": 4,
-        "experiment_usd": 0,
-        "generalisability": ".95",
-        "impact_usd": 185,
-        "implementation_usd": 7,
-        "information_usd": 44,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 50,
-        "tokens": 5500
-      },
-      "evidence": "rsi/evidence/supabase-drain-packaged-cost.json",
-      "evidence_sha256": "e826856b31e7eb4dde4f63b3ddfab5c4ddfe5af6615ebf84e81d575b1318e3af",
-      "experiment_elapsed_ms": "1",
-      "hypothesis": "Supabase's current Log Drain prices charge configured hours and independently packaged events. Test when pooling separate drains understates cost, keep egress outside the add-on scope, and use the posted precision without claiming invoice rounding.",
-      "protocol_anchor": "95540b2de29af90df9a597c61e22b9ea35abd3ec",
-      "status": "accepted",
-      "suite": "supabase-drain-packaged-cost"
     },
     "token-usage-partition-handoff": {
       "baseline_commit": "dab062c51bf39c8bcb6ec1fbde1923fbec492fdd",

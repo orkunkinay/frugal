@@ -275,17 +275,6 @@
         "overhead"
       ]
     },
-    "event-conditioned-forecast": {
-      "conditions": "Use only as an explicit scenario and retain the default. Independently check whether and when the change occurred.",
-      "evidence": "rsi/evidence/event-forecast.json",
-      "lesson": "Schedule inputs removed forecast error in two deliberately matching synthetic cases and added error when an event was cancelled.",
-      "status": "validated",
-      "tags": [
-        "forecast",
-        "growth",
-        "traffic"
-      ]
-    },
     "explicit-python-model-retry-layers": {
       "conditions": "Use the finding to check your installed SDK and physical attempts. The detector resolves direct module-scope SDK clients and specific loop and handler shapes. Preserve recovery and avoid treating attempts as billed tokens.",
       "evidence": "rsi/evidence/python-nested-model-retry-signal.json",
@@ -494,7 +483,7 @@
     "quote-reviewed-whole-meter-partitions": {
       "conditions": "Call quote-usage-bounds only after reviewing disjoint meters, one account and unit per group, and one exact total. Account budgets require trusted coverage, fresh prices, and no unidentified charges. Nonlinear or mixed-credit groups keep wider independent bounds.",
       "evidence": "rsi/evidence/reviewed-usage-partition-quotes.json",
-      "lesson": "The local budget gate resolved the synthetic case with a range of $47–$227 instead of $7–$287. Twenty-one controls covered missing and stale tariffs, separate account credits, invalid relationships, exact fractional charges, and the ordinary quote path.",
+      "lesson": "The local budget gate resolved the synthetic case with a range of $47\u2013$227 instead of $7\u2013$287. Twenty-one controls covered missing and stale tariffs, separate account credits, invalid relationships, exact fractional charges, and the ordinary quote path.",
       "status": "validated",
       "tags": [
         "billing",
@@ -773,23 +762,6 @@
         "cdn-capacity",
         "bandwidth",
         "billing"
-      ]
-    },
-    "vercel-images-share-compute-credit": {
-      "conditions": "Use metered image pricing and a single Vercel account invoice scope. Use reviewed provider cache units and region. Billed cache reads require global retrieval, and transfer, delivery, legacy pricing and location differences require review.",
-      "evidence": "rsi/evidence/vercel-image-optimization-tariff.json",
-      "lesson": "The dated fixture priced 100,000 image transformations and one million each of cache read and write units at $9.40 before credit in iad1. Adding 300 GB of origin transfer used the same $20 credit, leaving a modeled single-seat total of $27.40. Omitted cache writes left the total unknown.",
-      "requires_evidence_topics": [
-        "vercel-images",
-        "images"
-      ],
-      "status": "validated",
-      "tags": [
-        "vercel",
-        "images",
-        "caching",
-        "billing",
-        "vercel-images"
       ]
     },
     "vercel-schedule-types": {
