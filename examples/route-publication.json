@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "scope": "public-event-catalog",
+  "reference": {
+    "generation": "catalog-7",
+    "route_keys": ["/events/one", "/events/two", "/events/three"]
+  },
+  "publication": {
+    "generation": "catalog-7",
+    "coverage": "complete",
+    "route_keys": ["/events/three", "/events/one", "/events/two"]
+  }
+}
