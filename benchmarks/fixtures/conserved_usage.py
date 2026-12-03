@@ -2,6 +2,8 @@
 
 from fractions import Fraction
 
+from engine.usage_partitions import linear_charge_bounds
+
 
 def cost_bounds(buckets, total, credit):
     if type(total) is not int or total < 0 or not 1 <= len(buckets) <= 64:
@@ -14,20 +16,6 @@ def cost_bounds(buckets, total, credit):
     if any(type(low) is not int or type(high) is not int or not 0 <= low <= high
            for low, high, _ in buckets) or credit < 0 or any(rate < 0 for rate in rates):
         raise ValueError("expected ordered whole bounds and nonnegative rates and credit")
-    left = total - sum(low for low, _, _ in buckets)
-    offered = sorted((rate, high - low) for (low, high, _), rate in zip(buckets, rates, strict=True))
-    if not 0 <= left <= sum(room for _, room in offered):
-        raise ValueError("usage buckets cannot account for the supplied total")
-    mandatory = sum(low * rate for (low, _, _), rate in zip(buckets, rates, strict=True))
-
-    def charge(order):
-        remaining, cost = left, mandatory
-        for rate, room in order:
-            take = min(remaining, room)
-            cost += take * rate
-            remaining -= take
-            if not remaining:
-                break
-        return max(Fraction(0), cost - credit)
-
-    return charge(offered), charge(reversed(offered))
+    buckets = [(low, high, rate) for (low, high, _), rate in zip(buckets, rates, strict=True)]
+    low, high = linear_charge_bounds(buckets, total)
+    return max(Fraction(0), low - credit), max(Fraction(0), high - credit)

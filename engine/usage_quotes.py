@@ -53,17 +53,27 @@ def reading_interval(item, limits):
     return (ZERO, None) if value is None else (value, value)
 
 
-def accounted_bounds(profiles, accounts, usage, bounds, metadata, *, preserve_credit_for=None, curves=None):
+def accounted_bounds(profiles, accounts, usage, bounds, metadata, *, preserve_credit_for=None, curves=None,
+                     partitions=None):
     total_low = total_high = Fraction(0)
     remaining_credit = Fraction(0), Fraction(0)
     missing = []
     grouped = usage_by_account(accounts, usage)
+    covered, partition_charges = partitions if partitions is not None else ((), {})
     for alias, account in metadata["accounts"].items():
         profile = profiles[accounts[alias]]
         credit = Fraction(number(profile.get("credit", 0)))
         gross_low = gross_high = eligible_low = eligible_high = Fraction(0)
+        for lower, upper, eligible in partition_charges.get(alias, ()):
+            gross_low += lower
+            gross_high += upper
+            if eligible:
+                eligible_low += lower
+                eligible_high += upper
         for meter, item in sorted(grouped.get(alias, {}).items()):
             key = f"{alias}/{meter}"
+            if key in covered:
+                continue
             low, high = reading_interval(item, bounds.get(key))
             rate = profile["meters"].get(meter)
             if curves is None:
@@ -121,25 +131,42 @@ def quote_usage_bounds(document, profiles, as_of=None, *, require_budget=False):
     review, accounts, cap, metadata = prepare_usage(document, profiles, as_of, require_budget=require_budget)
     low = high = None
     missing = []
+    bounds = review.get("usage_bounds", {})
+    partitions = partition_info = None
+    if "usage_partitions" in document:
+        from .usage_partitions import priced_partitions, reviewed_partitions
+
+        reviewed = reviewed_partitions(document["usage_partitions"], accounts, review["usage"], bounds)
+        applied = 0
+        if not metadata["stale"]:
+            partitions = priced_partitions(reviewed, profiles, accounts)
+            applied = sum(len(values) for values in partitions[1].values())
+        partition_info = dict(applied=applied, unapplied=len(reviewed) - applied)
     if not metadata["stale"]:
-        low, high, missing, _ = accounted_bounds(profiles, accounts, review["usage"], review.get("usage_bounds", {}), metadata)
+        low, high, missing, _ = accounted_bounds(profiles, accounts, review["usage"], bounds, metadata,
+                                                 partitions=partitions)
         if missing or review["coverage"] != "complete":
             high = None
     status = budget_status(None if cap is None else Fraction(cap), low, high)
 
     tariffs = {alias: {key: entry[key] for key in ("profile", "retrieved", "sources")}
                for alias, entry in metadata["accounts"].items()}
-    return dict(version=1, kind="projected", scope=review["scope"], coverage=review["coverage"],
-                currency=metadata["currency"], as_of=metadata["as_of"], pricing_stale=bool(metadata["stale"]),
-                tariffs=tariffs, missing_upper=missing, charges=dict(
-                    low=None if low is None else decimal_bound(low),
-                    high=None if high is None else decimal_bound(high, upper=True)),
-                budget=None if cap is None else dict(limit=cap, status=status))
+    result = dict(version=1, kind="projected", scope=review["scope"], coverage=review["coverage"],
+                  currency=metadata["currency"], as_of=metadata["as_of"], pricing_stale=bool(metadata["stale"]),
+                  tariffs=tariffs, missing_upper=missing, charges=dict(
+                      low=None if low is None else decimal_bound(low),
+                      high=None if high is None else decimal_bound(high, upper=True)),
+                  budget=None if cap is None else dict(limit=cap, status=status))
+    if partition_info is not None:
+        result["usage_partitions"] = partition_info
+    return result
 
 
 
 def prepare_budget_evaluator(document, profiles, as_of=None):
     """Reuse validated account metadata and tariff curves for exact reading sets."""
+    if "usage_partitions" in document:
+        raise ValueError("budget reading plans require independent meter limits")
     review, accounts, cap, metadata = prepare_usage(document, profiles, as_of, require_budget=True)
     if metadata["stale"]:
         return lambda readings: "unknown"
@@ -195,6 +222,8 @@ def first_status_at_least(evaluate, first, last, wanted):
 
 def prepare_budget_reading_thresholds(document, profiles, key, first, last, as_of=None):
     """Find whole-unit readings that can settle a budget without re-pricing other usage."""
+    if "usage_partitions" in document:
+        raise ValueError("budget reading thresholds require independent meter limits")
     if type(first) is not int or type(last) is not int or not 0 <= first <= last <= 10**12:
         raise ValueError("observation search requires an ordered whole-unit range")
     review, accounts, raw_cap, metadata = prepare_usage(document, profiles, as_of, require_budget=True)
