@@ -484,6 +484,7 @@
       "suite": "d1-query-row-evidence"
     },
     "d1-storage-database-tariff": {
+      "baseline_commit": "a22f1c3426d10f31710d93422c7b80c244e51c93",
       "estimate": {
         "confidence": ".94",
         "effort_usd": 1,
@@ -497,8 +498,12 @@
         "seconds": 16,
         "tokens": 2200
       },
+      "evidence": "rsi/evidence/d1-storage-database-tariff.json",
+      "evidence_sha256": "07852ce51b021977fc5f5b1ce3091d74be0ea5bb6ec163e5accbce24b3f4abca",
+      "experiment_elapsed_ms": "1",
       "hypothesis": "Add dated D1 storage and full-month database tariffs so reviewed inventory changes can be evaluated alongside row charges and one Workers fee.",
-      "status": "queued",
+      "protocol_anchor": "29f005edbff613e8f42d678a745cee3a02cd1dde",
+      "status": "accepted",
       "suite": "d1-storage-database-tariff"
     },
     "decision-led-joint-credit-refinement": {
