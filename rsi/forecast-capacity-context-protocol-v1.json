@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "suites": {
+    "forecast-and-peak-reference-context": {
+      "scenarios": [
+        "content",
+        "tokens"
+      ],
+      "moves": {
+        "Billing-cycle forecast": "forecasting.md",
+        "Replay historical workload mixes": "forecasting.md",
+        "Forecast a scheduled event": "forecasting.md",
+        "Bound shared peak usage": "peak-capacity.md",
+        "Schedule one job within peak capacity": "peak-capacity.md",
+        "Combine jobs on one worker": "peak-capacity.md"
+      },
+      "tokenizer_version": "0.12.0",
+      "encodings": [
+        "o200k_base",
+        "cl100k_base"
+      ],
+      "max_added_skill_tokens": 38,
+      "max_percent": {
+        "core": 80,
+        "forecasting": 40,
+        "peak-capacity": 32
+      },
+      "quality": "Retain all topic text and existing navigation anchors, and change only routing in the core skill. The forecast, peak planning and ordinary modeling paths load less text in both pinned vocabularies. Require every moved section and direct local link to be reachable."
+    }
+  }
+}

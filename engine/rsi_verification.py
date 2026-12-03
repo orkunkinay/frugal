@@ -13,6 +13,9 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "forecast-and-peak-reference-context": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
+                                            "engine/git_access.py", "benchmarks/rsi_model_reference_paths.py",
+                                            "benchmarks/rsi_provider_reference_paths.py"),
     "serial-worker-headroom-scheduling": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
                                            "engine/git_access.py", "benchmarks/rsi_phase_headroom.py"),
     "reuse-shared-headroom-profile": ("benchmarks/frozen.py", "engine/git_evidence.py", "benchmarks/frozen_checked.py",
@@ -549,6 +552,8 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "forecast-and-peak-reference-context": ("rsi/forecast-capacity-context-protocol-v1.json",
+                                            "benchmarks/rsi_forecast_capacity_context.py"),
     "serial-worker-headroom-scheduling": ("rsi/serial-worker-headroom-protocol-v1.json",
                                            "benchmarks/rsi_serial_worker_headroom.py"),
     "reuse-shared-headroom-profile": ("rsi/shared-headroom-profile-protocol-v1.json",
@@ -1630,6 +1635,10 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None, wo
             from benchmarks.rsi_node_provider_aliases import compare as compare_node_providers
 
             passed = compare_node_providers(rows, reference, contract)
+        elif suite == "forecast-and-peak-reference-context":
+            from benchmarks.rsi_forecast_capacity_context import compare as compare_capacity_context
+
+            passed = compare_capacity_context(rows, reference, contract)
         elif suite == "serial-worker-headroom-scheduling":
             from benchmarks.rsi_serial_worker_headroom import compare as compare_serial_headroom
 
