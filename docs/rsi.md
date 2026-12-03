@@ -684,6 +684,8 @@ A stricter reading-order prototype checked each reviewed outcome before recommen
 
 Preparing the tariffs once per scenario set preserved the selected plan and budget result in all 100 paired cases. Pricing metadata preparations fell from 1,858 to 100. The two-account control went from 28 meter curve compilations to four and prepared seven bounds evaluations with one tariff snapshot. The full paired suite took 1.54 seconds, including the independent reference and both implementations. [Prepared tariff evidence](../rsi/evidence/prepared-robust-reading-plan.json)
 
+A conserved-total prototype priced an unknown split across known linear rates. When two counters represented the same 60 units, independent limits gave a modeled $0–$280 range. Applying the shared total yielded $40–$220 after credit, enough to decide both a $250 cap and a $30 cap. All 100 generated cases matched exhaustive allocation, and 34 of 42 independently uncertain cases became conclusive. The trillion-unit case used three capacities with no unit enumeration. The paired run took 23 ms. The prototype assumes nonoverlapping counters and common credit eligibility. [Allocation evidence](../rsi/evidence/conserved-linear-usage-charges.json)
+
 Full and focused scans now point to direct Next.js image value imports, including the image props helper. Six positive fixtures gained locations, four other fixtures stayed empty, and the large fixture reported 64 locations and three omitted. File reads, providers, graph, findings and compact output stayed identical. The paired suite took 27 ms. The import identifies where to check loaders and image settings before estimating usage. [Paired discovery evidence](../rsi/evidence/next-image-import-evidence.json)
 
 A local batch-order experiment compared FIFO, tenant rotation and dominant resource share for two resource limits. It selected broader optional service in 38 of 100 generated batches, and all 99 feasible batches kept at least the FIFO completion count. One case could not fit its mandatory work. In a named replay, eight jobs served three tenants instead of one at the same usage. In the adverse replay a broader order would have completed only three jobs, so it kept FIFO at eight. The named accepted orders passed through the existing SQLite governor, and the paired suite took 24 ms. It covers already-ready batches with known costs. Global fairness, workload value, live deadlines and production contention require separate evidence. [Batch coverage evidence](../rsi/evidence/bounded-batch-service-coverage.json) · [Dominant Resource Fairness](https://www.usenix.org/conference/nsdi11/dominant-resource-fairness-fair-allocation-multiple-resource-types)
@@ -974,6 +976,7 @@ python3 benchmarks/rsi_robust_reading_order.py --anchor bc2747f --baseline 3ebed
 python3 benchmarks/rsi_prepared_reading_plan.py --anchor b2a4dae --baseline 0c04b33
 python3 benchmarks/rsi_next_image_imports.py --anchor fd8b2e5 --baseline d1280e6
 python3 benchmarks/rsi_short_plan_search.py --anchor 4576892 --baseline 81d21f7
+python3 benchmarks/rsi_conserved_usage.py --anchor 914a7da --baseline c27e8d1
 ```
 
 The two-backend runtime suites use Psycopg 3 in the selected Python environment and PostgreSQL's `initdb`, `pg_ctl` and `psql`. They use disposable databases over private local sockets.
