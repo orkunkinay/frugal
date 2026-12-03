@@ -1,0 +1,51 @@
+{
+  "baseline_commit": "d438a8842840048f310f544d3008e22c3f85f7c5",
+  "candidate_base": "96925c3873a7f7222611ec780a75e63d0af5bd34",
+  "candidate_dirty": false,
+  "elapsed_ms": 457,
+  "passed": true,
+  "protocol_anchor": "c8aed65b8ea94cda88c3e171191d1327b771dfaf",
+  "protocol_digest": "98d1e3bf5000479cd3e483a5ce2c771dba31eea49d4e9ef4d98824bae19587f3",
+  "rows": {
+    "active-cap": {
+      "error": "invalid-active-count",
+      "git": []
+    },
+    "exact-lookup": {
+      "found": "old",
+      "git": [
+        "log",
+        "cat-file",
+        "cat-file"
+      ],
+      "scanned": 3,
+      "state": "historical"
+    },
+    "large-history": {
+      "git": [
+        "log",
+        "cat-file",
+        "cat-file"
+      ],
+      "ids": [
+        "old",
+        "retired"
+      ],
+      "reason": "complete",
+      "scanned": 3
+    },
+    "malformed": {
+      "git": [
+        "log",
+        "cat-file",
+        "cat-file"
+      ],
+      "ids": [],
+      "reason": "incomplete-local-history",
+      "scanned": 2
+    }
+  },
+  "suite": "support-larger-legacy-lesson-snapshots",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

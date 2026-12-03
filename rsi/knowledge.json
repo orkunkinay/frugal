@@ -300,7 +300,7 @@
       ]
     },
     "find-archived-lessons-by-explicit-topic": {
-      "conditions": "Use a local checkout and explicit tags for historical research. Review the cited revision and evidence before applying old advice. The search has a revision and byte limit, excludes active IDs and returns only the latest known version of each archived lesson.",
+      "conditions": "Use a local checkout and explicit tags for historical research. Review the cited revision and evidence before applying old advice. The search has a revision and byte limit, excludes active IDs and returns only the latest known version of each archived lesson. The active lesson count does not cap a valid historical snapshot. The byte and revision bounds still apply.",
       "evidence": "rsi/evidence/bounded-archived-lesson-search.json",
       "lesson": "Seven controls recovered eligible archived knowledge in three Git commands. A newer rejection stayed excluded under a validated-only search, malformed newer snapshots stopped traversal and the archived result honored the lesson byte cap.",
       "status": "validated",
