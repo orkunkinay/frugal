@@ -1,0 +1,182 @@
+{
+  "calls_per_sample": 200,
+  "kind": "local-profile",
+  "platform": "Darwin arm64",
+  "python": "3.13.0",
+  "repeats": 12,
+  "results": {
+    "capped-all-fit": {
+      "allocated": {
+        "coverage": 7,
+        "cpu_median_us": 26.5825,
+        "cpu_samples_us": [
+          26.595,
+          28.365,
+          26.44,
+          26.98,
+          26.135,
+          27.08,
+          26.72,
+          26.11,
+          26.125,
+          26.87,
+          26.57,
+          25.82
+        ],
+        "lesson_bytes": 1144,
+        "peak_python_bytes": 5955
+      },
+      "greedy": {
+        "coverage": 7,
+        "cpu_median_us": 25.674999999999997,
+        "cpu_samples_us": [
+          26.07,
+          25.565,
+          26.145,
+          26.075,
+          28.04,
+          25.47,
+          25.65,
+          25.7,
+          25.43,
+          25.36,
+          25.2,
+          25.945
+        ],
+        "lesson_bytes": 1144,
+        "peak_python_bytes": 6243
+      }
+    },
+    "capped-improves": {
+      "allocated": {
+        "coverage": 4,
+        "cpu_median_us": 27.927500000000002,
+        "cpu_samples_us": [
+          28.47,
+          27.575,
+          27.86,
+          29.04,
+          27.82,
+          28.65,
+          27.995,
+          27.405,
+          28.12,
+          28.05,
+          27.415,
+          27.31
+        ],
+        "lesson_bytes": 270,
+        "peak_python_bytes": 5955
+      },
+      "greedy": {
+        "coverage": 3,
+        "cpu_median_us": 21.5875,
+        "cpu_samples_us": [
+          22.065,
+          21.825,
+          21.845,
+          21.49,
+          21.45,
+          22.035,
+          21.37,
+          21.375,
+          21.275,
+          21.865,
+          21.685,
+          21.145
+        ],
+        "lesson_bytes": 876,
+        "peak_python_bytes": 6243
+      }
+    },
+    "maximum-width": {
+      "allocated": {
+        "coverage": 8,
+        "cpu_median_us": 215.455,
+        "cpu_samples_us": [
+          216.68,
+          210.355,
+          209.555,
+          215.55,
+          215.045,
+          220.555,
+          218.835,
+          215.36,
+          213.525,
+          213.23,
+          220.42,
+          216.745
+        ],
+        "lesson_bytes": 1058,
+        "peak_python_bytes": 13376
+      },
+      "greedy": {
+        "coverage": 6,
+        "cpu_median_us": 191.7,
+        "cpu_samples_us": [
+          192.38,
+          188.785,
+          188.78,
+          194.17,
+          194.615,
+          212.25,
+          211.16,
+          191.49,
+          190.94,
+          191.91,
+          191.105,
+          189.53
+        ],
+        "lesson_bytes": 1010,
+        "peak_python_bytes": 13376
+      }
+    },
+    "uncapped": {
+      "allocated": {
+        "coverage": 5,
+        "cpu_median_us": 11.3925,
+        "cpu_samples_us": [
+          13.545,
+          12.84,
+          13.695,
+          12.49,
+          11.06,
+          11.555,
+          11.38,
+          11.15,
+          11.38,
+          11.315,
+          11.225,
+          11.405
+        ],
+        "lesson_bytes": 1010,
+        "peak_python_bytes": 4678
+      },
+      "greedy": {
+        "coverage": 5,
+        "cpu_median_us": 11.434999999999999,
+        "cpu_samples_us": [
+          14.345,
+          12.24,
+          12.655,
+          11.78,
+          11.235,
+          11.475,
+          11.205,
+          11.395,
+          11.02,
+          11.37,
+          11.2,
+          12.565
+        ],
+        "lesson_bytes": 1010,
+        "peak_python_bytes": 4678
+      }
+    }
+  },
+  "revisions": {
+    "allocated": "4a33b757a6739db3d6d33a558f695aa14cadda2d",
+    "greedy": "6c4b3455b6169c768eac3cd10212194868b25883"
+  },
+  "version": 1
+}
