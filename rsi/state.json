@@ -138,29 +138,6 @@
       "status": "accepted",
       "suite": "bounded-cache-probe-exploration"
     },
-    "bounded-empty-queue-polling": {
-      "baseline_commit": "5f61704102f7a2347a8e5d82c4b519c987f891cc",
-      "estimate": {
-        "confidence": ".95",
-        "effort_usd": 4,
-        "experiment_usd": 0,
-        "generalisability": ".94",
-        "impact_usd": 173,
-        "implementation_usd": 10,
-        "information_usd": 60,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 59,
-        "tokens": 7600
-      },
-      "evidence": "rsi/evidence/bounded-empty-queue-polling.json",
-      "evidence_sha256": "ba1768e2ba5b879ce7dfb98bacd2ce86e6a7f815890a7b541c81c885b641b3f1",
-      "experiment_elapsed_ms": "7",
-      "hypothesis": "Empty queue reads cost money while a longer polling interval can delay delivery. Compare bounded empty backoff with both an equally fast and equally capped fixed cadence, preserving exact receipts and reporting latency trade-offs.",
-      "protocol_anchor": "e49fa87bb94ac806bbec3694d40c3bfd02843c2b",
-      "status": "accepted",
-      "suite": "bounded-empty-queue-polling"
-    },
     "bounded-exact-queue-search": {
       "baseline_commit": "81d21f7c52accbb4e69c45c06a3d49fb96f04467",
       "estimate": {
@@ -413,29 +390,6 @@
       "protocol_anchor": "914a7dad34c6eac654b79b3db1cceda41c870320",
       "status": "accepted",
       "suite": "conserved-linear-usage-charges"
-    },
-    "constrained-queue-pace-selection": {
-      "baseline_commit": "03685d29ba17cc3ade2634a03f4e729efbed3c8b",
-      "estimate": {
-        "confidence": ".96",
-        "effort_usd": 5,
-        "experiment_usd": 0,
-        "generalisability": ".94",
-        "impact_usd": 180,
-        "implementation_usd": 12,
-        "information_usd": 62,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 64,
-        "tokens": 8100
-      },
-      "evidence": "rsi/evidence/constrained-queue-pace-selection.json",
-      "evidence_sha256": "11870bb1a99debd0131fd445a46e4d167de8e10dd84b83c0af418559729dcb41",
-      "experiment_elapsed_ms": "240",
-      "hypothesis": "A small search over cadences can avoid more empty reads than an anecdotal shortlist if it enforces percentile and maximum delivery waits on every matched trace, including different arrival phases and outages.",
-      "protocol_anchor": "590c3b62b7daf43947f136dcc33d3836f6d9b106",
-      "status": "accepted",
-      "suite": "constrained-queue-pace-selection"
     },
     "continuous-marginal-meter-bounds": {
       "baseline_commit": "9ad931419bdd51a8b76eec406c380870ce685b0f",
@@ -891,29 +845,6 @@
       "protocol_anchor": "3872b7b7e9e5a582352a6f183d879dcb68a8ec02",
       "status": "accepted",
       "suite": "queue-per-message-chunk-accounting"
-    },
-    "r2-class-switch-shared-usage": {
-      "baseline_commit": "503ee03067a397cb1fa78b270593c6df9600c83b",
-      "estimate": {
-        "confidence": ".97",
-        "effort_usd": 4,
-        "experiment_usd": 0,
-        "generalisability": ".88",
-        "impact_usd": 178,
-        "implementation_usd": 13,
-        "information_usd": 56,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 56,
-        "tokens": 7800
-      },
-      "evidence": "rsi/evidence/r2-class-switch-shared-usage.json",
-      "evidence_sha256": "0dd16b14d9369425b31e39f967baccf6befd90711251fb8ae312d0edb33fbdc0",
-      "experiment_elapsed_ms": "349",
-      "hypothesis": "A lower Infrequent Access storage rate does not establish the cheaper architecture. Test monthly block position, shared allowances, returned bytes and matched demand using the existing comparison engine.",
-      "protocol_anchor": "21793504825d8632be20f3b1fb514588ed2e41aa",
-      "status": "accepted",
-      "suite": "r2-class-switch-shared-usage"
     },
     "r2-hidden-failure-charge-evidence": {
       "baseline_commit": "830c9c2c692236dbcbc5f321ec1bcb10a19f6a99",

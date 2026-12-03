@@ -289,21 +289,6 @@
         "supabase-log-drain"
       ]
     },
-    "empty-poll-cost-freshness": {
-      "conditions": "Use pull consumers with known poll capacity and one measured arrival trace per workload. The local model assumes immediate FIFO service with one worker and no failures. Compare both fixed baselines, and preserve delivery wait targets before choosing a cadence.",
-      "evidence": "rsi/evidence/bounded-empty-queue-polling.json",
-      "lesson": "Bounded empty backoff reduced 89 empty reads to 20 in a burst with 52 eventual deliveries. P95 wait rose from 5 to 7 seconds. The slow fixed cadence made nine empty reads but took 29 seconds at p95. Adaptive reduced empty reads in 98 of 100 generated cases versus fast fixed but raised p95 in 92.",
-      "requires_evidence_topics": [
-        "queues"
-      ],
-      "status": "validated",
-      "tags": [
-        "cloudflare",
-        "queues",
-        "background-jobs",
-        "freshness"
-      ]
-    },
     "event-conditioned-forecast": {
       "conditions": "Use only as an explicit scenario and retain the default. Independently check whether and when the change occurred.",
       "evidence": "rsi/evidence/event-forecast.json",
@@ -453,21 +438,6 @@
         "budget"
       ]
     },
-    "queue-cadence-with-freshness-gates": {
-      "conditions": "Use a set of representative arrival traces, including bursts, idle and recovery, with per-trace p95 and maximum wait. Trace sums weight each supplied window once. Immediate FIFO service and one planned outage per window are modeling assumptions.",
-      "evidence": "rsi/evidence/constrained-queue-pace-selection.json",
-      "lesson": "Searching 16 cadences reduced empty reads in 63 of 100 simulated trace sets versus the three-cadence shortlist. No tested cadence met all targets for 16 sets. Tight burst plus isolated traffic used 65 versus 185 empty reads with the same deliveries, while a loose idle-only window chose a fixed cadence.",
-      "requires_evidence_topics": [
-        "queues"
-      ],
-      "status": "validated",
-      "tags": [
-        "cloudflare",
-        "queues",
-        "background-jobs",
-        "freshness"
-      ]
-    },
     "queue-offload-costs-follow-the-payload": {
       "conditions": "Use equal logical delivery counts and payload bytes. Include retries, extra object writes and storage, shared R2 usage, and any downstream charges. Separately test immutable content, authorization, retention through retry horizons and failure recovery before implementation.",
       "evidence": "rsi/evidence/queue-payload-reference-total-cost.json",
@@ -492,22 +462,6 @@
         "billing",
         "budget",
         "measurement"
-      ]
-    },
-    "r2-class-switch-shared-usage": {
-      "conditions": "Review same-period account quantities, retrieval bytes and storage commitments. This comparison holds demand constant. Unknown or stale charges leave the choice unresolved.",
-      "evidence": "rsi/evidence/r2-class-switch-shared-usage.json",
-      "lesson": "A 1,000 GB R2 cohort cost $4.15 more to switch when it needed a new write block and $4.85 less when it fit an already billed block. Storage rates alone missed 67 of 90 seeded comparisons; combined account quotes matched all 90.",
-      "requires_evidence_topics": [
-        "r2"
-      ],
-      "status": "validated",
-      "tags": [
-        "cloudflare",
-        "storage",
-        "billing",
-        "optimization",
-        "r2"
       ]
     },
     "raw-usage-ranges-did-not-earn-integration": {
