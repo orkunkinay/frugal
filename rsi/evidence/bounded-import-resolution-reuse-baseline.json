@@ -1,0 +1,149 @@
+{
+  "candidate_base": "2d40d1dd2d907644d26a976f96ee87f7e335459d",
+  "candidate_dirty": false,
+  "elapsed_ms": 29,
+  "passed": null,
+  "protocol_anchor": "2d40d1dd2d907644d26a976f96ee87f7e335459d",
+  "protocol_digest": "bcafbeca3e114babfc48bcaf48b807aff54ea77fe2ee7b1a77e8a1f374811398",
+  "rows": {
+    "cap": [
+      {
+        "calls": 514,
+        "links": 2,
+        "python_calls": 0,
+        "report": "aecf1ee6b9c105f8ddebc0e026f04afd0bacf834d75b285d0c635fb1b7edf2e1",
+        "sources": 7,
+        "targets": [
+          "file:src/helper.ts"
+        ],
+        "truncated": false
+      },
+      {
+        "calls": 0,
+        "links": 0,
+        "python_calls": 0,
+        "report": "8e7a71f5fa7510c40d9e156c4a27574f930007ba29d4e2531d558bfb83549142",
+        "sources": 7,
+        "targets": [],
+        "truncated": false
+      }
+    ],
+    "python": [
+      {
+        "calls": 0,
+        "links": 2,
+        "python_calls": 4,
+        "report": "16b216b0b1a1117565cd7126812538f7c19122726621aa1c613edabefdde2c41",
+        "sources": 3,
+        "targets": [
+          "file:pkg/shared.py"
+        ],
+        "truncated": false
+      },
+      {
+        "calls": 0,
+        "links": 0,
+        "python_calls": 0,
+        "report": "1774a8ae02c99f1650df197cfbc9975de7292da3a44b8d73900221e747141f54",
+        "sources": 3,
+        "targets": [],
+        "truncated": false
+      }
+    ],
+    "refresh": [
+      {
+        "calls": 2,
+        "links": 2,
+        "python_calls": 0,
+        "report": "1340576fe7979898e72871a9e0d62e5877d3ac9a1d13dec3788758708decd34b",
+        "sources": 5,
+        "targets": [
+          "file:first/shared.ts"
+        ],
+        "truncated": false
+      },
+      {
+        "calls": 2,
+        "links": 2,
+        "python_calls": 0,
+        "report": "df5f8d42a1543c3c8b3f29890418a104d9fde6d4ac667feed3395be4d0dbd543",
+        "sources": 5,
+        "targets": [
+          "file:second/shared.ts"
+        ],
+        "truncated": false
+      }
+    ],
+    "repeated": [
+      {
+        "calls": 48,
+        "links": 32,
+        "python_calls": 0,
+        "report": "a4f21ce0484508ea83e82582857f397ba8be9503af034512591e254fa38b67b7",
+        "sources": 19,
+        "targets": [
+          "file:lib/shared.ts",
+          "file:src/helper.ts"
+        ],
+        "truncated": false
+      },
+      {
+        "calls": 0,
+        "links": 0,
+        "python_calls": 0,
+        "report": "48361d1ed269b25acd6f9e9cede9f054e9b1137c259d60d9d74bfb490839279f",
+        "sources": 19,
+        "targets": [],
+        "truncated": false
+      }
+    ],
+    "scopes": [
+      {
+        "calls": 12,
+        "links": 8,
+        "python_calls": 0,
+        "report": "4fc0a550f5764c0cb5088224b668709e7e1c500e295c6510b3c4a53140f5912f",
+        "sources": 10,
+        "targets": [
+          "file:left/deep/helper.ts",
+          "file:left/lib/shared.ts",
+          "file:right/deep/helper.ts",
+          "file:right/lib/shared.ts"
+        ],
+        "truncated": false
+      },
+      {
+        "calls": 0,
+        "links": 0,
+        "python_calls": 0,
+        "report": "ff428fb281f733fc97585c1330cec0acb63e3c1609d85a62fdd57bcd0ff7b975",
+        "sources": 10,
+        "targets": [],
+        "truncated": false
+      }
+    ],
+    "unique": [
+      {
+        "calls": 48,
+        "links": 0,
+        "python_calls": 0,
+        "report": "cb5723e3fc919f4e71b30e51a76c406030e9fd400339422b41a5c4fa0dd911cd",
+        "sources": 1,
+        "targets": [],
+        "truncated": false
+      },
+      {
+        "calls": 0,
+        "links": 0,
+        "python_calls": 0,
+        "report": "96a3171166d6afefaacd168a095f0dd101aafdf6ac85b8fe4dbdc7ab54f4476d",
+        "sources": 1,
+        "targets": [],
+        "truncated": false
+      }
+    ]
+  },
+  "suite": "bounded-import-resolution-reuse",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
