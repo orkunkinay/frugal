@@ -1,0 +1,208 @@
+{
+  "candidate_base": "96a7b1b551b17a1b60118f2de0098eafcd4134ed",
+  "candidate_dirty": false,
+  "elapsed_ms": 84,
+  "passed": null,
+  "protocol_anchor": "96a7b1b551b17a1b60118f2de0098eafcd4134ed",
+  "protocol_digest": "562135699b04b32b82fff906f584af24394d29d5108930801f0847c41a9a98d2",
+  "rows": {
+    "another-account": {
+      "budget": "uncertain",
+      "charges": [
+        "24",
+        "304"
+      ],
+      "missing": [],
+      "partitions": null
+    },
+    "cli": [
+      1,
+      {
+        "budget": "uncertain",
+        "charges": [
+          "7",
+          "287"
+        ],
+        "missing": [],
+        "partitions": null
+      },
+      true
+    ],
+    "cross-account": {
+      "budget": "above",
+      "charges": [
+        "234",
+        "514"
+      ],
+      "missing": [],
+      "partitions": null
+    },
+    "duplicate": {
+      "budget": "uncertain",
+      "charges": [
+        "7",
+        "287"
+      ],
+      "missing": [],
+      "partitions": null
+    },
+    "fee-missing": {
+      "budget": "uncertain",
+      "charges": [
+        "0",
+        null
+      ],
+      "missing": [
+        "team/fixed"
+      ],
+      "partitions": null
+    },
+    "fractional": {
+      "budget": "uncertain",
+      "charges": [
+        "7",
+        "287"
+      ],
+      "missing": [],
+      "partitions": null
+    },
+    "impossible": {
+      "budget": "uncertain",
+      "charges": [
+        "7",
+        "287"
+      ],
+      "missing": [],
+      "partitions": null
+    },
+    "incompatible-units": {
+      "budget": "uncertain",
+      "charges": [
+        "7",
+        "287"
+      ],
+      "missing": [],
+      "partitions": null
+    },
+    "known-member": {
+      "budget": "uncertain",
+      "charges": [
+        "17",
+        "257"
+      ],
+      "missing": [],
+      "partitions": null
+    },
+    "missing-rate": {
+      "budget": "uncertain",
+      "charges": [
+        "7",
+        null
+      ],
+      "missing": [
+        "team/b"
+      ],
+      "partitions": null
+    },
+    "mixed-rate": {
+      "budget": "uncertain",
+      "charges": [
+        "7",
+        "287"
+      ],
+      "missing": [],
+      "partitions": null
+    },
+    "ordinary": {
+      "budget": "uncertain",
+      "charges": [
+        "7",
+        "287"
+      ],
+      "missing": [],
+      "partitions": null
+    },
+    "partial": {
+      "budget": "uncertain",
+      "charges": [
+        "7",
+        null
+      ],
+      "missing": [],
+      "partitions": null
+    },
+    "rational-budget": {
+      "budget": "uncertain",
+      "charges": [
+        "0",
+        "40"
+      ],
+      "missing": [],
+      "partitions": null
+    },
+    "rounded-rate": {
+      "budget": "uncertain",
+      "charges": [
+        "7",
+        "303"
+      ],
+      "missing": [],
+      "partitions": null
+    },
+    "separate-eligibility": {
+      "budget": "uncertain",
+      "charges": [
+        "7",
+        null
+      ],
+      "missing": [
+        "team/d",
+        "team/e"
+      ],
+      "partitions": null
+    },
+    "stale": {
+      "budget": "unknown",
+      "charges": [
+        null,
+        null
+      ],
+      "missing": [],
+      "partitions": null
+    },
+    "threshold": "available",
+    "unbounded": {
+      "budget": "uncertain",
+      "charges": [
+        "7",
+        null
+      ],
+      "missing": [
+        "team/a",
+        "team/b"
+      ],
+      "partitions": null
+    },
+    "undeclared": {
+      "budget": "uncertain",
+      "charges": [
+        "7",
+        "287"
+      ],
+      "missing": [],
+      "partitions": null
+    },
+    "within": {
+      "budget": "uncertain",
+      "charges": [
+        "7",
+        "287"
+      ],
+      "missing": [],
+      "partitions": null
+    }
+  },
+  "suite": "reviewed-usage-partition-quotes",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
