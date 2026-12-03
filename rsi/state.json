@@ -300,6 +300,7 @@
       "suite": "cloudflare-queues-monthly-pricing"
     },
     "cloudflare-r2-boto3-endpoint-evidence": {
+      "baseline_commit": "e7a1627227dcf48967334f335d09a42b3b0fb128",
       "estimate": {
         "confidence": ".9",
         "effort_usd": 5,
@@ -313,8 +314,12 @@
         "seconds": 65,
         "tokens": 6500
       },
+      "evidence": "rsi/evidence/cloudflare-r2-boto3-endpoint-evidence.json",
+      "evidence_sha256": "c1b962b43e1e511e945378d4c8f9aaa5f5152cb5c64c373546fda2d9d872912b",
+      "experiment_elapsed_ms": "17",
       "hypothesis": "Reuse the Python AST scan to recognize equivalent direct boto3 S3 endpoints, covering externally hosted Python without broadening generic boto3 into R2.",
-      "status": "queued",
+      "protocol_anchor": "311a5693fc5fc75720f00281daa978c81f87892c",
+      "status": "accepted",
       "suite": "cloudflare-r2-boto3-endpoint-evidence"
     },
     "cloudflare-r2-sdk-endpoint-evidence": {

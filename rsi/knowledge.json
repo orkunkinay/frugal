@@ -715,6 +715,22 @@
         "analysis"
       ]
     },
+    "trace-explicit-boto3-r2-client": {
+      "conditions": "Inspect supported direct module-level boto3 S3 initialization and stable imports. Review environment-provided hosts, runtime factories, SDK wrappers and observed usage separately.",
+      "evidence": "rsi/evidence/cloudflare-r2-boto3-endpoint-evidence.json",
+      "lesson": "Six Python R2 fixtures gained a provider and graph signal with the same file reads, parse count and findings. Thirteen other cases stayed unchanged, and account and credential strings were absent from reports.",
+      "requires_evidence_topics": [
+        "r2"
+      ],
+      "status": "validated",
+      "tags": [
+        "cloudflare",
+        "r2",
+        "storage",
+        "discovery",
+        "python"
+      ]
+    },
     "vercel-fit-both-flat-cdn-allowances": {
       "conditions": "Use one reviewed monthly usage or a projection for eligible covered CDN pools. Confirm provider eligibility, separate accounts, excluded projects, exact windows and future scope. The published add-ons exclude non-CDN charges and do not predict provider transitions.",
       "evidence": "rsi/evidence/vercel-flat-cdn-capacity.json",
