@@ -6,6 +6,10 @@ Run `python3 scripts/frugal.py estimate examples/r2-workload.json --as-of 2026-1
 
 Supply the provider's billed storage basis before Frugal rounds it. Infrequent Access has a 30-day minimum even for earlier deletion, movement, or replacement. Obtain retrieved GB separately from request counts. Taxes, invoice rounding and adjacent products need their own inputs. [Storage duration and retrieval](https://developers.cloudflare.com/r2/pricing/#minimum-storage-duration)
 
+## Find direct S3 clients
+
+Frugal also recognizes a module-level JavaScript or TypeScript `S3Client` with an explicit Cloudflare R2 host. Supported hosts include the account endpoint and the EU, FedRAMP and US forms. Scans report the source location while leaving the endpoint and account values out of the report. Verify runtime configuration when code obtains the endpoint from an environment variable or builds the options dynamically. Operation counts and storage class require separate evidence. [Cloudflare endpoint formats](https://developers.cloudflare.com/r2/api/tokens/) · [SDK configuration](https://developers.cloudflare.com/r2/examples/aws/aws-sdk-js-v3/) · [Discovery test](../rsi/evidence/cloudflare-r2-sdk-endpoint-evidence.json)
+
 ## Replay Standard storage peaks
 
 `python3 scripts/frugal.py replay-r2-storage examples/r2-storage-trace.json` replays resident bytes for one locally named, reviewed storage scope. Provide 1–30 aligned days and ordered `[elapsed_seconds, resident_bytes]` readings from the start of the first day. Complete traces begin at zero seconds and record every state change. The tool sums daily peaks and divides by 30 days and one billion bytes. A shorter trace contributes to the modeled cycle quantity. Confirm the billing day alignment and aggregation scope before using the result in a price comparison.
