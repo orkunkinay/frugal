@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "suites": {
+    "bounded-exact-queue-search": {
+      "scenarios": ["tight", "large-limit", "equal-value", "late-optimum", "fractional", "small", "all-fit", "large-queue", "seeded"],
+      "quality": "Preserve serialized plans and all existing budget, value, ordering and tie decisions. Check exact objective against independent enumeration. Leave small, all-fit and large-queue search methods unchanged. Reduce visits in tight short queues and the seeded workload. Report wall time without governing acceptance by a machine-specific threshold.",
+      "improve": ["tight", "large-limit", "equal-value", "late-optimum"],
+      "keep": ["small", "all-fit", "large-queue"],
+      "max_fraction": 65,
+      "trials": 80
+    }
+  }
+}

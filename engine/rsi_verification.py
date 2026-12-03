@@ -13,6 +13,8 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "bounded-exact-queue-search": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                   "benchmarks/frozen_checked.py", "engine/git_access.py", "benchmarks/rsi_scheduler.py"),
     "next-image-import-evidence": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                    "benchmarks/frozen_checked.py", "engine/git_access.py"),
     "prepared-robust-reading-plan": ("benchmarks/frozen.py", "engine/git_evidence.py",
@@ -340,6 +342,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "bounded-exact-queue-search": ("rsi/short-plan-search-protocol-v1.json", "benchmarks/rsi_short_plan_search.py"),
     "next-image-import-evidence": ("rsi/next-image-import-protocol-v1.json", "benchmarks/rsi_next_image_imports.py"),
     "prepared-robust-reading-plan": ("rsi/prepared-reading-plan-protocol-v1.json", "benchmarks/rsi_prepared_reading_plan.py"),
     "robust-budget-reading-order": ("rsi/robust-reading-order-protocol-v1.json", "benchmarks/rsi_robust_reading_order.py"),
@@ -1101,6 +1104,19 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "bounded-exact-queue-search":
+            passed = all(len(cases) == len(reference[name]) and all(
+                candidate["exact"] is True and candidate["digest"] == old["digest"] and old["branches"] == 0
+                for candidate, old in zip(cases, reference[name])) for name, cases in rows.items())
+            for name in contract["improve"]:
+                candidate, old = rows[name][0], reference[name][0]
+                passed &= (candidate["groups"] == 0
+                           and 0 < candidate["branches"] * 100 <= old["groups"] * contract["max_fraction"])
+            passed &= (len(rows["seeded"]) == contract["trials"] and all(
+                rows[name][0]["groups"] == reference[name][0]["groups"] and rows[name][0]["branches"] == 0
+                for name in contract["keep"]) and
+                sum(row["groups"] + row["branches"] for row in rows["seeded"])
+                < sum(row["groups"] for row in reference["seeded"]))
         elif suite == "next-image-import-evidence":
             passed = all(rows[name]["imports"] == ([dict(path="entry.tsx", line=line) for line in lines] or None)
                          and rows[name]["omitted"] == 0 for name, lines in contract["expected"].items())

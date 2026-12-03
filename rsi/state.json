@@ -161,6 +161,24 @@
       "status": "accepted",
       "suite": "bounded-empty-queue-polling"
     },
+    "bounded-exact-queue-search": {
+      "estimate": {
+        "confidence": ".92",
+        "effort_usd": 4,
+        "experiment_usd": 0,
+        "generalisability": ".85",
+        "impact_usd": 90,
+        "implementation_usd": 15,
+        "information_usd": 42,
+        "risk": "low",
+        "risk_usd": 0,
+        "seconds": 60,
+        "tokens": 6200
+      },
+      "hypothesis": "Prune work in exact short-queue search using positive value ceilings and remaining resources while keeping byte-identical tie and budget decisions.",
+      "status": "queued",
+      "suite": "bounded-exact-queue-search"
+    },
     "bounded-finding-topic-diversity": {
       "baseline_commit": "f131cb28c4532da9f270c2f123bf565ed950b666",
       "estimate": {
