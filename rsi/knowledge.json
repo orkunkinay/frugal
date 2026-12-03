@@ -480,7 +480,7 @@
     "quote-reviewed-whole-meter-partitions": {
       "conditions": "Call quote-usage-bounds only after reviewing disjoint meters, one account and unit per group, and one exact total. Account budgets require trusted coverage, fresh prices, and no unidentified charges. Nonlinear or mixed-credit groups keep wider independent bounds.",
       "evidence": "rsi/evidence/reviewed-usage-partition-quotes.json",
-      "lesson": "The local budget gate resolved the synthetic case with a range of $47\u2013$227 instead of $7\u2013$287. Twenty-one controls covered missing and stale tariffs, separate account credits, invalid relationships, exact fractional charges, and the ordinary quote path.",
+      "lesson": "The local budget gate resolved the synthetic case with a range of $47–$227 instead of $7–$287. Twenty-one controls covered missing and stale tariffs, separate account credits, invalid relationships, exact fractional charges, and the ordinary quote path.",
       "status": "validated",
       "tags": [
         "billing",
@@ -574,9 +574,9 @@
       ]
     },
     "reuse-pacing-math-without-freezing-clock-or-budget-state": {
-      "conditions": "The optional ceiling depends on the configured policy and observed second. Reuse it only inside one admission transaction. Read time for every non-duplicate request and check the mutable reservation totals and slot use separately.",
+      "conditions": "The optional ceiling depends on the configured policy and observed second. Reuse it only inside one admission transaction. Read time for every non-duplicate request and check the mutable reservation totals and slot use separately. Retry hints can be reused only until a positive reservation changes the locked totals.",
       "evidence": "rsi/evidence/reuse-governor-pacing-limits.json",
-      "lesson": "A same-second batch kept 16 clock readings and used one pacing-ceiling calculation instead of 64. The seven SQLite controls matched decisions, retry times and ledger state, including a batch spanning the cycle end.",
+      "lesson": "A same-second batch kept 16 clock readings and used one pacing-ceiling calculation instead of 64. The seven SQLite controls matched decisions, retry times and ledger state, including a batch spanning the cycle end. A 16-job deferred batch used three retry calculations instead of 48. A positive reservation changed the hint from 77 to 82, while zero-cost work preserved 77.",
       "status": "validated",
       "tags": [
         "budget",

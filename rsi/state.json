@@ -1049,6 +1049,7 @@
       "suite": "reuse-rounded-pricing-curves"
     },
     "reuse-unchanged-ledger-retry-hints": {
+      "baseline_commit": "f51790f4979aa9ff72bf7520922d652f435c17de",
       "estimate": {
         "confidence": ".94",
         "effort_usd": 1,
@@ -1062,8 +1063,12 @@
         "seconds": 36,
         "tokens": 4800
       },
+      "evidence": "rsi/evidence/reuse-unchanged-ledger-retry-hints.json",
+      "evidence_sha256": "a7617c4492e21f5bb476e6becbfe9c111c70b0512afa9a3af2fcfa30d713a067",
+      "experiment_elapsed_ms": "18",
       "hypothesis": "Reuse optional retry thresholds inside an admission batch while its resource totals are unchanged. New positive reservations must invalidate every prior hint.",
-      "status": "queued",
+      "protocol_anchor": "d73b89fc010d8133265e6bd827077648c5bcfaab",
+      "status": "accepted",
       "suite": "reuse-unchanged-ledger-retry-hints"
     },
     "reviewed-shared-meter-ranges": {
