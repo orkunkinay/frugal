@@ -290,22 +290,6 @@
         "overhead"
       ]
     },
-    "drain-relay-break-even-at-equal-destinations": {
-      "conditions": "Confirm the same authorized target deliveries, use reviewed per-drain and organization egress, and include relay service and onward transfer. Test recoverability, freshness, egress failure isolation and duplicate handling before adopting the architecture.",
-      "evidence": "rsi/evidence/supabase-drain-fanout-total-cost.json",
-      "lesson": "One drain with a $40 synthetic relay fee saved roughly $20 per cycle. A $70 fee made it about $10 more expensive. Drain-only arithmetic missed 52 of 90 ties or increases. Unknown egress allowance position still allowed a bounded saving in the cheaper relay fixture.",
-      "requires_evidence_topics": [
-        "supabase-log-drain"
-      ],
-      "status": "validated",
-      "tags": [
-        "supabase",
-        "billing",
-        "architecture",
-        "observability",
-        "supabase-log-drain"
-      ]
-    },
     "event-conditioned-forecast": {
       "conditions": "Use only as an explicit scenario and retain the default. Independently check whether and when the change occurred.",
       "evidence": "rsi/evidence/event-forecast.json",
@@ -503,7 +487,7 @@
     "quote-reviewed-whole-meter-partitions": {
       "conditions": "Call quote-usage-bounds only after reviewing disjoint meters, one account and unit per group, and one exact total. Account budgets require trusted coverage, fresh prices, and no unidentified charges. Nonlinear or mixed-credit groups keep wider independent bounds.",
       "evidence": "rsi/evidence/reviewed-usage-partition-quotes.json",
-      "lesson": "The local budget gate resolved the synthetic case with a range of $47–$227 instead of $7–$287. Twenty-one controls covered missing and stale tariffs, separate account credits, invalid relationships, exact fractional charges, and the ordinary quote path.",
+      "lesson": "The local budget gate resolved the synthetic case with a range of $47\u2013$227 instead of $7\u2013$287. Twenty-one controls covered missing and stale tariffs, separate account credits, invalid relationships, exact fractional charges, and the ordinary quote path.",
       "status": "validated",
       "tags": [
         "billing",
@@ -663,6 +647,9 @@
       "conditions": "Use reviewed statement metadata with matched demand and outputs. Deduplicate collection and record the expected execution count independently. Excluded or failed statements leave lower bounds and invoices require separate evidence.",
       "evidence": "rsi/evidence/d1-query-row-evidence.json",
       "lesson": "The D1 importer passed 15 controls. In the synthetic comparison, measured policy reported 4,990 fewer rows read and five additional writes with matching outputs. The independent no-growth write gate rejected the change.",
+      "requires_evidence_topics": [
+        "d1"
+      ],
       "status": "validated",
       "tags": [
         "cloudflare",
@@ -670,9 +657,6 @@
         "database",
         "measurement",
         "policy"
-      ],
-      "requires_evidence_topics": [
-        "d1"
       ]
     },
     "separate-delivered-r2-events-from-billing": {
@@ -716,22 +700,6 @@
         "supabase-log-drain",
         "observability",
         "reliability"
-      ]
-    },
-    "supabase-drain-hours-and-package-scopes": {
-      "conditions": "Price each drain alias independently and apply egress at the organization scope. Use billed configured hours when possible. Supabase's published hourly rate gives sub-cent modeled values, while displayed invoice rounding is separate. Log Drains are outside the Spend Cap.",
-      "evidence": "rsi/evidence/supabase-drain-packaged-cost.json",
-      "lesson": "Two 100,000-event drains billed two independently rounded packages. Pooling them would understate the modeled charge by $0.20. A drain configured for 24 hours cost $1.9728 at the posted rate even with zero events.",
-      "requires_evidence_topics": [
-        "supabase-log-drain"
-      ],
-      "status": "validated",
-      "tags": [
-        "supabase",
-        "billing",
-        "observability",
-        "egress",
-        "supabase-log-drain"
       ]
     },
     "supabase-egress-inclusive-totals": {

@@ -575,29 +575,6 @@
       "status": "accepted",
       "suite": "defer-audit-history-until-valid-report"
     },
-    "drain-spool-file-footprint": {
-      "baseline_commit": "8d7b9a41edfffe24818b38b06cce061876f7d6b9",
-      "estimate": {
-        "confidence": ".95",
-        "effort_usd": 5,
-        "experiment_usd": 0,
-        "generalisability": ".94",
-        "impact_usd": 172,
-        "implementation_usd": 12,
-        "information_usd": 67,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 65,
-        "tokens": 7000
-      },
-      "evidence": "rsi/evidence/drain-spool-file-footprint.json",
-      "evidence_sha256": "39b5ce5a053b3f85b41350c777b1d76ba3839d8b4d6a01088fd294ab0625f354",
-      "experiment_elapsed_ms": "1189",
-      "hypothesis": "Logical retained bytes may misestimate actual local SQLite storage for a shared relay. Measure matched main and WAL file lengths at different checkpoint thresholds before recommending an architectural change.",
-      "protocol_anchor": "46d3cbb1bd8feefd82832f5ffc610b4c35d42e76",
-      "status": "accepted",
-      "suite": "drain-spool-file-footprint"
-    },
     "guided-metered-product-lesson-scope": {
       "baseline_commit": "1929cab67b47577079a17effaa60246ef5f1b02a",
       "estimate": {
@@ -1122,29 +1099,6 @@
       "status": "accepted",
       "suite": "rounded-marginal-meter-bounds"
     },
-    "shared-drain-spool-retention": {
-      "baseline_commit": "11a08dc951bdc29ac6e3add406edac4ee1d8ac48",
-      "estimate": {
-        "confidence": ".92",
-        "effort_usd": 5,
-        "experiment_usd": 0,
-        "generalisability": ".94",
-        "impact_usd": 175,
-        "implementation_usd": 18,
-        "information_usd": 68,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 75,
-        "tokens": 7800
-      },
-      "evidence": "rsi/evidence/shared-drain-spool-retention.json",
-      "evidence_sha256": "96a0fa225788779fc1721c6198bfb554e1ea21eab2d903b88c0451bceb777892",
-      "experiment_elapsed_ms": "1084",
-      "hypothesis": "When authorized destinations share a durable ingest stream, retaining one payload plus independent sink cursors may reduce storage during overlapping backlogs while preserving recovery. Check one-sink outages, bounded capacity and receipt loss before counting a benefit.",
-      "protocol_anchor": "160345382c28b8a83ec001d069430f60bc4eef7b",
-      "status": "accepted",
-      "suite": "shared-drain-spool-retention"
-    },
     "shared-verified-worktree-pin-reads": {
       "baseline_commit": "242cba3f3442a24d4a10d4d83dae9a88e937933f",
       "estimate": {
@@ -1208,29 +1162,6 @@
       "protocol_anchor": "5750fc8b4b244bc584e185cb2b3318d4c8c8f0d0",
       "status": "accepted",
       "suite": "structural-financial-pair-screening"
-    },
-    "supabase-drain-fanout-total-cost": {
-      "baseline_commit": "6646edd8a196c23ac22ef524b51110e9e327e825",
-      "estimate": {
-        "confidence": ".95",
-        "effort_usd": 4,
-        "experiment_usd": 0,
-        "generalisability": ".94",
-        "impact_usd": 174,
-        "implementation_usd": 10,
-        "information_usd": 54,
-        "risk": "low",
-        "risk_usd": 0,
-        "seconds": 58,
-        "tokens": 7900
-      },
-      "evidence": "rsi/evidence/supabase-drain-fanout-total-cost.json",
-      "evidence_sha256": "d4867b2facf0e0de12151fbff54524589b1eeb2ec5210b320f34ad3074ff3361",
-      "experiment_elapsed_ms": "41",
-      "hypothesis": "Two drains carrying the same stream may cost more than one drain and an independently priced existing relay. Compare both providers at matched destinations, including shared org egress, relay charges and the break-even condition.",
-      "protocol_anchor": "b648092709d89b0226090af2a2968874c469d91a",
-      "status": "accepted",
-      "suite": "supabase-drain-fanout-total-cost"
     },
     "supabase-drain-packaged-cost": {
       "baseline_commit": "71d29170b5a399f3b289d2f79cdcdae5396f76ee",
