@@ -1,0 +1,70 @@
+{
+  "baseline_commit": "8422fb04157ec99f8193f0ba7b4195fff242f18e",
+  "candidate_base": "a9e05e3d360e1584c0d0ef5968c0c0a2795ab238",
+  "candidate_dirty": false,
+  "elapsed_ms": 9,
+  "passed": true,
+  "protocol_anchor": "b45de4e67ae574ca7fdb8f687b86d7121a969b48",
+  "protocol_digest": "8a612e72a184656bd9a079f5d0320a5868dc41194e8f05b6b81940a7465d1d54",
+  "rows": {
+    "conditional": {
+      "digest": "1ee2b803da164b54cf8f284729ee2431221c355408b1fb84f516f86d523f6667",
+      "error": null,
+      "quotes": 8,
+      "samples": 4,
+      "simulations": 2
+    },
+    "legacy": {
+      "digest": "c5a99419b06a4e390af18718dcc807d80ed4183c53743645e64dcd8981b36187",
+      "error": null,
+      "quotes": 6,
+      "samples": 4,
+      "simulations": 2
+    },
+    "maximum": {
+      "digest": "37b81afe5f5fad6a3828491ab09bd9df50666e0035a4fb25f8044cc31dbbafeb",
+      "error": null,
+      "quotes": 40,
+      "samples": 20,
+      "simulations": 2
+    },
+    "mismatch": {
+      "digest": "b1a04613ff328e6ea8362a9ff4c701aca55dc74b40a83360def77d3850a5333a",
+      "error": "demand differs or is unavailable in a matched scenario",
+      "quotes": 8,
+      "samples": 0,
+      "simulations": 2
+    },
+    "saturated": {
+      "digest": "d104a8bb715119b5e5cfcb35a1312396a7306332c3b0cd95dd0b5eebee232457",
+      "error": null,
+      "quotes": 8,
+      "samples": 4,
+      "simulations": 2
+    },
+    "stale": {
+      "digest": "12256bb867e26ac7cb2618210f9c5b7e652e4fc233d65178ac84aed183b62dd4",
+      "error": null,
+      "quotes": 8,
+      "samples": 4,
+      "simulations": 2
+    },
+    "two": {
+      "digest": "7a2984b0b52472abb0efe1ea5024edd2c6f028018279a0ca92d14bcb4d738b1f",
+      "error": null,
+      "quotes": 4,
+      "samples": 2,
+      "simulations": 2
+    },
+    "unknown": {
+      "digest": "ec547a05f17f844ecd681331e504afa1dd5222cd70a1114c3c0bdf21a11f446b",
+      "error": null,
+      "quotes": 8,
+      "samples": 4,
+      "simulations": 2
+    }
+  },
+  "suite": "reuse-first-matched-sweep-sample",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

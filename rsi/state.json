@@ -1031,6 +1031,7 @@
       "suite": "repeated-window-service-coverage"
     },
     "reuse-first-matched-sweep-sample": {
+      "baseline_commit": "8422fb04157ec99f8193f0ba7b4195fff242f18e",
       "estimate": {
         "confidence": ".98",
         "effort_usd": 1,
@@ -1044,8 +1045,12 @@
         "seconds": 18,
         "tokens": 2400
       },
+      "evidence": "rsi/evidence/reuse-first-matched-sweep-sample.json",
+      "evidence_sha256": "661ce319c5560181abbc05fdb016c78438095845095ac4810ea9a2601f098827",
+      "experiment_elapsed_ms": "9",
       "hypothesis": "Use the first shared sweep sample as the existing expected scenario so both models avoid evaluating and repricing the same point twice.",
-      "status": "queued",
+      "protocol_anchor": "b45de4e67ae574ca7fdb8f687b86d7121a969b48",
+      "status": "accepted",
       "suite": "reuse-first-matched-sweep-sample"
     },
     "reviewed-shared-meter-ranges": {

@@ -715,7 +715,7 @@
       ]
     },
     "sweep-demand-with-both-architectures": {
-      "conditions": "Supply matched axes and demand metrics across both workloads. Include unchanged resource consumption that shares monthly allowances. Sampled brackets show only where two plotted prices differ in sign. Projected results depend on modeled demand and scope.",
+      "conditions": "Supply matched axes and demand metrics across both workloads. Include unchanged resource consumption that shares monthly allowances. Sampled brackets show only where two plotted prices differ in sign. Projected results depend on modeled demand and scope. The first shared sample can use the expected scenario directly. The two-point fixture used four pricing calls instead of six, with identical output.",
       "evidence": "rsi/evidence/matched-demand-cost-sweep.json",
       "lesson": "Under the illustrative D1 allowance position, partial indexing was cheaper at 600,000 archive listing batches and more expensive at 650,000. With spare read allowance it was cheaper at every sampled point. With spare write and storage allowance, the same candidate increased cost once demand rose.",
       "status": "validated",
