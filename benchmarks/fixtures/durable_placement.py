@@ -6,17 +6,19 @@ from heapq import heapify, heappop, heappush
 from engine.durable_duration import interval_duration
 
 
-def replay(jobs, shared):
+def replay(jobs, shared, *, layout=None):
     groups = defaultdict(list)
-    for index, (key, arrival, first_cpu, wait, reply_cpu) in enumerate(jobs):
-        groups[None if shared else key].append((arrival, index, False))
-    total = 0
+    owners = [None if shared else key for key, *_ in jobs]
+    for index, (_, arrival, _, _, _) in enumerate(jobs):
+        owner = owners[index]
+        lane = layout[owner] if layout is not None else owner
+        groups[lane].append((arrival, index, False))
+    spans = defaultdict(list)
     latencies = [0] * len(jobs)
     for events in groups.values():
         heapify(events)
         now = 0
         starts = {}
-        spans = []
         while events:
             ready, index, replying = heappop(events)
             _, arrival, first_cpu, wait, reply_cpu = jobs[index]
@@ -28,9 +30,9 @@ def replay(jobs, shared):
                     heappush(events, (now + wait, index, True))
                     continue
             now += reply_cpu
-            spans.append((starts.pop(index), now))
+            spans[owners[index]].append((starts.pop(index), now))
             latencies[index] = now - arrival
-        total += interval_duration((spans,), now)[0]
+    total = sum(interval_duration((items,), items[-1][1])[0] for items in spans.values())
     return dict(active_ms=total, latency_ms=latencies)
 
 
