@@ -933,6 +933,24 @@
       "status": "accepted",
       "suite": "r2-response-failure-handoff"
     },
+    "realtime-private-authorization-pool": {
+      "estimate": {
+        "confidence": ".83",
+        "effort_usd": 3,
+        "experiment_usd": 0,
+        "generalisability": ".76",
+        "impact_usd": 64,
+        "implementation_usd": 5,
+        "information_usd": 20,
+        "risk": "low",
+        "risk_usd": 2,
+        "seconds": 105,
+        "tokens": 7800
+      },
+      "hypothesis": "Choosing private publisher transports by realistic authorization demand can reduce modeled overages while preserving deadlines and event order.",
+      "status": "queued",
+      "suite": "realtime-private-authorization-pool"
+    },
     "reuse-rounded-pricing-curves": {
       "baseline_commit": "76bc71279a74c781f1931c11b650bb7672891ee5",
       "estimate": {

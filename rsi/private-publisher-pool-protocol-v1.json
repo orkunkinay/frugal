@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "suites": {
+    "realtime-private-authorization-pool": {
+      "scenarios": [
+        "hot-cold",
+        "strict-order",
+        "sparse",
+        "all-rest-cheaper",
+        "spare",
+        "authorization-unknown",
+        "too-slow",
+        "high-volume",
+        "seeded"
+      ],
+      "named": {
+        "hot-cold": [
+          "modeled",
+          [
+            0
+          ],
+          0,
+          false
+        ],
+        "strict-order": [
+          "modeled",
+          [
+            0,
+            1,
+            2
+          ],
+          1000,
+          false
+        ],
+        "sparse": [
+          "modeled",
+          [
+            0,
+            1
+          ],
+          0,
+          true
+        ],
+        "all-rest-cheaper": [
+          "modeled",
+          [],
+          0,
+          true
+        ],
+        "spare": [
+          "modeled",
+          [
+            0,
+            1,
+            2
+          ],
+          0,
+          false
+        ],
+        "authorization-unknown": [
+          "unknown",
+          null,
+          null,
+          null
+        ],
+        "too-slow": [
+          "unavailable",
+          null,
+          null,
+          false
+        ],
+        "high-volume": [
+          "modeled",
+          [
+            0,
+            1,
+            2
+          ],
+          250,
+          false
+        ]
+      },
+      "trials": 100,
+      "minimum_improvements": 12,
+      "quality": "Compare equal matched authorized sends using a finite FIFO authorization pool. Preserve optional total event order and mandatory maximum wait before considering published Realtime overages. Hold the number of viewer deliveries fixed and include publisher copies. Refuse recommendations under unreviewed authorization scope. Match an independent discrete-clock scheduler and price oracle."
+    }
+  }
+}
