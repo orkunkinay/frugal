@@ -40,18 +40,25 @@ def metric_values(sample, rule):
     return (value / count, Fraction(value) / Fraction(count)) if count else (None, None)
 
 
+def metric_interval(sample, metric, unit):
+    exact = value_of(sample, metric, unit)
+    if exact is not None:
+        return dict(low=exact, high=exact)
+    if metric == "cost" or sample["usage"].get(metric, {}).get("unit") != unit:
+        return None
+    return sample.get("usage_bounds", {}).get(metric)
+
+
 def metric_bounds(sample, rule):
-    metric = rule["metric"]
-    if sample["usage"].get(metric, {}).get("unit") != rule["unit"]:
+    numerator = metric_interval(sample, rule["metric"], rule["unit"])
+    if numerator is None or "per" not in rule:
+        return numerator
+    denominator = metric_interval(sample, rule["per"]["metric"], rule["per"]["unit"])
+    if denominator is None or not denominator["low"]:
         return None
-    bounds = sample.get("usage_bounds", {}).get(metric)
-    if bounds is None or "per" not in rule:
-        return bounds
-    denominator = value_of(sample, rule["per"]["metric"], rule["per"]["unit"])
-    if not denominator:
-        return None
-    denominator = Fraction(denominator)
-    return {edge: None if value is None else Fraction(value) / denominator for edge, value in bounds.items()}
+    lowest = Fraction(0) if denominator["high"] is None else Fraction(numerator["low"]) / Fraction(denominator["high"])
+    highest = None if numerator["high"] is None else Fraction(numerator["high"]) / Fraction(denominator["low"])
+    return dict(low=lowest, high=highest)
 
 
 def regression_change(value, before, op):
