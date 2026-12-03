@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "account": "app",
+  "scope": "illustrative-replay",
+  "source": "synthetic-outcome-counters",
+  "window": {"start": "2026-12-01T00:00:00Z", "end": "2026-12-02T00:00:00Z"},
+  "outcomes": ["ok", "errors"],
+  "generations": {"process-a": 5},
+  "snapshots": [
+    {"generation": "process-a", "through": 3, "counts": {"ok": 2, "errors": 1}}
+  ]
+}

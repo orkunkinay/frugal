@@ -31,6 +31,10 @@ For telemetry changes, compare emitted bytes while checking response and require
 
 Use cumulative counters for a small set of outcome totals when intermediate delivery can fail. Keep required request diagnostics separately. A later snapshot can recover skipped counts within the same producer generation. Verify generation identity and close evidence before declaring complete counts, and account for resets and missing final snapshots. Prefer a compatible existing metrics SDK. Brief streams may send more data when converted to snapshots. [Matched delivery replay](../rsi/evidence/cumulative-outcome-telemetry.json) · [OpenTelemetry resets and gaps](https://opentelemetry.io/docs/specs/otel/metrics/data-model/#resets-and-gaps)
 
+Run `python3 scripts/frugal.py import-outcome-counters examples/outcome-counters.json > outcomes.json` on reviewed cumulative observations for one replay window. Use distinct generation aliases and one exclusive outcome per observed operation. For each generation, give an independently verified closing count or null. Every snapshot supplies its cumulative `through` count and all outcome counters. Frugal deduplicates matching snapshots and withholds a finite upper bound when a generation conflicts or lacks closure evidence. The result keeps provider billing coverage partial. [Example counters](../examples/outcome-counters.json) · [Counter validation](../rsi/evidence/cumulative-outcome-counter-import.json)
+
+Use `python3 scripts/frugal.py check examples/outcome-counter-policy.json outcomes.json --kind measured`. The example confirms one error and leaves two outcomes unclassified, so it establishes at most three errors. The policy permits that range. A cap of two stays unknown, and a cap of zero fails. [Example policy](../examples/outcome-counter-policy.json)
+
 ```sh
 python3 scripts/frugal.py scan . --base origin/main
 python3 scripts/frugal.py check frugal.json candidate.json --kind measured --baseline baseline.json

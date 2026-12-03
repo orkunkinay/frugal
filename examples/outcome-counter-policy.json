@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "scope": "illustrative-replay",
+  "constraints": [
+    {"id": "error-cap", "metric": "app/errors", "unit": "count", "op": "max", "limit": 3, "allow_bounded": true}
+  ]
+}
