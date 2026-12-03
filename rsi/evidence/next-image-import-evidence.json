@@ -1,0 +1,585 @@
+{
+  "baseline_commit": "d1280e6599dfa5428d27242d0ad8e0a675febc3e",
+  "candidate_base": "f7065d3f6a50f810e3280d30fc2dc797e94e4ec0",
+  "candidate_dirty": false,
+  "elapsed_ms": 27,
+  "passed": true,
+  "protocol_anchor": "fd8b2e50350a0dd593c502fc483284b027043f0f",
+  "protocol_digest": "ed68c30d869fb23860d66d0384e655a6b15070ba890bfe01f5a12ad9b40e7ed0",
+  "rows": {
+    "cap": {
+      "brief_reads": [
+        "package.json",
+        "src000.tsx",
+        "src001.tsx",
+        "src002.tsx",
+        "src003.tsx",
+        "src004.tsx",
+        "src005.tsx",
+        "src006.tsx",
+        "src007.tsx",
+        "src008.tsx",
+        "src009.tsx",
+        "src010.tsx",
+        "src011.tsx",
+        "src012.tsx",
+        "src013.tsx",
+        "src014.tsx",
+        "src015.tsx",
+        "src016.tsx",
+        "src017.tsx",
+        "src018.tsx",
+        "src019.tsx",
+        "src020.tsx",
+        "src021.tsx",
+        "src022.tsx",
+        "src023.tsx",
+        "src024.tsx",
+        "src025.tsx",
+        "src026.tsx",
+        "src027.tsx",
+        "src028.tsx",
+        "src029.tsx",
+        "src030.tsx",
+        "src031.tsx",
+        "src032.tsx",
+        "src033.tsx",
+        "src034.tsx",
+        "src035.tsx",
+        "src036.tsx",
+        "src037.tsx",
+        "src038.tsx",
+        "src039.tsx",
+        "src040.tsx",
+        "src041.tsx",
+        "src042.tsx",
+        "src043.tsx",
+        "src044.tsx",
+        "src045.tsx",
+        "src046.tsx",
+        "src047.tsx",
+        "src048.tsx",
+        "src049.tsx",
+        "src050.tsx",
+        "src051.tsx",
+        "src052.tsx",
+        "src053.tsx",
+        "src054.tsx",
+        "src055.tsx",
+        "src056.tsx",
+        "src057.tsx",
+        "src058.tsx",
+        "src059.tsx",
+        "src060.tsx",
+        "src061.tsx",
+        "src062.tsx",
+        "src063.tsx",
+        "src064.tsx",
+        "src065.tsx",
+        "src066.tsx"
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "path": "src000.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src001.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src002.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src003.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src004.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src005.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src006.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src007.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src008.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src009.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src010.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src011.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src012.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src013.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src014.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src015.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src016.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src017.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src018.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src019.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src020.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src021.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src022.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src023.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src024.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src025.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src026.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src027.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src028.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src029.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src030.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src031.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src032.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src033.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src034.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src035.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src036.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src037.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src038.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src039.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src040.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src041.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src042.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src043.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src044.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src045.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src046.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src047.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src048.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src049.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src050.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src051.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src052.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src053.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src054.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src055.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src056.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src057.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src058.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src059.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src060.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src061.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src062.tsx"
+        },
+        {
+          "line": 1,
+          "path": "src063.tsx"
+        }
+      ],
+      "omitted": 3,
+      "private": true,
+      "reads": [
+        "package.json",
+        "src000.tsx",
+        "src001.tsx",
+        "src002.tsx",
+        "src003.tsx",
+        "src004.tsx",
+        "src005.tsx",
+        "src006.tsx",
+        "src007.tsx",
+        "src008.tsx",
+        "src009.tsx",
+        "src010.tsx",
+        "src011.tsx",
+        "src012.tsx",
+        "src013.tsx",
+        "src014.tsx",
+        "src015.tsx",
+        "src016.tsx",
+        "src017.tsx",
+        "src018.tsx",
+        "src019.tsx",
+        "src020.tsx",
+        "src021.tsx",
+        "src022.tsx",
+        "src023.tsx",
+        "src024.tsx",
+        "src025.tsx",
+        "src026.tsx",
+        "src027.tsx",
+        "src028.tsx",
+        "src029.tsx",
+        "src030.tsx",
+        "src031.tsx",
+        "src032.tsx",
+        "src033.tsx",
+        "src034.tsx",
+        "src035.tsx",
+        "src036.tsx",
+        "src037.tsx",
+        "src038.tsx",
+        "src039.tsx",
+        "src040.tsx",
+        "src041.tsx",
+        "src042.tsx",
+        "src043.tsx",
+        "src044.tsx",
+        "src045.tsx",
+        "src046.tsx",
+        "src047.tsx",
+        "src048.tsx",
+        "src049.tsx",
+        "src050.tsx",
+        "src051.tsx",
+        "src052.tsx",
+        "src053.tsx",
+        "src054.tsx",
+        "src055.tsx",
+        "src056.tsx",
+        "src057.tsx",
+        "src058.tsx",
+        "src059.tsx",
+        "src060.tsx",
+        "src061.tsx",
+        "src062.tsx",
+        "src063.tsx",
+        "src064.tsx",
+        "src065.tsx",
+        "src066.tsx"
+      ],
+      "unchanged": "084189c438762192df7fef1fb35f6ffdf3a35a54be33077847c8996a20b56fb9"
+    },
+    "default": {
+      "brief_reads": [
+        "entry.tsx",
+        "package.json"
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "path": "entry.tsx"
+        }
+      ],
+      "omitted": 0,
+      "private": true,
+      "reads": [
+        "entry.tsx",
+        "package.json"
+      ],
+      "unchanged": "fbf83ff351b41089d4e56918cafe282cd3d7f8b5bb1ca3a0f452bff2916b5e0e"
+    },
+    "focused": {
+      "brief_reads": [
+        "entry.tsx"
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "path": "entry.tsx"
+        }
+      ],
+      "omitted": 0,
+      "private": true,
+      "reads": [
+        "entry.tsx"
+      ],
+      "unchanged": "5c85944d06c17709c8831ebcbf90171cc9ba8d8056030bd4162b80f0b5c9945f"
+    },
+    "irrelevant": {
+      "brief_reads": [
+        "entry.tsx",
+        "package.json"
+      ],
+      "imports": null,
+      "omitted": 0,
+      "private": true,
+      "reads": [
+        "entry.tsx",
+        "package.json"
+      ],
+      "unchanged": "fbf83ff351b41089d4e56918cafe282cd3d7f8b5bb1ca3a0f452bff2916b5e0e"
+    },
+    "lookalikes": {
+      "brief_reads": [
+        "entry.tsx",
+        "package.json"
+      ],
+      "imports": null,
+      "omitted": 0,
+      "private": true,
+      "reads": [
+        "entry.tsx",
+        "package.json"
+      ],
+      "unchanged": "fbf83ff351b41089d4e56918cafe282cd3d7f8b5bb1ca3a0f452bff2916b5e0e"
+    },
+    "mixed": {
+      "brief_reads": [
+        "entry.tsx",
+        "package.json"
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "path": "entry.tsx"
+        }
+      ],
+      "omitted": 0,
+      "private": true,
+      "reads": [
+        "entry.tsx",
+        "package.json"
+      ],
+      "unchanged": "fbf83ff351b41089d4e56918cafe282cd3d7f8b5bb1ca3a0f452bff2916b5e0e"
+    },
+    "named": {
+      "brief_reads": [
+        "entry.tsx",
+        "package.json"
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "path": "entry.tsx"
+        }
+      ],
+      "omitted": 0,
+      "private": true,
+      "reads": [
+        "entry.tsx",
+        "package.json"
+      ],
+      "unchanged": "fbf83ff351b41089d4e56918cafe282cd3d7f8b5bb1ca3a0f452bff2916b5e0e"
+    },
+    "non-runtime": {
+      "brief_reads": [
+        "entry.tsx",
+        "package.json"
+      ],
+      "imports": null,
+      "omitted": 0,
+      "private": true,
+      "reads": [
+        "entry.tsx",
+        "package.json"
+      ],
+      "unchanged": "fbf83ff351b41089d4e56918cafe282cd3d7f8b5bb1ca3a0f452bff2916b5e0e"
+    },
+    "style": {
+      "brief_reads": [
+        "entry.tsx",
+        "package.json"
+      ],
+      "imports": [
+        {
+          "line": 2,
+          "path": "entry.tsx"
+        }
+      ],
+      "omitted": 0,
+      "private": true,
+      "reads": [
+        "entry.tsx",
+        "package.json"
+      ],
+      "unchanged": "fbf83ff351b41089d4e56918cafe282cd3d7f8b5bb1ca3a0f452bff2916b5e0e"
+    },
+    "unoptimized": {
+      "brief_reads": [
+        "entry.tsx",
+        "package.json"
+      ],
+      "imports": [
+        {
+          "line": 1,
+          "path": "entry.tsx"
+        }
+      ],
+      "omitted": 0,
+      "private": true,
+      "reads": [
+        "entry.tsx",
+        "package.json"
+      ],
+      "unchanged": "fbf83ff351b41089d4e56918cafe282cd3d7f8b5bb1ca3a0f452bff2916b5e0e"
+    },
+    "unsupported": {
+      "brief_reads": [
+        "entry.tsx",
+        "package.json"
+      ],
+      "imports": null,
+      "omitted": 0,
+      "private": true,
+      "reads": [
+        "entry.tsx",
+        "package.json"
+      ],
+      "unchanged": "fbf83ff351b41089d4e56918cafe282cd3d7f8b5bb1ca3a0f452bff2916b5e0e"
+    }
+  },
+  "suite": "next-image-import-evidence",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}

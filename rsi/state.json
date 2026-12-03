@@ -755,6 +755,7 @@
       "suite": "monotonic-model-transport-deadline"
     },
     "next-image-import-evidence": {
+      "baseline_commit": "d1280e6599dfa5428d27242d0ad8e0a675febc3e",
       "estimate": {
         "confidence": ".90",
         "effort_usd": 4,
@@ -768,8 +769,12 @@
         "seconds": 55,
         "tokens": 5300
       },
+      "evidence": "rsi/evidence/next-image-import-evidence.json",
+      "evidence_sha256": "a48d78ed8e2d2d9cad53af95f546b2ac061df29f529f4a01d4750df8d96db15a",
+      "experiment_elapsed_ms": "27",
       "hypothesis": "Direct next/image value imports can identify framework image review locations without reading additional files, assuming billed usage, or executing application configuration.",
-      "status": "queued",
+      "protocol_anchor": "fd8b2e50350a0dd593c502fc483284b027043f0f",
+      "status": "accepted",
       "suite": "next-image-import-evidence"
     },
     "outcome-aware-optional-telemetry": {

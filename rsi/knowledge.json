@@ -605,6 +605,20 @@
         "configuration"
       ]
     },
+    "review-framework-image-imports": {
+      "conditions": "Available in full and focused graph scans for direct static Next.js value imports. Check actual loaders, configuration, optimization bypass, deployment and measured usage before estimating charges.",
+      "evidence": "rsi/evidence/next-image-import-evidence.json",
+      "lesson": "Six image import controls surfaced path and line with zero extra source reads. Four absent controls stayed absent. The large fixture reported 64 locations and three omitted.",
+      "requires_evidence_topics": [
+        "images"
+      ],
+      "status": "validated",
+      "tags": [
+        "images",
+        "discovery",
+        "bandwidth"
+      ]
+    },
     "scope-guidance-to-product-evidence": {
       "conditions": "Provider names in a static report only establish local evidence. Explicit requested topics remain available. Measure returned bytes as a proxy for context, and account for the number of relevant routes or lessons selected.",
       "evidence": "rsi/evidence/guided-metered-product-lesson-scope.json",
