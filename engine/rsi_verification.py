@@ -13,6 +13,9 @@ HISTORICAL_BASELINES = {
     "context": "8050bebbfebc0873e4c142d0a1a93885e9bdef22",
 }
 FROZEN_INPUTS = {
+    "budget-reading-value-order": ("benchmarks/frozen.py", "engine/git_evidence.py",
+                                   "benchmarks/frozen_checked.py", "engine/git_access.py",
+                                   "benchmarks/rsi_bounded_usage_quotes.py"),
     "prepared-budget-reading-thresholds": ("benchmarks/frozen.py", "engine/git_evidence.py",
                                            "benchmarks/frozen_checked.py", "engine/git_access.py",
                                            "benchmarks/fixtures/budget_observation_threshold.py",
@@ -328,6 +331,7 @@ FROZEN_INPUTS = {
                                  "benchmarks/fixtures/ambleout/vercel-routes.json"),
 }
 SUITES = {
+    "budget-reading-value-order": ("rsi/budget-reading-value-protocol-v1.json", "benchmarks/rsi_budget_reading_value.py"),
     "prepared-budget-reading-thresholds": ("rsi/prepared-budget-threshold-protocol-v1.json",
                                            "benchmarks/rsi_budget_threshold_preparation.py"),
     "budget-observation-threshold-search": ("rsi/budget-observation-threshold-protocol-v1.json",
@@ -1085,6 +1089,25 @@ def verdict(state, evidence, entry, *, root, git, frozen_blobs, history=None):
                           for key, row in rows.items())
                       and sum(number(row["candidate"]["origins"]) < number(row["control"]["origins"])
                               for row in rows.values()) >= contract["minimum_better"])
+        elif suite == "budget-reading-value-order":
+            passed = all(rows[name]["proposed"] == rows[name]["reference"] == reference[name]["reference"]
+                         and reference[name]["proposed"] is None
+                         and all(rows[name][key] == reference[name][key] for key in ("cheapest", "ranked"))
+                         and rows[name]["ranked"]["outcomes"] == rows[name]["cheapest"]["outcomes"]
+                         for name in contract["named"])
+            for name in ("seeded", "shifted"):
+                row, old = rows[name], reference[name]
+                passed &= (row["cases"] == row["outcome_match"] == row["matched"] == old["cases"] == contract["trials"]
+                           and all(row[key] == old[key] for key in ("cheaper", "dearer", "actionable", "outcome_match",
+                                                                   "baseline_effort", "ranked_effort", "targets")))
+            seed, shifted = rows["seeded"], rows["shifted"]
+            adverse = rows["shifted-demand"]
+            passed &= (rows["irrelevant-cheap"]["proposed"]["chosen"] == "team/b"
+                       and adverse["ranked"]["weighted_effort"] > adverse["cheapest"]["weighted_effort"]
+                       and rows["no-single-reading"]["proposed"]["chosen"] is None
+                       and seed["cheaper"] >= contract["minimum_cheaper"]
+                       and shifted["dearer"] >= contract["minimum_dearer"]
+                       and seed["ranked_effort"] < seed["baseline_effort"])
         elif suite == "prepared-budget-reading-thresholds":
             passed = all(rows[name]["reference"] == rows[name]["prepared"]["thresholds"] == rows[name]["legacy"]["thresholds"]
                          and rows[name]["prepared"]["quotes"] == 1 and reference[name]["prepared"] is None
