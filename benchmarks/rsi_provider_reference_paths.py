@@ -16,7 +16,7 @@ SUITE = "provider-reference-progressive-paths"
 PROTOCOL = "rsi/provider-reference-path-protocol-v1.json"
 HARNESS = "benchmarks/rsi_provider_reference_paths.py"
 HEADINGS = re.compile(r"^(#{1,3}) (.+)$", re.MULTILINE)
-INDEX_LINK = re.compile(r"^\[([^\]]+)\]\(([a-z-]+\.md)#([a-z0-9-]+)\)$")
+INDEX_LINK = re.compile(r"^\[([^\]]+)\]\(([a-z0-9-]+\.md)#([a-z0-9-]+)\)$")
 
 
 def slug(heading):
