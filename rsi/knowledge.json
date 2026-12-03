@@ -710,6 +710,23 @@
         "regression"
       ]
     },
+    "vercel-fit-both-flat-cdn-allowances": {
+      "conditions": "Use one reviewed monthly usage or a projection for eligible covered CDN pools. Confirm provider eligibility, separate accounts, excluded projects, exact windows and future scope. The published add-ons exclude non-CDN charges and do not predict provider transitions.",
+      "evidence": "rsi/evidence/vercel-flat-cdn-capacity.json",
+      "lesson": "The same 2,000 requests fit the included request capacity, but 1,001 GB required the next published capacity tier. An independent comparison matched all 100 generated request/transfer cases. Request-only classification missed a tier or uncertainty in 61.",
+      "requires_evidence_topics": [
+        "flat-cdn",
+        "cdn-capacity"
+      ],
+      "status": "validated",
+      "tags": [
+        "vercel",
+        "flat-cdn",
+        "cdn-capacity",
+        "bandwidth",
+        "billing"
+      ]
+    },
     "vercel-image-declared-variant-combinations": {
       "conditions": "Use declared widths, qualities and formats as a starting point. Effective Next.js or deployment configuration, Accept normalization, caches, expiry, demand and client quality determine actual work.",
       "evidence": "rsi/evidence/vercel-image-declaration-evidence.json",

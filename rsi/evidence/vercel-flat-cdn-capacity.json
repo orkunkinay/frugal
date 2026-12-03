@@ -1,0 +1,298 @@
+{
+  "baseline_commit": "ebd640efc9af0e05275034dde60bfa697209ae44",
+  "candidate_base": "e2f5272d684ae2a8323ed04d1b74e407ccc620c6",
+  "candidate_dirty": false,
+  "elapsed_ms": 9,
+  "passed": true,
+  "protocol_anchor": "ba28e160808db6142fd403ee38801ca14adc8198",
+  "protocol_digest": "c2ec11c34d005e262c7682224720dbaabd186b6a541ba3401327e8b7303aa3b7",
+  "rows": {
+    "bytes-drive-up": {
+      "assessed": [
+        "confirmed",
+        true,
+        [
+          "exceeds",
+          "fits",
+          "fits",
+          "fits"
+        ],
+        "10m",
+        "10m",
+        "exceeds",
+        false,
+        null,
+        [
+          0,
+          20,
+          100,
+          300
+        ]
+      ],
+      "requests_only": "included"
+    },
+    "bytes-outside": {
+      "assessed": [
+        "confirmed",
+        true,
+        [
+          "exceeds",
+          "exceeds",
+          "exceeds",
+          "exceeds"
+        ],
+        null,
+        null,
+        "exceeds",
+        true,
+        null,
+        [
+          0,
+          20,
+          100,
+          300
+        ]
+      ],
+      "requests_only": "included"
+    },
+    "eligibility-unknown": {
+      "assessed": [
+        "unknown",
+        true,
+        [
+          "exceeds",
+          "fits",
+          "fits",
+          "fits"
+        ],
+        "10m",
+        "10m",
+        "exceeds",
+        false,
+        null,
+        [
+          0,
+          20,
+          100,
+          300
+        ]
+      ],
+      "requests_only": "included"
+    },
+    "excluded": {
+      "assessed": [
+        "excluded",
+        true,
+        [
+          "exceeds",
+          "fits",
+          "fits",
+          "fits"
+        ],
+        "10m",
+        "10m",
+        "exceeds",
+        false,
+        null,
+        [
+          0,
+          20,
+          100,
+          300
+        ]
+      ],
+      "requests_only": "included"
+    },
+    "included": {
+      "assessed": [
+        "confirmed",
+        true,
+        [
+          "fits",
+          "fits",
+          "fits",
+          "fits"
+        ],
+        "included",
+        "included",
+        "fits",
+        false,
+        null,
+        [
+          0,
+          20,
+          100,
+          300
+        ]
+      ],
+      "requests_only": "included"
+    },
+    "invalid-fractional-count": {
+      "assessed": "invalid",
+      "requests_only": "included"
+    },
+    "invalid-reversed": {
+      "assessed": "invalid",
+      "requests_only": "included"
+    },
+    "lower-outside": {
+      "assessed": [
+        "confirmed",
+        true,
+        [
+          "exceeds",
+          "exceeds",
+          "exceeds",
+          "exceeds"
+        ],
+        null,
+        null,
+        "exceeds",
+        true,
+        null,
+        [
+          0,
+          20,
+          100,
+          300
+        ]
+      ],
+      "requests_only": "included"
+    },
+    "requests-drive-up": {
+      "assessed": [
+        "confirmed",
+        true,
+        [
+          "exceeds",
+          "exceeds",
+          "fits",
+          "fits"
+        ],
+        "50m",
+        "50m",
+        "exceeds",
+        false,
+        null,
+        [
+          0,
+          20,
+          100,
+          300
+        ]
+      ],
+      "requests_only": "50m"
+    },
+    "requests-outside": {
+      "assessed": [
+        "confirmed",
+        true,
+        [
+          "exceeds",
+          "exceeds",
+          "exceeds",
+          "exceeds"
+        ],
+        null,
+        null,
+        "exceeds",
+        true,
+        null,
+        [
+          0,
+          20,
+          100,
+          300
+        ]
+      ],
+      "requests_only": null
+    },
+    "seeded": {
+      "cases": 100,
+      "matched": 100,
+      "reference_digest": "5cfee4e873e6b851b1bb2788a1aef7f80c0cf4ce6936475b2d9c2f72b6cb5f2d",
+      "request_only_misses": 61
+    },
+    "sources": [
+      "2026-12-03.1",
+      "2026-12-03",
+      60,
+      "https://vercel.com/docs/pricing/flat-rate-cdn#flat-rate-cdn-tiers"
+    ],
+    "stale": {
+      "assessed": [
+        "confirmed",
+        false,
+        [
+          "exceeds",
+          "fits",
+          "fits",
+          "fits"
+        ],
+        "10m",
+        "10m",
+        "exceeds",
+        false,
+        null,
+        [
+          null,
+          null,
+          null,
+          null
+        ]
+      ],
+      "requests_only": "included"
+    },
+    "transfer-unavailable": {
+      "assessed": [
+        "confirmed",
+        true,
+        [
+          "uncertain",
+          "uncertain",
+          "uncertain",
+          "uncertain"
+        ],
+        "included",
+        null,
+        "uncertain",
+        true,
+        null,
+        [
+          0,
+          20,
+          100,
+          300
+        ]
+      ],
+      "requests_only": "included"
+    },
+    "uncertain-bounded": {
+      "assessed": [
+        "confirmed",
+        true,
+        [
+          "exceeds",
+          "uncertain",
+          "fits",
+          "fits"
+        ],
+        "10m",
+        "50m",
+        "uncertain",
+        false,
+        null,
+        [
+          0,
+          20,
+          100,
+          300
+        ]
+      ],
+      "requests_only": "10m"
+    }
+  },
+  "suite": "vercel-flat-cdn-capacity",
+  "version": 1,
+  "worktree_check": "tracked-and-untracked"
+}
