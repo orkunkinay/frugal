@@ -18,7 +18,7 @@
         "fractional": "invalid",
         "invalid-status": "invalid",
         "private-field": "invalid",
-        "policy": [["pass", true], ["unknown", false], ["fail", false], ["fail", false]],
+        "policy": [["pass", true], ["unknown", false], ["violation", false], ["violation", false]],
         "cli": true
       }
     }
